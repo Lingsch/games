@@ -2,6 +2,16 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 17.3', 'What people say', ['The script has been written again, from the first cell to the far side of the world: about 190,000 words. It is told straight now. People say what has happened to them, and they take the time to say it.',
+    'All 126 people of the four lands have new greetings, new stories of their own, and new words in every quest that they give you.',
+    'So do the Far Lands. The rulers, the quest steps, the jobs, what is going on in the town, whom you meet on the road, and what the four ruins ask of you have all been written anew.',
+    'There are 198 words that people mark for you to ask about, and everybody has at least one. Every one of them has a new answer, and most have several, from different people.',
+    'The books on the shelves, the letters that you carry and the notes that you find have been written again. Some of them tell you things that nobody will say aloud.',
+    'Ages, families and dates agree with each other. If somebody tells you where they were in the flood of \'61, then so will their neighbour.',
+    'Everybody in the four lands has a past of their own now. Before this, 48 of them had none, and the game made one up. Families tell it from both sides: ask Dapple and Rose about their father, or Wick and his mother about the year of the fever.',
+    'The children talk like children. There are six of them, and each has their own answers. Nothing can hurt a child now, and none is lost when the Vale falls.',
+    'Jory has real verses for the song about you.',
+    'Hands close round what they hold. An open hand and a closed one used to be drawn over each other, on everybody, and the hilt lay beside the fist. Now the fist is shut, the shaft goes through it, and the hand turns with the wrist. The small holes that one could see in a forearm, next to a jerkin, are closed as well.']],
   ['Build 17.2', 'The deep places', ['A far land used to have one place to go down into. Now it has from three to seven, out in the country, with a trail to each: barrows, mines, prisons, temples, cisterns, caves, vaults, libraries, forges, nests, smugglers\' holds, robbers\' forts, engines, gardens, catacombs and fighting pits.',
     'They are laid out in twelve ways, from your world\'s seed, so no two are the same. There are fifteen new looks underground, 60 new furnishings, and sixteen new ways in. Caves and mines have walls of rock now.',
     'Somebody in the town knows about each of them, and wants something from it. Forty-three stories lie down there. You find them in pieces, on the way.',

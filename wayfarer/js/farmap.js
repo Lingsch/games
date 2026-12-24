@@ -15,7 +15,7 @@ const dayNow = () => Math.floor(S.clock / 1440) + 1;
 // a seed box takes anything: digits are used as they are, words are boiled down to a number, nothing means roll one
 export function seedFrom(text) { const t = String(text ?? '').trim(); if (!t) return 100000 + ((Math.random() * 899999) | 0); if (/^\d{1,9}$/.test(t)) return +t;
   let h = 2166136261; for (const ch of t.toLowerCase()) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return 100000 + ((h >>> 0) % 900000); }
-const SIZE_SAY = { small: 'Small: 8 lands round, 64 in all. You could see most of it.', medium: 'Medium: 16 lands round, 256 in all.', large: 'Large: 32 lands round, 1,024 in all.', massive: 'Massive: 64 lands round, 4,096 in all. Nobody has seen most of it, including us.' };
+const SIZE_SAY = { small: 'Small: 8 lands round, 64 in all. You could see most of it.', medium: 'Medium: 16 lands round, 256 in all.', large: 'Large: 32 lands round, 1,024 in all.', massive: 'Massive: 64 lands round, 4,096 in all. Nobody has ever seen the whole of it.' };
 // the extra part of the last New Game card; screens.js keeps `cr.seed` (text) and `cr.wsize`
 X.newWorldHtml = cr => { const sz = cr.wsize || 'medium';
   return `<p class="dim" style="margin-top:12px">The world past the four lands</p><div style="display:flex;gap:6px"><input type="text" id="crSeed" maxlength="18" autocomplete="off" placeholder="World seed (empty: surprise me)" value="${esc(cr.seed || '')}"><button data-a="wroll" style="flex:none">Roll</button></div>
@@ -64,7 +64,7 @@ export function frontsSay() { const far = FS(), fr = far.fronts || {}, out = [],
   if (far.worldRav) out.push(`<b>${RNAME[far.worldRav]}</b> has the whole world, at your word. Lands with one of your societies are only afraid. Any envoy will take "Call it home".`);
   for (const dir of ['north', 'east', 'south', 'west']) { const f = fr[dir], k = X.ruinOf?.(dir) || RKEY[dir]; if (!f) continue; const reach = Math.floor((dayNow() - f.day) / (f.pace || 6)) + 1 - (f.held || 0), r = Math.max(0, Math.min(reach, n / 2));
     out.push(`<b style="color:${RCOL[k][1]};-webkit-text-stroke:.4px #222">■</b> <b>${RNAME[k]}</b>, ${dir}: ${r <= 0 ? 'pushed back to where it started' : r >= n / 2 ? 'has gone as far as there is to go' : `fighting ${r} land${r === 1 ? '' : 's'} out`}, and still spreading${f.held ? `. You have set it back ${f.held}` : ''}.`); }
-  if (!out.length) out.push('No front is moving. The four lands have held, or nobody has lost one yet. Enjoy the map while it is all one colour scheme.');
+  if (!out.length) out.push('There is no front moving. None of the four lands has been lost.');
   return out; }
 const ST_SAY = { whole: 'untouched', afraid: 'afraid: the front is next door', battle: 'the front is here', ruined: 'taken' };
 function infoHtml(i, j) { const n = nOf(), L = landOn(i, j, n), far = FS();

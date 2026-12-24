@@ -3,13 +3,14 @@
 // the week as well as the night. A row of gestures (the hand button under the menu, or G): wave, bow, point, shrug,
 // cheer, lean, sit on the ground. People nearby notice: most say something; children and Jory wave back.
 import * as THREE from './three.js';
-import { G, S, X, dayOf, hourOf, pick } from './core.js';
+import { G, S, X, dayOf, hourOf, pick, angDiff } from './core.js';
 import { GB } from './geo.js';
 import { M } from './toon.js';
 import { put } from './propart.js';
 import * as R from './rules.js';
 import { icon, close } from './ui.js';
 import { Q } from './quests.js';
+import { isChild } from './kidtalk.js';
 
 const WOOD = 0x9a6a3e, DARK = 0x5e3f25;
 // ---------- benches out of doors ----------
@@ -31,19 +32,20 @@ X.sit = o => {
 };
 X.stand = () => { const p = G.player, o = p.seat; if (!o) return; p.seat = null; p.x = o.x + Math.sin(o.yaw) * .55; p.z = o.z + Math.cos(o.yaw) * .55; };
 // a meal sitting down does more good
-{ const a0 = X.ate; X.ate = d => { a0?.(d); const p = G.player; if (p?.seat && d.type === 'food') { R.applyFx(p, ['wellfed', 10, 900]); if (S.world.flags.mealDay !== dayOf()) { S.world.flags.mealDay = dayOf(); X.toast?.('A proper sit-down meal. You feel the better for it.'); } } }; }
+{ const a0 = X.ate; X.ate = d => { a0?.(d); const p = G.player; if (p?.seat && d.type === 'food') { R.applyFx(p, ['wellfed', 10, 900]); if (S.world.flags.mealDay !== dayOf()) { S.world.flags.mealDay = dayOf(); X.toast?.('You ate it sitting down, at a table. You feel better for it.'); } } }; }
 // ---------- gestures ----------
 export const GESTURES = [['wave', 'Wave', 'hand', 2.2], ['bow', 'Bow', 'speech', 1.9], ['point', 'Point', 'arrow', 2], ['shrug', 'Shrug', 'knot', 1.5], ['cheer', 'Cheer', 'star', 2.2], ['lean', 'Lean', 'sneak', 0], ['ground', 'Sit on the ground', 'jump', 0], ['sheath', 'Sheathe or draw', 'sword', 0]];
-const SAYS = { wave: ['Hello.', 'Morning.', 'Do I know you?', 'Yes, hello.'], bow: ['Very proper.', 'Hm. Manners.', 'Oh, there is no need for that.'], point: ['What? What is it?', 'I do not see anything.', 'Rude to point.'],
-  shrug: ['Me neither.', 'That is how it goes.'], cheer: ['Steady on.', 'Good news, is it?', 'Somebody is happy.'] };
-const KIDS = ['pip', 'gilly', 'brin', 'fiddler'];
+const SAYS = { wave: ['Hello.', 'Morning.', 'Do I know you?', 'Yes, hello.'], bow: ['Very proper.', 'Hm. Manners.', 'Oh. You need not do that, for me.'], point: ['What? What is it?', 'I do not see anything.', 'Rude to point.'],
+  shrug: ['Me neither.', 'There, now. It is all right.'], cheer: ['Steady on.', 'You look happy. Has something happened?', 'Somebody is happy.'] };
+const wavesBack = e => isChild(e.npc) || ['gilly', 'fiddler'].includes(e.key);
+const aim = (p, q) => Math.hypot(q.x - p.x, q.z - p.z) + 2.5 * Math.abs(angDiff(p.yaw, Math.atan2(q.x - p.x, q.z - p.z)));      // the one you are looking at, not the one who happens to stand nearest
 export function gesture(k) {
   if (k === 'sheath') { X.sheath?.(); return; }
   const p = G.player, g = GESTURES.find(x => x[0] === k); if (!g || p.ride || p.boat || p.swim || G.busk || G.crow || p.dead) return false; if (p.seat) X.stand();
   p.gesture = { name: k, t: g[3] || 1e9 }; S.stats.gestures = (S.stats.gestures || 0) + 1; if (!SAYS[k]) return true;
-  const e = G.ents.filter(q => q.t === 'npc' && !q.dead && !q.asleep && !q.hostilePC && !q.ai?.tgt && Math.hypot(q.x - p.x, q.z - p.z) < 9).sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z))[0];
+  const e = G.ents.filter(q => q.t === 'npc' && !q.dead && !q.asleep && !q.hostilePC && !q.ai?.tgt && Math.hypot(q.x - p.x, q.z - p.z) < 9).sort((a, b) => aim(p, a) - aim(p, b))[0];
   if (e) { e.yaw = Math.atan2(p.x - e.x, p.z - e.z); if (e.model) e.model.root.rotation.y = e.yaw;
-    if ((k === 'wave' || k === 'cheer') && KIDS.includes(e.key)) { const old = e.pose; e.pose = { ...(old || {}), act: k === 'wave' ? 'wave' : 'cheer' }; setTimeout(() => { if (e.pose?.act === 'wave' || e.pose?.act === 'cheer') e.pose = old; }, 2200); X.bark?.(e, k === 'wave' ? pick(['Hello! HELLO!', 'Hi!']) : 'Hooray! What for?'); }
+    if ((k === 'wave' || k === 'cheer') && wavesBack(e)) { const old = e.pose; e.pose = { ...(old || {}), act: k === 'wave' ? 'wave' : 'cheer' }; setTimeout(() => { if (e.pose?.act === 'wave' || e.pose?.act === 'cheer') e.pose = old; }, 2200); X.bark?.(e, k === 'wave' ? pick(['Hello! HELLO!', 'Hi!']) : 'Hooray! What for?'); }
     else X.bark?.(e, pick(SAYS[k]));
     if (k === 'bow') { const s = S.npc[e.key] = S.npc[e.key] || {}; if (s.bowDay !== dayOf()) { s.bowDay = dayOf(); s.disp = (s.disp || 0) + 1; } } }
   return true;
@@ -64,11 +66,11 @@ function makeButton() {
 }
 addEventListener('keydown', e => { if (e.code === 'KeyG' && !e.repeat && G.player && !G.menu && e.target.tagName !== 'INPUT') openWheel(); });
 // ---------- Marta: something hot, and a bed by the week ----------
-Q.topic('marta', 'Something hot (8 coin)', () => true, () => { if (S.gold < 8) return ['Eight coin. You have not got eight coin.']; S.gold -= 8; X.sfx?.('coin'); const p = G.player;
-  if (p.seat) { R.applyFx(p, ['wellfed', 10, 1200]); X.ate?.({ type: 'food', val: 8 }); p.hp = Math.min(R.maxHp(), p.hp + 30); p.st = R.maxSt(); return ['Stew. Sit there and eat it while it is hot.', 'It is good stew. It is always good stew. I only make the one.']; }
-  R.addItem('f_stew', 1); return ['Stew. Take it with you, then, if you cannot sit down like a person.']; });
-Q.topic('marta', 'A bed for the week (55 coin)', () => !(S.world.flags.rent > S.clock + 1440), ['Fifty-five for the week. Any bed with a red blanket, any night, and nobody asks where you have been.'], null,
-  () => [{ t: 'Pay 55', then: () => { if (S.gold < 55) return { lines: ['Fifty-five. Come back when you have it.'] }; S.gold -= 55; X.sfx?.('coin'); S.world.flags.rent = Math.max(S.world.flags.rent || 0, S.clock) + 7 * 1440; return { lines: ['Paid to the end of the week. Upstairs.'] }; } }, { t: 'Not today.', then: () => null }]);
+Q.topic('marta', 'Something hot (8 coin)', () => true, () => { if (S.gold < 8) return ['It is eight coin. You have not got that, have you? Come back later. I will keep some.']; S.gold -= 8; X.sfx?.('coin'); const p = G.player;
+  if (p.seat) { R.applyFx(p, ['wellfed', 10, 1200]); X.ate?.({ type: 'food', val: 8 }); p.hp = Math.min(R.maxHp(), p.hp + 30); p.st = R.maxSt(); return ['There you are. Sit there, and eat it while it is hot.', 'It is only stew. It is the one that my mother made. I have never learned another one.']; }
+  R.addItem('f_stew', 1); return ['There you are. You can take it with you, if you have to. I would sooner see you sit down.']; });
+Q.topic('marta', 'A bed for the week (55 coin)', () => !(S.world.flags.rent > S.clock + 1440), ['It is fifty-five for the week. You can have any bed with a red blanket on it, on any night, and I will not ask you where you have been. I will only look to see that you have come in.'], null,
+  () => [{ t: 'Pay 55', then: () => { if (S.gold < 55) return { lines: ['It is fifty-five. You can owe me for tonight, if it is raining. Come back when you have it.'] }; S.gold -= 55; X.sfx?.('coin'); S.world.flags.rent = Math.max(S.world.flags.rent || 0, S.clock) + 7 * 1440; return { lines: ['That is paid, to the end of the week. It is up the stairs, and there is a hot brick in it.'] }; } }, { t: 'Not today.', then: () => null }]);
 // ---------- the tick ----------
 function tick(dt) {
   const p = G.player; if (!p || !G.cell) return; if (!placed && G.cells.vale) placeBenches(); makeButton();

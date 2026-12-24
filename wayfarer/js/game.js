@@ -31,6 +31,10 @@ export function resize() { const r = G.renderer; if (!r) return; const w = inner
 X.picked = id => { const d = S.world?.picked?.[id]; return !!d && dayOf() - d < 3; };
 
 // ---------- living things ----------
+// the round shade lies on the slope (17.3): flat, one side of it went into the hill and left a dark corner at your feet. A step or an edge is not a slope.
+const _up = new THREE.Vector3(0, 1, 0), _slope = new THREE.Vector3(), fall = (a, h, b) => Math.abs(a - h - (h - b)) > .3 ? 0 : a - b;
+function lean(e) { const c = G.cell; if (e.shc === c && Math.abs(e.shx - e.x) + Math.abs(e.shz - e.z) < .2) return; e.shc = c; e.shx = e.x; e.shz = e.z;
+  const q = .55, h = c.hgt(e.x, e.z); e.shadow.quaternion.setFromUnitVectors(_up, _slope.set(fall(c.hgt(e.x - q, e.z), h, c.hgt(e.x + q, e.z)), 2 * q, fall(c.hgt(e.x, e.z - q), h, c.hgt(e.x, e.z + q))).normalize()); }
 export function addEnt(e) {
   e.id = e.id || 'e' + (++eid); e.fx = e.fx || []; e.an = { speed: 0 }; e.ai = e.ai || { st: 'idle', t: Math.random() * 3 }; e.vx = e.vz = e.vy = 0; e.cd = 0; e.hurt = 0; e.grounded = true;
   e.model.root.position.set(e.x, e.y, e.z); e.model.root.rotation.y = e.yaw || 0; G.cell.group.add(e.model.root);
@@ -188,7 +192,7 @@ function updatePlayer(dt) {
     if (I.jumpTap && !p.grounded && !p.swim && !p.ride && !p.boat && !held && R.itemCount('x_glider')) toggleGlide(p, true);      // Hobb's glider opens in the air
     if (p.glide) { p.vy = Math.max(p.vy - 22 * dt, -2.3); p.st -= dt * 3.5; if (p.act || p.aim > 0) p.glide = false; else if (p.st <= 0) { p.st = 0; p.glide = false; X.toast?.('Your arms give out.', 'warn'); } }
     if (I.jumpTap && p.grounded && !held && !p.act && !p.ride && X.wallStart?.(p, I, c)) { /* Build 15.5: jumping at a wall takes hold of it (survive.js) */ } else if (I.jumpTap && p.grounded && !held && !p.act && p.st > 5 && !p.ride) { p.vy = (6.6 + R.sk('acrobatics') * .03) * Math.sqrt(1 + R.fxP('jumpK') / 100) * (X.jumpK?.() ?? 1); p.grounded = false; p.st -= 5; R.gain('acrobatics', 1.2); X.sfx?.('jump'); }
-    X.floatLift?.(p, I, held); if (!p.grounded) { if (!p.glide && !X.floatVy?.(p, I, dt)) p.vy -= 22 * dt; p.y += p.vy * dt; if (p.y <= gh) { const v = -p.vy; if (p.glide) { p.glide = false; if (p.glideD > 40 && !S.world.flags.glided40) { S.world.flags.glided40 = 1; R.journal(`I flew ${Math.round(p.glideD)} paces on Hobb's glider and came down alive. Hobb owes me half my money.`); } } p.y = gh; p.grounded = true; p.vy = 0; if (v > 4) { V.dust(p.x, p.y, p.z, 3); X.sfx?.('land'); } if (v > 14 && !(R.fxP('slowfall') > 0)) { const d = (v - 14) * 4.5 * (R.hasPerk('acrobatics', 2) ? .5 : 1); C.damage(null, p, d, { el: 'fall' }); R.gain('acrobatics', d * .3); } } }
+    X.floatLift?.(p, I, held); if (!p.grounded) { if (!p.glide && !X.floatVy?.(p, I, dt)) p.vy -= 22 * dt; p.y += p.vy * dt; if (p.y <= gh) { const v = -p.vy; if (p.glide) { p.glide = false; if (p.glideD > 40 && !S.world.flags.glided40) { S.world.flags.glided40 = 1; R.journal(`I flew ${Math.round(p.glideD)} paces on Hobb's glider, and I came down alive. I ought to go and tell him.`); } } p.y = gh; p.grounded = true; p.vy = 0; if (v > 4) { V.dust(p.x, p.y, p.z, 3); X.sfx?.('land'); } if (v > 14 && !(R.fxP('slowfall') > 0)) { const d = (v - 14) * 4.5 * (R.hasPerk('acrobatics', 2) ? .5 : 1); C.damage(null, p, d, { el: 'fall' }); R.gain('acrobatics', d * .3); } } }
     else { if (gh < p.y - .6) { p.grounded = false; p.vy = 0; } else p.y = gh; } }
   if (wl != null && !deep && gh < wl - .15 && step > .02 && Math.random() < dt * 5) V.splash(p.x, wl, p.z, 1);
   const moved = Math.hypot(p.x - ox, p.z - oz), sp = moved / Math.max(dt, 1e-4); if (p.glide) { p.glideD = (p.glideD || 0) + moved; S.stats.glided = (S.stats.glided || 0) + moved; } p.an.speed = damp(p.an.speed, sp, 14, dt);
@@ -202,15 +206,15 @@ function updatePlayer(dt) {
   p.mp = Math.min(mmp, p.mp + dt * (.5 + mmp * .012) * (1 + (R.at('wil') - 40) * .015) * (X.needK?.('mpr') ?? 1)); if (!(G.combatT > 0) && (X.needK?.('hpr') ?? 1) > 0) p.hp = Math.min(mhp, p.hp + dt * (.25 + mhp * .002)); p.hp = Math.min(p.hp, mhp); p.st = Math.min(p.st, mst);
   if (p.bound) { p.bound.t -= dt * (G.combatT > 0 && X.hasTree?.('bi_fight') ? 0 : 1); if (p.bound.t <= 0) { p.bound = null; X.regear(); X.toast?.('The bound blade fades.'); } }
   if (p.fx.some(f => f.id === 'invis') && (p.act?.swing)) p.fx = p.fx.filter(f => f.id !== 'invis');
-  if (G.fishing) { G.fishing.t -= dt; if (G.fishing.t <= 0) { const fl = G.fishing; G.fishing = null; if (fl.big && Math.random() < .12) { X.toast?.('Something takes the line, and then the rest of it, and has a look at you. It has a lot of eye.', 'warn'); V.splash(p.x, 0, p.z + 2.5, 16); X.sfx?.('splash'); G.shake = Math.max(G.shake || 0, .5); riseThing(p.x + Math.sin(p.yaw) * 8.5, p.z + Math.cos(p.yaw) * 8.5); }
-    else if (Math.random() < .5 + R.sk('forage') * .005) { fishCatch(fl, Math.random()); R.gain('forage', 4); V.splash(p.x, 0, p.z + 2.5, 8); } else X.toast?.('Nothing. The lake keeps it.'); } }
+  if (G.fishing) { G.fishing.t -= dt; if (G.fishing.t <= 0) { const fl = G.fishing; G.fishing = null; if (fl.big && Math.random() < .12) { X.toast?.('Something takes the line, and then it takes the rod, and then it comes up to look at you. It has only the one eye.', 'warn'); V.splash(p.x, 0, p.z + 2.5, 16); X.sfx?.('splash'); G.shake = Math.max(G.shake || 0, .5); riseThing(p.x + Math.sin(p.yaw) * 8.5, p.z + Math.cos(p.yaw) * 8.5); }
+    else if (Math.random() < .5 + R.sk('forage') * .005) { fishCatch(fl, Math.random()); R.gain('forage', 4); V.splash(p.x, 0, p.z + 2.5, 8); } else X.toast?.('There is nothing on it. The lake has kept it.'); } }
 }
 // what bites: perch, mostly; pearls, pike and eels sometimes; the golden carp once
 export function fishCatch(fl, r) {
-    { const luck = fl.luck || 0, w = S.world.flags; let id = 'f_fish', say = 'A Dunmere perch.';
-      if (r < .04 + luck) { id = 'gem_pearl'; say = 'Something small and round. A Dunmere pearl.'; }
-      else if (r < .052 + luck * 1.15 && !w.goldcarp) { id = 'x_goldcarp'; w.goldcarp = 1; say = 'Gold, the size of a boot, and looking at you. The golden carp. The pearlers were right.'; R.journal('I caught the golden carp in Dunmere. The pearlers swore it was real. Aldous will want to see it.'); }
-      else if (isNight() && r < .42) { id = 'f_eel'; say = 'A Dunmere eel. It disagrees.'; }
+    { const luck = fl.luck || 0, w = S.world.flags; let id = 'f_fish', say = 'It is a Dunmere perch.';
+      if (r < .04 + luck) { id = 'gem_pearl'; say = 'It is something small, and round. It is a pearl.'; }
+      else if (r < .052 + luck * 1.15 && !w.goldcarp) { id = 'x_goldcarp'; w.goldcarp = 1; say = 'It is gold, and it is as long as your arm. It is the golden carp. The pearlers were right.'; R.journal('I caught the golden carp, in Dunmere. The pearlers always swore that there was one. Aldous will want to see it.'); }
+      else if (isNight() && r < .42) { id = 'f_eel'; say = 'It is a Dunmere eel.'; }
       else if (r < .2 + luck) { id = 'f_pike'; const lb = Math.round((2 + Math.random() * Math.random() * 9) * 10) / 10, best = w.bigPike || 0; say = `A pike, ${lb} lb${lb > best ? best ? '. Your biggest yet.' : '.' : '.'}`; if (lb > best) w.bigPike = lb; }
       R.addItem(id, 1); X.toast?.(say, 'loot'); X.sfx?.('pick'); return id; }
 }
@@ -230,6 +234,8 @@ export function toggleLock() {
 
 // ---------- everyone else's quiet hours ----------
 export function bark(e, text) { X.bark?.(e, text); }
+// what somebody says as you go by: the beginning of it, and the rest is for those who stop
+const passing = t => { const A = String(t).match(/[^.!?]+[.!?]+(\s|$)/g) || [t]; let out = ''; for (const q of A) { if (out && (out + q).length > 72) break; out += q; if (out.length > 34) break; } return out.trim(); };
 function makePath(e, g) { const pts = [], town = q => Math.hypot(q.x, q.z) < 45.5; if (G.cell.outdoor && town(e) && town(g) && Math.hypot(g.x - e.x, g.z - e.z) > 12) { const acc = q => Math.abs(q.x) < Math.abs(q.z) ? { x: 0, z: q.z } : { x: q.x, z: 0 }, a = acc(e), b = acc(g); pts.push(a); if ((a.x === 0) !== (b.x === 0)) pts.push({ x: 0, z: 0 }); pts.push(b); } pts.push(g); return pts; }
 export function npcIdle(e, dt, spd) {
   const n = e.npc, p = G.player, A = e.ai, dp = dist(e, p), c = G.cell;
@@ -249,7 +255,7 @@ export function npcIdle(e, dt, spd) {
   if (n.wander && !e.pose?.act) { A.t -= dt; if (A.t <= 0) { A.t = 3 + Math.random() * 7; if (Math.random() < .55) { const a = Math.random() * TAU, r = Math.random() * n.wander; A.wx = e.home.x + Math.sin(a) * r; A.wz = e.home.z + Math.cos(a) * r; } else A.wx = null; } if (A.wx != null && dp > 2.6) { if (C.moveToward(e, A.wx, A.wz, spd * .32, dt, .6)) A.wx = null; return; } }
   e.an.speed = 0;
   if (dp < 3 && !p.sneak && !e.pose?.act) e.yaw += angDiff(e.yaw, Math.atan2(p.x - e.x, p.z - e.z)) * Math.min(1, dt * 4); else if (e.pose?.yaw !== undefined && !n.wander) e.yaw += angDiff(e.yaw, e.pose.yaw) * Math.min(1, dt * 3);
-  if (dp < 5 && dp > 1.5 && !A.greeted && !p.sneak && C.perceives(e, p) && n.greet && !G.menu) { A.greeted = 1; if (Math.random() < .5) bark(e, S.bounty > 0 && e.law ? pick(['I know what you did.', 'The Watch is looking for you.']) : PEOPLES[S.people].outcast && e.law && Math.random() < .5 ? pick(['Sallow. Keep walking.', 'Your kind are not welcome. I did not say that.']) : pick(n.greet)); } if (dp > 14) A.greeted = 0;
+  if (dp < 5 && dp > 1.5 && !A.greeted && !p.sneak && C.perceives(e, p) && n.greet && !G.menu) { A.greeted = 1; if (Math.random() < .5) bark(e, S.bounty > 0 && e.law ? pick(['I know what you did.', 'The Watch is looking for you.']) : PEOPLES[S.people].outcast && e.law && Math.random() < .5 ? pick(['You are one of the Sallow. Keep walking.', 'We do not want your kind here.']) : passing(pick(n.greet))); } if (dp > 14) A.greeted = 0;
 }
 
 // ---------- crime ----------
@@ -275,17 +281,17 @@ export function commit(type, val = 0, victim, except, goods) {
     }
   }
   if (!W.length) { X.unseen?.(type, val); return false; } const amt = type === 'theft' ? Math.max(1, Math.round(val)) : AMT[type] + (type === 'pickpocket' ? Math.round(val * .5) : type === 'livestock' ? val : 0);
-  S.bounty += amt; X.toast?.(`Seen. ${amt} added to your bounty (${S.bounty}).`, 'warn'); X.sfx?.('alarm');
+  S.bounty += amt; X.toast?.(`Somebody saw you. ${amt} has been added to your bounty (${S.bounty}).`, 'warn'); X.sfx?.('alarm');
   for (const w of W) { w.alarm = 8; const st = S.npc[w.key] = S.npc[w.key] || {}; st.disp = (st.disp || 0) - (type === 'murder' ? 40 : 8); } bark(W[0], pick(SHOUT[type] || ['Guards!'])); emit('crime', type, amt, victim?.key); return true;
 }
 export function clearCrime() { S.bounty = 0; delete S.world.flags.resist; for (const k in S.npc) if (NPCS[k] && LAWFUL[NPCS[k].faction]) delete S.npc[k].hostile; for (const e of G.ents) if (e.law) { e.hostilePC = false; e.ai.tgt = null; e.alarm = 0; } }
 function confiscate() { const ev = S.world.cont.evidence = S.world.cont.evidence || []; let n = 0; for (const e of S.inv.slice()) if (e.s > 0) { const k = Math.min(e.s, e.n); ev.push([e.id, k]); n += k; e.s = 0; R.removeItem(e.id, k); } return n; }
-export function payFine(frac = 1, keep = false) { const cost = Math.round(S.bounty * frac); if (S.gold < cost) return false; S.gold -= cost; const n = keep ? 0 : confiscate(); clearCrime(); X.toast?.(`Paid ${cost}.${n ? ` ${n} stolen thing${n > 1 ? 's' : ''} taken as evidence.` : ''}`); X.sfx?.('coin'); return true; }
+export function payFine(frac = 1, keep = false) { const cost = Math.round(S.bounty * frac); if (S.gold < cost) return false; S.gold -= cost; const n = keep ? 0 : confiscate(); clearCrime(); X.toast?.(`You have paid ${cost}.${n ? ` They have taken back ${n} stolen thing${n > 1 ? 's' : ''}.` : ''}`); X.sfx?.('coin'); return true; }
 export function goToJail() {
   const days = clamp(Math.ceil(S.bounty / 120), 1, 7), n = confiscate(), keys = Object.keys(S.skills).filter(k => S.skills[k].v > 6); let lost = [];
   for (let i = 0; i < days && keys.length; i++) { const k = keys.splice((Math.random() * keys.length) | 0, 1)[0]; S.skills[k].v--; S.skills[k].xp = 0; lost.push(k); }
   clearCrime(); S.stats.jailed++; passTime(days * 24 - hourOf() + 8, false, true); enterCell('vale', { x: 8.2, z: -20, yaw: -Math.PI / 2 });
-  X.toast?.(`${days} day${days > 1 ? 's' : ''} in the cells.${n ? ' Stolen goods are in the evidence chest.' : ''} You are rustier for it.`, 'warn'); return { days, lost };
+  X.toast?.(`You have been in the cells for ${days} day${days > 1 ? 's' : ''}.${n ? ' What you stole is in the evidence chest.' : ''} You are out of practice.`, 'warn'); return { days, lost };
 }
 export function resist() { S.world.flags.resist = dayOf(); S.bounty += 100; for (const e of G.ents) if (e.npc?.guard && dist(e, G.player) < 60) { e.hostilePC = true; e.ai.tgt = G.player; } }
 
@@ -337,7 +343,7 @@ export function focusInfo(f) {
 }
 function tryLock(o, lk, then) {
   if (lk.key) { S.world.unlocked[lk.id] = 1; X.sfx?.('lock'); X.toast?.('Unlocked with the key.'); return then(false); }
-  if (!R.itemCount('lockpick')) { X.toast?.(`Locked (${LOCK_NAMES[lk.lvl]}). You have no lockpicks. You could still hit it until it gives.`, 'warn'); X.sfx?.('deny'); return; }
+  if (!R.itemCount('lockpick')) { X.toast?.(`It is locked (${LOCK_NAMES[lk.lvl]}), and you have no lockpicks. You could hit it until it gives.`, 'warn'); X.sfx?.('deny'); return; }
   X.lockpick?.(o, lk, ok => { if (ok) { S.world.unlocked[lk.id] = 1; R.gain('lock', 3 + lk.lvl * 4); then(true); } });
 }
 X.refreshChest = ob => {
@@ -373,10 +379,10 @@ export function interact() {
     return;
   }
   if (p.ride && (o.kind === 'boat' || o.kind === 'climb' || o.kind === 'bed' || o.kind === 'seat')) getDown(true); if (o.kind === 'seat') return X.sit?.(o); if (o.kind === 'ferry') return X.ferry?.(o);      // Thursday does not sail, climb or sleep indoors
-  if (o.kind === 'door' && o.web && !S.world.flags[o.web]) { const lit = R.isEquipped('torch') || R.isEquipped('lantern') || S.spells.some(k => ['spark', 'firebolt', 'fireball', 'firespirit'].includes(k)); if (!lit) { X.toast?.('Webbed shut, thick as rope. It would burn, if you had a flame.', 'warn'); X.sfx?.('deny'); return; }
-    S.world.flags[o.web] = 1; for (let k = 0; k < 10; k++) V.fire(o.x + (Math.random() - .5) * 2, o.y + .4 + Math.random() * 2.2, o.z - .3, .8); if (G.cell.oakWeb) G.cell.oakWeb.visible = false; X.sfx?.('fire'); X.toast?.('The webs go up like paper.', 'quest'); return; }
-  if (o.kind === 'door' && o.rubble && !S.world.flags[o.rubble]) { if (!S.inv.some(e => ITEMS[e.id].tool === 'pick')) { X.toast?.('Caved in. A pickaxe and an hour would shift it.', 'warn'); X.sfx?.('deny'); return; }
-    S.world.flags[o.rubble] = 1; passTime(1, false, true); p.act = { name: 'chop', t: 0, dur: .8, hitU: 2 }; V.dust(o.x, o.y + .5, o.z, 10); X.sfx?.('anvil'); R.gain('athletics', 12); X.toast?.('An hour of digging, and there is a way through.', 'quest'); return; }
+  if (o.kind === 'door' && o.web && !S.world.flags[o.web]) { const lit = R.isEquipped('torch') || R.isEquipped('lantern') || S.spells.some(k => ['spark', 'firebolt', 'fireball', 'firespirit'].includes(k)); if (!lit) { X.toast?.('It is shut up with web, as thick as rope. It would burn, if you had a flame.', 'warn'); X.sfx?.('deny'); return; }
+    S.world.flags[o.web] = 1; for (let k = 0; k < 10; k++) V.fire(o.x + (Math.random() - .5) * 2, o.y + .4 + Math.random() * 2.2, o.z - .3, .8); if (G.cell.oakWeb) G.cell.oakWeb.visible = false; X.sfx?.('fire'); X.toast?.('The web burns, all at once.', 'quest'); return; }
+  if (o.kind === 'door' && o.rubble && !S.world.flags[o.rubble]) { if (!S.inv.some(e => ITEMS[e.id].tool === 'pick')) { X.toast?.('The roof has come down here. You could clear it, with a pickaxe, and an hour.', 'warn'); X.sfx?.('deny'); return; }
+    S.world.flags[o.rubble] = 1; passTime(1, false, true); p.act = { name: 'chop', t: 0, dur: .8, hitU: 2 }; V.dust(o.x, o.y + .5, o.z, 10); X.sfx?.('anvil'); R.gain('athletics', 12); X.toast?.('You dig for an hour, and there is a way through.', 'quest'); return; }
   if (o.kind === 'door' && X.doorBlock?.(o)) return; if (o.kind === 'door') { const go = picked => { X.sfx?.('door'); if (o.sealed && !S.world.flags[o.sealed]) { S.world.flags[o.sealed] = 1; commit('ruin', 0); X.toast?.('The seal of the third article breaks.', 'warn'); } if (o.opens) S.world.unlocked[o.opens] = 1; if (o.to === 'vale') enterCell('vale', o.out || c.backTo); else enterCell(o.to, { ...(o.at || {}), back: o.back || { x: p.x, z: p.z, yaw: p.yaw + Math.PI }, trespass: (picked || lk?.closed || (o.lock > 0 && owned(o))) && owned(o) }); };
     if (lk) { if (!lk.key && owned(o) && C.lightAt(p) > 0) { /* picking is judged when seen, below */ } return tryLock(o, lk, picked => { if (picked && owned(o)) commit('lockpick', 0); go(true); }); } return go(false); }
   if (o.kind==='contents' || o.kind==='lid') {
@@ -407,24 +413,24 @@ export function interact() {
   if (o.kind === 'plant') { const pl = PLANTS[o.plant.kind]; if (pl.tool && !S.inv.some(e => ITEMS[e.id].tool === pl.tool)) { X.toast?.('You need a pickaxe.', 'warn'); return; }
     let n = pl.n2 ? pl.n2[0] + Math.floor(Math.random() * (pl.n2[1] - pl.n2[0] + 1)) : 1; if (R.hasPerk('forage', 4) || (R.hasPerk('forage', 1) && Math.random() < .35)) n *= 2; const own = owned(o); R.addItem(pl.give, n, own); S.world.picked[o.id] = dayOf(); if (o.plant.mesh) o.plant.mesh.visible = false;
     p.act = { name: pl.tool ? 'chop' : 'pickup', t: 0, dur: pl.tool ? .6 : .34, hitU: 2 }; X.sfx?.(pl.tool ? 'anvil' : 'pick'); X.toast?.(`${ITEMS[pl.give].name}${n > 1 ? ' ×' + n : ''}`, 'loot'); R.gain('forage', pl.tool ? 4 : 3); if (own) commit('theft', ITEMS[pl.give].val * n + 2); emit('take', pl.give); return; }
-  if (o.kind === 'bed') { if (G.combatT > 0) { X.toast?.('Not with something trying to kill you.', 'warn'); return; } if (o.rent && !(S.world.flags.rent > S.clock) && !S.world.flags.innRoom) { X.toast?.('Rent the bed first.', 'warn'); return; } return X.sleep?.(o); }
+  if (o.kind === 'bed') { if (G.combatT > 0) { X.toast?.('Not while something is trying to kill you.', 'warn'); return; } if (o.rent && !(S.world.flags.rent > S.clock) && !S.world.flags.innRoom) { X.toast?.('You have to pay for the bed first.', 'warn'); return; } return X.sleep?.(o); }
   if (o.kind === 'station') return X.craft?.(o.st, o);
-  if (o.kind === 'waystone') { if (!S.world.ways[o.id]) { S.world.ways[o.id] = 1; V.burst(o.x, o.y + 2.4, o.z, [.5, .9, 1], 16, 3); X.sfx?.('cast'); X.toast?.('The waystone remembers you.', 'quest'); emit('way', o.id); return; } return X.waystone?.(o); }
-  if (o.kind === 'well') { if (X.heldWater?.(o)) return; p.st = R.maxSt(); X.sfx?.('drink'); X.toast?.('Cold. Tastes of stone.'); return; }
-  if (o.kind === 'shrine') { if (S.world.flags.blessDay === dayOf()) { X.toast?.('The Four have heard you today.'); return; } S.world.flags.blessDay = dayOf(); R.applyFx(p, ['fortHp', 20, 900]); R.applyFx(p, ['regen', 1, 120]); p.fx = p.fx.filter(q => q.id !== 'poison' && q.id !== 'weak'); V.heal(p.x, p.y, p.z); X.sfx?.('heal'); X.toast?.('Blessing of the Four: health fortified.', 'skill'); return; }
+  if (o.kind === 'waystone') { if (!S.world.ways[o.id]) { S.world.ways[o.id] = 1; V.burst(o.x, o.y + 2.4, o.z, [.5, .9, 1], 16, 3); X.sfx?.('cast'); X.toast?.('The waystone will know you now.', 'quest'); emit('way', o.id); return; } return X.waystone?.(o); }
+  if (o.kind === 'well') { if (X.heldWater?.(o)) return; p.st = R.maxSt(); X.sfx?.('drink'); X.toast?.('It is cold. It tastes of stone.'); return; }
+  if (o.kind === 'shrine') { if (S.world.flags.blessDay === dayOf()) { X.toast?.('The Four have already heard you today.'); return; } S.world.flags.blessDay = dayOf(); R.applyFx(p, ['fortHp', 20, 900]); R.applyFx(p, ['regen', 1, 120]); p.fx = p.fx.filter(q => q.id !== 'poison' && q.id !== 'weak'); V.heal(p.x, p.y, p.z); X.sfx?.('heal'); X.toast?.('Blessing of the Four: health fortified.', 'skill'); return; }
   if (o.kind === 'board') return X.board?.(o);
   if (o.kind === 'lamp') { const out = !S.world.lampsOut[o.id]; if (out) S.world.lampsOut[o.id] = 1; else delete S.world.lampsOut[o.id]; X.sfx?.(out ? 'poof' : 'fire'); if (!out) V.burst(o.x, o.y, o.z, [1, .85, .4], 8, 2); X.toast?.(out ? 'The lamp goes dark.' : 'Lit.', '', 'lamp'); emit('lamp', o.id, !out); return; }
-  if (o.kind === 'grave') { if (S.world.flags['dug_' + o.id]) { X.toast?.('Already disturbed.'); return; } if (!S.inv.some(e => ITEMS[e.id].tool === 'shovel')) { X.toast?.('You would need a shovel. And a reason.', 'warn'); return; }
+  if (o.kind === 'grave') { if (S.world.flags['dug_' + o.id]) { X.toast?.('Already disturbed.'); return; } if (!S.inv.some(e => ITEMS[e.id].tool === 'shovel')) { X.toast?.('You would need a shovel.', 'warn'); return; }
     S.world.flags['dug_' + o.id] = 1; p.act = { name: 'chop', t: 0, dur: .8, hitU: 2 }; V.dust(o.x, o.y, o.z, 8); commit('grave', 0); emit('dig', o.id); if (isNight() && Math.random() < .4) { const e = spawnMob('risen', o.x + 1, o.z + 1, {}); V.poof(e.x, e.y + 1, e.z, [.5, .6, .4]); bark(e, '...home...'); }
     return X.container?.({ kind: 'container', cid: 'grave_' + o.id, loot: 'grave', name: o.name, x: o.x, z: o.z }); }
-  if (o.kind === 'dig') { if (!S.inv.some(e => ITEMS[e.id].tool === 'shovel')) { X.toast?.('Soft, and turned not long ago. A shovel would settle it.', 'warn'); X.sfx?.('deny'); return; } S.world.flags['dug_' + o.id] = 1; p.act = { name: 'chop', t: 0, dur: .7, hitU: 2 }; V.dust(o.x, o.y, o.z, 7); X.sfx?.('land'); R.gain('athletics', 8); emit('unearth', o.id); return; }
+  if (o.kind === 'dig') { if (!S.inv.some(e => ITEMS[e.id].tool === 'shovel')) { X.toast?.('The earth is soft here. Somebody has dug it, not long ago. You would need a shovel.', 'warn'); X.sfx?.('deny'); return; } S.world.flags['dug_' + o.id] = 1; p.act = { name: 'chop', t: 0, dur: .7, hitU: 2 }; V.dust(o.x, o.y, o.z, 7); X.sfx?.('land'); R.gain('athletics', 8); emit('unearth', o.id); return; }
   if (o.kind === 'touch') { if (o.act) return o.act(o); X.toast?.(o.say || 'Nothing happens.'); X.sfx?.('ui'); emit('look', o.id); return; }
   if (o.kind === 'boat') return p.boat ? (c.boat.haul ? haulUp() : leaveBoat()) : boardBoat(o);
   if (o.kind === 'fishing') { if (G.fishing) return; const rod = R.itemCount('x_goodrod') > 0; G.fishing = { t: (3 + Math.random() * 5) * (rod ? .6 : 1), luck: (o.luck || 0) + (rod ? .04 : 0), big: o.big }; p.yaw = 0; p.act = { name: 'cast', t: 0, dur: .6, hitU: 2 }; X.toast?.('You cast a line and wait.'); return; }
-  if (o.kind === 'climb') { if (o.up && R.sk('acrobatics') < o.need && R.sk('athletics') < o.need + 15) { X.toast?.(`A third of the way up, you think better of it. (Acrobatics ${o.need})`, 'warn'); X.sfx?.('deny'); return; }
-    p.x = o.to.x; p.z = o.to.z; p.yaw = o.to.yaw; p.y = c.hgt(p.x, p.z); p.vx = p.vz = p.vy = 0; p.grounded = true; if (o.up) { R.gain('acrobatics', 12); X.toast?.('Hand over hand. Do not look down.'); } X.sfx?.('land'); return; }
+  if (o.kind === 'climb') { if (o.up && R.sk('acrobatics') < o.need && R.sk('athletics') < o.need + 15) { X.toast?.(`You get a third of the way up, and you cannot hold on. (Acrobatics ${o.need})`, 'warn'); X.sfx?.('deny'); return; }
+    p.x = o.to.x; p.z = o.to.z; p.yaw = o.to.yaw; p.y = c.hgt(p.x, p.z); p.vx = p.vz = p.vy = 0; p.grounded = true; if (o.up) { R.gain('acrobatics', 12); X.toast?.('You climb, hand over hand. Do not look down.'); } X.sfx?.('land'); return; }
   if (o.kind === 'sealed' && o.id === 'folly') { const b = G.ents.find(e => e.key === 'plumb' && !e.dead); if (b) return X.talk?.(b); }
-  if (o.kind === 'sealed') { X.toast?.(o.id === 'ossuary' ? 'Sealed by the third article of the Law, and by a lock nobody here could pick. Not yet.' : o.id.startsWith('pass') ? 'Shut and barred. Nobody is going this way for now.' : 'No way in. Not yet.'); emit('look', o.id); return; }
+  if (o.kind === 'sealed') { X.toast?.(o.id === 'ossuary' ? 'The third article of the Law has sealed it, and there is a lock as well, which nobody here could pick.' : o.id.startsWith('pass') ? 'It is shut, and barred. Nobody can go this way for now.' : 'There is no way in, yet.'); emit('look', o.id); return; }
 }
 
 // ---------- pots: they break, there is sometimes something in them, and they are back in two days ----------
@@ -441,11 +447,11 @@ X.smashPot = smashPot;
 let gliderMesh = null;
 function toggleGlide(p, quiet) {
   if (p.glide) { p.glide = false; X.sfx?.('ui'); return true; }
-  if (!G.cell.outdoor && !G.cell.far && !G.cell.makers) { if (!quiet) X.toast?.('Not in here. It wants sky.', 'warn'); return false; }
+  if (!G.cell.outdoor && !G.cell.far && !G.cell.makers) { if (!quiet) X.toast?.('You cannot do that indoors.', 'warn'); return false; }
   if (p.grounded || p.swim || p.ride || p.boat || p.dead) { if (!quiet) X.toast?.('Jump off something high, then jump again in the air.'); return false; }
-  if (p.st < 2) { if (!quiet) X.toast?.('Not enough breath left to hold it.', 'warn'); return false; }
+  if (p.st < 2) { if (!quiet) X.toast?.('You have not got the breath to hold on to it.', 'warn'); return false; }
   p.glide = true; p.glideD = 0; X.sfx?.('equip');
-  if (!S.world.flags.glideHint) { S.world.flags.glideHint = 1; X.toast?.('The sheet fills. Jump again to let go.'); }
+  if (!S.world.flags.glideHint) { S.world.flags.glideHint = 1; X.toast?.('The sheet fills with air. Jump again to let go.'); }
   return true;
 }
 X.glide = () => toggleGlide(G.player);
@@ -470,10 +476,10 @@ export const ridePaid = () => !!S.world.flags.freeRides || !!S.world.flags.ownTh
 // where he is: wherever he was left today, otherwise at the stable
 export function ponySync() { const s = PONY(), w = S.world.pony; if (!s) return; if (w && (w.day === dayOf() || S.world.flags.ownThursday)) { s.x = w.x; s.z = w.z; } else { s.x = s.hx; s.z = s.hz; } }
 function rideUp(e) {
-  if (e.mk === 'horse_wild') return X.tame?.(e); const p = G.player; if (e.ai?.tgt || e.ai?.alertT > 0 || e.kbT > 0) { X.toast?.('He is not having it. Something has spooked him.', 'warn'); X.sfx?.('deny'); return; }
+  if (e.mk === 'horse_wild') return X.tame?.(e); const p = G.player; if (e.ai?.tgt || e.ai?.alertT > 0 || e.kbT > 0) { X.toast?.('He will not have you on his back. Something has frightened him.', 'warn'); X.sfx?.('deny'); return; }
   if (p.swim || (!G.cell.outdoor && !G.cell.far && !G.cell.makers)) return; if (e.mk === 'pony' && !ridePaid() && ownerAlive('dapple')) commit('theft', 40);
   p.ride = e; e.ridden = true; p.sneak = false; p.x = e.x; p.z = e.z; p.yaw = e.yaw; p.vx = p.vz = 0; G.camBack = G.camDist; G.camDist = Math.max(G.camDist, 7); G.fishing = null; G.lockOn = null; X.sfx?.('land');
-  if (!S.world.flags.rideHint) { S.world.flags.rideHint = 1; X.toast?.(`${e.name} allows it. Horses stop at deep water, and for very little else.`); }
+  if (!S.world.flags.rideHint) { S.world.flags.rideHint = 1; X.toast?.(`${e.name} lets you get up. Horses will not go into deep water.`); }
 }
 export function getDown(quiet) {
   const p = G.player, e = p.ride; if (!e) return; p.ride = null; e.ridden = false; G.camDist = G.camBack || 5.6;
@@ -485,14 +491,14 @@ export function getDown(quiet) {
 X.getDown = getDown;
 // two notes, and he comes if he is yours for the day (and alive, and it is outdoors)
 X.whistle = () => {
-  const p = G.player, c = G.cell, s = PONY(); X.sfx?.('sing'); if (!s || p.ride) return true; if (!c.outdoor) { X.toast?.('Two notes. He does not do stairs.', 'warn'); return true; }
-  if (S.world.dead.thursday && dayOf() - S.world.dead.thursday < s.resp) { X.toast?.('Two notes. Nothing answers, and nothing will for a while.', 'warn'); return true; }
-  if (!ridePaid() && ownerAlive('dapple')) { X.toast?.('Two notes. Nothing. He knows who is paying.', 'warn'); return true; }
+  const p = G.player, c = G.cell, s = PONY(); X.sfx?.('sing'); if (!s || p.ride) return true; if (!c.outdoor) { X.toast?.('You whistle, two notes. He cannot come in here.', 'warn'); return true; }
+  if (S.world.dead.thursday && dayOf() - S.world.dead.thursday < s.resp) { X.toast?.('You whistle, two notes. Nothing comes. It will be some time before anything does.', 'warn'); return true; }
+  if (!ridePaid() && ownerAlive('dapple')) { X.toast?.('You whistle, two notes. Nothing comes. You have not paid Dapple for him today.', 'warn'); return true; }
   let e = s.ents?.find(q => !q.gone && !q.dead);
-  if (!e || dist(e, p) > 30) { const a = p.yaw + Math.PI + (Math.random() - .5), q = safeSpot(p.x + Math.sin(a) * 15, p.z + Math.cos(a) * 15); if (c.hgt(q.x, q.z) < (c.water ?? -99) + .3) { X.toast?.('Two notes. He has nowhere to stand.', 'warn'); return true; }
+  if (!e || dist(e, p) > 30) { const a = p.yaw + Math.PI + (Math.random() - .5), q = safeSpot(p.x + Math.sin(a) * 15, p.z + Math.cos(a) * 15); if (c.hgt(q.x, q.z) < (c.water ?? -99) + .3) { X.toast?.('You whistle, two notes. There is nowhere here for him to stand.', 'warn'); return true; }
     if (e) removeEnt(e); s.x = q.x; s.z = q.z; e = spawnMob('pony', q.x, q.z, { r: 1.5, spawn: s }); s.ents = [e]; s.left = 1; }
   e.home = { x: p.x, z: p.z, r: 2.5 }; e.ai.wx = p.x + Math.sin(p.yaw + 1.6) * 1.6; e.ai.wz = p.z + Math.cos(p.yaw + 1.6) * 1.6; e.ai.t = 14; e.ai.graze = false; S.world.pony = { x: +p.x.toFixed(1), z: +p.z.toFixed(1), day: dayOf() }; ponySync();
-  X.toast?.('Two notes. Somewhere behind you, a pony thinks it over, and comes.'); return true;
+  X.toast?.('You whistle, two notes. After a moment you can hear hooves behind you.'); return true;
 };
 let tPony = 0;
 function rideFrame(dt) {
@@ -510,7 +516,7 @@ export const thingNow = () => thing;
 export function riseThing(x, z) {
   const c = G.cells.vale; if (!c || G.cell !== c || thing) return false; const wl = c.water ?? 0, p = G.player, mesh = lakeThing(); mesh.position.set(x, wl - 5.3, z); mesh.rotation.y = Math.atan2(p.x - x, p.z - z); c.group.add(mesh);
   thing = { mesh, t: 0, x, z }; V.splash(x, wl, z, 18); X.sfx?.('splash'); G.shake = Math.max(G.shake || 0, .4);
-  if (!S.world.flags.sawThing) { S.world.flags.sawThing = 1; R.journal('Something lives in Dunmere. It came up to look at me. It has a lot of eye.'); } return true;
+  if (!S.world.flags.sawThing) { S.world.flags.sawThing = 1; R.journal('There is something in Dunmere. It came up to look at me. It has one eye, and it is as big as a door.'); } return true;
 }
 function thingFrame(dt) {
   const c = G.cells.vale; if (!c) return;
@@ -530,7 +536,7 @@ export const boatPaid = () => !!(S.world.flags.boatMine || S.world.flags.boatRen
 function boardBoat(o) {
   X.boatSwap?.(o); const p = G.player, c = G.cell; if (!o.boatKey && !boatPaid() && owned(o)) commit('theft', 30);
   const b = S.world.boat = S.world.boat || { ...c.boat.home }; b.on = true; p.boat = true; p.swim = false; p.vx = p.vz = 0; G.boatV = 0; G.camBack = G.camDist; G.camDist = Math.max(G.camDist, c.boat.cam || 7.4); G.fishing = null;
-  X.sfx?.('land'); if (!S.world.flags.boatHint) { S.world.flags.boatHint = 1; X.toast?.('You push off. She goes best with the wind behind her.'); }
+  X.sfx?.('land'); if (!S.world.flags.boatHint) { S.world.flags.boatHint = 1; X.toast?.('You push off. She goes best when the wind is behind her.'); }
 }
 function leaveBoat() {
   const p = G.player, c = G.cell, b = S.world.boat, q = boatLanding(c, b); p.boat = false; b.on = false; G.boatV = 0; G.camDist = G.camBack || 5.6; p.vx = p.vz = p.vy = 0;
@@ -554,16 +560,16 @@ function boatFrame(dt) {
   if (!p.boat) { B.ob.x = b.x; B.ob.z = b.z; B.turn = 0; }
   const out = clamp(angDiff(b.yaw + Math.PI, WIND.yaw), -1.35, 1.35); B.sail.rotation.y = damp(B.sail.rotation.y, out + (Math.abs(out) < .3 ? Math.sin(G.time * 14) * .06 : 0), 4, dt);
   B.landT = (B.landT || 0) - dt; if (B.landT <= 0) { B.landT = .3; B.land = p.boat ? !!boatLanding(c, b) : false;
-    if (p.boat && !thing && !thingDue && env.night > .6 && S.world.flags.thingDay !== dayOf() && Math.hypot(b.x - LAKE.x, b.z - LAKE.z) < 55 && Math.random() < .012) { S.world.flags.thingDay = dayOf(); const a = b.yaw + (Math.random() < .5 ? 1.1 : -1.1); thingDue = { t: .1, x: b.x + Math.sin(a) * 11, z: b.z + Math.cos(a) * 11, say: 'Something big turns over in the water, has a look at you, and goes back down.' }; }      // out on the lake at night, once a night
+    if (p.boat && !thing && !thingDue && env.night > .6 && S.world.flags.thingDay !== dayOf() && Math.hypot(b.x - LAKE.x, b.z - LAKE.z) < 55 && Math.random() < .012) { S.world.flags.thingDay = dayOf(); const a = b.yaw + (Math.random() < .5 ? 1.1 : -1.1); thingDue = { t: .1, x: b.x + Math.sin(a) * 11, z: b.z + Math.cos(a) * 11, say: 'Something big turns over in the water. It looks at you, and it goes down again.' }; }      // out on the lake at night, once a night
     B.haul = !!(p.boat && S.world.flags.chart && Math.hypot(b.x - SUNK.x, b.z - SUNK.z) < 6 && !(S.world.flags.hauled && !(S.world.cont.sunkchest || [1]).length)) || !!(p.boat && X.sunkNear?.(b.x, b.z)); }
 }
 
 // what the pearler's chart marks: with the boat sat still right over it, it can be hauled up
 export const SUNK = { x: -26, z: 320 };
 function haulUp() {
-  const p = G.player; if ((G.boatV || 0) > 1) { X.toast?.('Too fast. She has to sit still over it.', 'warn'); return; }
+  const p = G.player; if ((G.boatV || 0) > 1) { X.toast?.('That was too fast. The boat has to be quite still, just over it.', 'warn'); return; }
   { const b = S.world.boat; if (b && X.sunkNear?.(b.x, b.z)) { X.haulSunk?.(); return; } }      // the drowned bell, and whatever else is down there
-  if (!S.world.flags.hauled) { S.world.flags.hauled = 1; V.splash(p.x + 1, G.cell.water ?? 0, p.z, 14); X.sfx?.('splash'); R.gain('athletics', 20); R.journal('I hauled the pearler\'s strongbox up from the bed of Dunmere. He was right: it is the heavy one.'); X.toast?.('Hand over hand. It comes up green, and very heavy.', 'quest'); thingDue = { t: 1.4, x: p.x + Math.sin(p.yaw + 1.9) * 9, z: p.z + Math.cos(p.yaw + 1.9) * 9, say: 'Whatever was keeping it comes up to see who took it.' }; }
+  if (!S.world.flags.hauled) { S.world.flags.hauled = 1; V.splash(p.x + 1, G.cell.water ?? 0, p.z, 14); X.sfx?.('splash'); R.gain('athletics', 20); R.journal('I got the pearler\'s box up from the bed of Dunmere. He was right about it. It is very heavy.'); X.toast?.('You pull it up, hand over hand. It is green, and it is very heavy.', 'quest'); thingDue = { t: 1.4, x: p.x + Math.sin(p.yaw + 1.9) * 9, z: p.z + Math.cos(p.yaw + 1.9) * 9, say: 'Something comes up after it, to see who has taken it.' }; }
   X.container?.({ kind: 'container', cid: 'sunkchest', loot: 'chestGood', name: 'The Heavy One', x: SUNK.x, z: SUNK.z, items: [['a_mereboots', 1], ['gem_pearl', 4], ['gold', 180]] });
 }
 
@@ -581,7 +587,7 @@ export function reviveAtTemple(lost) {
   const p = G.player; S.gold = Math.max(0, S.gold - lost); p.dead = false; p.deadT = 0; p.act = null; p.glide = false; p.barrel = false; p.boat = false; if (S.world.boat) S.world.boat.on = false; if (p.ride) getDown(true); p.fx = []; G.combatT = 0; G.threat = false; G.lockOn = null;
   for (const e of G.ents) if (e.ai?.tgt === p) { e.ai.tgt = null; e.ai.alertT = 0; if (e.t !== 'npc') e.hostilePC = false; }
   S.clock += 12 * 60; S.stats.deaths = (S.stats.deaths || 0) + 1; p.hp = R.maxHp() * .5; p.mp = R.maxMp() * .5; p.st = R.maxSt(); const w = X.farWake?.(); if (w) enterCell(w.id, w.at); else { if (S.world.far?.cur) S.world.far.cur = null; } if (!w) enterCell(northRecovery() ? 'in_schapel' : BUILDINGS.temple ? 'in_temple' : 'vale');
-  X.toast?.(w ? w.toast : `You wake in the Temple. ${lost} coin to the Four.`); emit('revived'); R.save();
+  X.toast?.(w ? w.toast : `You wake up in the temple. ${lost} coin has gone to the Four.`); emit('revived'); R.save();
 }
 export function refreshPlants() { for (const ch of chunks) if (ch.built) for (const pl of ch.plants) if (pl.mesh) pl.mesh.visible = !X.picked(pl.id); }
 
@@ -617,7 +623,7 @@ function animEnt(e, dt) {
   if (m.kind === 'human') animate(m, dt, st); else { animateBeast(m, dt, st); const dz = e.dz = (e.dz || 0) + ((e.stun > 0 && !e.dead && !(e.frozenT > 0) ? Math.min(1, e.stun * 2) : 0) - (e.dz || 0)) * Math.min(1, dt * 9); if (dz > .002) { m.root.rotation.z = Math.sin(G.time * 5.3 + e.x) * .085 * dz; m.root.rotation.x = (.05 + Math.sin(G.time * 3.7 + e.z) * .05) * dz; } else if (m.root.rotation.z || m.root.rotation.x) m.root.rotation.z = m.root.rotation.x = 0; }      // a dazed beast sways on its feet
   m.root.position.set(e.x, e.y + (e.fly ? 2.4 : 0), e.z); m.root.rotation.y = e.yaw; if (e.act || e.trl) { trail(e, dt); e.trl = !!e.act || X.trailTest.live.has(e); }
   if (e.flashT > 0) { e.flashT -= dt; flash(m, e.flashT > 0 ? .5 : 0); } e.hurt = Math.max(0, e.hurt - dt * 3.5);
-  const gy = e === p && (p.swim || p.boat) ? -50 : G.cell.hgt(e.x, e.z); e.shadow.position.set(e.x, gy + .06, e.z); const s = (e.r || .4) * 3.1 * (e.dead ? 1.4 : 1); e.shadow.scale.set(s, 1, s);
+  const gy = e === p && (p.swim || p.boat) ? -50 : G.cell.hgt(e.x, e.z); e.shadow.position.set(e.x, gy + .06, e.z); lean(e); const s = (e.r || .4) * 3.1 * (e.dead ? 1.4 : 1); e.shadow.scale.set(s, 1, s);
 }
 function updateCamera(dt) {
   const p = G.player, I = G.input, c = G.cell, cam = G.cam; const ls = [.6, 1, 1.5][S.opts?.look ?? 1]; G.camYaw -= I.camDX * .0055 * ls; G.lookT = (G.lookT || 0) + Math.abs(I.camDX) * .0055 * ls; G.camPitch = clamp(G.camPitch + I.camDY * .0042 * ls * (S.opts?.invY ? -1 : 1), X.fpPitch?.() ? -1.35 : c.dungeon ? .3 : -.3, X.fpPitch?.() ? 1.35 : 1.3); I.camDX = I.camDY = 0; G.camDist = clamp(G.camDist * (1 + I.zoom * .12), 2.2, c.outdoor ? 12 : 15); I.zoom = 0;

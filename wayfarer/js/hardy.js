@@ -12,7 +12,7 @@ X.needK = k => { if (!S.hardy) return 1; const n = N();
   if (k === 'mpr') return 1 - Math.max(0, n.rest - 40) / 90;
   if (k === 'hpr') return n.cold > 60 ? 0 : 1; return 1; };
 const WORDS = { food: [[50, 'Hungry'], [80, 'Starving']], rest: [[50, 'Tired'], [80, 'Exhausted']], cold: [[50, 'Cold'], [80, 'Freezing']] };
-const SAY = { food: ['Your stomach mentions it has been a while.', 'You are starving. Eat something.'], rest: ['You could do with a sleep.', 'You are dead on your feet. Find a bed.'], cold: ['You are cold. A fire would help, or a roof.', 'You are freezing. Get to a fire.'] };
+const SAY = { food: ['You are getting hungry.', 'You are starving. Eat something.'], rest: ['You are getting tired.', 'You can hardly keep your eyes open. You must find a bed.'], cold: ['You are cold. A fire would help, or a roof.', 'You are freezing. Get to a fire.'] };
 const lvl = (k, v) => v >= 80 ? 2 : v >= 50 ? 1 : 0;
 X.needChips = () => { if (!S.hardy) return ''; const n = N(); let h = ''; for (const k in WORDS) { const l = lvl(k, n[k]); if (l) h += `<span class="bad">${WORDS[k][l - 1][1]}</span>`; } return h; };
 X.ate = d => { if (!S.hardy) return; const n = N(); n.food = Math.max(0, n.food - Math.min(45, 10 + (d.val || 2) * 2)); };

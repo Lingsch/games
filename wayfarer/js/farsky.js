@@ -37,20 +37,20 @@ const WX = {
 };
 // what each kind is called when you walk into it, and what is said
 const SAY = {
-  rain: ['It is raining here as well. The rain travels.', 'Rain. The locals have a word for it, and the word is rain.', 'It is raining. Nobody here looks surprised.'],
-  squall: ['A squall is in. Hold on to your hat, and failing that, to something heavier.', 'The wind has brought the sea with it.', 'Sideways rain. The coast does it on purpose.'],
-  bigrain: ['Rain, in drops the size of plums. Everything is bigger here, including the weather.', 'It is raining. Each drop can be heard coming.'],
-  acid: ['The rain is yellow. Best not to drink it. Best not to wear anything you like.', 'It is raining something. The puddles are fizzing.'],
-  snow: ['It is snowing. It has been snowing. It intends to go on.', 'Snow, coming down at no great speed, with all the time in the world.', 'More snow. They are not short of it.'],
-  ash: ['Ash is falling. It is warm, which is the worrying part.', 'Grey flakes from a grey sky. Do not catch one on your tongue.', 'It is snowing ash. Someone upwind has had a bad day.'],
-  sand: ['A sandstorm is up. Shut your mouth and squint.', 'The desert is on the move again, mostly into your boots.', 'Sand in the air. You can see about as far as you can throw a camel.'],
-  bone: ['The wind is full of pale dust. It is best not to ask what it used to be.', 'Bone dust is blowing. Breathe through your sleeve and think of something else.'],
-  mist: ['A mist is down. The far side of the road is a rumour.', 'Mist. The country has gone in for the day.', 'It is misty. Things in it are closer than they look, and so are you.'],
-  spore: ['Spores are drifting. The trees are having a busy day.', 'The air is full of green dust. Try not to breathe in anything ambitious.'],
-  pollen: ['The pollen is up. The whole country is gold and everyone is sneezing.', 'Pollen, thick as weather. The bees are delighted.'],
-  petal: ['Petals are falling. Nobody can say from what.', 'It is raining petals, which is the sort of thing that happens here.'],
-  ember: ['Embers are going up. The ground is making its feelings known.', 'Sparks on the wind. Keep your hair out of it.'],
-  steamv: ['The vents are blowing. Everything is warm, damp, and hard to see.', 'Steam is up from the ground. It smells of old kettles.']
+  rain: ['It has started to rain. It sounds just as it does at home.', 'It is raining. People have begun to walk a little faster.', 'It is raining. Nobody here seems to mind it.'],
+  squall: ['A squall is coming in. Hold on to something.', 'The wind has brought the sea in with it. You can taste the salt.', 'The rain is coming in sideways, off the water.'],
+  bigrain: ['It is raining, in drops as big as plums.', 'It has started to rain. You can hear each drop come down through the leaves.'],
+  acid: ['The rain is yellow. It would be better not to let it get into your mouth.', 'Something is falling that is not quite rain. The puddles are hissing.'],
+  snow: ['It is snowing. It looks as if it had been snowing for a long time.', 'Snow is coming down, very slowly. There is not a sound anywhere.', 'It has begun to snow again.'],
+  ash: ['Ash is falling, and it is still warm.', 'Grey flakes are coming down, out of a grey sky. It is not snow.', 'It is raining ash. Somewhere, up the wind, something is burning.'],
+  sand: ['There is a sandstorm. Shut your mouth, and keep your eyes nearly closed.', 'The wind has got up, and the ground is moving.', 'There is sand in the air. You can see for about thirty paces.'],
+  bone: ['The wind is full of pale dust. It is very fine, and it gets into everything.', 'There is bone dust on the wind. Breathe through your sleeve.'],
+  mist: ['A mist has come down. You can hardly see the other side of the road.', 'The mist has come in, and everything has gone quiet.', 'It is misty. Things are nearer than they look.'],
+  spore: ['There are spores in the air, drifting between the trees.', 'The air is full of green dust. Try not to breathe it in too deeply.'],
+  pollen: ['The pollen is up. The whole country has turned gold.', 'There is so much pollen in the air that you can hear the bees.'],
+  petal: ['There are petals falling. You cannot see where they come from.', 'Petals are coming down, thousands of them, and there is no wind.'],
+  ember: ['There are embers going up, out of the ground.', 'There are sparks on the wind. Mind your hair.'],
+  steamv: ['Steam is coming out of the ground. It is warm, and it is hard to see.', 'There is steam rising all round you. It smells like an old kettle.']
 };
 // ---------- the zones ----------
 // w: weather kinds with a weight each; ch: share of days with weather; g: how thick the tufts grow (0 none, 1 meadow);
@@ -159,7 +159,7 @@ function light(c, dt) {
   }; }
 
 // the reader's line for a land: what the sky does there
-X.farSkyLine = L => { const z = Z[L?.zone]; if (!z || !z.w.length) return L?.zone === 'under' ? 'No weather. There is a roof.' : ''; const names = { rain: 'rain', squall: 'squalls', bigrain: 'heavy rain', acid: 'yellow rain', snow: 'snow', ash: 'ashfall', sand: 'sandstorms', bone: 'bone dust', mist: 'mist', spore: 'spores', pollen: 'pollen', petal: 'petals', ember: 'embers', steamv: 'steam' };
+X.farSkyLine = L => { const z = Z[L?.zone]; if (!z || !z.w.length) return L?.zone === 'under' ? 'There is a roof over you.' : ''; const names = { rain: 'rain', squall: 'squalls', bigrain: 'heavy rain', acid: 'yellow rain', snow: 'snow', ash: 'ashfall', sand: 'sandstorms', bone: 'bone dust', mist: 'mist', spore: 'spores', pollen: 'pollen', petal: 'petals', ember: 'embers', steamv: 'steam' };
   const often = z.ch > .55 ? 'most days' : z.ch > .38 ? 'about every other day' : z.ch > .27 ? 'one day in three' : 'now and then'; const w = weatherAt(L);
   return 'Weather: ' + z.w.map(q => names[q[0]]).join(', ') + ', ' + often + '.' + (w.kind && w.amt > .1 ? ' Today: ' + names[w.kind] + '.' : w.kind ? ' Today: ' + names[w.kind] + ', between ' + Math.floor(w.from) + ' and ' + Math.ceil(w.to) % 24 + ' o\'clock.' : ' Today: clear.'); };
 X.farWeather = () => ({ kind: st.kind, amt: st.amt });

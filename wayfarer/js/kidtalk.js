@@ -1,0 +1,130 @@
+// Wayfarer: how the children talk (Build 17.3). There are six of them, and until now a child who was asked a plain
+// question answered out of the same tables as everybody else. Nell is eight, and she said that she counted from the
+// year of the fire. So a child has an outlook of its own, `child`, and its own words for everything that the tables
+// ask of a person: who they are, how they are, what they like, what they are afraid of, the gods, the war, the news.
+// OWN is what one particular child says; the rest is any child. What has happened to each of them is in lives2.js.
+import { NPCS } from './people.js';
+export const isChild = n => !!n && (n.look?.h || 1) < .75 && !n.look?.old;
+const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+const ANY = {
+  self: ['I am the fastest one in our street. I can whistle as well. I am not supposed to do it indoors.', 'I am nearly as tall as the door handle on the other side. I do not know why it is higher up on that side.'],
+  live: ['Just over there. You can see it from here, if you stand on something.'],
+  does: ['I am not doing anything. ...I was going to see if there were any frogs.', 'I do the eggs, and I do the bucket. After that I can go out.'],
+  age: ['I do not know exactly. I am bigger than I was.'],
+  family: ['I have got my mam. She says that she has got me.'],
+  gods: ['There are four of them. I can say all of the names. I said them to Sister Maren, and she gave me an apple.'],
+  death: ['My mam told me that it is like going to sleep. Then some of them got up again. So I do not think that she knows.'],
+  fate: ['I am not allowed to choose yet. I can choose which sock goes on first.'],
+  rule: ['The Warden does. If she says that you have to go in, then you have to go in. Even the grown-ups do it.'],
+  money: ['I have got three coppers. I keep them in my shoe. It hurts a bit, but then I know that they are there.'],
+  love: ['I love my mam. She says that you do not have to say it to anybody else, unless you want to.'],
+  strangers: ['I am not supposed to talk to you. I am only doing it because there are people here who can see us.'],
+  war: ['We used to play it. Nobody wants to be the dead ones any more, so we have stopped.'],
+  home: ['It is where we live. There is a good tree, and there is a bad dog, and I know all of the ways through.'],
+  future: ['I am going to be bigger. After that I do not know. People always ask me what I am going to be, and I say something different each time, and they always say that it is very nice.'],
+  happy: ['Yes. I was crying this morning, but that was about something else.'],
+  how: ['I am all right. I have lost a tooth. Do you want to see where it was?', 'I am hungry. I had my dinner, and it did not make any difference.', 'Very well, thank you. We have to say that. I am a bit cold, really.'],
+  again: ['You asked me that already. I told you.'],
+  food: ['Buns, with the sugar on the top. You have to eat round the edge, and leave the middle until the end.'],
+  drink: ['Milk, when it is still warm. If you drink it fast you get a white bit, here, and you can see it if you look down.'],
+  hobby: ['I play at stones. I have got four, and you need five, so I use a button.'],
+  weather: ['I do not mind what it does. I only mind it if I have to come in.', 'If it rains, then there is a puddle by the well that is up to here on me.'],
+  want: ['I would like to be allowed to stay up until it is all finished. I can always hear them talking, and I never know what about.', 'I want a dog. I have asked. I am going to ask again on my birthday.', 'I would like it if everybody was in the house at the same time.'],
+  fear: ['There is a coat on the back of the door. I know that it is a coat. I know it all the time that I am looking at it.', 'I do not like it when they stop talking because I have come in.', 'I am not scared of anything. ...I do not like the bit between the lamp and the bed.'],
+  news: ['Somebody fell in the trough. I was not there. I have been told about it four times, and it gets better.', 'There is a cat, behind the stable, and she has had five. We are not supposed to pick them up.', 'They will not tell me. They say, "Nothing for you to worry about." So I am worrying about it.'],
+  you: ['You are quite nice. You bend down when you talk. Most people talk to me from up there.', 'I have not decided. Have you got a horse?'],
+  youBad: ['I am not going to stand near you. My mam said that you did something.'],
+  youWant: ['I saw your face on a paper. It was not a very good one. They had done your nose wrong.'],
+  folk: ['is all right. You can go there if you have cut your knee.', 'lets me help. I am not really helping. I know that I am not.', 'gave me a pear once, and did not tell anybody.', 'shouts, but it is only a loud voice. It is not cross.', 'was crying, once. I saw it. I did not say anything.', 'knows the names of all of the birds.'],
+  place: ['There is a wall that you can walk on, all the way along, if nobody is looking. There is one bit where you have to jump.', 'If you put your ear on the well, then you can hear it. I do not know what it is that you can hear.'],
+  can: ['Yes. You can ask me. I know quite a lot.', 'What about? I have got to be home before the lamp is lit.', 'All right. You can sit there, if you want. That is where I sit, but I do not mind.'],
+  about: ['Me? I have not done very much yet. What do you want to know?', 'You want to know about me? Nobody asks me that. They ask me if I have washed.'],
+  mam: ['I am going to tell my mam what you said.', 'You are not allowed to say that to me. I am going to tell.'],
+  coin: ['I have not got any money. I have got a marble. ...You can have it, if you want it as much as that.'],
+  lie: ['I was not lying. I was only telling it the way that I tell it.'],
+  sorry: ['It is all right. I was not really crying.', 'You do not have to say sorry. It was not you.'],
+  deflect: ['I do not know what that is. Is it a grown-up thing? You could ask my mam.', 'I did not understand that. If you say it again, and you say it slower, then I will try.', 'I do not know. I know where everybody is, though. You can ask me that.'],
+  miss: ['I do not know what you mean.', 'I do not know about that.'],
+  missTail: ['You can ask me where somebody is. I am good at that.'],
+  come: ['I am not allowed to go past the gate. I could come as far as the gate.', 'My mam would want to know where I was.'],
+  why: ['Because my mam said so. That is generally why.'],
+  not: ['No. I do not think that I have had that one.'],
+  all: ['That is all of it. I have not got any more yet.'],
+  refuse: ['I am not telling you. I do not know you.', 'I am not supposed to say that to people whom we do not know.'],
+  tail: ['There is another bit, but I am not telling you that.', 'I might tell you the rest, if you come back.'],
+  // being given something
+  gglad: ['Is it for me? All of it? ...I am going to have half of it now, and then I am going to look at the other half.', 'You remembered! I did tell you. People only remember what I say when it was something bad.', 'Can I go and show it to my mam? I will come straight back.'],
+  gguessed: ['How did you know that? I did not tell you.'],
+  gkind: ['Thank you. We have to say thank you first, and then we can look at it. ...What is it?', 'I have never had one of these. I am going to keep it under my bed.'],
+  gtoday: ['You gave me one already. My mam says that I am not to take two.'],
+  gcold: ['I am not allowed to take anything from you.'],
+  gwhat: ['What is it? You have got to show me first.'],
+  town: ['I was not born yet. My mam has told me about it, but she stops when she gets to the end.'],
+  gossip: ['I know about that one. I was under the table.', 'I am not supposed to know this.'],
+  tellYou: ['Is that true? I am going to tell it to somebody.', 'I am going to remember that. I have not got anything as good as that.', 'My mam says that you should never tell people that sort of thing. I am glad that you did.'],
+};
+const OWN = {
+  pip: {
+    come: ['Yes! ...No. I have got to be in before the lamp is lit. When I am ten I am going to ask you again.'],
+    self: ['I am practising to be a hero. I have got a helmet, but I am not allowed it when there is soup.'], live: ['It is the one with the green shutters. My dad is mending the step, so you have to jump.'], does: ['I practise. I do two hundred swings before I have my breakfast. I am up to sixty.'],
+    age: ['I am nine and three-quarters. It will be ten in the spring. You can put ten, if you are writing it down.'], family: ['I have got my mam and my dad. My dad made the sword. He did not say anything when I lost it. He just went and got another bit of wood.'],
+    future: ['I am going to be a hero. I am going to go up the road, and I am going to come back again. My mam says that I have to do both of them.'], want: ['I want a real sword. My dad says, when I can lift one. I have been going to Hetta\'s, and lifting things.'],
+    fear: ['Heroes are not scared. ...I do not like the yew tree. I go the long way round, and I say that I like the long way.'], hobby: ['I have got a book about knights. The end of it has come off. I have read it to where it stops nine times.'],
+    you: ['Are you a real one? You do not look like the ones in the book. You look tired. ...I think that you are a real one.'], how: ['I have got a blister. Look at it. That is from practising. You are not supposed to burst them.', 'I am very well. I did sixty-one today.'],
+  },
+  nell: {
+    come: ['I could find out everything about everybody for you. ...No. My mam has only got me.'],
+    self: ['I notice things. If you sit very still then people forget that you are there, and they go on talking.'], live: ['With my mam, behind the vats. You can tell which one it is. The step is blue.'], does: ['I am watching that window. I cannot tell you why. You are standing in the way.'],
+    age: ['I am eight. Tuck is seven. He tells people that he is eight as well, so if he says that to you then he is lying.'], family: ['There is only me and my mam. She says that it is enough. I think that it is, too.'],
+    news: ['Mister Mott went to the bank at night, with a lamp, and he had his slippers on.', 'Bryn is not at home. He says that he is, but there is no smoke.', 'The Warden talks to herself in the yard, when she thinks that there is nobody there. She says it all twice, and the second time it is nicer.'],
+    you: ['You came in by the south gate. You have been to the inn, and you did not stay very long. You have got a hole in your left boot. ...I think that you are all right.'], want: ['I would like somebody to have a secret that was a nice one. They hardly ever are.'],
+    fear: ['I do not like it when I know something, and then it happens.'], hobby: ['I write things down. I have got a book. It is private, and it has got a string on it, and I know how I tied it.'], gossip: ['I know about that one. I am not telling you all of it.', 'Everybody knows this. I knew it first.'],
+    how: ['I am very well, thank you. You have got something on your chin.', 'I am busy. A great deal happens at this time of day, and people do not look up.'],
+  },
+  tuck: {
+    come: ['I am on duty. I would have come.'],
+    self: ['I am a lieutenant. I am under Pip. There is nobody else yet.'], live: ['By the well. That is why I guard it. I would not like to guard one that was a long way off.'], does: ['I am on duty. I am allowed to talk, but I have to keep looking over there.'],
+    age: ['I am eight. ...I am nearly eight. I am seven.'], family: ['I have got a brother, and he is a soldier. He is coming back when it is finished. He is quite tall.'], want: ['I want a good stick. I have had eleven. I would like one that does not break when you hit something, and also when you do not.'],
+    fear: ['My mam reads the list, on the wall by the Watch-house. She reads it with her finger. I do not like it until she gets to the bottom.'], war: ['My brother is in it. He sent a letter, and it was mostly about the food.'], hobby: ['I look for sticks. If you find a very good one you have to leave it there for a day, in case it is somebody\'s.'],
+    you: ['You can pass. I have to say that to people. ...I would have said it anyway.'], how: ['I am cold. You are not supposed to say so, on duty.', 'All right. Nothing has happened to the well.'],
+  },
+  brin: {
+    gtoday: ['You gave me one already. I had to give half of it to everybody.'],
+    come: ['My uncle counts us, at night. He would get to me, and there would be a space.'],
+    self: ['I tell the stories. The others are better at running than I am, and I am better at saying what happened.'], live: ['This is only the camp. We live on the other side of the pass. I tell the little ones what it looks like, so that they do not forget it.'], does: ['I am working one out. I have got the beginning, and I have got a bit with a bear in it.'],
+    age: ['I am eleven. My grandmother was telling them to the whole camp when she was twelve, so I have got a year.'], family: ['My uncle looks after me. My grandmother used to do it. She is with the antlers now.'],
+    place: ['There is a stone at the edge of the camp, with a hollow in it. Everybody puts a hand there when they go past. Nobody ever told us to.', 'You can hear the lamps, at night. They make a small noise. I had never heard a lamp before we came here.'],
+    gods: ['Ours are asleep, under the wood. You are not supposed to wake them up. I have walked on my toes there ever since I was told.'], rule: ['Brakka does, until the pass is open. She practises it. She thinks that we are asleep.'], money: ['We do not use it very much. I have got a tooth that a boar lost. I would not change that for your whole purse.'],
+    home: ['This is not home. It has got the wrong hills. We say good night to the pass, when we go to bed, because it is on the other side of that.'], strangers: ['You are all right. You stopped, and you let me get to the end. Most people have to go and see to something.'],
+    death: ['You go in with the beasts. Somebody has to say what you were good at. I have been thinking about what they would say for me.'], want: ['I would like there to be somebody who knows more of them than I do. Then I could ask how they finish.'], fear: ['I am afraid of getting one wrong, and nobody noticing. Then it would be wrong for ever.'],
+    hobby: ['I write them down, on the backs of things. My uncle says that it is cheating. If I did not do it then there would only be me.'], news: ['Old Tusk has started to put stones on the path, where the ground is soft. He says that it is for the deer.', 'One of the dogs had a dream, and it woke everybody up. We do not know what it was about.'],
+    how: ['I am well. I have been talking since it got light, and my throat hurts.', 'I am trying to remember something. It is all right. You did not make me lose it.'], food: ['Honey cake, when somebody has got some. We break it, and the smallest one chooses first. It has not been me for years.'], town: ['We were not here then. We were on the other side of the pass. I have only got it from the town children, and they tell it badly.'],
+  },
+  harrybell: {
+    gglad: ['Is that for us? To have? I’ll just go and show Mum.'], gguessed: ['Who told you that?'], gkind: ['Ta. I’ll find something it goes with.'], gtoday: ['You’ve already given us something. Mum’ll think I’ve been asking.'], gcold: ['We’re all right, thank you.'], gwhat: ['What is it? Has it got a screw in?'],
+    come: ['I can’t leave Mum with the wheel. She can’t do the hills by herself.'],
+    self: ['I do the screws. I’ve got my own screwdriver, only you can’t borrow it.'], live: ['We’ve got a room at the Cat till the wheel’s mended. After that we’re going round by Hollin.'], does: ['I mind the wheel while Mum talks to people. She says the talking’s half of it.', 'I’m keeping an eye on those apples.'],
+    age: ['I’m ten. I look about eight. Mum says I’m saving it up.'], family: ['There’s me and Mum. We take it in turns to have the heavy end.'], food: ['Apples. If you shut your eyes and give me one I can tell you which tree.'], drink: ['Milk, if it’s hot. They do it here with honey in.'], hobby: ['I look for things on the road. You’d be surprised what falls off. I’ve got nine buttons and a hinge.'],
+    want: ['I’d like it if we went somewhere where it was downhill both ways.'], fear: ['I don’t like it when somebody says they’ll pay us on Friday.'], you: ['You’re all right. You’ve got a good edge on that. Did you do it yourself?'], how: ['I’m all right. I’ve got a cut on this one, look. It doesn’t hurt unless you look at it.', 'I’m starving. I had two dinners.'],
+    home: ['It’s a good town for scissors. There’s a lot of curtains.'], happy: ['I am today. We’ve sold a pair of shears.'], money: ['I’ve got some put by. I’m not saying where.'], future: ['I’m going to have the wheel. I’m going to paint Bell and Son on it, only I don’t know what you put if the son’s the one who’s got it.'], strangers: ['Mum says everybody’s a stranger till you’ve done their scissors.'],
+    can: ['You can if you like. I’ve got to keep looking over there while we do it, though.'], about: ['About me? I’m ten. I can take a pair of shears apart and get it back together, and there’s nothing left over.'], refuse: ['Mum says I’m not to tell people our business.'], town: ['We weren’t here. We’d have been over by the coast.'], deflect: ['I don’t know about that. You could ask Mum. She’ll be able to tell you while she’s doing your scissors.'], miss: ['I didn’t get that.'], missTail: ['Is it about your scissors?'],
+    news: ['There’s a man at the Cat who’s got a dog that can shut a door.', 'Vi’s got apples under the stairs, only you’re not to say.'],
+  },
+  wat: {
+    gglad: ['Could you put it on the step? I cannot let go of this. I am going to have it when he comes.'], gguessed: ['How did you know?'], gkind: ['I have not got a hand free. ...You can put it on the step. Mister Haskett will like it.'], gtoday: ['There is one on the step already.'], gwhat: ['Is it from Mister Haskett?'],
+    come: ['I cannot. He said that I was to wait here.'],
+    self: ['I am the apprentice. I am going to have the mill, one day. Mister Haskett said so.'], live: ['At the top of the lane. You can see it from the wheel, if my mam has put the light on. I cannot see it at the moment.'], does: ['I am holding the gate. It is important. I must not let go of it until he comes.'],
+    age: ['I am eleven. I was eleven in the spring.'], family: ['I have got my mam. She will be wondering where I am. She does not go to bed until I am in.'], want: ['I would like to sit down. It would only be for a minute.'], fear: ['It is so dark, down here. I am not crying. It is only wet.'],
+    gods: ['I said all four of them, in the dark. I think that I got them in the right order.'], death: ['I do not want to talk about that. Is it nearly morning?'], war: ['Is there a war? Nobody told me. I have been down here.'], rule: ['Mister Haskett does. He is not as cross as he sounds.'],
+    home: ['It is a good mill. When the wheel is going you can feel it in your feet, and you do not notice it until it stops.'], future: ['I am going to have the mill. I am going to paint the door.'], happy: ['I will be, when he comes.'], money: ['I get a copper on Fridays. He forgot, this week.'], strangers: ['You have got a light. I am so glad that somebody has got a light.'],
+    how: ['I am cold. I am all right. Is he coming?', 'My hands have gone to sleep. The rest of me is quite well, thank you.'], food: ['The ends of the loaves. Mister Haskett cuts them off for me, when they are still hot.'], drink: ['I do not want any water, thank you.'], hobby: ['I skim stones, on the race. I did a seven. There was nobody there.'], weather: ['It has been raining for days and days. That is why I have to hold it.'],
+    news: ['I do not know any. Nobody has been down. What day is it?'], you: ['You came all the way down here. Did he send you?'], place: ['There are nineteen steps. I have counted them. I could not find them, in the dark, and I had counted them.'], town: ['It is coming up very fast. You had better go back, while you can see the steps.'],
+    folk: ['is up at the top, with the others. I hope so.'], again: ['I said. I have to hold it.'], deflect: ['I do not know. I have got to hold this. You could ask Mister Haskett.'], miss: ['I cannot hear you very well. It is the water.'], missTail: ['Is he coming? Did he say how long?'], why: ['Because he told me to wait.'],
+  },
+};
+// the same child gives the same answer to the same question, and goes round the others when it is asked again
+export function kid(key, what, n = 0) { const a = OWN[key]?.[what] || ANY[what] || ANY.deflect; return a[(hash(key + what) + (n | 0)) % a.length]; }
+export const kids = (key, what) => OWN[key]?.[what] || ANY[what] || [];
+// what they like best, with the thing to bring them: these are the ids that gifts.js knows
+export const KIDFAV = { food: k => [kid(k, 'food'), { wat: 'f_bread', harrybell: 'f_apple', brin: 'f_honeycake' }[k] || 'f_bun'], drink: k => [kid(k, 'drink'), k === 'wat' ? 'd_tea' : 'd_milk'], hobby: k => [kid(k, 'hobby'), { pip: 'g_tales', nell: 'g_ink', tuck: 'g_wood', brin: 'g_ink' }[k] || 'g_stones'] };
+export const childKeys = () => Object.keys(NPCS).filter(k => isChild(NPCS[k]));

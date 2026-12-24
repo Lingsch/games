@@ -41,11 +41,11 @@ function burst(r) {
   X.sfx?.('bang'); S.stats.fireworks = (S.stats.fireworks || 0) + 1;
 }
 X.squib = () => {
-  const c = G.cell, p = G.player; if (!c?.outdoor) { X.toast?.('Not indoors. Marta has views about the ceiling.', 'warn'); return false; }
+  const c = G.cell, p = G.player; if (!c?.outdoor) { X.toast?.('You cannot do that indoors.', 'warn'); return false; }
   if ((X.wetNow?.() || 0) > .4) { X.toast?.('The touch-paper is wet through.', 'warn'); return false; }
   R.removeItem('x_squibs', 1); const fx = Math.sin(p.yaw), fz = Math.cos(p.yaw);
   launch(p.x + fx * 1.5, p.y + 1, p.z + fz * 1.5, 16, null, { vx: fx * 14, vz: fz * 14, type: pick(['peony', 'peony', 'ring', 'willow']) });
-  if (hourOf() > 7 && hourOf() < 19) X.toast?.('It goes up, and bangs, and is not much to look at in daylight.'); return true;
+  if (hourOf() > 7 && hourOf() < 19) X.toast?.('It goes up, and there is a bang. You can hardly see it in the daylight.'); return true;
 };
 function tick(dt) {
   for (let i = rockets.length - 1; i >= 0; i--) { const r = rockets[i]; if (r.cell !== G.cell) { rockets.splice(i, 1); continue; }      // gone in doors: it goes off without you
@@ -56,7 +56,7 @@ function tick(dt) {
     if (G.cell?.outdoor && (h > 19.5 || h < 5.5)) { const k = flash * flash * fk; U.uShade.value.r += fcol[0] * k * .3; U.uShade.value.g += fcol[1] * k * .3; U.uShade.value.b += fcol[2] * k * .3; U.uSunCol.value.r += fcol[0] * k * .2; U.uSunCol.value.g += fcol[1] * k * .2; U.uSunCol.value.b += fcol[2] * k * .2; } }
   const c = G.cell, p = G.player; if (!c || c.id !== 'vale' || !p || !S.world) return;
   const h = hourOf(); if (dayOf() % 7 !== 0 || h < 21 || h >= 21.5 || (X.wetNow?.() || 0) > .4 || Math.hypot(p.x, p.z) > 320) return;
-  if (S.world.flags.showSeen !== dayOf()) { S.world.flags.showSeen = dayOf(); X.toast?.('Fireworks over Halwick. Saltmarrow powder, and Old Hobb with his fingers crossed.'); }
+  if (S.world.flags.showSeen !== dayOf()) { S.world.flags.showSeen = dayOf(); X.toast?.('There are fireworks over Halwick. Old Hobb is letting them off. He has sent all of the children back to the other side of the well.'); }
   const fin = h >= 21.43;      // the last few minutes: everything that is left
   tShow -= dt; if (tShow <= 0) { tShow = fin ? rnd(.25, .6) : rnd(.8, 1.9); const x = SITE.x + rnd(-7, 7), z = SITE.z + rnd(-7, 7);
     launch(x, c.hgt(x, z) + .5, z, fin ? rnd(40, 52) : rnd(32, 46), null, { type: fin ? 'peony' : pick(['peony', 'peony', 'willow', 'ring']) }); }

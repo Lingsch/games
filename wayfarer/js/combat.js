@@ -11,6 +11,7 @@ import { SPELLART } from './clips.js';
 import { M } from './toon.js';
 import { env, cutGrass } from './world.js';
 import * as Gm from './game.js';
+import { isChild, kid } from './kidtalk.js';
 
 const P = () => G.player;
 const fxHas = (e, id) => e.fx.some(f => f.id === id);
@@ -47,11 +48,15 @@ export function perceives(e, t) { if (S.cheat?.ghost && t === P() && !(e.ai?.tgt
 
 // ---------- harm ----------
 // o: { el, melee, ranged, magic, silver, pierce, power, fx, kb, sneak, dot }
+// Nothing can hurt a child (17.3): they are out of the way before it lands, and they go and tell somebody. Little Wat
+// is dead already, and one end of his story is a blow, so he is not counted.
+function spared(e) { e.alarm = 14; e.ai.tgt = null; if ((e.tellCd || 0) > G.time) return; e.tellCd = G.time + 15; Gm.bark(e, kid(e.key, 'mam')); Gm.commit('assault', 0, e); }
 export function damage(src, tgt, amt, o = {}) {
+  if (tgt.t === 'npc' && isChild(tgt.npc) && !tgt.npc.look.kind) { if (src === P() && !o.dot && amt > 0) spared(tgt); return 0; }
   if (tgt.dead || amt <= 0 && !o.fx) return 0; const ch = S.cheat; if (ch) { if (tgt === P() && ch.god) return 0; if (src === P() && ch.oneHit && tgt !== P()) { amt = Math.max(amt, (tgt.hp + 50) * 5); o = { ...o, magic: true }; } }      // the testing menu
   const p = P(), el = o.el || 'phys', d = tgt.def || {};
   if (tgt !== p) {
-    if (d.ghostly && el === 'phys' && !o.silver && !o.magic) { if (src === p) X.toast?.('It passes straight through. Silver, or magic.', 'warn', 'ghost'); V.puff(tgt.x, tgt.y + 1.2, tgt.z, 3, [.7, .9, 1], .4); return 0; }
+    if (d.ghostly && el === 'phys' && !o.silver && !o.magic) { if (src === p) X.toast?.('It goes straight through. You need silver, or else magic.', 'warn', 'ghost'); V.puff(tgt.x, tgt.y + 1.2, tgt.z, 3, [.7, .9, 1], .4); return 0; }
     if (d.undead && (o.silver || el === 'holy')) amt *= 1.5; if (d.weakFire && el === 'fire') amt *= 1.6; if (d.undead && el === 'shadow') amt *= .5; if (o.only === 'undead' && !d.undead) amt *= .15;
     const ar = (tgt.t === 'npc' ? (ITEMS[tgt.npc.gear?.chest]?.ar || 2) * 1.3 : d.person ? (ITEMS[d.model?.[2]?.chest]?.ar || 2) * 1.2 : (d.lvl || 1) * .8) + fxMag(tgt, 'armor');
     if (el === 'phys') amt *= 1 - Math.min(.75, ar * .012 * (1 - (o.pierce || 0)));
@@ -98,7 +103,7 @@ function provoke(t) {
     for (const e of G.ents) if (e !== t && e.t === 'npc' && !e.dead && dist(e, t) < 30 && e.npc.faction === t.npc.faction && e.npc.fight && !e.follower && (t.npc.guard || !e.npc.guard)) { e.hostilePC = true; (S.npc[e.key] = S.npc[e.key] || {}).hostile = 1; } }
   else if (t.def?.owned) Gm.commit('livestock', 5, null);
   if (t.t === 'npc') for (const e of G.ents) if (e.def?.guards === t.key && !e.dead && dist(e, t) < 40) { e.hostilePC = true; e.ai.tgt = p; }      // a hound minds its master
-  if (t.def?.guards) { const m = G.ents.find(e => e.key === t.def.guards && !e.dead && dist(e, t) < 40); if (m && !m.hostilePC) { m.hostilePC = true; (S.npc[m.key] = S.npc[m.key] || {}).hostile = 1; Gm.bark(m, 'That is my dog.'); } }
+  if (t.def?.guards) { const m = G.ents.find(e => e.key === t.def.guards && !e.dead && dist(e, t) < 40); if (m && !m.hostilePC) { m.hostilePC = true; (S.npc[m.key] = S.npc[m.key] || {}).hostile = 1; Gm.bark(m, 'That is my dog! What are you doing?'); } }
   else if (t.def?.faction) for (const e of G.ents) if (e.def?.faction === t.def.faction && dist(e, t) < 30) { e.hostilePC = true; e.revealed = true; }
 }
 export function kill(e, src) {
@@ -113,7 +118,7 @@ export function kill(e, src) {
   else { if (e.spawn) { e.spawn.left = (e.spawn.left || 1) - 1; if (e.spawn.left <= 0) S.world.dead[e.spawn.id] = dayOf(); } if (e.dkey) S.world.dead[e.dkey] = dayOf();
     if (d.undead || d.ghostly || d.model?.[0] === 'spirit' || e.team === 'summon') { V.poof(e.x, e.y + 1, e.z, d.ghostly ? [.6, .85, 1] : [.52, .42, .68]); if (d.model?.[1]?.kind === 'skeleton' && !d.model[1].body) V.bones(e.x, e.y, e.z); X.sfx?.('poof'); }
     if (d.owned && byMe) Gm.commit('livestock', 30, null); }
-  if (byMe) { S.stats.kills++; if (fxHas(e, 'bindspirit') && R.itemCount('wicklamp')) { R.removeItem('wicklamp'); R.addItem(X.spiritFor ? X.spiritFor(e) : 'wicklamp_lit'); X.toast?.('A wick-lamp lights. Something is burning in it.'); R.gain('binding', 8); } }
+  if (byMe) { S.stats.kills++; if (fxHas(e, 'bindspirit') && R.itemCount('wicklamp')) { R.removeItem('wicklamp'); R.addItem(X.spiritFor ? X.spiritFor(e) : 'wicklamp_lit'); X.toast?.('One of your wick-lamps has lit up. There is something burning in it.'); R.gain('binding', 8); } }
   if (G.lockOn === e) G.lockOn = null; emit('kill', e, byMe);
 }
 
@@ -274,16 +279,16 @@ function perfectDodge(p, dir = 'fwd') {
   if (dir !== 'fwd') X.hint?.('dodges', 'Backflips and side-hops', 'With a foe in front of you, roll with the stick pulled back to backflip, or sideways to side-hop. A backflip beats thrusts and charges; a side-hop beats swings and slams. Get the right one and you have a moment to hit back for free.');
   for (const e of G.ents) { if (e === p || e.dead || dist(e, p) > 7) continue;
     // a charge coming at you: a backflip lets it go past, and it stumbles
-    if (dir === 'back' && e.ai?.charge && e.ai.charge.t > -.3 && e.ai.tgt === p) { e.ai.charge = null; e.cd = 1.6; e.stun = Math.max(e.stun || 0, 1.3); return counter(p, e, 'Backflip. It goes straight past. Counter!'); }
+    if (dir === 'back' && e.ai?.charge && e.ai.charge.t > -.3 && e.ai.tgt === p) { e.ai.charge = null; e.cd = 1.6; e.stun = Math.max(e.stun || 0, 1.3); return counter(p, e, 'A backflip. It goes straight past you. Now hit back!'); }
     const a = e.act; if (!a || a.done || a.tgt !== p || a.shot) continue; const left = a.dur * a.hitU - a.t; if (left < -.02 || dist(e, p) > 6) continue;
     const beats = dir === 'back' ? a.name === 'thrust' : side ? (a.name === 'slam' || a.name === 'sweep' || a.name === 'slash1' || a.name === 'slash2' || a.name === 'chop') : false;
-    if (beats && left <= .6) return counter(p, e, dir === 'back' ? 'Backflip. The thrust falls short. Counter!' : 'Side-hop. The blow goes wide. Counter!');
+    if (beats && left <= .6) return counter(p, e, dir === 'back' ? 'A backflip. The thrust does not reach you. Now hit back!' : 'A side-hop. The blow goes wide. Now hit back!');
     if (left > .32) continue;
     G.slowT = 2.4; p.flurry = 2.8; p.iframe = .7; p.st = Math.min(R.maxSt(), p.st + 20); G.lockOn = G.lockOn || null; X.toast?.('Flurry!', 'skill', 'flurry'); X.sfx?.('quest'); V.burst(p.x, p.y + 1, p.z, [.7, .9, 1], 18, 7); R.gain('acrobatics', 6); S.stats.flurries = (S.stats.flurries || 0) + 1; return true; }
   return false;
 }
 // throw what is in your hand: twice the harm, and then it is on the ground over there
-X.throwWeapon = () => { const p = P(), id = S.eq.weapon, w = ITEMS[id]; if (!w || p.act || p.bound || w.wtype === 'bow' || p.swim || p.ride) { if (!w) X.toast?.('Nothing in your hand to throw.', 'warn'); return false; }
+X.throwWeapon = () => { const p = P(), id = S.eq.weapon, w = ITEMS[id]; if (!w || p.act || p.bound || w.wtype === 'bow' || p.swim || p.ride) { if (!w) X.toast?.('You have nothing in your hand to throw.', 'warn'); return false; }
   const t = faceFoe(p, 16) || (G.lockOn && !G.lockOn.dead && dist(G.lockOn, p) < 18 ? G.lockOn : null), sv = R.sk(w.sk), dx = Math.sin(p.yaw), dz = Math.cos(p.yaw);
   p.act = { name: 'chop', t: 0, dur: .5, hitU: 2 }; X.sfx?.('swing'); R.removeItem(id, 1); if (!R.itemCount(id)) delete S.eq.weapon; X.regear?.();
   const tx = t ? t.x : p.x + dx * 9, tz = t ? t.z : p.z + dz * 9; for (let i = 1; i < 6; i++) V.magic?.(p.x + (tx - p.x) * i / 6, p.y + 1.3, p.z + (tz - p.z) * i / 6, [.9, .9, .8], 2, .3);
@@ -353,20 +358,20 @@ export function castSpell(id, o = {}) {
     if (X.castKinds?.[sp.kind]) ok = X.castKinds[sp.kind](p, sp, mul, sv) !== false;
     else if (sp.kind === 'bolt') bolt(p, sp, null, mul);
     else if (sp.kind === 'touch') { let t = null, bd = 2.8; for (const e of G.ents) if (e !== p && !e.dead && dist(e, p) < bd && Math.abs(angDiff(p.yaw, Math.atan2(e.x - p.x, e.z - p.z))) < 1) { bd = dist(e, p); t = e; } if (t) { X.spellAt?.(sp, t); if (sp.leechMp) { const m = Math.min(sp.leechMp * mul, t.mp ?? sp.leechMp); if (t.mp != null) t.mp = Math.max(0, t.mp - m); p.mp = Math.min(R.maxMp(), p.mp + m); } if (sp.grip && t !== p) { t.chill = (t.chillT > 0 ? t.chill || 0 : 0) + sp.grip - 1; t.chillT = 6; } const d = damage(p, t, sp.dmg * mul * (ELEMENTAL.includes(sp.sch) ? 1.15 : 1), { el: sp.el, magic: true, fx: sp.fx, stagger: sp.stag, kb: sp.stag ? .8 : 0 }); V.burst(t.x, t.y + 1, t.z, sp.col, 10, 4); if (sp.leech) { p.hp = Math.min(R.maxHp(), p.hp + d); V.heal(p.x, p.y, p.z, [.8, .4, 1]); } } X.sfx?.('cast'); }
-    else if (sp.kind === 'wall') { if (!G.cell.outdoor) { X.toast?.('Nothing here will burn. Outdoors.', 'warn'); ok = false; } else { const n = 5 + Math.round(sv / 25), fx = Math.sin(p.yaw), fz = Math.cos(p.yaw); for (let i = 0; i < n; i++) { const k = i - (n - 1) / 2; X.ignite?.(p.x + fx * 3.4 + fz * k * 1.5, p.z + fz * 3.4 - fx * k * 1.5, 2, 1.4); } X.sfx?.('fire'); } }
+    else if (sp.kind === 'wall') { if (!G.cell.outdoor) { X.toast?.('There is nothing here that will burn. You have to be outdoors.', 'warn'); ok = false; } else { const n = 5 + Math.round(sv / 25), fx = Math.sin(p.yaw), fz = Math.cos(p.yaw); for (let i = 0; i < n; i++) { const k = i - (n - 1) / 2; X.ignite?.(p.x + fx * 3.4 + fz * k * 1.5, p.z + fz * 3.4 - fx * k * 1.5, 2, 1.4); } X.sfx?.('fire'); } }
     else if (sp.kind === 'gust') { V.burst(p.x + Math.sin(p.yaw) * 2, p.y + 1, p.z + Math.cos(p.yaw) * 2, sp.col, 20, 9); X.sfx?.('cast'); for (const e of G.ents) { if (e === p || e.dead || e.team === 'summon' || e.follower || dist(e, p) > 8 || Math.abs(angDiff(p.yaw, Math.atan2(e.x - p.x, e.z - p.z))) > .9) continue; damage(p, e, sp.dmg * mul, { el: 'storm', magic: true, kb: 4.5 + sv * .03, stagger: .5 }); } for (const b of G.cell.burns || []) if (Math.hypot(b.x - p.x, b.z - p.z) < 9) b.t = 0; for (const s of shots) if (s.owner !== p && Math.hypot(s.x - p.x, s.z - p.z) < 7) { s.vx *= -1; s.vz *= -1; s.owner = p; } }
     else if (sp.kind === 'self') { if (sp.bound) { p.bound = { id: sp.bound, t: sp.dur }; X.regear?.(); } for (const f of sp.fx || []) R.applyFx(p, f[0] === 'heal' || f[0] === 'armor' || f[0] === 'ward' ? [f[0], Math.round(f[1] * mul), f[2]] : f); V.heal(p.x, p.y, p.z, sp.col); X.sfx?.(sp.fx?.[0]?.[0] === 'heal' ? 'heal' : 'cast'); }
     else if (sp.kind === 'area') { V.burst(p.x, p.y + .3, p.z, sp.col, 22, sp.area * 1.4); X.sfx?.('cast'); for (const e of G.ents) { if (e === p || e.dead || e.team === 'summon' || dist(e, p) > sp.area) continue; if (sp.only === 'undead' && !e.def?.undead) continue; if (sp.grip) { e.chill = (e.chillT > 0 ? e.chill || 0 : 0) + sp.grip - 1; e.chillT = 6; } damage(p, e, (sp.dmg || 0) * mul, { el: sp.el || 'nature', magic: true, fx: sp.fx, kb: sp.quake ? 1 : .6, stagger: sp.quake }); } if (sp.quake) G.shake = .6; }
     else if (sp.kind === 'target') { let t = G.lockOn && !G.lockOn.dead ? G.lockOn : null, bs = 1e9; if (!t) for (const e of G.ents) { if (e === p || e.dead) continue; const d = dist(e, p), a = Math.abs(angDiff(G.camYaw + Math.PI, Math.atan2(e.x - p.x, e.z - p.z))); if (d < 20 && a < .5 && d + a * 20 < bs) { bs = d + a * 20; t = e; } }
-      if (!t || (sp.only === 'beast' && !t.def?.beast) || (sp.only === 'person' && t.t !== 'npc')) { X.toast?.('Nothing here it will work on.', 'warn'); ok = false; }
+      if (!t || (sp.only === 'beast' && !t.def?.beast) || (sp.only === 'person' && t.t !== 'npc')) { X.toast?.('It will not work on anything here.', 'warn'); ok = false; }
       else { const lv = t.lvl || 1, cap = (4 + sv * .22) * (sp.capK || 1); if (lv > cap && sp.fx[0][0] !== 'bindspirit') X.toast?.(`${t.name} shrugs it off.`, 'warn'); else { X.spellAt?.(sp, t); for (const f of sp.fx) { if (f[0] === 'charm' && t.t === 'npc') { (S.npc[t.key] = S.npc[t.key] || {}).disp = Math.min(40, (S.npc[t.key].disp || 0) + 12); } t.fx.push({ id: f[0], mag: f[1], t: f[2], a: 0 }); if (f[0] === 'calm') { t.hostilePC = false; t.ai.tgt = null; } } V.burst(t.x, t.y + 1.2, t.z, sp.col, 10, 2); }
         if (t.t === 'npc' && t.law && !sp.illegal && sp.fx[0][0] !== 'charm' && sp.fx[0][0] !== 'calm') Gm.commit('assault', 0, t); } X.sfx?.('cast'); }
     else if (sp.kind === 'summon') { const a = p.yaw + rnd(-.6, .6), e = Gm.spawnMob(sp.summon, p.x + Math.sin(a) * 2, p.z + Math.cos(a) * 2, { team: 'summon' }); e.timer = sp.dur * (sp.sch === 'druid' && R.hasPerk('druid', 4) ? 2 : sp.sch === 'necro' && R.hasPerk('necro', 4) ? 99 : 1) * (X.summonDurK?.(sp) ?? 1); e.lvl = Math.round(e.lvl * (.8 + sv * .006) * (sp.lvlK || 1)); X.onSummon?.(e, sp); X.spellAt?.(sp, e); V.poof(e.x, e.y + 1, e.z, sp.col); X.sfx?.('poof');
-      if (G.ents.filter(q => q.team === 'summon' && !q.dead).length > 4) { X.toast?.('Five bound. The second article says four.', 'warn', 'horde'); Gm.commit('horde', 0); } }
-    else if (sp.kind === 'corpse') { let t = null, bd = 9; for (const e of G.ents) if (e.dead && !e.raised && e.t !== 'pc' && !e.def?.ghostly && dist(e, p) < bd) { bd = dist(e, p); t = e; } if (!t) { X.toast?.('Nobody here to ask.', 'warn'); ok = false; } else { t.dead = false; t.deadT = 0; t.hp = t.hpMax * .7; t.team = 'summon'; t.hostilePC = false; t.raised = true; t.timer = sp.dur; t.loot = []; t.ai = { st: 'idle', t: 0 }; t.fx = []; X.spellAt?.(sp, t); V.poof(t.x, t.y + 1, t.z, sp.col); X.sfx?.('poof'); } }
-    else if (sp.kind === 'unlock') { const f = G.focus?.ob; if (f && f.lock && !S.world.unlocked[f.lockId || f.cid] && f.lock <= sp.lvl + (sv >= 75 ? 1 : 0)) { S.world.unlocked[f.lockId || f.cid] = 1; X.sfx?.('lock'); X.toast?.('The lock gives up.'); if (f.owner) Gm.commit('lockpick', 0); } else { X.toast?.(f?.lock ? 'This lock is too much for it.' : 'Nothing locked in front of you.', 'warn'); ok = false; } }
-    else if (sp.kind === 'mark') { S.mark = { cell: G.cell.id, x: p.x, z: p.z, back: G.cell.backTo }; X.toast?.('You will remember this spot.'); }
-    else if (sp.kind === 'return') { if (!S.mark) { X.toast?.('You have marked nowhere.', 'warn'); ok = false; } else { V.poof(p.x, p.y + 1, p.z, sp.col); Gm.enterCell(S.mark.cell, { x: S.mark.x, z: S.mark.z, back: S.mark.back }); X.spellAt?.(sp, p); } }
+      if (G.ents.filter(q => q.team === 'summon' && !q.dead).length > 4) { X.toast?.('You have five bound already. The second article of the Law says four.', 'warn', 'horde'); Gm.commit('horde', 0); } }
+    else if (sp.kind === 'corpse') { let t = null, bd = 9; for (const e of G.ents) if (e.dead && !e.raised && e.t !== 'pc' && !e.def?.ghostly && dist(e, p) < bd) { bd = dist(e, p); t = e; } if (!t) { X.toast?.('There is nobody here to ask.', 'warn'); ok = false; } else { t.dead = false; t.deadT = 0; t.hp = t.hpMax * .7; t.team = 'summon'; t.hostilePC = false; t.raised = true; t.timer = sp.dur; t.loot = []; t.ai = { st: 'idle', t: 0 }; t.fx = []; X.spellAt?.(sp, t); V.poof(t.x, t.y + 1, t.z, sp.col); X.sfx?.('poof'); } }
+    else if (sp.kind === 'unlock') { const f = G.focus?.ob; if (f && f.lock && !S.world.unlocked[f.lockId || f.cid] && f.lock <= sp.lvl + (sv >= 75 ? 1 : 0)) { S.world.unlocked[f.lockId || f.cid] = 1; X.sfx?.('lock'); X.toast?.('The lock opens.'); if (f.owner) Gm.commit('lockpick', 0); } else { X.toast?.(f?.lock ? 'It is not strong enough for this lock.' : 'There is nothing locked in front of you.', 'warn'); ok = false; } }
+    else if (sp.kind === 'mark') { S.mark = { cell: G.cell.id, x: p.x, z: p.z, back: G.cell.backTo }; X.toast?.('You will remember this place.'); }
+    else if (sp.kind === 'return') { if (!S.mark) { X.toast?.('You have not marked anywhere.', 'warn'); ok = false; } else { V.poof(p.x, p.y + 1, p.z, sp.col); Gm.enterCell(S.mark.cell, { x: S.mark.x, z: S.mark.z, back: S.mark.back }); X.spellAt?.(sp, p); } }
     if (!ok) { p.mp += cost; } else if (sp.illegal) Gm.commit('necromancy', 0);
     if (fxHas(p, 'invis') && sp.kind !== 'self') p.fx = p.fx.filter(f => f.id !== 'invis');
   } };
@@ -435,7 +440,7 @@ export function updateAI(e, dt) {
   }
   if (tgt && ai !== 'timid' && ai !== 'farm' && ai !== 'npc' && ai !== 'coward') {
     const dt2 = dist(e, tgt), reach = (d.range || (hum ? 2.3 : 1.9)) + e.r + tgt.r - .35;
-    if (d.yield && tgt === p && e.hp < e.hpMax * .18 && !e.yieldDone) { e.yieldDone = true; if (Math.random() < .7) { e.yielded = true; e.hostilePC = false; A.tgt = null; Gm.bark(e, pick(['I yield! I yield!', 'Enough! Take it, take all of it!'])); return; } }
+    if (d.yield && tgt === p && e.hp < e.hpMax * .18 && !e.yieldDone) { e.yieldDone = true; if (Math.random() < .7) { e.yielded = true; e.hostilePC = false; A.tgt = null; Gm.bark(e, pick(['I yield! I yield!', 'That is enough! Take it, take all of it!'])); return; } }
     if (d.ai === 'pack' && e.hp < e.hpMax * .2 && !e.fled) { e.fled = true; e.fx.push({ id: 'fear', mag: 1, t: 5, a: 0 }); return; }
     if (d.summons) A.sumT = (A.sumT ?? 5) - dt;
     if (d.summons && A.sumT <= 0 && G.ents.filter(q => q.owner === e && !q.dead).length < 4) { A.sumT = 13; if (d.say) Gm.bark(e, d.say[1]); for (let i = 0; i < 2; i++) { const a = Math.random() * TAU, m = Gm.spawnMob(d.summons, e.x + Math.sin(a) * 3, e.z + Math.cos(a) * 3, {}); m.owner = e; m.hostilePC = e.hostilePC; m.ai.tgt = tgt; V.poof(m.x, m.y + 1, m.z, [.6, 1, .8]); } X.sfx?.('poof'); e.act = { name: 'castSelf', t: 0, dur: .8, hitU: 2 }; return; }

@@ -25,7 +25,8 @@ export const MORE = {
   any: ['That is the short of it. The long of it is for people I know better.', 'I do not tell it often, and I do not tell it all.', 'It made me who I am, more or less. I am still deciding if I mind.', 'There is more, but not for today.'],
 };
 const hashS = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
-// add the second sentence to every short first telling, once
-let n = 0; for (const id in MOMENTS) { const m = MOMENTS[id]; if (!m?.h || m.h.length >= 120 || m.hMore) continue; const t = (m.tags || []).find(t => MORE[t]) || 'any', pool = MORE[t]; m.h = `${m.h} ${pool[hashS(id) % pool.length]}`; m.hMore = 1; n++; }
+// add the second sentence to every short first telling, once. Not to what is written for one person (17.3): the Warden
+// was made to say that the Watch had its version and she had hers. Theirs get the line for their temper in lives.js.
+let n = 0; for (const id in MOMENTS) { const m = MOMENTS[id]; if (!m?.h || m.own || m.h.length >= 120 || m.hMore) continue; const t = (m.tags || []).find(t => MORE[t]) || 'any', pool = MORE[t]; m.h = `${m.h} ${pool[hashS(id) % pool.length]}`; m.hMore = 1; n++; }
 export const LENGTHENED = n;
 export const COUNT = Object.values(MORE).reduce((a, b) => a + b.length, 0);

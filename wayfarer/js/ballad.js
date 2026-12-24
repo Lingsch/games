@@ -6,23 +6,23 @@ import { Q } from './quests.js';
 
 const { topic, st, flag } = Q;
 const VERSES = [
-  [() => st('b_greymane') >= 20, "Old Greymane's den is quiet, and the sheep are sleeping sound. / Somebody had a word with him. He won't be coming round."],
-  [() => st('bones') >= 100, 'They went down to the Ossuary where the coin-press used to ring, / and came back up holding the die, which is a dangerous sort of thing.'],
-  [() => !!flag('bellHung'), 'They raised the bell from Dunmere that drowned in sixty-one. / It rings a little flat these days, but still, it rings, and that is done.'],
-  [() => !!flag('raceOpen'), "Down the race beneath the mill a boy was holding shut the gate. / The wheel is turning now. Old Haskett says it's turning late."],
-  [() => !!flag('beatGilly'), 'They ran the walls of Halwick and they left young Gilly blown. / She says she let them do it. Gilly says that on her own.'],
-  [() => !!S.world.dog, "They've got the miller's dog now, and the dog has got a stick. / He brings it back, eventually. He isn't very quick."],
-  [() => (S.stats.brawlsWon || 0) >= 2, "They've knocked down Bram the tanner, and they knocked down others too. / I won't be fighting them myself. I'm only telling you."],
-  [() => (S.stats.bakesWon || 0) >= 1, "They baked a thing for Mabel and it beat out Marta's pie. / Marta isn't speaking. Nobody will tell you why."],
-  [() => (S.stats.glided || 0) >= 100, "They jumped off something high one day with a bedsheet and a hope. / Old Hobb says it's a glider. Hobb would say it was a rope."],
-  [() => (S.stats.crowT || 0) > 20, "They had a word with Granny and they flew off as a crow. / Or so the crows are saying. Crows are liars, as you know."],
-  [() => !!flag('buskFine'), "They play a little fiddle, and they don't play it too bad. / I've heard worse at a wedding. I was playing. I was sad."],
-  [() => (S.stats.framed || 0) >= 1, "There's someone in the Watch-house who says it wasn't them. / The Warden says it was. I'm saying nothing. Ahem."],
+  [() => st('b_greymane') >= 20, "The old grey wolf is in the ground, and the fold is shut at night, / and Colm has left the lantern out, for he's used to having the light."],
+  [() => st('bones') >= 100, 'They went in at the bone-house door, where the coin was struck by night, / and forty voices that were sold went home when it was light.'],
+  [() => !!flag('bellHung'), 'They raised the bell from Dunmere bed that drowned in sixty-one, / and an old man took his hat off then, and so did everyone.'],
+  [() => !!flag('raceOpen'), 'There was a boy beneath the mill who was told to hold the gate, / and somebody went down to him, though it was sixty years too late.'],
+  [() => !!flag('beatGilly'), 'They ran the walls of Halwick round, and Gilly could not stay, / and she is up there every night, to see how they got away.'],
+  [() => !!S.world.dog, "The miller's dog lay by the door from April into May, / till somebody picked up a stick, and threw it a long way."],
+  [() => (S.stats.brawlsWon || 0) >= 2, 'They fought with Bram the tanner once, and laid him on the floor, / and picked him up, and dusted him, and walked him to his door.'],
+  [() => (S.stats.bakesWon || 0) >= 1, 'They baked a pie on market day, and Mabel broke the crust, / and she was quiet for a while, and said, "That\'s one of us."'],
+  [() => (S.stats.glided || 0) >= 100, 'They stepped off from a high, high place, with a sheet and a bit of twine, / and Hobb was standing underneath, and he counted up to nine.'],
+  [() => (S.stats.crowT || 0) > 20, 'There were eleven crows that day that sat along the wall, / and then there were eleven and one, and nobody at all.'],
+  [() => !!flag('buskFine'), "They play the fiddle in the square, and they don't play long or loud, / but I saw an old man dance to it, by himself, behind the crowd."],
+  [() => (S.stats.framed || 0) >= 1, "There's one sits in the Watch-house cell for a thing he never did, / and somebody is walking free, and knows where it was hid."],
 ];
 const mine = () => VERSES.filter(([ok]) => ok()).map(([, v]) => v);
 topic('fiddler', 'Is there a song about me?', () => true, () => {
-  const v = mine(); if (v.length < 2) return ['A song about you? Do something first. Something with a rhyme in it.'];
+  const v = mine(); if (v.length < 2) return ['About you? There is not one yet. I would like to make one. Go and do something that you would want people to be singing when you are old, and then come and tell me about it.'];
   S.stats.ballads = (S.stats.ballads || 0) + 1; X.sfx?.('fiddle');
-  return ['Right. This one is new. Mind your feet.', ...v.slice(-5).map(x => x.split(' / ').join('\n')), 'And that is the song. It wants a chorus. Go and do something with a chorus in it.'];
+  return ['There is one now. I have only ever played it to the horse. Wait a moment. ...All right.', ...v.slice(-5).map(x => x.split(' / ').join('\n')), 'That is as far as I have got. I have left the end of it open. You are not at the end.'];
 });
 X.balladTest = { mine, VERSES };

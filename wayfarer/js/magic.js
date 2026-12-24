@@ -92,5 +92,5 @@ export function spellUI() {
       go: () => { const f2 = fee(st.b, st.pw, st.ln, st.add); if (S.gold < f2) return; const id = makeSpell(st.b, st.pw, st.ln, st.add); if (!id) return; S.gold -= f2; X.sfx?.('level'); close(); X.toast?.(`New spell: ${SPELLS[id].n}.`, 'skill'); window.__made = id; } }); open(c, { name: 'spellmaking' }); };
   draw();
 }
-Q.topic('corwin', 'Help me make a spell', () => S.spells.some(MAKE_OK), ['You want to make your own. Everybody does, eventually. Most of them should not.', 'Sit. Touch nothing. We will see.'], null, () => [{ t: 'Begin', then: () => { setTimeout(spellUI, 30); return null; } }, { t: 'Not today.', then: () => null }]);
+Q.topic('corwin', 'Help me make a spell', () => S.spells.some(MAKE_OK), ['You would like to make one of your own. Everybody does, in the end. I had four friends who did.', 'Sit down. Do not touch anything. We will try a very small one.'], null, () => [{ t: 'Begin', then: () => { setTimeout(spellUI, 30); return null; } }, { t: 'Not today.', then: () => null }]);
 X.magicTest = { enchant, breakDown, makeSpell, know, spellUI, ARMOUR_FX, WEAPON_FX };

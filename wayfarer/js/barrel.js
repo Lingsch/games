@@ -34,7 +34,7 @@ function out(why) {
 function tick(dt) {
   const p = G.player; if (!p?.barrel || !G.cell) return;
   if (p.dead || p.ride || p.boat) return out();
-  if (p.swim) return out('The barrel floats. You do not.');
+  if (p.swim) return out('The barrel floats, and you fall out of it.');
   if (p.hp < hp0 - .5) return out('Something cracks the barrel. You come out of it fast.');
   hp0 = p.hp; if (mesh.parent !== G.cell.group) G.cell.group.add(mesh); p.model.root.visible = false;
   const sp = Math.min(1, p.an.speed / 1.5); wob += dt * 10 * sp;

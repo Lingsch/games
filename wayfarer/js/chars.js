@@ -310,7 +310,9 @@ export function buildHuman(Lk0, gearIn = {}) { const gear0 = townwear(Lk0, gearI
   }
   // gear in the hands
   const mounts = {};
-  B.wR = bone(B.handR, 0, -.035, .01); B.wR.rotation.x = Math.PI * .46; B.wL = bone(B.handL, 0, -.035, .01); B.wL.rotation.x = Math.PI * .46; B.sh = bone(B.foreL, .065, -.12, 0); B.sh.rotation.y = Math.PI / 2;
+  // Whatever is held goes through the hollow of the closed fist: on the new people that lies 8 cm below the wrist (measured on the modelled hand; it grows with the hand)
+  const fistY = FK ? .0796 * (FK.hand || 1) : .035, fistX = FK ? .001 * (FK.hand || 1) : 0, fistZ = FK ? .0156 * (FK.hand || 1) : .01;
+  B.wR = bone(B.handR, -fistX, -fistY, fistZ); B.wR.rotation.x = Math.PI * .46; B.wL = bone(B.handL, fistX, -fistY, fistZ); B.wL.rotation.x = Math.PI * .46; B.wR.userData.hold = B.wL.userData.hold = fistY; B.sh = bone(B.foreL, .065, -.12, 0); B.sh.rotation.y = Math.PI / 2;
   if (gear.weapon) { const bow = gear.weapon.type === 'bow'; mounts.weapon = weaponMesh(gear.weapon, mat); if (!bow) bulk(mounts.weapon, gear.weapon.type, gear.weapon.twoH); (bow ? B.wL : B.wR).add(mounts.weapon); if (bow) mounts.weapon.rotation.x = -Math.PI * .46; }
   if (gear.shield) { mounts.shield = shieldMesh(gear.shield, mat); B.sh.add(mounts.shield); }
   if (gear.offhand) { mounts.off = weaponMesh(gear.offhand, mat); bulk(mounts.off, gear.offhand.type, gear.offhand.twoH); B.wL.add(mounts.off); if (gear.offhand.type === 'lantern' || gear.offhand.type === 'torch') mounts.off.rotation.x = -Math.PI * .46; }
@@ -378,7 +380,7 @@ const spearFit=Array.from({length:7},()=>new THREE.Vector3());
 const spearTurns=Array.from({length:4},()=>new THREE.Quaternion());
 function fitSpearGrip(B){
   const shoulder=B.armL, fore=B.foreL, hand=B.handL, wrist=B.wR;
-  const upper=fore.position.length(), lower=hand.position.length(), reach=upper+lower-.001;
+  const upper=fore.position.length(), lower=hand.position.length()+(wrist.userData.hold>.04?wrist.userData.hold:0), reach=upper+lower-.001;
   const [grip,axis,toward,target,direction,pole,elbow]=spearFit;
   const [turn,delta,parent,local]=spearTurns;
   wrist.updateWorldMatrix(true,false);
@@ -546,7 +548,7 @@ export function animate(m, dt, st) { unswing(m);
   if(twoH && m.gear.weapon.type==='spear'){
     fitSpearGrip(B);
   }else if (twoH) { const P = B.armL.parent; B.wR.updateWorldMatrix(true, false); const t = IKV1.set(0, .34, 0).applyMatrix4(B.wR.matrixWorld); P.worldToLocal(t).sub(B.armL.position);
-    const L1 = m.folk ? -B.foreL.position.y : .25, L2 = m.folk ? .035 - B.handL.position.y : .265, D = clamp(t.length(), .14, L1 + L2 - .004), el = Math.PI - Math.acos(clamp((L1 * L1 + L2 * L2 - D * D) / (2 * L1 * L2), -1, 1));
+    const L1 = m.folk ? -B.foreL.position.y : .25, L2 = m.folk ? (B.wL.userData.hold ?? .035) - B.handL.position.y : .265, D = clamp(t.length(), .14, L1 + L2 - .004), el = Math.PI - Math.acos(clamp((L1 * L1 + L2 * L2 - D * D) / (2 * L1 * L2), -1, 1));
     B.foreL.rotation.set(-el, 0, 0); B.armL.quaternion.setFromUnitVectors(IKV2.set(0, -L1 - L2 * Math.cos(el), L2 * Math.sin(el)).normalize(), t.normalize()); }
   const bd = m.body, kb = st.act?.name === 'roll' ? 1 : 1 - Math.exp(-12 * dt);
   bd.position.y += (by - bd.position.y) * kb; bd.rotation.x += (brx - bd.rotation.x) * kb; bd.rotation.z += (brz - bd.rotation.z) * kb;

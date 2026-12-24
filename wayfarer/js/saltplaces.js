@@ -129,7 +129,7 @@ function build(cell) {
     cell.col.add({ x: x0, z: z0, r: 2.9 }); const lg = new GB(); lg.push(x0, S4(x0, z0), z0, 0); lg.ico(.9, 1, { p: [0, 21.9, 0], col: 0xfff0a0, glow: 1 }); lg.pop(); const lampMesh = lg.mesh(M.world); cell.group.add(lampMesh); cell.lighthouse = lampMesh; lampMesh.userData.at = new THREE.Vector3(x0, S4(x0, z0) + 22.05, z0);
     const s0 = cell.sync; cell.sync = () => { s0?.(); lampMesh.visible = !!S.world?.flags?.lightLit; };
     building('lkeeper', "The Keeper's Hut", x0 + 9, z0 + 5, -Math.PI / 2, { w: 5.5, d: 4.5, style: 'stone', roof: 0x5a6a8a, h: 2.5, owner: 'nobody', lock: 2, smoke: false });
-    cell.objs.push({ kind: 'touch', id: 'lightdoor', x: x0, y: S4(x0, z0), z: z0 + 3.6, r: 2, name: 'The Lighthouse Door', verb: 'Try', act: () => X.lightDoor?.() || X.toast?.('Barred from the inside. Something inside agrees with the bar.') });
+    cell.objs.push({ kind: 'touch', id: 'lightdoor', x: x0, y: S4(x0, z0), z: z0 + 3.6, r: 2, name: 'The Lighthouse Door', verb: 'Try', act: () => X.lightDoor?.() || X.toast?.('It is barred on the inside. There is something in there that is leaning on it.') });
     spot('lighthouse', x0, z0 + 10); }
   const fort = (k, name, x0, z0, yaw, door) => { const g = cell.gb, y = S4(x0, z0), D = 15, kell = k === 'fortkell', ST = [kell ? 0xa8adb8 : 0x949c9e], COL = [0x7a7f8c, 0xa8adb8]; g.push(x0, y, z0, yaw);
     const whole = g => g.box(6.1, 5.3, 1.8, { p: [0, 2.35, 0], col: COL, tile: TILE.stone, uvS: .4 }), bitten = g => { g.box(6.1, 2.6, 1.8, { p: [0, 1, 0], col: COL, tile: TILE.stone, uvS: .4 }); g.box(3.4, 2.4, 1.8, { p: [-1.35, 3.5, 0], col: COL, tile: TILE.stone, uvS: .4 }); };
@@ -142,7 +142,7 @@ function build(cell) {
       const c = Math.cos(yaw), s = Math.sin(yaw); cell.col.add({ x: x0 + ax * c + az * s, z: z0 - ax * s + az * c, r: 3 }); }
     great(g, 'kp_keep', g => { g.box(8, 6.3, 8, { p: [0, 2.85, -4], col: [0x6a6f7c, 0x9aa0ac], tile: TILE.stone, uvS: .4 }); g.box(2, 2.6, .2, { p: [0, 1, .05], col: 0x2a2026 }); }, 'forts', 160, { t: [ST[0], kell ? 0x1f5a56 : 0x8a2436] }); great(g, kell ? 'kp_sigk' : 'kp_sigg', g => { for (const s of [-1, 1]) g.box(.4, .4, .02, { p: [s * 2.45, 4.05, .22], col: 0xf4ead0 }); }, 'forts', 70); g.pop();
     const c = Math.cos(yaw), s = Math.sin(yaw); cell.col.add({ x: x0 - 4 * s, z: z0 - 4 * c, hw: 4, hd: 4, yaw }); NOGRASS.push([x0 - 2 * s, z0 - 2 * c, 3]);
-    cell.objs.push({ kind: 'touch', id: k + 'door', x: x0 + .6 * s, y, z: z0 + .6 * c, r: 2, name: door, verb: 'Try', act: () => X.fortDoor?.(k) || X.toast?.('A stair goes down into the dark. Not today, it says.') });
+    cell.objs.push({ kind: 'touch', id: k + 'door', x: x0 + .6 * s, y, z: z0 + .6 * c, r: 2, name: door, verb: 'Try', act: () => X.fortDoor?.(k) || X.toast?.('There is a stair, going down into the dark. You find that you do not want to go down it today.') });
     spot(k, x0, z0); };
   fort('fortkell', 'Fort Kell', flat('fortkell').x, flat('fortkell').z, -.3, 'The Undercroft Stair'); fort('fortgrim', 'Fort Grimhold', flat('fortgrim').x, flat('fortgrim').z, .4, 'The Cellar Stair');
   // ---------- the islands ----------

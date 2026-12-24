@@ -21,9 +21,9 @@ function build() {
 }
 X.crowSeed = () => {
   const p = G.player, c = G.cell, h = hourOf(); if (G.menu) close(); if (F) return true;
-  if (!c?.outdoor) { X.toast?.('Indoors, the crows are not interested.', 'warn'); return false; }
+  if (!c?.outdoor) { X.toast?.('The crows will not come to you indoors.', 'warn'); return false; }
   if (h < 6 || h > 19.5) { X.toast?.('The crows have gone to roost. Try in the morning.', 'warn'); return false; }
-  if ((X.wetNow?.() || 0) > .6) { X.toast?.('No crow is flying in this.', 'warn'); return false; }
+  if ((X.wetNow?.() || 0) > .6) { X.toast?.('There are no crows out in this.', 'warn'); return false; }
   if (p.ride || p.boat || p.swim || p.glide || p.barrel || !p.grounded || G.threat) { X.toast?.('Stand still somewhere quiet first.', 'warn'); return false; }
   if (!R.removeItem('x_crowseed', 1)) return false;
   F = { x: p.x, y: p.y + 2.4, z: p.z, yaw: p.yaw, vy: 2.5, t: 0, fa: 0, ph: 0, hp0: p.hp, cam: { yaw: G.camYaw, pitch: G.camPitch, dist: G.camDist }, mx: 0, flap: false, found: [] };
@@ -37,16 +37,16 @@ function end(msg) {
 }
 function tick(dt) {
   if (!F) return; const p = G.player, c = G.cell;
-  if (!c?.outdoor || p.dead || p.hp < F.hp0 - .5) return end('Something hits you, and the crow is off.');
+  if (!c?.outdoor || p.dead || p.hp < F.hp0 - .5) return end('Something hits you, and the crow flies away.');
   F.t += dt; F.yaw -= clamp(F.mx || 0, -1, 1) * 1.9 * dt;
   if (F.flap) { F.flap = false; F.vy = Math.min(5.5, F.vy + 4.2); F.ph = 0; X.sfx?.('flap'); }
   F.vy = damp(F.vy, -1.3, 1.6, dt);
   F.x += Math.sin(F.yaw) * SPD * dt; F.z += Math.cos(F.yaw) * SPD * dt; F.y = Math.min(c.hgt(F.x, F.z) + 70, F.y + F.vy * dt);
   const g = c.hgt(F.x, F.z);
-  if (c.water != null && g < c.water && F.y < c.water + .4) return end('The crow will not go in the water, and neither will it take you.');
-  if (F.y < g + .5) return end('The crow lands, has a look at you from over there, and goes.');
-  if (Math.hypot(F.x - p.x, F.z - p.z) > FAR) return end('That is as far as it goes for a pinch of seed. The crow turns for home.');
-  if (F.t > LIFE) return end('The crow has had its seed and its fly. It is off.');
+  if (c.water != null && g < c.water && F.y < c.water + .4) return end('The crow will not go into the water.');
+  if (F.y < g + .5) return end('The crow comes down. It looks at you, from over there, and then it goes.');
+  if (Math.hypot(F.x - p.x, F.z - p.z) > FAR) return end('The crow has gone as far as it wants to. It is turning for home.');
+  if (F.t > LIFE) return end('The crow has eaten its seed. It flies away.');
   F.ph += dt; F.fa = F.ph < .5 ? Math.sin(F.t * 22) * .9 : damp(F.fa, .12, 6, dt);      // it beats its wings after a flap and glides between
   mesh.position.set(F.x, F.y, F.z); mesh.rotation.set(-F.vy * .06, F.yaw, -clamp(F.mx || 0, -1, 1) * .5, 'YXZ'); mesh.wl.rotation.z = F.fa; mesh.wr.rotation.z = -F.fa;
   G.camYaw += angDiff(G.camYaw, F.yaw + Math.PI) * (1 - Math.exp(-3 * dt)); G.camPitch = damp(G.camPitch, .22, 3, dt); G.camDist = damp(G.camDist, 5.2, 3, dt);

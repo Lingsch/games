@@ -15,10 +15,10 @@ export const TUNES = {
   fair: { n: 'Halwick Fair', what: 'a reel', bpm: 172, notes: ['d5', 'e5', 'fs5', 'e5', 'd5', 'b4', 'd5', 'a4', 'b4', 'd5', 'e5', 'd5'], likes: () => dayOf() % 7 === 0 ? 2 : 1 },
 };
 const SAY = {
-  rough: ['My ears.', 'Is it hurt?', 'Was that on purpose?', 'Stop. Please.'],
-  fair: ['Not bad. Not good, either.', 'I have heard worse. At a funeral.', 'Keep at it. Somewhere else.'],
-  good: ['That was all right, that.', 'Again!', 'My feet went on their own.'],
-  fine: ['Now that is playing.', 'Jory had better watch himself.', 'Do you know any others?'],
+  rough: ['My ears.', 'Is something the matter with it?', 'Was it meant to sound like that?', 'Stop. Please.'],
+  fair: ['That is not bad. I could hear what it was.', 'They played that when we buried my uncle. I did not know that I remembered it.', 'Do go on. Would you mind doing it a little further away? The baby is asleep.'],
+  good: ['That was nice. I put my bag down for that.', 'Again!', 'Look at that. My feet did it by themselves.'],
+  fine: ['Now that is what I call playing.', 'Has Jory heard you? He ought to hear you.', 'Do you know any others? Would you do that one again?'],
 };
 const LEAD = 2;      // beats counted in before the first note
 let B = null, el = null, flashT = 0;
@@ -28,8 +28,8 @@ const beatAt = i => (LEAD + i) * B.per, win = () => Math.min(.16, B.per * .42);
 X.busk = () => {
   if (B) { stop('You stop.'); return true; }
   const p = G.player; if (G.menu) close();
-  if (p.ride || p.boat || p.swim || p.glide || p.barrel || !p.grounded) { X.toast?.('Not from here. Both hands, and both feet on the ground.', 'warn'); return false; }
-  if (G.threat || G.combatT > 0) { X.toast?.('Now is not the time for a jig.', 'warn'); return false; }
+  if (p.ride || p.boat || p.swim || p.glide || p.barrel || !p.grounded) { X.toast?.('You cannot play here. You need to have both your hands free, and to be standing on something.', 'warn'); return false; }
+  if (G.threat || G.combatT > 0) { X.toast?.('There is somebody trying to kill you. It will have to wait.', 'warn'); return false; }
   const ks = known(); if (ks.length === 1) return start(ks[0]);
   pickTune(ks); return true;
 };
@@ -59,10 +59,10 @@ function finish() {
   S.stats.busked = (S.stats.busked || 0) + 1; S.stats.buskCoin = (S.stats.buskCoin || 0) + coin; R.gain('speech', 3 + good);
   if (word === 'fine') S.world.flags.buskFine = 1;
   const jory = ls.find(e => e.key === 'fiddler'), who = jory || (ls.length ? pick(ls) : null);
-  if (who) X.bark?.(who, who === jory ? pick(['Not bad. Your elbow is wrong.', 'You are in my spot.', 'I taught you that. Did I? I must have.']) : pick(SAY[word]));
+  if (who) X.bark?.(who, who === jory ? pick(['That is not bad at all. Keep your elbow in. I had to have mine tied, when I was learning.', 'That is where I stand. No, go on. I will have a listen.', 'I taught you that, did I not? I must have. Nobody else puts that note in.']) : pick(SAY[word]));
   const dog = G.ents.find(e => e.mk === 'muddlef' && !e.dead && Math.hypot(e.x - p.x, e.z - p.z) < 10); if (dog && S.world.flags.muddleSang !== day) { S.world.flags.muddleSang = day; X.bark?.(dog, 'Aroooo.'); }
   const W2 = word[0].toUpperCase() + word.slice(1);
-  X.toast?.(ls.length ? `${W2}. ${ls.length === 1 ? 'One listener' : ls.length + ' listeners'}; ${payers ? coin + ' coin in the hat.' : 'nothing in the hat.'}` : `${W2}. Nobody heard it, which is one kind of mercy.`);
+  X.toast?.(ls.length ? `${W2}. ${ls.length === 1 ? 'Somebody stopped to listen' : ls.length + ' people stopped to listen'}. ${payers ? 'There are ' + coin + ' coin in the hat.' : 'There is nothing in the hat.'}` : `${W2}. There was nobody there to hear it.`);
   window.__busk = { q, word, good, ok, wrong: b.wrong, ls: ls.length, payers, coin };
 }
 function tick(dt) {
@@ -109,9 +109,9 @@ addEventListener('keydown', e => {
 
 // ---------- Jory teaches ----------
 const { topic, flag } = Q;
-const learn = (k, cost, lines) => () => { if (S.gold < cost) return { lines: [`${cost}. I can count, even if I cannot read.`] }; S.gold -= cost; X.sfx?.('coin'); known().push(k); X.toast?.(`Learned: ${TUNES[k].n}.`, 'skill'); return { lines }; };
-topic('fiddler', 'Teach me a tune', () => R.itemCount('x_fiddle') > 0 && !known().includes('lantern'), ['Lantern Road. Slow. People cry at it, or go home. Either way they are quiet.', 'Twenty-five coin, and do not play it at weddings.'], null,
-  () => [{ t: 'Pay 25', then: learn('lantern', 25, ['There. Slow, mind. Slower than that. Play it after dark; they like it sad after dark.']) }, { t: 'Not today.', then: () => null }]);
-topic('fiddler', 'The quick one you play', () => R.itemCount('x_fiddle') > 0 && !known().includes('fair'), () => flag('buskFine') ? ['Halwick Fair. The reel. I heard you the other day. You will do.', 'Forty coin. It is the one that pays, on a fair day.'] : ['The reel? When you can play the Cat clean, all the way through, ask me. Not before.'], null,
-  () => flag('buskFine') ? [{ t: 'Pay 40', then: learn('fair', 40, ['Faster than you think. Then a bit faster. Fair days, they throw money at it.']) }, { t: 'Not today.', then: () => null }] : [{ t: 'Fair enough.', then: () => null }]);
+const learn = (k, cost, lines) => () => { if (S.gold < cost) return { lines: [`It is ${cost}. I cannot read, but I can count.`] }; S.gold -= cost; X.sfx?.('coin'); known().push(k); X.toast?.(`Learned: ${TUNES[k].n}.`, 'skill'); return { lines }; };
+topic('fiddler', 'Teach me a tune', () => R.itemCount('x_fiddle') > 0 && !known().includes('lantern'), ['It is called Lantern Road. It is a slow one. When I play it people go quiet, and then they go home. I used to think that they did not like it. They were going to see if somebody was all right.', 'It is twenty-five coin. And do not play it at a wedding. I did, once.'], null,
+  () => [{ t: 'Pay 25', then: learn('lantern', 25, ['There. Do it slowly. You are not doing it slowly enough. You have to be able to hear them walking. And play it when it is dark, they like it better in the dark.']) }, { t: 'Not today.', then: () => null }]);
+topic('fiddler', 'The quick one you play', () => R.itemCount('x_fiddle') > 0 && !known().includes('fair'), () => flag('buskFine') ? ['Halwick Fair. That is the reel. I heard you, the other day, when you thought that there was nobody about. I think that you could do it.', 'It is forty coin. You will get it back, on a fair day. They cannot help it.'] : ['The reel? You would hurt yourself. Get the Cat clean, right through, without stopping, and then ask me again. I had to wait for two years.'], null,
+  () => flag('buskFine') ? [{ t: 'Pay 40', then: learn('fair', 40, ['It is faster than you think. And then, when you think that you have got it, it is faster than that. You will see their feet start. That is what it is for.']) }, { t: 'Not today.', then: () => null }] : [{ t: 'Fair enough.', then: () => null }]);
 X.buskTest = { start, hit, stop, state: () => B && { t: B.t, per: B.per, lead: LEAD, n: B.T.notes.length, hit: B.hit.slice(), k: B.k }, beatAt: i => B && beatAt(i), known, TUNES };

@@ -11,6 +11,7 @@ import { G, S, X, on, dayOf } from './core.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
 import { NPCS, npcAlive } from './people.js';
+import { isChild } from './kidtalk.js';      // somebody always got the children out
 import { BUILDINGS } from './places.js';
 import { landOf, flat } from './world.js';
 import { townOf, rolesOf } from './lives.js';
@@ -191,7 +192,7 @@ function scatter(line, sev, seed) { const F = FALLS[line], rate = SEV_DEAD[sev],
   const saved = new Set(); if (line === 'choir' && flag('anselOut')) saved.add('ansel'); if (line === 'river' && flag('boatMine')) saved.add('aldous'); if (line === 'harron' && EW().why !== 'hum' && st('jam') >= 100) saved.add('corwin');
   for (const k of valeFolk()) { if (!npcAlive(k) || fol.has(k) || S.world.moved?.[k]) continue; const n = NPCS[k], h = hashS(k + seed);
     const risk = F.risk.includes(k) && !saved.has(k) ? 2.2 : 1;
-    if ((h % 1000) / 1000 < Math.min(.9, rate * risk)) { const s = S.npc[k] = S.npc[k] || {}; s.dead = true; s.fellDay = dayOf(); out.dead.push(k); continue; }
+    if (!isChild(n) && (h % 1000) / 1000 < Math.min(.9, rate * risk)) { const s = S.npc[k] = S.npc[k] || {}; s.dead = true; s.fellDay = dayOf(); out.dead.push(k); continue; }
     let to = suits(n); if ((h >>> 10) % 100 < 18) { to = DIRS[(DIRS.indexOf(to) + 1 + (h >>> 17) % 3) % 4]; out.lost.push(k); }
     if (move(k, to)) { const l = S.world.since?.[k]; if (l) { const i = l.findIndex(m => m.id === 'moved'); if (i >= 0) l.splice(i, 1); }
       X.sinceAdd?.(k, out.lost.includes(k) ? 'fall_lost' : 'fall_' + line); if (out.lost.includes(k)) X.sinceAdd?.(k, 'fall_' + line); out.moved[k] = to; } }

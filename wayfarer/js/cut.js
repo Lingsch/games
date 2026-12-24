@@ -41,16 +41,16 @@ function tick(dt) {
     if (!F.cut_intro && S.clock < 1440 && !(S.stats.kills > 0)) { const y = hgt(p.x, p.z), dx = Math.sin(p.yaw), dz = Math.cos(p.yaw);
       return void play('intro', [
         { from: [60, 95, 150], to: [30, 60, 95], look: [0, 8, 0], dur: 4.2, text: 'The Vale of Hulrouhn, a hundred years after the summoner wars.' },
-        { from: [-70, 30, -60], to: [-40, 22, -75], look: [0, 10, -20], look2: [10, 8, 0], dur: 3.8, text: 'Halwick. The four passes are shut until further notice. Nobody has said whose notice.' },
-        { from: [p.x + dx * 9, y + 4.5, p.z + dz * 9], to: [p.x + dx * 4.2, y + 2, p.z + dz * 4.2], look: [p.x, y + 1.4, p.z], dur: 3.4, text: 'You have a little coin, and nowhere you have to be.' }]); }
+        { from: [-70, 30, -60], to: [-40, 22, -75], look: [0, 10, -20], look2: [10, 8, 0], dur: 3.8, text: 'This is Halwick. The four passes are shut, and nobody has been told for how long.' },
+        { from: [p.x + dx * 9, y + 4.5, p.z + dz * 9], to: [p.x + dx * 4.2, y + 2, p.z + dz * 4.2], look: [p.x, y + 1.4, p.z], dur: 3.4, text: 'You have a little money, and there is nowhere that you have to be.' }]); }
     if (!F.cut_fair && dayOf() % 7 === 0 && hourOf() >= 8 && hourOf() < 19 && Math.hypot(p.x, p.z) < 30) return void play('fair', [
-        { from: [-22, 14, 26], to: [20, 9, 22], look: [0, 6, -4], dur: 4.5, text: 'Fair Day in Halwick. Every seventh day, whether or not anybody has anything to sell.' }]);
+        { from: [-22, 14, 26], to: [20, 9, 22], look: [0, 6, -4], dur: 4.5, text: 'It is Fair Day in Halwick. It comes every seventh day, and people put on their good clothes for it.' }]);
     const T = Gm.thingNow?.(); if (!F.cut_thing && T && T.t > .6 && T.t < 2 && Math.hypot(T.x - p.x, T.z - p.z) < 120) { const w = (c.water ?? 0), a = Math.atan2(p.x - T.x, p.z - T.z);
-      return void play('thing', [{ from: [T.x + Math.sin(a) * 26, w + 5, T.z + Math.cos(a) * 26], to: [T.x + Math.sin(a + .25) * 17, w + 3, T.z + Math.cos(a + .25) * 17], look: [T.x, w + 2.5, T.z], dur: 3.6, text: 'Something in Dunmere has a look at you.' }]); }
+      return void play('thing', [{ from: [T.x + Math.sin(a) * 26, w + 5, T.z + Math.cos(a) * 26], to: [T.x + Math.sin(a + .25) * 17, w + 3, T.z + Math.cos(a + .25) * 17], look: [T.x, w + 2.5, T.z], dur: 3.6, text: 'There is something in Dunmere, and it is looking at you.' }]); }
     const m = c.spots.mill; if (!F.cut_wheel && F.raceOpen && m && Math.hypot(m.x - p.x, m.z - p.z) < 45) { const y = hgt(m.x, m.z);
-      return void play('wheel', [{ from: [m.x - 14, y + 3, m.z + 12], to: [m.x - 11, y + 5, m.z + 2], look: [m.x - 4, y + 2, m.z + 2], dur: 4.2, text: "Haskett's wheel, turning for the first time since the flood of '61." }]); }
+      return void play('wheel', [{ from: [m.x - 14, y + 3, m.z + 12], to: [m.x - 11, y + 5, m.z + 2], look: [m.x - 4, y + 2, m.z + 2], dur: 4.2, text: "This is Haskett's wheel. It has not turned since the flood of '61." }]); }
     if (!F.cut_bell && F.bellHung && Math.hypot(p.x, p.z) < 50) { const t = BUILDINGS.temple || { x: 0, z: -20 }, y = hgt(t.x, t.z); X.sfx?.('bell');
-      return void play('bell', [{ from: [t.x + 16, y + 6, t.z + 18], to: [t.x + 9, y + 13, t.z + 12], look: [t.x, y + 9, t.z], look2: [t.x, y + 12, t.z], dur: 4.2, text: 'The Dunmere bell, a little flat, over the roofs of Halwick.' }]); }
+      return void play('bell', [{ from: [t.x + 16, y + 6, t.z + 18], to: [t.x + 9, y + 13, t.z + 12], look: [t.x, y + 9, t.z], look2: [t.x, y + 12, t.z], dur: 4.2, text: 'That is the Dunmere bell, over the roofs of Halwick. It is a little flat.' }]); }
   }
 }
 on('enter', id => { const c = G.cell, p = G.player; if (!c?.dungeon || off() || !p) return; const y = p.y, dx = Math.sin(p.yaw), dz = Math.cos(p.yaw);      // the first time down

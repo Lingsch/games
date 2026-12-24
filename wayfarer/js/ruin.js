@@ -61,7 +61,7 @@ const SAFE = {
 };
 const at = k => { if (k.startsWith('in_')) { const b = BUILDINGS[k.slice(3)]; return b ? { x: b.x, z: b.z } : null; } return spot(k); };
 export const safeZones = () => { const f = F(); return f ? (SAFE[f.line]?.() || []).map(([k, r, why]) => ({ p: at(k), r, why })).filter(z => z.p) : []; };
-X.ruinSafe = (x, z) => safeZones().some(s => Math.hypot(s.p.x - x, s.p.z - z) < s.r);
+{ const r0 = X.ruinSafe; X.ruinSafe = (x, z) => !!r0?.(x, z) || safeZones().some(s => Math.hypot(s.p.x - x, s.p.z - z) < s.r); }
 
 // ---------- building it ----------
 let built = null, pools = [];

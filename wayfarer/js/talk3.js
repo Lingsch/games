@@ -8,7 +8,8 @@
 //     the log can be copied out whole, so the misses can be sent back and taught to the game.
 import { G, S, X, dayOf, hourOf } from './core.js';
 import * as R from './rules.js';
-import { NPCS, whereIs } from './people.js';
+import { NPCS, whereIs, firstOf } from './people.js';
+import { isChild, kid, kids, KIDFAV } from './kidtalk.js';
 import { BUILDINGS } from './places.js';
 import { landOf } from './world.js';
 import { MAPN, card, bind, open, close } from './ui.js';
@@ -42,7 +43,7 @@ const KEEP = ['I have never heard of it. I have lived here long enough that I wo
 const TOLD = ['', 'Mind how you go.', 'You cannot miss it, though people do.', 'Keep to the road and you will not go wrong.'];
 // where a place is, as this person would tell it
 export function wayTo(e, p) { const n = e.npc, T = R.dispOf(n);
-  if (T < 22) return { lines: [pickBy(HATE, e.key, p.key)] };
+  if (T < 22) return { lines: [isChild(e.npc) ? kid(e.key, 'refuse') : pickBy(HATE, e.key, p.key)] };
   if (SECRET.test(p.key) && !KEEPERS[n.faction] && T < 70) return { lines: [pickBy(KEEP, e.key, p.key)] };
   const from = standAt(e), d = Math.hypot(p.x - from.x, p.z - from.z);
   if (d > 600 && n.faction !== 'watch' && hashS(e.key + p.key) % 3 === 0) return { lines: [pickBy(NOTKNOW, e.key, p.key)] };      // Build 16.0: the Watch always knows the way (Rod: guards should help)
@@ -50,7 +51,7 @@ export function wayTo(e, p) { const n = e.npc, T = R.dispOf(n);
   S.world.dirTo = { name: p.name, x: to.x, z: to.z, day: dayOf(), lie: to !== p || undefined }; S.track = 'dirto';
   return { lines: [`${p.name}? ${way(from, to)} ${pickBy(TOLD, e.key, p.key)}`.trim()], toast: `The compass is following the way to ${p.name}.` }; }
 // where a person is, at this hour
-export function whereWho(e, o) { const n = e.npc, T = R.dispOf(n); if (T < 22) return { lines: [pickBy(HATE, e.key, o.id)] };
+export function whereWho(e, o) { const n = e.npc, T = R.dispOf(n); if (T < 22) return { lines: [isChild(e.npc) ? kid(e.key, 'refuse') : pickBy(HATE, e.key, o.id)] };
   if (o.id === n.id) return { lines: ['That is me. You are talking to me, and I am standing here in front of you.'] };
   const w = whereIs(o, hourOf()); if (!w || w.gone) return { lines: [`${o.name}? Not about, these days. I have not seen them in a good while, and I could not tell you where they have gone.`] };
   let at; if (w.cell === 'vale') at = { x: w.x, z: w.z }; else { const b = BUILDINGS[(w.cell || '').replace(/^in_/, '')]; at = b ? { x: b.x, z: b.z } : null; }
@@ -67,6 +68,7 @@ const HOW = {
   striver: ['Busy, and doing well out of it. There is more work than hours, which is the right way round. Ask me again in a year and I will have more to tell.', 'It could be better, and it will be soon. I have plans laid for the season, and most of them are going the way I meant them to.', 'Well enough to be getting on with. I do not stop long enough to think about it, in truth. What is it you need from me?'],
 };
 const HOWDEAD = ['How am I? I am dead. I know it, and knowing it does not help. Ask me something I can answer.', 'Cold. It does not go away, whatever I stand next to. I remember being warm, and I cannot remember what it felt like.', 'Better than I was when it happened, and worse than I was before that. There is not much else to say about being as I am.'];
+HOW.child = kids('', 'how');
 export function howAreYou(e, L, st) { const o = L.outlook, T = R.dispOf(e.npc), c = (st.asked.how = (st.asked.how || 0) + 1);
   if (L.dead) return { lines: [pickBy(HOWDEAD, e.key, '' + c)] };
   if (c > 2) return { lines: [pickBy(['No different from when you last asked. It was kind of you the first time, but nothing has changed since.', 'The same as I told you before. If anything changes, I expect you will see it in my face before I say it.', 'You have asked me that already today, and the answer has not moved. Was there something else?'], e.key, '' + c)] };
@@ -147,7 +149,7 @@ const SMALL = [
   [/\b(favou?rite (pastime|thing to do)|what do you (like|enjoy)( to do| doing)\b|what do you do for (fun|pleasure)|for fun|your pastime|hobby|hobbies|spare time|free time|when you are not working)\b/, FAV.hobby.map(f => f[0]), 'There is nothing I do now for the pleasure of it. I walk. I remember. That is all there is.'],
   [/\b(are you married|your (wife|husband|sweetheart)|have you (any )?children|your children|any family|do you have (a )?family)\b/, ['That is a longer story than it sounds, and not one I tell on a first asking. Ask me where I grew up, and we may come round to it.', 'There are people I answer to, and people who answer to me. More than that I keep for those who have earned it. I mean no offence.', 'I have had family, and I have lost some of it. Get to know me a little, and I will tell you about them properly.'], 'There were people who were mine. I hope they are well. I do not go and look, for their sake.'],
 ];
-export const favOf = (key, kind) => { const i = { food: 0, drink: 1, hobby: 4 }[kind], loc = (FAVL[homeLand(key)] || {})[kind]; if (loc && hashS(key + 'local' + kind) % 10 < 6) return pickBy(loc, key, 's' + i); return pickBy(FAV[kind], key, 's' + i); };      // [what they say, the item]: the same one they name when asked
+export const favOf = (key, kind) => { if (isChild(NPCS[key])) return KIDFAV[kind](key); const i = { food: 0, drink: 1, hobby: 4 }[kind], loc = (FAVL[homeLand(key)] || {})[kind]; if (loc && hashS(key + 'local' + kind) % 10 < 6) return pickBy(loc, key, 's' + i); return pickBy(FAV[kind], key, 's' + i); };      // [what they say, the item]: the same one they name when asked
 // more answers (Build 11.3: Rod asked for double)
 SMALL[2][1].push('I have stopped keeping count. Somewhere past the middle of my life, I should think. The knees say older, and the heart says younger, and I believe the knees.',
   'I was born the year the river froze right across. The old people still talk about that winter. Count back from there, if you want a number.',
@@ -160,7 +162,7 @@ SMALL[3][1].push('There is a ring round the moon these last nights. My grandmoth
 SMALL[5][1].push('There is someone, and there has been for a long while. I do not talk about them to people I have only just met. It is nothing against you.',
   'That is close to the bone for a first question. I will say that I do not go home to an empty house, and leave the rest for another day.',
   'Family is a large word. Some of mine are in the ground and some are down the road, and one I have not spoken to in years. Ask me again when we know each other.');
-export function smallTalk(e, text, L, st) { for (let i = 0; i < SMALL.length; i++) { const [re, lines, dead] = SMALL[i]; if (!re.test(text)) continue; const c = (st.asked['s' + i] = (st.asked['s' + i] || 0) + 1); if (L.dead) return { lines: [dead] }; if (R.dispOf(e.npc) < 22) return { lines: [pickBy(HATE, e.key, 's' + i).replace('Find it yourself.', 'That is no business of yours.').replace('I know where it is, and I am not going to tell you. You have not earned so much as directions from me.', 'I am not going to tell you. You have not earned so much as small talk from me.')] }; if (i === 0 || i === 1 || i === 4) (st.fav = st.fav || {})[['food', 'drink', '', '', 'hobby'][i]] = 1; return { lines: [(c > 1 ? 'As I said. ' : '') + (i === 0 ? favOf(e.key, 'food')[0] : i === 1 ? favOf(e.key, 'drink')[0] : i === 4 ? favOf(e.key, 'hobby')[0] : pickBy(lines, e.key, 's' + i))] }; } return null; }
+export function smallTalk(e, text, L, st) { for (let i = 0; i < SMALL.length; i++) { const [re, lines, dead] = SMALL[i]; if (!re.test(text)) continue; const c = (st.asked['s' + i] = (st.asked['s' + i] || 0) + 1); if (isChild(e.npc) && (R.dispOf(e.npc) < 22 || i === 2 || i === 3 || i === 5)) return { lines: [kid(e.key, R.dispOf(e.npc) < 22 ? 'refuse' : { 2: 'age', 3: 'weather', 5: 'family' }[i], c - 1)] }; if (L.dead) return { lines: [dead] }; if (R.dispOf(e.npc) < 22) return { lines: [pickBy(HATE, e.key, 's' + i).replace('Find it yourself.', 'That is no business of yours.').replace('I know where it is, and I am not going to tell you. You have not earned so much as directions from me.', 'I am not going to tell you. You have not earned so much as small talk from me.')] }; if (i === 0 || i === 1 || i === 4) (st.fav = st.fav || {})[['food', 'drink', '', '', 'hobby'][i]] = 1; return { lines: [(c > 1 ? 'As I said. ' : '') + (i === 0 ? favOf(e.key, 'food')[0] : i === 1 ? favOf(e.key, 'drink')[0] : i === 4 ? favOf(e.key, 'hobby')[0] : pickBy(lines, e.key, 's' + i))] }; } return null; }
 // ---------- the talk log ----------
 const LOG = () => S.talkLog || (S.talkLog = []);
 export function logLine(e, said, reply, miss) { const l = LOG(); l.push({ d: dayOf(), who: e.npc?.name || e.name || '?', said: String(said).slice(0, 200), reply: (reply || []).join(' ').slice(0, 400), miss: miss ? 1 : 0 }); if (l.length > 300) l.splice(0, l.length - 300); return l.length - 1; }
@@ -179,6 +181,6 @@ X.talkLogCard = () => { const l = LOG(), flagged = l.filter(r => r.flag), missed
 // the compass follows the way you were told
 X.dirTask = () => { const d = S.world?.dirTo; if (!d) return null; const p = G.player; if (p && G.cell?.outdoor && Math.hypot(p.x - d.x, p.z - d.z) < 12) { S.world.dirTo = null; if (S.track === 'dirto') S.track = 'none'; X.toast?.(`${d.name}.`, 'place'); return null; } return { id: 'dirto', name: `The way to ${d.name}`, text: `The way to ${d.name}, as I was told it`, mark: { x: d.x, z: d.z } }; };
 // a person named anywhere in a sentence: full name first, then a first name of four letters or more
-export function personIn(text, not) { let best = null, bl = 0; for (const k in NPCS) { const o = NPCS[k]; if (!o?.name || k === not || /Sellsword|^Marine |^Deputy [A-Z][a-z]+$|^Thorn Sister/.test(o.name)) continue; const full = o.name.toLowerCase().replace(/[’'.]/g, ''); const first = full.replace(/^(old|sister|brother|warden|watchman|watchwoman|teller|clerk|junior clerk|master|mayor|mrs|goodwife|granny|captain|ma|big|netmender|widow|farmer|lieutenant|admiral|high priestess|chief|forgemaster|sheriff|deputy|baron|slag-sister|quiet|mother|quartermaster) /, '').split(' ')[0];
-    for (const w of [full, first]) { if (w.length < 4 || w.length <= bl) continue; if (new RegExp('(^|[^a-z])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z]|$)').test(text)) { best = o; bl = w.length; } } } return best; }
+export function personIn(text, not) { let best = null, bl = 0; for (const k in NPCS) { const o = NPCS[k]; if (!o?.name || k === not || /Sellsword/.test(o.name)) continue; const full = o.name.toLowerCase().replace(/[’'.]/g, ''); const first = firstOf(o).toLowerCase().replace(/[’'.]/g, '');
+    for (const w of [full, first]) { if (w.length < 3 || w === 'ash' || w.length <= bl) continue; if (new RegExp('(^|[^a-z])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z]|$)').test(text)) { best = o; bl = w.length; } } } return best; }
 X.talkWhere = { placeIn, personIn, wayTo, whereWho, howAreYou, logLine, places, smallTalk };

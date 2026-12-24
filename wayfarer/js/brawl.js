@@ -9,23 +9,23 @@ import { Q } from './quests.js';
 import { close } from './ui.js';
 
 const WHO = {
-  bram: { stake: 10, say: ['A scrap? Ten coin. Fists. If you bleed on the hides, you buy the hides.'], win: ['Fine. FINE. Take it. My nose was ugly anyway.'], lose: ['Down you go. Ten coin, and mind the hides.'] },
-  hetta: { stake: 20, say: ['Twenty coin says you fall over. Fists only. I will not hit you with the hammer. Probably.'], win: ['Hah. Good arm. Come and swing a hammer for me some time.'], lose: ['Told you. Get up slowly.'] },
-  odd: { stake: 25, say: ['Twenty-five. Fists. Nobody goes for the eyes. That is the rule. It is the only rule.'], win: ['Ow. Do not tell the door.'], lose: ['Stay down. The door says stay down.'] },
-  brakka: { stake: 40, say: ['The Varr settle things with hands. Forty coin. Fall down and it is over. Get up and it is not.'], win: ['Good. The Varr will hear of this. I will tell it as a draw.'], lose: ['You got up twice. That is something. It is not enough.'] },
+  bram: { stake: 10, say: ['You want to fight me? With your hands? It would be ten coin. My wife must not hear about it. And please do not bleed on the hides.'], win: ['All right! That is enough. Here is your money. I think that you have straightened my nose.'], lose: ['Stay there for a minute. Do not get up too quickly. That was a good one, though, you nearly had me.'] },
+  hetta: { stake: 20, say: ['I would do it for twenty. It would only be fists. I will put the hammer over there, where I cannot reach it.'], win: ['You have a good arm on you. Where did you get that? Come round, one day, and I will let you hit something that is hot.'], lose: ['There. I have got you. Sit down on that. You dropped your left, you know. I used to do that.'] },
+  odd: { stake: 25, say: ['It is twenty-five, and it is only fists, and nobody goes for the eyes. I promised my mother about the eyes.'], win: ['That hurt. That really hurt. Would you tell them that it was the door?'], lose: ['You had better stay down. Please. I do not like it when they get up again.'] },
+  brakka: { stake: 40, say: ['When we have a quarrel we do it with our hands, and then we eat together. It is forty coin. If you fall down, then it is over. If you get up, then it is not.'], win: ['That was good. I have not been on my back since I was sixteen. I had forgotten what the sky looks like from down here.'], lose: ['You got up twice. I will tell them that. There are not many who get up once.'] },
 };
 let B = null;      // the scrap going on: { e, key, stake, wind, t, wep, cell }
 
 function start(e) {
   const w = WHO[e.key], p = G.player;
-  if (S.gold < w.stake) return { lines: ['You have not got the stake. I do not fight for nothing. Nobody does.'] };
+  if (S.gold < w.stake) return { lines: ['You have not got the money to put down. Then I will not. If there is nothing on it then it is only two people being unkind.'] };
   if (G.menu) close(); S.gold -= w.stake; X.sfx?.('coin');
   const wep = S.eq.weapon || null; if (wep) { R.equip(wep, true); X.regear?.(); }      // fists only: the weapon goes away for the fight
   e.brawl = true; e.hostilePC = true; e.talking = false; e.yielded = false; e.ai.tgt = p; e.ai.alertT = 10; e.ai.wx = null;
   if (e.model.mounts?.weapon) e.model.mounts.weapon.visible = false;
   B = { e, key: e.key, stake: w.stake, wind: 30 + (e.lvl || 5) * 3, t: 0, wep, cell: G.cell };
   (S.world.brawl = S.world.brawl || {})[e.key] = dayOf();
-  X.toast?.(wep ? 'You put your weapon away. Fists up.' : 'Fists up.'); Gm.bark(e, pick(['Come on, then.', 'Fists up.', 'I have been looking forward to this.']));
+  X.toast?.(wep ? 'You put your weapon away, and you put up your fists.' : 'Fists up.'); Gm.bark(e, pick(['Come on, then.', 'Fists up.', 'I have been thinking about this all day.']));
   return null;
 }
 function end(how) {
@@ -34,11 +34,11 @@ function end(how) {
   e.hostilePC = false; e.ai.tgt = null; e.ai.alertT = 0; e.yielded = false; if (how !== 'foul' && S.npc[e.key]) S.npc[e.key].hostile = 0;      // a foul: the blow that caused it is judged as an ordinary assault
   if (b.wep && !S.eq.weapon && R.itemCount(b.wep) > 0) { R.equip(b.wep, true); X.regear?.(); }
   const st = S.stats; st.brawls = (st.brawls || 0) + 1;
-  if (how === 'win') { S.gold += b.stake * 2; X.sfx?.('coin'); st.brawlsWon = (st.brawlsWon || 0) + 1; R.gain('athletics', 12); Gm.bark(e, pick(WHO[b.key].win)); X.toast?.(`You win. ${b.stake * 2} coin.`, 'loot'); }
-  else if (how === 'lose') { R.gain('athletics', 5); Gm.bark(e, pick(WHO[b.key].lose)); X.toast?.('You lose. The stake is theirs.'); }
-  else if (how === 'draw') { S.gold += b.stake; X.toast?.('Neither of you will go down. Call it a draw; the stake comes back.'); }
-  else if (how === 'ran') X.toast?.('You walked off. The stake is theirs.');
-  else if (how === 'foul') X.toast?.('That was not a fist. Now it is not a scrap, either.', 'warn');
+  if (how === 'win') { S.gold += b.stake * 2; X.sfx?.('coin'); st.brawlsWon = (st.brawlsWon || 0) + 1; R.gain('athletics', 12); Gm.bark(e, pick(WHO[b.key].win)); X.toast?.(`You have won. That is ${b.stake * 2} coin.`, 'loot'); }
+  else if (how === 'lose') { R.gain('athletics', 5); Gm.bark(e, pick(WHO[b.key].lose)); X.toast?.('You have lost, and they have kept the stake.'); }
+  else if (how === 'draw') { S.gold += b.stake; X.toast?.('Neither of you will go down. You call it a draw, and you both get your money back.'); }
+  else if (how === 'ran') X.toast?.('You walked away from it. They have kept the stake.');
+  else if (how === 'foul') X.toast?.('That was not a fist. It has stopped being a game.', 'warn');
   window.__brawl = { how, key: b.key };
 }
 // combat.js asks these. A fair blow is a bare fist in melee; anything else ends the scrap as an assault.
@@ -61,6 +61,6 @@ function tick(dt) {
 const t0 = X.questTick; X.questTick = dt => { t0?.(dt); tick(dt); };
 
 const { topic } = Q;
-for (const k in WHO) topic(k, 'A friendly scrap?', () => !B && S.world.brawl?.[k] !== dayOf() && !S.npc[k]?.hostile, WHO[k].say, null,
+for (const k in WHO) topic(k, 'Would you like a friendly fight?', () => !B && S.world.brawl?.[k] !== dayOf() && !S.npc[k]?.hostile, WHO[k].say, null,
   () => [{ t: `Stake ${WHO[k].stake}`, then: e => start(e) }, { t: 'Not today.', then: () => null }]);
 X.brawlTest = { state: () => B && { key: B.key, wind: B.wind, t: B.t }, end, WHO };

@@ -9,8 +9,9 @@
 // remember what was said. No jokes in here: the game is not a comedy.
 import { G, S, X, dayOf, mulberry32 } from './core.js';
 import * as R from './rules.js';
-import { NPCS } from './people.js';
-import { PINNED } from './lives2.js';
+import { NPCS, callName, firstOf } from './people.js';
+import { isChild, kid, kids } from './kidtalk.js';
+import { PINNED, NOT } from './lives2.js';
 import { MOMENTS3 } from './lives3.js';
 import { MOMENTS4 } from './lives4.js';
 import { placeIn, personIn, wayTo, whereWho, howAreYou, smallTalk } from './talk3.js';
@@ -195,6 +196,7 @@ const DEFLECT = {
   devout: ['That is not for me to say. Some questions belong to the Four and not to the people who serve them. Ask me about the town, or about my own life, and I can answer.', 'I would have to think on that, and pray on it, before I gave you an answer worth having. Ask me something simpler in the meantime.', 'I have no answer for that. Perhaps there is none to be had. If you are looking for a person or a place, though, I can help you there.'],
   striver: ['I do not see how that concerns either of us. Tell me what you need: a name, a place, the news. Those I can give you quickly.', 'Let us keep to business. I did not follow what you meant, and I would rather not guess at it. Ask me where something is, or what I do.', 'I have work waiting, and I did not understand the question. Put it another way, or ask me about the town. What do you need?'],
 };
+DEFLECT.child = kids('', 'deflect');
 const REFUSE = ['I do not know you well enough for that. It is not a thing I tell people I met this week. Come back when we have spoken more.', 'That is my own business, and I keep it to myself. I mean no offence by it. Ask me something else.', 'Why would I tell a stranger that? You may be a decent sort, but I do not know it yet, and that is not a story for people I do not know.', 'Not to you, and not yet. Let me see what kind of person you are first. People here take their time with newcomers.'];
 const NOTHING = ['No. There has been nothing like that in my life, and I am glad of it. I have had other troubles. Ask me about those, if you want to know me.', 'No. You have me confused with someone else, I think. I do not know who told you that, but it was not about me.', 'That never happened to me. I can see why you might ask, but no. My life went another way, and I will tell you about it if you ask.', 'No, not me. I have known people it happened to, and I would not wish it on anyone. Mine is a different story.', 'I cannot say that it did. Whoever you heard it of, it was not me. Ask me where I grew up, or what I do, and I will tell you true.'];
 const AGAIN = ['As I said. ', 'I have told you this. ', 'You asked me before. '];
@@ -225,13 +227,14 @@ const EX = {}; for (const [a, b] of EXCL) { (EX[a] = EX[a] || []).push(b); (EX[b
 // what is already written about a person rules out the rolled moments that would restate it differently
 const PINFACT = [[/\bmy (father|mother|da|mam)\b|\bfrom my father\b/i, ['1c']], [/\b(my husband|my wife|married|widow)\b/i, ['5a', '5b', '5j', '5k', '5l', '5p']], [/\bmy (brothers|brother)\b/i, ['1c']], [/\b(my son|my daughter|children)\b/i, ['5d', '6a']]];
 const pinNot = {}; for (const k in PINNED) { const t = PINNED[k].m.map(a => `${a[4]} ${a[5]} ${a[6]}`).join(' ') + ' ' + (NPCS[k]?.bio || '') + ' ' + (NPCS[k]?.name || ''); pinNot[k] = PINFACT.filter(([re]) => re.test(t)).flatMap(x => x[1]); }
-const FIXDEATH = { gubbins: '8e', jonas: '8a', ell: '8d' };      // how these dead died is already written
+for (const k in NOT) pinNot[k] = [...(pinNot[k] || []), ...NOT[k]];
+const FIXDEATH = { gubbins: '8e', jonas: '8a' };      // how these dead died is already written
 const YOUNGBAN = ['6a', '6q', '6l', '6o', '6k', '4h', '4l', '4n'];
 const HAILED = {};      // the dead you have spoken to, by key
 const YOUNG = new Set(['ysa', 'prentice', 'moth', 'pim', 'lark', 'ketta']);      // too young to have done some things
 const WRIT = { merrin: 1, pruitt: 1, harrow: 1 };      // their husband's death is already written: no second marriage or second loss on top
 const FRAME = { vow: 'None of that is permitted to me. You understand what I am telling you.', oath: 'My captain does not know. I would not keep the post if it were known.', wed: 'It is not known at home. It will not be.', trade: 'It would not help my custom if that were known.', heal: 'People bring me their children. They do not need to know that.' };
-const isDead = n => !!n.look?.kind, child = n => (n.look?.h || 1) < .75 && !n.look?.old;
+const child = isChild, isDead = n => !!n.look?.kind && !child(n);      // Little Wat does not know that he is dead
 const lifeless = n => !PINNED[n.id] && child(n);      // only children have no past to ask about
 export function rolesOf(n) { const r = [], t = `${n.name} ${n.title || ''}`; if (['temple', 'sun', 'moon', 'choir'].includes(n.faction) || /\b(Sister|Brother|Priestess|Mother-of)\b/.test(t)) r.push('vow'); if (n.guard || /\b(Watchman|Watchwoman|Warden|Deputy|Sheriff|Marine|Lieutenant)\b/.test(t)) r.push('oath'); if (n.sells) r.push('trade'); if (['granny', 'zeli', 'nettle'].includes(n.id)) r.push('heal'); return r; }
 const standOf = (n, ids) => { const s = new Set(rolesOf(n)); if (ids.includes('5a') || ids.includes('5b')) s.add('wed'); return s; };
@@ -253,9 +256,9 @@ export function lifeOf(key, shallow, deep) { const n = NPCS[key] || HAILED[key];
   let made = 0; for (const s of order) { if (made >= dug) break; if (add(s)) made++; }
   const score = { fatalist: 0, grateful: 0, bitter: 0, devout: 0, striver: 0 }, W = { loss: ['fatalist', 'devout'], hunger: ['bitter'], faith: ['devout', 'devout'], debt: ['striver', 'bitter'], law: ['striver'], love: ['grateful', 'grateful'], craft: ['grateful'], war: ['fatalist', 'bitter'], magic: ['devout'], road: ['grateful'], beasts: ['grateful'], fire: ['grateful'], water: ['devout'], sea: ['fatalist'], bandits: ['bitter'], ravage: ['fatalist'] };
   for (const id of ids.slice(0, coreN)) for (const g of MOMENTS[id].tags) for (const o of W[g] || []) score[o]++;
-  const r2 = mulberry32(hashS('o' + key + (S.seed || 1))), outlook = pin?.o || OUTLOOKS.slice().sort((a, b) => score[b] - score[a] || r2() - .5)[0];
+  const r2 = mulberry32(hashS('o' + key + (S.seed || 1))), outlook = child(n) ? 'child' : pin?.o || OUTLOOKS.slice().sort((a, b) => score[b] - score[a] || r2() - .5)[0];
   const liar = r2() < .34, lieOn = liar ? ids.slice(0, coreN).find(id => MOMENTS[id].lie) || null : null, side = r2() < .75 ? Math.floor(r2() * TOWNS[town].sides.length) : -1;
-  return { key, ids, core: ids.slice(0, coreN), outlook, lieOn, town, side: none || n.hailed ? -1 : side, none, dead, stand: [...standOf(n, ids)], who: ctx.who, clash: clashOf(n, ids), more: made >= dug && order.length > dug }; }
+  return { key, ids, core: ids.slice(0, coreN), outlook, lieOn, town, side: none || n.hailed || child(n) ? -1 : side, none, dead, stand: [...standOf(n, ids)], who: ctx.who, clash: clashOf(n, ids), more: made >= dug && order.length > dug }; }
 const pickBy = (arr, key, salt = '') => arr[hashS(key + salt) % arr.length];
 const known = () => S.world.lifeKnown || (S.world.lifeKnown = {});
 const trustOf = n => R.dispOf(n);
@@ -271,12 +274,12 @@ function pairFor(L, st, id) { for (const o of L.ids) { if (o === id || !((st.rev
 // Build 11.8: a short hint is followed by a line that says there is more, in the speaker's own temper
 const HTAIL = { fatalist: ['That is as much as I say about it to someone I have only just met.', 'There is more to it. There always is.'], grateful: ['I will tell you the rest some time, if you want it. Not today.', 'It sounds small when I say it like that. It was not.'],
   bitter: ['And that is all you are getting until I know you better.', 'Do not ask me for the rest of it. Not yet.'], devout: ['The Four know the rest of it. One day, perhaps, so will you.', 'I have made my peace with most of it. Most.'],
-  striver: ['I do not dwell on it. There is too much to do.', 'It made me what I am, more or less. Ask me again some day.'] };
+  striver: ['I do not dwell on it. There is too much to do.', 'It made me what I am, more or less. Ask me again some day.'], child: kids('', 'tail') };
 function tell(e, L, id, st, force) { const n = e.npc, m = MOMENTS[id], T = trustOf(n), tags = tagsOf(L.ids.filter(x => x !== id)); for (const g of L.stand) tags.add(g); let depth = force || (T >= 72 ? 3 : T >= 55 ? 2 : 1);
   const cl = L.clash.includes(id); if ((m.secret || cl) && depth === 2 && !st.caught && !force && T < 65) depth = 1;
   const lying = L.lieOn === id && !st.caught && depth < 3, had = st.rev[id] || 0, plain = reOf(m, id, L, st, tags) || m.p; let out;
   if (lying) { out = [m.lie]; st.lied = id; }
-  else if (depth === 1) out = [m.h.split(' ').length < 12 ? `${m.h} ${HTAIL[L.outlook || 'fatalist'][hashS(e.key + id) % 2]}` : m.h];
+  else if (depth === 1) out = [m.h.split(' ').length < (m.own ? 15 : 12) ? `${m.h} ${HTAIL[L.outlook || 'fatalist'][hashS(e.key + id) % 2]}` : m.h];
   else { const pk = (had >= 2 || depth === 3) ? pairFor(L, st, id) : null;
     if (depth === 2 && had >= 2 && pk) { out = [PAIRS[pk]]; st.rev['p' + pk] = 1; warm(e, st, 1); st.asked[id] = (st.asked[id] || 0) + 1; return out; }      // asked again, with both halves heard: what the two have to do with each other
     out = depth === 2 ? [plain] : had < 2 ? [plain, m.d] : [m.d];
@@ -287,8 +290,30 @@ function tell(e, L, id, st, force) { const n = e.npc, m = MOMENTS[id], T = trust
   st.rev[id] = Math.max(had, lying ? 1 : depth); if (!lying && depth >= 2) warm(e, st, 1); return out.map(x => x.replace('{who}', NPCS[L.who?.key]?.name || 'someone here').replace('{what}', L.who ? MOMENTS[L.who.id].g : '')); }
 const warm = (e, st, d) => { const day = dayOf(); if (st.wDay !== day) { st.wDay = day; st.wN = 0; } if (st.wN >= 4) return; st.wN++; bump(e.key, d); };
 const speech = (base, n) => Math.random() * 100 < base + R.sk('speech') * .6 + (trustOf(n) - 50) * .3;
-const firstName = n => n.name.replace(/^(Old|Sister|Brother|Warden|Watchman|Watchwoman|Teller|Clerk|Junior Clerk|Master|Mayor|Mrs\.|Goodwife|Granny|Captain|Ma|Big|Netmender) /, '').split(' ')[0];
-function whoIn(text, n) { const t = townOf(n); for (const k in NPCS) { const o = NPCS[k]; if (k === n.id || !o?.name || townOf(o) !== t || lifeless(o) || /Sellsword|Watchman|Watchwoman/.test(o.name)) continue; const f = firstName(o).toLowerCase(); if (f.length > 2 && new RegExp('\\b' + f.replace(/[^a-z]/g, '') + '\\b').test(text)) return o; } return null; }
+const firstName = callName;
+function whoIn(text, n) { const t = townOf(n); for (const k in NPCS) { const o = NPCS[k]; if (k === n.id || !o?.name || townOf(o) !== t || lifeless(o) || /Sellsword/.test(o.name)) continue; const f = firstOf(o).toLowerCase(); if (f.length > 2 && new RegExp('\\b' + f.replace(/[^a-z]/g, '') + '\\b').test(text)) return o; } return null; }
+
+// a child is asked something (17.3): what only a child would say comes first, and what is left over goes on below
+function kidSay(e, text, raw, L, st, T) { const k = e.key, n = e.npc, one = q => { const c = st.asked['k' + q] = (st.asked['k' + q] || 0) + 1; return { lines: [kid(k, q, c - 1)] }; };
+  if (/\b(or else|unless you pay|pay me|tell everyone|tell the watch|keep quiet|my silence|blackmail)\b/.test(text)) { bump(k, -12); townTalk(n, -2); return one('coin'); }
+  if (/\b(kill you|hurt you|threaten|break your|or i will|fool|idiot|stupid|ugly|hate you|worthless|coward|shut up)\b/.test(text)) { bump(k, -10); townTalk(n, -2); return one('mam'); }
+  if (/\b(liar|lying|lie|not true|not what i heard|the truth|truth)\b/.test(text)) return one('lie');
+  if (/\b(come with me|travel with me|follow me|join me|come along)\b/.test(text)) return one('come');
+  if (/\b(sorry|that is hard|that must|thank you|thanks)\b/.test(text)) { warm(e, st, 2); return one('sorry'); }
+  if (/\b(how are you|how are things|how have you been|how is life|you well|you keeping|how goes it|how is it going)\b/.test(text)) return (st.asked.khow || 0) >= 3 ? one('again') : one('how');
+  if (/\b(how old are you|your age|what age are you|when were you born)\b/.test(text)) return one('age');
+  if (/\b(who are you|your name|what are you called)\b/.test(text)) return { lines: [`I am ${firstOf(n)}.`, kid(k, 'self')] };
+  if (/\b(about me|know of me|think of me|remember me)\b/.test(text)) return one(S.bounty > 0 ? 'youWant' : T < 35 ? 'youBad' : 'you');
+  const hit = L.ids.find(id => MOMENTS[id].kw.test(text)); if (hit) return T < 30 ? one('refuse') : { lines: tell(e, L, hit, st) };
+  if (/\b(your work|your job|your trade|what do you do(?! for| when| in your)|what are you doing)\b/.test(text)) return one('does');
+  if (/\b(where do you live|your house|your home|childhood|grew up|grow up|where are you from|born)\b/.test(text)) return T < 30 ? one('refuse') : one('live');
+  if (/\b(family|parents|mother|father|brothers?|sisters?|mam|dad)\b/.test(text) && /\b(you|your)\b/.test(text)) return T < 30 ? one('refuse') : one('family');
+  if (/\b(what happened here|this town|this place|the town)\b/.test(text)) { st.rev.town = 1; return { lines: [kid(k, 'home'), kid(k, 'place')] }; }
+  if (TOWNS[L.town].kw.test(text)) return one('town');
+  if (/^(i |im |i am |my |when i )/.test(text) && text.split(' ').length >= 4 && !/\b(you|your)\b|\?/.test(text)) { const t0 = String(raw).trim().slice(0, 140); if (!st.said.includes(t0)) { st.said.push(t0); if (st.said.length > 4) st.said.shift(); warm(e, st, 2); } return one('tellYou'); }
+  if (/\b(go on|tell me more|more|and then|what else|before that|after that|your past|your life|your story)\b/.test(text)) { const un = L.ids.find(id => !(st.rev[id] >= 2)); return T < 55 ? one('refuse') : un ? { lines: tell(e, L, un, st) } : one('all'); }
+  for (const id in MOMENTS) if (!MOMENTS[id].small && !MOMENTS[id].own && MOMENTS[id].kw.test(text) && /\b(were you|did you|have you|was your|did your|you ever|were your)\b/.test(text)) return one('not');
+  return null; }
 
 // things typed that mean one of the old buttons
 const CLICK = [[/\b(trade|buy|sell|wares|shop|goods|stock|barter)\b/, /Trade/], [/\b(train|training|teach me|lesson)\b/, /Training/], [/\b(spells?|magic lessons)\b/, /Spells/], [/\b(bed|room|sleep|lodging)\b/, /bed for the night/], [/\b(rumou?rs?|news|heard anything|gossip|what is new)\b/, /Heard anything/], [/\b(bounty|fine|crime)\b/, /bounty/], [/\b(come with me|join me|travel with|hire you|follow me)\b/, /Travel with me|Follow me/], [/\b(wait here|stay here)\b/, /Wait here/], [/\b(ride|take me to|lift)\b/, /Ride along/]];
@@ -300,7 +325,8 @@ export function say(e, raw, labels = []) { const n = e.npc, text = String(raw ||
   for (const [re, btn] of CLICK) if (re.test(text) && labels.some(l => btn.test(l))) return { click: btn };
   // a quest topic or one of their own topics, by its words
   { const words = text.split(' ').filter(w => w.length > 3); let best = null, bs = 0; for (const l of labels) { const lw = l.toLowerCase().replace(/[^a-z ]/g, ' ').split(' ').filter(w => w.length > 3); if (!lw.length || /Goodbye|Flatter|Slip them|Back/.test(l)) continue; const sc = lw.filter(w => words.includes(w)).length / lw.length; if (sc > bs) { bs = sc; best = l; } } if (best && bs >= .5) return { click: new RegExp('^' + best.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$') }; }
-  if (L.none && (/\b(go on|tell me more|your past|your life|your story|childhood|grew up|grow up|where are you from|born|your family|your parents|your home|your mother|your father)\b/.test(text) || Object.values(MOMENTS).some(m => m.kw.test(text) && /\b(you|your)\b/.test(text)))) return { lines: [n.look?.kind ? 'That was a long time ago. Most of it is gone.' : 'I am not meant to talk about home to people I do not know.'] };
+  if (child(n)) { const r = kidSay(e, text, raw, L, st, T); if (r) return r; }
+  if (L.none && !child(n) && (/\b(go on|tell me more|your past|your life|your story|childhood|grew up|grow up|where are you from|born|your family|your parents|your home|your mother|your father)\b/.test(text) || Object.values(MOMENTS).some(m => m.kw.test(text) && /\b(you|your)\b/.test(text)))) return { lines: [n.look?.kind ? 'That was a long time ago. Most of it is gone.' : 'I am not meant to talk about home to people I do not know.'] };
   if (n.hailed && e.t === 'mob') { if (/\b(rest|lie down|sleep now|at peace|let go|go back|you can go)\b/.test(text)) return deadRest(e); if (/\b(follow me|serve me|fight for me|come with me|rise and)\b/.test(text)) return deadServe(e); }
   // accusing them of a lie
   if (/\b(liar|lying|lie|not true|not what i heard|the truth|truth)\b/.test(text)) { const id = st.lied; if (!id || st.caught) return { lines: [st.caught ? 'You have the truth from me already. Leave it there.' : 'I have told you no lies.'] }; if (!K[id]) { bump(e.key, -3); return { lines: ['You have no cause to say that. Have you?'] }; }
@@ -314,7 +340,7 @@ export function say(e, raw, labels = []) { const n = e.npc, text = String(raw ||
   if (/\b(where|whereabouts|how do i get|how do i find|how far|which way|way to|directions?|find|get to|is there a)\b/.test(text)) { const who = personIn(text, n.id), pl = placeIn(text); if (who && (!pl || /\b(where is|wheres|find)\b/.test(text))) return whereWho(e, who); if (pl) return wayTo(e, pl); if (who) return whereWho(e, who); if (/^where\b/.test(text) && text.split(' ').length <= 3) return { lines: ['Where is what?'] }; }
   // someone else in town
   { const who = whoIn(text, n); if (who) { const WL = lifeOf(who.id), cand = WL.core.filter(id => MOMENTS[id].g), id = cand.find(x => MOMENTS[x].own && !(known()[who.id] || {})[x]) || cand[hashS(e.key + who.id) % cand.length]; if (T < 45) return { lines: [`${who.name}? Ask ${firstName(who)}. I do not talk about my neighbours to people I do not know.`] };
-      const c = st.asked['w' + who.id] = (st.asked['w' + who.id] || 0) + 1; if (c > 1) return { lines: [`I have said what I know about ${firstName(who)}. More than I should have.`] }; (known()[who.id] = known()[who.id] || {})[id] = 1; const fam = hashS(e.key + '|' + who.id) % 9 === 0 || hashS(who.id + '|' + e.key) % 9 === 0; return { lines: [`${who.name}. ${fam ? 'We are kin, on my mother\'s side, so I will say this once.' : 'I will tell you what everyone knows.'}`, MOMENTS[id].g, WL.lieOn === id ? `You will hear it told differently by ${firstName(who)}.` : 'Do not say you had it from me.'] }; } }
+      const c = st.asked['w' + who.id] = (st.asked['w' + who.id] || 0) + 1; if (c > 1) return { lines: [`I have said what I know about ${firstName(who)}. More than I should have.`] }; (known()[who.id] = known()[who.id] || {})[id] = 1; const fam = hashS(e.key + '|' + who.id) % 9 === 0 || hashS(who.id + '|' + e.key) % 9 === 0; return { lines: [`${who.name}. ${o === 'child' ? kid(e.key, 'gossip') : fam ? 'We are kin, on my mother\'s side, so I will say this once.' : 'I will tell you what everyone knows.'}`, MOMENTS[id].g, WL.lieOn === id ? `You will hear it told differently by ${firstName(who)}.` : 'Do not say you had it from me.'] }; } }
   // kindness
   if (/\b(sorry|i am sorry|that is hard|that must|my condolences|thank you|thanks)\b/.test(text)) { warm(e, st, 2); return { lines: [pickBy(o === 'bitter' ? ['Hm. Thank you.', 'That is more than most say.'] : ['Thank you. I mean that.', 'It is good of you to say so.', 'You did not have to say that. I am glad you did.'], e.key, text)] }; }
   // what they know of you
@@ -336,7 +362,7 @@ export function say(e, raw, labels = []) { const n = e.npc, text = String(raw ||
   // a subject that touches one of their moments, known or guessed
   { const hit = L.ids.find(id => MOMENTS[id].kw.test(text)); if (hit) { if (T < 30 && !(st.rev[hit] || K[hit])) return { lines: [pickBy(REFUSE, e.key, hit)] }; return { lines: tell(e, L, hit, st) }; } }
   // the big questions
-  for (const k in BIG) if (BIG[k].kw.test(text)) { const c = st.asked['b' + k] = (st.asked['b' + k] || 0) + 1; return { lines: [(c > 1 ? AGAIN[Math.min(c - 2, 2)] : '') + BIG[k].a[o]] }; }
+  for (const k in BIG) if (BIG[k].kw.test(text)) { const c = st.asked['b' + k] = (st.asked['b' + k] || 0) + 1; return { lines: [(c > 1 ? AGAIN[Math.min(c - 2, 2)] : '') + (o === 'child' ? kid(e.key, k) : BIG[k].a[o])] }; }
   // a subject from somebody else's life: they have no such thing
   // asked straight out whether something happened to them that did not
   for (const id in MOMENTS) if (!has(id) && !MOMENTS[id].small && !MOMENTS[id].own && MOMENTS[id].kw.test(text) && /\b(were you|did you|have you|was your|did your|is it true|you ever|were your)\b/.test(text)) return { lines: [pickBy(NOTHING, e.key, id)] };
@@ -349,7 +375,7 @@ export function say(e, raw, labels = []) { const n = e.npc, text = String(raw ||
   st.miss = (st.miss || 0) + 1; return { lines: [DEFLECT[o][(st.miss - 1) % DEFLECT[o].length]], miss: 1 }; }
 // ---------- the suggestions ----------
 export function chips(e) { const n = e.npc; if (!n) return []; const L = lifeOf(e.key), st = stOf(e.key), K = known()[e.key] || {}, T = trustOf(n), tw = TOWNS[L.town], out = [];
-  out.push({ t: L.dead ? 'Who were you?' : 'Who are you?', say: 'who are you' }); out.push({ t: 'How are you?', say: 'how are you' }); if (L.dead && !L.none) out.push({ t: 'How you died', say: 'how did you die' }); if (n.hailed) { out.push({ t: 'You can rest now', say: 'you can rest now' }); out.push({ t: 'Rise and follow me', say: 'rise and follow me' }); } if (!L.none) out.push({ t: 'Where you grew up', say: 'where did you grow up' });
+  out.push({ t: L.dead ? 'Who were you?' : 'Who are you?', say: 'who are you' }); out.push({ t: 'How are you?', say: 'how are you' }); if (L.dead && !L.none) out.push({ t: 'How you died', say: 'how did you die' }); if (n.hailed) { out.push({ t: 'You can rest now', say: 'you can rest now' }); out.push({ t: 'Rise and follow me', say: 'rise and follow me' }); } if (child(n)) out.push({ t: 'Where do you live?', say: 'where do you live' }); else if (!L.none) out.push({ t: 'Where you grew up', say: 'where did you grow up' });
   if (T >= 58 && !L.none && Object.keys(st.rev).length) out.push({ t: 'Go on', say: 'tell me more' });
   { let np = 0; for (const a of L.ids) for (const b of L.ids) { if (np >= 2 || a >= b || !((st.rev[a] || 0) >= 2 && (st.rev[b] || 0) >= 2)) continue; const k = pairKey(a, b); if (k && !st.rev['p' + k]) { const [x, y] = k.split('|'); out.push({ t: `${MOMENTS[x].chip}, and ${MOMENTS[y].chip.charAt(0).toLowerCase() + MOMENTS[y].chip.slice(1)}`, say: 'p:' + k }); np++; } } }
   for (const c of X.lifeExtraChips?.(e) || []) out.push(c);

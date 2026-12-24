@@ -16,7 +16,8 @@
 // Written straight.
 import { G, S, X, dayOf } from './core.js';
 import * as R from './rules.js';
-import { NPCS, whereIs } from './people.js';
+import { NPCS, whereIs, callName, firstOf } from './people.js';
+import { isChild, kid, kids } from './kidtalk.js';
 import { BUILDINGS } from './places.js';
 import { lifeOf, MOMENTS } from './lives.js';
 import { placeIn, personIn, wayTo, whereWho } from './talk3.js';
@@ -27,7 +28,7 @@ const { st, flag } = Q;
 const hashS = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
 const pickBy = (arr, key, salt = '') => arr[hashS(key + salt) % arr.length];
 const norm = raw => String(raw || '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9 ?]/g, ' ').replace(/\s+/g, ' ').trim();
-const first = o => o.name.replace(/^(Old|Sister|Brother|Warden|Watchman|Watchwoman|Master|Mayor|Granny|Captain|Ma|Big|Netmender|Widow|Farmer|Admiral|Sheriff|Deputy|Slag-Sister|Mother) /, '').split(' ')[0];
+const first = callName;
 
 // ---------- the people whose job it is to help ----------
 const OFFICIAL = /Watch|Gate|Captain|Keeper of|Registrar|Clerk|Bank|Sheriff|Warden|Admiralty|harbour book|Quay|Chapel|Temple|Lantern|Letters|Deputy|Priest|Sister of/i;
@@ -86,6 +87,8 @@ const L0 = (p, k) => { const l = LORE[p.key]; if (!l) return null; const v = l[k
 // who is telling it: someone from that land speaks from having been there; someone from elsewhere has what travellers say
 const LANDN = { vale: 'the Vale', north: 'the Salt Coast', west: 'the Red Reach', south: 'the Thornwild', east: 'the Cinderlands' };
 const spLand = e => { if (e && e.x != null && G.cell?.outdoor) return landOf(e.x, e.z); const n = e?.npc, w = n?.work; if (w && w.cell === 'vale' && w.x != null) return landOf(w.x, w.z); const b = n?.home && BUILDINGS[n.home]; if (b) return landOf(b.x, b.z); return X.playerLand?.() || 'vale'; };
+// 'Wick's mother' and 'North Gate' keep their capital; 'Keeps the mill' does not
+const lowTitle = t => /^\S+[’']s? |^\S+ [A-Z]|^(Dunmere|Itzala|Ironwater|Kilnlands|Sallow)$/.test(t) && !/^The /.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
 const low = t => /^(A|An|The|It|There|They|Nobody|Every|Some|Something|That|This|What|Go|Men|No|Only|Most|Whatever|If|Do|Get|Deal)\b/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t;
 // Build 12.1: anyone may lie about what a place is or whether it is safe (lies.js)
 const loreOf = (p, k, e) => { const v = e && p.key === 'in_inn' && k === 'past' ? X.topicSay?.(e, 'wrongcat')?.lines?.[0] : null; const t0 = loreOf0(p, k, e), t = v || (e && t0 === loreBase(p, k) && X.loreVoice?.(e, p.key, k)) || t0;      /* Build 13.2: place answers in the speaker's voice, only when they are local */      /* Build 13.1: the Wrong Cat's name in the speaker's own voice */ return e && X.lieLore ? X.lieLore(e, p, k, t) : t; };
@@ -141,6 +144,7 @@ const WHY_HOW = {
   devout: ['Because the Four have kept me, and I try to keep their days in return. It is a simple life, but it holds.'],
   striver: ['Because there is work to be done and I am the one doing it. The rest takes care of itself if you keep moving.'],
 };
+WHY_HOW.child = kids('', 'why');
 function persuade(e, c) { const n = e.npc, T = trust(n), lifeQ = /\b(grew up|childhood|your past|your life|family|parents|born|tell me more|go on)\b/.test(c.lastQ);
   if (c.tried >= 2) return { lines: ['I have told you why. Asking again will not change it.'], kind: 'refuse', follow: 1 };
   c.tried++; const sp = R.sk('speech') || 5, ok = (helpful(n) && !lifeQ) || T >= 58 || (sp + T * .6 + (hashS(e.key + c.lastQ + dayOf()) % 30)) >= 62;
@@ -152,7 +156,7 @@ const BASE = { say: null };
 function asked(e, text, bump) { const s = S.npc[e.key] = S.npc[e.key] || {}, d0 = s.disp || 0; s.disp = d0 + bump; try { return BASE.say(e, text, []); } finally { s.disp = d0; } }
 function aboutPerson(e, o, deep) { const n = e.npc, w = whereIs(o, 12), bn = w && w.cell && w.cell !== 'vale' ? BUILDINGS[w.cell.replace(/^in_/, '')]?.name : null;
   if (o.id === n.id) return { lines: ['That is me. You are talking to me.'] };
-  const dead = S.npc[o.id]?.dead, base = `${o.name}${o.title ? `, ${o.title.charAt(0).toLowerCase() + o.title.slice(1)}` : ''}`.replace(/\.+$/, '') + '.';
+  const dead = S.npc[o.id]?.dead, base = `${o.name}${o.title ? `, ${lowTitle(o.title)}` : ''}`.replace(/\.+$/, '') + '.';
   const where = dead ? `${first(o)} is dead. I am sorry to be the one to tell you.` : bn ? `You will usually find ${first(o)} at ${bn}.` : w && !w.gone ? `${first(o)} is about the town most days.` : `I have not seen ${first(o)} in a while.`;
   const lines = [`${base} ${where}`];
   if (deep) { const L = lifeOf(o.id), g = L?.core?.map(id => MOMENTS[id]?.g).filter(Boolean)[0]; // Build 12.8: officials give facts to anyone, but gossip only to people they trust (the Captain and the Watch
@@ -169,7 +173,7 @@ function followUp(e, text) { const c = cv(e), n = e.npc, you = !FU.mean.test(tex
   if (FU.why.test(text) && c.kind === 'refuse' && short && !named) return persuade(e, c);
   // after "how are you"
   if (c.kind === 'how' && short && !named && !nameP) { const L = lifeOf(e.key);
-    if (FU.why.test(text) || FU.mean.test(text)) return { lines: [pickBy(WHY_HOW[L?.outlook] || WHY_HOW.fatalist, e.key, 'why')], kind: 'how', follow: 1 };
+    if (FU.why.test(text) || FU.mean.test(text)) return { lines: [isChild(e.npc) ? kid(e.key, 'why') : pickBy(WHY_HOW[L?.outlook] || WHY_HOW.fatalist, e.key, 'why')], kind: 'how', follow: 1 };
     if (FU.happened.test(text) || /\b(on your mind|wrong|the matter|troubling you|bothering you)\b/.test(text)) { const id = L?.ids?.slice().reverse().find(id => MOMENTS[id]); if (id && trust(n) >= 30) { const r = X.lifeChipSay?.(e, 'm:' + id, []); if (r?.lines) return { ...r, kind: 'moment', follow: 1 }; } return { lines: [trust(n) < 30 ? 'Nothing I would talk about with someone I have just met.' : 'Nothing that would mean anything to you. The year has been hard on everyone here, and I am no different.'], kind: 'said', follow: 1 }; } }
   // after a piece of their life
   if (c.kind === 'moment' && short && !named && !nameP && (FU.whyNot.test(text) || FU.why.test(text) || FU.mean.test(text) || FU.happened.test(text) || /^(and|then|go on|what next|what did you do)\b/.test(text))) { const r = asked(e, 'tell me more', 25); if (r?.lines) return { ...r, kind: REFUSE.test(r.lines.join(' ')) ? 'refuse' : 'moment', follow: 1 }; }
@@ -194,7 +198,7 @@ function followUp(e, text) { const c = cv(e), n = e.npc, you = !FU.mean.test(tex
 // ---------- things anyone can answer ----------
 function plain(e, text) { const n = e.npc;
   if (/\b(what are you working on|what do you do here|what is your work|what work do you do|what do you sell|what do you make|how is business|hows business|are you busy|busy today|what is your trade|what do you do for a living|whats your job|what is your job|what do you do)\b/.test(text) && !/\bfor fun\b/.test(text)) return { lines: workOf(n), kind: 'work' };
-  if (/\b(any news|whats new|what is new|heard anything|any gossip|anything happening|whats going on|what is going on|any trouble|trouble around|anything i should know|what should i know|is it safe here|whats happening)\b/.test(text)) { let r = X.rumor?.(); for (let k = 0; k < 4 && r && helpful(n) && trust(n) < 55 && /the newcomer/.test(r); k++) r = X.rumor?.(); /* Build 12.8: officials do not pass on talk about you to strangers */ return { lines: [r ? `${helpful(n) ? 'Here is what the Watch has heard.' : 'Only what people are saying.'} ${r}` : 'Nothing new that I have heard. It has been a quiet few days, which is not the same as a good few days.'], kind: 'news' }; }
+  if (/\b(any news|whats new|what is new|heard anything|any gossip|anything happening|whats going on|what is going on|any trouble|trouble around|anything i should know|what should i know|is it safe here|whats happening)\b/.test(text)) { if (isChild(n)) return { lines: [kid(e.key, 'news', dayOf() + (text.length % 2))], kind: 'news' }; let r = X.rumor?.(); for (let k = 0; k < 4 && r && helpful(n) && trust(n) < 55 && /the newcomer/.test(r); k++) r = X.rumor?.(); /* Build 12.8: officials do not pass on talk about you to strangers */ return { lines: [r ? `${helpful(n) ? 'Here is what the Watch has heard.' : 'Only what people are saying.'} ${r}` : 'Nothing new that I have heard. It has been a quiet few days, which is not the same as a good few days.'], kind: 'news' }; }
   if (/\b(any work|need help|need any help|can i help|looking for work|is there work|got any work|any jobs|need anything doing|how can i help)\b/.test(text)) return { lines: [helpful(n) ? 'There is always work for someone willing. Ask around the square, and look at the notices outside the guild office. The Captain of the Watch pays for trouble dealt with.' : 'Not from me, not today. But there is trouble enough in this town for anyone who wants it. Ask at the inn, or the Watch house.'], kind: 'work' };
   return null; }
 
@@ -206,12 +210,12 @@ const MISS = {
   devout: ['I do not understand you, I am afraid.', 'I am not sure what you are asking me.'],
   striver: ['I did not catch what you mean.', 'You have lost me there.'],
 };
-function betterMiss(e, text, r) { const c = cv(e), L = lifeOf(e.key), o = L?.outlook || 'fatalist', a = pickBy(MISS[o] || MISS.fatalist, e.key, text);
+function betterMiss(e, text, r) { const c = cv(e), L = lifeOf(e.key), o = L?.outlook || 'fatalist', a = isChild(e.npc) ? kid(e.key, 'miss', hashS(text) % 5) : pickBy(MISS[o] || MISS.fatalist, e.key, text);
   const p = c.place, who = c.person; let tail;
   const pro = /\b(it|that|there|him|her|them|they|he|she)\b/.test(text) && text.split(' ').length <= 8;
   if (p && pro) tail = `If you are asking about ${p.name}: ${loreOf(p, 'what', e)}`;
   else if (who && pro) tail = `If it is ${first(who)} you mean, ask me who ${first(who)} is, or where to find them.`;
-  else tail = 'Ask me about a place, or a person, or my work, or what people are saying, and I will tell you what I know.';
+  else tail = isChild(e.npc) ? kid(e.key, 'missTail') : 'Ask me about a place, or a person, or my work, or what people are saying, and I will tell you what I know.';
   return { ...r, lines: [`${a} ${tail}`], kind: 'miss' }; }
 
 // ---------- the wrap ----------
@@ -219,11 +223,12 @@ function betterMiss(e, text, r) { const c = cv(e), L = lifeOf(e.key), o = L?.out
   X.lifeSay = (e, raw, labels = []) => { const n = e?.npc, text = norm(raw); if (!n || !text) return s0(e, raw, labels);
     let r = null; try { r = followUp(e, text) || null; } catch (err) { r = null; }
     if (!r) { const b = s0(e, raw, labels); if (b && (b.click || b.close)) return b; r = b; }
-    if (r && !r.follow) { const pl = plain(e, text); if (pl && (r.miss || (r.lines || []).join(' ').length < 60)) r = pl; }
+    if (r && !r.follow) { const pl = plain(e, text); if (pl && (r.miss || (!isChild(n) && (r.lines || []).join(' ').length < 60))) r = pl; }
     // the people whose job it is to help do not refuse plain questions about places, people and the town
-    if (r && !r.follow && helpful(n) && REFUSE.test((r.lines || []).join(' ')) && (placeIn(text) || personIn(text, n.id) || /\b(town|here|news|trouble|who|where)\b/.test(text))) { const r2 = asked(e, raw, 40); if (r2?.lines && !REFUSE.test(r2.lines.join(' '))) r = r2; }
+    // (17.3: their own childhood is not a plain question. "Where did you grow up" has a `where` in it, and the Watch told all of it to anybody.)
+    if (r && !r.follow && helpful(n) && !/\b(gr[eo]w up|childhood|born|family|your (life|past|story|home|parents|mother|father))\b/.test(text) && REFUSE.test((r.lines || []).join(' ')) && (placeIn(text) || personIn(text, n.id) || /\b(town|here|news|trouble|who|where)\b/.test(text))) { const r2 = asked(e, raw, 40); if (r2?.lines && !REFUSE.test(r2.lines.join(' '))) r = r2; }
     // nobody refuses to say who a neighbour is: trust only decides whether they gossip
-    if (r && !r.follow && /\bAsk [A-Z][a-z]+\. I do not talk about my neighbours/.test((r.lines || []).join(' '))) { const o = personIn(text, n.id); if (o) r = { lines: [...aboutPerson(e, o, false).lines, `More than that is ${first(o)}'s own business. I do not talk about my neighbours to people I do not know yet.`] }; }
+    if (r && !r.follow && /\bAsk [A-Z][\w.' -]+\. I do not talk about my neighbours/.test((r.lines || []).join(' '))) { const o = personIn(text, n.id); if (o) r = { lines: [...aboutPerson(e, o, false).lines, `More than that is ${first(o)}'s own business. I do not talk about my neighbours to people I do not know yet.`] }; }
     if (r?.miss) r = betterMiss(e, text, r);
     remember(e, text, r); return r; };
   const c0 = X.lifeChipSay; X.lifeChipSay = (e, s, labels) => { if (s && s.startsWith('f:')) return X.lifeSay(e, s.slice(2), labels); const r = c0(e, s, labels); if (r && !r.click && !r.close && !/^(m:|p:|x:)/.test(s)) remember(e, norm(s), r); if (r && (s.startsWith('m:') || s.startsWith('p:'))) remember(e, s.startsWith('m:') ? 'm ' + s : 'p ' + s, { ...r, kind: REFUSE.test((r.lines || []).join(' ')) ? 'refuse' : 'moment' }); return r; };
@@ -234,7 +239,7 @@ function betterMiss(e, text, r) { const c = cv(e), L = lifeOf(e.key), o = L?.out
       if (c.kind === 'how') { out.push({ t: 'Why is that?', say: 'f:why is that' }); out.push({ t: 'What is on your mind?', say: 'f:what is on your mind' }); }
       if (c.kind === 'moment') { out.push({ t: 'What happened then?', say: 'f:what happened then' }); out.push({ t: 'I am sorry', say: 'i am sorry' }); }
       if (p && c.kind !== 'refuse') { const pl = /s\b/.test(w.split(/[ ,]/)[1] || w) && !/&/.test(w), isW = pl ? 'are' : 'is'; out.push({ t: `What ${isW} ${w}?`, say: `f:what is ${p.words[0]}` }); out.push({ t: `${pl ? 'Are' : 'Is'} ${w} dangerous?`, say: `f:is ${p.words[0]} dangerous` }); out.push({ t: `What happened at ${w}?`, say: `f:what happened at ${p.words[0]}` }); if (c.kind === 'place') out.push({ t: 'How do I get there?', say: 'f:how do i get there' }); }
-      if (o) { out.push({ t: `Who is ${first(o)}?`, say: `f:who is ${first(o).toLowerCase()}` }); out.push({ t: `Where can I find ${first(o)}?`, say: `f:where is ${first(o).toLowerCase()}` }); } }
+      if (o) { out.push({ t: `Who is ${first(o)}?`, say: `f:who is ${firstOf(o).toLowerCase()}` }); out.push({ t: `Where can I find ${first(o)}?`, say: `f:where is ${firstOf(o).toLowerCase()}` }); } }
     if (!c || !['work', 'news'].includes(c.kind)) { out.push({ t: 'What do you do here?', say: 'f:what do you do here' }); out.push({ t: 'Any news?', say: 'f:any news' }); }
     const seen = new Set(); return [...out.slice(0, 5), ...base].filter(x => !seen.has(x.t) && seen.add(x.t)).slice(0, 15); }; }
 

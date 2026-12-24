@@ -376,7 +376,7 @@ function buildCountry() {
     building('wickhut', "The Gravedigger's Hut", f.x + 19, f.z + 20, Math.PI + .5, { w: 5.5, d: 4.5, style: 'log', roof: 0x6a7a4a, h: 2.6, owner: 'wick', lock: 1 });
     lamp(f.x - 22, f.z + 2, 1.57, 'wicklamp1'); lamp(f.x + 14, f.z + 17, 2.8, 'wicklamp2'); lamp(f.x + 2, f.z - 19, 0, 'wicklamp3'); cell.spots.graveyard = { x: f.x, z: f.z };
     // the old yew (Ned keeps a spot by it), and three sacks of somebody's flour at the raiders' fire
-    stat(PR_stamp('oak2'), f.x - 19, f.z - 8, 1.3, .55, 1.22); cell.objs.push({ kind: 'touch', id: 'yew', x: f.x - 19, y, z: f.z - 8, r: 2.7, name: 'The Old Yew', say: 'Cold bark, and older than the graves. Nothing happens. Probably.' });
+    stat(PR_stamp('oak2'), f.x - 19, f.z - 8, 1.3, .55, 1.22); cell.objs.push({ kind: 'touch', id: 'yew', x: f.x - 19, y, z: f.z - 8, r: 2.7, name: 'The Old Yew', say: 'The bark is cold. This tree is older than any of the graves.' });
     { const x = f.x - 16.8, z = f.z - 6.6, h = hgt(x, z); cell.gb.push(x, h, z); great(cell.gb, 'k_mound', g => g.sph(.62, 8, 5, { p: [0, -.3, 0], s: [1, .4, 1], col: 0x6a5238 }), null, 40); cell.gb.pop(); cell.objs.push({ kind: 'dig', id: 'yewdig', x, y: h, z, r: 1.8, name: 'Soft Earth' }); }      // where Pip buried one for safekeeping
     for (let i = 0; i < 9; i++) { const a = i * 2.4 + .7, r = 7 + (i * 5 % 11); addPlant('gravebloom', f.x + Math.cos(a) * r, f.z + Math.sin(a) * r * .8 - 2, 'gyb' + i); } }
   // Harron's tower on its crag

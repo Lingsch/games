@@ -37,11 +37,11 @@ function build(c) {
     RINGS.slice().reverse().forEach(([r, , , col], k) => gb.cyl(r, r, .02, 24, { p: [0, CY, .26 + k * .006], r: [Math.PI / 2, 0, 0], col }));
     gb.pop(); }
     const b = { x, z, nx, nz, fx: x + nx * .29, fy: y0 + CY, fz: z + nz * .29, stuck: [], o: null };
-    b.o = { kind: 'touch', id: 'butt' + i, verb: 'Look', x: x + nx * 1.1, y: y0, z: z + nz * 1.1, r: 2.2, name: 'The Butts', say: 'Straw and sacking, painted. Shoot from the peg.' };
+    b.o = { kind: 'touch', id: 'butt' + i, verb: 'Look', x: x + nx * 1.1, y: y0, z: z + nz * 1.1, r: 2.2, name: 'The Butts', say: 'It is straw and sacking, and somebody has painted the rings on it. You shoot from the peg.' };
     c.objs.push(b.o); c.col.add({ x, z, r: .8 }); butts.push(b);
   });
   const y = c.hgt(px, pz), pm = propMesh('g_peg', M.world); if (pm) { pm.position.set(px, y, pz); c.group.add(pm); } else { gb.cyl(.05, .065, 1.2, 6, { p: [px, y + .6, pz], col: wood }); gb.box(.03, .22, .34, { p: [px, y + 1.05, pz + .18], col: 0xd0402e }); }      // the peg, with a rag on it
-  c.objs.push({ kind: 'touch', id: 'peg', verb: 'Look', x: px, y, z: pz, r: 1.6, name: 'The Peg', say: 'Shoot from here. Twenty-five paces to the straw. Oake counted them.' });
+  c.objs.push({ kind: 'touch', id: 'peg', verb: 'Look', x: px, y, z: pz, r: 1.6, name: 'The Peg', say: 'You shoot from here. It is twenty-five paces to the straw. Watchman Oake paced it out.' });
   if (!pm) c.group.add(gb.mesh(M.world));
 }
 const arrowsHeld = () => (S.eq.ammo ? R.itemCount(S.eq.ammo) : 0) + (S.eq.ammo !== 'arrow_iron' ? R.itemCount('arrow_iron') : 0) + (S.eq.ammo !== 'arrow_silver' ? R.itemCount('arrow_silver') : 0) + (S.eq.ammo !== 'arrow_crow' ? R.itemCount('arrow_crow') : 0);
@@ -56,14 +56,14 @@ function strike(b, s, x, y, z, r) {
 }
 function fired(s) {
   const p = G.player, toB = Math.min(...butts.map(b => Math.hypot(p.x - b.x, p.z - b.z)));
-  if (toB < 21) { say('From the peg. The peg is the stick in the ground with the rag on it.'); return; }
+  if (toB < 21) { say('You have to do it from the peg. It is that stick in the ground, with the rag on it.'); return; }
   round.n++; round.live.push(s);
 }
 function finish() {
   const r = round, sc = r.score, f = S.world.flags; round = null; f.best_butts = Math.max(f.best_butts || 0, sc);
-  say(sc >= 50 ? `${sc}. I have seen that once before, and he was lying.` : sc >= 40 ? `${sc}. The Watch would have you, if you were not you.` : sc >= 20 ? `${sc}. Fair. The crows are not worried.` : `${sc}. The straw is safe from you.`);
-  if (r.fair) { if (sc > 44) { R.addItem('x_ribbon', 1); pay(40); if (!f.fairShoot) { f.fairShoot = 1; R.journal(`I won the Fair Shoot at the butts with ${sc}, beating Watchwoman Brand's forty-four. She wants a word.`); } } }
-  else if (sc >= 40) { pay(25); if (!f.oakeBow) { f.oakeBow = 1; R.addItem('w_bow_bark', 1); X.toast?.("Oake's old Ironbark Bow", 'loot'); R.journal("Watchman Oake gave me his old Ironbark bow for a round of forty at the butts. He says it pulls left. It does not."); } }
+  say(sc >= 50 ? `That is ${sc}. I have been doing this for twenty years, and I have only heard of that. I had never seen it.` : sc >= 40 ? `That is ${sc}. Have you ever thought about the Watch? No, I am serious.` : sc >= 20 ? `That is ${sc}. That is not bad at all. You are letting go a little too soon.` : `That is ${sc}. Never mind. Mine was worse than that, the first time. I hit a cow.`);
+  if (r.fair) { if (sc > 44) { R.addItem('x_ribbon', 1); pay(40); if (!f.fairShoot) { f.fairShoot = 1; R.journal(`I won the Fair Shoot at the butts, with ${sc}. Watchwoman Brand had forty-four, and she had not been beaten for nine years. She would like to talk to me.`); } } }
+  else if (sc >= 40) { pay(25); if (!f.oakeBow) { f.oakeBow = 1; R.addItem('w_bow_bark', 1); X.toast?.("Oake's old Ironbark Bow", 'loot'); R.journal('Watchman Oake has given me his old Ironbark bow, because I made forty in one round. He told me that it pulls to the left. I do not think that it does. I think that he did.'); } }
 }
 function check(dt) {
   const p = G.player; let any = false;
@@ -74,7 +74,7 @@ function check(dt) {
       if (da > 0 && db <= 0) { const t = da / (da - db), hx = ax + (s.x - ax) * t, hy = ay + (s.y - ay) * t, hz = az + (s.z - az) * t, lat = (hx - b.fx) * b.nz - (hz - b.fz) * b.nx, r = Math.hypot(lat, hy - b.fy);
         if (r < FACE) { strike(b, s, hx, hy, hz, r); break; } } } }
   if (round) { round.live = round.live.filter(s => C.shots.includes(s) && s.life > 0);
-    if (Math.hypot(p.x - RANGE.peg[0], p.z - RANGE.peg[1]) > 70) { round = null; say('That is not a round. That is a walk.'); }
+    if (Math.hypot(p.x - RANGE.peg[0], p.z - RANGE.peg[1]) > 70) { round = null; say('You left before it was finished. That does not count as a round.'); }
     else if (round.n >= 6 && !round.live.length) finish(); }
 }
 on('look', id => { const b = butts.find(q => q.o.id === id); if (!b || !b.stuck.length) return; const n = b.stuck.length, by = {};

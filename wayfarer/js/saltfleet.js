@@ -77,6 +77,6 @@ export const MOURNE = { x: 30, z: -1490 };
 let roamT = 60;
 function roam(dt) { if ((roamT -= dt) > 0) return; roamT = 90; const p = G.player; if (!(p.boat && G.cell?.boat === SB) || ghosts.length || !(hourOf() >= 20 || hourOf() < 4.5) || flag('gravelordDead')) return; if (p.z > -1120 || Math.random() > .5) return;
   const a = Math.random() * TAU, x = p.x + Math.sin(a) * 90, z = p.z + Math.cos(a) * 90; if (G.cells.vale.hgt(x, z) < -2) spawnGhost(x, z); }
-function tick(dt) { if (!G.cells.vale || !S.world) return; makeShip(); X.syncShips(); restoreActive(); gunCd -= dt; ballsTick(dt); ghostTick(dt); roam(dt); if (SB) { SB.art.sailing = !!(G.player?.boat && G.cell?.boat === SB); SB.art.turn = SB.sail.rotation.y; SB.trim = SB.back * Math.sin(SB.grp.rotation.x); } X.shipTick(); }
+function tick(dt) { if (!G.cells.vale || !S.world || !G.player) return; makeShip(); X.syncShips(); restoreActive(); gunCd -= dt; ballsTick(dt); ghostTick(dt); roam(dt); if (SB) { SB.art.sailing = !!(G.player?.boat && G.cell?.boat === SB); SB.art.turn = SB.sail.rotation.y; SB.trim = SB.back * Math.sin(SB.grp.rotation.x); } X.shipTick(); }
 const t0 = X.questTick; X.questTick = dt => { t0?.(dt); tick(dt); };
 X.fleetTest = { SB: () => SB, ghosts, spawnGhost, bringAllies, dropAllies, allyShips, balls };

@@ -59,15 +59,15 @@ const MOODW = { happy: 'glad to see you', calm: 'easy with you', rude: 'short wi
 const isOfficial = n => !!(n.guard || /warden|watch|captain|clerk|priest|mayor|teller|lieutenant|admiral/i.test(n.title || n.name || ''));
 const nlv = n => n.lvl || (n.guard ? 8 : 4);
 const SAYP = {
-  admire: { ok: ['That is kind of you to say.', 'Well. I will take that.', 'You have a good eye, then.', 'Not many people notice. Thank you.', 'Hm. I think I like you.'],
+  admire: { ok: ['That is kind of you to say.', 'Well. I will take that.', 'You have a good eye, then.', 'Not many people notice. Thank you.', 'I do believe that I like you.'],
     no: ['I can see what you are doing.', 'Save it for someone who needs it.', 'Is there something you want?', 'I do not need telling.', 'That sort of thing does not work on me.'] },
   reason: { ok: ['When you put it like that, yes.', 'All right. That is fair.', 'I had not thought of it that way.', 'You make sense. I will grant you that.', 'Fine. I am listening.'],
     no: ['I do not see why I should.', 'That is your side of it.', 'No. I have heard that before.', 'You will have to do better than that.', 'Why would I believe you?'] },
   scare: { ok: ['All right. All right. No need for that.', 'I hear you.', 'Easy. I am not looking for trouble.', 'Whatever you say.', 'I will not cross you.'],
-    no: ['Try it.', 'You do not frighten me.', 'Is that a threat? Go on, then.', 'I have seen worse than you before breakfast.', 'Walk away.'] },
+    no: ['Try it.', 'You do not frighten me.', 'Is that a threat? Go on, then.', 'I have seen worse than you, and I was younger then.', 'Walk away.'] },
   lie: { ok: ['Is that so? Then I owe you some thanks.', 'Oh. I did not know that.', 'Well, that changes things.', 'If you say so, I believe you.', 'Good. That is good to hear.'],
     no: ['That is not true, and we both know it.', 'You are lying to me.', 'I was there. That is not how it went.', 'Do you take me for a fool?', 'I will remember you said that.'] },
-  bribe: { ok: ['I did not see that. I did, however, feel it.', 'That is generous. We understand each other.', 'Well. Friends, then.', 'This stays between us.', 'You know how things work. Good.'] },
+  bribe: { ok: ['I did not see that. I felt it, though.', 'That is generous. We understand each other.', 'Well. Friends, then.', 'This stays between us.', 'You know how things work. Good.'] },
 };
 let saidN = 0; for (const a of Object.values(SAYP)) for (const l of Object.values(a)) saidN += l.length; X.persuadeLines = saidN;      // 45 lines
 X.persuade = (e, back) => { const n = e.npc; if (!n) return; const st = S.npc[e.key] = S.npc[e.key] || {}, day = dayOf(), pd = st.pd && st.pd.d === day ? st.pd : (st.pd = { d: day }), caught = st.caught && day - st.caught < 7;

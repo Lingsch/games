@@ -27,21 +27,21 @@ const VEC = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
 // what each direction travels by
 export const WAYS = {
   north: { need: 'ship', post: 'Harbour Office', who: 'the harbour clerk', verb: 'Sail on', by: 'by ship', fare: 14,
-    say: 'North of here it is all water with opinions. You go by ship or you go slowly and then not at all.',
-    sell: ['Ship\'s papers', 'A berth on any hull flying the grey pennant, for life. Yours or the hull\'s.'],
-    go: ['The clerk stamps something. A boat you would not have chosen is ready at once.', 'You are sick over the side with dignity.'] },
+    say: 'To the north of here it is all water. People go by ship. If you go on foot then you have to wait for the tide, and it is not always out for long enough.',
+    sell: ['Ship\'s papers', 'It will get you a berth on any ship that flies the grey pennant, for as long as you live.'],
+    go: ['The clerk stamps something, and there is a boat for you. She is old, and she has been well looked after.', 'You are ill for the first day. After that you can stand up, and there is nothing but water all round you.'] },
   east: { need: 'dragon', post: 'Dragon Roost', who: 'the roost-keeper', verb: 'Fly on', by: 'by dragon', fare: 26,
-    say: 'East, the ground stops being reliable. People fly. The dragons charge by weight, so leave the anvil.',
-    sell: ['A roost token', 'A brass token every roost-keeper in the east will honour. The dragon is hired, not yours. It has made this very clear.'],
-    go: ['The dragon looks at your token, then at you, and sighs like a forge.', 'It is cold up there. Nobody tells you it is cold.'] },
+    say: 'To the east you cannot trust the ground. People fly. There are dragons for it, and they charge by the weight, so you had better leave behind what you do not need.',
+    sell: ['A roost token', 'It is a brass token. Every keeper of a roost in the east will take it. The dragon is only hired. She is nobody\'s.'],
+    go: ['The dragon looks at your token, and then she looks at you, and then she puts down one wing.', 'It is very cold up there. Nobody had told you that it would be so quiet.'] },
   south: { need: 'hook', post: 'Rope-Walk', who: 'the rope-maker', verb: 'Swing on', by: 'by the high lines', fare: 0,
-    say: 'South it is trees to the sky and no floor worth the name. You go by hook, along the high lines. Do not look down. There is nothing down there you want.',
-    sell: ['A vine-hook', 'The same living vine the Thornwild wardens carry. Water it.'],
-    go: ['Post to post to post, for two days. Your arms file a complaint.', 'Something below watches you go over. It seems disappointed.'] },
+    say: 'To the south there are trees right up to the sky, and there is no floor. You go along the high lines, with a hook. You must not look down until you are used to it.',
+    sell: ['A vine-hook', 'It is the same living vine that the wardens of the Thornwild carry. You have to water it.'],
+    go: ['You go from post to post, for two days. At night you tie yourself on.', 'Something is looking up at you as you go over. It keeps pace with you for a while.'] },
   west: { need: 'horse', post: 'Horse Lines', who: 'the horse-dealer', verb: 'Ride on', by: 'on horseback', fare: 0,
-    say: 'West is grass and distance. On foot you arrive old. On a horse you arrive sore, which is better.',
-    sell: ['A horse', 'A plains horse. Sound, mostly. Comes to two notes on a whistle, or to oats.'],
-    go: ['You ride for three days. The horse does most of it and wants this known.', 'The grass does not end. You stop checking.'] } };
+    say: 'To the west it is all grass, and it goes on for ever. If you walk then you will be a long time about it. You ought to have a horse.',
+    sell: ['A horse', 'It is a horse from the plains. It is a sound one. It will come to you if you whistle.'],
+    go: ['You ride for three days. In the evenings the horse lies down, and you lie against it, out of the wind.', 'The grass does not end. On the second day you stop looking for the end of it.'] } };
 const NEEDWAY = { ship: 'north', dragon: 'east', hook: 'south', horse: 'west' };
 export const have = need => need === 'ship' ? !!(S.world.shipName || MN().ship) : need === 'horse' ? !!(S.world.horse || S.world.flags?.ownThursday || MN().horse) : need === 'hook' ? R.itemCount('x_vinehook') > 0 : need === 'dragon' ? !!MN().dragon : true;
 export const hardWay = L => !!L?.need && !have(L.need);
@@ -68,19 +68,19 @@ function postCard(c) { const L = c.far, dir = dirOfLand(L), W = WAYS[dir], mine 
   bind(k, { x: () => close(),
     buy: d => { const need = d.id, cst = price(need, L); if (S.gold < cst) { X.toast?.(`That is ${cst} coin. You have ${S.gold}.`, 'warn'); return; } close(); S.gold -= cst; X.sfx?.('coin');
       if (need === 'hook') Q.give('x_vinehook'); else if (need === 'horse') { const mk = MOBS.horse_bay ? 'horse_bay' : Object.keys(HORSES)[0]; S.world.horse = { mk, name: ['Ledger', 'Madam', 'Biscuit', 'Tuesday', 'Regret'][(L.gx * 7 + L.gy * 3 + 50) % 5], x: 0, z: 20 }; S.world.flags.lastRide = 'mine'; MN().horse = 1; } else MN()[need] = 1;
-      S.stats.farMeans = (S.stats.farMeans || 0) + 1; X.toast?.(need === 'horse' ? `${S.world.horse.name} is yours. Whistle, out of doors.` : need === 'ship' ? 'Ship\'s papers. The north is open to you, such as it is.' : need === 'dragon' ? 'A roost token. Warm, for brass.' : 'A vine-hook. It is already looking for something to bite.', 'quest'); R.journal(`In ${L.town} I bought ${F.NEED[need]}${need === 'ship' ? ', or the papers for one' : need === 'dragon' ? ', or the hire of one' : ''}.`); eased(c); R.save?.(); },
-    shot: () => { const cst = shotPrice(L); if (S.gold < cst) { X.toast?.(`That is ${cst} coin. You have ${S.gold}.`, 'warn'); return; } close(); S.gold -= cst; MN().shot = 1; X.sfx?.('coin'); X.toast?.('Hook shot fitted. Sixty paces. Mind your fingers.', 'quest'); R.save?.(); },
-    go: d => { const o = onward(L).find(o => o.k === +d.id); if (!o) return; if (S.gold < o.fare) { X.toast?.(`The fare is ${o.fare} coin. You have ${S.gold}.`, 'warn'); return; } if (G.threat || G.combatT > 0) { X.toast?.('Not with something after you.', 'warn'); return; } close(); S.gold -= o.fare; S.clock += 1440 * o.k; S.stats.farRides = (S.stats.farRides || 0) + 1; X.toast?.(W.go[(L.gx + L.gy + o.k + 40) % W.go.length], 'quest'); X.farGo(o.T.gx, o.T.gy, dir); } }); open(k, { name: 'fartravel' }); }
+      S.stats.farMeans = (S.stats.farMeans || 0) + 1; X.toast?.(need === 'horse' ? `${S.world.horse.name} is yours. Whistle, out of doors.` : need === 'ship' ? 'These are ship\'s papers. The north is open to you now.' : need === 'dragon' ? 'It is a roost token. The brass is warm.' : 'It is a vine-hook. It moves a little, in your hand.', 'quest'); R.journal(`In ${L.town} I bought ${F.NEED[need]}${need === 'ship' ? ', or the papers for one' : need === 'dragon' ? ', or the hire of one' : ''}.`); eased(c); R.save?.(); },
+    shot: () => { const cst = shotPrice(L); if (S.gold < cst) { X.toast?.(`That is ${cst} coin. You have ${S.gold}.`, 'warn'); return; } close(); S.gold -= cst; MN().shot = 1; X.sfx?.('coin'); X.toast?.('The hook shot has been fitted. It will reach for sixty paces. Mind your fingers.', 'quest'); R.save?.(); },
+    go: d => { const o = onward(L).find(o => o.k === +d.id); if (!o) return; if (S.gold < o.fare) { X.toast?.(`The fare is ${o.fare} coin. You have ${S.gold}.`, 'warn'); return; } if (G.threat || G.combatT > 0) { X.toast?.('You cannot do that while something is after you.', 'warn'); return; } close(); S.gold -= o.fare; S.clock += 1440 * o.k; S.stats.farRides = (S.stats.farRides || 0) + 1; X.toast?.(W.go[(L.gx + L.gy + o.k + 40) % W.go.length], 'quest'); X.farGo(o.T.gx, o.T.gy, dir); } }); open(k, { name: 'fartravel' }); }
 // the hard way: foes in a land whose means you lack. Undone on the spot if you buy the means there.
 function harden(c) { for (const e of G.ents) { if (e.t !== 'mob' || e.hardWay || e.dead || e.follower || e.team === 'summon' || e.ridden || e.farHorse || !e.ai || e.def?.ai === 'farm' || e.def?.ai === 'timid' || e.def?.mount) continue; e.hardWay = 1; e.dmgK = (e.dmgK || 1) * 1.5; if (e.hp === e.hpMax) e.hp = e.hpMax = Math.round(e.hpMax * 1.35); } }
-function eased(c) { if (!c?.far || hardWay(c.far)) return; let n = 0; for (const e of G.ents) if (e.hardWay) { e.hardWay = 0; e.dmgK = (e.dmgK || 1.5) / 1.5; e.hpMax = Math.round(e.hpMax / 1.35); e.hp = Math.min(e.hp, e.hpMax); n++; } c.hardTold = 0; if (n) X.toast?.('The country eases off a little. It was nothing personal.', 'quest'); }
+function eased(c) { if (!c?.far || hardWay(c.far)) return; let n = 0; for (const e of G.ents) if (e.hardWay) { e.hardWay = 0; e.dmgK = (e.dmgK || 1.5) / 1.5; e.hpMax = Math.round(e.hpMax / 1.35); e.hp = Math.min(e.hp, e.hpMax); n++; } c.hardTold = 0; if (n) X.toast?.('The country gets easier now. You know how to walk in it.', 'quest'); }
 { const t0 = X.questTick; let tH = 0; X.questTick = dt => { t0?.(dt); const c = G.cell, p = G.player; if (!c?.far || !p) return; if (c.travelSeen !== c.entered) { c.travelSeen = c.entered; postMesh(c); c.hardTold = 0; c.farHorse = null; }
-  if (!hardWay(c.far)) return; if (!c.hardTold) { c.hardTold = 1; const L = c.far; X.toast?.(`${cap(L.zoneName || 'This country')}: people cross it with ${F.NEED[L.need]}. You have feet. Everything here will be harder. The ${WAYS[dirOfLand(L)].post.toLowerCase()} in town can help.`, 'warn'); }
+  if (!hardWay(c.far)) return; if (!c.hardTold) { c.hardTold = 1; const L = c.far; X.toast?.(`This is ${cap(L.zoneName || 'a new country')}. The people here cross it with ${F.NEED[L.need]}, and you are on foot. It will be hard going. They can help you with that in town, at the ${WAYS[dirOfLand(L)].post.toLowerCase()}.`, 'warn'); }
   tH -= dt; if (tH <= 0) { tH = .5; harden(c); } }; }
 // your horse, in a far land
-{ const w0 = X.whistle; X.whistle = () => { const c = G.cell, p = G.player, h = S.world?.horse; if (!c?.far || !p) return w0?.(); if (!h) { X.toast?.('Two notes. Nothing comes. You do not own a horse.', 'warn'); return true; } if (p.ride) return true; X.sfx?.('sing');
+{ const w0 = X.whistle; X.whistle = () => { const c = G.cell, p = G.player, h = S.world?.horse; if (!c?.far || !p) return w0?.(); if (!h) { X.toast?.('You whistle, and nothing comes. You have not got a horse.', 'warn'); return true; } if (p.ride) return true; X.sfx?.('sing');
   const a = p.yaw + Math.PI, x = p.x + Math.sin(a) * 6, z = p.z + Math.cos(a) * 6; let e = c.farHorse; if (!e || e.dead || e.gone || !G.ents.includes(e)) { const mk = MOBS[h.mk] ? h.mk : 'horse_bay'; if (!MOBS[mk]) return true; e = c.farHorse = Gm.spawnMob(mk, x, z, {}); e.name = h.name; e.farHorse = 1; } else { e.x = x; e.z = z; }
-  if (e.ai) { e.ai.tgt = null; e.ai.wx = p.x + Math.sin(p.yaw + 1.6) * 1.6; e.ai.wz = p.z + Math.cos(p.yaw + 1.6) * 1.6; e.ai.t = 14; } X.toast?.(`Two notes. ${h.name} comes, looking at the scenery with suspicion.`); return true; }; }
+  if (e.ai) { e.ai.tgt = null; e.ai.wx = p.x + Math.sin(p.yaw + 1.6) * 1.6; e.ai.wz = p.z + Math.cos(p.yaw + 1.6) * 1.6; e.ai.t = 14; } X.toast?.(`You whistle, and ${h.name} comes, looking about at everything.`); return true; }; }
 // get down before going anywhere else
 { const g0 = X.farGo; if (g0) X.farGo = (gx, gy, from) => { if (G.player?.ride) Gm.getDown(true); if (G.player) G.player.glide = false; return g0(gx, gy, from); }; }
 X.farTravelTest = { WAYS, have, hardWay, price, shotPrice, onward, postCard, postMesh, harden, eased, POST, dirOfLand };

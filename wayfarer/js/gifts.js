@@ -10,6 +10,7 @@ import { S, X } from './core.js';
 import * as R from './rules.js';
 import { ITEMS } from './data.js';
 import { NPCS } from './people.js';
+import { isChild, kid } from './kidtalk.js';
 import { FAV, FAVL, favOf } from './talk3.js';
 import { BUILDINGS } from './places.js';
 import { landOf } from './world.js';
@@ -56,14 +57,14 @@ const kindOf = (k, id) => ['food', 'drink', 'hobby'].find(kd => favOf(k, kd)[1] 
 const POOL = new Set([...FAV.food, ...FAV.drink, ...FAV.hobby, ...Object.values(FAVL).flatMap(f => [...f.food, ...f.drink])].map(f => f[1]));
 const lifeSt = k => { const s = S.npc[k] = S.npc[k] || {}; return s.life || (s.life = { dug: 0, rev: {}, asked: {}, said: [] }); };
 
-export function give(e, id) { const k = e.key, n = e.npc, d = ITEMS[id]; if (!n || !d || R.itemCount(id) < 1) return { lines: [pick(WHAT, k, 'w')] };
+export function give(e, id) { const k = e.key, n = e.npc, d = ITEMS[id], ch = isChild(n), of = (a, q, salt) => ch ? kid(k, q, dayOf()) : pick(a, k, salt); if (!n || !d || R.itemCount(id) < 1) return { lines: [of(WHAT, 'gwhat', 'w')] };
   if ((lifeOf(k) || {}).dead) return { lines: [pick(DEADL, k, id)] };
-  if (R.dispOf(n) < 22) return { lines: [pick(COLD, k, id)] };
-  const st = S.npc[k] = S.npc[k] || {}, g = st.gift = st.gift || { d: -1, got: {} }; if (g.d === dayOf()) return { lines: [pick(TODAY, k, id)] };
+  if (R.dispOf(n) < 22) return { lines: [of(COLD, 'gcold', id)] };
+  const st = S.npc[k] = S.npc[k] || {}, g = st.gift = st.gift || { d: -1, got: {} }; if (g.d === dayOf()) return { lines: [of(TODAY, 'gtoday', id)] };
   R.removeItem(id, 1); g.d = dayOf(); const times = g.got[id] = (g.got[id] || 0) + 1, kd = kindOf(k, id), bump = v => { st.disp = Math.max(-60, Math.min(60, (st.disp || 0) + v)); };
   if (kd) { const ls = lifeSt(k), knew = !!(ls.fav && ls.fav[kd]); (ls.fav = ls.fav || {})[kd] = 1; bump(times === 1 ? 12 : times <= 3 ? 6 : 3); R.gain?.('speech', 2); X.sfx?.('bell');
-    return { lines: [(knew ? '' : pick(GUESSED, k, id)) + pick(GLAD[kd], k, id + times)] }; }
-  bump(POOL.has(id) ? 3 : 2); return { lines: [pick(KIND, k, id + times)] }; }
+    return { lines: [ch ? `${knew ? '' : kid(k, 'gguessed') + ' '}${kid(k, 'gglad', times - 1)}` : (knew ? '' : pick(GUESSED, k, id)) + pick(GLAD[kd], k, id + times)] }; }
+  bump(POOL.has(id) ? 3 : 2); return { lines: [of(KIND, 'gkind', id + times)] }; }
 
 // what you are carrying that this person has told you they like
 const known = e => { const f = (S.npc[e.key]?.life || {}).fav || {}; return ['food', 'drink', 'hobby'].filter(kd => f[kd]).map(kd => favOf(e.key, kd)[1]).filter(id => ITEMS[id] && R.itemCount(id) > 0); };

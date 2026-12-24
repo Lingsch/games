@@ -12,7 +12,8 @@
 import { G, S, X } from './core.js';
 import * as R from './rules.js';
 import { MOMENTS } from './lives.js';
-import { NPCS } from './people.js';
+import { NPCS, callName, firstOf } from './people.js';
+import { isChild } from './kidtalk.js';
 import { close } from './ui.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -32,16 +33,19 @@ export const MOOD = {
   yell: ['Enough! Stop asking me things!', 'Get away from me!', 'I said leave it! Are you deaf?', 'Who do you think you are? Go!'],
   attack: ['That is it. You asked for this.', 'I have had enough of you.', 'Right. Come here.'],
 };
+// a child's own way of it (17.3)
+const MOODKID = { happy: ['They grin at you. One of the teeth is missing.', 'They hop from one foot to the other.', 'They look round to see whether anybody saw you come over to them.'], rude: ['You ask a lot of questions.', 'My mam says that I do not have to tell you.', 'All right. But I am telling you quickly.'], deflect: ['I am not telling you.', 'I do not like you very much.', 'You can ask somebody else.'],
+  ignore: ['(They look at their shoes, and they do not say anything.)', '(They have turned round, so that they cannot see you.)', '(They have put their fingers in their ears.)'], yell: ['Go away! I am going to tell my mam!', 'Leave me alone!', 'I am not allowed to talk to you!'], attack: ['Go away!'] };
 // what they do with a question: by liking 0-100. Children and officials never attack. Repeat pestering makes it worse.
 export function moodOf(like, { kid = false, official = false, pest = 0 } = {}) { const l = like - pest * 6;
   if (l >= 70) return 'happy'; if (l >= 45) return 'calm'; if (l >= 32) return 'rude'; if (l >= 22) return 'deflect';
   if (l >= 12) return 'ignore'; if (l >= 5 || kid || official) return 'yell'; return 'attack'; }
-const isKid = n => /\b(child|boy|girl|lad|lass|urchin|kid|young)\b/i.test((n.title || '') + ' ' + (n.age || '')) || (n.age && n.age < 15);
+const isKid = n => isChild(n) || /\b(child|boy|girl|lad|lass|urchin|kid|young)\b/i.test((n.title || '') + ' ' + (n.age || '')) || (n.age && n.age < 15);
 const isOfficial = n => !!(n.guard || /warden|watch|captain|clerk|priest|mayor|teller|lieutenant|admiral/i.test(n.title || n.name || ''));
 const PEST = {};
 function mood(e, r, key) { const n = e.npc; if (!n || !r || r.click || r.close) return r; const like = R.dispOf(n), now = G.time || 0, p = PEST[e.key] = PEST[e.key] || { t: 0, n: 0 };
   p.n = now - p.t < 30 ? p.n + 1 : 0; p.t = now; const m = moodOf(like, { kid: isKid(n), official: isOfficial(n), pest: Math.max(0, p.n - 4) });
-  const line = (k) => pk(MOOD[k], e.key, key, Math.floor(now / 60));
+  const line = (k) => pk((isKid(n) ? MOODKID : MOOD)[k], e.key, key, Math.floor(now / 60));
   if (m === 'happy') return hashS(e.key + key) % 3 === 0 ? { ...r, lines: [line('happy'), ...(r.lines || [])] } : r;
   if (m === 'calm') return r;
   if (m === 'rude') return { ...r, lines: [line('rude'), ...(r.lines || [])] };
@@ -53,7 +57,7 @@ function mood(e, r, key) { const n = e.npc; if (!n || !r || r.click || r.close) 
 
 // ---------- words in a reply you can ask about ----------
 let PEOPLE = null;
-function people() { if (PEOPLE) return PEOPLE; PEOPLE = []; for (const k in NPCS) { const o = NPCS[k]; if (!o?.name) continue; const full = o.name.replace(/[’']/g, "'"); const first = full.split(' ').filter(w => !/^(Old|Sister|Brother|Warden|Watchman|Watchwoman|Teller|Clerk|Master|Mayor|Mrs|Goodwife|Granny|Captain|Ma|Big|Widow|Farmer|Lieutenant|Admiral|Chief|Junior)$/.test(w))[0]; if (first && first.length > 2) PEOPLE.push({ k, w: first, full }); const last = full.split(' ').slice(-1)[0]; if (last && last !== first && last.length > 3 && /^[A-Z]/.test(last) && !/^(Watch|Gate|Keeper|Law)$/.test(last)) PEOPLE.push({ k, w: last, full, sur: 1 }); } return PEOPLE; }
+function people() { if (PEOPLE) return PEOPLE; PEOPLE = []; for (const k in NPCS) { const o = NPCS[k]; if (!o?.name) continue; const full = o.name.replace(/[’']/g, "'"); const first = firstOf(o).replace(/[’']/g, "'"); if (first && first.length > 2) PEOPLE.push({ k, w: first, full }); const last = full.split(' ').slice(-1)[0]; if (last && last !== first && last.length > 3 && /^[A-Z]/.test(last) && !/^(Watch|Gate|Keeper|Law)$/.test(last)) PEOPLE.push({ k, w: last, full, sur: 1 }); } return PEOPLE; }
 // Build 15.9: a word highlighted with a capital (the Four) only links where it has its capital, so 'four gates' is not 'the Four'
 const hlWords = () => { const s = new Map(); for (const r of S.talkLog || []) for (const h of r.hl || []) if (h.length > 2) { const k = h.toLowerCase(); if (!s.has(k) || /^[a-z]/.test(h)) s.set(k, h); } return [...s.values()]; };
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -139,7 +143,7 @@ X.talkView = (card, o) => { if (S.opts?.oldTalk) return; const { e } = o, chips 
 // same town, only if it is common talk (about one in three). The answer is the neighbour's telling of it.
 const HEARD = () => S.heard || (S.heard = {});
 function learn(e, id) { if (!MOMENTS[id] || !e?.npc) return; HEARD()[`${e.key}|${id}`] = 1; }
-const first = n => (n?.name || '').split(' ').filter(w => !/^(Old|Sister|Brother|Warden|Watchman|Watchwoman|Teller|Clerk|Master|Mayor|Mrs|Goodwife|Granny|Captain|Ma|Big|Widow|Farmer|Lieutenant|Admiral|Chief|Junior)$/.test(w))[0] || n?.name || 'them';
+const first = callName;
 function heardList(e) { const out = []; for (const k in HEARD()) { const [who, id] = k.split('|'); if (who === e.key || !NPCS[who] || !MOMENTS[id]) continue; out.push({ k, who, id, label: `${first(NPCS[who])}: ${MOMENTS[id].chip.charAt(0).toLowerCase() + MOMENTS[id].chip.slice(1)}` }); } return out.slice(-12); }
 const isTraveller = n => !n.home || /travel|pedlar|peddler|pilgrim|drover|merchant|stranger|caravan|sellsword|wanderer/i.test((n.title || '') + ' ' + (n.name || ''));
 export function relation(a, b) { const A = NPCS[a], B = NPCS[b]; if (!A || !B) return 'none'; if (isKid(B)) return 'kid'; if (isTraveller(B)) return 'traveller';

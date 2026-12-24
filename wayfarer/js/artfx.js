@@ -69,4 +69,5 @@ export function fxTick(dt) {
         o.getWorldPosition(_w); cg.worldToLocal(_w); if (P.last && P.last.distanceTo(_w) > .05) { const n = Math.min(3, Math.ceil(P.last.distanceTo(_w) / .12)); for (let i = 1; i <= n; i++) trailAt(cg, P.last.clone().lerp(_w, i / (n + 1)), o.userData.col, Math.min(.5, sz * 2.4)); }
         P.last = (P.last || new THREE.Vector3()).copy(_w); } } } }
 export const fxLive = () => live.length;
-X.spellFx = spellFx; X.fxTick = fxTick; X.fxTest = { FXMAP, live, get, fxLive };
+{ const f0 = X.spellFx; X.spellFx = (e, sp) => { f0?.(e, sp); return spellFx(e, sp); }; }      // (citylaw.js is listening too, for what a town does not allow)
+X.fxTick = fxTick; X.fxTest = { FXMAP, live, get, fxLive };

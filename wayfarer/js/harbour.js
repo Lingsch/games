@@ -1,6 +1,7 @@
 // Saltmarrow street furniture. Coordinates below are relative to the market.
 import {TAU} from './core.js';
 import {great} from './propart.js';
+import {TILE} from './atlas.js';
 
 const navy=0x203954, sea=0x217e83, ochre=0xecab41, linen=0xffedc8, red=0xbd4433, stone=0xb3c0c6, oak=0x825038;
 export function fountain(g){
@@ -106,16 +107,17 @@ export function dressHarbour(g,cell,x0,z0,yOf,paint,create,mesh){
       {const y=yOf(x0+x,z0+z);bush(x,y-.05,z,j,1.15+(j%3)*.16);bush(x+1.5*Math.cos(j),y-.05,z+1.5*Math.sin(j),j*2.1,1.1,1);}
     }
   }
-  // Stone margins to the square, flush with the walking surface
+  // Stone margins to the square. They stand a hand's breadth out of the paving, with a face and a worn edge (17.3: they were flat strips of one colour)
+  const TONE=[0xaab8c4,0x9eacb8,0xb4bfc6,0x96a5b2],slab=(w,d,k)=>{const c=TONE[(Math.abs(Math.round(k*7))%4)],m=.94+.05*Math.sin(k*2.3);g.box(w*m,.085,d*m,{p:[0,.02,0],col:[0x5c6874,c],tile:TILE.rock,uvS:.55});g.box(w*m-.09,.02,d*m-.09,{p:[0,.071,0],col:c,tile:TILE.rock,uvS:.55});};
   for(const s of [-1,1]){
     for(let k=0;k<18;k++){
       const z=-9.75+k*1.15;
-      at(15*s,z,0,()=>box(0,.016,0,.66,.048,1.1,k%3===0?stone:0x939898));
+      at(15*s,z,0,()=>slab(.66,1.1,k));
     }
     for(let k=0;k<22;k++){
       const x=-13.12+k*1.25;
       if(Math.abs(x)<4)continue;
-      at(x,10*s,0,()=>box(0,.017,0,1.19,.044,.66,k%3===0?stone:0x939898));
+      at(x,10*s,0,()=>slab(1.19,.66,k));
     }
   }
   // Cargo groups clear of the clickable containers
@@ -168,7 +170,7 @@ export function dressHarbour(g,cell,x0,z0,yOf,paint,create,mesh){
     }
     // Short runs of curb stones lead to the quay and define a clear cart lane.
     for(const [start,end,x] of [[-52,-38,4.4],[19,45,4.4],[-10,10,5.25]]){
-      for(let i=start;i<end;i+=1.6)at(s*x,i,0,()=>box(0,.016,0,.4,.045,1.51,i%3<1?0x879498:0xa7aeac));
+      for(let i=start;i<end;i+=1.6)at(s*x,i,0,()=>slab(.4,1.51,i));
     }
   }
 }

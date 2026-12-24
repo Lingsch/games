@@ -12,6 +12,7 @@ import * as R from './rules.js';
 import * as Gm from './game.js';
 import { NPCS, npcAlive } from './people.js';
 import { townOf, rolesOf } from './lives.js';
+import { isChild } from './kidtalk.js';
 
 const hashS = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
 const W = () => S.world.since || (S.world.since = {});
@@ -77,7 +78,7 @@ X.moveNpc = move;
 
 // ---------- anyone can travel with you ----------
 const YOUNG = new Set(['ysa', 'prentice', 'moth', 'pim', 'lark', 'ketta']);
-const canAsk = e => { const n = e.npc; return !!n && !e.follower && !e.hailed && !n.hire && !X.compOk?.(n) && npcAlive(e.key) && R.dispOf(n) >= 58; };
+const canAsk = e => { const n = e.npc; return !!n && !isChild(n) && !e.follower && !e.hailed && !n.hire && !X.compOk?.(n) && npcAlive(e.key) && R.dispOf(n) >= 58; };
 function come(e) { const n = e.npc, k = e.key, T = R.dispOf(n), roles = rolesOf(n);
   if ((S.followers || []).length >= 3) return { lines: ['You have three on the road with you already. There is no room in that company for a fourth, and I would not want to be the one who made it crowded.'] };
   if (YOUNG.has(k)) return { lines: ['I am not allowed further than the bridge. I would come if I was allowed. Ask me again when I am older.'] };

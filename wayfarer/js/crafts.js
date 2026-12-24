@@ -31,7 +31,7 @@ const ensure = () => { if (!S?.skills) return; for (const k of SKILL_KEYS) if (!
 // ---------- materials ----------
 const I = (id, o) => { if (!ITEMS[id]) ITEMS[id] = { id, wt: 1, val: 1, ...o }; };
 const M = (id, name, val, wt = 1, x = {}) => I(id, { name, type: 'misc', val, wt, ...x });
-M('m_wool', 'Raw Fleece', 4, 1); M('m_yarn', 'Yarn', 3, .2); M('m_silk', 'Silk', 30, .2, { d: 'From the south, by way of three traders and a lot of markup.' }); M('m_dye', 'Dye', 6, .2);
+M('m_wool', 'Raw Fleece', 4, 1); M('m_yarn', 'Yarn', 3, .2); M('m_silk', 'Silk', 30, .2, { d: 'It came from the south, and three traders have had it since then.' }); M('m_dye', 'Dye', 6, .2);
 M('m_resin', 'Pine Resin', 3, .3); M('m_plank', 'Planks', 3, 2); M('m_shaft', 'Arrow Shafts', 1, .05); M('m_nails', 'Nails', 1, .05); M('m_bowstring', 'Bowstring', 6, .1);
 M('o_gold', 'Gold Ore', 40, 1); M('g_gold', 'Gold Ingot', 110, 1); M('g_copper', 'Copper Ingot', 12, 1);
 for (const [id, n, v] of [['gem_amber', 'Amber', 40], ['gem_jade', 'Jade', 70], ['gem_sapphire', 'Sapphire', 140], ['gem_ruby', 'Ruby', 160], ['gem_diamond', 'Diamond', 300]]) M(id, n, v, .1);
@@ -41,7 +41,7 @@ I('arrow_steel', { name: 'Steel Arrow', type: 'ammo', dmg: 8, wt: .1, val: 2 });
 A('c_robe_scholar', 'Scholar\'s Robe', 'chest', 'cloth', 1, 3, 90, { cls: 'robe', col: 0x5a3a8a }, { fx: { fortMp: 25 } }); A('c_robe_silk', 'Silk Robe', 'chest', 'cloth', 1, 2, 320, { cls: 'robe', col: 0xd8c8f0 }, { fx: { fortMp: 45, spellK: 5 } });
 A('c_cloak_wool', 'Wool Coat', 'chest', 'cloth', 2, 4, 40, { cls: 'cloth', col: 0x6a5a48 }, { fx: { resFrost: 20 } }); A('c_hood_wool', 'Wool Hood', 'head', 'cloth', 0, .5, 12, { type: 'hood', col: 0x6a5a48 }, { fx: { resFrost: 10 } });
 A('a_padded', 'Padded Gambeson', 'chest', 'light', 7, 5, 60, { cls: 'light', col: 0xb8a888 }); A('a_padded_cap', 'Padded Coif', 'head', 'light', 3, 1, 20, { type: 'cap', col: 0xb8a888 });
-I('sh_tower', { name: 'Oak Tower Shield', type: 'shield', ar: 20, wt: 18, val: 140, look: { art: 'sh_tower', type: 'kite', col: 0x7a5a32 }, cls: 'heavy', d: 'Taller than it is sensible to carry. Arrows do not get past it.' });
+I('sh_tower', { name: 'Oak Tower Shield', type: 'shield', ar: 20, wt: 18, val: 140, look: { art: 'sh_tower', type: 'kite', col: 0x7a5a32 }, cls: 'heavy', d: 'It is as tall as you are, and it is hard to carry. Arrows do not get past it.' });
 I('sh_buckler', { name: 'Ash Buckler', type: 'shield', ar: 5, wt: 3, val: 18, look: { art: 'sh_buckler', type: 'round', col: 0xb89a6a }, cls: 'light' });
 const ring = (id, n, gem, fx, val, d) => M(id, n, val, .1, { wear: 'ring', fx, d }), amul = (id, n, gem, fx, val, d) => M(id, n, val, .2, { wear: 'amulet', fx, d });
 ring('j_ring_garnet', 'Garnet Ring', 'gem_garnet', { fortHp: 15 }, 140, 'Silver, with a garnet the colour of a cut.'); ring('j_ring_sapphire', 'Sapphire Ring', 'gem_sapphire', { fortMp: 25 }, 260, 'Silver, and a stone like deep water.');

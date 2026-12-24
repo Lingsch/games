@@ -119,6 +119,6 @@ const on = () => (S.perks || []).filter(id => EFF[id]).map(id => EFF[id]);
 X.treeDmg = (skill, power) => { let k = 1; for (const e of on()) if (e.sk === skill) { if (e.dmg) k += e.dmg; if (e.pdmg && power) k += e.pdmg; } return k; };
 X.treeAr = () => { const a = R.armorKinds(); let k = 1; for (const e of on()) if (e.ar && (e.ar === 'shield' ? !!S.eq.shield : a[e.ar] > 0)) k += e.k * (e.ar === 'shield' ? .35 : 1); return k; };
 X.xpK = k => { let m = 1; for (const e of on()) if (e.xp && e.sk === k) m += e.xp; return m; };
-X.priceK = () => on().reduce((s, e) => s + (e.price || 0), 0);
+{ const p0 = X.priceK; X.priceK = (n, d) => (p0?.(n, d) || 0) + on().reduce((s, e) => s + (e.price || 0), 0); }
 const moveWas = X.moveK; X.moveK = p => (moveWas ? moveWas(p) : 1) * (1 + on().reduce((s, e) => s + (e.speed || 0), 0));
 const pfxTree = X.perkFx; X.perkFx = id => { let v = pfxTree ? pfxTree(id) : 0; for (const e of on()) { if (e.fx?.[0] === id) v += e.fx[1]; if (id === 'fortSt' && e.st) v += e.st; if (id === 'fortHp' && e.hp) v += e.hp; if (id === 'fortMp' && e.mp) v += e.mp; if (id === 'feather' && e.carry) v += e.carry; } return v; };
