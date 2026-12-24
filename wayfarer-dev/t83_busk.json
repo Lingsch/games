@@ -24,7 +24,7 @@
    "js": "window.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.team !== 'summon' && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.BTNS = () => [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim());\nwindow.PLAY = (mode = 'perfect') => { const BT = wf.X.buskTest; const st = BT.state(); if (!st) return 'no tune'; const n = st.n; window.__busk = null; for (let i = 0; i < n; i++) { const tb = BT.beatAt(i); let g = 0; while (BT.state() && BT.state().t < tb - .001 && g++ < 600) wf.step(1, 1 / 60); if (!BT.state()) return 'stopped at ' + i; if (mode === 'perfect' || (mode === 'half' && i % 2 === 0)) BT.hit(); } let g = 0; while (BT.state() && g++ < 600) wf.step(1, 1 / 60); return window.__busk; }; 1"
   },
   {
-   "js": "(async () => { wf.R.addItem('x_fiddle', 1); const e = await H.go('marta', 20); H.bye(); wf.step(10); CALM(); const p = wf.G.player; const ls = wf.G.ents.filter(e => e.t === 'npc' && Math.hypot(e.x - p.x, e.z - p.z) < 14).map(e => e.key); const g0 = wf.S.gold, sp0 = wf.R.sk('speech'); const ok = wf.R.useItem('x_fiddle'); const s0 = wf.X.buskTest.state(); const vis = document.getElementById('busk')?.style.display; const pose = wf.G.player.model.fid ? 'kit' : 'none'; const r = PLAY('perfect'); return { cell: wf.G.cell.id, ok, s0: s0 && s0.k, vis, ls, r, gold: wf.S.gold - g0, sp: +(wf.R.sk('speech') - sp0).toFixed(2), busked: wf.S.stats.busked, fine: wf.S.world.flags.buskFine, after: document.getElementById('busk').style.display, t: H.toasts().slice(-140), errs: T.errs() }; })()"
+   "js": "(async () => { wf.R.addItem('x_fiddle', 1); const e = await H.go('marta', 20); H.bye(); wf.step(10); CALM(); const p = wf.G.player; const ls = wf.G.ents.filter(e => e.t === 'npc' && Math.hypot(e.x - p.x, e.z - p.z) < 14).map(e => e.key); const g0 = wf.S.gold, sp0 = wf.R.sk('speech'); const ok = wf.R.useItem('x_fiddle'); const s0 = wf.X.buskTest.state(); const vis = document.getElementById('busk')?.style.display; const pose = wf.G.player.model.band?.fiddle ? 'kit' : 'none'; const r = PLAY('perfect'); return { cell: wf.G.cell.id, ok, s0: s0 && s0.k, vis, ls, r, gold: wf.S.gold - g0, sp: +(wf.R.sk('speech') - sp0).toFixed(2), busked: wf.S.stats.busked, fine: wf.S.world.flags.buskFine, after: document.getElementById('busk').style.display, t: H.toasts().slice(-140), errs: T.errs() }; })()"
   },
   {
    "expect": "window.__busk && __busk.word === 'fine' && wf.S.stats.busked === 1 && wf.S.world.flags.buskFine === 1 && document.getElementById('busk').style.display === 'none'"
@@ -42,12 +42,12 @@
    "expect": "STOPS.a && !STOPS.b && STOPS.c && !STOPS.d && STOPS.vis === 'none'"
   },
   {
-   "js": "(() => { H.setH(12); wf.Gm.enterCell('vale', { x: 2, z: 4, yaw: 0 }); wf.step(6); CALM(); wf.G.player.hp = wf.R.maxHp(); wf.R.useItem('x_fiddle'); wf.step(40, 1 / 60); const p = wf.G.player; wf.G.camYaw = p.yaw + .8; wf.G.camPitch = .1; wf.G.camDist = 3.4; wf.step(2, 1 / 60); wf.Gm.render(); const m = p.model; return { kit: !!m.fid, vis: !!(m.fid && m.fid.f.visible && m.fid.b.visible), playing: !!wf.X.buskTest.state(), errs: T.errs() }; })()",
+   "js": "(() => { H.setH(12); wf.Gm.enterCell('vale', { x: 2, z: 4, yaw: 0 }); wf.step(6); CALM(); wf.G.player.hp = wf.R.maxHp(); wf.R.useItem('x_fiddle'); wf.step(40, 1 / 60); const p = wf.G.player; wf.G.camYaw = p.yaw + .8; wf.G.camPitch = .1; wf.G.camDist = 3.4; wf.step(2, 1 / 60); wf.Gm.render(); const m = p.model; return { kit: !!m.band?.fiddle, vis: !!(m.band?.fiddle && m.band.fiddle.P.every(q => q.visible)), playing: !!wf.X.buskTest.state(), errs: T.errs() }; })()",
    "wait": 200,
    "shot": "t83_play.png"
   },
   {
-   "expect": "wf.G.player.model.fid && wf.G.player.model.fid.f.visible"
+   "expect": "wf.G.player.model.band?.fiddle?.P.every(q => q.visible)"
   },
   {
    "js": "(() => { if (!wf.X.buskTest.state()) { wf.R.useItem('x_fiddle'); wf.step(30, 1 / 60); } const p = wf.G.player; wf.G.camYaw = p.yaw + Math.PI - .7; wf.G.camPitch = .22; wf.G.camDist = 3.6; wf.step(2, 1 / 60); wf.Gm.render(); return { playing: !!wf.X.buskTest.state(), shield: !!(p.model.mounts && p.model.mounts.shield), shieldShown: !!(p.model.mounts && p.model.mounts.shield && p.model.mounts.shield.visible), errs: T.errs() }; })()",
@@ -64,7 +64,7 @@
    "expect": "wf.X.buskTest.known().includes('lantern') && wf.X.buskTest.known().includes('fair') && wf.S.gold === 135"
   },
   {
-   "js": "(() => { const j = wf.G.ents.find(e => e.key === 'fiddler'); if (!j) return { jory: false }; const p = wf.G.player, y = j.yaw; p.x = j.x + Math.sin(y - Math.PI / 2) * 1.4; p.z = j.z + Math.cos(y - Math.PI / 2) * 1.4; p.yaw = y; p.vx = p.vz = 0; wf.step(4); CALM(); wf.R.useItem('x_fiddle'); const list = [...document.querySelectorAll('#busk .bk-pick button')].map(b => b.dataset.k); [...document.querySelectorAll('#busk .bk-pick button')].find(b => b.dataset.k === 'fair').click(); const s = wf.X.buskTest.state(); const r = PLAY('perfect'); window.FAIRR = r; wf.R.useItem('x_fiddle'); [...document.querySelectorAll('#busk .bk-pick button')].find(b => b.dataset.k === 'cat').click(); wf.step(30, 1 / 60); wf.G.camYaw = y + .3; wf.G.camPitch = .1; wf.G.camDist = 4.6; wf.step(2, 1 / 60); wf.Gm.render(); return { list, s: s && s.k, r, joryKit: !!(j.model.fid && j.model.fid.f.visible), joryWork: j.work && j.work.act, errs: T.errs() }; })()",
+   "js": "(() => { const j = wf.G.ents.find(e => e.key === 'fiddler'); if (!j) return { jory: false }; const p = wf.G.player, y = j.yaw; p.x = j.x + Math.sin(y - Math.PI / 2) * 1.4; p.z = j.z + Math.cos(y - Math.PI / 2) * 1.4; p.yaw = y; p.vx = p.vz = 0; wf.step(4); CALM(); wf.R.useItem('x_fiddle'); const list = [...document.querySelectorAll('#busk .bk-pick button')].map(b => b.dataset.k); [...document.querySelectorAll('#busk .bk-pick button')].find(b => b.dataset.k === 'fair').click(); const s = wf.X.buskTest.state(); const r = PLAY('perfect'); window.FAIRR = r; wf.R.useItem('x_fiddle'); [...document.querySelectorAll('#busk .bk-pick button')].find(b => b.dataset.k === 'cat').click(); wf.step(30, 1 / 60); wf.G.camYaw = y + .3; wf.G.camPitch = .1; wf.G.camDist = 4.6; wf.step(2, 1 / 60); wf.Gm.render(); return { list, s: s && s.k, r, joryKit: !!j.model.band?.fiddle?.P.every(q => q.visible), joryWork: j.work && j.work.act, errs: T.errs() }; })()",
    "wait": 200,
    "shot": "t83_duet.png"
   },

@@ -20,7 +20,7 @@
    "js": "const r = T.btn('Travel with me'); const t = T.txt().slice(0, 160); T.btn('Back'); T.btn('Goodbye'); ({ r, t, follower: wf.S.follower, gold: wf.S.gold, menu: wf.G.menu })"
   },
   {
-   "expect": "wf.S.follower === 'gh1' && wf.S.gold === 400"
+   "expect": "(wf.S.followers || []).includes('gh1') && wf.S.gold === 400"
   },
   {
    "js": "wf.G.camYaw = 0; T.key('KeyW', 1); wf.step(240); T.key('KeyW', 0); wf.step(60); const f = wf.G.ents.find(e => e.key === 'gh1'); ({ pos: [wf.G.player.x.toFixed(1), wf.G.player.z.toFixed(1)], fpos: f && [f.x.toFixed(1), f.z.toFixed(1)], dist: f && Math.hypot(f.x - wf.G.player.x, f.z - wf.G.player.z).toFixed(1), team: f && f.team, errs: T.errs() })",

@@ -70,7 +70,7 @@
    "js": "const p = wf.G.player, f = wf.G.cell.objs.find(o => o.kind === 'fishing' && o.big); p.x = f.x; p.z = f.z - 1; p.yaw = 0; wf.step(18); const pr = H.prompt(); H.E(); wf.step(4); const fishing = !!wf.G.fishing; H.fix(.05, () => { for (let i = 0; i < 300 && wf.G.fishing; i++) wf.step(1); wf.step(3); }); ({ prompt: pr, fishing, toast: H.toasts().slice(-120), errs: T.errs() })"
   },
   {
-   "expect": "/has a look at you/.test(H.toasts())"
+   "expect": "/comes up to look at you/.test(H.toasts())"
   },
   {
    "js": "wf.step(200); 1"

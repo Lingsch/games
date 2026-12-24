@@ -32,7 +32,7 @@
    "js": "const E = L.travState(), p = wf.G.player; wf.step(120); const hpNow = +E.t.hp.toFixed(0), alive = !E.t.dead, ran = +Math.hypot(E.t.x - E.t.home.x, E.t.z - E.t.home.z).toFixed(0); const g0 = wf.S.gold; for (const f of E.foes) wf.C.damage(p, f, 9999, {}); wf.step(4); p.x = E.t.x + 3; p.z = E.t.z + 3; wf.step(40); ({ after4s: { hpNow, alive, ran }, gold: [g0, wf.S.gold], done: E.done, barks: H.barks(), toast: H.toasts().slice(-40), home: E.t.home, errs: T.errs() })"
   },
   {
-   "expect": "wf.S.gold > 50 && H.barks().some(b => /boots|under control|screamed/.test(b))"
+   "expect": "wf.S.gold > 50 && H.barks().some(b => /sewn into my coat|boots|under control|screamed|the end of me|get my breath|Take this/.test(b))"
   },
   {
    "js": "const E = L.travState(), t = E && E.t; const p0 = t && [t.x, t.z]; wf.step(240); const walked = t ? +Math.hypot(t.x - p0[0], t.z - p0[1]).toFixed(0) : null; if (t && !t.gone) wf.Gm.removeEnt(t); wf.step(4); ({ walked, state: !!L.travState(), errs: T.errs() })"

@@ -35,7 +35,7 @@
    "js": "ESC(); ({ menu: wf.G.menu })"
   },
   {
-   "js": "const s = wf.G.cells.vale.spots.ambrose; H.setH(12); wf.Gm.enterCell('vale', { x: s.x + 3.4, z: s.z + 2.6, yaw: Math.PI }); wf.step(30); CALM(); const p = wf.G.player, o = wf.G.cell.objs.find(q => q.kind === 'dig'); p.x = o.x + 1.2; p.z = o.z + .3; p.yaw = -Math.PI / 2; wf.G.camYaw = .9; wf.G.camPitch = .4; wf.G.camDist = 6; wf.step(20); const pr = H.prompt(); H.E(); wf.step(4); const noShovel = H.toasts().slice(-60); ({ spot: [+s.x.toFixed(0), +s.z.toFixed(0)], ground: +wf.G.cell.hgt(s.x, s.z).toFixed(1), water: wf.G.cell.water, prompt: pr, noShovel, dug: wf.S.world.flags.dug_amb, errs: T.errs() })",
+   "js": "const s = wf.G.cells.vale.spots.ambrose; H.setH(12); wf.Gm.enterCell('vale', { x: s.x + 3.4, z: s.z + 2.6, yaw: Math.PI }); wf.step(30); CALM(); const p = wf.G.player, o = wf.G.cell.objs.find(q => q.kind === 'dig' && q.id === 'amb'); p.x = o.x + 1.2; p.z = o.z + .3; p.yaw = -Math.PI / 2; wf.G.camYaw = .9; wf.G.camPitch = .4; wf.G.camDist = 6; wf.step(20); const pr = H.prompt(); H.E(); wf.step(4); const noShovel = H.toasts().slice(-60); ({ spot: [+s.x.toFixed(0), +s.z.toFixed(0)], ground: +wf.G.cell.hgt(s.x, s.z).toFixed(1), water: wf.G.cell.water, prompt: pr, noShovel, dug: wf.S.world.flags.dug_amb, errs: T.errs() })",
    "wait": 400,
    "shot": "t45_stones.png"
   },

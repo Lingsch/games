@@ -24,19 +24,19 @@
    "js": "window.BTNS = () => [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim()); 1"
   },
   {
-   "js": "(async () => { const p = wf.G.player; p.hp = wf.R.maxHp(); wf.S.gold = 100; const b0 = wf.S.bounty; const wep0 = wf.S.eq.weapon || null; const e = await H.go('bram', 12); const tops = BTNS(); T.btn('A friendly scrap?'); const a = T.txt().slice(0, 200); T.btn('Stake 10'); const menu = wf.G.menu; const on = !!(e && e.brawl); const wepDuring = wf.S.eq.weapon || null; let n = 0; window.__brawl = null; while (!window.__brawl && n++ < 60) { wf.C.damage(p, e, 6, { el: 'phys', melee: true, kb: .35 }); wf.step(2); } wf.step(4); wf.X.talk(e); const tops2 = BTNS(); H.bye(); window.BR1 = { r: window.__brawl, gold: wf.S.gold - 100, bounty: wf.S.bounty - b0, hostile: !!e.hostilePC, wepBack: (wf.S.eq.weapon || null) === wep0, again: tops2.includes('A friendly scrap?') }; return { found: !!e, tops, a, menu, on, wep0, wepDuring, n, ehp: Math.round(e.hp), ...BR1, errs: T.errs() }; })()"
+   "js": "(async () => { const p = wf.G.player; p.hp = wf.R.maxHp(); wf.S.gold = 100; const b0 = wf.S.bounty; const wep0 = wf.S.eq.weapon || null; const e = await H.go('bram', 12); const tops = BTNS(); T.btn('Would you like a friendly fight?'); const a = T.txt().slice(0, 200); T.btn('Stake 10'); const menu = wf.G.menu; const on = !!(e && e.brawl); const wepDuring = wf.S.eq.weapon || null; let n = 0; window.__brawl = null; while (!window.__brawl && n++ < 60) { wf.C.damage(p, e, 6, { el: 'phys', melee: true, kb: .35 }); wf.step(2); } wf.step(4); wf.X.talk(e); const tops2 = BTNS(); H.bye(); window.BR1 = { r: window.__brawl, gold: wf.S.gold - 100, bounty: wf.S.bounty - b0, hostile: !!e.hostilePC, wepBack: (wf.S.eq.weapon || null) === wep0, again: tops2.includes('Would you like a friendly fight?') }; return { found: !!e, tops, a, menu, on, wep0, wepDuring, n, ehp: Math.round(e.hp), ...BR1, errs: T.errs() }; })()"
   },
   {
    "expect": "BR1.r && BR1.r.how === 'win' && BR1.gold === 10 && BR1.bounty === 0 && !BR1.hostile && BR1.wepBack && !BR1.again"
   },
   {
-   "js": "(async () => { const p = wf.G.player; p.hp = wf.R.maxHp(); wf.S.gold = 100; const b0 = wf.S.bounty; const e = await H.go('hetta', 12); T.btn('A friendly scrap?'); T.btn('Stake 20'); window.__brawl = null; let n = 0; while (!window.__brawl && n++ < 300) { p.iframe = 0; wf.C.damage(e, p, 30, { el: 'phys', melee: true, kb: .3 }); } wf.step(4); window.BR2 = { r: window.__brawl, alive: !p.dead && p.hp >= 1, gold: wf.S.gold - 100, bounty: wf.S.bounty - b0, hostile: !!e.hostilePC }; return { n, hp: Math.round(p.hp), max: wf.R.maxHp(), ...BR2, errs: T.errs() }; })()"
+   "js": "(async () => { const p = wf.G.player; p.hp = wf.R.maxHp(); wf.S.gold = 100; const b0 = wf.S.bounty; const e = await H.go('hetta', 12); T.btn('Would you like a friendly fight?'); T.btn('Stake 20'); window.__brawl = null; let n = 0; while (!window.__brawl && n++ < 300) { p.iframe = 0; wf.C.damage(e, p, 30, { el: 'phys', melee: true, kb: .3 }); } wf.step(4); window.BR2 = { r: window.__brawl, alive: !p.dead && p.hp >= 1, gold: wf.S.gold - 100, bounty: wf.S.bounty - b0, hostile: !!e.hostilePC }; return { n, hp: Math.round(p.hp), max: wf.R.maxHp(), ...BR2, errs: T.errs() }; })()"
   },
   {
    "expect": "BR2.r && BR2.r.how === 'lose' && BR2.alive && BR2.gold === -20 && BR2.bounty === 0 && !BR2.hostile"
   },
   {
-   "js": "(async () => { const p = wf.G.player; p.hp = wf.R.maxHp(); wf.S.gold = 100; wf.S.world.brawl = {}; const e = await H.go('hetta', 12); T.btn('A friendly scrap?'); T.btn('Stake 20'); wf.step(40); const wv = !!(e.model.mounts && e.model.mounts.weapon && e.model.mounts.weapon.visible); wf.G.camYaw = Math.atan2(p.x - e.x, p.z - e.z) + 1.2; wf.G.camPitch = .15; wf.G.camDist = 5; wf.step(1); wf.Gm.render(); return { on: !!e.brawl, hettaWeaponShown: wv, d: +Math.hypot(e.x - p.x, e.z - p.z).toFixed(1), errs: T.errs() }; })()",
+   "js": "(async () => { const p = wf.G.player; p.hp = wf.R.maxHp(); wf.S.gold = 100; wf.S.world.brawl = {}; const e = await H.go('hetta', 12); T.btn('Would you like a friendly fight?'); T.btn('Stake 20'); wf.step(40); const wv = !!(e.model.mounts && e.model.mounts.weapon && e.model.mounts.weapon.visible); wf.G.camYaw = Math.atan2(p.x - e.x, p.z - e.z) + 1.2; wf.G.camPitch = .15; wf.G.camDist = 5; wf.step(1); wf.Gm.render(); return { on: !!e.brawl, hettaWeaponShown: wv, d: +Math.hypot(e.x - p.x, e.z - p.z).toFixed(1), errs: T.errs() }; })()",
    "wait": 200,
    "shot": "t86_scrap.png"
   },
@@ -44,7 +44,7 @@
    "expect": "true"
   },
   {
-   "js": "(async () => { wf.X.brawlTest.end('draw'); const p = wf.G.player; p.hp = wf.R.maxHp(); wf.S.gold = 100; const e = await H.go('brakka', 12); T.btn('A friendly scrap?'); T.btn('Stake 40'); window.__brawl = null; const on = !!e.brawl; wf.C.damage(p, e, 4, { el: 'fire', magic: true }); wf.step(2); window.BR3 = { on, r: window.__brawl, hostile: !!e.hostilePC, npcHostile: wf.S.npc.brakka && wf.S.npc.brakka.hostile }; return { ...BR3, gold: wf.S.gold - 100, errs: T.errs() }; })()"
+   "js": "(async () => { wf.X.brawlTest.end('draw'); const p = wf.G.player; p.hp = wf.R.maxHp(); wf.S.gold = 100; const e = await H.go('brakka', 12); T.btn('Would you like a friendly fight?'); T.btn('Stake 40'); window.__brawl = null; const on = !!e.brawl; wf.C.damage(p, e, 4, { el: 'fire', magic: true }); wf.step(2); window.BR3 = { on, r: window.__brawl, hostile: !!e.hostilePC, npcHostile: wf.S.npc.brakka && wf.S.npc.brakka.hostile }; return { ...BR3, gold: wf.S.gold - 100, errs: T.errs() }; })()"
   },
   {
    "expect": "BR3.on && BR3.r && BR3.r.how === 'foul' && BR3.hostile && BR3.npcHostile === 1 && !(window.wfErrors && window.wfErrors.length)"

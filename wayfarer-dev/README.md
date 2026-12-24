@@ -24,15 +24,21 @@ in the Claude project doc `claude/wayfarer-handoff-2026-12-08.md`.
 | `imports.mjs` | Checks every import names a real export. |
 | `fightcalc.mjs` | Damage numbers for weapons and armour, for balancing. |
 | `ctx.py` | `ctx.py PATTERN WIDTH FILE...` prints each match with context; the game files have very long lines. |
-| `tools/publish.sh` | `publish.sh "message"`: checks, commits `wayfarer/` and `games.js`, rebases, pushes to main and gh-pages. |
+| `tools/publish.sh DIR MSGFILE [dry]` | Puts `wayfarer/`, `wayfarer-dev/` and Wayfarer's entry of `games.js` from DIR on top of the current main and pushes main and gh-pages. Nothing else is touched. |
+| `tools/preload.py` | Writes the list of all scripts into `index.html`, so that they are fetched at once. Run it before every publish. |
+| `tools/syntax.sh`, `link.sh`, `lint.sh` | Every file parses, every import exists, no obvious slips. |
+| `tools/freeze.sh NAME` | A frozen copy of the working tree at `/home/claude/NAME`, so that editing can go on while it is tested. |
+| `tools/run1.sh NAME PORT [ROOT]` | One test in the background; its log is `/tmp/run1/NAME.log`. |
+| `tools/x_queue.sh ROOT TAG PORT` | Runs the tests named in `/tmp/TAG_queue`, one after another; results in `/tmp/TAG_progress`. Two can share one list. `why.py TAG_NAME` shows what went wrong. |
+| `tools/live.py`, `lstart.sh`, `l.py` | A page that stays open, to try things in and take pictures of. |
+| `tools/monkey.js`, `start.js`, `mk*.sh`, `mk_go.py` | The random player: a new game or a saved one, a few hundred moves by chance, and a list of what was wrong. |
 | `tools/since.sh` | Minutes since the last push (Rod wants a push about every 30 minutes). |
 | `tools/icon.py` | Draws the home-screen icon in code. |
-| `t*.json` | Tests. Newest: t140_new (prison breakout, objective line, first task), t141_break (breakables, fire, talk, old saves). Copy t141_break.json to start a new one. |
+| `t*.json` | Tests. Newest: t401_farlog (far quests after loading), t402_band (an evening with the band), t403_heldmusic. |
 
 ## Working rules
-- Publish: bump the version in two places, then run the script:
-  `cd /home/claude/games && sed -i "15s/Build 7.6/Build 7.7/" wayfarer/js/screens.js && sed -i '12s/Build 7.6/Build 7.7/' games.js && /home/claude/wftest/tools/publish.sh "Wayfarer Build 7.7: ..."`
-- Edit the commit attribution lines in `tools/publish.sh` to whatever the new session gives.
+- Publish: the version stands in `games.js` (Wayfarer's entry), `js/screens.js` (`VERSION`) and `js/news.js` (first entries). Then
+  `tools/preload.py`, the three checks, `tools/freeze.sh NAME`, the tests on that copy, and `tools/publish.sh /home/claude/NAME message.txt`.
 - Run tests two at a time at most (ports 9001 and 9002). Rod wants test runs handed to Sonnet subagents while the main
   session keeps building. Don't edit game files while a test is running.
 - Older tests set `wf.S.opts.noDelve = true` so doors skip the dungeon floors.

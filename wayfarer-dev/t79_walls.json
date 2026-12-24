@@ -39,7 +39,7 @@
    "js": "(async () => { const e = await H.go('gilly', 12); T.btn('Race you round the walls'); T.btn('Go!'); wf.step(3); const was = !!wf.X.raceState(); const p = wf.G.player; p.y += 20; p.grounded = false; p.vy = 0; p.glide = true; wf.step(2); p.glide = false; p.y = wf.G.cell.hgt(p.x, p.z); p.grounded = true; return { was, now: RS(), t: H.toasts().slice(-50), errs: T.errs() }; })()"
   },
   {
-   "expect": "!wf.X.raceState() && /On foot/.test(H.toasts()) && !(window.wfErrors && window.wfErrors.length)"
+   "expect": "!wf.X.raceState() && /[Oo]n foot/.test(H.toasts()) && !(window.wfErrors && window.wfErrors.length)"
   }
  ]
 }

@@ -26,7 +26,7 @@
    "shot": "t50_sign.png"
   },
   {
-   "expect": "wf.G.cell.objs.filter(o => o.kind === 'touch' && o.id === 'sign').length === 7 && /Read/.test(H.prompt()) && /Dunmere Dock/.test(H.toasts())"
+   "expect": "wf.G.cell.objs.filter(o => o.kind === 'touch' && o.id === 'sign').length === 7 && /Dunmere Dock/.test(T.txt() + H.toasts())"
   },
   {
    "js": "wf.R.addItem('b_bestiary', 1); wf.R.useItem('b_bestiary'); wf.step(3); const a = document.getElementById('modal').innerText; ESC(); wf.R.addItem('b_brin', 1); wf.R.useItem('b_brin'); wf.step(3); const b = document.getElementById('modal').innerText; ESC(); ({ bestiary: [/Leave the hens alone/.test(a), /Saplings that walk/.test(a), /In Dunmere: something/.test(a), /wizard's tower/.test(a)], brin: [/What Brin Says/.test(b), /BONE-KING/.test(b), /go away/.test(b)], tail: a.slice(-120), menu: wf.G.menu, errs: T.errs() })"

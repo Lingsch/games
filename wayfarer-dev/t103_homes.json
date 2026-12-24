@@ -55,13 +55,13 @@
    "expect": "KI.cid === 'in_plothall' && KI.range === true && KI.larder === true && KI.eggs >= 1"
   },
   {
-   "js": "(() => { wf.Gm.enterCell('in_inn'); wf.step(10); CALM(); const c = wf.G.cell; const mine = c.objs.find(o => o.cid === 'home_inn'); const bed = c.objs.find(o => o.kind === 'bed' && o.rent); let slept = 0; const s0 = wf.X.sleep; wf.X.sleep = () => { slept++; }; wf.S.world.flags.rent = 0; TT.length = 0; USE(bed); wf.X.sleep = s0; window.IN = { chest: mine && !mine.gone, slept, warned: TT.some(t => t.includes('Rent the bed')) }; return { ...IN, errs: T.errs() }; })()"
+   "js": "(() => { wf.Gm.enterCell('in_inn'); wf.step(10); CALM(); const c = wf.G.cell; const mine = c.objs.find(o => o.cid === 'home_inn'); const bed = c.objs.find(o => o.kind === 'bed' && o.rent); let slept = 0; const s0 = wf.X.sleep; wf.X.sleep = () => { slept++; }; wf.S.world.flags.rent = 0; TT.length = 0; USE(bed); wf.X.sleep = s0; window.IN = { chest: mine && !mine.gone, slept, warned: TT.some(t => t.includes('You have to pay for the bed first')) }; return { ...IN, errs: T.errs() }; })()"
   },
   {
    "expect": "IN.chest === true && IN.slept === 1 && !IN.warned"
   },
   {
-   "js": "(async () => { await H.go('mott', 12); T.btn('Let a house'); const lo = BTNS(); T.btn('Wallside House (15 a day)'); H.bye(); const d = DOOR('in_wallside'); wf.Gm.enterCell('vale', { x: d.x, z: d.z + 1.5, yaw: Math.PI }); wf.step(8); TT.length = 0; USE(d); const blocked = wf.G.cell.id === 'vale' && TT.some(t => t.includes('tenant')); wf.Gm.passTime(48, true); wf.step(5); const owed = wf.X.homesTest.rentOwed(); const g0 = wf.S.gold; await H.go('mott', 12); T.btn('The rent'); H.bye(); const got = wf.S.gold - g0; await H.go('mott', 12); T.btn('End a let'); T.btn('Wallside House'); H.bye(); window.LET = { lo, blocked, owed, got, left: Object.keys(wf.S.world.lets) }; return { ...LET, errs: T.errs() }; })()",
+   "js": "(async () => { await H.go('mott', 12); T.btn('Let a house'); const lo = BTNS(); T.btn('Wallside House (15 a day)'); H.bye(); const d = DOOR('in_wallside'); wf.Gm.enterCell('vale', { x: d.x, z: d.z + 1.5, yaw: Math.PI }); wf.step(8); TT.length = 0; USE(d); const blocked = wf.G.cell.id === 'vale' && TT.some(t => /tenant|somebody living here/.test(t)); wf.Gm.passTime(48, true); wf.step(5); const owed = wf.X.homesTest.rentOwed(); const g0 = wf.S.gold; await H.go('mott', 12); T.btn('The rent'); H.bye(); const got = wf.S.gold - g0; await H.go('mott', 12); T.btn('End a let'); T.btn('Wallside House'); H.bye(); window.LET = { lo, blocked, owed, got, left: Object.keys(wf.S.world.lets) }; return { ...LET, errs: T.errs() }; })()",
    "wait": 300
   },
   {

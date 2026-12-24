@@ -29,7 +29,7 @@
   },
   {
    "js": "(()=>{wf.step(20);GOD();CALM();const K=wf.X.farSkyTest,A=wf.X.farKitTest.ALLZ,r={bad:[],zone:wf.G.cell.far.zone};\nfor(const z of A){const q=K.Z[z.id];if(!q){r.bad.push('no row '+z.id);continue;}for(const w of q.w)if(!K.WX[w[0]]||!K.SAY[w[0]])r.bad.push(z.id+':'+w[0]);if(q.fl&&!(q.fc&&q.fc.length))r.bad.push(z.id+' flowers');\n let n=0,kinds={};for(let d=2;d<402;d++){const w=K.weatherAt({zone:z.id,gx:3,gy:-5},d,12);if(w.kind){n++;kinds[w.kind]=1;if(!(w.to>w.from))r.bad.push(z.id+' span');}}\n if(Math.abs(n/400-q.ch)>.09)r.bad.push(z.id+' share '+n/400+' vs '+q.ch);if(q.w.length&&Object.keys(kinds).length!==q.w.length)r.bad.push(z.id+' kinds '+Object.keys(kinds));\n const l=wf.X.farSkyLine({zone:z.id,gx:3,gy:-5});if(!l||l.length<12)r.bad.push(z.id+' line');}\nr.zones=A.length;r.kinds=Object.keys(K.WX).length;r.same=JSON.stringify(K.weatherAt({zone:'frost',gx:2,gy:2},9,10))===JSON.stringify(K.weatherAt({zone:'frost',gx:2,gy:2},9,10));\nr.errs=T.errs();window.S1=r;return r})()",
-   "expect": "S1.zones===24 && S1.bad.length===0 && S1.kinds===14 && S1.same && S1.errs.length===0"
+   "expect": "S1.zones===24 && S1.bad.length===0 && S1.kinds===18 && S1.same && S1.errs.length===0"
   },
   {
    "js": "(()=>{const K=wf.X.farSkyTest,r={};let g=null;for(let a=1;a<8&&!g;a++)for(const [x,y] of [[a,0],[-a,0],[0,a],[0,-a],[a,a],[-a,a],[a,-a],[-a,-a]]){const L=wf.X.farLand(x,y);if(L&&(L.zone==='shire'||L.zone==='plains'||L.zone==='hive'||L.zone==='river')){g=[x,y,L.zone];break;}}\nr.g=g;window.GL=g;K.force(null);H.setH(12);wf.X.farGo(g[0],g[1]);window.S2=r;return r})()",

@@ -8,7 +8,7 @@ import {relief,paving,plinth,triangle} from './relief.js';
 // Still to come: dungeons you go down into (the deep place is fought at its door for now), villages with people in,
 // fronts that move, societies to found, ships and dragons.
 import * as THREE from './three.js';
-import { G, S, X, dayOf, TAU, smooth } from './core.js';
+import { G, S, X, dayOf, TAU, smooth, on } from './core.js';
 import * as Gm from './game.js';
 import * as R from './rules.js';
 import { V } from './vfx.js';
@@ -222,8 +222,10 @@ function jobTick(c) { const L = c.far, p = G.player; for (const j of jobsOf(c)) 
 // the quest as the journal and the line under the compass see it
 // where the land's own story points now. Made out here, so that it remembers the land's number and not the land itself: a place you have left must be let go, or a long walk fills the phone
 const pinFor = (id, L, Qn, s) => () => { const cc = G.cell; if (!cc || cc.id !== id || X.cityHeld?.(cc)) return null; const st = Qn.steps[s.q]; if (!st) return null; if (s.ph === 1) { const pi = placeOf(L, s.q, st); return pi < 0 ? { x: 0, z: 0 } : cc.far.spots[pi]; } const gi = giverOf(L, st), ob = (cc.folk || []).find(o => o.ent.farWho === gi); return ob ? ob.ent.inHall || { x: ob.x, z: ob.z } : { x: 0, z: 0 }; };
-function sync(c) { const L = c.far, s = LS(c.id), Qn = quest(L), qid = 'fq_' + L.gx + '_' + L.gy; QD[qid] = { name: `${Qn.name} (${L.town})`, stages: { 100: `I settled ${L.name}.` }, mark: pinFor(c.id, L, Qn, s) };
-  Qn.steps.forEach((st, i) => { QD[qid].stages[(i + 1) * 10] = st.text; }); const v = s.done ? 100 : (s.q + 1) * 10; S.quests[qid] = S.quests[qid] || { st: 0, day: dayOf() }; S.quests[qid].st = v; if (!s.done && !X.cityHeld?.(c)) { if (!/^war_|^scatter$/.test(S.track || '')) S.track = qid; } else if (S.track === qid) S.track = s.hold?.st >= 10 ? 'rise_' + c.id : null; }
+const tell = (id, L, s) => { const Qn = quest(L), qid = 'fq_' + L.gx + '_' + L.gy, d = QD[qid] = { name: `${Qn.name} (${L.town})`, stages: { 100: `I settled ${L.name}.` }, mark: pinFor(id, L, Qn, s), seed: seedOf() }; Qn.steps.forEach((st, i) => { d.stages[(i + 1) * 10] = st.text; }); return [Qn, qid]; };
+// a saved game knows how far you have come in every land, but the words are made from the seed: they are made again when it begins, or the journal would say nothing of a land until you go back there
+on('enter', () => { if (!S.world || !S.quests) return; for (const k in S.quests) { const m = /^fq_(\d+)_(\d+)$/.exec(k); if (m && QD[k]?.seed !== seedOf()) try { const id = `far_${m[1]}_${m[2]}`; tell(id, F.landAt(seedOf(), +m[1], +m[2], sizeOf()), LS(id)); } catch (e) { console.warn('a far quest', k, e.message); } } });
+function sync(c) { const L = c.far, s = LS(c.id), [Qn, qid] = tell(c.id, L, s); const v = s.done ? 100 : (s.q + 1) * 10; S.quests[qid] = S.quests[qid] || { st: 0, day: dayOf() }; S.quests[qid].st = v; if (!s.done && !X.cityHeld?.(c)) { if (!/^war_|^scatter$/.test(S.track || '')) S.track = qid; } else if (S.track === qid) S.track = s.hold?.st >= 10 ? 'rise_' + c.id : null; }
 function fieldTick(c, dt) { const L = c.far, s = LS(c.id); if (s.done || s.ph !== 1) return; const Qn = quest(L), st = Qn.steps[s.q], p = G.player; if (!st) return; const pi = placeOf(L, s.q, st), at = pi < 0 ? { x: 0, z: 14 } : c.far.spots[pi], d = Math.hypot(p.x - at.x, p.z - at.z);
   if (X.farDeepKey && (st.kind === 'delve' || st.kind === 'boss')) { if (st.kind === 'delve' ? s.deepSeen : s.bossDead) { s.ph = 2; X.toast?.(st.kind === 'boss' ? `${cap(L.threat.boss)} is dead. ${L.town} should hear it.` : `I have seen the heart of ${L.dungeon.name}. Back to ${st.who}.`, 'quest'); X.sfx?.('quest'); } return; }
   if (!c.wave) { if (d > 16) return; const n = COUNT[st.kind] ?? 3, pool = foesOf(L).filter(k => MOBS[k]), ents = []; const k = 1 + L.level * .05;

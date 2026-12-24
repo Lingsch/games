@@ -19,6 +19,10 @@ for z in ['frost', 'storm', 'isles', 'plains', 'sands', 'canyon', 'jungle', 'riv
     MAP['far_' + z] = ('far_' + z, 112); MAP['far_' + z + '_night'] = ('far_' + z + '_night', 80)
 for fam in ['vale', 'north', 'west', 'south', 'east']:
     MAP['battle_' + fam] = ('battle_' + fam, 128); MAP['deep_' + fam] = ('deep_' + fam, 96)
+for k in ['cat', 'lantern', 'fair', 'herring', 'door', 'dust', 'horses', 'stair', 'rain', 'hammer', 'left']: MAP['tav_' + k] = ('tav_' + k, 104)
+for k in ['cat', 'fair', 'lantern']: MAP['solo_' + k] = ('solo_' + k, 72)
+for k in ['lich', 'gold', 'green', 'titan']: MAP['held_' + k] = ('held_' + k, 104); MAP['held_' + k + '_night'] = ('held_' + k + '_night', 80)
+MAP.update({'battle_stand': ('battle_stand', 128), 'table': ('table', 112), 'stead': ('stead', 104), 'stead_night': ('stead_night', 80)})
 MAP.update({'boat': ('boat', 128), 'shanty1': ('shanty1', 112), 'shanty2': ('shanty2', 112), 'shanty3': ('shanty3', 112)})
 
 def main():
@@ -26,7 +30,8 @@ def main():
     sil = f'{GAME}/music/silence.m4a'
     if not os.path.exists(sil):
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-t', '0.3', '-c:a', 'aac', '-b:a', '32k', sil], check=True)
-    tracks = {}
+    import re
+    old = json.loads(re.search(r'TRACKS = (\{.*\});', open(f'{GAME}/js/musiclist.js').read()).group(1)); tracks = dict(old)
     for gid, (wav, kbps) in MAP.items():
         src = f'{OUT}/{wav}.wav'
         if not os.path.exists(src): continue

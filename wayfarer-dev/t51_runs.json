@@ -45,13 +45,13 @@
    "js": "const p = wf.G.player; wf.Gm.getDown(); wf.step(5); p.x = 40; p.z = 10; wf.step(5); wf.X.raceStart('post'); MOUNT(); wf.step(4); const started = RS2(); for (let k = 0; k < 130 && wf.X.raceState(); k++) wf.step(30); ({ started, after: RS2(), toast: H.toasts().slice(-90), errs: T.errs() })"
   },
   {
-   "expect": "!wf.X.raceState() && /Too slow/.test(H.toasts())"
+   "expect": "!wf.X.raceState() && /Too slow|out of time/.test(H.toasts())"
   },
   {
    "js": "wf.Gm.getDown(); wf.step(5); wf.X.raceStart('post'); for (let k = 0; k < 130 && wf.X.raceState(); k++) wf.step(30); ({ after: RS2(), toast: H.toasts().slice(-70), errs: T.errs() })"
   },
   {
-   "expect": "!wf.X.raceState() && /never set off/.test(H.toasts())"
+   "expect": "!wf.X.raceState() && /never set off|did not set off/.test(H.toasts())"
   },
   {
    "js": "(async () => { H.setH(12); wf.Gm.enterCell('vale', { x: -18, z: 240, yaw: 0 }); wf.step(30); CALM(); wf.S.world.flags.boatRent = DAY(); const e = wf.G.ents.find(q => q.key === 'aldous'); let a = null; if (e) { wf.X.talk(e); a = T.btn('Your buoys'); T.btn('Ready.'); H.bye(); } const P = await import('/wayfarer/js/places.js'); const c = wf.G.cell; return { a, state: RS2(), buoys: P.BUOYS.map(q => [Math.round(q[0]), Math.round(q[1]), +c.hgt(q[0], q[1]).toFixed(1)]), errs: T.errs() }; })()"

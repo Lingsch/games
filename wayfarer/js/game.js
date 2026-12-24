@@ -1,3 +1,4 @@
+import { onBack, shieldBack } from './swim.js';
 import {farLook} from './creation.js';
 import {frame as portraitFrame} from './studio.js';
 import { fillChest, tickChest } from './chests.js';
@@ -64,7 +65,7 @@ export function dismiss(e) { S.followers = FL().filter(k => k !== e.key); delete
 const playerLook = () => makeLook('pc_' + (S.look?.seed ?? S.name), { ...S.look, people: S.people });
 const eqNow = () => { const e = { ...S.eq }; if (G.player?.bound) { e.weapon = G.player.bound.id; delete e.light; } return e; };
 // a sheathed weapon goes on your back (a long one) or your hip (a short one); striking draws it first
-const sheathe = m => { const w = m.mounts?.weapon, B = m.B; if (!w || !B?.spine || !S.sheathed) return; const d = R.gearOf(eqNow()).weapon || {}, long = ['spear', 'staff', 'hammer', 'axe', 'bow', 'shovel', 'hoe'].includes(d.type) || (ITEMS[S.eq.weapon]?.twoH); w.parent?.remove(w); if (long) { w.position.set(.04, -.02, -.19); w.rotation.set(-.12, 0, -.38); } else { w.position.set(.19, -.04, -.04); w.rotation.set(.35, 0, Math.PI * .88); } B.spine.add(w); };
+const sheathe = m => { const w = m.mounts?.weapon, B = m.B; if (!w || !B?.spine || !S.sheathed) return; const d = R.gearOf(eqNow()).weapon || {}; onBack(w, d.type, ITEMS[S.eq.weapon]?.twoH, B.spine); if (m.mounts.shield) shieldBack(m.mounts.shield, B.spine); };
 X.sheath = (draw) => { const p = G.player; if (!p || p.dead || p.act || !S.eq.weapon) return false; S.sheathed = draw === true ? false : !S.sheathed; X.regear(); X.sfx?.(S.sheathed ? 'equip' : 'swing'); X.toast?.(S.sheathed ? 'Weapon put away.' : 'Weapon drawn.', '', 'sheathe'); return true; };
 // Build 16.2: when the new people models finish loading, the people already standing about change into them
 X.portraitReady = variant => {
@@ -610,10 +611,10 @@ let tA = 0, tB = 0, tSave = 60, tSmoke = 0, tFire = 0, tWind = 2;
 const rideLift = p => { const q = p.ride.model; return q?.seat ? (q.body.position.y + q.seat) * q.root.scale.y / p.model.root.scale.y - .56 : .36; };
 function animEnt(e, dt) {
   const m = e.model, st = e.ast || (e.ast = {}), p = G.player; st.speed = e.an.speed; st.dead = e.dead ? Math.min(1, e.deadT / .55) : 0; st.act = e.act ? { name: e.act.name, u: Math.min(1, e.act.t / e.act.dur), c: S.opts?.newAnim === false ? null : e.act.clip, hk: e.act.hk, dir: e.act.dir, h: e.act.hitU > 1 ? .55 : e.act.hitU, k: e.act.heavy ? 1.45 : e.act.lunge ? 1.25 : 1, upper: e.act.upper } : null; st.hurt = e.hurt;
-  if (e === p) { st.work = G.busk ? 'fiddle' : p.gesture ? p.gesture.name : null; st.sit = !!p.seat; st.sneak = p.sneak; st.block = p.blocking; st.air = !p.grounded && !p.swim; st.swim = p.swim; st.aim = p.aim || 0; st.push = !!p.pushing && !p.act; st.mood = null; st.ride = p.ride ? rideLift(p) : 0; if (p.ride) st.air = false; st.glide = !!p.glide; if (p.glide) st.air = false; const t = G.lockOn || G.focus?.ent || G.focus?.ob; st.look = t && t !== p && !G.menu ? lookAt(p, t, 9) : 0; if (!st.look && p.an.speed < .1 && !p.act && !p.swim) st.look = glance(p); }
+  if (e === p) { st.work = G.busk ? 'fiddle' : p.gesture ? p.gesture.name : null; st.sit = !!p.seat; st.sneak = p.sneak; st.block = p.blocking; st.air = !p.grounded && !p.swim; st.swim = p.swim; st.dive = p.diveD || 0; st.climb = !!p.wc; st.boat = !!p.boat; if (p.wc) st.air = false; st.aim = p.aim || 0; st.push = !!p.pushing && !p.act; st.mood = null; st.ride = p.ride ? rideLift(p) : 0; if (p.ride) st.air = false; st.glide = !!p.glide; if (p.glide) st.air = false; const t = G.lockOn || G.focus?.ent || G.focus?.ob; st.look = t && t !== p && !G.menu ? lookAt(p, t, 9) : 0; if (!st.look && p.an.speed < .1 && !p.act && !p.swim) st.look = glance(p); }
   else { const busy = e.ai.tgt || e.goal || e.ai.alertT > 0 || e.dead; st.talk = e.talking; st.work = e.bear || (busy ? null : e.pose?.act && e.pose.act !== 'sit' ? e.pose.act : e.work || null); st.sit = !busy && e.pose?.act === 'sit'; st.sleep = e.asleep && !e.dead; st.bedY = .52; st.graze = e.ai.graze && !e.ai.tgt; st.air = !!e.fly; st.aim = e.act?.name === 'shoot' ? 1 : 0; st.mood = e.yielded ? 'hurt' : e.ai.tgt ? 'angry' : null;
     st.look = m.kind !== 'human' || busy || e.asleep ? 0 : e.sees || e.talking ? lookAt(e, p, 7) : !st.work && !st.sit && e.an.speed < .1 ? glance(e) : 0;
-    if ((st.work === 'sing' || st.work === 'fiddle') && Math.random() < dt * 1.5 && dist(e, p) < 40) { V.note(e.x, e.y + 2, e.z); if (Math.random() < .3) X.sfx?.(st.work === 'fiddle' ? 'fiddle' : 'sing'); } }
+    if ((st.work === 'sing' || st.work === 'fiddle') && Math.random() < dt * 1.5 && dist(e, p) < 40) { V.note(e.x, e.y + 2, e.z); if (st.work === 'sing' && Math.random() < .3) X.sfx?.('sing'); } }
   st.hurtA = e.hurtA || 0; const rx = S.opts?.newAnim === false ? null : reactNow(e, dt);
   if (rx && !st.act) st.act = { name: 'react', u: rx.u, c: rx.c, hk: null, h: null, k: 1, upper: e.an.speed > .6 };
   else if (e.follow) { const f = e.follow; f.t += dt; if (f.t >= f.dur || e.aim > 0 || (e.act && e.act.name !== 'loose') || e.dead || S.opts?.newAnim === false) e.follow = null; else st.act = { name: 'loose', u: f.t / f.dur, c: f.c, hk: null, h: null, k: 1, upper: e.an.speed > .3 }; }      // the arrow is long gone; the archer is still coming down from it

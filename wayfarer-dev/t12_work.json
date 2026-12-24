@@ -78,7 +78,7 @@
    "expect": "H.W('gilded').job.t === 'collect'"
   },
   {
-   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: -212, z: 32, yaw: 0 }); wf.step(20); const e = H.talk('pell'); const r = T.btn('The Hand wants its coin'); const opts = T.txt(); const r2 = T.btn('Keep your coin'); const t2 = T.txt(); H.bye(); ({ r, opts: opts.slice(0, 420), r2, t2: t2.slice(0, 200), ok: H.W('gilded').job.ok, self: H.W('gilded').job.self, gold: wf.S.gold, disp: wf.S.npc.pell, errs: T.errs() })"
+   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: -212, z: 32, yaw: 0 }); wf.step(20); const e = H.talk('pell'); const r = T.btn('The Hand wants its coin'); const opts = T.txt(); const r2 = T.btn('Keep your money'); const t2 = T.txt(); H.bye(); ({ r, opts: opts.slice(0, 420), r2, t2: t2.slice(0, 200), ok: H.W('gilded').job.ok, self: H.W('gilded').job.self, gold: wf.S.gold, disp: wf.S.npc.pell, errs: T.errs() })"
   },
   {
    "js": "H.setH(12); wf.Gm.enterCell('vale', { x: 208, z: 249, yaw: 0 }); wf.step(20); const e = H.talk('thorne'); const g = wf.S.gold; const r = T.btn('The work is done'); const said = T.txt(); H.bye(); ({ r, said: said.slice(0, 200), change: wf.S.gold - g, done: H.W('gilded').done, rank: wf.S.fac.gilded, errs: T.errs() })"
@@ -99,7 +99,7 @@
    "expect": "H.W('gilded').done === 2 && H.W('gilded').job.t === 'collect'"
   },
   {
-   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: -212, z: 32, yaw: 0 }); wf.step(20); const e = H.talk('pell'); const g = wf.S.gold; const r = T.btn('The Hand wants its coin'); const r2 = H.fix(0, () => T.btn('Pay what you owe')); const t2 = T.txt(); H.bye(); ({ r, r2, t2: t2.slice(0, 200), ok: H.W('gilded').job.ok, got: wf.S.gold - g, errs: T.errs() })"
+   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: -212, z: 32, yaw: 0 }); wf.step(20); const e = H.talk('pell'); const g = wf.S.gold; const r = T.btn('The Hand wants its coin'); const r2 = H.fix(0, () => T.btn('You will have to pay it')); const t2 = T.txt(); H.bye(); ({ r, r2, t2: t2.slice(0, 200), ok: H.W('gilded').job.ok, got: wf.S.gold - g, errs: T.errs() })"
   },
   {
    "expect": "H.W('gilded').job.ok === 1"

@@ -67,7 +67,7 @@
    "js": "(() => { H.setH(12); wf.Gm.enterCell('vale', { x: 0, z: 8, yaw: 0 }); wf.step(30); CALM(); const p = wf.G.player; const e = wf.G.ents.filter(e => e.t === 'npc' && !e.dead && !e.npc.guard).sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z))[0];\n p.x = e.x + 2; p.z = e.z + 2; p.y = wf.G.cell.hgt(p.x, p.z) + 9; p.grounded = false; p.vy = 0; p.st = wf.R.maxSt(); const open = wf.R.useItem('x_glider'); wf.step(3); wf.X.lifeTest.react(); const barks = H.barks(); window.GBARKS = barks.slice(); let n = 0; while (!p.grounded && n < 900) { wf.step(5); n += 5; } return { who: e.key, open, barks, landed: p.grounded, errs: T.errs() }; })()"
   },
   {
-   "expect": "(window.GBARKS || []).some(b => /sheet|Hobb sold|stall/.test(b))"
+   "expect": "(window.GBARKS || []).some(b => /sheet|Hobb sold|stall|break your neck/.test(b))"
   },
   {
    "js": "(async () => { wf.G.player.hp = wf.R.maxHp(); const e = await H.go('hobb', 12); const topics = [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).slice(0, 10); const g0 = wf.S.gold; T.btn('I flew'); const say = T.txt().split('\\n').filter(Boolean).slice(2).join(' | ').slice(0, 220); H.bye(); const paid = wf.S.gold - g0; wf.X.talk(e); T.btn('Trade'); const stock = document.getElementById('modal').innerText.includes(\"Hobb's Glider\"); H.bye(); wf.R.addItem('f_pike', 1); const k = await H.go('pike', 12); let pk = null; if (k) { T.btn('A pike'); const offer = T.txt().split('\\n').filter(Boolean).slice(2, 4).join(' | '); T.btn('Fourteen, then.'); pk = offer + ' || ' + T.txt().split('\\n').filter(Boolean).slice(2, 3)[0]; H.bye(); } return { topics, say, paid, stock, pike: pk, pikeLeft: wf.R.itemCount('f_pike'), menu: wf.G.menu, errs: T.errs() }; })()"

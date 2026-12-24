@@ -37,9 +37,9 @@ function start(k) {
   const T = TUNES[k], p = G.player; if (!T) return false;
   B = { k, T, t: 0, per: 60 / T.bpm, hit: T.notes.map(() => 0), wrong: 0, hp0: p.hp, cell: G.cell, x: p.x, z: p.z }; G.busk = B;
   ui(); el.querySelector('.bk-pick').style.display = 'none'; el.querySelector('.bk-w').style.display = ''; el.style.display = '';
-  X.toast?.(`${T.n}, ${T.what}.`); return true;
+  document.body.classList.add('busking'); return true;
 }
-function stop(msg) { B = null; G.busk = null; if (el) el.style.display = 'none'; if (msg) X.toast?.(msg); }
+function stop(msg) { B = null; G.busk = null; document.body.classList.remove('busking'); if (el) el.style.display = 'none'; if (msg) X.toast?.(msg); }
 function hit() {
   if (!B) return; const n = B.T.notes.length, i = Math.round(B.t / B.per - LEAD), w = win();
   if (i < 0 || i >= n || B.hit[i] || Math.abs(B.t - beatAt(i)) > w) { B.wrong++; X.fidSqueak?.(); flash('#c9443a'); return; }
@@ -80,7 +80,7 @@ const t0 = X.questTick; X.questTick = dt => { t0?.(dt); tick(dt); };
 function ui() {
   if (el) return el; el = document.createElement('div'); el.id = 'busk'; el.style.cssText = 'position:fixed;inset:0;z-index:4;touch-action:none;display:none';
   const btn = 'background:var(--paper);color:var(--ink);border:0;border-radius:12px;padding:9px 16px;font:inherit;box-shadow:0 2px 6px rgba(0,0,0,.3)';
-  el.innerHTML = `<div class="bk-w" style="position:absolute;left:50%;top:calc(var(--st-top, 10px) + 52px);transform:translateX(-50%);width:120px;text-align:center;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);font-size:12px;pointer-events:none">`
+  el.innerHTML = `<div class="bk-w" style="position:absolute;left:50%;top:max(60px, calc(50% - 190px));transform:translateX(-50%);width:140px;text-align:center;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);font-size:13px;pointer-events:none">`
     + `<svg width="120" height="120" viewBox="-60 -60 120 120"><circle class="bk-t" r="14" fill="rgba(18,30,38,.62)" stroke="#fff" stroke-width="3"/><circle class="bk-o" r="48" fill="none" stroke="#e8a61c" stroke-width="3"/></svg><div class="bk-n"></div></div>`
     + `<div class="bk-pick" style="position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);display:none;flex-direction:column;gap:8px;align-items:stretch"></div>`
     + `<button class="bk-x" style="${btn};position:absolute;right:14px;bottom:calc(var(--sb) + 8px)">Stop</button>`;
@@ -92,12 +92,12 @@ function pickTune(ks) {
   ui(); const pk = el.querySelector('.bk-pick'); el.querySelector('.bk-w').style.display = 'none';
   pk.innerHTML = ks.map(k => `<button data-k="${k}" style="${el.dataset.btn}">${TUNES[k].n}<br><span style="font-size:12px;opacity:.7">${TUNES[k].what}</span></button>`).join('') + `<button data-k="" style="${el.dataset.btn}">Put it away</button>`;
   for (const b of pk.querySelectorAll('button')) b.addEventListener('click', () => { const k = b.dataset.k; if (k) start(k); else stop(null); });
-  pk.style.display = 'flex'; el.style.display = '';
+  pk.style.display = 'flex'; el.style.display = ''; document.body.classList.add('busking');
 }
 function draw() {
   const ph = (B.t / B.per) % 1, i = Math.floor(B.t / B.per) - LEAD + 1, n = B.T.notes.length;      // i: the beat the ring is closing on
   el.querySelector('.bk-o').setAttribute('r', (14 + (1 - ph) * 34).toFixed(1));
-  el.querySelector('.bk-n').textContent = i < 0 ? 'Ready' : i === 0 ? 'Now' : i < n ? `${i + 1} of ${n}` : '';
+  el.querySelector('.bk-n').textContent = i < 0 ? B.T.n : i === 0 ? 'Now' : i < n ? `${i + 1} of ${n}` : '';
 }
 function flash(c) { if (!el) return; el.querySelector('.bk-t').setAttribute('fill', c); flashT = .14; }
 addEventListener('keydown', e => {

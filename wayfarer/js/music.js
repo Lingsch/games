@@ -22,8 +22,8 @@ let cur = null, quietUntil = 0, lastCtx = '', lastLand = 'vale', fight = null, r
 
 function el() {
   const a = new Audio(); a.preload = 'none'; a.crossOrigin = 'anonymous';
-  const s = { a, g: null, id: '', want: 0 };
-  try { const src = ac.createMediaElementSource(a); s.g = ac.createGain(); s.g.gain.value = 0; src.connect(s.g); s.g.connect(bus); } catch (e) { s.g = null; }
+  const s = { a, g: null, f: null, id: '', want: 0 };
+  try { const src = ac.createMediaElementSource(a); s.g = ac.createGain(); s.g.gain.value = 0; s.f = ac.createBiquadFilter(); s.f.type = 'lowpass'; s.f.frequency.value = 20000; s.f.Q.value = .4; src.connect(s.f); s.f.connect(s.g); s.g.connect(bus); } catch (e) { s.g = null; }
   return s;
 }
 function setup() {
@@ -49,7 +49,7 @@ function start(id, { fade = 2.5, loop = false, level = 1 } = {}) {
   const s = pool[0] === cur ? pool[1] : pool[0];
   if (s === cur) return null;
   s.a.pause(); s.a.loop = loop; s.a.src = BASE + tr[0]; s.a.currentTime = 0; s.id = id; s.level = level;
-  if (s.g) s.g.gain.value = 0; else s.a.volume = 0;
+  if (s.g) s.g.gain.value = 0; else s.a.volume = 0; s.band = 0; if (s.f) { s.f.frequency.cancelScheduledValues(0); s.f.frequency.value = 20000; }
   s.a.play().catch(() => {});
   gain(s, level, fade); recent[id] = now;
   if (cur) stop(cur, fade);
@@ -67,11 +67,15 @@ function where() {
   else if (c.far) land = c.far.makers ? 'far_makers' : 'far_' + c.far.zone;
   if (land) lastLand = land;
   const fam = famOf(lastLand);
+  { const own = special(c, p); if (own) return { land: own, fam, kind: c.dungeon ? 'deep' : land ? 'land' : 'inside' }; }
   if (p.boat) return { land: lastLand, fam, kind: 'boat' };
   if (c.dungeon) return { land: lastLand, fam, kind: 'deep' };
   if (!land) return { land: lastLand, fam, kind: 'inside' };
   return { land, fam, kind: 'land' };
 }
+// places with a piece of their own, whatever land they lie in (Build 18.1): a town that one of the ruins holds, from the walls inward; the makers' table; a homestead
+function special(c, p) { if (c.dungeon) return null; const L = c.far || c.city?.land, k = L && !L.makers ? X.cityHeld?.(c.far ? c : { id: L.id, far: L }) : ''; if (k && has('held_' + k) && (!c.far || Math.hypot(p.x, p.z) < (c.plan?.R || 40) + 6)) return 'held_' + k;
+  const t = X.lastTest?.table; if (t && t.c === c && Math.hypot(p.x - t.P.x, p.z - t.P.z) < 26 && has('table')) return 'table'; const s = S.world?.stead; if (s && !s.lost && s.cell === c.id && Math.hypot(p.x - s.x, p.z - s.z) < 34 && has('stead')) return 'stead'; return null; }
 const famOf = l => l.startsWith('far_') ? (FAMILY[l.slice(4)] || 'vale') : l === 'vale_fallen' ? 'vale' : l;
 
 function exploreTrack(w, night) {
@@ -102,7 +106,7 @@ X.musicTick = (dt, night = 0, title = false) => {
   const fighting = !!(G.threat || G.combatT > 2) && !p?.dead;
   // ---- battle ----
   if (fighting) {
-    const id = has('battle_' + (w.fam || 'vale')) ? 'battle_' + (w.fam || 'vale') : null;
+    const id = X.bigFight?.() && has('battle_stand') ? 'battle_stand' : has('battle_' + (w.fam || 'vale')) ? 'battle_' + (w.fam || 'vale') : null;
     if (!fight) fight = { t: now, kills: kills(), id };
     if (id && (!cur || cur.id !== id)) start(id, { fade: .8, loop: true, level: .95 });
     fight.last = now; lastCtx = key; return;
@@ -114,6 +118,10 @@ X.musicTick = (dt, night = 0, title = false) => {
     if (won) setTimeout(() => playSting('victory'), 900);
     fight = null; quietUntil = now + R(25, 50); lastCtx = key; return;
   }
+  // ---- somebody is playing where you can hear it (minstrel.js) ----
+  const hb = X.bandHeard?.();
+  if (hb) { lastCtx = key; quietUntil = now + 9; if (!hb.id) { if (cur) stop(cur, .7); return; } live(hb); return; }
+  if (cur?.band) { stop(cur, 1.4); quietUntil = now + R(8, 20); }
   // ---- exploring ----
   const changed = key !== lastCtx; lastCtx = key;
   if (cur) {
@@ -135,6 +143,10 @@ X.musicTick = (dt, night = 0, title = false) => {
   }
 };
 function kills() { return S.stats?.kills || 0; }
+// a band, or a fiddle in a square: as loud as it is near, dull through a wall, and from the bar that they have got to
+function live(b) { if (!cur || cur.id !== b.id) { const s = start(b.id, { fade: .5, level: b.level }); if (!s) return; s.band = 1; const t = performance.now(), go = () => { const at = b.at + (performance.now() - t) / 1000; if (s.id === b.id && at > .5 && at < (TRACKS[b.id]?.[1] || 0) - 1) try { s.a.currentTime = at; } catch (e) { /* it begins at the beginning, then */ } }; if (s.a.readyState > 0) go(); else s.a.addEventListener('loadedmetadata', go, { once: true }); if (s.f) s.f.frequency.value = b.cut; return; }
+  if (Math.abs(cur.want - b.level) > .015) gain(cur, b.level, .8); if (cur.f && cur.cut !== b.cut) { cur.cut = b.cut; cur.f.frequency.setTargetAtTime(b.cut, ac.currentTime, .12); } }
+X.musicPos = id => cur && cur.id === id && !cur.a.paused && cur.a.currentTime > .05 && Math.abs(cur.a.playbackRate - 1) < .01 ? cur.a.currentTime : null;
 
 // the quest-complete call, from the soundtrack, in place of the little three-note jingle
 X.musicSting = id => { if (!unlocked || S.opts?.mute || S.opts?.music === false || !has(id)) return false; playSting(id); return true; };

@@ -279,7 +279,7 @@ class Piece:
         mix = auto_eq(mix)            # every piece to the same tonal balance, so the lands sit together
         if self.master_eq: mix = eq(mix, *self.master_eq)
         if self.dynamics:            # the shape of the piece: quiet beginnings, full climaxes
-            pts = sorted(self.dynamics); tt = np.arange(N) / SR
+            pts = sorted(self.dynamics); tt = np.arange(mix.shape[1]) / SR
             g = np.interp(tt, [self.sec(b_) for b_, _ in pts], [d for _, d in pts])
             mix = mix * undb(g)[None, :]
         L = lufs(mix); mix *= undb(-20 - L)

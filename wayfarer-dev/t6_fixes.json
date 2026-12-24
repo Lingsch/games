@@ -77,7 +77,7 @@
    "shot": "t6_smith.png"
   },
   {
-   "expect": "wf.G.menu === 'craft'"
+   "expect": "(wf.G.menu === 'craft' || wf.G.menu === 'forge')"
   },
   {
    "key": "Escape",

@@ -30,11 +30,11 @@
    "js": "window.NEXT = () => { wf.Gm.passTime(24, true); wf.step(3); }; window.MS = () => wf.X.marryTest.st('moth'); 1"
   },
   {
-   "js": "(async () => { wf.S.gold = 3000; wf.S.npc.bryn = { disp: 60 }; await H.go('bryn', 20); const bt = BTNS(); T.btn('Why dice?'); T.btn('Gambling ruined'); H.bye(); const bryn = { ...wf.X.marryTest.st('bryn') }; wf.S.npc.moth = { disp: 60 }; await H.go('moth', 12); T.btn('Tell me about your mother'); const ch = BTNS(); T.btn('I am sorry'); H.bye(); const s1 = MS().s; wf.S.npc.hesk = { disp: 60 }; await H.go('hesk', 12); T.btn('Why did you leave the Hand?'); T.btn('You walked away'); H.bye(); const h1 = wf.X.marryTest.st('hesk').s; NEXT(); await H.go('moth', 12); T.btn('Is there anything you want?'); H.bye(); wf.R.addItem('j_ring_silver', 1); await H.go('moth', 12); const gb = BTNS().find(x => x.includes(', for you')); if (gb) T.btn(gb); const got = T.txt().slice(0, 200); H.bye(); window.M1 = { bt: bt.includes('Why dice?'), bryn: !!bryn.end, ch, s1, h1, gb, got, s2: MS().s }; return { ...M1, errs: T.errs() }; })()",
+   "js": "(async () => { wf.S.gold = 3000; wf.S.npc.bryn = { disp: 60 }; await H.go('bryn', 20); const bt = BTNS(); T.btn('Why do you play?'); T.btn('It ruined your father'); H.bye(); const bryn = { ...wf.X.marryTest.st('bryn') }; wf.S.npc.moth = { disp: 60 }; await H.go('moth', 12); T.btn('Tell me about your mother'); const ch = BTNS(); T.btn('I am sorry'); H.bye(); const s1 = MS().s; wf.S.npc.hesk = { disp: 60 }; await H.go('hesk', 12); T.btn('Why did you leave the Hand?'); T.btn('You walked away'); H.bye(); const h1 = wf.X.marryTest.st('hesk').s; NEXT(); await H.go('moth', 12); T.btn('Is there anything you want?'); H.bye(); wf.R.addItem('j_ring_silver', 1); await H.go('moth', 12); const gb = BTNS().find(x => x.includes(', for you')); if (gb) T.btn(gb); const got = T.txt().slice(0, 200); H.bye(); window.M1 = { bt: bt.includes('Why do you play?'), bryn: !!bryn.end, ch, s1, h1, gb, got, s2: MS().s }; return { ...M1, errs: T.errs() }; })()",
    "wait": 300
   },
   {
-   "expect": "M1.bt && M1.bryn && M1.ch.length === 3 && M1.s1 === 1 && M1.h1 === 1 && !!M1.gb && M1.got.includes('Bought') && M1.s2 === 2"
+   "expect": "M1.bt && M1.bryn && M1.ch.filter(x => x !== 'Highlight words').length === 3 && M1.s1 === 1 && M1.h1 === 1 && !!M1.gb && M1.got.includes('You bought it') && M1.s2 === 2"
   },
   {
    "js": "(async () => { NEXT(); await H.go('moth', 12); T.btn('Could we spend some time together?'); H.bye(); const d = MS().date; NEXT(); const e = await H.go('moth', 22); const where = e ? { cell: wf.G.cell.id, x: +e.x.toFixed(0), z: +e.z.toFixed(0) } : null; const tops = BTNS(); T.btn('I came'); T.btn('Kiss her.'); H.bye(); const p = wf.G.player; if (e) { p.x = e.x + 1.2; p.z = e.z + 1.6; p.yaw = Math.atan2(e.x - p.x, e.z - p.z); wf.G.camYaw = p.yaw + Math.PI + .6; wf.G.camPitch = .18; wf.G.camDist = 4.5; wf.step(4); wf.Gm.render(); } window.M2 = { d, day: null, where, tops, s3: MS().s }; return { ...M2, errs: T.errs() }; })()",
@@ -57,7 +57,7 @@
    "shot": "t107_wedding.png"
   },
   {
-   "expect": "M4.mt.includes('We are here to be married') && M4.vows.includes('covers') && M4.sp.k === 'moth' && M4.inTemple"
+   "expect": "M4.mt.includes('We are here to be married') && M4.vows.includes('I promise that I will come home') && M4.sp.k === 'moth' && M4.inTemple"
   },
   {
    "js": "(async () => { wf.S.world.flags.ownWallside = 1; await H.go('moth', 12); T.btn('Come and live with me'); T.btn('Wallside House'); H.bye(); const P = await import('/wayfarer/js/people.js'); const night = P.whereIs(P.NPCS.moth, 21); const f0 = wf.R.itemCount('f_huntpot'); await H.go('moth', 12); T.btn('Anything to eat?'); H.bye(); const fed = wf.R.itemCount('f_huntpot') - f0; wf.S.followers = []; await H.go('moth', 12); const tr = BTNS().filter(x => x.startsWith('Travel')); H.bye(); window.M5 = { home: wf.S.world.spouse.home, night, fed, tr }; return { ...M5, errs: T.errs() }; })()",

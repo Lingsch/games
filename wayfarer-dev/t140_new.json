@@ -58,7 +58,7 @@
    "shot": "t140_track.png"
   },
   {
-   "expect": "K7.q30 === 30 && K7.paid === 40 && /board/.test(K7.goal30.text) && K7.q40 === 40 && /Marta/.test(K7.goal40.text) && K7.q50 === 50 && K7.goal50.x != null && /Three people/.test(K7.goal50.text) && K7.track.length > 10 && K7.q100 === 100 && K7.goalT && K7.goalT.x != null && K7.inside && K7.inside.away && /outside/.test(K7.trackIn) && !K7.e.length"
+   "expect": "K7.q30 === 30 && K7.paid === 40 && /board/.test(K7.goal30.text) && K7.q40 === 40 && /Marta/.test(K7.goal40.text) && K7.q50 === 50 && K7.goal50.x != null && /three people/i.test(K7.goal50.text) && K7.track.length > 10 && K7.q100 === 100 && K7.goalT && K7.goalT.x != null && K7.inside && K7.inside.away && /outside/.test(K7.trackIn) && !K7.e.length"
   }
  ]
 }

@@ -2,6 +2,20 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 18.1', 'Somebody is playing', ['In the evening there is music in the inns. Three people sit in a corner with a fiddle, a lute and a drum, or with a squeezebox, or with a whistle and a small harp. It depends on where you are. What you hear is what they are playing, and you can hear it through the door when you come up the street.',
+    'There are eleven tunes, and each of them has a name and a reason. Ask what it is called. Ask for a quick one or a slow one, and put a coin in the hat. Some of the guests get up and dance, and when a tune is over people clap.',
+    'The bands of the four lands go round the inns, and now and then they have a night off. If you talk to them, they may tell you something about themselves. The towns in the Far Lands have bands of their own, unless one of the four holds the town.',
+    'If you have a fiddle, then you can stand up and play with them. There is something in the hat for you afterwards.',
+    'Jory at the fair is really playing now as well, and so is anybody else who has a fiddle under their chin.']],
+  ['Build 18.1', 'Music for what is new', ['A town that one of the four holds has music of its own inside the walls, by day and by night. There is also a piece for a fight over a whole town, one for the homestead that you build in the open country, and one for the table at the end.']],
+  ['Build 18.1', 'Both hands free', ['Somebody who swims can be seen now. Until this build they lay two metres under the water, with only the rings above them. There is a stroke for swimming, a way of waiting in one place, and another stroke for diving.',
+    'Before you swim, climb, sail, ride or fly you put your sword and your shield on your back. They hang there as well when you put your weapon away, and they come off your back when you strike or guard yourself.',
+    'A bow hangs at your side when you are not using it, and you can see it from behind.']],
+  ['Build 18.1', 'Put right', ['When you loaded a saved game, the work that you had taken on in the Far Lands was missing from the journal until you went back there. It is there from the beginning now.',
+    'When you play the fiddle yourself, the ring stands in the middle of the picture and nothing lies over it.',
+    'On a phone the notices do not cover the name of whoever you are fighting, and the eye that tells you whether you have been seen stands at the edge of the picture.',
+    'There were chairs in the inns where you could pay for a cup and never get it. It comes to you across the table now. When every cup in the house is out, she takes one from another table and fills it for you.',
+    'The game comes up sooner on a slow line.']],
   ['Build 18.0', 'The whole of it: the world', ['There are realms in the Far Lands. A few of the rulers out there are not content with one land. They take in their neighbours, go to war, make friends, and lose lands again, whether you are there or not. When you come to the gate of a town you can see whose it is, by the banners, the guard, and the orders on the board.',
     'Whoever rules a town can give you work for the realm that it belongs to. With the work comes rank, and with rank the right to be heard about war and peace. You can fight for a town, on either side.',
     'You can raise a banner of your own. It begins with one town that wants to stand with you. After that there is a chest, a tax, laws, five offices to fill, neighbours who want what you have, and people waiting in the hall with things that nobody else can settle.',

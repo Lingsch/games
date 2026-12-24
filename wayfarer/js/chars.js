@@ -7,6 +7,8 @@ import {express} from './creation.js';
 // "look" (people, build, face, hair, outfit, gear) so no two need be alike. One merged mesh per bone, posed in code.
 import * as THREE from './three.js';
 import { GB, shade, mix } from './geo.js';
+import { swimPose, climbPose, sailPose, stow } from './swim.js';
+import { playing } from './bandart.js';
 import { charMat, faceMat } from './toon.js';
 import { faceTex, FACE_FRAME } from './atlas.js';
 import { mulberry32, strSeed, clamp, TAU, damp } from './core.js';
@@ -421,29 +423,6 @@ function fitSpearGrip(B){
 const CQ = new THREE.Quaternion(), CE = new THREE.Euler();
 const Z3 = [0, 0, 0], IKV1 = new THREE.Vector3(), IKV2 = new THREE.Vector3();
 // st: { speed, sneak, block, air, swim, dead, sit, sleep, talk, work, act:{name,u}, hurt (0..1), aim (bow drawn 0..1), float }
-// the fiddle and bow, made the first time someone plays and kept on the model. The fiddle sits on the chest with its
-// neck in the left hand; the bow is held in the right and laid across the strings by the bridge. Both are placed from
-// the arm angles below, so a different build of person still has the neck in the hand.
-const FID = { armL: [-1.25, 0, .4], foreL: [-1.2, 0, 0], armR: [-1.1, 0, -.5], foreR: [-1.5, 0, 0] }, _fe = new THREE.Euler();
-function handAt(B, s, arm, fore) {
-  const sh = B['arm' + s].position, fo = B['fore' + s].position, ha = B['hand' + s].position;
-  const qa = new THREE.Quaternion().setFromEuler(_fe.set(arm[0], arm[1], arm[2])), qf = new THREE.Quaternion().setFromEuler(_fe.set(fore[0], fore[1], fore[2]));
-  const q = qa.clone().multiply(qf), e = fo.clone().applyQuaternion(qa).add(sh); return { h: ha.clone().applyQuaternion(q).add(e), q };
-}
-function fiddleKit(m) {
-  const B = m.B, hd = B.head.position, H = handAt(B, 'L', FID.armL, FID.foreL).h, P0 = new THREE.Vector3(hd.x + .06, hd.y - .04, .05), d = H.clone().sub(P0).normalize();
-  const up = new THREE.Vector3(-.35, 1, 0), y = up.clone().sub(d.clone().multiplyScalar(up.dot(d))).normalize(), x = new THREE.Vector3().crossVectors(y, d);
-  const g = new GB(), VARN = 0x9c4a1e, DK = 0x22160f;
-  g.sph(.1, 10, 6, { p: [0, 0, .09], s: [1, .32, 1.05], col: VARN }); g.sph(.08, 10, 6, { p: [0, 0, .21], s: [1, .32, 1], col: VARN });      // the two bouts
-  g.box(.05, .03, .05, { p: [0, .025, 0], col: DK }); g.box(.032, .03, .15, { p: [0, 0, .33], col: VARN }); g.box(.036, .016, .25, { p: [0, .03, .31], col: DK });      // chin-rest, neck, fingerboard
-  g.box(.026, .04, .06, { p: [0, .005, .44], col: VARN }); g.sph(.02, 6, 4, { p: [0, .02, .48], col: VARN });      // pegbox and scroll
-  g.box(.05, .03, .006, { p: [0, .045, .14], col: 0xd8b080 }); g.box(.022, .004, .36, { p: [0, .05, .27], col: 0xeee2c4 });      // bridge and strings
-  const f = g.mesh(m.mat); f.scale.setScalar(1.15); f.position.copy(P0); f.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, d)); B.spine.add(f);
-  const R = handAt(B, 'R', FID.armR, FID.foreR), b = P0.clone().addScaledVector(d, .14).addScaledVector(y, .05).sub(R.h).normalize();
-  const gb = new GB(); gb.box(.54, .012, .012, { p: [.27, 0, 0], col: 0x3a2416 }); gb.box(.49, .004, .018, { p: [.28, -.022, 0], col: 0xf0ead8 }); gb.box(.05, .03, .022, { p: [.03, -.012, 0], col: 0x1a1a1a });
-  const bw = gb.mesh(m.mat); bw.quaternion.copy(R.q.clone().invert().multiply(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), b))); bw.position.set(0, -.05, 0); B.handR.add(bw);
-  return { f, b: bw, v: true, on(v) { if (this.v === v) return; this.v = v; f.visible = bw.visible = v; for (const k of ['weapon', 'off', 'shield']) if (m.mounts?.[k]) m.mounts[k].visible = !v; } };
-}
 // A lantern hangs from the hand and a torch stands up in it, however the arm is bent.
 const LQ = new THREE.Quaternion(), LR = new THREE.Quaternion(), LE = new THREE.Euler();
 function holdLight(m, st) {
@@ -452,6 +431,7 @@ function holdLight(m, st) {
   const t = m.phase?.t ?? performance.now() / 1000, sway = Math.min(1, (st.speed || 0) / 4) * .16 * Math.sin(t * 7);
   o.quaternion.copy(LQ).multiply(LR).multiply(LR.setFromEuler(LE.set(kind === 'torch' ? .22 : sway, 0, kind === 'torch' ? -.06 : sway * .4)));
 }
+const ARMS = new Set(['armL', 'armR', 'foreL', 'foreR']);
 export function animate(m, dt, st) { unswing(m);
   const B = m.B, p = m.pose, T = {}; p.t += dt;
   const sp = st.speed || 0, run = clamp(sp / 5.2, 0, 1.25), A = sp > .15 ? .32 + run * .62 : 0, robe = m.robed ? .6 : 1;
@@ -473,21 +453,22 @@ export function animate(m, dt, st) { unswing(m);
     else if (still && p.idP === 3) { T.armL = [.5, 0, -.12]; T.foreL = [-.2, 0, -.65]; T.armR = [.5, 0, .12]; T.foreR = [-.2, 0, .65]; T.spine[0] -= .05; }      // hands behind the back
     else if (still && p.idP === 4) { T.armR = [-2.5, 0, -.35]; T.foreR = [-2.0 + Math.sin(p.t * 16) * .12, 0, 0]; T.head[0] += .12; T.head[2] -= .1; } }      // a scratch of the head
   if (st.air) p.airT = (p.airT || 0) + dt; else { if (p.airT > .18) p.land = Math.min(1, p.airT * 1.6); p.airT = 0; } p.land = Math.max(0, (p.land || 0) - dt * 4.5);
-  if (m.gear.weapon && !m.bow) { T.armR[0] -= .18; T.foreR[0] -= .35; }
-  if (m.gear.shield) { T.armL[0] -= .2; T.foreL[0] -= .75; T.armL[2] += .12; }
+  if (m.gear.weapon && !m.bow && m.mounts?.weapon?.parent !== B.spine) { T.armR[0] -= .18; T.foreR[0] -= .35; }      // what is on the back leaves the arms free
+  if (m.gear.shield && m.mounts?.shield?.parent !== B.spine) { T.armL[0] -= .2; T.foreL[0] -= .75; T.armL[2] += .12; }
   if (m.gear.offhand) { T.armL[0] = -.55; T.foreL[0] = -.75; }
   if (st.sneak) { by -= m.folk ? .22 : .16; T.spine[0] += .48; T.head[0] -= .4; for (const k of ['legL', 'legR']) T[k][0] -= .5; for (const k of ['shinL', 'shinR']) T[k][0] += .95; T.armL[0] -= .3; T.armR[0] -= .3; T.footL[0] = T.footR[0] = -.4; }
   if (st.air) { T.legL = [-.7, 0, 0]; T.legR = [-.25, 0, 0]; T.shinL = [1.1, 0, 0]; T.shinR = [.6, 0, 0]; T.armL = [-.5, 0, .9]; T.armR = [-.5, 0, -.9]; }
-  if (st.swim) { brx = 1.25; by = -.95; const k = Math.sin(p.t * 4.5), k2 = Math.cos(p.t * 4.5); T.armL = [-2.6 + k * .7, 0, .5 + k2 * .5]; T.armR = [-2.6 - k * .7, 0, -.5 - k2 * .5]; T.foreL = [-.2, 0, 0]; T.foreR = [-.2, 0, 0];
-    T.legL = [k * .45, 0, 0]; T.legR = [-k * .45, 0, 0]; T.shinL = [.3 + k * .2, 0, 0]; T.shinR = [.3 - k * .2, 0, 0]; T.head = [-.9, 0, 0]; T.spine = [0, 0, 0]; }
+  stow(m, !st.dead && (st.swim || st.glide || st.climb || st.boat || st.ride && !st.act && !st.aim));
+  if (st.swim) ({ by, bz, brx, brz } = swimPose(m, T, p, st, sp, dt)); else if (st.climb) ({ by, bz, brx, brz } = climbPose(m, T, p, sp, dt)); else if (st.boat) sailPose(T, p);      // swim.js
   if (st.ride) { const g = Math.min(1, sp / 6); by = (m.folk ? (st.mountSurface ?? st.ride + .52) / m.root.scale.y - m.folk.seat : m.creation && st.mountSurface != null ? st.mountSurface / m.creation.scale - m.creation.seatBase : st.ride) + Math.abs(Math.sin(p.t * (5 + sp))) * .04 * g; T.spine = [.05 + g * .16, 0, 0]; T.head = [-g * .1, 0, 0]; T.legL = [-.95, 0, .5]; T.legR = [-.95, 0, -.5]; T.shinL = [1.25, 0, 0]; T.shinR = [1.25, 0, 0]; T.footL = [0, 0, 0]; T.footR = [0, 0, 0]; T.armL = [-.8, 0, .14]; T.armR = [-.8, 0, -.14]; T.foreL = [-.5, 0, 0]; T.foreR = [-.5, 0, 0]; }
   if (st.glide) { by = 0; T.armL = [-2.9, 0, .85]; T.armR = [-2.9, 0, -.85]; T.foreL = [-.15, 0, 0]; T.foreR = [-.15, 0, 0]; T.legL = [.25, 0, .05]; T.legR = [.45, 0, -.05]; T.shinL = [.35, 0, 0]; T.shinR = [.55, 0, 0]; T.spine = [-.08, 0, 0]; T.head = [-.15, 0, 0]; }      // hanging under Hobb's glider
   if (st.sit) { by = m.folk ? (st.seatSurface ?? .47) / m.root.scale.y - m.folk.seat : m.creation ? (st.seatSurface ?? .49) / m.creation.scale - m.creation.seatBase : by - .3; T.legL = [-1.5, 0, .08]; T.legR = [-1.5, 0, -.08]; T.shinL = [1.5, 0, 0]; T.shinR = [1.5, 0, 0]; T.armL = [-.5, 0, .1]; T.armR = [-.5, 0, -.1]; T.foreL = [-.7, 0, 0]; T.foreR = [-.7, 0, 0]; }
-  if (st.work === 'hammer') { const k = Math.sin(p.t * 6); T.armR = [-1.3 + k * .7, 0, -.1]; T.foreR = [-.9 + k * .4, 0, 0]; T.spine[0] = .12 - k * .06; }
+  const plays = playing(m, T, p, st.dead || st.sleep || st.act ? null : st.work); st.plays = plays && st.work !== 'hand' && st.work !== 'harp';      // Build 18.1: an instrument (bandart.js)
+  if (plays) by += m.hop || 0;
+  else if (st.work === 'hammer') { const k = Math.sin(p.t * 6); T.armR = [-1.3 + k * .7, 0, -.1]; T.foreR = [-.9 + k * .4, 0, 0]; T.spine[0] = .12 - k * .06; }
   else if (st.work === 'dig') { const k = Math.sin(p.t * 3.2); T.spine[0] = .5 + k * .25; T.armR = [-1.0 - k * .5, 0, .25]; T.armL = [-1.2 - k * .5, 0, -.25]; T.foreR = [-.5, 0, 0]; T.foreL = [-.4, 0, 0]; T.head[0] = -.2; }
   else if (st.work === 'sweep' || st.work === 'hoe') { const k = Math.sin(p.t * 3); T.spine = [.25, k * .25, 0]; T.armR = [-.9, 0, .3 + k * .2]; T.armL = [-.7, 0, -.2 + k * .2]; T.foreR = [-.6, 0, 0]; T.foreL = [-.9, 0, 0]; }
   else if (st.work === 'sing') { T.head[0] = -.35 + Math.sin(p.t * 2) * .08; T.armL = [-.4, 0, .5]; T.armR = [-.4, 0, -.5]; T.foreL = [-1.2, 0, 0]; T.foreR = [-1.2, 0, 0]; }
-  else if (st.work === 'fiddle') { const k = Math.sin(p.t * 8.8); T.armL = FID.armL.slice(); T.foreL = FID.foreL.slice(); T.armR = [FID.armR[0], 0, FID.armR[2] + k * .2]; T.foreR = [FID.foreR[0] - k * .22, 0, 0]; T.head = [.15, .2, -.25]; T.spine[1] += Math.sin(p.t * 2.2) * .05; }
   else if (st.work === 'wave') { const k = Math.sin(p.t * 9); T.armR = [-2.75, 0, -.25 + k * .3]; T.foreR = [-.35, 0, 0]; T.head[2] = -.08; }
   else if (st.work === 'bow') { T.spine[0] = .8; T.head[0] = .35; T.armL = [-.15, 0, .05]; T.armR = [-.6, 0, -.1]; T.foreR = [-1.4, 0, 0]; }
   else if (st.work === 'point') { T.armR = [-1.5, .1, -.12]; T.foreR = [-.05, 0, 0]; T.spine[1] -= .15; T.head[1] = .1; }
@@ -502,15 +483,14 @@ export function animate(m, dt, st) { unswing(m);
   else if (st.work === 'sup') { p.sup = (p.sup || 0) + dt; const k = clamp(Math.sin(clamp(p.sup / 3.2, 0, 1) * Math.PI) * 1.5, 0, 1), e = k * k * (3 - 2 * k); T.armL = [-.62 - e * .5, 0, -.05]; T.armR = [-.62 - e * .5, 0, .05]; T.foreL = [-.85 - e * .95, 0, -.5]; T.foreR = [-.85 - e * .95, 0, .5]; T.head[0] = .1 - e * .22; }
   else if (st.work === 'stir' || st.work === 'write') { const k = p.t * 4; T.armR = [-1.1 + Math.sin(k) * .12, 0, -.1 + Math.cos(k) * .12]; T.foreR = [-.8, 0, 0]; T.spine[0] = .12; T.head[0] = .25; }
   if (st.work !== 'sup') p.sup = 0;
-  if (st.work === 'fiddle') (m.fid || (m.fid = fiddleKit(m))).on(true); else if (m.fid) m.fid.on(false);
-  if (st.talk) { const k = Math.sin(p.t * 2.6); T.armR = [-.45 + k * .15, 0, -.25]; T.foreR = [-1.25 + Math.sin(p.t * 3.7) * .25, 0, 0]; T.head[0] += Math.sin(p.t * 3.1) * .04; T.head[2] = Math.sin(p.t * 1.3) * .05; }
+  if (st.talk && !plays) { const k = Math.sin(p.t * 2.6); T.armR = [-.45 + k * .15, 0, -.25]; T.foreR = [-1.25 + Math.sin(p.t * 3.7) * .25, 0, 0]; T.head[0] += Math.sin(p.t * 3.1) * .04; T.head[2] = Math.sin(p.t * 1.3) * .05; }
   if (st.block && (m.gear.shield || !st.hold)) { if (m.gear.shield) { T.armL = [-1.2, 0, -.25]; T.foreL = [-1.05, 0, 0]; } else { T.armR = [-1.25, 0, .55]; T.foreR = [-1.2, 0, 0]; T.armL = [-1.0, 0, -.3]; T.foreL = [-1.3, 0, 0]; } T.spine[0] += .1; by -= .04; }
   if (st.push) { T.spine = [.42, 0, 0]; T.head = [-.3, 0, 0]; T.armR = [-1.5, 0, -.18]; T.foreR = [-.35, 0, 0]; T.armL = [-1.5, 0, .18]; T.foreL = [-.35, 0, 0]; by -= .06; }      // both hands on the stone, leaning in
   // an archer stands side on: left shoulder to the mark, bow arm straight out along the line, string hand drawn back to the chin
   // Build 12.3: the bow arm is carried a little wide of the line and the bow canted, top away from the face, so the
   // over-the-shoulder camera sees the bow beside the head, not hidden behind it
   if (st.aim > 0 && m.bow) { T.spine[1] = -.7; T.head[1] = .6; T.armL = [-1.57, 0, 1.05]; T.foreL = [-.05, 0, 0]; T.armR = [-1.45, 0, .5]; T.foreR = [-.5 - st.aim * 1.6, 0, 0]; }
-  { const w = m.bow && m.mounts?.weapon; if (w && w.parent === B.wL) { const k = st.aim > 0 ? Math.min(1, st.aim * 3) : 0; w.rotation.y = CANT * k; } }
+  { const w = m.bow && m.mounts?.weapon; if (w && w.parent === B.wL) { const k = st.aim > 0 ? Math.min(1, st.aim * 3) : 0; w.rotation.y = CANT * k; const up = Math.max(0, Math.min(1, (-(B.armL.rotation.x + B.foreL.rotation.x) - .7) / .7)); w.rotation.x = -Math.PI * .46 - .92 * (1 - up); } }      // with the arm hanging, one end of it points up in front and the other down behind, so that it can be seen from every side
   let rate = 13; if (B.wR) T.wR = [Math.PI * .46, 0, 0];
   const CL = st.act?.c && (CLIPS[st.act.c] || HEAVY_CLIPS[st.act.c] || STAFF_CLIPS[st.act.c] || REACT_CLIPS[st.act.c]);
   if (st.fight) rate = 16;      // Build 16.46: a blow is drawn by swing.js, over whatever the legs are doing
@@ -545,7 +525,8 @@ export function animate(m, dt, st) { unswing(m);
   const k = 1 - Math.exp(-rate * dt);
   // while a clip plays, and until its last pose has faded, whole turns are blended and not their three parts, so a joint always goes the short way
   p.qT = CL && !st.fight ? .45 : Math.max(0, (p.qT || 0) - dt);
-  for (const b in T) { const o = B[b]; if (!o) continue; const t = T[b], r = o.rotation; if (p.qT > 0) o.quaternion.slerp(CQ.setFromEuler(CE.set(t[0], t[1], t[2])), k); else { r.x += (t[0] - r.x) * k; r.y += (t[1] - r.y) * k; r.z += (t[2] - r.z) * k; } }
+  const kp = plays ? 1 - Math.exp(-(p.playT = (p.playT || 0) + dt) * 14 * dt - 6 * dt) : (p.playT = 0);
+  for (const b in T) { const o = B[b]; if (!o) continue; const t = T[b], r = o.rotation; if (plays && ARMS.has(b)) o.quaternion.slerp(CQ.setFromEuler(CE.set(t[0], t[1], t[2])), kp); else if (p.qT > 0) o.quaternion.slerp(CQ.setFromEuler(CE.set(t[0], t[1], t[2])), k); else { r.x += (t[0] - r.x) * k; r.y += (t[1] - r.y) * k; r.z += (t[2] - r.z) * k; } }
   // a long-hafted weapon takes both hands. The left hand is put on the shaft a forearm's length above the right, wherever
   // the right hand has taken it: the elbow bend comes from how far away that point is, the shoulder turns to reach it.
   if(twoH && m.gear.weapon.type==='spear'){

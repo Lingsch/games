@@ -243,6 +243,7 @@ export function playerCombat(dt) {
   if (p.boat && X.boatFire?.(I)) { p.blocking = false; p.aim = 0; return; }      // aboard the warship, the attack key fires the guns      // out of the barrel first, then the fighting
   if (X.carryTick?.(I)) { p.aim = 0; if (p.act) { p.act.t += dt; if (p.act.t >= p.act.dur) p.act = null; } return; }
   const free = !p.act && !p.swim && !(p.stun > 0) && !fxHas(p, 'hold');
+  if (I.alt && free && !bow && S.sheathed && S.eq.weapon) X.sheath?.(true);      // the shield is on your back with the rest
   const wasB = p.blocking; p.blocking = !!(I.alt && free && !bow); p.blockT = p.blocking ? (wasB ? p.blockT + dt : 0) : 9;
   p.bashT = Math.max(0, (p.bashT || 0) - dt); if (p.blocking && I.atkDown && !(p.bashT > 0) && p.st > 12) { bash(p); p.buf = 0; }
   if (bow) { const ammo = S.eq.ammo && R.itemCount(S.eq.ammo) ? S.eq.ammo : R.itemCount('arrow_iron') ? 'arrow_iron' : R.itemCount('arrow_crow') ? 'arrow_crow' : R.itemCount('arrow_silver') ? 'arrow_silver' : null;
@@ -461,6 +462,7 @@ export function updateAI(e, dt) {
     return;
   }
   if (n) return Gm.npcIdle(e, dt, spd);
+  if (e.srv && !e.city && X.srvStep?.(e, dt)) return;      // on the way to somewhere inside a room (serve.js, minstrel.js)
   if (e.city && (e.city.after && X.cityAfter(e, dt) || X.cityStep(e, dt, spd))) return;      // somebody who lives in a far town has a day of their own (cityday.js)
   // nothing to fight: work, graze, wander near home
   if (e.work && A.alertT <= 0) { e.an.speed = 0; if (dist(e, home) > 1.5) moveToward(e, home.x, home.z, spd * .5, dt, 1); return; }
