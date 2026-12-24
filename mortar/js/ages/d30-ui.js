@@ -86,7 +86,7 @@ export const UI = {
     const G = a.G, S = G.S, H = a.hud, last = () => S.log[0]?.[1] || '', ok = (t, s = 'goal') => { snd.play(s); a.card({ t, p: [last()], b: [['Go on', () => { }, 'main']] }); };
     if (t === 'strike30') { for (const b of S.b) if (b.k === 'pier') a.town.draw(b); if (d === 1) { snd.play('no'); card(a, 'strike'); } else if (d === 2) { if (S.strike?.k === 'general') { snd.play('no'); a.card({ t: 'The day after the funeral', p: [W(G).march], b: [['Go on', () => card(a, 'general'), 'main']] }); } } else ok('The hooks are moving again'); }
     else if (t === 'run30') { if (d === 1) { snd.play('no'); card(a, 'run'); } else ok(d === 2 ? 'Three in the afternoon' : 'After the run', d === 2 ? 'goal' : 'no'); }
-    else if (t === 'ship30') { snd.play('horn30'); H.dirty = 1; } else if (t === 'net30' && S.c.saved === 1) ok('He fell, and got up again'); else if (t === 'shake') { snd.play('smash'); a.view.shake = 1.2; a.town.sync(); const v = a.view; for (let i = 0; i < 40; i++) v.dust(v.tx + (Math.random() - .5) * v.hw * 1.6, v.ty + (Math.random() - .5) * v.hw * 1.6, 2, [.62, .56, .46]); H.dirty = 1; } else if (t === 'dark') { snd.play('no'); H.dirty = 1; }
+    else if (t === 'ship30') { snd.play('fogh', [98, .75, 0]); H.dirty = 1; } else if (t === 'net30' && S.c.saved === 1) ok('He fell, and got up again'); else if (t === 'shake') { snd.play('smash'); a.view.shake = 1.2; a.town.sync(); const v = a.view; for (let i = 0; i < 40; i++) v.dust(v.tx + (Math.random() - .5) * v.hw * 1.6, v.ty + (Math.random() - .5) * v.hw * 1.6, 2, [.62, .56, .46]); H.dirty = 1; } else if (t === 'dark') { snd.play('no'); H.dirty = 1; }
   },
   // inside the panel for one building
   info(H, G, b, d, add) {
