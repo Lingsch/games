@@ -11,6 +11,7 @@ export class BaseTable {
   constructor(state) {
     this.s = state;
     this.q = [];
+    this.playSpeed = 1;
     this.rng = new Rng(state.rng);
     this.fx = new Effects(() => this.sources(), {
       say: (e, text) => this.emit('joker', { i: e.i, id: e.id, text }),
@@ -31,6 +32,11 @@ export class BaseTable {
   get inPlay() { return this.s.seats.filter(p => p.seat && !p.out); }
 
   // ---------------------------------------------------------------- time
+
+  // Only applied when scheduling the next rival card. Never rescale the table clock.
+  setPlaySpeed(value) {
+    this.playSpeed = Number.isFinite(value) ? Math.max(.5, Math.min(3, value)) : 1;
+  }
 
   tick(ms) { this.advance(Math.min(100, Math.max(0, +ms || 0))); }
 

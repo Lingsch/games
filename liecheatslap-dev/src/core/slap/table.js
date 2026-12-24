@@ -243,6 +243,13 @@ export class Table extends BaseTable {
         ms = Math.max(0, s.beat.from + k * pace - flight - s.at);
       } else ms = Math.max(pace * this.rng.range(0.85, 1.15), s.rest - s.at);
       ms = Math.max(0, this.fx.val('gap', ms, { t: this, seat }));
+      // Keep a slappable pile visible for the original interval, even if every
+      // rival missed it. Leave any planned hand (including fakes) alone too.
+      if (seat !== 0 && this.playSpeed !== 1 && !this.found().length && !this.rivals.some(p => p.plan)) {
+        ms = Math.max(ms / this.playSpeed, s.rest - s.at);
+        // The next automatic beat starts from the new landing time.
+        if (deal === 'beat') s.beat = null;
+      }
     }
     s.wait = wait;
     s.due = ms == null ? null : s.at + ms;
@@ -437,7 +444,7 @@ export class Table extends BaseTable {
     let grade = null, photo = null;
     if (seat === 0) {
       const g = this.fx.val('grades', { perfect: s.rules.perfect, great: s.rules.great }, { t: this });
-      grade = ms <= g.perfect ? 'perfect' : ms <= g.great ? 'great' : 'good';
+      grade = ms <= g.perfect + EPS ? 'perfect' : ms <= g.great + EPS ? 'great' : 'good';
       s.stats.slaps++;
       if (grade === 'perfect') s.stats.perfects++;
       let close = null;

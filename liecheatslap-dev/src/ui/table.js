@@ -1,6 +1,7 @@
+import { openGuide } from './guide.js';
 import { MARKS } from '../core/marks.js';
 // What both games' tables have in common: header, rivals, your jokers and items, the count, pop-up words.
-import { h, tap, rich, num, mul, set, sfx, wait, now, clamp, rand, roll, pop, loop, Spr, pick, lerp, safe, onSize, tallK } from './core.js';
+import { h, tap, rich, num, mul, set, sfx, wait, now, clamp, rand, roll, pop, loop, Spr, pick, lerp, safe, onSize, onSetting, tallK } from './core.js';
 import { CardEl, picture, goodPicture, DPR } from './cards.js';
 import { Fx } from './fx.js';
 import { portrait, handArt, LOOKS } from '../art/looks.js';
@@ -30,6 +31,9 @@ export class Rival {
 export class TableScreen {
   constructor(app, run, t) {
     this.app = app; this.run = run; this.t = t; this.game = run.game; this.busy = 0; this.events = []; this.lastT = now(); this.scale = 1; this.paused = false; this.over = false; this.cards = new Map(); this.offs = []; this.back = app.profile.s.shared.back || 'lotus';
+    // A device preference, separate from the test panel's whole-table time scale.
+    t.setPlaySpeed(set.playSpeed);
+    this.offs.push(onSetting((key, value) => { if (key === 'playSpeed') t.setPlaySpeed(value); }));
     this.el = h('div.screen.table', { 'data-game': this.game.id }); this.build(); this.layout(true); const v = t.view(); if (v.at > 0) this.restore(v);
     this.offs.push(loop.add((dt, time) => this.frame(dt, time)));
     this.offs.push(onSize(() => this.layout(true), 120));
@@ -128,7 +132,10 @@ export class TableScreen {
   hold(p) { const was = this.paused; this.paused = true; p.then(() => { if (!was) this.resume(); }); return p; }
   showJoker(i) { this.hold(detail({ game: this.game, run: this.run, kind: 'joker', i, table: this })); }
   showItem(i) { const v = this.t.view().items[i]; if (!v) return; this.hold(detail({ game: this.game, run: this.run, kind: v.kind, item: i, id: v.id, table: this, use: v.ready || v.kind === 'god' ? () => { const god = v.kind === 'god'; const r = god ? this.run.useItem(i, []) : { ok: this.t.useItem(i) }; if (r.ok) { sfx('power'); if (god) for (const d of r.did || []) if (d.type === 'combo') this.shout(this.game.combos[d.id].name, 'gold', 1100, 'now level ' + d.level); } else sfx('no'); this.buildItems(this.t.view()); this.resume(); this.pump(); } : null })); }
-  showRival(r) { this.hold(detail({ game: this.game, run: this.run, kind: 'rival', id: r.id, plain: r.plain, table: this })); }
+  showRival(r) {
+    const guide = this.game.gatekeepers[r.id] ? () => openGuide(this.game.id, 'boss-' + r.id) : null;
+    this.hold(detail({ game: this.game, run: this.run, kind: 'rival', id: r.id, plain: r.plain, table: this, guide }));
+  }
   on_tell(e) { const r = this.rivals[e.seat]; if (r) this.act(r, e.tell, e.ms); }
   act(r, tell, ms = 600) { // the giveaways
     const t = Math.max(420, ms + 260); if (tell === 'eyes') r.set({ look: -1 }, t); else if (tell === 'touch') r.set({ hand: 'face' }, t); else if (tell === 'smile') r.set({ mouth: 'smile', eye: .8 }, t); else if (tell === 'talk') { r.set({ mouth: 'talk' }, t); r.words(pick(['Lovely evening.', 'Quiet, isn’t it?', 'So I told her no.', 'Did you hear that?']), t); } else if (tell === 'tap') { r.el.classList.add('tapping'); setTimeout(() => r.el.classList.remove('tapping'), t); } else if (tell === 'rush') r.sp.kick(2.4, 0, 260); else if (tell === 'pause') r.set({ eye: .5, brow: 1 }, t); else if (tell === 'stiff') { r.still = true; r.el.classList.add('stiff'); setTimeout(() => { r.still = false; r.el.classList.remove('stiff'); }, t); }

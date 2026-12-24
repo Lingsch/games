@@ -44,7 +44,7 @@ export const mul = n => n >= 1e6 ? num(n) : n >= 100 ? Math.round(n).toLocaleStr
 // --- saved things. Every read and write is allowed to fail (private windows, full storage)
 const KEY = 'lcs.';
 export const store = { get(k, d) { try { const v = localStorage.getItem(KEY + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { v === undefined ? localStorage.removeItem(KEY + k) : localStorage.setItem(KEY + k, JSON.stringify(v)); return true; } catch { return false; } } };
-export const set = Object.assign({ sound: .8, music: .55, speed: 1, hints: true, four: false, shake: true, calm: false, big: false, call: 'Bullshit', lefty: false, cast: 'named', tips: true, buzz: true }, store.get('settings', {}));
+export const set = Object.assign({ sound: .8, music: .55, speed: 1, playSpeed: 1, hints: true, four: false, shake: true, calm: false, big: false, call: 'Bullshit', lefty: false, cast: 'named', tips: true, buzz: true }, store.get('settings', {}));
 export function save(k, v) { set[k] = v; store.set('settings', set); applySettings(); for (const f of listeners) f(k, v); }
 const listeners = new Set(); export const onSetting = f => { listeners.add(f); return () => listeners.delete(f); };
 // Menus grow on big screens. The table does its own scaling

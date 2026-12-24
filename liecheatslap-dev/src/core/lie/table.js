@@ -15,6 +15,7 @@ import { KEEPER_LOGIC } from './gatekeepers.js';
 import { AMULET_LOGIC } from './amulets.js';
 import { TABLE_SPELLS } from './spells.js';
 
+const EPS = 1e-6;
 const RAISE = [0, 2, 6, 14, 24, 34, 44, 54];            // suspicion a claim of so many cards adds
 const PACE = [1, 1, 1, 0.88, 0.78, 0.7, 0.62];
 const FEW = 3;                                          // everybody watches somebody this close to going out
@@ -350,12 +351,12 @@ export class Table extends BaseTable {
       const shows = this.fx.val('tellShows', style.shows, x), slips = this.fx.val('tellSlips', Math.min(0.9, style.slips + this.val('fakeTells')), x);
       if (rng.chance(lie ? shows : slips)) tell = style.tell;
     }
-    const think = this.val('think') * this.pace(), usual = rng.around(think, 0.18);
+    const think = this.val('think') * this.pace() / this.playSpeed, usual = rng.around(think, 0.18);
     let at = s.at + usual, tellAt = null;
     if (tell === 'pause') { tellAt = at; at += think * rng.range(0.7, 1.1); }
     else if (tell === 'rush') { at = s.at + usual * 0.45; tellAt = at; }
     else if (tell === 'talk') tellAt = at;
-    else if (tell) tellAt = Math.max(s.at + 150, at - 550);
+    else if (tell) tellAt = Math.min(at, Math.max(s.at + 150, at - 550));
     return { at, usual, tell, tellAt, cards: cards.map(c => c.id), claim };
   }
 
@@ -503,7 +504,7 @@ export class Table extends BaseTable {
   accuse(by) {
     const s = this.s, play = s.play, ms = s.at - play.at;
     const g = this.fx.val('grades', { snap: 800, quick: 1600 }, { t: this });
-    const grade = by === 0 ? (ms <= g.snap ? 'snap' : ms <= g.quick ? 'quick' : null) : null;
+    const grade = by === 0 ? (ms <= g.snap + EPS ? 'snap' : ms <= g.quick + EPS ? 'quick' : null) : null;
     s.phase = 'called'; play.you = false;
     s.call = { by, seat: play.seat, ms, grade, until: null };
     // the cards wait a little longer while you still hold something that could stop this

@@ -1,6 +1,12 @@
 # Lie, Cheat and Slap handoff
 
-24 December 2026, version 1.2.0. This revision supersedes the 1.1.1 handoff.
+24 December 2026, version 1.2.1. This revision supersedes the 1.2.0 handoff.
+
+## Guide and controls in 1.2.1
+
+Open Guide on the title or Game guide from Pause. Search the selected game, or browse Basics, Combos or Moves, The run and Bosses. Tap a gatekeeper’s rule at a gate, Rule explained on their portrait, or a combo or move in its list to see its entry. The guide uses the same examples in every location. Switching games inside it leaves the run alone.
+
+X closes the current menu. At the gate or market it saves and leaves. A jar asks before discarding unclaimed picks. In Settings, Rival card speed adjusts future rival play delays from 0.5× to 3× in steps of 0.25×. Default is 1×. This preference stays on the device. It leaves valid slap windows, planned hand actions, grace periods, player timers and calls alone. Counting speed is separate.
 
 ## Where it stands
 
@@ -152,6 +158,7 @@ The engine in `src/core` knows nothing about the screen. Every frame the screen 
 | Trials | `src/content/trials.js` |
 | Gates, market, prices, saving a run | `src/core/run.js` |
 | The table on screen | `src/ui/table.js` for both games, then `src/ui/slap.js` and `src/ui/lie.js` |
+| Guide and examples | `src/ui/guide.js`, `src/ui/guide-slap.js`, `src/ui/guide-lie.js` |
 | Menus, gates, settings | `src/ui/menus.js`, `src/ui/sheets.js` |
 | The market and payouts on screen | `src/ui/market.js` |
 | Pictures, all drawn in code | `src/art/` |
@@ -165,13 +172,14 @@ Build with `node tools/build.mjs --dev` before any browser check. `tools/TESTING
 
 | Check | Command | Clean result |
 |---|---|---|
-| Engine rules | `npm test` | 366 pass |
+| Engine rules | `npm test` | 377 pass |
 | Every screen, with real taps | `node tools/flows.mjs` | 268 fine, 0 failed |
 | The same in Safari's engine | `WK=1 node tools/flows.mjs slap`, then `lie` | 134 fine each |
 | Text that is cut off or off the screen | `G=slap node tools/play.mjs "" 390x844@1 shots/fit tools/fit.js`, then `G=lie` | 0 kinds of trouble |
 | Every joker, gatekeeper and deck at a table | `G=slap SECS=600 node tools/play.mjs "" 390x700@1 shots/ev tools/every.js`, then `G=lie` | 0 with trouble |
 | Balance, Slap | `node tools/sim.mjs runs 1 standard average 200` | Compare with the results below |
 | Balance, Lie | `node tools/liesim.mjs hearts standard good 100` | Compare hearts on the same seeds |
+| Guide and menus | `node tools/play.mjs "" 390x760@1 shots/guide tools/guide.js` | Search, illustrations, nested exits, speed and saves |
 | Marks and swaps | `G=lie node tools/play.mjs "" 375x548@2 shots/lie tools/marks.js`, then Slap at 844x390 | 16 guide rows, 2 successful trades, return to the table |
 
 In 1.2 on Standard Feather, the average Slap bot won 105 of 200 runs with the full joker pool. With a new profile and 100 seeds, the average Slap bot won 52 and the good Lie bot won 56. Neither won a run when skipping the market entirely. The good Lie bot won 33 of the same 100 seeds when allowed to shop but forbidden to sell jokers. Bots do not routinely use the scribe. Check with human players before retuning. Gold and Devourer remain particularly difficult in Slap. In Lie, Reed and Clay tested similarly and the six-judge finale was easier for the good bot.

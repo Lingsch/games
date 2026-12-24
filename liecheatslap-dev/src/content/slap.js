@@ -160,7 +160,7 @@ export const GODS = [
 export const BOSSES = [
   { id: 'sobek', name: 'Sobek', title: 'the Snapping Jaw', gate: 1, text: 'Almost never misses a {double}' },
   { id: 'bastet', name: 'Bastet', title: 'Soft Feet', gate: 1, text: 'Slaps her way {back in} twice after you knock her out' },
-  { id: 'khepri', name: 'Khepri', title: 'the Roller', gate: 1, text: 'Every {8 cards} the pile turns over' },
+  { id: 'khepri', name: 'Khepri', title: 'the Roller', gate: 1, text: 'Every {8 cards played}, the face-up pile reverses. The bottom card goes on top.' },
   { id: 'taweret', name: 'Taweret', title: 'the Heavy Hand', gate: 1, text: 'Your wrong slaps burn {2 more cards}' },
   { id: 'serket', name: 'Serket', title: 'the Sting', gate: 1, text: 'One suit is poisoned. Its cards score {nothing}' },
   { id: 'wepwawet', name: 'Wepwawet', title: 'Opener of Ways', gate: 1, text: 'You get {one chance fewer} to answer a challenge, but always at least one' },

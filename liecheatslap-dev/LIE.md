@@ -46,7 +46,7 @@ Extras. They land on top of another read, and like two combos at once in Slap th
 | id | name | when | base |
 |---|---|---|---|
 | web | Web of Lies | your third lie in a row to pass, and each one after | 20 x 2 |
-| proof | Proof | a catch while you hold 2 or more of the claimed rank yourself | 20 x 2 |
+| proof | Proof | a catch while you hold 3 or more of the claimed rank yourself | 20 x 2 |
 | lastword | Last Word | the play that empties your hand passes | 40 x 3 |
 
 Heat: when your own play passes, add +1 mult for every 4 cards that were already on the pile. A big pile makes lying pay more and hurt more.

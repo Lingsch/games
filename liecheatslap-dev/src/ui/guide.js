@@ -1,0 +1,217 @@
+// One searchable reference for the title, pause menu, gatekeepers and in-run combo lists.
+import { h, rich, sfx } from './core.js';
+import { overlay, sheetHeading, btn, bigPortrait, cardName } from './sheets.js';
+import { icon } from './icons.js';
+import { picture, goodPicture } from './cards.js';
+import { GAMES } from '../core/index.js';
+import { markSet } from '../core/marks.js';
+import { badge } from '../art/marks.js';
+import { slapTopics } from './guide-slap.js';
+import { lieTopics } from './guide-lie.js';
+
+const names = { slap: 'Egyptian Ratscrew', lie: 'Bullshit' };
+const suits = { '♠': 'S', '♥': 'H', '♣': 'C', '♦': 'D' };
+const plain = s => s.toLowerCase().replace(/[{}’']/g, '').replace(/[-.,!?]/g, ' ').trim();
+const card = token => {
+  if (token === '*') return { rank: 0 };
+  const rank = token.slice(0, -1);
+  return { rank: ({ A: 1, K: 13, Q: 12, J: 11 })[rank] || +rank, suit: suits[token.slice(-1)] };
+};
+
+function sequence(cards, mini = false) {
+  const faces = cards.map(card);
+  return h('span.gcards' + (mini ? '.mini' : ''), { role: 'img', 'aria-label': faces.map(cardName).join(', ') },
+    faces.map(c => h('span', picture('face', c, mini ? 36 : 88))));
+}
+
+function shared(g) {
+  const slap = g === 'slap';
+  return [
+    { id: 'vocab', title: 'Reading a card', terms: 'suits rank number face pip jack queen king ace spades clubs hearts diamonds red black',
+      paragraphs: ['The {rank} is the letter or number in the corner. The {suit} is the symbol next to it. Hearts and diamonds are red. Clubs and spades are black. Four-color suits in Settings change their appearance only.',
+        'A is an ace. J, Q and K stand for Jack, Queen and King. Those last three are the {face cards}.'],
+      examples: [{ cards: ['8♥','8♠','K♠'], text: 'The first two cards share a rank. The last two share a suit.' }] },
+    { id: 'controls', title: 'Card speed and controls', terms: 'NPC rival fast slow slider counting keyboard shortcut pause time settings',
+      paragraphs: ['Open {Settings} from the title or pause menu. {Rival card speed} changes how long other players wait to play a card. At 2× they take half as long. {Counting speed} changes how fast the score appears.',
+        slap ? 'When you can slap, the normal wait stays in place. Your rivals react at the same speed. Your own turns and the time to score a Perfect or Great slap stay the same.' :
+          'The speed setting leaves your own turn and the time to challenge a claim unchanged.',
+        'Tap the pause button to stop the table. Open this guide or change a setting while you think. Close the pause menu to resume.'],
+      keys: [...(slap ? [['Flip your card', 'D'], ['Slap', 'Space'], ['Fake', 'B']] : [['Play selected cards', 'Enter'], ['Call', 'Space'], ['Let it go', 'L']]), ['Use a joker', '1 to 9'], ['Pause or close a menu', 'Esc']] },
+    { id: 'gates', section: 'run', title: 'Gates, bets and omens', terms: 'round heart difficulty level ante run boss table rewards dawn unlock save leave gold skip',
+      paragraphs: ['A normal {run} has eight gates. A {heart} sets the difficulty. Start with Feather. Each gate has two regular tables followed by a {gatekeeper}, a boss with a special rule. Tap the rule at the gate to read more.',
+        'The {bet} is the number of points you need at this table. Losing a table ends your run. Winning earns gold to spend in the market. The next table starts at zero points.',
+        'Skip a regular table to take the offered {omen} immediately. You give up that table’s payout and visit to the market. You must face the gatekeeper.',
+        'Use {Save and leave} in the pause menu to finish later. On the gate and market screens, the X saves and takes you to the title. Classic is a single unsaved game.'] },
+    { id: 'points', section: 'run', title: 'Chips, mult and levels', terms: 'score points multiply god cards combo move scoring level up',
+      paragraphs: ['{Chips} are the starting points. {Mult} is the number you multiply them by. For example, 30 chips with 4 mult earns 120 points.',
+        'With 4 mult, a {+2 mult} bonus brings it to 6. A {×2 mult} bonus doubles it to 8. If both apply in that order, you get 12 mult.',
+        'Open {' + (slap ? 'Combos' : 'Moves') + '} to see the current levels in this run. Using one repeatedly raises its level. A matching god card raises it immediately.'] },
+    { id: 'market', section: 'run', title: 'What to buy at the market', terms: 'joker swap trade sell order gold interest reroll slots jar spell god card amulet curse consumable',
+      paragraphs: ['Tap something to see what it does before buying it. Gold carries forward and earns interest. A reroll costs gold and changes the offers.',
+        'Jokers count from left to right. Drag them to change the order. When the row is full, tap {Swap} to compare the new joker with yours. Check the price after trade credit before confirming.'],
+      goods: [
+        ['joker', 'Jokers', 'Stay in your row. Most work automatically. Tap an active joker at the table to use its power.'],
+        ['god', 'God cards', 'Use one to level up its ' + (slap ? 'combo.' : 'move.')],
+        ['spell', 'Spells', 'Use once to change cards or bend a table rule. Read the card to see when to play it.'],
+        ['curse', 'Curses', 'A powerful effect with a cost. Check what you give up first.'],
+        ['amulet', 'Amulets', 'Give a benefit for the rest of the run.'],
+        ['jar', 'Jars', 'Choose from the cards inside. The jar tells you how many picks you have.'],
+      ] },
+    { id: 'marks', section: 'run', title: slap ? 'All 16 hieroglyphs' : 'All 16 emoji marks',
+      terms: 'mark cards scribe card bonuses material cartouche seal glass ' + Object.values(markSet(g)).map(m => m.name + ' ' + m.icon + ' ' + m.text).join(' '),
+      paragraphs: ['Each playing card can have one {mark}, one material and one cartouche. Tap the card in your deck to read its bonuses. A mark stays on that card for the run.',
+        'A new Standard run starts with four marked cards. Choose {Mark cards} at the market once per gate. Pick a symbol and put it on up to two unmarked cards for 2 gold total. ' + (slap ? 'Classic and shared Slap decks have' : 'Classic has') + ' no marks.'] },
+  ];
+}
+
+// A second line translates each gatekeeper's short table rule into an example or decision.
+const tips = {
+  sobek: 'If two 8s land together, slap the second one immediately. Waiting to see if a third arrives gives Sobek time to win.',
+  bastet: 'An empty stack doesn’t mean she’s out for good. Keep watching for a slap from her until both returns are gone.',
+  taweret: 'If a mistake normally burns one card, it now costs three. Wait for the last card of the pattern to land.',
+  serket: 'Watch for the poisoned suit when the table opens. You can still use those cards to make a combo.',
+  wepwawet: 'A Queen normally gives you two tries. Here you get one. A Jack still gives you one.',
+  babi: 'Check the cards before you copy his slap. A rival’s mistake costs them cards, and copying it costs you too.',
+  heket: 'The pause before the next card may be short or long. Watch the card itself instead of counting on a steady rhythm.',
+  khnum: 'A King can still start a challenge or complete a Marriage with a Queen. Its usual 10 chips are missing.',
+  nephthys: 'Remember the last card you played. If she copies it straight away, look for a Double.',
+  sekhmet: 'Her hands get quicker each time she wins a pile. Slap as soon as you spot a pattern.',
+  set: 'Only your face-down stack is mixed up. You can no longer count on the order of cards you collected earlier.',
+  medjed: 'Move your most important joker away from the first slot before you sit down.',
+  geb: 'A normal target of 44,000 becomes 55,000. The bet shown at the gate already includes the increase.',
+  apep: 'Say the last few ranks to yourself as they appear. The hidden cards still count for combos.',
+  ammit: 'Win eight cards and the bottom four disappear before scoring. Short, valuable combinations can still pay well.',
+  osiris_boss: 'Empty his stack once and he gets a second stack. You can still win by reaching the bet.',
+  nosey: 'Watch the exposed card. Rivals know when you slip it into a claim it doesn’t match.',
+  bonebreaker: 'Getting caught means taking the pile and drawing from the well. Small bluffs keep the risk down.',
+  whiteteeth: 'Facial expressions give you no clues. Count the cards in your hand and remember what you have played.',
+  farstrider: 'On Standard the claims go from aces to threes to fives. Follow the rank on the table.',
+  questioner: 'An early truth can make the Questioner pick up the pile. Once a lap means once around the table.',
+  shades: 'A large pile still hurts if you pick it up, but its size no longer improves a play that slips through.',
+  blood: 'A seven of hearts still counts as a seven for a claim. It gives you no points when it scores.',
+  behind: 'If you pick up a pile and immediately bluff with a card he saw in it, he may know your claim is impossible.',
+  fire: 'After an unchallenged play brings the pile to ten or more, those cards leave the table. The next pile starts empty.',
+  doorkeeper: 'If you played two cards last turn, try one or three this time. The limit lifts when you have no other choice.',
+  quiet: 'You still hear the claim, but you can’t use the size of his play to judge it. Watch what you hold.',
+  twins: 'Treat the two seats as one supply of cards. Neither twin will challenge the other’s lie.',
+  swallower: 'Making him collect a huge pile only slows him down until he has ten cards. The extras disappear.',
+  weigher: 'A normal target of 20,000 becomes 25,000. The gate already shows the higher bet.',
+  maat_boss: 'Follow a successful bluff with a true play. A mixed claim with even one false card counts as a lie.',
+  anubis_boss: 'If you have told three lies and two truths, 8 mult becomes 4. Tell another truth to even the count.',
+  fortytwo: 'All six judges grow wary together. On Feather, play continues when one leaves. Watch the smallest remaining hand.',
+};
+
+function topicsFor(g) {
+  const G = GAMES[g], slap = g === 'slap';
+  const base = (slap ? slapTopics : lieTopics).map(t => {
+    const group = t.group || (!slap && G.combos[t.id] ? (G.combos[t.id].extra ? 'Bonus moves' : 'Moves') : '');
+    return { ...t, group, section: group ? 'combos' : 'basics' };
+  });
+  const keepers = Object.values(G.gatekeepers).map(k => ({
+    id: 'boss-' + k.id, keeper: k.id, title: k.name, section: 'bosses', group: 'Gatekeepers',
+    terms: 'boss gatekeeper ' + k.title, paragraphs: [k.text.replace(/\.?$/, '.'), ...(k.id === 'khepri' ? base.find(t => t.id === 'turnover').paragraphs.slice(1) : [tips[k.id]])],
+    examples: k.id === 'khepri' ? base.find(t => t.id === 'turnover').examples : undefined,
+  }));
+  return [...base, ...shared(g), ...keepers].map(t => {
+    const group = t.group || (t.section === 'run' ? 'The run' : 'Getting started');
+    return { ...t, section: t.section || 'basics', group,
+      search: plain([t.title, t.terms, group, ...t.paragraphs, ...(t.examples || []).map(e => e.text)].join(' ')) };
+  });
+}
+
+function article(g, t) {
+  const G = GAMES[g], c = G.combos[t.id], k = G.gatekeepers[t.keeper];
+  return h('article.gtopic', h('div.eyebrow', t.group),
+    h('h2', t.title), k ? h('div.keeperpic', bigPortrait(k.id, 96), h('b', k.title)) : null,
+    c ? h('div.gscore', h('span', 'Level 1 base'), h('b.vc', c.chips + ' chips'), '×', h('b.vm', c.mult + ' mult')) : null,
+    t.paragraphs.map(p => h('p', rich(p))),
+    t.examples?.map(({ cards, text }, i) => h('figure.gexample',
+      g === 'slap' && t.id !== 'vocab' && cards.length > 1
+        ? h('div.orderline', (t.id === 'turnover' || t.keeper === 'khepri') ? h('strong', i ? 'After' : 'Before') : null, 'Bottom → Top') : null,
+      sequence(cards), h('figcaption', text))),
+    t.goods ? h('div.kinds', t.goods.map(([kind, name, desc]) => {
+      const id = Object.keys(G[kind + 's'])[0];
+      return h('div.kind', h('div', { style: { width: '47px' } }, goodPicture(G, {kind, id}, 47)), h('p', h('b', name + '. '), desc));
+    })) : null,
+    t.id === 'marks' ? h('div.marklist', Object.entries(markSet(g)).map(([id, m]) =>
+      h('div.markrow', badge(id), h('div', h('h3', m.name), rich(m.text))))) : null,
+    t.keys ? h('div.gkeys', h('h3', 'Keyboard'), t.keys.map(([action, key]) => h('div.rrow', h('span', action), h('b', key)))) : null);
+}
+
+// Switch games in the book without changing the player's saved mode or run.
+export function openGuide(game, initial = '') {
+  return overlay('guide', close => {
+    const box = h('div.sheet.big.guidebook'), body = h('div.gbody');
+    let g = game, all, section, query = '', scroll = 0, last = null;
+    function setup(id) {
+      g = id;
+      all = topicsFor(g);
+      section = 'basics';
+      query = ''; scroll = 0; last = null;
+      box.dataset.game = g;
+    }
+    function show(id) {
+      const topic = all.find(t => t.id === id);
+      if (!topic) return index();
+      last = id;
+      const back = h('button.gback', { tap: () => { sfx('click'); index(); } }, icon('back'), 'Index');
+      const title = h('div.gtitle', back, h('b', names[g]));
+      const peers = all.filter(t => t.section === topic.section), next = peers[peers.indexOf(topic) + 1];
+      box.replaceChildren(sheetHeading(title, close), body);
+      body.replaceChildren(article(g, topic), h('div.acts',
+        btn('Back to index', index, 'small quiet'),
+        next ? btn('Next · ' + next.title, () => show(next.id), 'small') : null));
+      body.scrollTop = 0; back.focus({preventScroll:true});
+    }
+    function index() {
+      const modes = h('div.gmodes', Object.keys(names).map(id => h('button', {
+        'aria-pressed': g === id ? 'true' : 'false', tap: () => { if (g !== id) { sfx('switch'); setup(id); index(); } },
+      }, h('b', id === 'slap' ? 'Slap' : 'Lie'), h('small', names[id]))));
+      const input = h('input', { type: 'search', 'aria-label': 'Search the guide', placeholder: g === 'slap' ? 'Find a rule, combo or boss' : 'Find a rule, move or boss',
+        autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
+      input.value = query;
+      const tabs = h('div.gtabs');
+      const filters = { basics: 'Basics', combos: g === 'slap' ? 'Combos' : 'Moves', run: 'The run', bosses: 'Bosses' };
+      const list = h('div.glist');
+      function results() {
+        const q = plain(query), words = q.split(/\s+/);
+        tabs.hidden = !!q;
+        tabs.replaceChildren(...Object.entries(filters).map(([id, title]) => h('button', {
+          'aria-pressed': section === id ? 'true' : 'false', tap: () => { sfx('click'); section = id; results(); body.scrollTop = 0; },
+        }, title)));
+        const hits = q ? all.filter(t => words.every(w => t.search.includes(w))) : all.filter(t => t.section === section);
+        if (q) hits.sort((a,b) => Number(plain(b.title).includes(q)) - Number(plain(a.title).includes(q)));
+        list.replaceChildren();
+        let prev;
+        for (const t of hits) {
+          if (!q && t.group !== prev) { list.append(h('h3.eyebrow', t.group)); prev = t.group; }
+          const preview = t.examples?.[0]?.cards;
+          list.append(h('button.gentry' + (t === all[0] && !q ? '.startentry' : ''), {
+            'data-topic': t.id, tap: () => { sfx('click'); scroll = body.scrollTop; show(t.id); },
+          }, h('span', h('b', t.title), q ? h('small', t.group) : t.keeper ? h('small', GAMES[g].gatekeepers[t.keeper].title) : null),
+            preview ? sequence(preview, true) : null, icon('back','ggo')));
+        }
+        if (!hits.length) list.append(h('p.gempty', 'No match in ' + names[g] + '. Try a shorter word or switch games.'));
+      }
+      input.addEventListener('input', () => { query = input.value; results(); body.scrollTop = 0; });
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); input.blur(); } });
+      results();
+      box.replaceChildren(sheetHeading('Game guide', close), modes, input, tabs, body);
+      body.replaceChildren(list); body.scrollTop = scroll;
+      if (last) {
+        const item = list.querySelector('[data-topic="' + last + '"]');
+        if (item && box.isConnected) {
+          item.focus({ preventScroll: true });
+          item.scrollIntoView({ block: 'nearest' });
+        }
+      }
+    }
+    setup(game);
+    if (initial) {
+      const topic = all.find(t => t.id === initial);
+      section = topic?.section || section;
+      show(initial);
+    } else index();
+    return box;
+  });
+}
