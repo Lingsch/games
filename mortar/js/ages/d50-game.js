@@ -129,6 +129,7 @@ export class D50Game extends Motor {
     const t = this.W[k + 'T']?.[i]; if (t && !(k === 'stop' && i === 2)) this.log(t, ok); this.on('card50', ''); return '';
   }
   // ---- three days of rain, a hot wind, and the ground
+  rainNow() { return this.S.wetU > this.S.t ? .9 : 0; }
   flood50(k) { const S = this.S, T = new Set(); if (!this.sl.fire) return; for (const b of S.b) { if (b.done < 1 || this.def(b).fix || this.def(b).stages) continue; const l = this.tiles(b).filter(i => this.rd[i] <= 2); if (!l.length) continue; const [x, y] = this.mid(b); let open = 0, all = 0; for (let a = -4; a <= 4; a++) for (let c = -4; c <= 4; c++) { const X = Math.floor(x) + a, Y = Math.floor(y) + c, i = Y * this.n + X; if (this.inb(X, Y) && this.riv[i] && Math.hypot(a, c) < 4.6) { all++; if (!this.nets.bed[i]) open++; } } if (all && this.R() < k * open / all) T.add(b); } for (const b of T) { b.mud = S.t + 9; if (!this.def(b).home) b.done = Math.min(b.done, .7); this.on('upgraded', b); } S.wetU = S.t + 4; this.count('floods'); this.dirty = true; this.on('flood50', T.size); if (T.size) this.log(this.W.flood(T.size), 'bad'); }
   santa1() {
     const S = this.S, st = this.st1('fire'); if (S.santa && S.t > S.santa.u) { S.santa = null; this.dirty = true; this.on('santa50', 0); } if (!st || this.season !== 2) return; if (!S.santa) { if (S.t - (S.santaT ?? -99) > 34 && this.R() < .035 * st) { S.santa = { u: S.t + 5 }; S.santaT = S.t; S.vis = { k: 'dust', u: S.t + 5 }; this.dirty = true; this.on('santa50', 1); this.log(this.W.dryf, 'bad'); } return; }
