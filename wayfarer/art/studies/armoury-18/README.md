@@ -37,7 +37,7 @@ scripts if they live elsewhere.
   (`lab.py SCRIPT.js OUT.png`; `mkicons.py` draws the item pictures; `measure.mjs` measures the sixteen peoples' bodies).
 - `sheets/`: pictures of all of it.
 
-## `peoples-and-cities/` (Builds 16.41 to 18.1)
+## `peoples-and-cities/` (Builds 16.41 to 18.2)
 | Sources | Build | Pack | In the game |
 |---|---|---|---|
 | `p_dress p_ship p_vale p_build p_fort p_small p_fall` (what dresses the towns, the coast, the houses and the four falls) | `buildp.py`, `buildh.py`, `buildo.py` | `packprops.py` | `art/props/*.bin` |
@@ -46,6 +46,8 @@ scripts if they live elsewhere.
 | `p_hole` (the sixteen ways down, and what stands in their rooms) | `buildo.py` | `packhole.py` | `art/props/hole.bin` |
 | `p_realm`, `emb` (banners and shields with twelve signs) | `buildr.py` | `packrealm.py` | `art/props/realm.bin`, `js/realmsign.js` |
 | `p_music` (ten instruments, the bow, the beater and the hat of a band; Build 18.1) | `buildmu.py` | `packmu.py` | `art/props/music.bin`, held by `js/bandart.js` |
+| `p_sea` (what grows and lies on the sea floor, sixteen kinds of fish, the drowned chapel, the Merry Gull, the lower town of the sea-folk; Build 18.2) | `buildsea.py` | `packsea.py` | `art/props/sea.bin`, laid out by `js/seafloor.js`, `js/fish.js`, `js/drowned.js` |
+| `w_sea` (fifteen things to carry away from there: fish, shells, coral, a rod) | `packg.py w_sea.json` | | `art/gear/g/*.bin` |
 | `g_tiles g_deep g_wall g_bake` (the ground and the floors underground) | `g_bake.py` | `gpack.py` | `art/ground/*` |
 | `people/` (the sixteen peoples) | see below | `export3.py`, `packwear.py` | `art/folk/*`, `js/folk.js` |
 
