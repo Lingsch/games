@@ -36,6 +36,8 @@ export class Metro extends Game {
     const d = this.A.b[k]; if (d?.tool) return this.lineWhy(k, y * this.n + x); const why = super.can(k, x, y, r, self); if (why || d?.clear || d?.path) return why; const T = this.tiles({ k, x, y, r }); if (T.some(i => this.rail[i] || this.nets.el?.[i])) return 'The rails run here'; if (d?.on && !T.some(i => this.nets[d.on][i])) return d.onT; if (d?.side && !this.quay(k, x, y)[0]) return d.sideT || 'It has to touch the rails'; return '';
   }
   setPath(x, y, on) { const i = y * this.n + x, br = on && this.inb(x, y) && this.L.t[i] === WATER; if (br && this.S.m < 5) return false; if (!super.setPath(x, y, on)) return false; if (br) this.S.m -= 5; if (on) this.count('paths'); return true; }
+  // the first extra wharf brings grain, because the one that is there brings coal
+  build(k, x, y, r) { const o = super.build(k, x, y, r), D = this.A.b[k], B = this.S.b; if (o.b && this.A.cargo?.grain && (D.cargo?.includes('grain') || D.fn === 'wharf') && B.some(b => b !== o.b && b.k === k) && !B.some(b => b.cg === 'grain')) o.b.cg = 'grain'; return o; }
   nextUp(b) { const u = super.nextUp(b), d = this.def(b); if (u && !u.stage && d.up && u.idea && !this.idea(u.idea)) u.why = 'Needs the idea: ' + this.A.ideas[u.idea].n; return u; }
   // ---- smoke, blown the way the wind blows
   smokeOf(b, d) { return typeof d.sm === 'number' ? d.sm : 0; }
