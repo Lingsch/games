@@ -133,7 +133,7 @@ export const LINES = {
 // ---- what stands on a building for a while
 const EXTRA = {
   // a yellow rag on the door: somebody inside is ill
-  sickflag: b => { b.box(.46, -.30, 0, .014, .014, .40, WD); for (const s of [-1, 1]) b.face([[.467, -.30, .24], [.467, -.12, .25], [.467, -.13, .37], [.467, -.30, .38]], '#e8c23a', [.467 - s, -.2, .3]); b.ball(.46, -.30, .41, .018, '#e8c23a', 0); },
+  sickflag: b => { b.tube([[.47, -.36, .30], [.58, -.36, 1.62]], .013, WD, 5); const P = (u, z) => [.575 + .035 * Math.sin(u * 6), -.36 + .40 * u, z - .05 * u]; for (let i = 0; i < 4; i++) for (const s of [-1, 1]) b.face([P(i / 4, 1.28), P(i / 4 + .25, 1.28), P(i / 4 + .25, 1.56), P(i / 4, 1.56)], i % 2 ? '#e6b517' : '#f2c62a', [.575 - s, -.2, 1.4]); b.ball(.58, -.36, 1.63, .026, '#f2c62a', 0); },
   // a lamp for the night shift
   nights: b => { for (const y of [-.4, .4]) b.ball(.96, y, .05, .02, '#ffd98f', 0, [1, 1, 1], 0, 0, -.4); }
 };

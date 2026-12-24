@@ -1,0 +1,3 @@
+// how the sick houses of an age show in the town. AGE=eliz|mills|vict, C town, Z zoom, N name
+import { city } from './lib.mjs';
+export default async T => { const { js, shot, wait } = T, e = process.env; await city(T, e.C || 'e16', 'London'); await js(z => { app.setSpeed(0); app.hud.panel(null); const G = app.G, S = G.S, k = G.A.id === 'eliz' ? 'pe' : 'ch'; let i = 0; for (const b of G.homes()) if (++i % 4 === 0) b[k] = S.t + 9; if (S.pest) S.pest.shut = 1; app.town.sync(); for (const b of G.homes()) app.town.draw(b); app.view.zoom = z; app.light(1, true); }, +(e.Z || 11)); await wait(900); await shot('sick_' + (e.N || 'a')); };

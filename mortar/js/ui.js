@@ -1,5 +1,5 @@
 // Small pieces every screen is made from.
-import { icon, TINT } from './icons.js';
+import { icon, TINT } from './icons.js'; import { fmt } from './util.js';
 export const $ = (s, r = document) => r.querySelector(s);
 // h('div.cls', {props}, ...children). Text is always put in as text.
 export function h(tag, p, ...kids) {
@@ -13,7 +13,7 @@ export const btn = (label, on, o = {}) => h('button' + (o.cls ? '.' + o.cls.spli
 // a row of choices where one is picked
 export const seg = (list, cur, on, cls = 'sm') => h('div.seg', list.map(([v, l, i]) => h('button.' + cls + (v === cur ? '.on' : '.soft'), { type: 'button', onclick: () => on(v), 'aria-pressed': v === cur ? 'true' : 'false' }, i ? ic(i, 's') : null, l)));
 export const meter = (k, cls = '') => h('div.mt', h('i' + (cls ? '.' + cls : ''), { style: `width:${Math.round(Math.max(0, Math.min(1, k)) * 100)}%` }));
-export const cost = (G, c, left) => { const A = G.A, l = []; if (c.m) l.push(h('span' + (G.S.m < c.m ? '.no' : ''), ic(A.moneyIc, '', tint('money')), c.m)); for (const k in c.g) l.push(h('span' + ((G.S.g[k] || 0) < c.g[k] ? '.no' : ''), ic(A.goods[k].ic, '', tint(k)), c.g[k])); return h('div.cost' + (left ? '.l' : ''), l.length ? l : h('span', 'Free')); };
+export const cost = (G, c, left) => { const A = G.A, l = []; if (c.m) l.push(h('span' + (G.S.m < c.m ? '.no' : ''), ic(A.moneyIc, '', tint('money')), fmt(c.m))); for (const k in c.g) l.push(h('span' + ((G.S.g[k] || 0) < c.g[k] ? '.no' : ''), ic(A.goods[k].ic, '', tint(k)), fmt(c.g[k]))); return h('div.cost' + (left ? '.l' : ''), l.length ? l : h('span', 'Free')); };
 export const slider = (o) => { const out = h('b.num', o.fmt ? o.fmt(o.v) : o.v), i = h('input', { type: 'range', min: o.min ?? 0, max: o.max, step: o.step ?? 1, value: o.v, 'aria-label': o.n, oninput: e => { const v = +e.target.value; out.textContent = o.fmt ? o.fmt(v) : v; o.on(v, sub); } }), sub = h('div.dim.sub', o.sub ? o.sub(o.v) : ''); return h('div.sl', h('div.row.sp', h('span', o.n), out), i, o.sub ? sub : null); };
 // swap the children only when something really changed, so taps and scrolling are never interrupted
 let down = 0, keyed = false; addEventListener('pointerdown', () => { down = performance.now(); keyed = false; }, true); addEventListener('keydown', () => { keyed = true; }, true); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = 0; }, true);

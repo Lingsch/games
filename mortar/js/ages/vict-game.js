@@ -3,7 +3,7 @@
 import { WATER } from '../land.js'; import { clamp, lerp } from '../util.js'; import { Metro, MK, N4 } from './metro.js'; import { VICT, CREEDS, ROUTES, HIRE, FARES, CARGO, SHIPS } from './vict.js';
 const WANT = ['beer', 'bread', 'tea', 'clothes', 'soap', 'sugar', 'books', 'timber'], FLOW = 40;
 VICT.creeds = CREEDS; VICT.nets = { sewer: 'sew', tube: 'tube', rail: 'rail' };
-export const TUNE = VICT.tune = { pull: [1.95, 1.40, .95, .45, .20], strain: [7.5, 9.5, 11.5, 14.5, 19], tax: [-.30, -.18, -.06, .02, .20], stop: [2600, 1300], big: 2100, good: .50, fine: .82, dock: .46, office: .46 };
+export const TUNE = VICT.tune = { pull: [1.95, 1.40, .95, .45, .24], strain: [7.5, 9.5, 11.5, 14.5, 19], tax: [-.30, -.18, -.06, .04, .38], stop: [2600, 1300], big: 2100, good: .50, fine: .82, dock: .46, office: .46 };
 export class VictGame extends Metro {
   ground0() { const n = this.n, t = this.L.t; let a = 0, b = 0; for (let i = 0; i < n; i++) { a += t[i * n] === WATER; b += t[i] === WATER; } this.flip = b > a; const R = this.riv = new Int16Array(n * n).fill(-1), q = []; for (let i = 0; i < n; i++) { const j = this.flip ? i : i * n; if (t[j] === WATER) { R[j] = 0; q.push(j); } } while (q.length) { const i = q.pop(); for (const [a, b] of N4) { const x = i % n + a, y = (i / n | 0) + b, j = y * n + x; if (this.inb(x, y) && t[j] === WATER && R[j] < 0) { R[j] = this.flip ? y : x; q.push(j); } } } this.pol = new Float32Array(n); const S = this.S; if (S.lastd) [this.dk1, this.of1] = S.lastd; for (const k in ROUTES) S.rp[k] ||= { p: 1, h: [] }; if (S.council) this.A = { ...this.A, leader: { ...this.A.leader, title: 'Chairman of the council' } }; }
   // how far along the river something stands, and how dirty the water is there
