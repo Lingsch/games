@@ -6,7 +6,7 @@ export const tone = (h, k) => { const n = parseInt(h.slice(1), 16), f = s => cla
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], norm = a => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 const ICO = {}; function ico(d) { if (ICO[d]) return ICO[d]; const g = new THREE.IcosahedronGeometry(1, d), p = g.attributes.position, f = []; for (let i = 0; i < p.count; i += 3) f.push([0, 1, 2].map(k => [p.getX(i + k), p.getY(i + k), p.getZ(i + k)])); return ICO[d] = f; }
 // leaves that turn yellow and red in autumn and are gone in winter. Whatever is green in a tree is a leaf
-export const LF = -.9, lf = c => { const n = parseInt(c.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; return g > r * 1.03 && g > b * 1.1 ? LF : 0; };
+export const LF = -2, lf = c => { const n = parseInt(c.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; return g > r * 1.03 && g > b * 1.1 ? LF : 0; };
 // how small a piece can be, in squares, before it is left out
 export const CUTS = [.045, .06, .08, .105, .14, .18];
 export class P {

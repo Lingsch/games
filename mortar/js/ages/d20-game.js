@@ -5,6 +5,8 @@ const WANT = ['beer', 'hooch', 'clothes', 'milk', 'meat', 'bread', 'candy', 'rad
 D20.creeds = CREEDS; D20.nets = { rail: 'rail', el: 'ele', ave: 'avn' };
 export const TUNE = D20.tune = { pull: [1.95, 1.40, .95, .45, .24], strain: [7.5, 9.5, 11.5, 14.5, 19], tax: [-.30, -.18, -.06, .04, .30], stop: [2800, 1400], big: 2300, good: .50, fine: .82, office: .46, cap: 15, heat: .066, firm: 15, hall: .062 };
 export class D20Game extends City {
+  // in games from before this was changed, a police raid has the name of a war party
+  constructor(A, S) { super(A, S); const q = this.S; if (q.raid && q.raid.i === undefined) { q.bust = q.raid; q.raid = null; } }
   setup2() {
     const S = this.S, n = this.n, t = this.L.t, z = n * n; S.stk ||= Object.fromEntries(Object.keys(FIRMS).map(k => [k, { p: 1, own: 1, h: [] }])); this.own = new Int8Array(z).fill(-1);
     // how near a square is to the open lake. The river does not count
@@ -30,12 +32,12 @@ export class D20Game extends City {
   setReal(id, v) { const b = this.byId.get(id); if (b) { b.real = v; this.dirty = true; } return ''; }
   setWet(i) { this.S.wet = i; this.count('wet'); this.dirty = true; return ''; }
   trouble() {
-    const S = this.S, st = this.st1('strife'); if (S.repeal) { S.heat = 0; S.raid = null; return; } if (S.raid) { if (S.t > S.raid.u) this.raidDo(0); return; } const o = this.wetOnes().filter(b => b.w && this.open1(b)).length, tr = this.S.b.filter(b => this.def(b).trucks && b.w).length, re = S.b.filter(b => b.real && b.w).length;
-    S.heat = clamp(S.heat + (S.wet === 2 ? -2 : (o * .17 + tr * .10 + re * .30) * WET[S.wet][2] * st * (1 + (this.mod.heat || 0)) - .42), 0, 100); if (S.wet === 1) { S.envl = o * 1.25 * this.yield1(); S.m += S.envl; } else S.envl = 0; if (S.heat >= 100 && S.t - S.raidT > 30) { S.raid = { u: S.t + 3 }; S.raidT = S.t; this.log(this.W.raid, 'bad'); this.count('raids'); this.on('dryraid', 1); }
+    const S = this.S, st = this.st1('strife'); if (S.repeal) { S.heat = 0; S.bust = null; return; } if (S.bust) { if (S.t > S.bust.u) this.raidDo(0); return; } const o = this.wetOnes().filter(b => b.w && this.open1(b)).length, tr = this.S.b.filter(b => this.def(b).trucks && b.w).length, re = S.b.filter(b => b.real && b.w).length;
+    S.heat = clamp(S.heat + (S.wet === 2 ? -2 : (o * .17 + tr * .10 + re * .30) * WET[S.wet][2] * st * (1 + (this.mod.heat || 0)) - .42), 0, 100); if (S.wet === 1) { S.envl = o * 1.25 * this.yield1(); S.m += S.envl; } else S.envl = 0; if (S.heat >= 100 && S.t - S.raidT > 30) { S.bust = { u: S.t + 3 }; S.raidT = S.t; this.log(this.W.raid, 'bad'); this.count('raids'); this.on('dryraid', 1); }
     const il = [0, .5, 1, 1.25, 1.5][this.sl.ill]; if (il && ((o && (S.g.hooch || 0) > 1 && this.R() < (.62 - S.good) * .045 * il) || (S.wet === 2 && S.pop > 200 && this.R() < .012 * il))) { const n = this.R.i(1, 1 + Math.min(3, S.pop / 500 | 0)); S.pop = Math.max(8, S.pop - n); this.dead(n); S.sick += n * 3; this.count('badw', n); this.log(this.W.bad(n), 'bad'); this.on('leave', n); }
   }
   raidDo(i) {
-    const S = this.S; if (!S.raid) return ''; const o = this.R.mix(this.wetOnes().filter(b => this.open1(b))), c = this.raidCost(); if (i === 1 && S.m < c) return 'Not enough dollars'; S.raid = null; const n = Math.max(1, Math.ceil(o.length * [.38, .12, .62][i])), l = o.slice(0, n); for (const b of l) { b.shutU = S.t + [22, 14, 30][i]; this.on('smash', b); } S.g.hooch = (S.g.hooch || 0) * [.5, .85, .3][i]; S.heat = [22, 46, 0][i];
+    const S = this.S; if (!S.bust) return ''; const o = this.R.mix(this.wetOnes().filter(b => this.open1(b))), c = this.raidCost(); if (i === 1 && S.m < c) return 'Not enough dollars'; S.bust = null; const n = Math.max(1, Math.ceil(o.length * [.38, .12, .62][i])), l = o.slice(0, n); for (const b of l) { b.shutU = S.t + [22, 14, 30][i]; this.on('smash', b); } S.g.hooch = (S.g.hooch || 0) * [.5, .85, .3][i]; S.heat = [22, 46, 0][i];
     const g = (k, v) => { S.gm[k] = clamp(S.gm[k] + v, 0, 100); }; if (i === 0) { g('reform', 6); g('ward', -5); } if (i === 1) { S.m -= c; g('reform', -9); g('ward', 7); } if (i === 2) { g('reform', 14); g('ward', -15); for (const q of S.gangs || []) q.p = Math.max(5, q.p - 12); } this.dirty = true; this.log(this.W.raidT[i](l.length || 1), i === 1 ? 'good' : 'bad'); this.on('raided', i); return '';
   }
   raidCost() { return Math.round((60 + this.S.pop * .22) * this.mk()); }
@@ -98,7 +100,9 @@ export class D20Game extends City {
   // ---- how a street is doing
   classOf(b) { const S = this.S, H = b.has || {}; let c = [.7, 2.3, 4.1, 5.1, 6][b.lv]; if (b.lv < 3) { if (!H.work) c -= b.lv < 2 ? 1 : .8; if (b.lv < 2) { c += (H.soup ? .3 : 0) + (H.learn ? .2 : 0) + (H.heal ? .15 : 0) + (H.power ? .25 : 0) + (S.laws.includes('relief') ? .3 : 0) + (S.laws.includes('eight') ? .2 : 0) - .8 * (this.crowdS || 0) - (b.rent ? .4 : 0) - 1.4 * (S.gap || 0) - (S.slumpT > S.t ? .7 : 0); c = Math.min(c, 4.4); } } return c; }
   servedMore(hs) { for (const b of hs) { const [x, y] = this.mid(b); b.has.soup = this.inR('soup', x, y); b.has.bath = this.inR('bath', x, y); b.has.gas = this.inR('gas', x, y); b.has.ride = !!(b.st || b.yd); } this.grid(); }
-  taxK(b) { return this.ownK(b) * (1 - this.skim(b)); }
+  taxK(b) { return this.ownK(b) * (1 - this.skim(b)); } brings(b) { const q = super.brings(b); return q <= 0 ? q : q * this.ownK(b) * (1 - this.skim(b)) + (b.k === 'speak' && this.mod.night ? 8.5 * this.mod.night * this.yield1() : 0); }
+  // what a truck really brings in at this time of the year
+  haul(r) { return RUNS[r].q * (this.season === 3 ? RUNS[r].cold : 1); }
   modsMore(m, add) {
     const S = this.S, G = this.gm0; this.modsCity(add); const hall = S.b.filter(b => this.def(b).band && b.done >= 1 && b.w), wh = hall.filter(b => (b.dr ?? 1) === 0).length, mx = hall.length - wh, cr = this.crowdS || 0; m.arrive += this.pull() * (S.slumpT > S.t ? .5 : 1); m.tax += this.T.tax[this.sl.money]; m.fire += .06; m.sick += Math.min(.3, (this.avgSmoke || 0) * .25) + .22 * cr; m.safe -= clamp((this.poor || 0) * .5 + (this.poor || 0) * (this.rich || 0) * 2, 0, .3) + (S.war ? .12 : 0); if (S.race) { m.mood += 2; m.arrive += .1; }
     const [, , , rw, ww] = WET[S.wet], [, , , la, lb] = LINE[S.line]; if (!S.repeal) { G.reform += rw; G.ward += ww; } G.loop += la + (S.slumpT > S.t ? -10 : 3) + (S.race ? 4 : 0) - 10 * (this.jamAvg || 0); G.yards += la * .5 - 14 * (this.poor || 0) + 3; G.belt += lb - 16 * cr - 5 * Math.min(2, wh) + 3 * Math.min(3, mx) + 4; G.reform += -10 * (this.poor || 0) - (S.war ? 8 : 0) - Math.min(8, (S.gangs || []).reduce((a, g) => a + g.p, 0) * .03); G.ward += Math.min(6, this.wetOnes().length * .5) + 2; if (S.loan > 0) G.loop += 1;
