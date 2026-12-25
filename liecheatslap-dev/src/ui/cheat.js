@@ -1,3 +1,5 @@
+import { rememberScore } from './recap-data.js';
+import { scoreTap } from './recap.js';
 // Turn-based table. All player decisions wait for input. Only the public
 // snapshot is drawn, so even a suspended hand keeps the hole card secret.
 import { h, num, mul, rich, tap, onSize, set, sfx, clamp, buzz, roll, pop } from './core.js';
@@ -38,6 +40,7 @@ export class CheatTable {
         h('div.betbox', h('div.nums', this.score, h('em','of'), this.goal), h('div.bar', this.fill)),
       this.classic ? h('button.ic', { tap: () => this.rules(), 'aria-label':'Blackjack rules' }, icon('book')) :
         h('div.purse', icon('ring'), this.money));
+    scoreTap(this);
     this.face = h('canvas.ctFace', { width: 200, height: 224 });
     this.dealerName = h('b');
     this.rule = h('span');
@@ -200,6 +203,11 @@ export class CheatTable {
     if (this.dead) return;
     this.t.drain();
     const prev = this.v, v = this.v = this.t.view();
+    if (v.last?.steps?.length) {
+      const faces = new Map(v.hand.map(c => [c.id, short(c)]));
+      if (v.sleeve) faces.set(v.sleeve.id, short(v.sleeve));
+      rememberScore(this.run, v.last, v.deal, faces);
+    }
     if (!v.canSwap || this.selected >= v.hand.length) this.selected = -1;
     this.danger = v.canSwap && v.heat + v.cost >= v.maxHeat;
     this.meters(v);

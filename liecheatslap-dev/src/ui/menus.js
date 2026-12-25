@@ -36,19 +36,83 @@ export const face = (id, w, game) => bigPortrait(id, w, {}, game);
 
 // --- title --------------------------------------------------------------------------------
 export class Title extends Screen {
-  constructor(app) { super(app, 'title', app.mode); this.build(); music('menu', { mode: app.mode }); }
+  constructor(app) {
+    super(app, 'title', app.mode);
+    this.offs.push(onSetting(k => { if (k === 'big') this.resized(); }));
+    this.build(); music('menu', { mode: app.mode });
+  }
   resized() { this.build(); this.layout(); }
-  // The games site shows a small save-sync label for a few seconds: keep it in the gap above the two games, off the lettering
-  layout() { const m = this.el.querySelector('.modes').getBoundingClientRect(), l = this.el.querySelector('.w4').getBoundingClientRect(), beside = l.right < m.left; document.body.style.setProperty('--hint', Math.round(beside ? 10 : Math.max((l.bottom + m.top) / 2 - 20, m.top - 52)) + 'px'); }
+  layout() {
+    const box = this.el.querySelector('.titlebox'), logo = box.querySelector('.logo');
+    // Let the lettering give up space before shrinking buttons or hiding words.
+    const room = box.clientHeight - box.querySelector('.below').getBoundingClientRect().height - 18;
+    const max = box.classList.contains('wide') ? room * .91 : room * .345;
+    logo.style.fontSize = Math.max(30, Math.min(max, parseFloat(logo.style.fontSize))) + 'px';
+    const m = box.querySelector('.modes').getBoundingClientRect(), l = logo.querySelector('.w4').getBoundingClientRect();
+    document.body.style.setProperty('--hint', Math.round(Math.max((l.bottom + m.top) / 2 - 20, m.top - 52)) + 'px');
+  }
   build() {
-    const { app } = this, m = app.mode, saved = app.savedRun(m), W = vw() * zoom, H = innerHeight, wide = W > H * 1.05, tight = wide ? H < 460 : H < (saved ? 740 : 660); this.el.dataset.game = m;
-    const {pins,fresh} = honorState(app);
-    const swW = Math.min(wide ? 196 : 180,(vw() - 78) / 3), swH = Math.min(wide ? H * (tight ? .235 : .27) : H * (tight ? .15 : .18), 150); const half = (id, name, sub) => { const on = id === m, b = h('button.mode' + (on ? '.on' : ''), { 'aria-pressed': on, tap: () => { if (id !== app.mode) { app.setMode(id); sfx('switch'); this.build(); music('menu', { mode: id }); } } }); const c = modeArt(swW, swH, DPR, id); c.style.width = swW + 'px'; c.style.height = swH + 'px'; const sv = app.savedRun(id); b.append(c, h('b', name), h('small', sub)); if (pins[id]) b.append(awardPin(pins[id])); if (sv) b.append(h('i.sv', sv.split(',')[0])); return b; };
-    this.el.replaceChildren(hallCanvas(m), h('div.light'), h('div.titlebox' + (wide ? '.wide' : '') + (tight ? '.tight' : ''),
-      h('div.logo', { 'aria-label': 'Lie, Cheat and Slap' }, h('span.w1' + (m === 'lie' ? '.lit' : ''), 'Lie,'), h('span.w2' + (m === 'cheat' ? '.lit' : ''), 'Cheat'), h('span.w3', 'and'), h('span.w4' + (m === 'slap' ? '.lit' : ''), 'Slap')),
-      h('div.below', h('div.modes', { role: 'group', 'aria-label': 'Choose a game' }, half('lie', 'Lie', 'Bullshit'), half('cheat', 'Cheat', 'Crooked 21'), half('slap', 'Slap', 'Egyptian Ratscrew')),
-        h('div.plays', saved ? btn(['Continue', h('small', saved)], () => app.resume(), 'gold wide two') : null, btn(saved ? 'New run' : 'Play', () => app.show(new Setup(app)), (saved ? 'a' : 'gold') + ' wide'), h('div.pairs', ...[['Classic', 'Plain cards', () => app.classic()], ['Trials', 'Hard starts', () => app.show(new Trials(app))], ['Custom', 'Your own rules', () => app.show(new Custom(app))]].map(([n, t, f]) => btn(tight ? n : [n, h('small', t)], f, 'quiet' + (tight ? '' : ' two'))))),
-        h('nav.icons', ...[['book', 'Collection', () => app.show(new Collection(app))], ['help', 'Guide', () => openGuide(app.mode)], ['board', 'Tables', () => app.show(new Looks(app))], ['gear', 'Settings', () => settings(app)], ['flask', 'Test', () => app.testTable()]].map(([i, n, f]) => h('button.nav', { tap: () => { sfx('click'); f(); } }, icon(i), h('span', n, n==='Collection' && fresh[m] ? h('i.pin-dot',{'aria-label':'New achievement'}) : null)))))));
+    const {app} = this, m = app.mode, {pins,fresh} = honorState(app);
+    const saves = Object.fromEntries(Object.keys(GNAME).map(id => [id, app.savedRun(id)])), saved = saves[m];
+    const inset = safe(), W = vw(), H = (innerHeight - inset.t - inset.b) / zoom;
+    const wide = W >= 440 && W > H * 1.05, low = wide && H < 480, tight = H < 615;
+    const width = Math.floor(Math.min(W - (W < 365 ? 24 : 32), wide ? 668 : 506));
+    const gap = width < 360 ? 9 : 13, artW = Math.floor((width - 2 * gap) / 3) - 4;
+    const artH = Math.floor(low ? clamp(Math.min(H * .219, H - 204), 42, 100) : clamp(Math.min(H * .164, artW * 1.1), 68, 160));
+    const size = zoom * (wide ? Math.min(.108 * W, .195 * H) : Math.min(.252 * W, .134 * H));
+    const hook = {
+      lie: 'Bluff for points. Catch a lie.',
+      cheat: 'Beat the dealer with a card up your sleeve.',
+      slap: 'Spot a match. Slap the pile first.',
+    };
+    this.el.dataset.game = m;
+    const mode = (id, name, sub) => {
+      const on = id === m, sv = saves[id];
+      const card = h('button.mode' + (on ? '.on' : ''), {
+        'aria-pressed':String(on), 'data-mode':id,
+        tap: e => {
+          if (id === app.mode) return;
+          app.setMode(id); sfx('switch'); this.build(); this.layout(); music('menu', { mode:id });
+          if (e.type === 'keydown') this.el.querySelector('.mode.on').focus({preventScroll:true});
+        },
+      });
+      const art = modeArt(artW, artH, DPR * zoom, id);
+      art.className = 'mode-art';
+      art.style.height = artH + 'px';
+      art.setAttribute('aria-hidden', 'true');
+      card.append(art, h('span.mode-caption', h('b', on ? icon('check') : null, name), h('small', sub)));
+      if (pins[id]) card.append(awardPin(pins[id]));
+      if (sv) card.append(h('i.sv', { 'aria-label':sv }, sv === 'Check saved run' ? '!' : sv.split(',')[0]));
+      return card;
+    };
+    const actions = [
+      ['Classic', 'Plain cards', () => app.classic()],
+      ['Trials', 'Challenges', () => app.show(new Trials(app))],
+      ['Custom', 'Your rules', () => app.show(new Custom(app))],
+    ];
+    const nav = [
+      ['book', 'Collection', () => app.show(new Collection(app))],
+      ['help', 'Guide', () => openGuide(app.mode)],
+      ['board', 'Tables', () => app.show(new Looks(app))],
+      ['gear', 'Settings', () => settings(app)],
+      ...(__DEV__ ? [['flask', 'Test', () => app.testTable()]] : []),
+    ];
+    const cls = (wide ? '.wide' : '') + (tight ? '.tight' : '') + (low ? '.low' : '')
+      + (width < 345 ? '.slim' : '') + (low && width < 525 ? '.compact' : '');
+    this.el.replaceChildren(hallCanvas(m), h('div.light'), h('div.titlebox' + cls,
+      h('div.logo', { 'aria-label':'Lie, Cheat and Slap', role:'heading', 'aria-level':'1', style:{fontSize:size+'px'} },
+        h('span.w1' + (m === 'lie' ? '.lit' : ''), 'Lie,'), h('span.w2' + (m === 'cheat' ? '.lit' : ''), 'Cheat'),
+        h('span.w3', 'and'), h('span.w4' + (m === 'slap' ? '.lit' : ''), 'Slap')),
+      h('div.below', {style:{width:width+'px', '--mode-gap':gap+'px'}},
+        h('div.modes', {role:'group','aria-label':'Choose a game'},
+          mode('lie','Lie','Bullshit'), mode('cheat','Cheat','Crooked 21'), mode('slap','Slap','Egyptian Ratscrew')),
+        low && H < 300 ? null : h('p.mode-hook', {'aria-live':'polite'}, hook[m]),
+        h('div.plays' + (saved ? '.has-run' : ''),
+          saved ? btn(['Continue', h('small', saved)], () => app.resume(), 'gold wide two') : null,
+          btn(saved ? 'New run' : 'Play', () => app.show(new Setup(app)), (saved ? 'a' : 'gold') + ' wide'),
+          h('div.pairs', actions.map(([n,t,f]) => btn(tight ? n : [n,h('small',t)], f, tight ? 'quiet' : 'quiet two')))),
+        h('nav.icons', nav.map(([i,n,f]) => h('button.nav', { tap: () => { sfx('click'); f(); } },
+          icon(i), h('span', n, n==='Collection' && fresh[m] ? h('i.pin-dot',{'aria-label':'New achievement'}) : null)))))));
   }
 }
 
@@ -152,8 +216,23 @@ export class Shelf {
     const free = run.jokerSpace ? run.jokerSpace() : 0; for (let k = 0; k < Math.min(free, 8); k++) J.append(h('i.slot', { style: { width: jw + 'px', height: jw * 1.4 + 'px' } })); const I = h('div.si'); s.items.forEach((it, i) => { const el = h('div.it', { style: { width: iw + 'px', height: iw * 1.4 + 'px' } }, goodPicture(G, it, iw)); tap(el, () => this.item(i)); I.append(el); }); const ir = run.itemSpace ? run.itemSpace() : 0; for (let k = 0; k < Math.min(ir, 4); k++) I.append(h('i.slot', { style: { width: iw + 'px', height: iw * 1.4 + 'px' } }));
     this.el.replaceChildren(h('div.lab', h('span', `Jokers ${s.jokers.length} of ${run.jokerRoom()}`), h('span', `Items ${s.items.length} of ${run.itemRoom()}`)), h('div.rowz', J, I));
   }
-  joker(i) { const { run } = this; const acts = []; const n = run.s.jokers.length; if (i > 0) acts.push({ label: 'Move left', cls: 'quiet', fn: () => { run.move(i, i - 1); this.changed(); } }); if (i < n - 1) acts.push({ label: 'Move right', cls: 'quiet', fn: () => { run.move(i, i + 1); this.changed(); } }); acts.push({ label: `Sell for ${run.worth('joker', i)}`, cls: 'red', fn: () => { const r = run.sell('joker', i); sfx(r.ok ? 'sell' : 'no'); this.changed(r.did); } }); detail({ game: run.game, run, kind: 'joker', i, actions: acts }); }
-  item(i) { const { run } = this, it = run.s.items[i], def = { god: run.game.gods, spell: run.game.spells, curse: run.game.curses }[it.kind][it.id]; const acts = [{ label: `Sell for ${run.worth('item', i)}`, cls: 'red', fn: () => { const r = run.sell('item', i); sfx(r.ok ? 'sell' : 'no'); this.changed(r.did); } }]; detail({ game: run.game, run, kind: it.kind, id: it.id, actions: acts, use: def.table ? null : async () => { let t = []; if (def.targets) { t = await pickCards(run, def, tt => run.canUse(i, tt)); if (!t) return; } const r = run.useItem(i, t); if (r.ok) { sfx('power'); showDid(run, r.did); } else { sfx('no'); toast(cant(it.id, r.why)); } this.changed(r.did); } }); }
+  saleAction(kind, i) {
+    const { run } = this, price = run.worth(kind, i);
+    const slot = () => (kind === 'joker' ? run.s.jokers : run.s.items)[i];
+    const owned = slot(), name = run.name(kind === 'joker' ? 'joker' : owned.kind, owned.id);
+    return { label: `Sell for ${price}`, cls: 'red', fn: async () => {
+      if (set.confirmSales !== false) {
+        const payout = price ? `You’ll get {${price} gold}.` : 'You won’t get any gold.';
+        if (!await ask(`Sell ${name}?`, payout + ' You can’t undo a sale.', 'Sell', 'Keep')) return;
+      }
+      if (this.app.run !== run || slot() !== owned || run.worth(kind, i) !== price) return;
+      const r = run.sell(kind, i);
+      sfx(r.ok ? 'sell' : 'no');
+      if (r.ok) this.changed(r.did);
+    } };
+  }
+  joker(i) { const { run } = this; const acts = []; const n = run.s.jokers.length; if (i > 0) acts.push({ label: 'Move left', cls: 'quiet', fn: () => { run.move(i, i - 1); this.changed(); } }); if (i < n - 1) acts.push({ label: 'Move right', cls: 'quiet', fn: () => { run.move(i, i + 1); this.changed(); } }); acts.push(this.saleAction('joker', i)); detail({ game: run.game, run, kind: 'joker', i, actions: acts }); }
+  item(i) { const { run } = this, it = run.s.items[i], def = { god: run.game.gods, spell: run.game.spells, curse: run.game.curses }[it.kind][it.id]; const acts = [this.saleAction('item', i)]; detail({ game: run.game, run, kind: it.kind, id: it.id, actions: acts, use: def.table ? null : async () => { let t = []; if (def.targets) { t = await pickCards(run, def, tt => run.canUse(i, tt)); if (!t) return; } const r = run.useItem(i, t); if (r.ok) { sfx('power'); showDid(run, r.did); } else { sfx('no'); toast(cant(it.id, r.why)); } this.changed(r.did); } }); }
   changed(did) { this.app.saveRun(true); (this.o.onChange || (() => this.app.screen.build?.()))(did); }
   drag(el, i, J) { let sx, x0, on = false, moved = false; el.style.touchAction = 'pan-y'; el.classList.add('tap'); el.addEventListener('pointerdown', e => { if (e.button) return; on = true; moved = false; sx = e.clientX; el.setPointerCapture(e.pointerId); }); el.addEventListener('pointermove', e => { if (!on) return; const d = e.clientX - sx; if (Math.abs(d) > 9) moved = true; if (moved) { el.style.transform = `translate(${d / zoom}px,-8px) rotate(${clamp(d / 14, -7, 7)}deg)`; el.style.zIndex = 5; } }); const end = e => { if (!on) return; on = false; el.style.transform = ''; el.style.zIndex = ''; if (!moved) { sfx('click'); this.joker(i); return; } const w = (this.jw + 6) * zoom, to = clamp(i + Math.round((e.clientX - sx) / w), 0, this.run.s.jokers.length - 1); if (to !== i) { this.run.move(i, to); sfx('deal'); this.changed(); } }; el.addEventListener('pointerup', end); el.addEventListener('pointercancel', () => { on = false; el.style.transform = ''; }); }
 }
@@ -211,8 +290,8 @@ export function showDeck(run) {
 export function pickCards(run, def, ok) { const max = Math.min(def.targets.max, run.s.cards.length), min = def.targets.min, sel = []; return overlay('deckview', close => { const go = btn(def.inscribe ? 'Pick a card' : 'Use', () => close(sel.map(c => c.id)), 'gold off'); const note = h('p', rich(def.text)); const upd = () => { go.classList.toggle('off', sel.length < min || (ok && !yes(ok(sel.map(c => c.id))))); go.textContent = def.inscribe ? (sel.length ? 'Apply ' + def.name : 'Pick a card') : sel.length ? `Use on ${sel.length}` : 'Use'; }; const yes = r => r === true || r?.ok; return h('div.sheet.big' + (def.inscribe ? '.inscribe' : ''), h('h2', def.name), note, h('p.sub', def.inscribe ? 'Choose one unmarked card.' : def.id === 's_becoming' ? 'Pick the card to change first, then the card to copy.' : min === max ? `Pick ${max}.` : `Pick up to ${max}.`), deckGrid(run, sel, (c, el) => { if (def.inscribe && c.mark) { sfx('no'); toast('That card already has a mark.'); return; } const i = sel.indexOf(c); if (i >= 0) { sel.splice(i, 1); el.classList.remove('sel'); } else { if (sel.length >= max) { const old = sel.shift(); el.closest('.dgrid').querySelector(`[data-id="${old.id}"]`)?.classList.remove('sel'); } sel.push(c); el.classList.add('sel'); } sfx('tick'); upd(); }, deckW()), h('div.acts.stick', go, btn('Cancel', () => close(null), 'quiet'))); }, { stay: false }).then(r => r || null); }
 
 const EX = { pyramid: '2S 7H 5D', double: '7S 7H', ten: '6D 4C', sandwich: '7S 2H 7D', topbottom: '9C … 9H', marriage: 'KH QS', sixnine: '6S 9D', run: '4S 5H 6D 7C', triple: '8S 8H 8D', four: '5S 5H 5D 5C', flush: '3H 9H KH', mirror: '4S 7H 7C 4D', fifteen: '8S 7H', twentyone: '9S 7H 5D', joker: '*', climb: '5S 6H', fall: '9C 8H', magic: '9S 4H', challenge: 'KS' };
-export function exampleCards(str, w = 34) { return h('span.exs', str.split(' ').map(t => t === '…' ? h('i', '…') : h('span', { style: { width: w + 'px' } }, t === '*' ? picture('face', { game: app.mode, rank: 0 }, w) : t.endsWith('b') && t[0] === '*' ? picture('back', { id: 'lotus' }, w) : picture('face', { rank: { A: 1, J: 11, Q: 12, K: 13 }[t.slice(0, -1)] || +t.slice(0, -1), suit: t.slice(-1) }, w)))); }
-export function comboRow(G, id, st, known) { const c = G.combos[id], lv = st?.level || 1, up = c.up || [10, 1], ch = c.chips + up[0] * (lv - 1), mu = c.mult + up[1] * (lv - 1); return h('button.combo' + (known ? '' : '.unk'), { tap: () => openGuide(G.id, id) }, h('div.cname', h('b', c.name, icon('help')), h('p', c.text)), EX[id] && G.id === 'slap' ? exampleCards(EX[id], 30) : null, h('div.cval', h('small', `Level ${lv}`), h('span.vc', num(ch)), h('i', '×'), h('span.vm', mul(mu)))); }
+export function exampleCards(str, w = 34, game = 'slap') { return h('span.exs', str.split(' ').map(t => t === '…' ? h('i', '…') : h('span', { style: { width: w + 'px' } }, t === '*' ? picture('face', { game, rank: 0 }, w) : t.endsWith('b') && t[0] === '*' ? picture('back', { id: 'lotus' }, w) : picture('face', { rank: { A: 1, J: 11, Q: 12, K: 13 }[t.slice(0, -1)] || +t.slice(0, -1), suit: t.slice(-1) }, w)))); }
+export function comboRow(G, id, st, known) { const c = G.combos[id], lv = st?.level || 1, up = c.up || [10, 1], ch = c.chips + up[0] * (lv - 1), mu = c.mult + up[1] * (lv - 1); return h('button.combo' + (known ? '' : '.unk'), { tap: () => openGuide(G.id, id) }, h('div.cname', h('b', c.name, icon('help')), h('p', c.text)), EX[id] && G.id === 'slap' ? exampleCards(EX[id], 30, G.id) : null, h('div.cval', h('small', `Level ${lv}`), h('span.vc', num(ch)), h('i', '×'), h('span.vm', mul(mu)))); }
 export function showCombos(run) { const G = run.game, s = run.s, known = new Set(G.id === 'lie' ? Object.keys(G.combos) : s.known || G.startCombos || Object.keys(G.combos)); const ids = Object.keys(G.combos).filter(i => known.has(i) || i === 'challenge' || !G.combos[i].hidden); const K = ids.filter(i => known.has(i) || i === 'challenge'), U = ids.filter(i => !K.includes(i) && !['climb', 'fall', 'magic', 'joker'].includes(i)); return overlay('combos', close => h('div.sheet.big', h('h2', G.id !== 'slap' ? 'Moves' : 'Combos'), h('p.sub', 'Tap a name for the rule and an example. These are your current chips and mult. Use ' + (G.id==='cheat' ? 'Wanted Posters' : G.id === 'lie' ? 'Tractor Cards' : 'god cards') + ' to level up faster.'), ...K.map(i => comboRow(G, i, s.combos[i], true)), U.length ? h('h3', 'Not learned yet. The market sells them') : null, ...U.map(i => comboRow(G, i, null, false)), h('div.acts', btn('Close', () => close(), 'quiet')))); }
 
 // --- collection ---------------------------------------------------------------------------------
@@ -315,7 +394,7 @@ function resetOptions(app) {
 
 export function settings(app, o = {}) {
   const slide = (k, name, min, max, step, fmt) => { const v = h('b', fmt(set[k])), i = h('input', { type: 'range', min: String(min), max: String(max), step: String(step), 'aria-label': name, on: { input: e => { save(k, +e.target.value); v.textContent = fmt(set[k]); }, change: () => sfx('coin') } }); i.value = set[k]; return h('label.srow', h('span', name), i, v); };
-  const flip = (k, name, sub) => { const b = h('button.check' + (set[k] ? '.on' : ''), { role: 'switch', 'aria-checked': !!set[k], tap: () => { save(k, !set[k]); b.classList.toggle('on', set[k]); b.setAttribute('aria-checked', !!set[k]); sfx('click'); } }, h('i', icon('check')), h('span', name, sub ? h('small', sub) : null)); return b; };
+  const flip = (k, name, sub) => { const b = h('button.check' + (set[k] ? '.on' : ''), { role: 'switch', 'aria-checked': String(!!set[k]), tap: () => { save(k, !set[k]); b.classList.toggle('on', set[k]); b.setAttribute('aria-checked', !!set[k]); sfx('click'); } }, h('i', icon('check')), h('span', name, sub ? h('small', sub) : null)); return b; };
   const choice = (k, name, opts) => { const box = h('div.seg'); const draw = () => box.replaceChildren(...opts.map(([v, n]) => h('button' + (set[k] === v ? '.on' : ''), { tap: () => { save(k, v); sfx('click'); draw(); } }, n))); draw(); return h('div.srow.col', h('span', name), box); };
   return overlay('settings', close => h('div.sheet', h('h2', 'Settings'), h('p.offlineinfo', { role: 'status' }, offlineStatus()),
     o.inRun ? null : btn([icon('reroll'),'Reset from beginning'], () => resetOptions(app), 'quiet small wide resetgo'),
@@ -323,6 +402,7 @@ export function settings(app, o = {}) {
       ? h('p.sub', 'In Safari, tap Share, Add to Home Screen, then Add. Leave Open as Web App on if shown. Launch the icon once online and check for Ready offline here.') : null, slide('sound', 'Sound', 0, 1, .05, v => Math.round(v * 100) + '%'), slide('music', 'Music', 0, 1, .05, v => Math.round(v * 100) + '%'),
     h('div.playpace', slide('playSpeed', 'Rival card speed', .5, 3, .25, v => v + '×'),
       h('p.sub', 'Changes the wait before rivals play. Slap timing and bluff calls stay the same.')),
+    flip('confirmSales', 'Confirm sales', 'Ask before selling a joker or item.'),
     choice('speed', 'Counting speed', [[1, 'Normal'], [2, 'Fast'], [4, 'Instant']]), choice('call', 'What you shout', [['Bullshit', 'Bullshit'], ['Cheat', 'Cheat'], ['Liar', 'Liar']]), choice('cast', 'Rivals', [['named', 'Named regulars'], ['bosses', 'Only gatekeepers'], ['none', 'Strangers']]), app.mode === 'slap' ? flip('hints', 'Show combos I missed', 'On Feather and Reed') : null, flip('tips', 'Tips for new players'), flip('four', 'Four-color suits'), flip('big', 'Bigger text'), flip('shake', 'Screen shake'), canBuzz ? flip('buzz', 'Vibration') : null, flip('calm', 'Less motion'), flip('lefty', 'Left-handed layout'), h('div.acts', btn('Done', () => close(), 'gold')), h('p.sub', 'Version ' + (typeof VERSION === 'string' ? VERSION : 'dev'))));
 }
 

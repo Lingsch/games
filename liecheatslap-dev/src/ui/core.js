@@ -27,6 +27,12 @@ export function tap(el, fn) {
   el.addEventListener('pointermove', e => { if (on && Math.hypot(e.clientX - x, e.clientY - y) > 14) off(); });
   el.addEventListener('pointerup', e => { if (!on || e.pointerId !== id) return; off(); if (el.disabled || el.classList.contains('off')) { sfx('no'); return; } fn(e); if (el.closest('.table')) el.blur(); });
   el.addEventListener('pointercancel', off); el.addEventListener('pointerleave', off);
+  // VoiceOver and similar tools can activate a button with just a click.
+  // A pointer-generated click has already been handled on pointerup.
+  el.addEventListener('click', e => {
+    if (e.detail !== 0 || el.disabled || el.classList.contains('off') || e.defaultPrevented) return;
+    if (e.target.closest('.tap') === el) fn(e);
+  });
   el.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); e.stopPropagation(); if (!el.disabled && !el.classList.contains('off')) fn(e); } });
   return el;
 }
@@ -42,9 +48,9 @@ export const num = n => { n = Math.floor(n); if (Math.abs(n) < 1e6) return n.toL
 export const mul = n => n >= 1e6 ? num(n) : n >= 100 ? Math.round(n).toLocaleString('en-US') : String(Math.round(n * 100) / 100);
 
 // --- saved things. Every read and write is allowed to fail (private windows, full storage)
-const KEY = 'lcs.';
-export const store = { get(k, d) { try { const v = localStorage.getItem(KEY + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { v === undefined ? localStorage.removeItem(KEY + k) : localStorage.setItem(KEY + k, JSON.stringify(v)); return true; } catch { return false; } } };
-export const set = Object.assign({ sound: .8, music: .55, speed: 1, playSpeed: 1, hints: true, four: false, shake: true, calm: false, big: false, call: 'Bullshit', lefty: false, cast: 'named', tips: true, buzz: true }, store.get('settings', {}));
+import { createStore } from './save-storage.js';
+export const store = createStore(() => localStorage);
+export const set = Object.assign({ sound: .8, music: .55, speed: 1, playSpeed: 1, hints: true, four: false, shake: true, calm: false, big: false, call: 'Bullshit', confirmSales: true, lefty: false, cast: 'named', tips: true, buzz: true }, store.get('settings', {}));
 export function save(k, v) { set[k] = v; store.set('settings', set); applySettings(); for (const f of listeners) f(k, v); }
 const listeners = new Set(); export const onSetting = f => { listeners.add(f); return () => listeners.delete(f); };
 // Menus grow on big screens. The table does its own scaling

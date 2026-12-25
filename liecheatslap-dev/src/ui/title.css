@@ -1,0 +1,106 @@
+/* The title keeps the painted hall and three illustrations in view, with
+   captions on their own strips so they never cover a face or a hand. */
+.title.screen .titlebox {
+  inset:var(--st) var(--sr) var(--sb) var(--sl);padding:0;
+  justify-content:flex-start;gap:12px;z-index:2;
+}
+.title.screen::before {
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(#180e1540,transparent 29%,#120a0610 42%,#120b09a8 83%,#130b09dc);
+}
+.title .titlebox .logo {
+  flex:1 0 auto;align-content:center;padding:.08em 0 .1em;
+  color:#f7e6bd;filter:drop-shadow(0 .05em 0 #120c09c4) drop-shadow(0 .08em .13em #13080855);
+}
+.title .titlebox .logo .lit {color:#ffcb53}
+.title .titlebox .below {flex:none;gap:13px;padding-bottom:12px}
+.title .titlebox .modes {width:100%;gap:var(--mode-gap)}
+.title .titlebox .mode {
+  position:relative;flex:1 1 0;display:flex;flex-direction:column;min-width:0;
+  border:2px solid #25150e;border-radius:12px;background:#2e2018;
+  filter:none;box-shadow:0 0 0 1px #cdac70,0 4px 0 1px #1c0d09,0 8px 14px #170c0866;
+  transition:transform .15s,box-shadow .15s;
+}
+.title .titlebox .mode::before {inset:0;z-index:1;background:none;border-radius:10px;box-shadow:inset 0 0 0 1px #ffecb64a;pointer-events:none}
+.title .titlebox .mode.on {transform:translateY(-4px);box-shadow:0 0 0 3px #ffd874,0 6px 0 2px #6a3b1a,0 12px 20px #1d100999}
+.title .mode-art {width:100%;flex:none}
+.title .mode-caption {
+  display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;
+  color:#fff0ce;background:linear-gradient(#402b21,#281a15);width:100%;padding:5px 2px 7px;
+  border-top:1px solid #c09957;gap:3px;text-shadow:0 1px 1px #170c0a;
+}
+.title .mode.on .mode-caption {background:linear-gradient(#ffe499,#e9ab49);color:#301a0f;text-shadow:none}
+.title .titlebox .mode .mode-caption b {
+  display:flex;align-items:center;gap:4px;position:static;font:900 1.6rem/1 Lintel;
+  -webkit-text-stroke:0;
+}
+.title .mode-caption b .icon {width:.79em;height:.79em;stroke-width:3.2}
+.title .titlebox .mode .mode-caption small {
+  position:static;font:600 clamp(11px,2.9vw,14px)/1.1 var(--body);
+  letter-spacing:-.02em;text-shadow:inherit;white-space:normal;
+}
+.title .titlebox .mode .sv {
+  display:block;position:absolute;right:3px;top:3px;font:900 12px/1 Lintel;
+  padding:3px 5px 4px;color:#fff0c0;background:#21130de6;border:1px solid #edc78599;min-width:20px;
+}
+.title .titlebox .mode .honor-pin {max-width:32%;top:2px;left:2px}
+.title .mode-hook {
+  width:100%;text-align:center;font:600 1rem/1.28 var(--body);color:#fff2d9;
+  text-shadow:0 1px 3px #0f0807,0 1px 6px #150c0b;letter-spacing:-.01em;text-wrap:balance;
+}
+.title .titlebox .plays {display:grid;width:100%;grid-template-columns:1fr;gap:12px}
+.title .titlebox .plays.has-run {grid-template-columns:1.55fr 1fr}
+.title .titlebox .plays .pairs {grid-column:1/-1;gap:9px}
+.title .titlebox .plays .btn {
+  border-radius:11px;padding:7px 4px;min-height:50px;box-shadow:inset 0 0 0 1.5px #f9dae082,0 3px 0 #120b06;
+}
+.title .titlebox .plays .gold {
+  color:#2f180b;background:linear-gradient(#ffdf84,#ecaa42);
+  box-shadow:inset 0 0 0 2px #fff2b8,0 3px 0 #703d19,0 5px 0 #140b07;
+  font-size:1.55rem;
+}
+.title .plays .gold:before,.title .plays .gold:after {
+  position:absolute;content:'';width:7px;height:7px;border:1px solid #804512;transform:rotate(45deg);
+}
+.title .plays .gold:before {left:13px}
+.title .plays .gold:after {right:13px}
+.title .plays.has-run .gold:before,.title .plays.has-run .gold:after {display:none}
+.title .titlebox .pairs .btn {background:linear-gradient(#55402e,#382519);color:#ffebc6;font-size:1.12rem}
+.title .titlebox .pairs .btn small {font-size:.82rem;color:#fff6dc}
+.title .titlebox .plays .btn.down {transform:translateY(3px);box-shadow:inset 0 0 0 2px #ffe3a2a8}
+.title .titlebox .icons {gap:1px;padding-top:4px;border-top:1px solid #eed19652}
+.title .titlebox .nav {flex:1 1 0;min-width:0;min-height:44px;font-size:.88rem;color:#fff1d2;justify-content:center}
+.title .titlebox .nav .icon {color:#ffda8d}
+.title .titlebox .mode:focus-visible,.title .nav:focus-visible {outline:3px solid #fff;outline-offset:4px}
+.title .titlebox .nav.down {background:#ffedc738}
+.title .titlebox.tight .below {gap:9px;padding-bottom:6px}
+.title .titlebox.tight .plays {gap:9px}
+.title .titlebox.tight .plays .btn {min-height:44px;font-size:1.1rem;padding:5px 3px}
+.title .titlebox.tight .plays .btn.gold {font-size:1.28rem}
+.title .titlebox.tight .mode .mode-caption b {font-size:1.36rem}
+.title .titlebox.tight .mode-caption {padding-block:4px 6px}
+.title .titlebox.slim .mode .mode-caption small {font-size:11px}
+.title .titlebox.slim .nav {font-size:12px}
+.title .titlebox.slim .mode-hook {font-size:.92rem}
+.big .title .titlebox:not(.low) .mode .mode-caption small {font-size:.77rem}
+.big .title .titlebox.slim .mode .mode-caption b {font-size:1.18rem}
+.title .titlebox.low .below {gap:7px;padding-bottom:4px}
+.title .titlebox.low .plays {display:flex;flex-wrap:nowrap;gap:7px}
+.title .titlebox.low .plays>.btn {flex:1.35}
+.title .titlebox.low .plays.has-run>.btn:not(.gold) {flex:1}
+.title .titlebox.low .pairs {flex:3;gap:7px}
+.title .titlebox.low .plays.has-run>.gold small {font-size:11.5px}
+.title .titlebox.low .icons {padding-top:1px}
+.title .titlebox.low .icons .nav {flex-direction:row;gap:6px;font-size:14px}
+.title .titlebox.low .mode .mode-caption {flex-direction:row;gap:6px;padding-block:6px}
+.title .titlebox.low .mode .mode-caption small {font-size:12px}
+.title .titlebox.low .mode .mode-caption b {font-size:18px}
+.title .titlebox.compact .plays .btn {font-size:15px}
+.title .titlebox.compact .plays .btn.gold {font-size:18px}
+.title .titlebox.compact .icons .nav {gap:3px;font-size:13px}
+@media (hover:hover) {
+  .title .titlebox .nav:hover {background:#fff0cc1a}
+  .title .titlebox .mode:not(.on):hover {transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:reduce){.title .titlebox .mode{transition:none}}
+.calm .title .titlebox .mode {transition:none}

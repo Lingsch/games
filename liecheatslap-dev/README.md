@@ -1,6 +1,20 @@
 # Lie, Cheat and Slap handoff
 
-25 December 2026, version 2.3.1.
+25 December 2026, version 2.4.0.
+
+## Playtest polish
+
+All three title cards stay bright. The gold check identifies the selected game. Tapping the score pauses the table and opens the last three scoring plays from this session. This history is local to the open run and never enters game saves. It shows the scoring steps in order, including the individual joker effects. The results screen shows any finish multiplier separately because it applies to the entire table.
+
+After an ordinary loss, Play again keeps the game, deck, difficulty and shared deck setting and draws a new seed. Restart from gate 1 in Pause still repeats the original seed. Classic, trials and custom tables retain their own replay options.
+
+An unreadable save stays in place until the player explicitly replaces it. Leaving after a failed save offers a retry. The market confirms sales by default and guards unused service picks. Settings can disable the sale prompt. This build also fixes a results crash when jokers were still equipped and a missing game reference while drawing the Slap joker example.
+
+### Verifying this build
+
+Run `npm test` for the engine, progress, storage and scoring tests. Use `node tools/build.mjs --qa` and then `node tools/check-polish.mjs` with Playwright installed. Set `CHROME` to a custom browser path if needed. The browser checks cover a one-card burn and an eleven-card burn on the last slap, the joker row on the results screen, replay and the last three Crooked 21 deals.
+
+The QA build goes to `dist/qa/index.html`. The normal offline and site builds exclude the test menu, window.game and the table shortcut. The build rejects combining site output with developer options. Use `node tools/build.mjs` for the offline file and `node tools/build.mjs --site` for the website. Verify long sessions, screen locking, audio interruptions and offline relaunch on an actual iPhone as a separate pass.
 
 ## Card inspection
 
@@ -268,7 +282,7 @@ The engine in `src/core` knows nothing about the screen. Every frame the screen 
 
 In any text, words inside curly braces are highlighted on screen, as in `{+4 mult}`.
 
-## Testing and publishing
+## Historical testing and publishing notes
 
 Build with `node tools/build.mjs --dev` before any browser check. `tools/TESTING.md` explains the tools in more detail. Rod wants test runs handed to a Sonnet helper while the main chat keeps working.
 

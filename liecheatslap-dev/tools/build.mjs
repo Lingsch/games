@@ -3,13 +3,16 @@
 import * as esbuild from 'esbuild'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
 const root = path.resolve(import.meta.dirname, '..'), read = f => fs.readFileSync(path.join(root, f)), site = process.argv.includes('--site');
 const font = f => read('tools/font/' + f).toString('base64'); const version = JSON.parse(read('package.json')).version;
-const js = await esbuild.build({ entryPoints: [path.join(root, 'src/ui/main.js')], bundle: true, write: false, format: 'iife', minify: !process.argv.includes('--dev'), target: ['safari15', 'chrome100'], logLevel: 'error', define: { VERSION: JSON.stringify(version) } });
-const css = await esbuild.transform(['style','cheat','market','honors'].map(name => read('src/ui/'+name+'.css').toString()).join('\n'), { loader: 'css', minify: true, target: ['safari15'] });
+const qa = process.argv.includes('--qa'), dev = qa || process.argv.includes('--dev');
+if (site && dev) throw new Error('Developer tools are restricted to local builds.');
+const js = await esbuild.build({ entryPoints: [path.join(root, 'src/ui/main.js')], bundle: true, write: false, format: 'iife', minify: !process.argv.includes('--dev'), target: ['safari15', 'chrome100'], logLevel: 'error', define: { VERSION: JSON.stringify(version), __DEV__: String(dev) } });
+const css = await esbuild.transform(['style','cheat','market','honors','title','recap'].map(name => read('src/ui/'+name+'.css').toString()).join('\n'), { loader: 'css', minify: true, target: ['safari15'] });
 const faces = `@font-face{font-family:Lintel;src:url(data:font/woff2;base64,${font('Lintel.woff2')}) format("woff2")}@font-face{font-family:Lintel;font-weight:900;src:url(data:font/woff2;base64,${font('Lintel-Heavy.woff2')}) format("woff2")}`;
 const code = js.outputFiles[0].text.replace(/<\/script/g, '<\\/script'), put = (s, k, v) => s.replace(k, () => v);
 let html = read('src/index.html').toString(); html = put(html, '<!--HEAD-->', `<style>${faces}${css.code}</style>`); html = put(html, '<!--BODY-->', `<script>${code}</script>`);
 html = put(html, '<!--SITE-->\n', site ? '<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icon-180.png">\n<link rel="icon" type="image/png" href="icon-192.png">\n' : ''); html = put(html, '<!--SYNC-->\n', site ? '<script>window.SITE_BUILD=1</script><script src="../sync.js"></script>\n' : '');
-const out = path.join(root, site ? 'dist/site' : 'dist'); fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, 'index.html'), html); console.log(path.relative(root, out) + '/index.html', Math.round(html.length / 1024) + ' KB', 'v' + version);
+if (!dev && /window\.game\s*=|Test panel|\.has\(["']table["']\)/.test(code)) throw new Error('Developer controls in player build');
+const out = path.join(root, site ? 'dist/site' : qa ? 'dist/qa' : 'dist'); fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, 'index.html'), html); console.log(path.relative(root, out) + '/index.html', Math.round(html.length / 1024) + ' KB', 'v' + version);
 if (site) {
   const icon = (n, more = {}) => ({ src: `icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png', ...more });
   const man = JSON.stringify({ name: 'Lie, Cheat and Slap', short_name: 'Lie Cheat Slap', id: './', start_url: './', scope: './', display: 'fullscreen', orientation: 'any', background_color: '#14110e', theme_color: '#14110e', icons: [icon(192), icon(512, { purpose: 'any maskable' })] }, null, 1);

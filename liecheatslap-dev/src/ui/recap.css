@@ -1,0 +1,32 @@
+.recap .sheet{width:min(100%,450px);font-variant-numeric:tabular-nums}
+.scoretabs{display:flex;gap:4px;background:#cfbf9d;border-radius:9px;padding:3px;margin:6px 0 10px}
+.scoretabs:empty{display:none}
+.scoretabs button{flex:1;min-height:38px;border-radius:7px;font-size:.96em;font-weight:700}
+.scoretabs button[aria-pressed=true]{background:#3e3025;color:var(--cream)}
+.scoremeta{font-size:.92em;color:#574631;margin-bottom:8px;text-align:center}
+.playtotal,.finalTally{background:#2b231d;border:2px solid #6e5635;box-shadow:0 0 0 1px #e5c17a,inset 0 0 0 1px #be9960;color:var(--cream);border-radius:12px;padding:15px;text-align:center;overflow-wrap:anywhere}
+.playtotal h3{margin:0;color:var(--goldhi);font-size:1.23em}
+.playtotal strong,.ftscore strong{display:block;font:900 clamp(23px,7vw,34px)/1.13 Lintel,var(--body);margin:5px 0}
+.playtotal b:first-child{color:#85dcec}.playtotal b:last-child{color:#ffab91}
+.scorelegend,.scorecredit,.ftline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.scorelegend{font-size:.87em;color:#5d4f39;padding:14px 0 6px}
+.scorecredit{border-top:1px solid #beaa7e;padding:8px 0;overflow-wrap:anywhere}
+.scorecredit.from-joker{border-left:3px solid var(--golddk);padding-left:8px;background:#f9ebc780}
+.scorecredit>div{min-width:0}.scorecredit>b{max-width:49%;text-align:right;font-size:.95em}
+.scorecredit small{display:block;font-size:.89em;color:#5b4222;margin-top:2px}
+.scorecredit small b{font-weight:inherit}
+.recap p.sub{font-size:.86em}
+.end .endb>.finalTally{max-width:440px;margin-bottom:14px}
+.ftline b{color:var(--goldhi)}.ftline{font-weight:600;flex-wrap:wrap}
+.ftscore{display:flex;align-items:baseline;justify-content:center;gap:7px;flex-wrap:wrap}
+.ftscore small{font-size:1em}
+.fttrack{background:#0e0d0b;overflow:hidden;height:7px;margin-top:7px;border-radius:6px}
+.fttrack i{display:block;background:linear-gradient(to right,#bb8332,#f7dc8c);height:100%}
+.ftbonus{font-size:.94em;margin-top:9px;color:#f5d799}
+.recap .finalTally{margin-bottom:12px}
+.end .endb>.btn{display:block;margin:12px auto 16px}
+.end .endb>h1{padding:0 20px}
+.cash .acts{margin-top:10px}
+.cash .acts>.small{flex-basis:100%}
+.end footer.duo .btn{white-space:normal;line-height:1.02}
+@media(max-width:365px){.scoretabs button{font-size:.85em}.scorecredit{font-size:.94em}.end footer.duo .btn{font-size:15px}}

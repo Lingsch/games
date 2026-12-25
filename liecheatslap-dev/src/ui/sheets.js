@@ -27,7 +27,9 @@ export function overlay(cls, build, o = {}) {
       root.closing = true;
       removeEventListener('keydown', key, true);
       root.classList.add('out');
-      if (previous?.isConnected && previous.closest('.over:not(.out)')) previous.focus({ preventScroll: true });
+      const parents = document.querySelectorAll('.over:not(.out)'), active = parents[parents.length - 1];
+      if (previous?.isConnected && !previous.closest('.out') && (!active || active.contains(previous))) previous.focus?.({ preventScroll:true });
+      else if (active) (active.querySelector('button:not(:disabled)') || active).focus({ preventScroll:true });
       setTimeout(() => root.remove(), set.calm ? 0 : 150);
       done(v);
     };
@@ -37,6 +39,14 @@ export function overlay(cls, build, o = {}) {
       if (e.key === 'Escape') {
         e.stopImmediatePropagation();
         if (!o.stay) close();
+      } else if (e.key === 'Tab') {
+        const focusable = [...root.querySelectorAll('button,input,select,textarea,summary,a[href],[tabindex]')]
+          .filter(el => el.tabIndex >= 0 && !el.disabled && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+        const first = focusable[0] || root, last = focusable[focusable.length - 1] || root;
+        if (!root.contains(e.target) || e.target === root || e.target === (e.shiftKey ? first : last)) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus();
+        }
       } else if (!root.contains(e.target)) e.stopPropagation();
     };
     root.closeNow = close;
@@ -48,10 +58,14 @@ export function overlay(cls, build, o = {}) {
     // A static sheet starts with a heading. Panels that redraw themselves
     // supply the same bar on each draw. The full-screen tap to resume has none.
     if (panel.firstElementChild?.matches('h2')) panel.prepend(sheetHeading(panel.firstElementChild, close));
+    root.setAttribute('role', 'dialog');
+    root.setAttribute('aria-modal', 'true');
+    root.setAttribute('aria-label', panel.querySelector('h2')?.textContent || panel.getAttribute('aria-label') || 'Game menu');
+    root.tabIndex = -1;
     root.append(panel);
     document.querySelector('#app').append(root);
     requestAnimationFrame(() => root.classList.add('in'));
-    root.querySelector('button')?.focus?.({ preventScroll: true });
+    (root.querySelector('button:not(:disabled)') || root).focus({ preventScroll:true });
   });
 }
 export const btn = (label, fn, cls = '') => h('button.btn' + (cls ? '.' + cls.replace(/ /g, '.') : ''), { tap: e => { sfx('click'); fn(e); } }, label);

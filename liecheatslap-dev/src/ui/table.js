@@ -1,3 +1,5 @@
+import { rememberScore } from './recap-data.js';
+import { scoreTap } from './recap.js';
 import { farmPortrait } from '../art/farm-portraits.js';
 import { openGuide } from './guide.js';
 import { MARKS } from '../core/marks.js';
@@ -45,6 +47,7 @@ export class TableScreen {
     this.boardAt = h('div.boardbox'); this.light = h('div.light');
     this.score = h('b.now', '0'); this.goal = h('span.goal', num(v.bet)); this.fill = h('i'); this.goldN = h('b', num(v.gold)); this.tags = h('div.tags');
     this.hud = h('header.hud', h('button.ic', { 'aria-label': 'Pause', tap: () => this.pause() }, icon('pause')), h('div.betbox', h('div.nums', this.score, h('em', 'of'), this.goal), h('div.bar', this.fill)), h('div.purse', icon('ring'), this.goldN));
+    scoreTap(this);
     this.rivalBox = h('div.rivals'); this.jokerBox = h('div.jokers'); this.tray = h('div.tray', h('span', 'Your jokers')); this.field = h('div.field'); this.items = h('div.items'); this.layer = h('div.layer'); this.words = h('div.words');
     this.cN = h('b', '0'); this.mN = h('b', '0'); this.cBox = h('div.tab.chips', this.cN, h('span', 'chips')); this.mBox = h('div.tab.mult', this.mN, h('span', 'mult')); this.what = h('div.what'); this.countBox = h('div.count', this.what, h('div.pair', this.cBox, h('i.by', '×'), this.mBox), this.exBox = h('div.exs2'));
     this.plaque = h('div.plaque'); this.ruleBox = h('div.rulebox');
@@ -102,6 +105,7 @@ export class TableScreen {
   showRule(r) { this.rule = r; const t = ruleLine(r); this.ruleBox.replaceChildren(t ? h('div.rule', t) : ''); }
   // --- the count
   async count(ev, find) {
+    rememberScore(this.run, ev);
     const q = 1 / (set.speed || 1), S = ev.steps, fast = set.speed >= 4; this.skipCount = false; this.el.querySelector('.coach')?.remove(); const beatIt = ms => this.skipCount || fast ? Promise.resolve() : wait(ms * q); let d = S.length > 26 ? 62 : S.length > 14 ? 88 : S.length > 8 ? 122 : 150, k = 0, lit = false; const before = ev.score - ev.total;
     this.countBox.className = 'count on'; this.cN.textContent = '0'; this.mN.textContent = '0'; this.what.replaceChildren(); this.exBox.replaceChildren(); this.plaque.classList.add('hush'); const names = [];
     for (const s of S) {
