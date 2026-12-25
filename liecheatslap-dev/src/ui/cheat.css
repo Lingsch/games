@@ -30,6 +30,7 @@
 .ctGrid .nums .now { font-size:calc(var(--ct-big) * 1.16) }
 .ctGrid .nums .goal { font-size:var(--ct-big) }
 .ctGrid .bar { border-color:#090e0d; margin-top:3px }
+.calm .ctGrid .bar i { transition:none }
 .ctGrid .k-b { color:var(--ct-metal) }
 .ctDealer {
   grid-area:dealer; display:flex; align-items:center; gap:9px;
@@ -40,11 +41,11 @@
   width:clamp(40px,6vh,84px); aspect-ratio:1/1.1; flex-shrink:0;
   border-radius:14%; border:2px solid #cba564; outline:2px solid #281b12; box-shadow:0 3px 8px #00100e88;
 }
-.ctWho { flex:1 1 0; line-height:1.08 }
+.ctWho { flex:1 1 0; font-size:var(--ct-small); line-height:1.16 }
 .ctWho b, .ctDealer .ctDeal b { display:block; font:900 var(--ct-mid)/1.1 var(--ct-font); color:var(--ct-metal) }
 .ctWho span { font-size:var(--ct-small); display:inline }
 .ctDeal { flex:none; text-align:center; padding:3px 9px 5px; border-left:1px solid var(--ct-edge) }
-.ctDealer .ctDeal small { font:900 var(--ct-small)/1.05 var(--ct-font); letter-spacing:.06em; display:block }
+.ctDealer .ctDeal small { font:900 var(--ct-small)/1.18 var(--ct-font); letter-spacing:.06em; display:block }
 .ctDealer .ctDeal b { font-size:var(--ct-big); color:#fff2c9 }
 .ctDealer .ctDeal.ctWarn b { color:#ff9a74 }
 .ctTray {
@@ -67,12 +68,19 @@
 .ctPaper {
   position:absolute; display:block; aspect-ratio:5/7;
   transform:translate(-50%,-50%) rotate(var(--tilt,0deg)); transform-origin:center;
-  border-radius:8%/5.7%; box-shadow:0 5px 8px #00130c70; padding:0;
+  border-radius:8%/5.7%; padding:0;
 }
-.ctPaper.chosen { z-index:3; box-shadow:0 0 0 3px #ffe589,0 4px 15px #ebbc4d88; transform:translate(-50%,-56%) }
+.ctPaper .pic { box-shadow:0 5px 8px #00130c70; pointer-events:none }
+.ctPaper .ctTurning { position:absolute; inset:0; opacity:0; animation:none
+}
+.ctPaper.chosen { box-shadow:0 0 0 3px #ffe589,0 4px 15px #ebbc4d88; transform:translate(-50%,-56%) }
 .ctPaper.chosen::after {
   content:"✓"; position:absolute; top:4%; right:5%; width:1.38em; height:1.38em;
   border-radius:50%; line-height:1.38em; background:#184d39; color:white; font-weight:bold;
+}
+/* Keep adjacent rank corners exposed, even in a long fan. */
+.ctPaper.chosen:not(:last-child)::after {
+  top:auto; right:auto; bottom:15%; left:4%; font-size:clamp(9px,1.7vh,16px);
 }
 .ctPaper.down { filter:brightness(1.08) }
 .ctTotal {
@@ -92,7 +100,7 @@
 .ctHolster::before { content:""; position:absolute; inset:3px; border:1px dashed #d2a762a6; border-radius:7px }
 .ctHolster .ctPaper { width:var(--cw); top:45%; left:50%; --tilt:4deg }
 .ctHolster b {
-  position:absolute; bottom:6%; left:-3px; right:-3px; z-index:1;
+  position:absolute; bottom:6%; left:0; right:0; z-index:1;
   font:900 var(--ct-mid)/1 var(--ct-font); color:#ffe3a2;
   background:linear-gradient(#8b4928,#5d2d18); border:1px solid #2c160f;
   box-shadow:0 2px 5px #1c0c0988,inset 0 0 0 1px #f7d49759; border-radius:5px; padding:5px 0;
@@ -109,6 +117,7 @@
 .ctMeter div { display:flex; width:100%; gap:4px; align-items:baseline; justify-content:center; font:900 var(--ct-small)/1 var(--ct-font) }
 .ctMeter strong { font-size:var(--ct-big); color:#fadd94 }
 .ctCount small { display:flex; gap:4px; align-items:center; color:#cae7d7; font-size:var(--ct-small); line-height:1 }
+@media(min-height:700px) { .ctCount small { line-height:1.2 } }
 .ctCount .icon, .ctHint .icon { width:1em; height:1em }
 .ctMeter.ctKnown { border-color:#e1be75 }
 .ctMeter.ctKnown .icon { color:var(--ct-metal) }
@@ -117,7 +126,30 @@
 .ctPips i { background:#ede0b832; border-radius:3px; flex:1; height:100% }
 .ctPips i.filled { background:linear-gradient(#ffce74,#f07d31) }
 .ctPips i.due { outline:1.5px solid #ffc759; outline-offset:-1px }
-.ctLogo { opacity:.63; width:32%; max-height:100%; object-fit:contain; pointer-events:none }
+.ctMiddle {
+  display:grid; place-items:center; width:32%; max-height:100%; height:100%;
+  position:relative; min-width:0; pointer-events:none;
+}
+.ctLogo { position:absolute; opacity:.63; width:100%; max-height:100%; object-fit:contain }
+.ctStamp:empty, .ctStamp:not(:empty) + .ctLogo { display:none }
+.ctStamp {
+  min-width:0; width:96%; height:90%; display:flex; flex-direction:column; justify-content:center;
+  align-items:center; gap:2px; border:1px solid #ffd98b; border-radius:22% / 44%;
+  box-shadow:inset 0 0 0 2px #432816,inset 0 0 0 3px #d7b279a1,0 2px 3px #0006;
+  background:linear-gradient(160deg,#34241c,#513425); color:#ffe3a6;
+  font:900 var(--ct-small)/1 var(--ct-font);
+}
+.ctStamp.ctBrass {
+  color:#372214; background:linear-gradient(155deg,#ffdf95,#efbc5b 64%,#efb452);
+  box-shadow:inset 0 0 0 2px #d89944,inset 0 0 0 3px #5e3712cb,0 2px 3px #0006;
+}
+.ctStamp.ctAlert { background:#732819; color:#ffddbb; border-color:#ffa578 }
+.ctStamp b { display:flex; font-size:var(--ct-mid); align-items:center }
+.ctStamp b .icon { width:1.05em; height:1.05em }
+.ctStamp small { font-size:inherit; letter-spacing:.05em }
+.ctMeter.ctProjected:not(.ctWarn) { border-color:#f2c86d; background:#2a2018d9 }
+.ctProjected .ctPips .due { background:repeating-linear-gradient(115deg,#efad4f 0 2px,#614022 2px 4px) }
+.ctWarn .ctPips .due { background-color:#dd7557; outline-color:#ffd5b2 }
 .ctHint {
   grid-area:hint; align-self:stretch; justify-self:center;
   display:flex; flex-direction:column; gap:3px; align-items:center; justify-content:center;
@@ -126,6 +158,16 @@
 .ctHint b { display:flex; align-items:center; justify-content:center; gap:8px; white-space:pre-wrap; font:900 var(--ct-mid)/1.08 var(--ct-font) }
 .ctHint small { font-size:var(--ct-small); line-height:1.1 }
 .ctHint.ctCaution b { color:#ffb28b }
+.ctHint.ctPreview:not(.ctCaution) b { color:var(--ct-metal) }
+.ctResolved .ctHint {
+  width:min(100%,510px); border:1px solid #d8bc7f99; border-radius:9px;
+  background:linear-gradient(#171f1db8,#111b18b8); cursor:pointer;
+  box-shadow:inset 0 0 0 2px #08161469,0 1px 2px #0005;
+}
+.ctResolved .ctHint.ctWin { background:linear-gradient(#244b34f5,#10281ff5); border-color:#eac37b }
+.ctResolved .ctHint.ctCaution { background:linear-gradient(#4d2b21e8,#2f1b16e8); border-color:#cf7956 }
+.ctResolved .ctHint small { color:#ffeac0 }
+.ctResolved .ctHint.down { border-color:var(--ct-ivory); filter:brightness(1.22) }
 .ctHint.ctWin b { color:var(--ct-metal); font-size:var(--ct-big) }
 .ctActions { grid-area:acts; display:flex; gap:6px; justify-content:center; align-items:stretch; padding:0 0 4px }
 .ctActions .btn { flex:1; min-height:0; padding:4px 5px; font-size:var(--ct-big) }
@@ -189,7 +231,7 @@
   .ctActions .btn small { display:inline; padding-left:.4em }
   .ctMeters { justify-content:center }
   .ctMeter { width:29%; height:clamp(43px,7vh,85px); padding:2px 3%; }
-  .ctLogo { width:27%; max-height:110% }
+  .ctMiddle { width:27%; max-height:100% }
   .ctHint b { font-size:var(--ct-mid) }
   .ctTray:not(:empty) ~ .ctActions { align-self:center }
   .ctResolved .ctActions { height:auto }
@@ -203,6 +245,9 @@
   .ctGrid .ctWho b { font-size:16px; margin:0 0 3px }
   .ctGrid .ctMeter { height:34px; gap:1px; width:32%; padding:1px 4% }
   .ctGrid .ctMeter strong, .ctGrid .ctHint.ctWin b { font-size:15px }
+  .ctGrid .ctStamp { height:34px; gap:0 }
+  .ctGrid .ctStamp small { font-size:11px }
+  .ctGrid .ctStamp b { font-size:13px }
   .ctGrid .ctMeter .ctPips { height:6px }
   .ctGrid .ctCount small { font-size:11px }
   .ctGrid .ctActions .btn { min-height:32px; font-size:15px; padding-inline:1px }

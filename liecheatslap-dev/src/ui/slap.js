@@ -1,3 +1,4 @@
+import { slapResult } from './play-feedback.js';
 import { isHigh } from '../core/cards.js';
 // The Slap table: cards fly to one pile, everybody reaches for it.
 import { h, tap, num, set, sfx, beat, buzz, wait, now, clamp, rand, pop } from './core.js';
@@ -29,6 +30,7 @@ export class SlapTable extends TableScreen {
   destroy() {
     // The player's stack owns a spring and an input listener outside this.cards.
     this.mine.remove();
+    for (const c of Object.values(this.hands)) c.width = c.height = 0;
     super.destroy();
   }
   restore(v) { super.restore(v); if (v.challenge) { this.ch = v.challenge; this.drawPlaque(); } this.turn = v.turn; if (v.phase === 'deal') this.on_turn({ seat: v.turn, wait: v.wait, ms: Math.max(v.due || 0, v.rules?.flipTime || this.t.s?.rules?.flipTime || 2600) }); }
@@ -39,7 +41,10 @@ export class SlapTable extends TableScreen {
     if (this.mine.w !== mw || full) { this.mine.w = mw; this.mine.el.style.width = mw + 'px'; this.mine.el.style.height = mw * 1.4 + 'px'; this.mine.el.style.marginLeft = -mw / 2 + 'px'; this.mine.el.style.marginTop = -mw * .7 + 'px'; this.mine.paint(); }
     this.mine.sp.jump(L.mx, L.my, 0, 1); this.mineN.style.left = L.mx + mw / 2 - 8 + 'px'; this.mineN.style.top = L.my - mw * .7 - 6 + 'px'; this.myTurn.style.left = L.mx + 'px'; this.myTurn.style.top = L.my + mw * .7 + 4 + 'px'; this.dock.style.top = L.dock.y + 'px'; this.dock.style.height = L.dock.h + 'px'; this.dock.style.left = (L.wide ? L.mx + mw * .5 + 26 : 10) + 'px';
     Object.assign(this.zone.style, { left: f.x + (L.wide ? 0 : 0) + 'px', top: f.y + 'px', width: f.w + 'px', height: f.h + 'px' }); this.el.style.setProperty('--coachb', this.H - (L.py - L.cw * .7) + 8 + 'px'); this.pileC.style.left = L.px + 'px'; this.pileC.style.top = L.py + L.cw * .7 + 13 * (L.k || 1) + 'px'; this.first.style.left = f.x + (L.wide ? 16 : 10) + 'px'; this.first.style.top = L.py + L.cw * .7 - 58 + 'px';
-    if (full) { const old = this.pile; this.pile = old.map(c => { const n = this.make(c.card, c.up, c.dead); c.remove(); return n; }); } this.settle(true); this.showFirst(true); if (full) warmFaces(this.run.s.cards, L.cw);
+    if (full) {
+      for (const c of Object.values(this.hands)) c.width = c.height = 0;
+      this.hands = {};
+      const old = this.pile; this.pile = old.map(c => { const n = this.make(c.card, c.up, c.dead); c.remove(); return n; }); } this.settle(true); this.showFirst(true); if (full) warmFaces(this.run.s.cards, L.cw);
   }
   make(card, up, dead = false) { const c = new CardEl(card, this.L?.cw || 130, { up, dead, back: card.owner ? this.backOf(card.owner) : this.back, k: 420, d: 30 }); c.sp.rr = rand(-4.5, 4.5); c.sp.yy = rand(-4, 4); this.field.insertBefore(c.el, this.zone || null); this.cards.set(card.id, c); return c; }
   backOf(seat) { const B = ['reeds', 'sun', 'cobra', 'waves', 'pyramids', 'ankh']; return B[(seat - 1) % 6]; }
@@ -63,6 +68,7 @@ export class SlapTable extends TableScreen {
   }
   bluff() { if (this.busy || this.paused || this.over) return; this.sync(); if (this.t.bluff()) { this.pump(); } else sfx('no'); }
   hand(seat, soft) { // a hand comes down on the pile
+    if (set.calm) return this.slot(0);
     const L = this.L, w = L.cw * 1.02, me = seat === 0, look = me ? null : LOOKS[this.rivals[seat].id], from = this.seatAt(seat), key = seat + '|' + w; let c = this.hands[key]; if (!c) c = this.hands[key] = handArt(Math.round(w * DPR), me ? '#a4552f' : look.hand || '#a4552f', me ? false : seat % 2 === 0); const el = h('div.hand', { style: { width: w + 'px', height: w * 1.1 + 'px' } }); const cv = document.createElement('canvas'); cv.width = c.width; cv.height = c.height; cv.getContext('2d').drawImage(c, 0, 0); el.append(cv);
     const top = this.slot(0), tx = me && this.at ? clamp(this.at.x, top.x - L.cw * .5, top.x + L.cw * .5) : top.x + rand(-10, 10), ty = me && this.at ? clamp(this.at.y, top.y - L.cw * .5, top.y + L.cw * .5) + 10 : top.y + rand(-10, 10), a = Math.atan2(ty - from.y, tx - from.x) * 180 / Math.PI + 90, T = (x, y, s) => `translate(${x - w / 2}px,${y - w * .55}px) rotate(${a}deg) scale(${s})`; this.layer.append(el);
     const mx = tx + (from.x - tx) * .45, my = ty + (from.y - ty) * .45; el.animate([{ transform: T(mx, my, 1.5), opacity: .2 }, { transform: T(tx, ty, 1), opacity: 1, offset: soft ? .3 : .22, easing: 'ease-out' }, { transform: T(tx, ty, 1), opacity: 1, offset: .62 }, { transform: T(mx, my, 1.12), opacity: 0 }], { duration: soft ? 420 : 460, easing: 'cubic-bezier(.3,0,.2,1)' }).onfinish = () => { cv.width = cv.height = 0; el.remove(); }; return { x: tx, y: ty };
@@ -88,7 +94,7 @@ export class SlapTable extends TableScreen {
   clearPlaque() { this.ch = null; this.plaque.classList.remove('on'); }
   async on_slap(e) {
     this.had = null; const me = e.seat === 0, p = this.hand(e.seat), r = this.rivals[e.seat]; sfx(me ? 'slap' : 'slapped', { big: this.pile.length }); this.fx.ring(p.x, p.y, { R: this.L.cw * 1.4, c: me ? '#f7dc8c' : '#d9674a' }); this.fx.burst(p.x, p.y, { n: me ? 20 : 10, c: ['#e9d9b0', '#cdbb8c', '#8f7e5f'], v: 420 }); this.shake(me ? 9 : 5); if (me) buzz(18); for (const q of e.combos || []) for (const id of q.cards) { const c = this.cards.get(id); if (c) { c.glow(me ? '#f7dc8c' : '#d9674a'); c.sp.kick(3); } }
-    if (me) { const g = { perfect: 'Perfect', great: 'Great', good: 'Good' }[e.grade]; this.label(`${g ? g + ' ' : ''}${(e.ms / 1000).toFixed(2)} s`, p.x, p.y - (this.L.short ? 0 : this.L.cw * .8), 'gr ' + (e.grade || ''), 900); if (e.photo) this.label(`Beat ${this.nameOf(e.photo.seat)} by ${(e.photo.ms / 1000).toFixed(2)} s`, p.x, p.y + this.L.cw * .86, 'photo', 1300); await wait(90); }
+    if (me) { slapResult(this, e); await wait(90); }
     else { r.nudge(16); r.set({ mouth: 'smile', eye: 1.15 }, 900); this.label(`${r.name}: {${(e.combos || []).map(x => x.name).join(' and ') || 'slap'}}`, this.L.px, this.L.py - this.L.cw * .86, 'bad', 1100); await wait(230 / Math.max(1, this.scale)); }
   }
   async on_score(e) { if (e.seat !== 0) return; this.clearPlaque(); if (e.how !== 'slap') { this.shout('Challenge won', 'gold', 800); sfx('won'); } await this.count(e, id => this.cards.get(id)); }

@@ -50,7 +50,7 @@ export const mul = n => n >= 1e6 ? num(n) : n >= 100 ? Math.round(n).toLocaleStr
 // --- saved things. Every read and write is allowed to fail (private windows, full storage)
 import { createStore } from './save-storage.js';
 export const store = createStore(() => localStorage);
-export const set = Object.assign({ sound: .8, music: .55, speed: 1, playSpeed: 1, hints: true, four: false, shake: true, calm: false, big: false, call: 'Bullshit', confirmSales: true, lefty: false, cast: 'named', tips: true, buzz: true }, store.get('settings', {}));
+export const set = Object.assign({ sound: .8, music: .55, speed: 1, playSpeed: 1, hints: true, four: false, shake: true, calm: matchMedia('(prefers-reduced-motion: reduce)').matches, big: false, call: 'Bullshit', confirmSales: true, lefty: false, cast: 'named', tips: true, buzz: true }, store.get('settings', {}));
 export function save(k, v) { set[k] = v; store.set('settings', set); applySettings(); for (const f of listeners) f(k, v); }
 const listeners = new Set(); export const onSetting = f => { listeners.add(f); return () => listeners.delete(f); };
 // Menus grow on big screens. The table does its own scaling
@@ -85,10 +85,20 @@ export class Spr {
   constructor(el, o = {}) { this.el = el; this.x = o.x || 0; this.y = o.y || 0; this.r = o.r || 0; this.s = o.s ?? 1; this.tx = this.x; this.ty = this.y; this.tr = this.r; this.ts = this.s; this.vx = this.vy = this.vr = this.vs = 0; this.k = o.k || 260; this.d = o.d || 24; this.z = o.z || 0; this.fly = null; this.ox = this.oy = 0; live.add(this); this.draw(); }
   to(x, y, r, s) { if (x != null) this.tx = x; if (y != null) this.ty = y; if (r != null) this.tr = r; if (s != null) this.ts = s; this.sleep = false; return this; }
   jump(x, y, r, s) { this.to(x, y, r, s); this.x = this.tx; this.y = this.ty; this.r = this.tr; this.s = this.ts; this.vx = this.vy = this.vr = this.vs = 0; this.draw(); return this; }
-  kick(vs = 3, vr = 0, vy = 0, vx = 0) { this.vs += vs; this.vr += vr; this.vy += vy; this.vx += vx; this.sleep = false; return this; }
+  kick(vs = 3, vr = 0, vy = 0, vx = 0) { if (set.calm) return this; this.vs += vs; this.vr += vr; this.vy += vy; this.vx += vx; this.sleep = false; return this; }
   // travel in exactly ms, for things that must land on time
   toss(x, y, r, s, ms, lift = 0) { this.tx = x; this.ty = y; this.tr = r; this.ts = s; this.sleep = false; return new Promise(done => { this.fly?.done?.(); this.fly = { x0: this.x, y0: this.y, r0: this.r, s0: this.s, t: 0, ms: Math.max(1, ms), lift, done }; }); }
   step(dt) {
+    if (set.calm && (this.fly || !this.sleep)) {
+      // Keep the exact landing time even without the arc.
+      if (this.fly && (this.fly.t += dt) < this.fly.ms) return;
+      const fly = this.fly;
+      this.fly = null;
+      this.jump();
+      this.sleep = true;
+      fly?.done();
+      return;
+    }
     if (this.fly) { const f = this.fly; f.t += dt; const p = clamp(f.t / f.ms, 0, 1), e = 1 - (1 - p) ** 2.2; this.x = lerp(f.x0, this.tx, e); this.y = lerp(f.y0, this.ty, e) - Math.sin(p * Math.PI) * f.lift; this.r = lerp(f.r0, this.tr, e); this.s = lerp(f.s0, this.ts, e) + Math.sin(p * Math.PI) * .06; if (p >= 1) { this.fly = null; this.vx = this.vy = this.vr = this.vs = 0; f.done(); } this.draw(); return; }
     if (this.sleep) return; let n = Math.ceil(dt / 9), q = dt / n / 1000, m = 0;
     for (let i = 0; i < n; i++) { this.vx += ((this.tx - this.x) * this.k - this.vx * this.d) * q; this.vy += ((this.ty - this.y) * this.k - this.vy * this.d) * q; this.vr += ((this.tr - this.r) * this.k - this.vr * this.d * .7) * q; this.vs += ((this.ts - this.s) * this.k * 1.3 - this.vs * this.d * .8) * q; this.x += this.vx * q; this.y += this.vy * q; this.r += this.vr * q; this.s += this.vs * q; }
@@ -101,5 +111,5 @@ export class Spr {
 loop.add(dt => { for (const s of [...live]) s.step(dt); });
 
 // numbers that roll to their new value
-export function roll(el, to, ms = 320, fmt = num) { const from = el._v ?? to; el._v = to; cancelAnimationFrame(el._r); if (from === to || ms <= 0) { el.textContent = fmt(to); return; } const t0 = now(); const f = t => { const p = clamp((t - t0) / ms, 0, 1), e = 1 - (1 - p) ** 3; el.textContent = fmt(p < 1 ? lerp(from, to, e) : to); if (p < 1) el._r = requestAnimationFrame(f); }; el._r = requestAnimationFrame(f); }
+export function roll(el, to, ms = 320, fmt = num) { const from = el._v ?? to; el._v = to; cancelAnimationFrame(el._r); if (set.calm || from === to || ms <= 0) { el.textContent = fmt(to); return; } const t0 = now(); const f = t => { const p = clamp((t - t0) / ms, 0, 1), e = 1 - (1 - p) ** 3; el.textContent = fmt(p < 1 ? lerp(from, to, e) : to); if (p < 1) el._r = requestAnimationFrame(f); }; el._r = requestAnimationFrame(f); }
 export const pop = (el, k = 1.25, ms = 220) => { if (!set.calm) el.animate([{ transform: `scale(${k}) rotate(${rand(-3, 3)}deg)` }, { transform: 'scale(1) rotate(0)' }], { duration: ms, easing: 'cubic-bezier(.2,1.6,.4,1)' }); };

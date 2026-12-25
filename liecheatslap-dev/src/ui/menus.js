@@ -1,3 +1,4 @@
+import { practice } from './practice.js';
 import { honorState, awardPin, renderHonors } from './honors.js';
 import {backName,badgeArt} from '../art/west.js';
 import {saloonBoard,WEST_BOARDS} from '../art/saloon.js';
@@ -135,7 +136,7 @@ export class Setup extends Screen {
     this.ids.forEach(id => { const d = G.decks[id], open = app.profile.open(g, 'decks', id), mk = app.profile.cleared(g, id); const el = h('button.deck' + (open ? '' : '.locked'), { 'aria-label': d.name, tap: () => this.pick(id) }, deckFan(app, id, cw, !open), h('b', d.name), mk ? h('div.mark' + (mk === 8 ? '.complete' : ''), award(g, 21, app.profile.mark(g, id)), mk + '/8') : null); el.dataset.id = id; this.list.append(el); });
     this.info = h('div.info'); this.hearts = h('div.hearts'); this.htext = h('div.htext', { 'aria-live': 'polite' }); this.heading = h('h3'); const seed = h('input', { type: 'text', placeholder: 'Random', maxlength: '12', 'aria-label': 'Seed', autocapitalize: 'characters', autocomplete: 'off', spellcheck: 'false', on: { input: e => this.seed = e.target.value.trim().toUpperCase() } }); seed.value = this.seed;
     const sh = g === 'slap' ? h('button.check' + (this.shared ? '.on' : ''), { role: 'switch', 'aria-checked': String(this.shared), tap: e => { this.shared = !this.shared; sh.classList.toggle('on', this.shared); sh.setAttribute('aria-checked', this.shared); sfx('click'); } }, h('i', icon('check')), h('span', 'One deck for the whole table')) : null;
-    this.go = btn('Sit down', () => this.start(), 'gold wide'); this.el.replaceChildren(hallCanvas(g, true), h('div.veil'), head('Choose your deck', () => app.title()), h('div.body', this.list, this.info, this.heading, this.hearts, this.htext, h('div.opts', sh, h('label.seed', h('span', 'Seed'), seed))), h('footer', this.go)); this.pick(this.deck, true);
+    this.go = btn('Sit down', () => this.start(), 'gold wide'); this.el.replaceChildren(hallCanvas(g, true), h('div.veil'), head('Choose your deck', () => app.title()), h('div.body', this.list, this.info, this.heading, this.hearts, this.htext, h('div.opts', sh, h('label.seed', h('span', 'Seed'), seed))), h('footer.duo', btn([icon('book'), 'Practice'], () => practice(g), 'quiet train'), this.go)); this.pick(this.deck, true);
   }
   pick(id, quiet) {
     const { app, G } = this, g = app.mode, p = app.profile, d = G.decks[id], open = p.open(g, 'decks', id);

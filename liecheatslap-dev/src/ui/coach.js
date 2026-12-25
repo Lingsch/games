@@ -1,18 +1,117 @@
-// Short tips the first time something happens. Each shows once and can be turned off.
-import { h, store, set, rich } from './core.js';
+// In-play help yields to the next action. It never intercepts the timing
+// controls or opens over a paused table, a score count or a result.
+import { h, store, set, rich, onSetting } from './core.js';
+import { closeButton } from './sheets.js';
+
 const T = {
   slap: {
-    start: ['Tap your stack to play a card. When the top cards make a combo, {slap the pile} before anyone else does.', 9000], combo: ['That’s a {combo}. Slap the pile.', 3600], score: ['Cards add {chips}, combos add {mult}. Chips times mult is your score.', 6500],
-    challenge: ['A {face card} or an ace. The next player has to play another one, or lose the pile.', 6500], burned: ['A wrong slap {burns} one of your cards. It goes under the pile.', 5000], edge: ['No cards left. Slap a combo and you’re back in.', 5000], bluff: ['That slap was a {fake}, to make you burn a card. Watch their faces, they give it away.', 7000], fake: ['You can fake too. Press {Fake}, and a rival who falls for it burns a card.', 6500],
+    start: 'Flip from your stack. {Slap the pile} when you spot a combo.',
+    combo: 'That’s a combo. {Slap the pile!}',
+    challenge: 'Answer a challenge with a {face card or ace}.',
+    burned: 'A wrong slap sends a {burned card} under the pile.',
+    edge: 'No cards? {Slap a combo} to get back in.',
+    bluff: 'That was a {fake}. Watch the cards.',
+    fake: '{Fake} a slap to trick a rival into burning a card.',
+    score: 'Tap your {score} to see which cards paid off.'
   },
   lie: {
-    start: ['Pick your cards and play them face down. Match the {claim} or try to bluff your rivals.', 10000], call: ['Think they’re lying? {Call it} before the next play. Call wrong and the pile is yours.', 7000], score: ['Cards add {chips}, what you did adds {mult}. Chips times mult is your score.', 6500],
-    sus: ['The eye on a face shows how much they {suspect you}. When it’s wide open, tell the truth: if they call you, it pays well.', 8000], caught: ['Caught, so the pile is yours. A {heavy hand} makes everything score less.', 6000], tell: ['Did you see that? Everybody has a {tell}, and it mostly shows when they lie. Tap a face to read up on it.', 8000],
+    start: 'Pick cards to match the {claim} or bluff.',
+    call: 'Think it’s a lie? {Call it} before the next play.',
+    sus: 'A wide eye means a rival {suspects you}.',
+    caught: 'Caught bluffing. A {heavy hand} scores less.',
+    tell: 'That was a {tell}. Tap a rival to learn theirs.',
+    score: 'Tap your {score} to see what your moves earned.'
   },
-  any: { gate: ['Score the {bet} to win a table. Win three to pass a gate. At the third sits a {gatekeeper}, who bends the rules.', 9000], market: ['Tap an item to read it. {Refresh} changes only Today’s stock. For {Services}, pay first, then choose.', 8000], items: ['{Items} wait here until you use them. Tap one to see what it does.', 6500] },
+  any: {
+    gate: 'The {bet} is your score target. The third table has a {gatekeeper} with a special rule.',
+    market: 'Tap an offer to inspect it. {Refresh} only changes today’s stock.',
+    items: 'Tap an {item} to see how to use it.'
+  }
 };
+
 export function coach(app) {
-  const seen = new Set(store.get('seen', [])); let box, last = -1e9;
-  const say = (game, id) => { if (!set.tips) return; const k = game + '.' + id, t = T[game][id]; if (!t || seen.has(k) || (box?.isConnected && performance.now() - last < 3500)) return; last = performance.now(); seen.add(k); store.set('seen', [...seen]); box?.remove(); const el = box = h('div.coach', { 'data-id': id }, rich(t[0])); app.screen.el.append(el); setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 300); }, t[1]); };
-  return { say, table(s) { const g = s.game.id; if (app.run.s.mode === 'classic' && seen.size > 3) return; setTimeout(() => app.screen === s && say(g, 'start'), 1200); const go = s.pump.bind(s); s.pump = () => { const n = s.events.length; go(); }; const hook = (type, id, test) => { const f = s['on_' + type]; s['on_' + type] = function (e) { if (!test || test(e, s)) say(g, id); return f?.call(s, e); }; }; const after = (type, id, test) => { const f = s['on_' + type]; s['on_' + type] = async function (e) { await f?.call(s, e); if (!s.over && !s.dead && (!test || test(e, s))) say(g, id); }; }; if (g === 'slap') { hook('land', 'combo', e => (s.t.s.keeper === 'khepri' && s.t.s.dealt % 8 === 0 ? s.t.found() : e.combos)?.length > 0 && s.scale === 1); hook('challenge', 'challenge'); hook('burn', 'burned', e => e.seat === 0 && e.why === 'wrong'); hook('edge', 'edge'); hook('bluff', 'bluff', e => e.seat > 0); after('score', 'score', e => e.seat === 0); hook('land', 'fake', () => app.run?.s.stats.rounds > 0 && s.t.view().bluff.ready); } else { hook('claim', 'call', e => e.seat > 0); hook('caught', 'caught', e => e.seat === 0); hook('suspicion', 'sus'); hook('turn', 'sus', e => e.seat === 0 && s.t.view().lap > 2); after('score', 'score', e => e.seat === 0); hook('tell', 'tell', e => !['pause', 'rush'].includes(e.tell)); } } };
+  const saved = store.get('seen', []);
+  const seen = new Set(Array.isArray(saved) ? saved : []);
+  let box, timer;
+  const hide = () => {
+    clearTimeout(timer);
+    box?.remove();
+    box = null;
+  };
+  function say(game,id) {
+    const screen = app.screen, key = game+'.'+id, text = T[game]?.[id];
+    if (!set.tips || !text || seen.has(key) || !screen || screen.dead || screen.over || screen.paused ||
+        document.hidden || document.querySelector('.over:not(.out)')) return;
+    if (box?.isConnected && box.dataset.id !== 'start' && id !== 'edge') return;
+    hide();
+    const menu = !screen.t;
+    const el = box = h('aside.coach', {'data-id':id,role:'status'},
+      h('span',rich(text)),menu ? closeButton(hide,'Dismiss tip') : null);
+    if (menu) {
+      // Reserve space from the first frame. A timed dismissal could move an
+      // offer under the player's finger midway through a purchase.
+      const body=screen.el.querySelector('.body');
+      if (!body) { hide(); return; }
+      body.prepend(el);
+      const clear=()=>{if(box===el) hide();};
+      screen.offs.push(onSetting(k=>{ if(k==='tips' && !set.tips) clear(); }),clear);
+    } else screen.el.append(el);
+    // Never cover a live rival, the card being flipped or a call control
+    // when a hand is large or the phone is very short.
+    if (!menu) {
+      const bounds=el.getBoundingClientRect(), L=screen.L, top=screen.el.getBoundingClientRect().top;
+      const clash = bounds.top < top+L.head.y+L.head.h ||
+        (!L.wide && bounds.top < top+L.rivals.y+L.ph) ||
+        (game==='lie' && bounds.top < top+L.py+L.cw*.7) ||
+        (game==='slap' && !L.wide && screen.ch && bounds.top < top+L.field.y+64);
+      if (clash) { hide(); return; }
+    }
+    seen.add(key);
+    store.set('seen',[...seen]);
+    if (!menu) timer=setTimeout(hide,id==='start'?5200:3000);
+  }
+  function table(screen) {
+    const game = screen.game.id;
+    if (screen.run.s.mode==='classic' && seen.size>3) return;
+    let acted = false;
+    function dismiss() { acted=true; if (screen.el.contains(box || null)) hide(); }
+    const start = setTimeout(() => {
+      if (!acted && !screen.busy && app.screen === screen && screen.t.view().turn===0) say(game,'start');
+    },1250);
+    screen.el.addEventListener('pointerdown',dismiss,true);
+    screen.offs.push(onSetting(k=>{ if (k==='tips' && !set.tips) dismiss(); }));
+    screen.offs.push(()=>{ clearTimeout(start); dismiss(); screen.el.removeEventListener('pointerdown',dismiss,true); });
+    function hook(type, fn) {
+      const before=screen['on_'+type];
+      screen['on_'+type]=function(e){ fn(e); return before?.call(this,e); };
+    }
+    const count = screen.on_score;
+    screen.on_score = async function(e) {
+      dismiss();
+      await count.call(this,e);
+      if (e.seat===0 && app.screen===screen && screen.run.s.mode!=='classic' &&
+          screen.t.s.phase!=='over') say(game,'score');
+    };
+    if (game==='slap') {
+      hook('play',dismiss);
+      hook('slap',dismiss);
+      hook('land',e=>{
+        const combos = screen.t.s.keeper==='khepri' && screen.t.s.dealt%8===0 ? screen.t.found() : e.combos;
+        if (combos?.length && screen.scale===1) say(game,'combo');
+        else if (screen.run.s.stats.rounds && screen.t.view().bluff?.ready) say(game,'fake');
+      });
+      hook('challenge',()=>say(game,'challenge'));
+      hook('burn',e=>{ if(e.seat===0 && e.why==='wrong') say(game,'burned'); });
+      hook('edge',()=>say(game,'edge'));
+      hook('bluff',e=>{ if(e.seat>0) say(game,'bluff'); });
+    } else {
+      hook('claim',e=>{ dismiss(); if (e.seat>0 && !e.open) say(game,'call'); });
+      hook('called',dismiss);
+      hook('caught',e=>{ if(e.seat===0) say(game,'caught'); });
+      hook('suspicion',()=>say(game,'sus'));
+      hook('turn',e=>{ if(e.seat===0 && screen.t.view().lap>2) say(game,'sus'); });
+      hook('tell',e=>{ if(!['pause','rush'].includes(e.tell)) say(game,'tell'); });
+    }
+  }
+  return {say,table};
 }

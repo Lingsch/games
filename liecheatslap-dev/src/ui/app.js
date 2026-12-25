@@ -1,3 +1,4 @@
+import { practice } from './practice.js';
 import { recapButton } from './recap.js';
 // Holds the screens together: menus, runs, saving.
 import { h, store, sfx, music, set, wait, now, applySettings } from './core.js';
@@ -96,7 +97,7 @@ export class App {
   classic() { this.run = Run.start({ game: this.mode, mode: 'classic', seed: newSeed(), profile: this.profile, heart: store.get('heart.' + this.mode, 1) }); sfx('start'); this.sit(); }
   testTable() { if (__DEV__) { this.isTest = true; this.run = Run.start({ game: this.mode, mode: 'custom', deck: 'standard', heart: 1, seed: newSeed(), profile: this.profile }); this.sit(); setTimeout(() => this.openTest(), 500); } }
   openTest() { if (__DEV__) { const s = this.screen; if (s.t) s.paused = true; testPanel(this).then(() => { if (this.screen === s && s.t) { s.resume(); s.pump?.(); s.layout?.(true); } }); } }
-  route() { const p = this.run.s.phase; if (p === 'table') { if (!this.run.table) return this.sit(); const done = this.run.table.view().phase === 'over'; this.table(); const s = this.screen; if (done) { s.over = true; setTimeout(() => this.screen === s && this.settle(), 700); } else { s.paused = true; overlay('ready', close => h('button.readyb', { tap: () => close() }, h('b', 'Tap to go on'))).then(() => this.screen === s && s.resume()); } return; } if (p === 'shop') { this.show(new Market(this)); setTimeout(() => this.screen instanceof Market && !document.querySelector('.over') && this.coach.say('any', 'market'), 900); return; } if (p === 'jar') { if (this.run.s.after === 'shop' || this.run.shop?.()) return this.show(new Market(this)); return this.gateJar(); } if (p === 'won' || p === 'lost') return this.show(new End(this, this.res || { won: p === 'won' }, this.news)); this.show(new Gate(this)); setTimeout(() => this.screen instanceof Gate && !document.querySelector('.over') && this.coach.say('any', 'gate'), 900); }
+  route() { const p = this.run.s.phase; if (p === 'table') { if (!this.run.table) return this.sit(); const done = this.run.table.view().phase === 'over'; this.table(); const s = this.screen; if (done) { s.over = true; setTimeout(() => this.screen === s && this.settle(), 700); } else { s.paused = true; overlay('ready', close => h('button.readyb', { tap: () => close() }, h('b', 'Tap to go on'))).then(() => this.screen === s && s.resume()); } return; } if (p === 'shop') { this.show(new Market(this)); this.coach.say('any', 'market'); return; } if (p === 'jar') { if (this.run.s.after === 'shop' || this.run.shop?.()) return this.show(new Market(this)); return this.gateJar(); } if (p === 'won' || p === 'lost') return this.show(new End(this, this.res || { won: p === 'won' }, this.news)); this.show(new Gate(this)); this.coach.say('any', 'gate'); }
   async gateJar() { const run=this.run; this.show(new Gate(this)); await openJar(this); if (!run || this.run!==run) return; this.saveRun(true); if (this.run?.s.phase !== 'jar') this.route(); }
   sit() { this.run.sit(); this.saveRun(true); this.table(); }
   table() { const T = this.run.s.game === 'cheat' ? CheatTable : this.run.s.game === 'lie' ? LieTable : SlapTable; const s = this.show(new T(this, this.run, this.run.table)); if (__DEV__ && (this.isTest || this.panel)) s.hud.append(h('button.ic', { 'aria-label': 'Test panel', tap: () => this.openTest() }, icon('flask'))); music('table', { mode: this.run.s.game, boss: !!this.run.offer?.()?.gatekeeper, gate: this.run.s.gate }); if (this.run.s.game!=='cheat') this.coach.table(s); }
@@ -211,6 +212,7 @@ export class App {
           recapButton(run, 'a'),
           classic ? null : btn(s.game !== 'slap' ? 'Moves' : 'Combos', () => showCombos(run), 'a'),
           classic ? null : btn('Your deck', () => showDeck(run), 'a'),
+          btn('Practice', () => practice(s.game), 'quiet'),
           btn('Game guide', () => openGuide(s.game), 'quiet'),
           btn('Settings', () => settings(this, { inRun: 1 }), 'quiet'),
           __DEV__ ? btn('Test panel', () => { this.panel = true; close('t'); }, 'quiet') : null,

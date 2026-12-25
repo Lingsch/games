@@ -1,8 +1,22 @@
 # Lie, Cheat and Slap handoff
 
-25 December 2026, version 2.4.0.
+25 December 2026, version 2.5.0.
 
-## Playtest polish
+## Practice and table feedback
+
+Choose a game and tap Play, then Practice on the deck screen. Practice also opens from Pause. The examples use their own cards and never touch the run, its random stream or unlocks. Slap covers a double and a queen challenge. Lie shows how to bluff and how to prove a rival is lying. Cheat walks through a bust, a sleeve swap and a stand. Each example has a replay button.
+
+Slap shows reaction time and the margin on a close win. Lie marks the revealed cards that match or miss the claim and distinguishes a protected bluff. Cheat shows the new total and heat cost before a swap. Only a revealed dealer card can turn face up. Instant counts keep the score breakdown without animating a whole pile at once. First-visit tips on the gate and market pages have their own space and a close button.
+
+Reduced motion follows the device preference on first use. The audio mix keeps effects and music separate, including their echoes. Repeated effects are limited during busy counts. After an interruption the next gesture can resume audio. Game rules, the guide, difficulty, scoring and reaction windows are unchanged.
+
+### Checking 2.5.0
+
+Run `npm test` and `node tools/check-resume.mjs`. The latter compares live and restored tables for every deck at every difficulty, including additional wrong slaps and sleeve swaps. The 2.5.0 comparison covered 960 setups and 478 additional mid-play saves. Run `node tools/build.mjs --qa` followed by `node tools/check-practice.mjs` and `node tools/check-polish.mjs` with Playwright installed. Set `CHROME` if the browser is installed separately. The practice check uses touch, including wrong answers, replay, closing a nested lesson and returning to the same paused run.
+
+The 5,760 simulated runs cover 120 decks, eight levels, two bot styles per game and three seeds per style. At level eight Lie won 40 of 240, Slap 10 of 240 and Cheat 7 of 240. The bots use different strategies and the results vary with the seed. Use these totals to plan more playtests. Six attempts per deck and level are too few to judge individual decks. Physical iPhone testing remains open.
+
+## 2.4.0 playtest polish
 
 All three title cards stay bright. The gold check identifies the selected game. Tapping the score pauses the table and opens the last three scoring plays from this session. This history is local to the open run and never enters game saves. It shows the scoring steps in order, including the individual joker effects. The results screen shows any finish multiplier separately because it applies to the entire table.
 

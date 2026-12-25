@@ -1,3 +1,5 @@
+import { verdict } from './play-feedback.js';
+import { cardName } from './sheets.js';
 import { isTrue } from '../core/lie/claims.js';
 // The Lie table: a hand of cards, a face-down pile, and faces to read.
 import { h, tap, num, mul, rich, set, sfx, buzz, wait, now, clamp, rand, pop, roll } from './core.js';
@@ -29,7 +31,7 @@ export class LieTable extends TableScreen {
   arrange(full) {
     const L = this.L, f = L.field; L.px = f.x + f.w / 2; L.cw = clamp(Math.min((f.h - 64) / 1.4 * .7, this.W * (L.wide ? .1 : .23)), 44, 130 * (L.k || 1)); L.py = f.y + f.h * .5 + (L.wide ? 20 : 26); this.items.style.height = (L.wide ? L.dock.h : L.itemH) + 'px'; const st = (el, o) => { for (const k in o) el.style[k] = o[k] + 'px'; };
     st(this.act2, { left: L.act.x, top: L.act.y, width: L.act.w, height: L.act.h }); this.says.style.left = L.px + 'px'; this.says.style.top = f.y + 2 + 'px'; this.pileN.style.left = L.px + L.cw * 1.28 + 'px'; this.pileN.style.top = L.py + 'px'; this.choices.style.left = L.act.x + 'px'; this.choices.style.width = L.act.w + 'px'; this.choices.style.top = L.act.y - 42 + 'px'; this.ruleBox.style.top = f.y + f.h - (L.wide ? 24 : 26) + 'px'; this.tags.style.top = L.wide ? '' : L.py - 22 + 'px'; this.el.style.setProperty('--coachb', this.H - L.act.y + 8 + 'px');
-    if (full) { for (const c of this.hand) { const n = this.makeHand(c.card, c.hiddenCard); n.old = c; } this.hand = this.hand.map(c => { const n = this.cards.get('h' + c.card.id); c.remove(); return n; }); for (const p of this.pile) { p.c.remove(); p.c = this.makePile(p.id, p.c.card, p.c.up); } }
+    if (full) { for (const c of this.hand) this.makeHand(c.card, c.hiddenCard); this.hand = this.hand.map(c => { const n = this.cards.get('h' + c.card.id); c.remove(); return n; }); for (const p of this.pile) { p.c.remove(); p.c = this.makePile(p.id, p.c.card, p.c.up); } }
     this.layHand(true); this.layPile(true); if (full) warmFaces(this.run.s.cards, L.hw, 'lie');
   }
   trueCards(claim) { if (!claim) return []; const ok = new Set(this.t.truths(claim)); return this.hand.filter(c => !c.hiddenCard && ok.has(c.card.id)); }
@@ -39,7 +41,7 @@ export class LieTable extends TableScreen {
     this.layPile(true); this.mode(v);
   }
   // --- your hand
-  makeHand(card, hidden) { const L = this.L || { hw: 60 }, c = new CardEl(card, L.hw, { up: !hidden, game: 'lie', back: this.back, k: 380, d: 26 }); c.hiddenCard = hidden; tap(c.el, () => this.toggle(card.id)); c.el.classList.add('hc'); this.handBox.append(c.el); this.cards.set('h' + card.id, c); return c; }
+  makeHand(card, hidden) { const L = this.L || { hw: 60 }, c = new CardEl(card, L.hw, { up: !hidden, game: 'lie', back: this.back, k: 380, d: 26 }); c.hiddenCard = hidden; tap(c.el, () => this.toggle(card.id)); c.el.classList.add('hc'); c.el.setAttribute('aria-label', hidden ? 'Hidden card' : cardName(card, 'lie')); this.handBox.append(c.el); this.cards.set('h' + card.id, c); return c; }
   order(a, b) { const r = c => c.hiddenCard ? 99 : c.card.rank || 0; return r(a) - r(b) || 'SHCD'.indexOf(a.card.suit) - 'SHCD'.indexOf(b.card.suit) || (a.card.id < b.card.id ? -1 : 1); }
   syncHand(v, quiet) {
     const want = new Map(v.hand.map(x => [x.card.id, x])), before = this.L?.rows; for (const c of [...this.hand]) if (!want.has(c.card.id)) { this.hand.splice(this.hand.indexOf(c), 1); this.cards.delete('h' + c.card.id); c.remove(); } let added = 0; for (const x of v.hand) { let c = this.cards.get('h' + x.card.id); if (!c) { c = this.makeHand(x.card, x.hidden); this.hand.push(c); if (this.L) c.sp.jump(this.L.px, this.L.py, 0, .7); added++; } else if (c.hiddenCard && !x.hidden) { c.hiddenCard = false; c.card = x.card; c.face(true, 160); } c.fits = x.fits; c.el.classList.toggle('fits', !!x.fits && !x.hidden); c.el.classList.toggle('shown', !!x.shown); }
@@ -50,7 +52,7 @@ export class LieTable extends TableScreen {
       const fit = row < rows - 1 ? 'stacked' : k < inRow - 1 && step < L.hw * .4 ? 'narrow' : '';
       if ((c.markFit || '') !== fit) { c.markFit = fit; c.paint(); }
     }
-    c.z(20 + row * 60 + k); c.sp.to(x, y, on ? 0 : t * (rows > 1 ? 3 : 6), on ? 1.04 : 1); if (jump) c.sp.jump(); c.el.classList.toggle('sel', on); }); }
+    c.z(20 + row * 60 + k); c.sp.to(x, y, on ? 0 : t * (rows > 1 ? 3 : 6), on ? 1.04 : 1); if (jump) c.sp.jump(); c.el.classList.toggle('sel', on); c.el.setAttribute('aria-pressed',String(on)); }); }
   toggle(id) { if (this.paused || this.over) return; if (this.busy) this.skipCount = true; const i = this.sel.indexOf(id), max = this.v?.max || 4; if (i >= 0) this.sel.splice(i, 1); else { if (this.sel.length >= max) this.sel.shift(); this.sel.push(id); } sfx('tick', { n: this.sel.length * 2 }); this.layHand(); this.mode(this.v || this.t.view()); }
   // --- the pile
   makePile(id, card, up) { const L = this.L || { cw: 80 }, c = new CardEl(card || { id, rank: 1, suit: 'S' }, L.cw, { up: !!up, game: 'lie', back: this.back, k: 340, d: 26 }); c.jx = rand(-1, 1); c.jy = rand(-1, 1); c.jr = rand(-38, 38); this.field.append(c.el); this.cards.set(id, c); return c; }
@@ -83,16 +85,52 @@ export class LieTable extends TableScreen {
   on_start(e) { this.shout(e.bet ? 'Bet ' + num(e.bet) : 'Get rid of every card', 'gold', 1300); for (const s of e.seats) if (s.seat) this.rivals[s.seat]?.count(s.cards); this.syncHand(this.t.view()); this.hand.forEach((c, i) => { const x = c.sp.tx, y = c.sp.ty, r = c.sp.tr; c.sp.jump(this.L.px, this.L.py - 60, 0, .6); setTimeout(() => { c.sp.to(x, y, r, 1); sfx('deal'); }, 120 + i * 45); }); return wait(700); }
   on_rule(e) { this.showRule(e.id === 'rank' && !e.cursed ? null : e); if (e.id !== 'rank' || e.cursed) this.shout(e.name, 'blue', 1800, e.text); }
   on_turn(e) {
-    this.el.querySelector('.coach[data-id=call]')?.remove(); const v = this.t.view(); this.syncPile(); for (const r of Object.values(this.rivals)) r.el.classList.toggle('turn', r.seat === e.seat); this.standing = []; this.layPile(); this.claimPick = null; this.syncHand(v); this.clockMs = e.seat === 0 ? e.ms : null; if (e.seat === 0) { this.say('Your turn', e.claims?.length > 1 ? 'Your choice' : cap(e.claim.words), '', 'me'); sfx('passed'); this.handBox.classList.add('live'); if (v.open) this.hold2.replaceChildren(rich('This play lies {face up}, so it must be true')); } else { this.handBox.classList.remove('live'); this.say(this.rivals[e.seat]?.name + ' has to say', cap(e.claim.words), '', 'dim'); } this.mode(v);
+    this.clearReveals(); this.el.querySelector('.coach[data-id=call]')?.remove(); const v = this.t.view(); this.syncPile(); for (const r of Object.values(this.rivals)) r.el.classList.toggle('turn', r.seat === e.seat); this.standing = []; this.layPile(); this.claimPick = null; this.syncHand(v); this.clockMs = e.seat === 0 ? e.ms : null; if (e.seat === 0) { this.say('Your turn', e.claims?.length > 1 ? 'Your choice' : cap(e.claim.words), '', 'me'); sfx('passed'); this.handBox.classList.add('live'); if (v.open) this.hold2.replaceChildren(rich('This play lies {face up}, so it must be true')); } else { this.handBox.classList.remove('live'); this.say(this.rivals[e.seat]?.name + ' has to say', cap(e.claim.words), '', 'dim'); } this.mode(v);
   }
   on_claim(e) {
     const r = this.rivals[e.seat], me = e.seat === 0; this.standing = (e.ids || []).slice(); if (me) { for (const id of e.ids) { const c = this.cards.get('h' + id), card = c?.card; this.addPile(id, 0, card); } this.sel = []; this.syncHand(this.t.view()); } else { if (!e.ids) { this.addPile('quiet', e.seat, null); this.standing = ['quiet']; } else e.ids.forEach(id => this.addPile(id, e.seat, null)); if (r) { if (r.n != null && e.ids) r.count(Math.max(0, r.n - e.ids.length)); r.nudge(8); if (r.act !== 'talk') r.words(cap(e.words), 1500); } }
     if (e.open) for (const card of e.cards || []) { const c = this.cards.get(card.id); if (c) { c.card = card; c.face(true, 180); } } this.layPile(); sfx('claim'); const mineN = me ? 0 : this.trueCards(e.claim).length; this.say(me ? 'You say' : r.name + ' says', cap(e.words), me ? '' : e.open ? 'Face up. It’s true' : `You hold {${mineN ? NUM[mineN] || mineN : 'none'}}` + (this.t.view().unseen != null ? `. {${this.t.view().unseen}} not seen yet` : '')); this.mode(this.t.view()); this.lastClaim = e;
   }
-  on_window(e) { this.windowMs = e.you ? e.ms : null; this.mode(this.t.view()); if (e.you) { this.callB.animate([{ transform: 'scale(.94)' }, { transform: 'scale(1)' }], 140); } }
+  on_window(e) { this.windowMs = e.you ? e.ms : null; this.mode(this.t.view()); if (e.you && !set.calm) { this.callB.animate([{ transform: 'scale(.94)' }, { transform: 'scale(1)' }], 140); } }
   on_called(e) { const me = e.by === 0, r = this.rivals[e.by], t = this.rivals[e.seat]; this.act2.dataset.m = 'wait'; this.wait2.textContent = ''; this.el.querySelector('.coach')?.remove(); sfx('call'); this.shake(8); if (me || e.seat === 0) buzz(16); if (me) { this.shout(set.call + '!', 'red', 1000, e.grade ? (e.grade === 'snap' ? 'Snap call' : 'Quick call') : ''); t?.set({ eye: 1.4, brow: -1.4, mouth: 'gape' }, 1500); } else { r?.nudge(18); r?.set({ mouth: 'gape', brow: 1.6 }, 1300); r?.words(set.call + '!', 1300, 'bad'); this.shout(set.call + '!', 'red', 950, `${r?.name} calls ${e.seat === 0 ? 'you' : t?.name}`); } sfx('suspense', { ms: (e.wait || 1100) - (set.speed >= 4 ? 700 : set.speed > 1 ? 350 : 0) }); for (const id of this.standing) { const c = this.cards.get(id); if (!c) continue; c.sp.to(null, null, null, 1.24); for (const ms of [260, 520, 780]) setTimeout(() => { if (!c.up && this.standing.includes(id)) c.sp.kick(.5, rand(-90, 90)); }, ms); } if (set.speed > 1 && !(e.wait > 1100)) this.t.tick(set.speed >= 4 ? 700 : 350); }
   on_takenback(e) { this.shout('Taken back', 'gold', 1100, `{${e.gold} gold} changes hands`); sfx('coin'); }
-  async on_reveal(e) { const bad = new Set(e.bad || []); this.hush(); const q = this.pile.findIndex(p => p.id === 'quiet'); if (q >= 0) { const [g] = this.pile.splice(q, 1); this.cards.delete('quiet'); g.c.remove(); for (const c of e.cards) this.addPile(c.id, e.seat, c, true).sp.jump(g.c.sp.x, g.c.sp.y, 0, 1); this.standing = e.cards.map(c => c.id); this.layPile(); } e.cards.forEach((card, i) => { let c = this.cards.get(card.id); if (!c) return; c.card = card; setTimeout(() => { c.face(true, 170); c.sp.to(null, null, null, 1.3); c.sp.kick(2); c.glow(bad.has(card.id) ? '#e4593c' : '#7fe0a8'); sfx('reveal'); }, i * 130); }); await wait(300 + e.cards.length * 130); if (e.lie) sfx('liar'); else sfx('honest'); this.shout(e.lie ? 'A lie' : 'The truth', e.lie ? 'red' : 'gold', 1300); await wait(760 / (set.speed >= 4 ? 2 : 1)); }
+  clearReveals() {
+    this.field.querySelectorAll('.claim-seal').forEach(el => el.remove());
+    this.layer.querySelector('.play-stamp')?.remove();
+  }
+  async on_reveal(e) {
+    const bad = new Set(e.bad || []);
+    this.hush();
+    const q = this.pile.findIndex(p => p.id === 'quiet');
+    if (q >= 0) {
+      const [g] = this.pile.splice(q, 1);
+      this.cards.delete('quiet'); g.c.remove();
+      for (const c of e.cards) this.addPile(c.id, e.seat, c, true).sp.jump(g.c.sp.x, g.c.sp.y, 0, 1);
+      this.standing = e.cards.map(c => c.id);
+      this.layPile();
+    }
+    const fast = set.speed >= 4;
+    e.cards.forEach((card,i) => {
+      const reveal = () => {
+        const c = this.cards.get(card.id);
+        if (this.dead || !c || c.removed) return;
+        c.card = card;
+        c.face(true, fast ? 0 : 170);
+        c.sp.to(null, null, null, set.calm ? 1.12 : 1.26);
+        c.sp.kick(2);
+        c.glow(bad.has(card.id) ? e.lie ? '#e4593c' : '#f1c477' : '#7fe0a8');
+        if (!fast || !i) sfx('reveal');
+      };
+      if (fast || !i) reveal();
+      else setTimeout(reveal, i * 130);
+    });
+    await wait(fast ? 100 : 300 + e.cards.length * 130);
+    if (this.dead) return;
+    sfx(e.lie ? 'liar' : 'honest');
+    verdict(this,e);
+    await wait(fast ? 380 : 760);
+    this.clearReveals();
+  }
   on_caught(e) { const r = this.rivals[e.seat]; if (e.seat === 0) { buzz([12, 40, 24]); this.flash('rgba(178,58,36,.4)', 380); this.shake(12); } else { r?.set({ eye: 1.3, brow: -2, mouth: 'grim' }, 1700); r?.el.classList.add('tapping'); setTimeout(() => r?.el.classList.remove('tapping'), 420); if (e.by === 0) this.fx.burst(r.cx, r.cy, { n: 24, c: ['#e3b04b', '#f7dc8c'], v: 340 }); } }
   on_honest(e) { const r = this.rivals[e.by]; if (e.by === 0) { this.flash('rgba(178,58,36,.4)', 380); this.shake(10); } else { r?.set({ eye: 1.3, brow: -2, mouth: 'gape' }, 1500); if (e.seat === 0) this.fx.burst(this.L.px, this.L.py, { n: 34, c: ['#e3b04b', '#f7dc8c', '#7fe0a8'], v: 420 }); } }
   on_passed(e) { if (e.seat === 0) { sfx('passed'); this.goneAt = now(); setTimeout(() => !this.dead && !this.over && this.mode(this.t.view()), 1150); } this.hush(); this.mode(this.t.view()); }

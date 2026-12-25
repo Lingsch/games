@@ -2,7 +2,7 @@ import { rememberScore } from './recap-data.js';
 import { scoreTap } from './recap.js';
 // Turn-based table. All player decisions wait for input. Only the public
 // snapshot is drawn, so even a suspended hand keeps the hole card secret.
-import { h, num, mul, rich, tap, onSize, set, sfx, clamp, buzz, roll, pop } from './core.js';
+import { h, num, mul, rich, tap, onSize, set, sfx, clamp, buzz, roll } from './core.js';
 import { picture, goodPicture } from './cards.js';
 import { ask, btn, cardName, detail, overlay, toast } from './sheets.js';
 import { icon } from './icons.js';
@@ -25,6 +25,7 @@ export class CheatTable {
   constructor(app, run, t) {
     Object.assign(this, { app, run, t, game: run.game, paused: false, over: false, dead: false, events: [], selected: -1 });
     this.classic = run.s.mode === 'classic';
+    this.motion = new Set();
     this.el = h('div.screen.table.crooked' + (this.classic ? '.ctClassic' : ''), { 'data-game': 'cheat' });
     this.board = h('canvas.ctBoard', { 'aria-hidden': 'true' });
     this.logo = h('canvas.ctLogo', { 'aria-hidden': 'true' });
@@ -53,6 +54,7 @@ export class CheatTable {
     this.houseTotal = h('div.ctTotal');
     this.playerTotal = h('div.ctTotal');
     this.count = h('button.ctMeter.ctCount', { tap: () => this.countInfo() });
+    this.stamp = h('div.ctStamp');
     this.heat = h('button.ctMeter.ctHeat', { tap: () => this.sleeveInfo() });
     this.holster = h('button.ctHolster', { tap: () => this.sleeve() });
     this.hint = h('button.ctHint', { tap: () => this.explain(), 'aria-live':'polite' });
@@ -60,13 +62,43 @@ export class CheatTable {
     this.el.append(this.board, h('div.ctGrid',
       this.hud, dealer, this.tray,
       h('div.ctHouse', this.houseCards, this.houseTotal),
-      h('div.ctMeters', this.count, this.logo, this.heat),
+      h('div.ctMeters', this.count, h('div.ctMiddle', this.stamp, this.logo), this.heat),
       h('div.ctMine', h('div.ctHand', this.playerCards, this.playerTotal), this.holster),
       this.hint, this.actions));
-    this.offSize = onSize(() => this.layout(), 50);
+    this.offSize = onSize(() => {
+      this.stopMotion();
+      this.layout();
+    }, 50);
     this.onKey = e => this.key(e);
     addEventListener('keydown', this.onKey);
     this.pump();
+  }
+  // Animate the picture only. Tap targets are always at their final positions,
+  // and the engine can immediately accept another move.
+  animate(el, frames, duration, delay = 0) {
+    if (!el || set.calm || !el.animate) return;
+    const effect = el.animate(frames, { duration, delay, fill:'backwards', easing:'cubic-bezier(.2,.64,.28,1)' });
+    this.motion.add(effect);
+    effect.onfinish = () => this.motion.delete(effect);
+    return effect;
+  }
+  stopMotion() {
+    for (const a of this.motion) a.cancel();
+    this.motion.clear();
+    this.el.querySelector('.ctTurning')?.remove();
+  }
+  dealCard(pic, order, rate) {
+    this.animate(pic, [
+      { transform:'translate(55%,-49%) rotate(15deg) scale(.91)', opacity:0 },
+      { transform:'translate(-1.3%,1.8%) rotate(-1deg)', opacity:1, offset:.76 },
+      { transform:'none', opacity:1 }
+    ], 235 / rate, order * 46 / rate);
+  }
+  shown() {
+    if (set.calm || this.v.phase !== 'play' || this.v.deal !== 1 || this.v.hand.length !== 2 || this.v.swapped) return;
+    const rate = set.playSpeed || 1;
+    for (const [i, el] of [...this.playerCards.children].entries()) this.dealCard(el.firstChild, 2*i, rate);
+    for (const [i, el] of [...this.houseCards.children].entries()) this.dealCard(el.firstChild, 2*i+1, rate);
   }
   layout() {
     if (this.dead || !this.el.isConnected) return;
@@ -82,7 +114,8 @@ export class CheatTable {
     const n = box.children.length;
     if (!n) return;
     // Spread left corners first. The very longest hands can use all the width.
-    const w = Math.max(12, Math.min((box.clientHeight - 15) / 1.56, box.clientWidth / (1.12 + (n - 1) * .28)));
+    const spread = n <= 3 ? .6 : Math.min(.5, Math.max(.28, 1.95 / n));
+    const w = Math.max(12, Math.min((box.clientHeight - 15) / 1.56, box.clientWidth / (1.12 + (n - 1) * spread)));
     const step = Math.min(w * .81, (box.clientWidth - w * 1.1) / Math.max(1, n - 1));
     for (const [i, el] of [...box.children].entries()) {
       const offset = i - (n - 1) / 2;
@@ -143,20 +176,38 @@ export class CheatTable {
       h('small', v.shoe + ' left', icon(v.rankCount ? 'book' : 'info')));
     this.count.classList.toggle('ctKnown', !!v.rankCount);
     this.count.setAttribute('aria-label', 'Count ' + signed(v.count) + ', ' + v.shoe + ' left' + (v.rankCount ? '. Open Pocket Ledger' : ''));
+    const choosing = this.selected >= 0;
     this.heat.classList.toggle('ctWarn', this.danger);
+    this.heat.classList.toggle('ctProjected', choosing);
+    this.heat.setAttribute('aria-label', 'Heat ' + v.heat + ' of ' + v.maxHeat +
+      (!choosing ? '' : this.danger ? '. Swapping loses this deal.' : '. After swap ' + (v.heat + v.cost)));
+    // Leave the current total and heat untouched while previewing a swap.
+    // Resolved deals show the actual remaining bet, even if a push was refunded.
+    const sign = (kind, label, value) => {
+      this.stamp.className = 'ctStamp ' + kind;
+      this.stamp.replaceChildren(h('small', label), h('b', value));
+    };
+    if (choosing) {
+      const next = v.preview[this.selected];
+      if (this.danger) sign('ctAlert', 'If swapped', 'Caught!');
+      else sign(next > 21 ? 'ctAlert' : 'ctBrass', 'If swapped', v.total + ' → ' + next);
+    } else if (v.phase !== 'play') {
+      if (v.won) sign('ctBrass', 'Bet met', icon('check'));
+      else sign(v.phase === 'over' ? 'ctAlert' : 'ctOwed', v.phase === 'over' ? 'Short by' : 'To go', num(v.bet - v.score));
+    } else this.stamp.replaceChildren();
     this.heat.replaceChildren(h('div', h('span', 'Heat'), h('strong', v.heat + '/' + v.maxHeat)),
       h('div.ctPips', Array.from({ length:v.maxHeat }, (_, i) =>
         h('i' + (i < v.heat ? '.filled' : this.selected >= 0 && i < v.heat + v.cost ? '.due' : '')))));
   }
   cards(v, action) {
     // Reuse canvases across moves. The anonymous back has no associated id.
-    const old = new Map();
+    const old = new Map(), move = action && !set.calm;
     for (const el of this.el.querySelectorAll('.ctPaper')) {
-      old.set(el._key, { rect:el.getBoundingClientRect(), pic:el.firstElementChild, box:el.parentElement });
+      old.set(el._key, { rect:move && el.getBoundingClientRect(), pic:el.firstElementChild, box:el.parentElement });
     }
     const made = [];
     const card = (c, where, i, target) => {
-      const key = [c?.id, c?.rank, c?.suit, c?.mark, c?.up, c?.seal, set.four].join('|');
+      const key = c ? [c.id, c.rank, c.suit, c.mark, c.up, c.seal, set.four].join('|') : 'back';
       const prev = old.get(key), sel = where === 'hand' && this.selected === i;
       const face = prev?.pic || (c ? picture('face', { ...c, game:'cheat' }, 164, false)
         : picture('back', { game:'cheat', id:this.app.profile?.s.cheat?.looks.back || 'lotus' }, 142, false));
@@ -177,7 +228,7 @@ export class CheatTable {
     if (v.sleeve) {
       this.holster.replaceChildren(card(v.sleeve, 'sleeve', 0, this.holster), h('b', v.swapped ? 'Used' : 'Sleeve'));
       this.holster.classList.toggle('spent', !!v.swapped);
-      this.holster.classList.toggle('chosen', this.selected >= 0);
+      this.holster.classList.toggle('chosen', this.selected >= 0 && !this.danger);
       this.holster.setAttribute('aria-label', 'Sleeve, ' + cardName(v.sleeve, 'cheat'));
     } else this.holster.replaceChildren();
     this.houseTotal.textContent = 'Dealer  ' + val(v.dealerTotal, v.dealerSoft);
@@ -187,20 +238,52 @@ export class CheatTable {
       box.classList.toggle('ctPerfect', n === 21);
     }
     this.layout();
-    if (!action || set.calm) return;
-    for (const {el, prev, where, i, target} of made) {
-      if (prev && prev.box === target) continue;
-      const q = el.getBoundingClientRect();
-      const swap = prev && prev.box !== target && action === 'swap';
-      const start = swap ? 'translate(' + (prev.rect.x - q.x) + 'px,' + (prev.rect.y - q.y) + 'px) rotate(10deg)' :
-        where === 'house' && i === 1 && action !== 'next' ? 'scaleX(.04)' : 'translate(26px,-22px) rotate(12deg)';
-      const speed = where === 'house' ? set.playSpeed || 1 : 1;
-      el.firstChild.animate([{ transform:start, opacity:swap ? 1 : .1 }, { transform:'none', opacity:1 }],
-        { duration:(swap ? 310 : 200) / speed, easing:'ease-out', fill:'backwards', delay:swap ? 0 : i * 36 / speed });
+    if (!move) return;
+    const rate = set.playSpeed || 1;
+    // Match centers, including the old sleeve's smaller canvas. The destination
+    // card has already taken its final position in the fan.
+    const path = (from, to) => {
+      const dx = from.x - to.x + (from.width - to.width) / 2;
+      const dy = from.y - to.y + (from.height - to.height) / 2;
+      const scale = from.width / Math.max(1, to.width);
+      return { dx, dy, scale, origin:'translate(' + dx + 'px,' + dy + 'px) scale(' + scale + ')' };
+    };
+    for (const { el, prev, where, i, target } of made) {
+      const pic = el.firstChild;
+      if (where === 'house' && i === 1 && v.phase !== 'play' && old.has('back')) {
+        // Reuse the actual anonymous back. No face exists until the public
+        // result contains it, and no hidden-card ID goes into the DOM.
+        const hidden = old.get('back'), back = hidden.pic;
+        const { origin } = path(hidden.rect, el.getBoundingClientRect());
+        back.classList.add('ctTurning');
+        back.setAttribute('aria-hidden', 'true');
+        el.append(back);
+        const edge = angle => 'perspective(600px) translateY(-5%) rotateY(' + angle + 'deg)';
+        const face = this.animate(pic, [{transform:edge(-90)}, {transform:'none'}], 170/rate, 140/rate);
+        this.animate(back, [{transform:origin,opacity:1}, {transform:edge(90),opacity:1}], 140/rate);
+        if (face) face.addEventListener('finish', () => back.remove(), {once:true});
+        else back.remove();
+      } else if (prev && (action !== 'next' || where === 'sleeve')) {
+        const swap = prev.box !== target, q = el.getBoundingClientRect();
+        const { dx, dy, scale, origin } = path(prev.rect, q);
+        if (!swap && Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
+        const from = {transform:origin};
+        const to = {transform:'none'};
+        if (swap) {
+          const arc = where === 'sleeve' ? 1 : -1;
+          this.animate(pic, [from, {
+            transform:'translate(' + dx*.5 + 'px,' + (dy*.5 + q.height*.17*arc) + 'px) rotate(' + arc*9 + 'deg) scale(' + ((scale+1)*.56) + ')',
+            offset:.42
+          }, to], 360);
+        } else this.animate(pic, [from, to], where === 'house' ? 210/rate : 180);
+      } else if (action === 'next') {
+        this.dealCard(pic, 2*i + (where === 'house' ? 1 : 0), rate);
+      } else this.dealCard(pic, where === 'house' ? Math.min(12, 5 + 2*(i-2)) : 0, where === 'house' ? rate : 1);
     }
   }
   pump(action) {
     if (this.dead) return;
+    this.stopMotion();
     this.t.drain();
     const prev = this.v, v = this.v = this.t.view();
     if (v.last?.steps?.length) {
@@ -214,18 +297,29 @@ export class CheatTable {
     this.inventory();
     this.buttons(v);
     this.cards(v, action);
-    if (action && prev) {
-      if (prev.count !== v.count) pop(this.count.querySelector('strong'), 1.36);
-      if (prev.heat !== v.heat) pop(this.heat.querySelector('strong'), 1.25);
-      if (v.last?.points && !set.calm) {
-        pop(this.hint, 1.12, 260);
+    if (action && prev && !set.calm) {
+      const tempo = set.speed || 1, reveal = v.last ? 150/(set.playSpeed || 1) : 0;
+      const pulse = [{transform:'scale(1)'}, {transform:'scale(1.17)'}, {transform:'scale(1)'}];
+      if (prev.count !== v.count) this.animate(this.count.querySelector('strong'), pulse, 235, reveal);
+      if (prev.heat !== v.heat) {
+        this.animate(this.heat.querySelector('strong'), pulse, 250);
+        const pips = this.heat.querySelectorAll('.ctPips i');
+        for (let i = Math.min(v.heat, prev.heat); i < Math.max(v.heat, prev.heat); i++) {
+          this.animate(pips[i], [{background:'#fff1b9'}, {background:v.heat > prev.heat ? '#f07d31' : '#ede0b832'}], 340, 45*i);
+        }
+      }
+      if (v.last) {
+        this.animate(this.hint, [{transform:'translateY(4px) scale(.955)'}, {transform:'none'}], 230/tempo, reveal);
+        if (!this.classic) this.animate(this.stamp, [{transform:'scale(1.12) rotate(-3deg)'}, {transform:'none'}], 195/tempo, reveal);
+      }
+      if (v.last?.points) {
         const used = new Set(v.last.steps.filter(s => s.by === 'joker').map(s => s.i));
         let delay = 0;
         for (const i of used) {
           const el = this.tray.children[i];
           if (!el) continue;
-          el.animate([{ transform:'none' }, { transform:'translateY(-4px) scale(1.06)', boxShadow:'0 0 10px #f8d783' },
-            { transform:'none' }], { duration:300 / set.speed, delay:delay / set.speed });
+          this.animate(el, [{ transform:'none' }, { transform:'translateY(-4px) scale(1.06)', boxShadow:'0 0 10px #f8d783' },
+            { transform:'none' }], 300 / tempo, reveal + delay / tempo);
           delay += 68;
         }
       }
@@ -240,13 +334,17 @@ export class CheatTable {
       return el;
     };
     this.hint.className = 'ctHint';
+    this.hint.removeAttribute('aria-label');
     this.el.classList.toggle('ctResolved', v.phase !== 'play');
     if (v.phase !== 'play') {
       const a = v.last;
       const title = a ? outcome(a) : v.won ? 'Table won' : 'Table over';
-      this.hint.replaceChildren(h('b', title, a?.points ? '   +' + num(a.points) : '', a ? icon('info') : null),
-        h('small', a?.points ? num(a.chips) + ' chips × ' + mul(a.mult) + ' mult' : a?.text || ''));
-      if (a?.points || v.won) this.hint.classList.add('ctWin');
+      const paid = a?.points ? '  +' + num(a.points) + ' pts' : '';
+      const gold = a?.gold ? ' · ' + signed(a.gold) + ' gold' : '';
+      this.hint.replaceChildren(h('b', title, paid, a ? icon('info') : null),
+        h('small', a?.points ? num(a.chips) + ' chips × ' + mul(a.mult) + ' mult' + gold : a?.text || ''));
+      if (a?.outcome === 'win' || v.won) this.hint.classList.add('ctWin');
+      else if (a?.outcome !== 'push') this.hint.classList.add('ctCaution');
       this.actions.replaceChildren(done ? control('finish', this.classic ? 'Finish' : v.won ? 'Cash out' : 'End run', 'gold') :
         control('next', this.classic ? 'Deal again' : 'Next deal', 'gold'));
       return;
@@ -255,8 +353,11 @@ export class CheatTable {
     let title = '', sub = '';
     if (i >= 0) {
       const predicted = v.preview[i];
-      title = this.danger ? 'Heat ' + v.heat + ' + ' + v.cost + ' reaches the limit' : short(v.hand[i]) + '  ↔  ' + short(v.sleeve) + '     ·     ' + v.total + ' → ' + predicted;
-      sub = this.danger ? 'Caught! You’ll lose this deal.' : predicted > 21 ? 'That still busts. Pick another card.' : 'Tap here to inspect both cards.';
+      title = this.danger ? 'Heat ' + v.heat + ' + ' + v.cost + ' reaches the limit' :
+        short(v.hand[i]) + ' out · ' + short(v.sleeve) + ' in · Heat ' + v.heat + ' → ' + (v.heat + v.cost);
+      sub = this.danger ? 'You’ll lose the deal and reset your heat.' : predicted > 21 ? 'That still busts. Pick another card.' : 'Tap here to inspect both cards.';
+      if (!this.danger) this.hint.setAttribute('aria-label', 'Swap ' + cardName(v.hand[i], 'cheat') + ' for ' + cardName(v.sleeve, 'cheat') +
+        '. Total ' + v.total + ' to ' + predicted + '. Heat ' + v.heat + ' to ' + (v.heat + v.cost) + '. ' + sub);
     } else if (bust) {
       title = 'Over 21';
       sub = v.canSwap && !this.danger ? 'Save it with a swap or fold.' : 'Fold to give up this deal.';
@@ -269,7 +370,8 @@ export class CheatTable {
     } else if (v.canSwap) {
       title = this.picking ? 'Which card goes up your sleeve?' : v.total === 21 ? 'Twenty-one! Stand to play it.' : 'Tap a card in your hand to swap it.';
     } else title = v.total === 21 ? 'Twenty-one! Stand to play it.' : 'Beat the dealer without going over 21.';
-    this.hint.classList.toggle('ctCaution', bust || this.danger);
+    this.hint.classList.toggle('ctCaution', (i >= 0 ? v.preview[i] > 21 : bust) || this.danger);
+    this.hint.classList.toggle('ctPreview', i >= 0);
     this.hint.replaceChildren(h('b', title), sub ? h('small', sub) : null);
     this.actions.replaceChildren(
       control('hit', 'Hit', 'green', null, v.canHit),
@@ -302,7 +404,9 @@ export class CheatTable {
       if (this.selected < 0) {
         this.picking = !this.picking;
         this.buttons(v);
-        if (this.picking && !set.calm) this.playerCards.animate([{ transform:'translateY(0)' }, { transform:'translateY(-7px)' }, { transform:'none' }], 330);
+        if (this.picking) for (const card of this.playerCards.children) {
+          this.animate(card.firstChild, [{transform:'none'}, {transform:'translateY(-6px)'}, {transform:'none'}], 260);
+        }
         return;
       }
       if (this.danger) {
@@ -315,9 +419,12 @@ export class CheatTable {
     this.selected = -1;
     this.app.saveRun(true);
     this.pump(action);
-    if (this.v.phase === 'play') sfx(action === 'swap' ? 'steal' : 'deal');
-    else if (this.v.last?.outcome === 'win') sfx('combo');
-    else { sfx('reveal'); if (this.v.last?.outcome === 'caught') buzz(45); }
+    if (this.v.phase === 'play') sfx(action === 'swap' ? 'swap' : 'deal');
+    else {
+      const result = this.v.last?.outcome;
+      sfx(({ win:'combo', caught:'caught', push:'push', bust:'bust', loss:'stand' })[result] || 'reveal');
+      if (result === 'caught') buzz(45);
+    }
   }
   key(e) {
     if (!this.ready() || e.repeat || e.metaKey || e.altKey || e.ctrlKey) return;
@@ -389,6 +496,7 @@ export class CheatTable {
   resume() { if (!this.dead) { this.paused = false; this.pump(); } }
   destroy() {
     this.dead = true;
+    this.stopMotion();
     this.offSize();
     removeEventListener('keydown', this.onKey);
     cancelAnimationFrame(this.score._r);

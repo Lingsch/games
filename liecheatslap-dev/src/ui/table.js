@@ -1,4 +1,5 @@
-import { rememberScore } from './recap-data.js';
+import { scoreReceived } from './play-feedback.js';
+import { exact, rememberScore } from './recap-data.js';
 import { scoreTap } from './recap.js';
 import { farmPortrait } from '../art/farm-portraits.js';
 import { openGuide } from './guide.js';
@@ -92,36 +93,104 @@ export class TableScreen {
     this.jk.forEach((o, i) => { o.i = i; const d = this.run.s.jokers[i] || o.j; if (o.w !== jw || redraw) { o.w = jw; o.el.style.width = jw + 'px'; o.el.style.height = jw * 1.4 + 'px'; o.el.style.marginLeft = -jw / 2 + 'px'; o.el.style.marginTop = -jw * .7 + 'px'; o.el.querySelector('.pic')?.remove(); o.el.querySelector('.fin')?.remove(); o.el.append(goodPicture(this.game, { kind: 'joker', id: o.j.id }, jw)); if (d.finish) o.el.append(h('i.fin.' + d.finish)); if (o.j.active) o.el.append(h('i.useit', icon('tap'))); } o.sp.to(x0 + i * step, L.jokers.y + jw * .7, ((i * 37) % 5 - 2) * .7, 1); if (!o.set) { o.sp.jump(); o.set = true; } });
   }
   syncJokers(v) { v.jokers.forEach((j, i) => { const o = this.jk[i]; if (!o) return; o.j = j; o.el.classList.toggle('spent', !!j.active && !j.ready); o.el.classList.toggle('off', !!j.off); }); }
-  jokerPop(i, text, cls = '') { const o = this.jk[i]; if (!o) return; o.sp.kick(4.2, rand(-1, 1) * 160); if (text) this.label(text, o.sp.x, o.sp.y + (this.L.wide ? -o.w * .8 - i % 2 * 19 : o.w * .58 + i % 2 * 17), cls || 'jt'); }
+  jokerPop(i, text, cls = '') {
+    const o = this.jk[i];
+    if (!o) return;
+    o.el.classList.add('activated');
+    clearTimeout(o.highlight);
+    o.highlight = setTimeout(() => o.el.classList.remove('activated'), 420);
+    o.sp.kick(4.2, rand(-1, 1) * 160); if (text) this.label(text, o.sp.x, o.sp.y + (this.L.wide ? -o.w * .8 - i % 2 * 19 : o.w * .58 + i % 2 * 17), cls || 'jt'); }
   useJoker(i) { if (this.busy || this.paused || this.over) return; this.sync(); if (!this.t.use(i)) { sfx('no'); this.jk[i].sp.kick(0, 200); return; } sfx('power'); this.jokerPop(i); this.pump(); }
   buildItems(v) { this.items.replaceChildren(); const L = this.L, n = v.items.length, w = L ? Math.floor(clamp(Math.min(L.itemH ? L.itemH / 1.42 : L.dock.h * .5, ((L.itemRoom || 300) - 6 * (n - 1)) / Math.max(1, n)), 36, 74)) : 50; this.items.style.setProperty('--lap', L?.itemRoom ? Math.min(6, (L.itemRoom - w * n) / Math.max(1, n - 1)) + 'px' : '6px'); for (const it of v.items) { const el = h('div.it' + (it.ready ? '' : '.dim'), { style: { width: w + 'px', height: w * 1.4 + 'px' } }, goodPicture(this.game, it, w)); tap(el, () => this.showItem(it.i)); this.items.append(el); } }
   // --- the words that jump out
   label(text, x, y, cls = '', ms = 760) { const el = h('div.lb.' + (cls || 'plain').replace(/ /g, '.'), rich(text)); el.style.top = clamp(y, 30, this.H - 20) + 'px'; el.style.animationDuration = ms + 'ms'; this.layer.append(el); const w = el.offsetWidth / 2 + 6; el.style.left = clamp(x, Math.min(w, this.W / 2), Math.max(this.W - w, this.W / 2)) + 'px'; setTimeout(() => el.remove(), ms); return el; }
   shout(text, cls = '', ms = 900, sub) { const el = h('div.shout.' + (cls || 'gold'), { style: { animationDuration: ms + 'ms' } }, h('span', text), sub ? h('small', rich(sub)) : null); this.words.replaceChildren(el); setTimeout(() => el.remove(), ms); return el; }
   shake(k = 8) { if (!set.shake || set.calm) return; const f = []; for (let i = 0; i < 7; i++) f.push({ transform: `translate(${rand(-k, k) * (1 - i / 7)}px,${rand(-k, k) * (1 - i / 7)}px) rotate(${rand(-.3, .3) * k / 8}deg)` }); f.push({ transform: 'none' }); this.el.animate(f, { duration: 240, easing: 'linear' }); }
-  flash(c = 'rgba(255,240,200,.5)', ms = 180) { const f = h('div.flash', { style: { background: c } }); this.el.append(f); f.animate([{ opacity: 1 }, { opacity: 0 }], ms).onfinish = () => f.remove(); }
+  flash(c = 'rgba(255,240,200,.5)', ms = 180) { if (set.calm) return; const f = h('div.flash', { style: { background: c } }); this.el.append(f); f.animate([{ opacity: 1 }, { opacity: 0 }], ms).onfinish = () => f.remove(); }
   setBar(s, b) { this.fill.style.transform = `scaleX(${clamp(s / b, 0, 1)})`; this.hud.classList.toggle('near', s / b > .8 && s < b); }
   gold(total, amount, x, y, why) { roll(this.goldN, total, 300); pop(this.goldN.parentNode, 1.18); if (amount) { sfx('coin'); this.label((amount > 0 ? '+' : '') + '{' + amount + ' gold}', x ?? this.W - 60, y ?? this.L.head.y + 62, 'gt', 1100); } }
   showRule(r) { this.rule = r; const t = ruleLine(r); this.ruleBox.replaceChildren(t ? h('div.rule', t) : ''); }
   // --- the count
+  receive(ev, instant) {
+    if (this.dead) return;
+    this.cN._t = this.mN._t = null;
+    this.cardAward?.remove();
+    this.countBox.className = 'count';
+    this.mBox.classList.remove('hot');
+    this.plaque.classList.remove('hush');
+    roll(this.score, ev.score, instant ? 0 : 260);
+    pop(this.score, instant ? 1.12 : 1.35);
+    this.setBar(ev.score, ev.bet);
+    scoreReceived(this, ev, instant);
+  }
   async count(ev, find) {
     rememberScore(this.run, ev);
     const q = 1 / (set.speed || 1), S = ev.steps, fast = set.speed >= 4; this.skipCount = false; this.el.querySelector('.coach')?.remove(); const beatIt = ms => this.skipCount || fast ? Promise.resolve() : wait(ms * q); let d = S.length > 26 ? 62 : S.length > 14 ? 88 : S.length > 8 ? 122 : 150, k = 0, lit = false; const before = ev.score - ev.total;
+    // Instant counts still get a receipt. Do not queue one DOM animation,
+    // particle burst or audio source per step just to discard it in one frame.
+    const big = ev.total >= (ev.bet || 300) * .5;
+    const finishSound = () => sfx('total', { big, n: Math.log10(Math.max(1, ev.total)) });
+    if (fast) { finishSound(); return this.receive(ev, true); }
     this.countBox.className = 'count on'; this.cN.textContent = '0'; this.mN.textContent = '0'; this.what.replaceChildren(); this.exBox.replaceChildren(); this.plaque.classList.add('hush'); const names = [];
     for (const s of S) {
+      if (this.dead) return;
+      if (this.skipCount) { finishSound(); return this.receive(ev, true); }
       if (s.by === 'combo') { names.push(h('span.cb', this.comboName(s), h('small', 'level ' + s.level))); this.what.replaceChildren(...names.flatMap((n, i) => i ? [h('i', '×'), n] : [n])); pop(this.what, 1.2); sfx('combo', { n: names.length }); }
       const c = s.card && find ? find(s.card) : null; let txt = s.text || ''; if (s.xmult) txt = `{x${mul(s.xmult)} mult}`; else if (s.mult && s.by !== 'combo') txt = `{+${mul(s.mult)} mult}`; else if (s.chips && s.by !== 'combo') txt = `{+${num(s.chips)} chips}`; else if (s.gold) txt = `{+${s.gold} gold}`;
       if (s.mark) txt = MARKS[s.mark].name + ' ' + txt;
-      if (s.by === 'card' && c) { c.sp.kick(2.4, rand(-60, 60)); this.label(txt, c.sp.x + rand(-8, 8), c.sp.y - c.w * (this.chipLift ?? .62) - k % 3 * 15, 'ct'); sfx(s.xmult ? 'xmult' : 'tick', { n: k }); } else if (s.by === 'card' && s.held) { this.label(txt, this.W / 2, this.L.dock.y - 8, 'ct'); sfx('xmult', { n: k }); }
+      else if (s.up && this.game.materials?.[s.up]) txt = this.game.materials[s.up].name + ' ' + txt;
+      if (s.by === 'joker' && s.id && this.game.jokers[s.id] && txt && this.H >= 520) {
+        const name = this.game.jokers[s.id].name;
+        if (name.length + txt.length < 32) txt = name + '  ' + txt;
+      }
+      if (s.by === 'card' && c) {
+        c.sp.kick(2.4, rand(-60, 60));
+        if (!this.L.wide && this.H < 780) {
+          // Keep the award below the running totals even when a combo wraps.
+          this.cardAward?.remove();
+          const label = this.cardAward = h('div.lb.ct.award', rich(txt));
+          this.countBox.append(label);
+          setTimeout(() => label.remove(), 600);
+        } else {
+          this.label(txt, c.sp.x + rand(-8, 8), c.sp.y - c.w * (this.chipLift ?? .62) - k % 3 * 15, 'ct');
+        }
+        sfx(s.xmult ? 'xmult' : 'tick', { n: k });
+      } else if (s.by === 'card' && s.held) { this.label(txt, this.W / 2, this.L.dock.y - 8, 'ct'); sfx('xmult', { n: k }); }
       else if (s.by === 'joker') { this.jokerPop(s.i, txt); if (c) c.sp.kick(1.8); sfx(s.xmult ? 'xmult' : s.gold ? 'coin' : 'joker', { n: k }); if (s.xmult) this.shake(4); } else if (s.by === 'gatekeeper') { const g = Object.values(this.rivals).find(r => r.id === s.id) || this.rivals[1]; g?.nudge(); this.label(txt || s.text, c ? c.sp.x : g?.cx || this.W / 2, c ? c.sp.y : (g?.cy || 80) + 50, 'bad'); sfx('no'); } else if (s.by !== 'combo' && s.by !== 'card') { const n = s.grade ? s.grade[0].toUpperCase() + s.grade.slice(1) : { heat: 'Heat', nerve: 'Nerve', crowd: 'Crowd', hand: s.xmult < 1 ? 'Heavy hand' : 'Light hand' }[s.by] || s.text || ''; const x = s.xmult ? '×' + mul(s.xmult) : s.xchips ? '×' + mul(s.xchips) + ' chips' : s.mult ? '+' + mul(s.mult) : s.chips ? '+' + num(s.chips) : s.gold ? '+' + s.gold : ''; if (n || x) { const e = h('span' + (s.xmult < 1 ? '.low' : ''), n + ' ', x ? h('b', x) : null); this.exBox.append(e); pop(e, 1.3, 180); } sfx('grade'); }
-      const [a, b] = s.run; if (this.cN._t !== a) { this.cN.textContent = num(a); this.cN._t = a; pop(this.cBox, 1.1, 130); } if (this.mN._t !== b) { this.mN.textContent = mul(b); this.mN._t = b; pop(this.mBox, s.xmult ? 1.3 : 1.1, 150); if (s.xmult && s.by !== 'grade') this.mBox.classList.add('hot'); }
-      if (ev.bet && before + a * b >= ev.bet) { if (!lit) { lit = true; this.countBox.classList.add('fire'); sfx('fire'); } const q = this.countBox.getBoundingClientRect(), o = this.el.getBoundingClientRect(); for (const u of [.12, .35, .65, .88]) this.fx.burst(q.x - o.x + q.width * u, q.y - o.y + q.height * .5, { n: 3, c: ['#ffe08a', '#ffb347', '#ff7a2f', '#e4593c'], a: -1.57, v: 170, g: -160, fade: .9, size: 1.3 }); }
+      const [a, b] = s.run;
+      const sync = (el, box, val, scale, ms) => {
+        if (el._t === val) return;
+        const str = Math.abs(val) < 1e6 ? exact(val) : num(val);
+        el.textContent = str;
+        el._t = val;
+        box.classList.toggle('long', str.length > 5);
+        box.classList.toggle('verylong', str.length > 8);
+        pop(box, scale, ms);
+      };
+      sync(this.cN, this.cBox, a, 1.1, 130);
+      sync(this.mN, this.mBox, b, s.xmult ? 1.3 : 1.1, 150);
+      if (s.xmult && s.by !== 'grade') this.mBox.classList.add('hot');
+      if (!lit && ev.bet && ev.score >= ev.bet && before + a * b >= ev.bet) {
+        lit = true;
+        this.countBox.classList.add('fire');
+        sfx('fire');
+        const q = this.countBox.getBoundingClientRect(), o = this.el.getBoundingClientRect();
+        for (const u of [.12, .35, .65, .88]) {
+          this.fx.burst(q.x-o.x+q.width*u, q.y-o.y+q.height*.5,
+            { n:6, c:['#ffe08a','#ffb347','#e4593c'], a:-1.57, v:170, g:-160, fade:.9, size:1.3 });
+        }
+      }
       k++; await beatIt(Math.max(22, d)); d *= .955;
     }
-    this.cN._t = this.mN._t = null; await beatIt(220); const big = ev.total >= (ev.bet || 300) * .5; this.countBox.classList.add('slam'); sfx('total', { big, n: Math.log10(Math.max(1, ev.total)) }); if (big) this.shake(12);
+    await beatIt(220);
+    if (this.dead) return;
+    finishSound();
+    if (this.skipCount) return this.receive(ev, true);
+    this.countBox.classList.add('slam');
+    if (big) this.shake(12);
     const bx = this.L.cx, by = this.L.field.y + 44, tot = h('div.total' + (big ? '.big' : ''), num(ev.total)); tot.style.left = bx + 'px'; tot.style.top = by + 'px'; this.layer.append(tot); this.fx.burst(bx, by, { n: big ? 44 : 16, c: [ '#f7dc8c', '#e3b04b', '#fff3cf' ], v: big ? 520 : 300, k: 'star' }); if (big) { this.fx.ring(bx, by, { R: 260 }); this.mBox.classList.remove('hot'); }
-    await beatIt(big ? 520 : 330); const r = this.score.getBoundingClientRect(), e = this.el.getBoundingClientRect(); if (!this.skipCount && !fast) await tot.animate([{ transform: 'translate(-50%,-50%) scale(1)' }, { transform: `translate(calc(-50% + ${r.x + r.width / 2 - e.x - bx}px), calc(-50% + ${r.y + r.height / 2 - e.y - by}px)) scale(.3)`, opacity: .7 }], { duration: 230 * q, easing: 'cubic-bezier(.6,0,.9,.5)' }).finished.catch(() => 0); tot.remove();
-    roll(this.score, ev.score, 260); pop(this.score, 1.35); this.setBar(ev.score, ev.bet); this.countBox.className = 'count'; this.mBox.classList.remove('hot'); this.plaque.classList.remove('hush');
+    await beatIt(big ? 520 : 330); const r = this.score.getBoundingClientRect(), e = this.el.getBoundingClientRect(); if (!this.skipCount && !set.calm) await tot.animate([{ transform: 'translate(-50%,-50%) scale(1)' }, { transform: `translate(calc(-50% + ${r.x + r.width / 2 - e.x - bx}px), calc(-50% + ${r.y + r.height / 2 - e.y - by}px)) scale(.3)`, opacity: .7 }], { duration: 230 * q, easing: 'cubic-bezier(.6,0,.9,.5)' }).finished.catch(() => 0); tot.remove();
+    this.receive(ev, false);
   }
   comboName(s) { return s.name || this.game.combos[s.id]?.name || s.id; }
   // --- time
@@ -158,6 +227,6 @@ export class TableScreen {
   on_race(e) { const r = this.rivals[e.seat]; if (!r) return; r.el.classList.add('racing'); r.race.firstChild.style.transform = `scaleX(${clamp(e.score / e.bet, 0, 1)})`; r.el.classList.toggle('danger', e.score / e.bet > .7); this.label('+' + num(e.gain), r.cx, r.cy + this.L.ph * .5, 'bad', 900); }
   on_freeze(e) { for (const r of e.seat == null ? Object.values(this.rivals) : [this.rivals[e.seat]]) if (r) r.el.classList.add('frozen'); sfx('freeze'); this.flash('rgba(150,210,235,.35)', 300); }
   on_rules() { const v = this.t.view(); if (!this.t.s?.rules?.race) for (const r of Object.values(this.rivals)) r.el.classList.remove('racing', 'danger'); this.setBar(v.score, v.bet); this.goal.textContent = num(v.bet); }
-  destroy() { this.dead = true; this.offs.forEach(f => f()); this.fx.gone(); for (const c of this.cards.values()) c.remove(); for (const r of Object.values(this.rivals)) r.sp.gone(); for (const j of this.jk || []) j.sp.gone(); this.el.remove(); }
+  destroy() { this.dead = true; clearTimeout(this.slowT); this.glint?.cancel(); cancelAnimationFrame(this.score?._r); this.offs.forEach(f => f()); this.fx.gone(); for (const c of this.cards.values()) c.remove(); for (const r of Object.values(this.rivals)) r.sp.gone(); for (const j of this.jk || []) j.sp.gone(); this.el.remove(); }
 }
 export { handArt, LOOKS, portrait };
