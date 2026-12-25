@@ -1,6 +1,6 @@
 // The whole game, including art and fonts, lives in one HTML file.
 // A missing icon or optional sync helper shouldn't prevent offline play.
-const V = 'lcs-7f59880d6994', HOME = new URL('./', self.registration.scope).href;
+const V = 'lcs-d256e57c817b', HOME = new URL('./', self.registration.scope).href;
 const EXTRA = ['manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', '../sync.js']
   .map(file => new URL(file, HOME).href);
 const SYNC = EXTRA[EXTRA.length - 1];

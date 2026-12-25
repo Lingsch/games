@@ -1,6 +1,16 @@
 # Lie, Cheat and Slap handoff
 
-25 December 2026, version 2.8.0.
+25 December 2026, version 3.0.0.
+
+## 3.0.0 character portraits
+
+Lie recruits Critters into The Barnyard. Cheat recruits Cowboys into The Posse. Slap recruits Pharaohs into The Court. Each cast has 120 illustrated characters, including ten Farmyard Legends, Outlaws or Egyptian Gods. God cards in Slap remain single-use combo upgrades. The Wild deck still has four playable Jokers.
+
+The 2.8.0 source and live game are preserved at branch `LCS-old`, commit `cc72bc94a7b5c16358501a069de9d16d52ccede3`. The unlisted `lcs-old/` page is the standalone 2.8.0 document with a new page title and a separate local save prefix, `lcsOld.`. It has no cloud synchronization. Keep it separate from the main game's `lcs.` keys and service worker. To roll back the main game, restore just this game's paths from that commit, keeping other games' work intact.
+
+Character presentation is in `src/core/cast.js`, the three name lists in `src/content` and their matching portrait renderers in `src/art`. The old internal kinds, IDs, prices, rarity, achievements, unlock conditions and run curve are preserved. `legacyName` maps previous names to the new roster. Keep new names and casts keyed by the current IDs. Effects and player saves use the same keys.
+
+At release, 682 tests passed. One seeded simulation for each of the 960 deck and difficulty combinations matched the archived build's complete result row. The resume suite checked 1,438 continuations. An offline update test reopened a saved market with the same inventory, payout and sale value.
 
 ## 2.8.0 difficulty and progression
 

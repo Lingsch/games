@@ -178,7 +178,7 @@ export class LieTable extends TableScreen {
       if (claim) {
         const mine = v.hand.filter(h => !h.hidden && isTrue(h.card,claim)).length;
         const total = this.run.s.cards.filter(c => isTrue(c,claim)).length;
-        T.push([claim.words,mine+'/'+total,false,'Bean Counter counts matches in your visible hand and the full deck at the deal. Wild cards count. Special powers can change what a rival can claim. A Catch gives +2 mult per match you hold, up to +6.']);
+        T.push([claim.words,mine+'/'+total,false,this.game.jokers.bean_counter.name + ' counts matches in your visible hand and the full deck at the deal. Wild cards count. Special powers can change what a rival can claim. A Catch gives +2 mult per match you hold, up to +6.']);
       }
     } if (v.weight != null && Math.abs(v.weight - 1) > .001) T.push(['Hand', '×' + mul(v.weight), v.weight < 1, v.weight < 1 ? 'You hold more cards than you were dealt, so everything scores less.' : 'You hold fewer cards than you were dealt, so everything scores more.']); if (v.crowd > 1) T.push(['Crowd', '×' + mul(v.crowd), false, 'The more rivals at the table, the more your own plays score.']); if (v.lies != null) T.push(['Lies left', v.lies, v.lies < 2, 'After these, every lie you tell gets called.']); if (v.dawn != null && v.dawn <= 8) T.push(['Laps till dawn', v.dawn, true, 'Times round the table before the night is over. Meet the bet before then.']); if (v.streak?.lies > 1) T.push(['Lies in a row', v.streak.lies, false, 'From the third on, each lie that passes also counts as a Web of Lies.']); if (this.scale !== 1) T.push(['Clock', '×' + this.scale]); const k = JSON.stringify(T); if (k !== this._t) { this._t = k; this.tags.replaceChildren(...this.tagRow(T)); }
   }

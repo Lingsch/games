@@ -1,5 +1,6 @@
 // Read only the numbers already banked by the game. These rewards never
 // enter the decks, run state, random streams or ordinary unlock queues.
+import { cast } from './cast.js';
 import { completion } from './progress.js';
 
 const games = ['lie', 'cheat', 'slap'];
@@ -49,7 +50,7 @@ export function honors(profile, trials = {}) {
       ['cup','Win a full run.',g.wins,1],
       ['flag','Beat your first trial.',c.trials[0],1],
       ['shield','Beat every trial in this game.',...c.trials],
-      ['gem','Find every Legendary joker.',...c.legends],
+      ['gem','Find every ' + cast[game].legend + '.',...c.legends],
       ['book','Find every collection entry.',...c.collection],
       ['eight','Win all eight difficulties with one deck.',c.mastered[0],1],
       ['crown','Win every difficulty on every deck.',...c.checks],

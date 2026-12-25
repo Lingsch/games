@@ -79,7 +79,7 @@ export const lieTopics = [
     'Catch a lie while holding at least three cards that match the claim. You score both Catch and Proof.',
     ['7♠', '7♥', '7♦'], 'These are in your hand. In a plain deck, a rival claiming two sevens must be lying. Call to score both moves.'),
   move('cuckoo', 'bonus bluff pair false same rank',
-    'Pass exactly two cards of the same rank, both false. Cuckoo Eggs stacks with Bold Lie, even if Chicken Math upgrades that lie to a Whopper. Fieldstones have no rank.',
+    'Pass exactly two cards of the same rank, both false. Cuckoo Eggs stacks with Bold Lie, even if {Fuzzy Math Fran} upgrades that lie to a Whopper. Fieldstones have no rank.',
     ['9♥', '9♣'], 'Claim “two sevens” with a pair of nines. If nobody calls, you score both moves.'),
   move('hayride', 'bonus bait large pile call ten',
     'Get called on the truth when the pile holds at least ten cards, counting the cards you just played. Hayride stacks with Bait.',

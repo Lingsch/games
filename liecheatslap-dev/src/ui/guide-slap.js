@@ -36,7 +36,7 @@ export const slapTopics = [
     id: 'turnover', title: 'When the pile turns over', terms: 'Khepri the Roller gatekeeper boss turnover flip flips flipping reversed reverse upside down bottom top turn over',
     paragraphs: [
       'At {Khepri’s} table, every eighth card played reverses the pile. The cards stay face up. The bottom one comes to the top. Burned cards stay face down underneath.',
-      'Khepri counts across piles, so even a short pile can turn over. Check the new top for a combo right away. Any challenge in progress continues.',
+      'The gatekeeper Khepri counts across piles, so even a short pile can turn over. Check the new top for a combo right away. Any challenge in progress continues.',
     ],
     examples: [
       { cards: ['7♥', '7♣', '2♦', '4♠'], text: 'Before the turn, the 4 is on top. You missed the pair of 7s.' },
@@ -47,7 +47,7 @@ export const slapTopics = [
     id: 'mistakes', title: 'Wrong slaps and burned cards', terms: 'penalty late missed hint burn live dead face down out of cards strike comeback slap back in',
     paragraphs: [
       'Slap without a valid combo and you {burn} a card. It goes face down under the pile. The winner collects it. Only the unburned cards, called {live cards}, form combos and normally earn points. From Clay on, each wrong slap burns one more card than the last.',
-      'Only the first wrong slap on a newly exposed card gives burn bonuses. Tapping it again still costs cards. Two {Rare} jokers reward burns. {Ember Bowl} adds 3 mult per card burned this round. {Burnt Offering} gains 5 chips per card burned and keeps that bonus between rounds.',
+      'Only the first wrong slap on a newly exposed card gives burn bonuses. Tapping it again still costs cards. Two {Rare} Pharaohs reward burns. {Khepri the Firekeeper} adds 3 mult per card burned this round. {Hapu the Sacrificer} gains 5 chips per card burned and keeps that bonus between rounds.',
       'Out of cards? Watch {Cards to get back in}. Slap a combo before that count runs out. Three wrong slaps with an empty stack cost you the round. Feather lets you make repeated comebacks. Devourer allows none.',
       'On Feather and Reed, turn on {Show combos I missed} in Settings to learn the patterns as you play.',
     ],
@@ -73,7 +73,7 @@ export const slapTopics = [
   {
     id: 'rules', title: 'Why a combo didn’t count', terms: 'deck rules all combos special restricted sun bark sunbark daylight nightfall obelisk floodplain twin crowns twincrowns opposites mixed odds evens cursed card patience flipped hidden shifting sands blackout dark learn market',
     paragraphs: [
-      'A combo must include the {top card}. Standard starts with seven patterns. Buy an extra combo at the market to learn it for this run, or keep a joker that grants it. Some decks replace the standard patterns entirely.',
+      'A combo must include the {top card}. Standard starts with seven patterns. Buy an extra combo at the market to learn it for this run, or recruit a Pharaoh that grants it. Some decks replace the standard patterns entirely.',
       '{Opposites} requires both red and black in the combo. {Odds} and {Evens} check the top rank. Aces, Jacks and Kings are odd. Queens are even.',
       '{Patience} requires five live cards in the pile. A {Cursed Card} spoils any combo that uses its rank. {Flipped} changes the challenge tries to Jack 4, Queen 3, King 2 and ace 1.',
       '{Sun Bark} needs a red card on top at the first table and the gatekeeper, and a black one at the middle table. Malachite counts as either. On {Obelisk}, watch for a one-rank step in either direction.',
@@ -93,7 +93,7 @@ export const slapTopics = [
   },
   {
     id: 'sandwich', group: 'Standard combos', title: 'Sandwich', terms: 'sandwiches match middle gap wide net',
-    paragraphs: ['Two matching ranks have one different card between them. The {Wide Net} joker also allows two cards between them.'],
+    paragraphs: ['Two matching ranks have one different card between them. {Ameni the Net Caster} also allows two cards between them.'],
     examples: [{ cards: ['8♣', '4♦', '8♥'], text: 'The second 8 completes the Sandwich around the 4.' }],
   },
   {
@@ -113,27 +113,27 @@ export const slapTopics = [
   },
   {
     id: 'run', group: 'Standard combos', title: 'Run', terms: 'runs straight ascending descending ace order sequence broken stair',
-    paragraphs: ['Three or more ranks go up or down one step at a time. An ace can go below 2 or above King. King, ace, 2 does not count. {Broken Stair} lets you skip a rank between cards.'],
+    paragraphs: ['Three or more ranks go up or down one step at a time. An ace can go below 2 or above King. King, ace, 2 does not count. {Sinuhe the Leaper} lets you skip a rank between cards.'],
     examples: [{ cards: ['8♣', '7♦', '6♥'], text: 'Slap on the 6. A longer Run pays more, if nobody beats you to it.' }],
   },
   {
     id: 'triple', group: 'Extra combos', title: 'Triple', terms: 'triples three of a kind face cards carved triad',
-    paragraphs: ['Learn Triple or hold {Carved Triad}. Slap three matching ranks or three face cards in a row. Jacks, Queens and Kings are faces. Aces don’t count as faces.'],
+    paragraphs: ['Learn Triple or hold {Bek the Sculptor}. Slap three matching ranks or three face cards in a row. Jacks, Queens and Kings are faces. Aces don’t count as faces.'],
     examples: [{ cards: ['K♦', 'J♣', 'Q♥'], text: 'Three different faces still make a Triple.' }],
   },
   {
     id: 'four', group: 'Extra combos', title: 'Four', terms: 'fours four of a kind face cards carved triad',
-    paragraphs: ['Learn Four or hold {Carved Triad}. Slap four matching ranks or four face cards in a row. Four takes the place of Triple when both would count.'],
+    paragraphs: ['Learn Four or hold {Bek the Sculptor}. Slap four matching ranks or four face cards in a row. Four takes the place of Triple when both would count.'],
     examples: [{ cards: ['8♣', '8♦', '8♠', '8♥'], text: 'All four are 8s. If this is the whole pile, you score Four, Double and Top-Bottom.' }],
   },
   {
     id: 'flush', group: 'Extra combos', title: 'Flush', terms: 'flushes suit hearts clubs diamonds spades flood marker cursed suits',
-    paragraphs: ['Learn Flush or hold {Flood Marker}. Slap three or more cards of one suit in a row. On {Suits} and {Cursed Suits}, Flush is the only slap and works from the start.'],
+    paragraphs: ['Learn Flush or hold {Iunu the Tide Reader}. Slap three or more cards of one suit in a row. On {Suits} and {Cursed Suits}, Flush is the only slap and works from the start.'],
     examples: [{ cards: ['4♥', '8♥', 'Q♥'], text: 'Three hearts qualify. Two hearts and a diamond usually don’t.' }],
   },
   {
     id: 'mirror', group: 'Extra combos', title: 'Mirror', terms: 'mirrors palindrome reflect ranks suits hand mirror',
-    paragraphs: ['Learn Mirror or hold {Hand Mirror}. Look for four cards whose suits read the same both ways, using more than one suit. If the ranks read the same both ways, the Mirror pays more and can be longer than four.'],
+    paragraphs: ['Learn Mirror or hold {Ankhet the Seer}. Look for four cards whose suits read the same both ways, using more than one suit. If the ranks read the same both ways, the Mirror pays more and can be longer than four.'],
     examples: [
       { cards: ['2♠', '6♥', '3♥', '8♠'], text: 'The spades surround two hearts. This is a Mirror by suit.' },
       { cards: ['4♠', '7♥', '7♣', '4♦'], text: 'The 4s surround two 7s. This Mirror by rank also earns Top-Bottom if the first 4 started the pile.' },
@@ -141,12 +141,12 @@ export const slapTopics = [
   },
   {
     id: 'fifteen', group: 'Extra combos', title: 'Fifteen', terms: 'fifteens 15 sum add moon calendar',
-    paragraphs: ['Learn Fifteen or hold {Moon Calendar}. Add consecutive cards from the top until you reach 15. Faces count as 10 and aces as 1.'],
+    paragraphs: ['Learn Fifteen or hold {Sah the Stargazer}. Add consecutive cards from the top until you reach 15. Faces count as 10 and aces as 1.'],
     examples: [{ cards: ['2♦', '5♣', '8♥'], text: '8 + 5 + 2 makes 15. You can use more than two cards.' }],
   },
   {
     id: 'twentyone', group: 'Extra combos', title: 'Twenty-One', terms: 'twenty one twentyone 21 sum add blackjack moon calendar',
-    paragraphs: ['Learn Twenty-One or hold {Moon Calendar}. Consecutive cards from the top must add to 21. Face cards count as 10. An ace can count as 1 or 11.'],
+    paragraphs: ['Learn Twenty-One or hold {Sah the Stargazer}. Consecutive cards from the top must add to 21. Face cards count as 10. An ace can count as 1 or 11.'],
     examples: [{ cards: ['A♠', 'J♥'], text: 'Count the ace as 11 and the Jack as 10.' }],
   },
   {
@@ -159,7 +159,7 @@ export const slapTopics = [
   },
   {
     id: 'joker', group: 'Deck combos', title: 'Joker card', terms: 'wild deck jokers slap playing card',
-    paragraphs: ['The {Wild} deck adds four Joker playing cards. Slap one as soon as it lands. Jokers you buy for your row stay beside the pile and give bonuses instead.'],
+    paragraphs: ['The {Wild} deck adds four Joker playing cards. Slap one as soon as it lands. Recruit Pharaohs to {The Court} for bonuses that last across tables.'],
     examples: [{ cards: ['*'], text: 'This single playing card is enough to claim the pile.' }],
   },
   {

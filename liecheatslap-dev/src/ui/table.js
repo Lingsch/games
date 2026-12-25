@@ -49,7 +49,7 @@ export class TableScreen {
     this.score = h('b.now', '0'); this.goal = h('span.goal', num(v.bet)); this.fill = h('i'); this.goldN = h('b', num(v.gold)); this.tags = h('div.tags');
     this.hud = h('header.hud', h('button.ic', { 'aria-label': 'Pause', tap: () => this.pause() }, icon('pause')), h('div.betbox', h('div.nums', this.score, h('em', 'of'), this.goal), h('div.bar', this.fill)), h('div.purse', icon('ring'), this.goldN));
     scoreTap(this);
-    this.rivalBox = h('div.rivals'); this.jokerBox = h('div.jokers'); this.tray = h('div.tray', h('span', 'Your jokers')); this.field = h('div.field'); this.items = h('div.items'); this.layer = h('div.layer'); this.words = h('div.words');
+    this.rivalBox = h('div.rivals'); this.jokerBox = h('div.jokers'); this.tray = h('div.tray', h('span', this.game.cast.group)); this.field = h('div.field'); this.items = h('div.items'); this.layer = h('div.layer'); this.words = h('div.words');
     this.cN = h('b', '0'); this.mN = h('b', '0'); this.cBox = h('div.tab.chips', this.cN, h('span', 'chips')); this.mBox = h('div.tab.mult', this.mN, h('span', 'mult')); this.what = h('div.what'); this.countBox = h('div.count', this.what, h('div.pair', this.cBox, h('i.by', '×'), this.mBox), this.exBox = h('div.exs2'));
     this.plaque = h('div.plaque'); this.ruleBox = h('div.rulebox');
     this.el.append(this.boardAt, this.light, this.field, this.hud, this.tags, this.ruleBox, this.rivalBox, this.tray, this.jokerBox, this.plaque, this.layer, this.items, this.countBox, this.words); this.fx = new Fx(this.el);

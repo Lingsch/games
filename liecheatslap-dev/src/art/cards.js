@@ -11,7 +11,11 @@ import { C, Brush, mural, pave, canvas, rng, shade, shape } from './kit.js';
 import { B } from './beasts.js';
 import { P, SUIT } from './props.js';
 import { bust, figure, head } from './people.js';
-import { paint, SLAP_ART, LIE_ART, BG } from './scenes.js';
+import { portrait as cowboy } from './cowboys.js';
+import { portrait as critter } from './critters.js';
+import { portrait as pharaoh } from './pharaohs.js';
+import { cast } from '../core/cast.js';
+import { paint } from './scenes.js';
 
 export const RANKS = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 export const W = 100, H = 140;
@@ -265,10 +269,68 @@ const AMULET_ART = {
   },
   torch: a => { a.r(-5, 0, 10, 45, C.brick); P.flame(a, { y: -16, s: .75 }); a.r(-16, 8, 32, 8, C.gold); },
   loop: a => P.ankh(a), scales: a => P.scales(a), scarab: (a, g) => B.scarab(a, { wings: g }), case: a => P.scroll(a), djed: a => P.djed(a), knot: a => P.knot(a), plume: a => P.feather(a, { c: C.turq }), eye: a => P.wedjat(a), falcon: a => B.falcon(a), cobra: a => B.cobra(a), cat: a => B.cat(a), ear: a => P.ear(a, { c: C.turq }) };
+const portraitOf = { lie: critter, cheat: cowboy, slap: pharaoh };
+const mounts = {
+  lie: ['#6f2735', '#ffdfa1'], cheat: ['#40271e', '#ffcd76'], slap: ['#103e50', '#ffe09a']
+};
+
+// The card art also appears as a thumbnail. Keep the familiar name large,
+// give longer titles a second line and reserve a high-contrast strip for both.
+function signature(x, name, mode, rarity) {
+  const [ink, trim] = rarity === 'L' ? ['#31213c', '#ffdc75'] : mounts[mode];
+  x.save();
+  x.fillStyle = ink; x.strokeStyle = trim; x.lineWidth = .9;
+  x.beginPath();
+  if (mode === 'cheat') {
+    x.moveTo(4,115); x.lineTo(12,110); x.lineTo(88,110); x.lineTo(96,115);
+    x.lineTo(96,131); x.lineTo(89,136); x.lineTo(11,136); x.lineTo(4,131); x.closePath();
+  } else x.roundRect(4,110,92,26,mode === 'lie' ? 9 : 2);
+  x.fill(); x.stroke();
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.font = '900 11px Lintel, serif';
+  const width = s => x.measureText(s).width;
+  const lines = [name], words = name.split(' ');
+  if (width(name) > 91 && words.length > 1) {
+    let best = Infinity;
+    for (let i = 1; i < words.length; i++) {
+      const top = words.slice(0,i).join(' '), sub = words.slice(i).join(' ');
+      const cost = Math.max(width(top), width(sub)*.82) + (/ the$| of$| at$/.test(top) ? 48 : 0)
+        - (top.endsWith(',') || sub.startsWith('the ') ? 18 : 0);
+      if (cost < best) { best = cost; lines[0] = top; lines[1] = sub; }
+    }
+  }
+  const two = lines.length > 1;
+  x.fillStyle = '#fff4d8';
+  if (!two && width(name) < 67) {
+    for (const xx of [12,88]) {
+      x.save(); x.translate(xx,123); x.rotate(Math.PI/4); x.fillStyle=trim; x.fillRect(-1.6,-1.6,3.2,3.2); x.restore();
+    }
+  }
+  x.fillText(lines[0],50,two ? 118.5 : 123.5,83);
+  if (two) {
+    x.fillStyle = trim; x.font = '900 8.8px Lintel, serif';
+    x.fillText(lines[1],50,129.2,83);
+  }
+  x.restore();
+}
+
+function drawCharacter(x, px, o) {
+  const r = o.r || 'C', game = o.game || 'slap', [dark, light] = RARE[r];
+  base(x,px,dark,o.id);
+  mural(x,W,H,px,'cast/'+game+'/'+o.id, a => {
+    a.c.save(); a.c.beginPath(); a.c.roundRect(3,3,94,134,6); a.c.clip();
+    a.c.translate(50,70);
+    portraitOf[game](a,o);
+    a.c.restore();
+  }, { wear:.27, grain:.46 });
+  signature(x, o.name || cast[game].names[o.id] || '', game, r);
+  edge(x,dark,2.8,1.45); edge(x,light,1.05,3.1);
+}
+
 const drawers = {
   face: (x, px, o) => drawFace(x, px, o, o.four),
   back: (x, px, o) => drawBack(x, px, o.game==='cheat'?'west-'+o.id:o.id),
-  joker: (x, px, o) => { const s = (o.game === 'lie' ? LIE_ART : SLAP_ART)[o.id]; frame(x, px, RARE[o.r || 'C'], a => s ? paint(a, s) : a.r(-60, -80, 120, 160, C.stone, 0), o.id); },
+  joker: drawCharacter,
   god: (x, px, o) => { const g = GOD_LOOK[o.game][o.combo]; frame(x, px, ['#24449c', '#e3b04b'], a => { paint(a, [g[0]]); g[1](a); }, 'g' + o.combo); },
   spell: (x, px, o) => { frame(x, px, ['#8a5a24', '#f0dcab'], a => { a.r(-60, -80, 120, 160, '#ecdcb0', 0); for (let i = 0; i < 24; i++) a.l(`-50,${-70 + i * 6} 50,${-69 + i * 6}`, .4, '#d3bd86'); for (const y of [-46, 48]) for (let i = 0; i < 8; i++) a.r(-38 + i * 10, y, 5, 7, i % 3 ? C.ink : C.red, 0); a.at(0, 2, .74, 0, b => (SPELL_ART[o.id] || P.scroll)(b)); }, o.id); },
   curse: (x, px, o) => { frame(x, px, ['#1a1420', '#a03a5a'], a => { a.r(-60, -80, 120, 160, '#3a2440', 0); a.at(0, 0, 1, 0, b => { for (let i = 0; i < 12; i++) b.at(0, 0, 1, i * 30, c => c.s('-2,0! -10,-110! 10,-110! 2,0!', '#4b2d50', 0)); }); a.at(0, 2, .78, 0, b => (CURSE_ART[o.id] || P.ink)(b)); }, o.id); },
@@ -280,11 +342,11 @@ const drawers = {
 };
 // Render any card to a canvas `w` pixels wide.
 export function render(kind, o, w) { const px = w / W, c = canvas(W * px, H * px), x = c.getContext('2d'); x.scale(px, px);
-  if (o.game === 'cheat' && ['joker','god','spell','curse','amulet'].includes(kind)) {
-    const colors = {joker:RARE[o.r||'C'],god:['#603425','#eab957'],spell:['#295e59','#7fe2ce'],curse:['#511e31','#e78070'],amulet:['#8e4a25','#ffc766']};
+  if (o.game === 'cheat' && ['god','spell','curse','amulet'].includes(kind)) {
+    const colors = {god:['#603425','#eab957'],spell:['#295e59','#7fe2ce'],curse:['#511e31','#e78070'],amulet:['#8e4a25','#ffc766']};
     frame(x,px,colors[kind],a=>westernGood(a,kind,o),o.id);
-  } else if (o.game === 'lie' && ['joker', 'god', 'spell', 'curse', 'amulet'].includes(kind)) {
-    const colors = { joker: RARE[o.r || 'C'], god: ['#26576c','#ffcf50'], spell: ['#307251','#ffdfa3'], curse: ['#552347','#e07874'], amulet: ['#8e4a25','#ffc766'] };
+  } else if (o.game === 'lie' && ['god', 'spell', 'curse', 'amulet'].includes(kind)) {
+    const colors = { god: ['#26576c','#ffcf50'], spell: ['#307251','#ffdfa3'], curse: ['#552347','#e07874'], amulet: ['#8e4a25','#ffc766'] };
     frame(x, px, colors[kind], a => farmGood(a, kind, o), o.id);
   } else drawers[kind](x, px, o);
   return c; }

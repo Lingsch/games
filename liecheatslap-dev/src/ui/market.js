@@ -5,7 +5,7 @@ import { farmVictory } from '../art/farm.js';
 // Between tables: getting paid, the market, jars, and the end of a run.
 import { h, tap, rich, num, set, sfx, music, wait, clamp, roll, pop, safe, zoom } from './core.js';
 import { picture, goodPicture, DPR } from './cards.js';
-import { overlay, btn, detail, toast, ask, sheetHeading, closeButton, bigPortrait, RAR, cardName, cardText } from './sheets.js';
+import { overlay, btn, detail, toast, ask, sheetHeading, closeButton, bigPortrait, characterTag, cardName, cardText } from './sheets.js';
 import { icon } from './icons.js';
 import { MARKS } from '../core/marks.js';
 import { badge } from '../art/marks.js';
@@ -28,7 +28,7 @@ const STORES = {
 function serviceName(G, d) {
   const move = G.id === 'slap' ? 'combo' : 'move';
   return ({
-    joker: 'Recruit a joker', god: d.picks === 2 ? 'Raise two ' + move + 's' : 'Raise a ' + move,
+    joker: 'Recruit a ' + G.cast.one, god: d.picks === 2 ? 'Raise two ' + move + 's' : 'Raise a ' + move,
     card: d.picks === 2 ? 'Add two cards' : 'Add a card',
     mark: d.picks === 2 ? 'Mark two cards' : 'Mark a card',
     spell: d.picks === 2 ? 'Cast two spells' : 'Cast a spell', curse: 'Take a curse',
@@ -47,7 +47,7 @@ function description(G, g) {
 }
 function entry(G, g, title, info, inspect, action, sold) {
   const j = g.kind === 'joker' && G.jokers[g.id];
-  const rarity = j && RAR[j.rarity || j.r];
+  const rarity = j && characterTag(G, j);
   const flags = [g.gift && 'Omen', g.tablesLeft && '3-table rental', rarity, g.finish && G.finishes?.[g.finish]?.name].filter(Boolean);
   const copy = h('span.entrycopy', h('span.entryname', title),
     flags.length ? h('span.imprint', flags.join(' · ')) : null, info);
@@ -65,7 +65,7 @@ function storefront(G, s, wide) {
 const LINE = { table: 'Won at the table', round: 'Table won', sweep: 'Clean sweep', empty: 'Out first', interest: 'Interest, 1 for every 5', cartouche: 'Gold cartouches', omen: 'Omen' };
 
 export function cashOut(app, res) { // the lines come up one at a time
-  const run = app.run, G = run.game; return overlay('cash', close => { const list = h('div.lines', (res.did||[]).filter(d=>d.type==='expired').map(d=>h('p.sub', G.jokers[d.id].name+' rental ended.'))), tot = h('b', '0'), go = btn(run.s.phase === 'won' ? 'Go on' : 'To the market', () => close(), 'gold wide'); (async () => { await wait(260); let t = 0; for (const l of [...(res.earned ? [{ why: 'table', amount: res.earned }] : []), ...res.lines]) { const amt = l.amount, row = h('div.ln', h('span', l.why === 'joker' ? G.jokers[l.id]?.name || 'Joker' : l.why === 'sweep' && G.id === 'lie' ? LINE.empty : l.why === 'cartouche' && G.id === 'cheat' ? 'Gold brands' : l.why === 'cartouche' && G.id === 'lie' ? 'Gold ribbons' : LINE[l.why] || l.why), h('b', (amt < 0 ? '−' : '+') + Math.abs(amt), icon('ring'))); list.append(row); t += amt; roll(tot, t, 160); sfx('coin'); await wait(set.speed >= 4 ? 40 : 230 / set.speed); } showDid(run, (res.did || []).filter(d => d.type !== 'gold')); })(); return h('div.sheet', h('h2', { bet: 'Bet met', sweep: 'Clean sweep', empty: 'Out first' }[res.why] || 'Table won'), h('p.sub', (res.killMult ? num(res.score/res.killMult)+' × '+res.killMult+' = ' : '') + `${num(res.score)} scored against a bet of ${num(res.bet)}.`), list, h('div.ln.sum', h('span', 'Gold now'), h('b', num(res.gold), icon('ring'))), h('div.acts', recapButton(run), go)); }, { stay: true });
+  const run = app.run, G = run.game; return overlay('cash', close => { const list = h('div.lines', (res.did||[]).filter(d=>d.type==='expired').map(d=>h('p.sub', G.jokers[d.id].name+' rental ended.'))), tot = h('b', '0'), go = btn(run.s.phase === 'won' ? 'Go on' : 'To the market', () => close(), 'gold wide'); (async () => { await wait(260); let t = 0; for (const l of [...(res.earned ? [{ why: 'table', amount: res.earned }] : []), ...res.lines]) { const amt = l.amount, row = h('div.ln', h('span', l.why === 'joker' ? G.jokers[l.id]?.name || G.cast.one : l.why === 'sweep' && G.id === 'lie' ? LINE.empty : l.why === 'cartouche' && G.id === 'cheat' ? 'Gold brands' : l.why === 'cartouche' && G.id === 'lie' ? 'Gold ribbons' : LINE[l.why] || l.why), h('b', (amt < 0 ? '−' : '+') + Math.abs(amt), icon('ring'))); list.append(row); t += amt; roll(tot, t, 160); sfx('coin'); await wait(set.speed >= 4 ? 40 : 230 / set.speed); } showDid(run, (res.did || []).filter(d => d.type !== 'gold')); })(); return h('div.sheet', h('h2', { bet: 'Bet met', sweep: 'Clean sweep', empty: 'Out first' }[res.why] || 'Table won'), h('p.sub', (res.killMult ? num(res.score/res.killMult)+' × '+res.killMult+' = ' : '') + `${num(res.score)} scored against a bet of ${num(res.bet)}.`), list, h('div.ln.sum', h('span', 'Gold now'), h('b', num(res.gold), icon('ring'))), h('div.acts', recapButton(run), go)); }, { stay: true });
 }
 
 const fullRow = (run, g) => g.kind === 'joker' && g.finish !== 'ka' && run.jokerSpace() === 0;
@@ -107,11 +107,11 @@ async function tradePicker(run, g, key) {
     };
     let chosen;
     const list = h('div.tradelist');
-    const confirm = btn('Choose a joker', () => close(chosen), 'gold two off');
+    const confirm = btn('Choose a ' + game.cast.one, () => close(chosen), 'gold two off');
     confirm.disabled = true;
     run.s.jokers.forEach((j,i) => { if (j.finish !== 'ka') list.append(row(j,i)); });
     return h('div.sheet', h('h2', 'Trade for ' + run.name('joker', g.id)), row(g),
-      h('p.sub', (g.price ? g.price + ' gold before the trade. ' : '') + 'Choose a joker to sell. The new one takes its place.'), list,
+      h('p.sub', (g.price ? g.price + ' gold before the trade. ' : '') + 'Choose a ' + game.cast.one + ' to sell. Your recruit takes that spot.'), list,
       h('div.acts.stick', confirm, btn('Cancel', () => close(), 'quiet')));
   });
   return pick == null ? null : run.trade(key, pick);

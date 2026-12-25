@@ -201,7 +201,7 @@ it('fine_print', () => { const r = reckon({ jokers: ['fine_print'], play: '7S 9H
 
 // --- copies
 it('mimic_ibis', () => { const r = reckon({ jokers: ['mimic_ibis', 'stray_dog'] }); assert.equal(r.sum(0).mult, 4); assert.equal(r.sum(1).mult, 4); assert.equal(reckon({ jokers: ['stray_dog', 'mimic_ibis'] }).sum(1).steps, 0); const g = reckon({ jokers: ['mimic_ibis', 'practiced_liar'], play: '9H' }); assert.equal(g.sum(0).mult, 1); assert.equal(own(g.t, 1), 1, 'it grows once'); const u = sit({ jokers: ['mimic_ibis', 'clay_seal'], due: 7 }); assert.ok(u.use(0)); assert.equal(u.s.sealed, 1); });
-it('old_echo', () => { const r = reckon({ jokers: ['stray_dog', 'limestone_block', 'old_echo'] }); assert.equal(r.sum(2).mult, 4); assert.equal(reckon({ jokers: ['old_echo', 'stray_dog'] }).sum(0).steps, 0); const run = market(); run.cheat({ joker: 'stray_dog' }); run.cheat({ joker: 'old_echo' }); assert.match(run.text('joker', 'old_echo', 1), /\(now \{Stray Dog\}\)$/); });
+it('old_echo', () => { const r = reckon({ jokers: ['stray_dog', 'limestone_block', 'old_echo'] }); assert.equal(r.sum(2).mult, 4); assert.equal(reckon({ jokers: ['old_echo', 'stray_dog'] }).sum(0).steps, 0); const run = market(); run.cheat({ joker: 'stray_dog' }); run.cheat({ joker: 'old_echo' }); assert.match(run.text('joker', 'old_echo', 1), /\(now \{Scraps the Stray\}\)$/); });
 
 // --- legends
 test('joker maat', () => { gives('maat', { play: '7S' }, { xmult: 3 }); gives('maat', { play: '7S 7H 7D' }, { xmult: 3 }); gives('maat', { play: '9H' }, {}); gives('maat', { play: '7S 9H' }, {}); gives('maat', { how: 'bait' }, { xmult: 3 }); gives('maat', { how: 'catch' }, {}); });

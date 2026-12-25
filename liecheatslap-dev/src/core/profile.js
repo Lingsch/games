@@ -9,6 +9,7 @@
 //   { winDeck: 'jacks' } { winDecks: [] } won with these decks
 //   { winHeart: 4 }                       won on this heart or a harder one
 //   { found: 40 }                         different jokers owned
+import { castWords } from './cast.js';
 import { GAME_LIST } from './run.js';
 import { BOARDS, BACKS } from '../content/shared.js';
 
@@ -96,7 +97,7 @@ const WEST_GOALS = {
     ochre:[{stat:'keepers',n:12},'Beat 12 gatekeepers'],
     lapis:[{wins:1},'Win a run of Cheat'],
     malachite:[{stat:'swaps',n:210},'Make 210 sleeve swaps'],
-    papyrus:[{found:50},'Collect 50 different jokers'],
+    papyrus:[{found:50},'Collect 50 different Cowboys'],
     river:[{combo:'drawdown',n:45},'Win 45 Showdowns'],
     carnelian:[{combo:'rescue',n:70},'Win 70 Narrow Escapes'],
   },
@@ -112,7 +113,7 @@ const WEST_GOALS = {
     jackal:[{stat:'keepers',n:42},'Beat 42 gatekeepers'],
     cat:[{stat:'keepers',n:85},'Beat 85 gatekeepers'],
     bees:[{stat:'godsUsed',n:55},'Use 55 Wanted Posters'],
-    ibis:[{found:80},'Collect 80 different jokers'],
+    ibis:[{found:80},'Collect 80 different Cowboys'],
     flames:[{combo:'crook',n:500},'Win 500 Crooked Hands'],
   }
 };
@@ -185,8 +186,8 @@ export class Profile {
       const n = LOOK_GOALS[kind][id]?.winHeart;
       if (n) return 'Win a run on ' + GAME_LIST.lie.hearts[n - 1].name + (n === 8 ? '' : ' or harder');
     }
-    if (kind === 'boards') return (BOARDS.find(x => x.id === id) || {}).goal || null;
-    if (kind === 'backs') return (BACKS.find(x => x.id === id) || {}).goal || null;
+    if (kind === 'boards') return castWords(game, (BOARDS.find(x => x.id === id) || {}).goal) || null;
+    if (kind === 'backs') return castWords(game, (BACKS.find(x => x.id === id) || {}).goal) || null;
     return (GAME_LIST[game][kind][id] || {}).goal || null;
   }
 

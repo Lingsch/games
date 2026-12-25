@@ -2,7 +2,7 @@ import test from 'node:test';
 import { assert, run, table, score, lay, parseCards } from './helpers.mjs';
 import { recentScores, rememberScore, scoreRecord, tableMargin, exact } from '../src/ui/recap-data.js';
 
-test('Slap shows the full Ember Bowl payout and the timing multiplier in order', () => {
+test('Slap shows the full burn payout from Khepri the Firekeeper and the timing multiplier in order', () => {
   const r = run(), t = table({pile:'7S 2H', stack:18, jokers:['ember_bowl','burnt_offering'],rules:{burn:11}});
   t.miss(0, 1);
   lay(t, '7S 7H');
@@ -11,7 +11,7 @@ test('Slap shows the full Ember Bowl payout and the timing multiplier in order',
   const [play] = recentScores(r);
   assert.equal(play.total, e.total);
   assert.deepEqual(play.rows.map(x=>x.running),e.steps.map(s=>s.run));
-  assert.equal(play.rows.find(x=>x.name === 'Ember Bowl').effect, '+33 mult');
+  assert.equal(play.rows.find(x=>x.name === 'Khepri the Firekeeper').effect, '+33 mult');
   assert.ok(play.rows.some(x=>x.by === 'grade' && x.effect.includes('×')));
   assert.deepEqual(e,original);
 });

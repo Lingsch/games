@@ -48,7 +48,7 @@ export class CheatTable {
     this.deal = h('div.ctDeal');
     const dealer = h('button.ctDealer', { tap: () => this.rules() }, this.face,
       h('div.ctWho', this.dealerName, this.rule), this.deal);
-    this.tray = h('div.ctTray');
+    this.tray = h('div.ctTray', { role: 'group', 'aria-label': this.game.cast.group + ' and items' });
     this.houseCards = h('div.ctCards');
     this.playerCards = h('div.ctCards');
     this.houseTotal = h('div.ctTotal');
@@ -175,7 +175,7 @@ export class CheatTable {
     this.count.replaceChildren(h('div', h('span', 'Count'), h('strong', signed(v.count))),
       h('small', v.shoe + ' left', icon(v.rankCount ? 'book' : 'info')));
     this.count.classList.toggle('ctKnown', !!v.rankCount);
-    this.count.setAttribute('aria-label', 'Count ' + signed(v.count) + ', ' + v.shoe + ' left' + (v.rankCount ? '. Open Pocket Ledger' : ''));
+    this.count.setAttribute('aria-label', 'Count ' + signed(v.count) + ', ' + v.shoe + ' left' + (v.rankCount ? '. Open ' + this.game.jokers.ledger.name : ''));
     const choosing = this.selected >= 0;
     this.heat.classList.toggle('ctWarn', this.danger);
     this.heat.classList.toggle('ctProjected', choosing);
@@ -456,8 +456,8 @@ export class CheatTable {
       h('div.ctKey', ['2 to 6', '7 to 9', '10, J, Q, K, A'].map((range, i) => h('div', h('b', ['+1', '0', '−1'][i]), range))),
       words('On a standard deck a {positive count} suggests more high cards remain. A negative count favors low cards. Special decks can change that balance.'),
       words('The shoe has {' + v.shoe + '} cards left. Shuffling resets the count. Swapping never counts the same card twice.'),
-      words('Jokers use the count at the moment you stand. The dealer’s reveal changes the count for the next deal.'),
-      v.rankCount ? h('div', h('h3','Pocket Ledger'), words('This includes any hidden dealer card.'),
+      words('Cowboys use the count at the moment you stand. The dealer’s reveal changes the count for the next deal.'),
+      v.rankCount ? h('div', h('h3',this.game.jokers.ledger.name), words('This includes any hidden dealer card.'),
         h('div.ctLedger', RANK_SHORT.map((r, k) => !k && !v.rankCount[0] ? null : h('div', h('b', k ? r : 'Lead'), v.rankCount[k] ?? 0)))) : null);
   }
   sleeveInfo() {

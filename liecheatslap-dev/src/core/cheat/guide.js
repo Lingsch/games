@@ -23,14 +23,14 @@ export const CHEAT_BASICS=[
   ]),
   topic('count-cards','Counting cards','high low hi lo ledger count unseen shoe rank tally',[
     'The {shoe} holds the cards left to draw. Start at zero. Add 1 for each visible 2 through 6. Subtract 1 for a 10, Jack, Queen, King or ace. Sevens through nines and rankless Lead cards add nothing.',
-    'Your first sleeve card counts once. Swapping adds nothing. A face-down dealer card counts only after it turns over. Joker bonuses use the count when you stand, before the dealer reveals.',
+    'Your first sleeve card counts once. Swapping adds nothing. A face-down dealer card counts only after it turns over. Cowboy bonuses use the count when you stand, before the dealer reveals.',
     'On a regular deck a positive count suggests more high cards remain. Think twice before hitting a hard 15. Special decks can start with many more low or high cards.',
-    'The {Pocket Ledger} joker shows how many of each rank are unseen, including the hidden dealer card. It adds 2 mult on a win if the count was +3 or higher when you stood.',
+    '{Ledger Len} shows how many of each rank are unseen, including the hidden dealer card. It adds 2 mult on a win if the count was +3 or higher when you stood.',
     'If fewer than 12 cards remain between deals, the discards go back into the shoe. The count resets. Your sleeve stays out of that shuffle.',
   ],[{cards:['2♥','6♣','K♠','9♦'],text:'Add one twice, subtract one for the King and ignore the nine. The count is +1.'}]),
   topic('cheat-score','Scoring and Wanted Posters','pot chips mult scoring moves levels poster service broker',[
     'A win always scores Payday with either Straight Arrow or Crooked Hand. Add the chips and mult of each matching move, then count the cards in your hand. Aces give 11 chips even when they count as 1 toward 21.',
-    'Apply card bonuses and jokers, then multiply total chips by total mult. A loss or tie pays zero points.',
+    'Apply card bonuses and Cowboys, then multiply total chips by total mult. A loss or tie pays zero points.',
     'Each move earns 1 XP when it scores. Every 6 XP raises it one level. A {Wanted Poster} raises its matching move immediately. At The Brass Spur, buy a poster from {Today’s stock} or order {Raise a move} from the Broker.',
   ]),
 ];
@@ -69,10 +69,10 @@ export const CHEAT_TIPS={
   velvet:'A natural still beats an ordinary 21. If you have 20, check whether your sleeve can give you an edge.',
   blind:'Save an honest hand for deal three. Deals six and nine carry the same surcharge.',
   jackpot:'The bet on the gate screen already includes the higher price. Level Payday before you sit down.',
-  rain:'Check the inspection limit before each swap. Ice Water helps you cool between deals.',
+  rain:'Check the inspection limit before each swap. {Cool Clara} helps you cool between deals.',
   frost:'A clean even deal cools you. Spend heat on odd deals when a good swap presents itself.',
-  bullet:'Timetable gives you a deal back. A soft 17 in the dealer’s hand will draw another card.',
+  bullet:'{Overtime Ed} gives you a deal back. A soft 17 in the dealer’s hand will draw another card.',
   ace:'If you can manage it, cool off first and keep a winning ace and ten together.',
   judge:'Check the deal number before you aim for a swap. Standing on an even deal saves heat.',
-  captain:'A Tailor raises the inspection limit, buying room for an early swap.',
+  captain:'{Stitch Sloan} raises the inspection limit, buying room for an early swap.',
 };
