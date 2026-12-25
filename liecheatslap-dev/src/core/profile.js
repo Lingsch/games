@@ -47,19 +47,30 @@ const FARM_GOALS = {
   },
 };
 
+// Formerly open jokers. Keep the table thresholds together so existing owners
+// and players who already completed the goals can keep their access on load.
+const jokerMilestones28 = {
+  slap: {rising_nile:18, grave_digger:29, ripe_fig:34, market_scales:41, date_cluster:46,
+    rope_maker:54, royal_tally:60, vault_key:66, rowers_drum:91, twin_horizons:104},
+  lie: {repeated_oath:18, old_magistrate:29, nervous_laugh:35, sworn_witness:46,
+    old_reputation:59, hungry_goat:90, fine_collector:113},
+  cheat: {outlaw:18, tinroof:30, tin:39, baron:45, sundown:62,
+    grace:75, goldrush:90, midnight:113, reed:137},
+};
+
 // Award a milestone as soon as both parts have been earned. There is no reward
 // queue, and no work done on the original goal is discarded. Counts are won
 // tables, not attempts or skips. Difficulty badges never require a table count.
 const milestones = {
   cheat: {
     decks:{penny:55, aces:70, colt:86},
-    jokers:{feather:34, pan:52, press:66, tonic:81, shortcut:97, auction:106, fuse:117, stage:124},
+    jokers:{...jokerMilestones28.cheat, feather:34, pan:52, press:66, tonic:81, shortcut:97, auction:106, fuse:117, stage:124},
   },
   lie: {
     decks:{scarecrow:14,fox:31,stampede:43,low:58,high:69,nofaces:81,faces:95,wild:108,
       glass:126,oracle:137,thief:148,updown:163,stuck:178,free:189,suits:203,singles:214,loud:226,
       skips:237,blindfold:253,confession:275},
-    jokers:{the_weaver:27,fish_story:39,scapegoat:50,bribe_purse:62,clean_record:73,mirror_behind_them:84,
+    jokers:{...jokerMilestones28.lie, the_weaver:27,fish_story:39,scapegoat:50,bribe_purse:62,clean_record:73,mirror_behind_them:84,
       one_voice:97,final_breath:109,bald_faced:120,doorstop:131,infamous:142,calf_yoke:156,
       pitchfork:165,overloaded_donkey:176,gold_tooth:187,balanced_heart:198,temple_dues:210,
       sealed_ledger:222,maat:234,set:246,anubis:258,apep:270},
@@ -70,7 +81,7 @@ const milestones = {
   slap: {
     decks:{pairs:14,blackout:31,opposites:43,faces:58,ascending:69,double:81,red:95,black:108,
       high:126,low:137,oracle:148,wild:163,thief:178,suits:189,glass:203,magic:214,patience:226},
-    jokers:{stone_stair:27,patient_fisherman:39,royal_granary:50,war_chariot:62,gold_weigher:73,
+    jokers:{...jokerMilestones28.slap, stone_stair:27,patient_fisherman:39,royal_granary:50,war_chariot:62,gold_weigher:73,
       mirror_lake:84,water_clock:97,scarab_swarm:109,reed_boat:120,face_thief:131,shedding_snake:142,
       fed_crocodile:156,last_throw:165,crowded_table:176,empty_chairs:187,osiris:210,thoth:222,nut:234,isis:246},
     boards:{ochre:37,malachite:87,papyrus:125,river:167,carnelian:229},
@@ -122,6 +133,7 @@ export class Profile {
 
   static load(obj) {
     const s = obj ? copy(obj) : {};
+    const profile = new Profile(s);
     s.v = 2;
     for (const id of Object.keys(GAME_LIST)) {
       const base = fresh(), have = s[id] || {};
@@ -130,6 +142,11 @@ export class Profile {
       // Earlier curses could award a Legendary before its goal. Keep those finds playable.
       for (const idFound of Object.keys(g.found.joker || {})) {
         if (g.found.joker[idFound] && GAME_LIST[id].jokers[idFound]?.r === 'L') g.open.jokers[idFound] = true;
+      }
+      if (obj?.[id]) for (const joker of Object.keys(jokerMilestones28[id])) {
+        if (g.found.joker?.[joker] || g.jokerMarks[joker] || profile.goal(id, 'jokers', joker).done) {
+          g.open.jokers[joker] = true;
+        }
       }
       // Older saves stored only the best win and the last twenty results.
       // Never fill in unplayed levels or transfer wins from retired decks.
@@ -143,7 +160,7 @@ export class Profile {
       if (!have.looks && id === 'slap' && s.shared) g.looks = { ...looks(), ...s.shared };
     }
     delete s.shared;
-    return new Profile(s);
+    return profile;
   }
   save() { return copy(this.s); }
 
@@ -238,6 +255,10 @@ export class Profile {
     g.best.gold = Math.max(g.best.gold || 0, now.mostGold || 0);
     g.best.gate = Math.max(g.best.gate || 0, r.gate);
     for (const kind in r.found) for (const id of r.found[kind]) (g.found[kind] || (g.found[kind] = {}))[id] = true;
+    // Older runs keep the pool they started with, including purchases made after the update.
+    for (const id of r.found.joker || []) {
+      if (jokerMilestones28[r.game][id] && !r.locked?.includes(id)) g.open.jokers[id] = true;
+    }
     r.banked = { stats: Object.fromEntries(Object.entries(now).filter(([, v]) => typeof v === 'number')), combos: { ...now.combos }, ended: was.ended || false };
     if (over && !r.banked.ended) {
       r.banked.ended = true;

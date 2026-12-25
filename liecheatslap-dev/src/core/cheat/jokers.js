@@ -277,9 +277,17 @@ joker('maverick','Maverick Miles','L','{x4 mult} if you stand on 19 or less and 
 joker('grizzly','Grizzly Boone','L','{x2 chips} when the dealer busts. Make it {x4 chips} if the dealer reaches 25 or more.',
   x=>{if(x.other>21)x.xchips(x.other>=25?4:2);});
 
-// Match the other modes' long-term joker tracks. Every 2.0 joker remains
-// available under the same conditions as before.
+// Diamond Dandy is the first Legendary available from Dead Man’s Deal.
 const challenges={
+  outlaw:[{combo:'crook',n:12},'Win 12 Crooked Hands'],
+  tinroof:[{combo:'longshot',n:6},'Make 6 Long Shots'],
+  baron:[{combo:'honest',n:60},'Win 60 deals without swapping'],
+  sundown:[{combo:'drawdown',n:24},'Win 24 Showdowns'],
+  tin:[{combo:'razor',n:3},'Score 3 Razor’s Edges'],
+  grace:[{combo:'perfect',n:45},'Score Twenty-One 45 times'],
+  goldrush:[{best:'gold',n:40},'Hold 40 gold at once'],
+  midnight:[{combo:'crook',n:100},'Win 100 Crooked Hands'],
+  reed:[{combo:'evening',n:10},'Score 10 High Noons'],
   feather:[{stat:'naturals',n:18},'Win with 18 naturals'],
   pan:[{combo:'honest',n:140},'Win 140 deals without swapping'],
   forge:[{winDeck:'glasspass'},'Win with Glass Pass'],

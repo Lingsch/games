@@ -1,5 +1,5 @@
 // The Slap game: content from src/content plus the logic in this folder, in the shape the shared run layer expects.
-import { flipLimit, revised } from '../pressure.js';
+import { flipLimit, revised, currentCurve } from '../pressure.js';
 import * as TEXT from '../../content/slap.js';
 import * as SHARED from '../../content/shared.js';
 import { byId, nameOf, textOf } from '../words.js';
@@ -169,7 +169,13 @@ export const SLAP = {
   seat(run, offer) {
     const s = run.s, { gate, round } = offer, rules = levelRules(s.heart, s.rules), rng = run.stream('seats', gate, round);
     // A trimmed shared deck must still put a card in every occupied seat.
-    const max = maxRivals(rules, s.cards), min = Math.min(max, rules.rivalsMin || 1);
+    // Highly restricted patterns may have only one legal slap per trip
+    // through the deck. Leave enough cards per seat to see that pattern.
+    const restricted = s.curve === currentCurve && rules.shared && s.mode === 'run' &&
+      s.rules.rivals == null && s.rules.rivalsMin == null && (DECKS[s.deck].slow || 1) >= 1.5;
+    const few = ['solitaire','suits','cursedsuits'].includes(s.deck);
+    const max = Math.min(maxRivals(rules, s.cards), restricted ? (few ? 2 : 3) : 6);
+    const min = Math.min(max, rules.rivalsMin || 1);
     const far = Math.min(1, ((gate - 1) * 3 + round) / 14);
     let n = s.mode === 'classic' ? max : Math.min(max, min + Math.floor((max - min + 0.999) * far));
     if (n > min && s.mode !== 'classic' && round < 2 && rng.chance(0.25)) n--;
@@ -197,6 +203,13 @@ export const SLAP = {
     // extra flips for each rival. Keep old runs and separate stacks intact.
     const rules = { ...s.rules };
     if (s.mode === 'run') rules.killMult = 3;
+    if (s.mode === 'run' && s.curve === currentCurve && rules.shared) {
+      // With five or six rivals the quickest of them nearly always beats a
+      // lone player. Only account for extra hands while they are in play.
+      if (s.heart >= 4 && rules.quick == null) rules.crowdDelay = s.heart>=5 ? .105 : .08;
+      if (rules.comebackCards == null && DECKS[s.deck].slow)
+        rules.comebackCards = Math.round(36 * DECKS[s.deck].slow);
+    }
     if (s.mode === 'run' && rules.dawn == null) {
       const step = rules.shared ? Math.min(7, offer.gate - 1) : 0;
       const taper = [6, 5, 3, 3][s.heart - 1] || 0;

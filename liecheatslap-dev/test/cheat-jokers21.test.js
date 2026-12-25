@@ -193,7 +193,8 @@ test('Every new joker has its own picture, test and reachable goal type',()=>{
   assert.equal(ids.length,70);
   assert.deepEqual(new Set([...Object.keys(fixtures),...Object.keys(growing),'echo','hush','canteen','awning','wrench','bluff','soup']),new Set(ids));
   assert.deepEqual(new Set(Object.keys(frontier)),new Set(ids));
-  assert.equal(ids.filter(k=>!p.open('cheat','jokers',k)).length,22);
+  assert.equal(ids.filter(k=>!p.open('cheat','jokers',k)).length,23);
+  assert.ok(!p.open('cheat','jokers','sundown'));
   for(const id of ids){
     const j=CHEAT.jokers[id];
     assert.equal(typeof frontier[id],'function');

@@ -13,7 +13,7 @@ function at(run,gate,round=0) {
 }
 test('New base bets preserve the openers and raise the final test in each game',()=>{
   for(const [game,prior,now] of [['lie',108000,151200],['slap',165000,227700],['cheat',33600,50400]]){
-    const a=start(game,{curve:25}), b=start(game);
+    const a=start(game,{curve:25}), b=start(game,{curve:261});
     // Compare equal-size tables. The Henhouse deliberately prices extra rivals.
     if (game==='lie') for(const r of [a,b]) for(let i=1;i<=8;i++)r.s.keepers[i]='nosey';
     assert.equal(a.offer().bet,b.offer().bet);
@@ -35,7 +35,7 @@ test('New base bets preserve the openers and raise the final test in each game',
 });
 
 test('An old run keeps its future bets and deadlines on load and same-seed restart',()=>{
-  for(const [game,deck,old,current] of [['lie','standard',18,14],['slap','standard',138,115],['cheat','colt',9,6]]){
+  for(const [game,deck,old,current] of [['lie','standard',18,15],['slap','standard',138,143],['cheat','colt',9,6]]){
     const legacy=start(game,{deck,curve:25});
     assert.equal(legacy.s.curve,undefined);
     const loaded=Run.load(legacy.save());
@@ -122,7 +122,7 @@ test('The scoring budget changes independently of the reaction clocks',()=>{
 test('Slap specialties keep old saves, entry bets and rising gate targets',()=>{
   for (const deck of ['aces','cursedsuits']) {
     const before=start('slap',{deck,curve:26});
-    const now=start('slap',{deck});
+    const now=start('slap',{deck,curve:261});
     assert.equal(now.offer().bet,before.offer().bet);
     const oldPreview=outlook(at(before,8));
     const newPreview=outlook(at(now,8));

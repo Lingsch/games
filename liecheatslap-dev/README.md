@@ -1,6 +1,33 @@
 # Lie, Cheat and Slap handoff
 
-25 December 2026, version 2.7.0.
+25 December 2026, version 2.8.0.
+
+## 2.8.0 difficulty and progression
+
+New regular runs use curve 280. Active runs and same-seed restarts keep their original curve, including 261 from 2.7. Classic, trials and custom keep their own rules. The market forecast shows possible Gate 8 prices from the current deck without selecting the final opponent on the live run. On the first difficulty the normal final bets are 166,300 for Lie, 61,500 for Cheat and 250,500 for Slap. The Henhouse and Dolly Knox cost more.
+
+* Slap on Feather gives Jacks 130 flips at Gate 8, up from 95, with a 295,600 final bet. Standard goes from 180 to 143. Low and Kings face higher targets. Restricted slap patterns get more cards to slap back in and fewer rivals on crowded levels. At high difficulties active rivals slow one another down a little more. Player reaction thresholds stay the same.
+* Lie gives 15 laps from Gate 5 on Chick. The first race is slower on decks where rivals emptied their hands too quickly. County Fair, Barn Dance, Double and silent or blind decks get individual adjustments. Free choice and singles cost more.
+* Cheat keeps deck and boss deal limits. High Stakes and Six Shooter get relief. Penny Ante has higher targets. The regular simulation policy accounts for the lack of high cards in three low shoes.
+* Each mode locks 36 of 120 jokers. One Legendary per mode is immediately eligible for a special draw. The 26 new goals have minimum numbers of tables won. Existing ownership, marks, earned goals and active run pools are preserved.
+
+### Reproduce the balance ledger
+
+Use Node 22 or newer and a new output path per command. Run the same commands on both engines using the 2.8 tools directory with each version's own src folder. The full collection comparison uses the regular bot on all 960 combinations, with 60 seeds at difficulty one and 12 elsewhere. Repeat the first three lines for both versions. Expert checks cover three levels. Fresh starts use the seven playable starter decks. The extra Jacks batch has a distinct prefix. The two bonus combinations run on 2.8 only.
+
+```sh
+node tools/deck-scan.mjs matrix.jsonl 12 7
+node tools/deck-scan.mjs first.jsonl 18 7 1 regular all PASS28/ 12
+node tools/deck-scan.mjs check.jsonl 30 7 1 regular all HOLD28/
+node tools/deck-scan.mjs expert.jsonl 12 7 1,4,8 expert
+node tools/deck-scan.mjs starters.jsonl 100 7 1 fresh,freshExpert start PASS28/
+node tools/deck-scan.mjs starters-more.jsonl 100 7 1 fresh,freshExpert start FARM28/
+node tools/deck-scan.mjs jacks.jsonl 150 7 1 regular,fresh,freshExpert slap:jacks TUNE28/
+node tools/deck-scan.mjs gifts.jsonl 100 7 1 control,rare,legend,pair,bestRare,bestLegend start PASS28/
+node tools/deck-scan.mjs gifts-more.jsonl 100 7 1 control,rare,legend,pair,bestRare,bestLegend start PRIZE28/
+```
+
+Join rows by game, deck, difficulty, policy and seed. Assert unique keys in each comparison. For averages across decks exclude TUNE28 or weight each deck equally. Bonus tests start with a free joker or two, assuming an open collection. Strong picks use a shortlist from the prior carry test. Ordinary shops do not give free starting jokers. The Slap expert reacts faster and the Lie bots can access more information than people can see on some decks. Treat the rates as comparisons between builds, especially with only 12 seeds at higher difficulties.
 
 ## 2.7.0 joker balance
 

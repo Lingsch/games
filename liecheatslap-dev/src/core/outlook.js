@@ -10,11 +10,23 @@ export function outlook(run) {
   const offer=copy.offer();
   const keeper=copy.keeperAt(offer.gate);
   const bossBet=offer.round===2 ? offer.bet : copy.targetAt(offer.gate,2);
+  // Show possible prices without revealing which final opponent was drawn.
+  const finalBets = [];
+  if (mode==='run' && copy.s.gates===8 && !copy.s.endless && offer.gate<8) {
+    const preview = Run.load(copy.save());
+    for (const boss of Object.values(preview.game.gatekeepers)) {
+      if (!boss.last || !preview.game.keeperFits(preview,boss.id)) continue;
+      preview.s.keepers[8]=boss.id;
+      const bet=preview.targetAt(8,2);
+      if (!finalBets.includes(bet)) finalBets.push(bet);
+    }
+    finalBets.sort((a,b)=>a-b);
+  }
   const table=copy.sit();
   return {
     gate:offer.gate, round:offer.round, bet:offer.bet,
     rule:offer.rule?.hidden ? {hidden:true} : offer.rule,
-    keeper, bossBet, ...budget(copy.s, table.s, true)
+    keeper, bossBet, finalBets, ...budget(copy.s, table.s, true)
   };
 }
 

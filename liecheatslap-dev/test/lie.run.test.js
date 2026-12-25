@@ -65,9 +65,10 @@ test('profile: Lie tracks its own unlocks, including boards and backs', () => {
   assert.ok(news.some(n => n.kind === 'backs' && n.id === 'boat'));
   assert.ok(p.open('lie', 'backs', 'boat') && !p.open('slap', 'backs', 'boat')); assert.equal(p.mark('lie', 'double'), 3); assert.equal(p.topHeart('lie', 'double'), 1); assert.equal(p.topHeart('lie', 'eggbasket'), 2); assert.equal(p.topHeart('slap', 'standard'), 2); assert.ok(p.open('lie', 'decks', 'cursed') && p.open('lie', 'jokers', 'medjed'));
 });
-test('every Lie goal can be measured, and a third of the better jokers start locked', () => {
+test('every Lie goal can be measured, and most Rares and Legends start locked', () => {
   const p = Profile.load(null), stats = new Set(), best = new Set(), combos = new Set(); for (const kind of ['decks', 'jokers']) for (const id in LIE[kind]) { const d = LIE[kind][id]; assert.equal(!!d.goal, !!d.need, id); if (!d.goal) continue; const g = p.goal('lie', kind, id); assert.ok(g.text && g.need > 0 && g.have === 0 && !g.done, id); if (d.need.stat) stats.add(d.need.stat); if (d.need.best) best.add(d.need.best); if (d.need.combo) combos.add(d.need.combo); }
-  const locked = p.locked('lie'), by = r => locked.filter(id => LIE.jokers[id].r === r).length, all = r => Object.values(LIE.jokers).filter(j => j.r === r).length; assert.equal(by('L'), all('L') - 1); assert.equal(by('C'), 0); assert.ok(Math.abs(by('U') / all('U') - 1 / 3) < 0.09 && Math.abs(by('R') / all('R') - 1 / 3) < 0.09, `${by('U')}/${all('U')} ${by('R')}/${all('R')}`);
+  const locked = p.locked('lie'), by = r => locked.filter(id => LIE.jokers[id].r === r).length;
+  assert.deepEqual(['C', 'U', 'R', 'L'].map(by), [0, 15, 12, 9]);
   // everything a goal counts is something that really gets counted
   const q = Profile.load(null); for (let k = 0; k < 14; k++) for (const [person, style] of [['good', 'any'], ['good', 'truth'], ['plain', 'any'], ['good', 'lie']]) q.record(playLieRun({ deck: ['standard', 'eggbasket', 'singles', 'nofaces', 'faces', 'double'][k % 6], heart: 1 + (k % 5), seed: 'goal' + k, person: LIARS[person], style }));
   const s = q.s.lie, never = [...stats].filter(k => !s.stats[k]).concat([...best].filter(k => !s.best[k]), [...combos].filter(k => !s.combos[k])); console.log('goals nobody moved in 56 runs:', never.join(' ') || 'none'); assert.ok(never.every(k => ['cleanLastGate', 'honestRounds', 'outlasted', 'faceLies', 'heavyWins', 'emptied', 'cleanKeepers', 'singleRounds', 'plainRounds'].includes(k)), never.join());

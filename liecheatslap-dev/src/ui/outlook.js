@@ -30,6 +30,7 @@ export function marketOutlook(run) {
         h('div.keeper-note',bigPortrait(p.keeper,70,{},game),
           h('div',h('small',p.round===2?'At this table':'Later at Gate '+p.gate+' · '+exact(p.bossBet)+' pts'),
             h('h3',boss.name),h('p',rich(run.text('gatekeeper',p.keeper))))),
+        p.finalBets.length ? h('p.route-rule',rich('Gate 8 gatekeeper · {'+p.finalBets.map(v=>exact(v)).join(' or ')+' points}')) : null,
         h('p.sub','Based on your current deck and items.'),
         btn('Back to market',()=>close(),'gold wide'));
     });

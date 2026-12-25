@@ -156,7 +156,7 @@ export class Table extends BaseTable {
   // How long this rival takes to slap a plain double, on average
   speedOf(p) {
     const s = this.s, style = this.styles[p.seat], crowd = this.inPlay.length;
-    const base = rivalPace(s.rules, s.gate) * style.speed * p.boost * (1 + 0.05 * Math.max(0, crowd - 1)) / (1 + 0.12 * s.restless);
+    const base = rivalPace(s.rules, s.gate) * style.speed * p.boost * (1 + (s.rules.crowdDelay ?? .05) * Math.max(0, crowd - 1)) / (1 + 0.12 * s.restless);
     return this.fx.val('rivalMs', base, { t: this, p });
   }
   quickest() { return this.inPlay.filter(p => !p.barred).sort((a, b) => this.plainSpeed(a) - this.plainSpeed(b))[0] || null; }

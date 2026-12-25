@@ -9,6 +9,7 @@ import { currentCurve } from '../src/core/pressure.js';
 import { playRun, PEOPLE } from './bot.mjs';
 import { playLie, LIARS, resetAppraisal } from './liebot.mjs';
 import { farmShop } from './advanced-lie.mjs';
+import { act } from './cheatbot.mjs';
 import { frontierShop, playDeal } from './advanced-cheat.mjs';
 
 const slapShopper = {
@@ -25,9 +26,19 @@ const slapShopper = {
   reserve: 15
 };
 
+// Never stand on 12 against a low dealer in a shoe with no high cards.
+// Use the same public swap rule as the regular bot for the other decisions.
+function regularDeal(t,deck) {
+  if (t.s.phase === 'play' && ['colt','penny','hardscrabble'].includes(deck)) {
+    const v=t.view();
+    if (v.canHit && v.total < 18 && !(v.canSwap && v.heat + v.cost < v.maxHeat && v.preview.some(n=>n>=19&&n<=21))) return t.hit();
+  }
+  return act(t,'smart');
+}
+
 export function simulate(opts) {
   const { game, seed, profile, deck } = opts;
-  if (game === 'slap') return playRun({...opts, person:PEOPLE.sharp, shopper:slapShopper});
+  if (game === 'slap') return playRun({...opts, person:opts.regular?PEOPLE.average:PEOPLE.sharp, shopper:slapShopper});
   if (game === 'lie') resetAppraisal();
   const run = Run.start(opts);
   opts.start?.(run);
@@ -35,10 +46,10 @@ export function simulate(opts) {
   while (s.phase === 'offer') {
     const table = run.sit();
     if (game === 'lie') {
-      playLie(table, {person:LIARS.sharp, style:'any', seed:seed+'/'+s.gate+'/'+s.round});
+      playLie(table, {person:opts.regular?LIARS.good:LIARS.sharp, style:'any', seed:seed+'/'+s.gate+'/'+s.round});
     } else {
       while (table.s.phase !== 'over') {
-        if (!playDeal(table,deck)) throw Error('No legal action in Cheat on '+seed);
+        if (!(opts.regular ? regularDeal(table,deck) : playDeal(table,deck))) throw Error('No legal action in Cheat on '+seed);
       }
     }
     run.settle();
@@ -54,8 +65,8 @@ export function simulate(opts) {
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
   const [n='70',version='current',set='starter',modes='lie,cheat,slap',level='1',prefix='PRAIRIE26/'] = process.argv.slice(2);
   const curve = version === 'current' ? currentCurve : Number(version), heart = Number(level);
-  if (![25,26,currentCurve].includes(curve) || !Number.isInteger(heart) || heart < 1 || heart > 8 ||
-      !Number.isSafeInteger(+n) || +n < 1) throw Error('Use a positive seed count, curve 25, 26 or current, and level 1 to 8.');
+  if (![25,26,261,currentCurve].includes(curve) || !Number.isInteger(heart) || heart < 1 || heart > 8 ||
+      !Number.isSafeInteger(+n) || +n < 1) throw Error('Use a positive seed count, curve 25, 26, 261 or current, and level 1 to 8.');
   const starter = Profile.load();
   const cases = modes.split(',').flatMap(game => {
     if (!Object.hasOwn(GAMES,game)) throw Error('Unknown game '+game);
