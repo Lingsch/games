@@ -51,8 +51,8 @@ function simulate(opts) {
 
 const [n='70',version='current',set='starter',modes='lie,cheat,slap',level='1',prefix='PRAIRIE26/'] = process.argv.slice(2);
 const curve = version === 'current' ? currentCurve : Number(version), heart = Number(level);
-if (![25,currentCurve].includes(curve) || !Number.isInteger(heart) || heart < 1 || heart > 8 ||
-    !Number.isSafeInteger(+n) || +n < 1) throw Error('Use a positive seed count, curve 25 or current, and level 1 to 8.');
+if (![25,26,currentCurve].includes(curve) || !Number.isInteger(heart) || heart < 1 || heart > 8 ||
+    !Number.isSafeInteger(+n) || +n < 1) throw Error('Use a positive seed count, curve 25, 26 or current, and level 1 to 8.');
 const starter = Profile.load();
 const cases = modes.split(',').flatMap(game => {
   if (!Object.hasOwn(GAMES,game)) throw Error('Unknown game '+game);

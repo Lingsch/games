@@ -1,7 +1,7 @@
 // Regular runs keep the curve they were dealt. A missing version means that
 // the run predates 2.6, so resuming it must not change a later gate.
-export const currentCurve = 26;
-export const revised = s => s.mode === 'run' && s.curve === currentCurve;
+export const currentCurve = 261;
+export const revised = s => s.mode === 'run' && (s.curve === 26 || s.curve === currentCurve);
 const at = (a, gate) => a[Math.min(8, gate) - 1];
 const shortShoe = s => s.deck === 'colt' || s.deck === 'hardscrabble';
 
@@ -15,7 +15,10 @@ export function targetFactor(s, gate) {
     const climb = at([0,.27,.32,.34,.35,.36,.37,.38],gate);
     const late = Math.max(0,Math.min(8,gate)-3);
     const jacks = [.036,.030,.028,.022,.014,.006,0,0][s.heart-1];
-    const deck = s.deck==='nofaces' ? .088 : s.deck==='jacks' ? jacks : 0;
+    // Aces pay the richest challenge and repeat a single rank. Cursed Suits
+    // has only one legal slap, and even that pattern can be disqualified.
+    const specialty = s.curve === 26 ? 0 : s.deck === 'aces' ? .16 : s.deck === 'cursedsuits' ? -.07 : 0;
+    const deck = s.deck==='nofaces' ? .088 : s.deck==='jacks' ? jacks : specialty;
     return (1 + weight * climb) * (1 + deck * late);
   }
   if (s.game === 'lie') {
@@ -43,6 +46,7 @@ export function targetFactor(s, gate) {
 export function flipLimit(s, gate, base) {
   if (!revised(s) || !s.rules.shared) return base;
   const allowance = Math.min(base, at([180,163,148,134,124,120,117,115],gate));
+  if (s.curve !== 26 && s.deck === 'cursedsuits') return Math.round(allowance * 1.16);
   // A Jack challenge only needs one answer, so it turns over more piles.
   return s.deck==='jacks' ? allowance - at([0,0,0,5,10,15,18,20],gate) : allowance;
 }

@@ -1,10 +1,16 @@
 # Lie, Cheat and Slap handoff
 
-25 December 2026, version 2.6.0.
+25 December 2026, version 2.6.1.
+
+## 2.6.1 Aces and Cursed Suits
+
+New regular games use curve 261. Games started on 2.6.0 keep curve 26, including restarts. Special Slap decks keep their opening bets. From Gate 4, Aces has higher bets and Cursed Suits has lower bets. With a shared deck, Cursed Suits also allows 16% more base flips because it has a single slap pattern, which the cursed rank can spoil.
+
+To compare these two decks on Feather, run `node tools/advanced.mjs 100 current aces,cursedsuits slap 1 FRESH26/`. Use `26` in place of `current` for the first pass. Aces went from 95 to 78 wins per 100. Cursed Suits went from 18 to 31. With 100 separate `VALID261/` seeds, they won 79 and 28. These are automated tests, and both are unlockable decks.
 
 ## 2.6.0 difficulty and planning
 
-New regular runs use curve 26. Runs already in progress keep their previous targets and allowances, including later gates and a same-seed restart. Choose a new run to try the new settings. Classic games, custom tables and trials retain their rules. No adjustment uses the player's history, streak, current score or purchases. The scoring formulas, finish multipliers, shop economy and reaction windows stay the same.
+Regular runs begun in 2.6.0 use curve 26. Runs already in progress keep their previous targets and allowances, including later gates and a same-seed restart. Choose a new run to try the new settings. Classic games, custom tables and trials retain their rules. No adjustment uses the player's history, streak, current score or purchases. The scoring formulas, finish multipliers, shop economy and reaction windows stay the same.
 
 * Lie starts at 18 laps on Chick, then 16 at Gate 2, 15 at Gates 3 and 4, and 14 from Gate 5. Higher ribbons start at 17. The standard two-rival Gate 8 target before any gatekeeper modifiers rises from 108,000 to 151,200.
 * Slap on Feather with a shared Standard deck and one rival starts at 180 flips and ends at 115. The usual final bet goes from 165,000 to 227,700. Jacks has a shorter window in the late gates because its one-chance challenges resolve quickly. No Faces gets higher late bets. With a shared deck, Reed and Clay no longer grant extra flips for another rival. From Granite on, an extra rival allows five more flips.

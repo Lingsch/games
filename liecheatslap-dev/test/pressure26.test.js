@@ -118,3 +118,30 @@ test('The scoring budget changes independently of the reaction clocks',()=>{
   const lie=at(start('lie',{rules:{dawn:42,patience:38}}),7).sit();
   assert.deepEqual([lie.s.rules.dawn,lie.s.rules.patience],[42,38]);
 });
+
+test('Slap specialties keep old saves, entry bets and rising gate targets',()=>{
+  for (const deck of ['aces','cursedsuits']) {
+    const before=start('slap',{deck,curve:26});
+    const now=start('slap',{deck});
+    assert.equal(now.offer().bet,before.offer().bet);
+    const oldPreview=outlook(at(before,8));
+    const newPreview=outlook(at(now,8));
+    for(const copy of [Run.load(before.save()),restartRun(before)]) {
+      assert.equal(copy.s.curve,26);
+      const view=outlook(at(copy,8));
+      assert.equal(view.bet,oldPreview.bet);
+      assert.equal(view.limit,oldPreview.limit);
+    }
+    if (deck==='aces') {
+      assert.ok(newPreview.bet>oldPreview.bet);
+      assert.equal(newPreview.limit,oldPreview.limit);
+    } else {
+      assert.ok(newPreview.bet<oldPreview.bet);
+      assert.ok(newPreview.limit>oldPreview.limit);
+    }
+    for(let heart=1;heart<=8;heart++) {
+      const r=start('slap',{deck,heart});
+      for(let i=2;i<=8;i++) assert.ok(r.betAt(i,2)>r.betAt(i-1,2));
+    }
+  }
+});
