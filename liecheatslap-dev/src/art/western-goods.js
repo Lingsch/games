@@ -1,4 +1,5 @@
 // Crooked 21 woodcuts. Units are relative to the centre of the picture card.
+import { frontier } from './frontier.js';
 import { rng, shade } from './kit.js';
 
 const ink='#251a21', paper='#ffe7af', ivory='#fff6d8', gold='#edaa38', rust='#ac4726',
@@ -361,6 +362,7 @@ function lanternGlow(a){
   lantern(a);
 }
 const art={
+  ...frontier,
   spurs,lasso:lariat,saddle,colt:horse,sleeves:sleeve,bible:coat,pocket,mud:boot,stetson:hat,
   mustang:horse,fence,ticket,spurline:railway,handbill,poncho,
   ledger:book,abacus,tailor:a=>outlaw(a,'tailor'),ice:glass,tin:starBadge,stock:a=>ticket(a,teal),
@@ -385,6 +387,10 @@ const art={
   scales1:a=>coin(a,'#d07348'),scales2:a=>coin(a,'#c4d5d8'),
   scarab1:coin,scarab2:spoke,case1:holster,case2:a=>twins(a,holster),
   djed1:ticket,djed2:roof,knot1:book,knot2:safe,plume1:poncho,plume2:a=>gem(a,metal),
+  s_ace:a=>fan(a,'A',1),s_split:a=>fan(a,'8',2),s_chill:a=>{glass(a,true);a.at(15,-20,1,0,b=>sparkle(b,ivory));},
+  flask1:a=>glass(a,false),flask2:a=>twins(a,b=>glass(b,false)),
+  bounty1:a=>{a.p('M-30 3H30L19 20H-19Z',metal);a.at(0,-4,.63,0,coin);},
+  bounty2:a=>{a.p('M-30 3H30L19 20H-19Z',gold);a.at(0,-6,.56,0,b=>twins(b,coin));},
   eye1:handbill,eye2:a=>twins(a,handbill),
 };
 const stone={s_lapis:'#00b9b5',s_malachite:'#9a70e0',s_alabaster:'#b7eaf4'};

@@ -15,7 +15,7 @@ jobs:
       matrix:
         part: [0,1,2,3,4,5,6,7,8,9,10,11]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
           sparse-checkout: liecheatslap-dev
@@ -26,5 +26,5 @@ jobs:
           PARTS: 12
         run: |
           node --version
-          node tools/sweep.mjs sample 150 4 lie-0,slap-0,cheat 0,1
+          node tools/sweep.mjs sample 150 4 lie,slap,cheat 0,1
           node tools/summarize-sweep.mjs sample.jsonl

@@ -264,12 +264,27 @@ it('scroll_rack', () => {
   gives('scroll_rack', { combos: Object.fromEntries(Object.keys(LIE.combos).map(k => [k, { level: 2 }])) }, { xmult: 2.2 });
 });
 
+it('calf_yoke', () => {
+  gives('calf_yoke', {play:'7H 7S'}, {mult:16});
+  gives('calf_yoke', {hand:'9H 9S 2C', play:'9H 9S'}, {mult:16});
+  gives('calf_yoke', {play:'7H 7S', how:'bait'});
+  gives('calf_yoke', {play:'7H 7S 7D'});
+  gives('calf_yoke', {play:'7H 2C'});
+});
+it('pitchfork', () => {
+  const pile = '2D 3D 4D 5D 6D';
+  for (const how of ['catch','bait']) {
+    gives('pitchfork', {how,pile}, {chips:55});
+    gives('pitchfork', {how,pile:'2D 3D 4D 5D'});
+  }
+  gives('pitchfork', {pile});
+});
 it('bean_counter', () => {
   gives('bean_counter', { how:'catch', due:7, hand:'7S 7H 2C', play:'9H' }, {mult:4});
   gives('bean_counter', { how:'bait' });
 });
 test('every Lie joker has logic, a test and words that say what it does now', () => {
-  assert.equal(JOKERS.length, 113); const missing = JOKERS.filter(j => !LIE.jokerLogic[j.id]).map(j => j.id); assert.deepEqual(missing, []); assert.deepEqual(Object.keys(LIE.jokerLogic).filter(id => !LIE.jokers[id]), []);
+  assert.equal(JOKERS.length, 115); const missing = JOKERS.filter(j => !LIE.jokerLogic[j.id]).map(j => j.id); assert.deepEqual(missing, []); assert.deepEqual(Object.keys(LIE.jokerLogic).filter(id => !LIE.jokers[id]), []);
   for (const j of ['nervous_laugh', 'maat', 'set', 'old_reputation', 'gold_tooth', 'crowd_pleaser']) seen.add(j);
   assert.deepEqual(JOKERS.filter(j => !seen.has(j.id)).map(j => j.id), []);
   // anything whose worth changes shows it

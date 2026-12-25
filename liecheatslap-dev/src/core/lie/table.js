@@ -6,7 +6,7 @@ import { BaseTable, copy, bare } from '../table.js';
 import { Tally } from '../tally.js';
 import { chipsOf, isCourt, isJoker } from '../cards.js';
 import { MODES, SHIFTS, EASY, orderOf, isTrue, spoken, shown } from './claims.js';
-import { READS, valueOf, readOf } from './reads.js';
+import { READS, valueOf, readOf, rankPair } from './reads.js';
 import { levelRules } from './levels.js';
 import { DECKS, deckCards } from './decks.js';
 import { styleOf, chairs } from './rivals.js';
@@ -455,6 +455,7 @@ export class Table extends BaseTable {
       s.stats.plays++;
       s.stats.faces += cards.filter(isCourt).length; s.stats.most = Math.max(s.stats.most, n);
       s.told[play.lie ? 'lies' : 'truths']++; s.stats[play.lie ? 'lies' : 'truths']++;
+      if (this.has('switchback')) play.previousSize = s.lastN;
       play.prev = s.lastTold; play.switched = s.lastTold != null && s.lastTold !== play.lie; s.lastTold = play.lie; s.lastN = n;
       play.sealed = s.sealed > 0 || this.fx.any('sealed', { t: this, play }) != null;
       if (s.sealed > 0) s.sealed--;
@@ -493,7 +494,7 @@ export class Table extends BaseTable {
     const words = spoken(say, n), heat = this.heatOf(this.s.pile.length);
     if (cards.some(c => this.s.blind.includes(c.id))) return { ok: !why, why, reads: [], chips: 0, mult: 0, lie: null, words, heat };
     const good = cards.filter(c => this.trueFor(0, c, say)).length, lie = good < n;
-    const reads = this.readsFor({ trues: good, falses: n - good, lie }, this.you.hand.length === n, this.s.streak.lies + 1).map(r => ({ ...r, name: READS[r.id].name, level: this.levelOf(r.id), ...valueOf(r, this.levelOf(r.id)) }));
+    const reads = this.readsFor({ trues: good, falses: n - good, lie }, this.you.hand.length === n, this.s.streak.lies + 1, cards).map(r => ({ ...r, name: READS[r.id].name, level: this.levelOf(r.id), ...valueOf(r, this.levelOf(r.id)) }));
     return { ok: !why && !(this.openPlay() && lie), why: why || (this.openPlay() && lie ? 'open' : null), lie, words, reads, chips: reads.reduce((a, r) => a + r.chips, 0), mult: reads.reduce((a, r) => a * r.mult, 1), heat };
   }
 
@@ -747,8 +748,9 @@ export class Table extends BaseTable {
   crowd() { return 1 + this.val('crowd') * Math.max(0, this.inPlay.length - 1); }
   // A light hand scores more, a heavy one less, measured against what everybody was dealt
   weight() { return Math.round(clamp(1 + this.val('weight') * (this.s.norm - this.you.hand.length), 0.3, 1.6) * 100) / 100; }
-  readsFor(play, empties, lieStreak) {
+  readsFor(play, empties, lieStreak, cards) {
     const list = [readOf(play.trues, play.falses, !!this.bend().loose)];
+    if (play.falses === 2 && rankPair(cards)) list.push({ id: 'cuckoo', n: 1 });
     if (play.lie && lieStreak >= 3) list.push({ id: 'web', n: 1 });
     if (empties) list.push({ id: 'lastword', n: 1 });
     return list;
@@ -758,8 +760,12 @@ export class Table extends BaseTable {
     const s = this.s, mine = how === 'play', held = this.you.hand;
     const cards = (mine ? s.pile.slice(-play.n) : s.pile).map(e => e.card);
     let reads;
-    if (mine) reads = this.readsFor(play, !held.length, s.streak.lies);
-    else if (how === 'bait') reads = [{ id: 'bait', n: 1 }, ...(held.length ? [] : [{ id: 'lastword', n: 1 }])];
+    if (mine) reads = this.readsFor(play, !held.length, s.streak.lies, cards);
+    else if (how === 'bait') {
+      reads = [{ id: 'bait', n: 1 }];
+      if (cards.length >= 10) reads.push({ id: 'hayride', n: 1 });
+      if (!held.length) reads.push({ id: 'lastword', n: 1 });
+    }
     else reads = [{ id: 'catch', n: 1 }, ...(how === 'catch' && held.filter(c => this.trueFor(0, c, play.claim)).length >= 3 ? [{ id: 'proof', n: 1 }] : [])];
     // own: it is your play that scores, whether it passed or was called and true. played: the cards of that play
     const own = mine || how === 'bait', played = own ? cards.slice(-play.n) : [];
@@ -904,6 +910,13 @@ export class Table extends BaseTable {
 
 // Deck tricks that work at the table
 const DECK_TRICKS = {
+  switchback: { on: { pile: ({ s }) => {
+    if (s.own && s.play.previousSize) s.xmult(s.play.n === s.play.previousSize ? 0.75 : 1.5);
+  } } },
+  windrows: { on: {
+    pile: ({ s }) => { if ((s.how === 'catch' || s.how === 'bait') && s.size >= 6) s.xmult(1.5); },
+    wrongCall: ({ t }) => t.draw(0, 2),
+  } },
   eggbasket: { on: { pile: ({ s }) => { if (s.how === 'play' && s.play.n === 2) s.xmult(1.5); } } },
   scarecrow: { mods: { dealt: v => v + 1 }, on: { pile: ({ s }) => { if (s.how === 'catch') s.xmult(2); } } },
   fox: { on: { pile: ({ s }) => { if (s.lie) s.xmult(s.play.trues ? 2 : 0.75); } } },

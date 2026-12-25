@@ -31,11 +31,16 @@ export class Table {
   static start(o={}) {
     const rng=Rng.from(o.seed,'shoe'), rules=levelRules(o.heart,o.rules);
     const classic=!!(o.classic||rules.classic);
+    // A custom table can still override any of the deck's default settings.
+    const changes=decks[o.deck]?.tableRules;
+    if(changes&&!classic) for(const [key,delta] of Object.entries(changes)) {
+      if(o.rules?.[key]==null) rules[key]+=delta;
+    }
     const s={
       game:'cheat',deck:o.deck||'standard',classic,seed:o.seed,gate:o.gate||1,round:o.round||0,heart:o.heart||1,gatekeeper:o.gatekeeper||null,
       rivals:o.rivals||[{seat:1,id:'eddie',name:rivals.eddie.name}], rules, rng:rng.s,
       shoe:rng.shuffle(copy(o.cards||decks[o.deck||'standard'].recipe())),discard:[],dealer:[],hand:[],sleeve:null,
-      heat:0,deal:0,score:0,bet:classic?0:(o.bet??240),count:0,seen:0,reshuffles:0,
+      amulets:classic?[]:[...(o.amulets||[])],ice:!classic&&!!o.ice,heat:0,deal:0,score:0,bet:classic?0:(o.bet??240),count:0,seen:0,reshuffles:0,
       jokers:o.jokers||[],items:o.items||[],combos:o.combos||{},itemRoom:o.itemRoom??2,
       gold:o.gold||0,earned:0,broken:[],violet:{},streak:0,
       won:false,why:null,phase:'result',last:null,
@@ -43,7 +48,8 @@ export class Table {
     };
     const t=new Table(s), d=dealerFor(s);
     s.deals=classic?1:Math.max(3,t.val('deals',rules.deals+(s.gatekeeper&&!d.short?1:0))-(o.thin||0));
-    s.heat=Math.min(t.maxHeat()-1,d.startHeat||0);
+    const chilled=s.amulets.includes('flask2')?2:s.amulets.includes('flask1')?1:0;
+    s.heat=Math.max(0,Math.min(t.maxHeat()-1,(d.startHeat||0)-chilled));
     t.resetCount();
     if(!classic) s.sleeve=t.draw();
     t.next();
@@ -74,7 +80,7 @@ export class Table {
     const s=this.s,d=dealerFor(s);
     return this.val('cost',s.rules.cost+(d.tax||0)+(d.watch && s.deal%d.watch===0?1:0));
   }
-  cool(){return this.val('cool',dealerFor(this.s).freeze&&this.s.deal%2===1?0:1);}
+  cool(){return this.val('cool',dealerFor(this.s).freeze&&this.s.deal%2===1?0:1)+(this.s.ice?2:0);}
   // Known rank totals come from the composition at shuffle time minus public
   // reveals. An unseen hole card stays in these totals until resolution.
   rank(c){return c.up==='basalt'?0:c.rank;}
@@ -101,6 +107,7 @@ export class Table {
     if(s.phase!=='result') return false;
     s.priorSwap=!!s.swapped;
     s.swapped=s.rescue=false;
+    s.swapIndex=null;
     s.discard.push(...[...s.hand,...s.dealer].filter(c=>!s.broken.includes(c.id)));
     if(s.shoe.length<12 && s.discard.length) {
       s.shoe=this.rng.shuffle(s.shoe.concat(s.discard));
@@ -138,6 +145,7 @@ export class Table {
     const before=value(s.hand).total;
     [s.hand[i],s.sleeve]=[s.sleeve,s.hand[i]];
     s.swapped=true;
+    s.swapIndex=i;
     s.heat+=cost;
     s.stats.swaps++;
     s.rescue=before>21 && value(s.hand).total<=21;
@@ -157,7 +165,8 @@ export class Table {
     let dealer=value(s.dealer);
     const natural=p===21&&s.hand.length===2&&!s.swapped, dNat=dealer.total===21;
     if(!caught&&p<=21&&!natural) {
-      while(s.shoe.length && (dealer.total<d.stop||(dealer.total===d.stop&&dealer.soft&&d.soft))){
+      const change=s.swapped && d.swapStop, stop=change || d.stop;
+      while(s.shoe.length && (dealer.total<stop||(dealer.total===stop&&dealer.soft&&d.soft&&!change))){
         s.dealer.push(this.draw());
         dealer=value(s.dealer);
       }
@@ -177,7 +186,7 @@ export class Table {
     s.score+=points;
     s.stats.best.handScore=Math.max(s.stats.best.handScore,points);
     if(caught) s.heat=0;
-    else if(!s.swapped) s.heat=Math.max(0,s.heat-this.cool());
+    else if(!s.swapped){s.heat=Math.max(0,s.heat-this.cool());s.ice=false;}
     const text=caught?'Caught! Heat reset.':outcome==='bust'?'You went over 21.':
       outcome==='push'?'Push. Both hands tie.':win?(natural?'Natural 21!':other>21?'Dealer busts.':p+' beats '+other+'.'):
       dNat?'Dealer has a natural.':p===other?'Dealer takes ties.':other+' beats '+p+'.';
@@ -197,8 +206,14 @@ export class Table {
     if(cards.length>=4)ids.push('longshot');
     if(SUITS.some(suit=>cards.every(c=>isSuit(c,suit))))ids.push('flush');
     if(info.value===info.other+1) ids.push('drawdown');
+    if(cards[0].rank===cards[1].rank && cards[0].up!=='basalt' && cards[1].up!=='basalt' && (!s.swapped||s.swapIndex>=2))ids.push('twinscore');
+    if(info.value<=15 && info.other>21)ids.push('bustline');
+    if(s.swapped && info.heat===this.maxHeat()-1)ids.push('razor');
+    if(info.count===0 && info.other>=17 && info.other<=21 && !info.natural)ids.push('evening');
     if(s.streak>=3) ids.push('streak');
     const x=new Tally({t:this,...info,cards,top:cards.at(-1),suit:(c,u)=>isSuit(c,u),shattered:[],combos:[]});
+    const bounties=s.amulets?.includes('bounty2')?2:s.amulets?.includes('bounty1')?1:0;
+    if(info.natural && s.stats.naturals<=bounties)x.step({by:'amulet',id:bounties===2?'bounty2':'bounty1',gold:1});
     for(const id of ids){
       const move=combos[id], c=s.combos[id]||={level:1,uses:0,xp:0};
       x.combos.push({id,name:move.name,level:c.level});
@@ -248,7 +263,7 @@ export class Table {
       canHit:this.canHit(),canStand:s.phase==='play',deal:s.deal,deals:s.deals,score:s.score,bet:s.bet,count:s.count,
       seen:s.seen,shoe:s.shoe.length,reshuffles:s.reshuffles,rankCount:this.val('ledger',false)?[...s.unseen]:null,last:s.last,
       seats:[{seat:0,name:'You',cards:s.hand.length},{seat:1,id:d.id,name:d.name,cards:s.dealer.length}],
-      name:d.name,rule:!s.gatekeeper?d.habit:(d.stop!==17||d.soft?d.text:'Stands on 17. '+d.text),
+      name:d.name,rule:!s.gatekeeper?(s.classic&&d.classicHabit || d.habit):(d.stop!==17||d.soft?d.text:'Stands on 17. '+d.text),
       won:s.won,why:s.why,gold:s.gold,items:s.items,jokers:s.jokers,rules:s.rules,combos:s.combos,classic:s.classic,
     };
   }

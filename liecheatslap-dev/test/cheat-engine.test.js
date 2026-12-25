@@ -156,7 +156,7 @@ test('Cheat levels all ten moves via Wanted Posters and links guide entries and 
   }
   for(const id of Object.keys(CHEAT.gatekeepers))assert.ok(CHEAT_TIPS[id]);
   assert.equal(Object.values(CHEAT.jokers).filter(j=>j.r==='L').length,5);
-  assert.equal(Object.values(CHEAT.jokers).length,45);
+  assert.equal(Object.values(CHEAT.jokers).length,115);
   for(const group of ['spells','omens','curses','jars','amulets','materials','cartouches','finishes']){
     for(const def of Object.values(CHEAT[group])){
       assert.equal(typeof def.name,'string',def.id);
@@ -215,7 +215,7 @@ test('Cheat all run spells and curses execute against the shared deck and surviv
       r.addJoker('spurs');
       r.s.used='wanted_payday';
       assert.ok(r.addItem(kind,def.id));
-      const targets=r.s.cards.slice(0,def.targets?.max||0).map(c=>c.id);
+      const targets=['s_ace','s_split'].includes(def.id)?[r.s.cards.find(c=>c.rank===6).id]:r.s.cards.slice(0,def.targets?.max||0).map(c=>c.id);
       assert.equal(r.useItem(0,targets).ok,true,def.id);
       assert.ok(r.s.found[kind].includes(def.id));
       if(def.makes)for(const id of targets)assert.equal(r.s.cards.find(c=>c.id===id).up,def.makes);
@@ -262,18 +262,19 @@ test('Cheat every type of saddlebag works in a real market, including two-pick o
     for(let i=0;i<d.picks;i++){
       const item=snap.cards[i];
       const len=item.kind==='mark'?1:CHEAT[item.kind+'s']?.[item.id]?.targets?.min||0;
-      const targets=r.s.cards.filter(c=>!c.mark).slice(0,len).map(c=>c.id);
+      const targets=r.s.cards.filter(c=>!c.mark && (!['s_split','s_ace'].includes(item.id)||c.rank>=2&&c.rank<=9)).slice(0,len).map(c=>c.id);
       assert.ok(r.take(i,targets).ok,d.id+' '+item.id);
     }
     assert.equal(r.s.phase,'shop');
-    assert.equal(r.s.cards.length,d.holds==='card'?52+d.picks:52);
+    const change=snap.cards.slice(0,d.picks).reduce((n,it)=>n+(it.kind==='card'||it.id==='s_split'?1:it.id==='s_forgetting'?-1:it.id==='c_grave'?-5:0),0);
+    assert.equal(r.s.cards.length,52+change);
     if(d.holds==='mark')assert.equal(r.s.cards.filter(c=>c.mark).length,d.picks);
     if(d.holds==='god')assert.equal(r.s.stats.godsUsed,d.picks);
     r.leave();
     assert.equal(r.s.phase,'offer');
   }
 });
-test('Cheat profile unlocks all eight decks through bottom-difficulty wins with no cross-game spill',async()=>{
+test('Cheat staged deck goals keep late decks locked after repeated Riverboat starts without cross-game spill',async()=>{
   const {Profile}=await import('../src/core/index.js');
   const profile=Profile.load(null);
   assert.equal(profile.open('cheat','decks','standard'),true);
@@ -286,8 +287,10 @@ test('Cheat profile unlocks all eight decks through bottom-difficulty wins with 
   }
   assert.equal(profile.s.cheat.runs,16);
   assert.equal(profile.topHeart('cheat','standard'),2);
+  assert.equal(profile.open('cheat','decks','bootleg'),true);
+  assert.equal(profile.open('cheat','decks','sunset'),false);
+  assert.equal(profile.open('cheat','decks','lastcall'),false);
   for(const id of Object.keys(CHEAT.decks)){
-    assert.ok(profile.open('cheat','decks',id),id);
     if(id!=='standard')assert.equal(profile.topHeart('cheat',id),1);
   }
   assert.equal(profile.s.lie.runs,0);

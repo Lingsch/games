@@ -4,9 +4,9 @@ import {GAMES} from '../src/core/index.js';
 import {BaseTable} from '../src/core/table.js';
 import {playRun,PEOPLE} from './bot.mjs';
 import {playLieRun} from './lierun.mjs';
-import {LIARS} from './liebot.mjs';
+import {LIARS,resetAppraisal} from './liebot.mjs';
 import {play} from './cheatbot.mjs';
-const modes={slap:['average','sharp'],lie:['good','plain'],cheat:['smart','basic']};
+const modes={slap:['average','sharp'],lie:['good','sharp'],cheat:['smart','basic']};
 const decks=Object.entries(GAMES).flatMap(([game,g])=>Object.keys(g.decks).map(id=>({game,id,name:g.decks[id].name,text:g.decks[id].text,hearts:g.hearts.map(x=>x.name)})));
 if(isMainThread){
   // Example: node tools/sweep.mjs results 150 4 lie-0,slap-0,cheat 0,1
@@ -34,6 +34,7 @@ if(isMainThread){
   if (!process.env.FULL_EVENTS) BaseTable.prototype.emit=function(type,data={}){if(needed.has(type))this.q.push({type,at:Math.round(this.s.at),...data})};
   parentPort.on('message',([game,deck,heart,k,seeds])=>parentPort.postMessage(seeds.map(seed=>{
     try{
+      if(game==='lie')resetAppraisal();
       const opts={deck,heart,seed};const s=game==='slap'?playRun({...opts,person:PEOPLE[k]}).s:game==='lie'?playLieRun({...opts,person:LIARS[k]}).s:play({...opts,skill:k});
       if(!['won','lost'].includes(s.phase))throw Error(s.phase);
       return [game,deck,heart,k,seed,s.phase==='won'?1:0,s.gate,s.round,s.result.why];

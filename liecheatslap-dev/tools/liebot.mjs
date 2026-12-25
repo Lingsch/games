@@ -36,6 +36,8 @@ const SETS = Object.entries(SCENES).map(([id, [how, cards, trues]]) => {
     play: { seat, ids: list.map(c => c.id), n: list.length, claim: { kind: 'rank', value: 7 }, lie, trues, falses: list.length - trues, before: 6, prev: null, switched: false }, call: how === 'play' ? null : { by: seat ? 0 : 1, grade: null } };
 });
 let stage = null; const seen = new Map();
+// Make a seeded sweep independent of which other runs landed on this worker.
+export function resetAppraisal(){stage=null;seen.clear();}
 // What each read would pay with these jokers and levels, on a middling pile and a middling hand
 export function payoffs(jokers, combos = {}, gold = 5) {
   if (!stage) { stage = Table.start({ seed: 'stage', bet: 0, rivals: [{ id: 'senu' }, { id: 'merit' }] }); stage.emit = () => {}; stage.practice = () => {}; stage.you.hand = HELD; stage.s.lap = 2; stage.s.stats.plays = 4; }

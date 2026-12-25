@@ -16,11 +16,11 @@ function finish({ assisted, ...options }, won = true) {
   return r;
 }
 
-test('all 560 deck and heart wins are independent and survive the 20-run history limit', () => {
+test('all 576 deck and heart wins are independent and survive the 20-run history limit', () => {
   const p = Profile.load(null);
   for (const game of [SLAP, LIE]) {
     const g = game.id;
-    assert.equal(Object.keys(game.decks).length, g === 'slap' ? 36 : 34);
+    assert.equal(Object.keys(game.decks).length, 36);
     for (const deck of Object.keys(game.decks)) {
       for (let heart = 1; heart <= 8; heart++) {
         const label = [g, deck, heart].join(' ');

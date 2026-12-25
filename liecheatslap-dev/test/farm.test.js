@@ -41,7 +41,7 @@ test('farm unlocks and equipped appearances stay on the farm', () => {
     if (!d.start) assert.ok(p.goal('lie', kind, d.id).text);
   }
   const g = p.s.lie;
-  Object.assign(g.stats, { catches: 5, baits: 4, liesPassed: 10 });
+  Object.assign(g.stats, { rounds: 43, catches: 5, baits: 4, liesPassed: 10 });
   g.combos.whopper = 2; p.unlock('lie');
   assert.ok(p.open('lie','decks','scarecrow'));
   assert.ok(!p.open('lie','decks','stampede') && !p.open('lie','decks','fox'));

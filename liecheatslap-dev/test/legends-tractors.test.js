@@ -40,7 +40,7 @@ for (const G of [SLAP, LIE]) {
   });
 }
 
-test('The farm uses Tractor Cards for all twelve moves and retains item IDs on reload', () => {
+test('The farm uses Tractor Cards for all fourteen moves and retains item IDs on reload', () => {
   for (const pool of Object.values(LIE)) if (pool && typeof pool==='object') {
     for (const d of Object.values(pool)) for(const k of ['name','line','text','goal','label']) {
       if (typeof d?.[k]==='string') assert.doesNotMatch(d[k],/\bgods?\b/i);
@@ -49,7 +49,7 @@ test('The farm uses Tractor Cards for all twelve moves and retains item IDs on r
   assert.equal(LIE.jars.god.label,'Tractor Cards');
   assert.equal(LIE.jars.god_big.label,'Tractor Cards');
   assert.equal(SLAP.jars.god.label,'God cards');
-  assert.equal(Object.keys(LIE.gods).length,12);
+  assert.equal(Object.keys(LIE.gods).length,14);
   assert.deepEqual(new Set(Object.keys(LIE.combos)), new Set(Object.values(LIE.gods).map(d=>d.combo)));
   for (const {id,combo} of Object.values(LIE.gods)) {
     const run=Run.start({game:'lie',seed:'FIELD'});

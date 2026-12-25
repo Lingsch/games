@@ -125,6 +125,8 @@ export const JOKERS = [
   J('empty_net', 'Empty Coop', 'U', 7, '{x2.5 mult} on a Catch if you hold none of what they claimed', { minGate: 3 }),
   J('gamblers_teeth', 'Daredevil Colt', 'R', 8, 'A lie that risks a call and passes gives {x2.25 mult}. Suspicion rises {50% faster}', { minGate: 4 }),
   J('scroll_rack', 'Trophy Shelf', 'R', 8, '{x0.2 mult} more for each Move at level 2 or higher, up to {x2.2 mult}', { minGate: 4 }),
+  J('calf_yoke', 'Calf Yoke', 'U', 6, 'Pass exactly two cards of the same rank for {+16 mult}.', { minGate: 2 }),
+  J('pitchfork', 'Pitchfork', 'U', 6, 'A Catch or Bait with at least 6 cards in the pile gives {+55 chips}', { minGate: 2 }),
   // --- copies
   J('mimic_ibis', 'Mockingbird', 'R', 9, 'Copies the joker to its {right}'),
   J('old_echo', 'Barn Echo', 'R', 9, 'Copies your {leftmost} joker'),
@@ -149,6 +151,8 @@ export const GODS = [
   { id: 'g_bait', combo: 'bait', name: 'Seeder', line: 'Give them something to peck at.' },
   { id: 'g_web', combo: 'web', name: 'Hay Rake', line: 'One more pass and it all comes together.' },
   { id: 'g_proof', combo: 'proof', name: 'Field Roller', line: 'You can see where it went.' },
+  { id: 'g_cuckoo', combo: 'cuckoo', name: 'Nest Box', line: 'Those eggs look just alike.' },
+  { id: 'g_hayride', combo: 'hayride', name: 'Bale Trailer', line: 'Climb aboard. There’s room for one more.' },
   { id: 'g_lastword', combo: 'lastword', name: 'Night Shift', line: 'The last lights in the field.' },
 ];
 
@@ -221,6 +225,8 @@ export const DECKS = [
   { id: 'blind_stuck', name: 'Fogbound', text: 'Half your hand is hidden and the rank stays put until a call.', goal: 'Win with 12 different farm decks', late: true },
   { id: 'loud_colors', name: 'Barn Dance', text: 'Alternate red and black. Play two or three cards when you can.', goal: 'Win with 15 different farm decks', late: true },
   { id: 'silent_blackout', name: 'Midnight Shift', text: 'No tells, no suspicion to see, no card counts.', goal: 'Win a run on Bull or harder', late: true },
+  { id: 'switchback', name: 'Switchback Trail', text: 'After your first play, change your card count for {x1.5 mult}. Repeat it for {x0.75 mult}. Includes Baits.', goal: 'Win with both Egg Basket and Stampede', late: true },
+  { id: 'windrows', name: 'Windrows', text: 'Catches and Baits on 6+ cards give {x1.5 mult}. Call wrong and draw two extra cards if the well allows.', goal: 'Win with both Scarecrow and High Pasture', late: true },
 ];
 
 export const HEARTS = [

@@ -24,7 +24,7 @@ test('every Lie deck, level and table size plays to an end with no card lost or 
 });
 
 test('a saved round of Lie goes on exactly as it would have', () => {
-  for (let k = 0; k < 34; k++) {
+  for (let k = 0; k < Object.keys(DECKS).length; k++) {
     const deck = Object.keys(DECKS)[k], make = () => Table.start({ seed: 'save' + k, deck, heart: 1 + (k % 8), gate: 3, bet: 1e9, gatekeeper: k % 3 ? null : 'twins', rivals: [{ id: 'baki' }, { id: 'tamit' }, { id: 'roma' }] });
     const go = (t, from, to) => { const out = []; for (let i = from; i < to && t.s.phase !== 'over'; i++) { t.tick(60); const s = t.s; if (s.phase === 'turn' && s.turn === 0 && i % 11 === 0) { const { min, max } = t.limits(0), c = t.claims()[0]; for (let n = min; n <= max; n++) if (t.play(t.you.hand.filter(x => !t.openPlay() || t.trueFor(0, x, c)).slice(0, n).map(x => x.id), c).ok) break; } if (s.phase === 'window' && s.play.you && i % 13 === 0) { if (i % 3) t.pass(); else t.call(); } out.push(...t.drain()); } return out; };
     const a = make(), b0 = make(); go(a, 0, 400); go(b0, 0, 400); const b = Table.load(JSON.parse(JSON.stringify(b0.save())));

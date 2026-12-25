@@ -46,12 +46,13 @@ function shop(run,skill){
   }
   run.leave();
 }
-export function play({seed,heart=1,deck='standard',skill='smart'}){
-  const run=Run.start({game:'cheat',seed,heart,deck});
+export function play({seed,heart=1,deck='standard',skill='smart',profile=null}){
+  const run=Run.start({game:'cheat',seed,heart,deck,profile});
   while(run.s.phase==='offer'){
     const t=run.sit();
     while(t.s.phase!=='over') if(!act(t,skill)) throw Error('No action');
     run.settle();
+    if(profile)profile.record(run);
     if(run.s.phase==='shop')shop(run,skill);
   }
   return run.s;
