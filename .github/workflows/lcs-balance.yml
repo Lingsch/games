@@ -11,20 +11,22 @@ jobs:
     timeout-minutes: 32
     strategy:
       fail-fast: false
-      max-parallel: 7
+      max-parallel: 20
       matrix:
-        part: [0,1,2,3,4,5,6]
+        part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
     steps:
       - uses: actions/checkout@v5
         with:
+          ref: 781ce9fb746314e7029cac286ce006417b5c1582
           persist-credentials: false
           sparse-checkout: liecheatslap-dev
       - name: Play complete eight-gate runs using the normal shop
         working-directory: liecheatslap-dev
         env:
           PART: ${{ matrix.part }}
-          PARTS: 7
+          PARTS: 20
         run: |
           node --version
-          node tools/verify-zeros.mjs sample 1000 4 lie,slap,cheat 0,1 EXTRA
+          node tools/sweep.mjs sample 150 4 lie,slap,cheat 0,1 DUST
+          if [ "$PART" = "0" ]; then node -e "for(const d of require('./sample.json')) console.log('DECK '+JSON.stringify(d))"; fi
           node tools/summarize-sweep.mjs sample.jsonl
