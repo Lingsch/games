@@ -35,6 +35,43 @@ function wheel(a) {
 }
 const coal='#353037';
 const art={
+  rosette(a){
+    mirror(a,b=>b.p('M0 -5L10 -6L20 29L9 25L4 33Z',red,1.1));
+    for(let i=0;i<14;i++)a.at(0,-9,1,360*i/14,b=>b.e(0,-17,6.4,9,red,1));
+    a.o(0,-9,16,gold,1).o(0,-9,12,cream,.8);
+    a.at(0,-9,1.1,0,b=>star(b,red));
+  },
+  quilt(a){
+    a.r(-26,-25,52,52,blue,1.3,null,3);
+    for(let y=-1;y<2;y++)for(let x=-1;x<2;x++)a.at(x*15,y*15,1,0,b=>{
+      b.r(-7.5,-7.5,15,15,cream,.65).p('M-7 0L0 -7L7 0L0 7Z',(x+y)%2?gold:red,.75);
+    });
+    for(let i=-2;i<3;i++)a.at(i*10,26,1,0,b=>b.l('0,0 0,5',2.5,dark));
+  },
+  stove(a){
+    mirror(a,b=>b.r(13,19,5,10,coal));
+    a.r(7,-33,9,25,coal).r(5,-35,13,5,steel);
+    a.r(-24,-15,48,37,coal,1.4,null,4).r(-27,-19,54,6,steel,1.2,null,2);
+    a.r(-16,-9,32,24,steel,1,null,3).r(-13,-7,26,20,red,1,null,2);
+    a.p('M-9 12Q-13 4 -7 -2L-4 4L2 -6L6 4L10 0L11 12Z',gold,0);
+    a.l('0,-7 0,12',2.1).o(20,3,2.1,gold,.6);
+  },
+  whistle(a){
+    a.p('M-19 9Q-48 -17 -10 -28Q27 -32 9 -4',null,3,red);
+    a.o(-13,5,16,gold,1.2).r(-4,-11,31,16,gold,1.2,null,3);
+    a.r(23,-12,6,18,steel,1,null,1).o(-13,5,10,'#b66a31',.9);
+    a.r(-1,-10,10,5,coal,.6).arc(-13,5,13,160,263,2,cream);
+    mirror(a,b=>b.l('20,11 26,21',2.2,dark));
+  },
+  spurs(a){
+    a.p('M-8 -28C-47 -6 -27 23 7 1L21 11L17 17L5 13C-24 37 -58 -3 -8 -28Z',steel,1.3);
+    a.p('M-22 -10Q-38 13 -12 11',null,2,cream);
+    a.o(-9,-26,4,gold);
+    a.at(18,14,1,12,b=>{
+      for(let i=0;i<8;i++)b.at(0,0,1,45*i,c=>c.p('M-5 0L0 -16L5 0Z',gold,.8));
+      b.o(0,0,8,gold,.8).o(0,0,4,steel,1);
+    });
+  },
   yoke(a) {
     mirror(a,b=>{
       b.p('M6 -22V7C6 31 29 31 29 7V-22',null,6);
@@ -415,6 +452,9 @@ Object.assign(art,{
 });
 
 const pictures = {
+  barnstormer:'barnstormer', blue_ox:'blue_ox', wool_spinner:'wool_spinner', silo_king:'silo_king', molly_mule:'molly_mule',
+  rosette:'rosette', quilt:'quilt', whistle:'whistle', spurs:'spurs', hotplate:'stove',
+  s_lavender:'lavender', s_feral:'clover', s_auctioneer:'gavel', s_crows:'crow',
   calf_yoke:'yoke', pitchfork:'fork',
   bean_counter:'book', stray_dog:'dog', limestone_block:'hay', heart_scarab:'hen', bright_faience:'diamond', digging_stick:'shovel', lotus_pond:'clover',
   plain_speaker:'wheat', twin_sisters:'eggs', whole_loaf:'pig', watered_beer:'crate', white_linen:'goose', bold_painter:'paint', guard_goose:'userhat',
@@ -492,6 +532,7 @@ const tractors = {
   proof:    ['#3666a6','#f7b34c','#add998', 1],
   cuckoo:   ['#227c81','#f2e5b2','#edc980', 1],
   hayride:  ['#91303c','#f7ba41','#91ccea', 1],
+  gatecrash:['#195746','#f8c350','#f4976a', 1],
   lastword: ['#f07d24','#ffe7ae','#25325c', 0],
 };
 function tire(a,hub) {
@@ -530,6 +571,10 @@ function implement(a,key,body) {
     });
     a.r(-64,3,31,8,body,1,null,2).l('-62,6 -36,6',.9,cream);
     for(const x of [-57,-40])a.at(x,15,.61,0,wheel);
+  } else if(key==='gatecrash') {
+    a.r(-65,-19,31,25,cream,1.1).l('-63,-17 -36,4',2.4,dark).l('-64,3 -35,-17',2.4,dark);
+    for(const x of [-64,-36])a.at(x,0,1,0,b=>b.r(-2,-23,4,32,body,.9));
+    a.r(-67,5,34,6,red,.8,null,2).at(-50,15,.66,0,wheel);
   } else if(key==='proof') {
     a.r(-57,0,21,22,steel,1,null,3).r(-56,4,18,4,cream,0);
     a.e(-55,11,7,11,coal,1).e(-55,11,4,7,gold,.8);
@@ -600,7 +645,7 @@ function tractorCard(a,o,key){
 }
 
 const pairs = new Set(['c_twin','pair_of_oxen','s_voices','case2','s_alabaster','s_company']);
-const bosses = new Set(['maat','set','anubis','apep','medjed']);
+const bosses = new Set(['maat','set','anubis','apep','medjed','barnstormer','blue_ox','wool_spinner','silo_king','molly_mule']);
 export function farmGood(a,kind,o) {
   const id=o.id || 'g_'+o.combo, seed=rng(id);
   if(kind==='god')return tractorCard(a,o,o.combo || id.slice(2));
@@ -643,7 +688,9 @@ export function farmGood(a,kind,o) {
       const size=motif==='egg'?1.73:motif==='stink'?1.25:fancy?1.08:1;
       a.at(0,-1,size,rot,p);
       if(id==='fine_collector') a.at(15,14,.54,0,art.coin);
-      if(id==='s_shine') a.at(21,-23,.95,0,star);
+      if(id==='s_shine' || id==='s_feral') a.at(21,-23,.95,0,b=>star(b,gold));
+      if(id==='s_auctioneer') a.at(-16,20,.55,0,art.coin);
+      if(id==='s_lavender') a.at(16,-19,.6,0,b=>star(b,blue));
       if(id==='doorstop') a.at(-14,10,.5,-22,art.fence);
     }
   } else {

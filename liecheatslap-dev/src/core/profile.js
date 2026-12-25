@@ -127,6 +127,10 @@ export class Profile {
       const base = fresh(), have = s[id] || {};
       s[id] = { ...base, ...have, open: { ...base.open, ...(have.open || {}) } };
       const g = s[id];
+      // Earlier curses could award a Legendary before its goal. Keep those finds playable.
+      for (const idFound of Object.keys(g.found.joker || {})) {
+        if (g.found.joker[idFound] && GAME_LIST[id].jokers[idFound]?.r === 'L') g.open.jokers[idFound] = true;
+      }
       // Older saves stored only the best win and the last twenty results.
       // Never fill in unplayed levels or transfer wins from retired decks.
       if (!have.clears) {

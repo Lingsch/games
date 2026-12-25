@@ -155,8 +155,8 @@ test('Cheat levels all ten moves via Wanted Posters and links guide entries and 
     assert.equal(r.levelOf(combo),2);
   }
   for(const id of Object.keys(CHEAT.gatekeepers))assert.ok(CHEAT_TIPS[id]);
-  assert.equal(Object.values(CHEAT.jokers).filter(j=>j.r==='L').length,5);
-  assert.equal(Object.values(CHEAT.jokers).length,115);
+  assert.equal(Object.values(CHEAT.jokers).filter(j=>j.r==='L').length,10);
+  assert.equal(Object.values(CHEAT.jokers).length,120);
   for(const group of ['spells','omens','curses','jars','amulets','materials','cartouches','finishes']){
     for(const def of Object.values(CHEAT[group])){
       assert.equal(typeof def.name,'string',def.id);
@@ -184,9 +184,9 @@ test('Cheat deterministic bot completes a whole eight-gate run with normal marke
   assert.ok(outcomes.some(s=>s.phase==='won'&&s.stats.keepers===8&&s.stats.tables===24));
 });
 
-test('Cheat Boot Hill grants all five legendary jokers from ordinary seeded offers',()=>{
+test('Cheat Boot Hill grants all ten legendary jokers from ordinary seeded offers',()=>{
   const found=new Set();
-  for(const n of [144,793,1047,1522,1656]){
+  for(const n of [144,793,1047,1339,1522,1656,2438,3351,4197,4574]){
     const r=start('STAR'+n);
     assert.equal(r.skipTable().omen,'o_grave');
     const i=r.jar().cards.findIndex(c=>c.id==='c_soul');
@@ -194,9 +194,9 @@ test('Cheat Boot Hill grants all five legendary jokers from ordinary seeded offe
     const id=r.s.jokers[0].id;
     assert.equal(CHEAT.jokers[id].r,'L');
     found.add(id);
-    if(n===144)assert.equal(id,'reed');
+    if(n===144)assert.equal(id,'grace');
   }
-  assert.equal(found.size,5);
+  assert.equal(found.size,10);
   const r=start();
   const cheap=r.addJoker('spurs',{finish:'ka'});
   for(const id of ['snake','baron','outlaw','denim','timetable'])r.addJoker(id);
@@ -215,7 +215,7 @@ test('Cheat all run spells and curses execute against the shared deck and surviv
       r.addJoker('spurs');
       r.s.used='wanted_payday';
       assert.ok(r.addItem(kind,def.id));
-      const targets=['s_ace','s_split'].includes(def.id)?[r.s.cards.find(c=>c.rank===6).id]:r.s.cards.slice(0,def.targets?.max||0).map(c=>c.id);
+      const targets=def.id==='s_westpair'?[r.s.cards.find(c=>c.rank===9).id]:['s_ace','s_split'].includes(def.id)?[r.s.cards.find(c=>c.rank===6).id]:r.s.cards.slice(0,def.targets?.max||0).map(c=>c.id);
       assert.equal(r.useItem(0,targets).ok,true,def.id);
       assert.ok(r.s.found[kind].includes(def.id));
       if(def.makes)for(const id of targets)assert.equal(r.s.cards.find(c=>c.id===id).up,def.makes);
@@ -262,11 +262,11 @@ test('Cheat every type of saddlebag works in a real market, including two-pick o
     for(let i=0;i<d.picks;i++){
       const item=snap.cards[i];
       const len=item.kind==='mark'?1:CHEAT[item.kind+'s']?.[item.id]?.targets?.min||0;
-      const targets=r.s.cards.filter(c=>!c.mark && (!['s_split','s_ace'].includes(item.id)||c.rank>=2&&c.rank<=9)).slice(0,len).map(c=>c.id);
+      const targets=r.s.cards.filter(c=>!c.mark && (item.id!=='s_westpair'||c.rank>=8) && (!['s_split','s_ace'].includes(item.id)||c.rank>=2&&c.rank<=9)).slice(0,len).map(c=>c.id);
       assert.ok(r.take(i,targets).ok,d.id+' '+item.id);
     }
     assert.equal(r.s.phase,'shop');
-    const change=snap.cards.slice(0,d.picks).reduce((n,it)=>n+(it.kind==='card'||it.id==='s_split'?1:it.id==='s_forgetting'?-1:it.id==='c_grave'?-5:0),0);
+    const change=snap.cards.slice(0,d.picks).reduce((n,it)=>n+(it.kind==='card'||['s_split','s_westpair'].includes(it.id)?1:it.id==='s_forgetting'?-1:it.id==='c_grave'?-5:0),0);
     assert.equal(r.s.cards.length,52+change);
     if(d.holds==='mark')assert.equal(r.s.cards.filter(c=>c.mark).length,d.picks);
     if(d.holds==='god')assert.equal(r.s.stats.godsUsed,d.picks);
@@ -353,12 +353,12 @@ test('Cheat all 16 frontier marks pay on a winning player card, never on a hidde
     assert.equal(losing.s.last.steps.length,0);
   }
 });
-test('Cheat 12 trials start with their own rules, reload, end and leave regular unlocks alone',async()=>{
+test('Cheat 15 trials start with their own rules, reload, end and leave regular unlocks alone',async()=>{
   const {TRIALS}=await import('../src/content/trials.js');
   const {Profile}=await import('../src/core/index.js');
   const profile=Profile.load(null), before=profile.save();
-  assert.equal(TRIALS.cheat.length,12);
-  assert.equal(new Set(TRIALS.cheat.map(t=>t.id)).size,12);
+  assert.equal(TRIALS.cheat.length,15);
+  assert.equal(new Set(TRIALS.cheat.map(t=>t.id)).size,15);
   for(const trial of TRIALS.cheat){
     const {id,deck,gold,gates,rules,jokers,heart}=trial;
     assert.ok(CHEAT.decks[deck],id);

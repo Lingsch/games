@@ -51,7 +51,7 @@ export class Run {
       gate: 1, round: 0, gates: o.gates || 8, endless: false, phase: 'offer',
       gold: o.gold == null ? 4 : o.gold,
       jokers: [], items: [], amulets: [], omens: [], thin: 0, used: null,
-      cards: game.startCards(deck), combos: {}, known: [...game.startCombos],
+      cards: game.startCards(deck), combos: {}, known: [...new Set([...game.startCombos, ...(game.decks[deck].learn || [])])],
       rules: copy(o.rules || {}), shared, rivals: o.rivals || null,
       locked: o.profile ? o.profile.locked(game.id) : [], touched: false,
       keepers: {}, offer: null, shop: null, jar: null, after: null, amulet: null, found: {}, wonCards: [], nextKey: 1, nextCard: 1,
@@ -91,7 +91,15 @@ export class Run {
     return run;
   }
 
-  link() { this.table.stock = (kind, id) => this.make(kind, id); this.table.dirty(); }
+  link() {
+    this.table.stock = (kind, id) => this.make(kind, id);
+    this.table.onCast = id => {
+      this.own('spell', id);
+      this.s.stats.spellsUsed++;
+      this.s.used = id;
+    };
+    this.table.dirty();
+  }
 
   // Small events for the screen, collected while something happens. take() hands them over.
   did(e) { this.log.push(e); }
@@ -295,7 +303,7 @@ export class Run {
     if (kind === 'joker') {
       const own = new Set([...s.jokers.map(j => j.id), ...not]);
       if (!id) {
-        const pool = Object.values(g.jokers).filter(j => (rarity === 'L' ? j.r === 'L' : j.r !== 'L' && !s.locked.includes(j.id))
+        const pool = Object.values(g.jokers).filter(j => (rarity === 'L' ? j.r === 'L' : j.r !== 'L') && !s.locked.includes(j.id)
           && (!j.minGate || s.gate >= j.minGate) && (!j.needsMark || (this.ownDeck() && s.cards.some(c => c.mark)))
           && this.game.jokerFits(this, j.id));
         const free = pool.filter(j => !own.has(j.id)), weights = rarityAt(s.gate);
@@ -740,7 +748,10 @@ export class Run {
       (kind === 'spell' ? SPELL_LOGIC : CURSE_LOGIC)[id].run(this, this.chosen(targets));
       this.fx.fire('cast', { run: this, kind, id });
     }
-    if (kind !== 'curse' && id !== 's_again') s.used = id;
+    if (kind !== 'curse' && id !== 's_again') {
+      s.used = id;
+      if (this.table) this.table.s.used = id;
+    }
     this.own(kind, id);
   }
 

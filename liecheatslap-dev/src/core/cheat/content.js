@@ -77,6 +77,7 @@ export const combos = byId([
   move('razor','Razor’s Edge','Swap and win at exactly one heat below inspection',11,1,[6,1]),
   move('evening','High Noon','Win without a natural at count zero against a dealer total of 17 through 21',12,1,[6,1]),
   move('streak','Hot Streak','Win three or more deals in a row',16,2,[12,1]),
+  move('turnabout','Turnabout','Win without swapping on the deal immediately after a loss',8,1,[6,1]),
 ]);
 export const gods = byId(Object.values(combos).map(c=>({id:'wanted_'+c.id,name:c.name,combo:c.id,text:'Raise {' + c.name + '} one level.'})));
 
@@ -107,6 +108,10 @@ export const spells = byId([...shared.SPELLS.map(d=>{
   {id:'s_ace',name:'Ace in the Hole',text:'Turn {one 2 through 10} into an ace of its suit. Lead cannot change.',targets:{min:1,max:1}},
   {id:'s_split',name:'Split the Pot',text:'Make {one extra copy} of a selected 2 through 9, including its bonuses. Lead cannot be copied.',targets:{min:1,max:1}},
   {id:'s_chill',name:'Cooling Tonic',text:'The {first honest deal} at your next table cools you by 2 extra heat. One dose per table.'},
+  {id:'s_westpair',name:'Make Change',text:'Pick an {8 through King}. Lower its value by 4 and add a plain 4 of its suit. Faces become 6s. Lead cannot split.',targets:{min:1,max:1}},
+  {id:'s_westbrand',name:'Blue Steel',text:'Give one unbranded card a {Blue Brand}. Hold it at the end of a winning table for a Wanted Poster if you have room.',targets:{min:1,max:1}},
+  {id:'s_westbargain',name:'Hot Money',text:'Gain {4 gold} now. Start the next table with {2 extra heat}, capped just below inspection. Once per table.'},
+  {id:'s_westdraw',name:'Overtime',text:'Pay {4 gold} for {one extra deal} at the next table. Once per table.'},
 ]);
 export const curses = rename(shared.CURSES, ['Ghost Rider','The Diamond Mine','Twins','One Face','One Suit','Buried Treasure','The Last Train','Dead Man’s Deal','Hired Gun','Triplets','Hot Iron','Royal Flush'],{
   c_thin:'One joker takes {no space}. Lose {one deal} on every table, down to a minimum of three.',
@@ -118,7 +123,12 @@ export const amulets = rename([...shared.AMULETS,
   {id:'flask2',needs:'flask1',price:10,text:'Start each table with {2 less heat} instead, down to zero.'},
   {id:'bounty1',price:10,text:'Earn {1 gold} on the first natural you win at each table.'},
   {id:'bounty2',needs:'bounty1',price:10,text:'Earn {1 gold} on each of the first two naturals you win at each table.'},
-], ['Handcart','Stagecoach','Copper Token','Silver Token','Spinning Coin','Roulette Wheel','Holster','Twin Holsters','Consignment','Showcase','Bankbook','Bank Vault','Buffing Rag','Silver Polish','Bounty Notice','Reward Doubled','Canteen','Silver Canteen','Gold Pan','Sluice Box'],{
+  {id:'hatband',price:10,text:'Lose {1 heat} on your first win with a sleeve swap each table.'},
+  {id:'matchbook',price:10,text:'Score {+25 chips} if you win at exactly 1 heat below inspection.'},
+  {id:'telescope',price:10,text:'Earn {1 gold} on your first win each table at a count of +4 or higher, or −4 or lower.'},
+  {id:'pocketwatch',price:12,text:'Your first tie each table gives back {one deal}. A tie that goes to the dealer is a loss.'},
+  {id:'chalk',price:12,text:'On your first win each table with at least three moves, each scoring move earns {1 extra XP}. Every 6 XP raises a move a level.'},
+], ['Handcart','Stagecoach','Copper Token','Silver Token','Spinning Coin','Roulette Wheel','Holster','Twin Holsters','Consignment','Showcase','Bankbook','Bank Vault','Buffing Rag','Silver Polish','Bounty Notice','Reward Doubled','Canteen','Silver Canteen','Gold Pan','Sluice Box','Braided Hatband','Matchbook','Brass Spyglass','Pocket Watch','Saloon Chalk'],{
   case1:'{1 more} space for Wanted Posters, spells and curses.',
   eye1:'Wanted Poster saddlebags include your {most used move}.',
   eye2:'Each Wanted Poster raises its move {two levels}.',

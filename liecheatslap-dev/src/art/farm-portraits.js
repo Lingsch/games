@@ -122,6 +122,7 @@ function muzzle(a,t,m) {
 }
 
 const cast = {
+  barnstormer: 'crow', blue_ox: 'bull', wool_spinner: 'sheep', silo_king: 'mouse', molly_mule: 'donkey',
   skunk:'raccoon', blacksheep:'sheep', ipuy: 'frog cap', senu: 'sheep bow', baki: 'bull', kawit: 'hen flower', meru: 'donkey straw', merit: 'holstein',
   nebamun: 'mouse straw', paneb: 'fox cap', tiaa: 'goose bow', huya: 'owl flower', sabu: 'ram', nefer: 'rooster',
   djau: 'duck cap', amenia: 'cow flower', khety: 'dog straw', sennedjem: 'goat', kenna: 'crow cap', pashed: 'raccoon straw',
@@ -205,12 +206,43 @@ export function farmBust(a,id,mood={},name='') {
   const [t,hatType] = (cast[id] || bosses[id] || (coats[id] ? id : 'holstein')).split(' ');
   const r = rng('coat'+id+(id==='fortytwo'||id==='twins' ? name : ''));
   const cloth = accents[Math.floor(r()*accents.length)], iris = [C.green,C.brick,C.blue][Math.floor(r()*3)];
-  const boss = !!bosses[id], f = coats[t], hatId = hatType || (!cast[id]&&!boss && !has(t,'holstein rooster hen ram rabbit') ? 'cap' : '');
+  const boss = !!bosses[id], f = id==='blue_ox' ? '#4981b4' : coats[t], hatId = hatType || (!cast[id]&&!boss && !has(t,'holstein rooster hen ram rabbit') ? 'cap' : '');
   outfit(a,cloth,boss,r()>.27);
   a.at(0,-2,.99,(r()-.5)*7,b=>{
     coat(b,t,id==='skunk' ? coal : f,id==='blacksheep' ? coal : milk);
     if(id==='skunk') b.p('M-11 -29Q-1 -35 10 -30L1 0Z',milk,.5);
     eyes(b,t,mood,iris); muzzle(b,t,mood);
+    // The legends carry their own props and silhouettes, even on the market shelf.
+    if (id==='barnstormer') {
+      b.p('M-28 -15 Q-23 -39 0 -37 Q25 -39 28 -15 L16 -21 H-16Z','#94562f');
+      for(const x of [-12,12])b.o(x,-22,10,'#d78532',1.2).o(x,-22,7,'#4c777f',.9).at(x,-22,1,0,c=>c.l('-4,0 0,-4 3,-4',1.7,milk));
+      b.r(-4,-23,8,4,C.gold,.7);
+    } else if (id==='blue_ox') {
+      b.at(-30,17,.8,10,c=>{
+        c.p('M-9 -5H9L14 22L0 14L-14 22Z', C.red);
+        for(let i=0;i<10;i++)c.at(0,0,1,i*36,d=>d.o(0,-9,4,C.gold,.8));
+        c.o(0,0,8,'#2560a7',1).p('M-3 -1L1 -5V5M-3 5H5',null,2,milk);
+      });
+    } else if (id==='wool_spinner') {
+      b.at(-24,19,.96,0,c=>{
+        c.p('M-3 -5L-13 -29M5 -8L9 -29',null,2.6).o(-13,-29,3,C.gold).o(9,-29,3,C.gold);
+        c.o(0,0,13,'#ce4574',1);
+        for(let i=0;i<5;i++)c.at(0,0,1,i*43,d=>d.arc(0,-6,12,38,142,1.6,'#ffb4a8'));
+        c.p('M4 10Q8 20 17 16Q25 12 29 17',null,2,'#ce4574');
+      });
+    } else if (id==='silo_king') {
+      b.at(1,-28,.89,-6,c=>{
+        c.p('M-17 5L-22 -14L-9 -8L0 -20L9 -8L22 -14L17 5Z',C.gold,1.4);
+        c.r(-18,1,36,6,'#e89833',1,null,2).o(0,-5,5,C.red,1).o(-1,-6,1.7,milk,0);
+        for(const x of [-20,0,20])c.o(x,x?-14:-20,3,milk,1);
+      });
+    } else if (id==='molly_mule') {
+      b.at(-21,26,1,-23,c=>{
+        c.r(-18,-11,36,22,milk,1.6,null,2);
+        c.p('M-18 9L0 -2L18 9',null,1).p('M-18 -10L0 4L18 -10',null,1.4);
+        c.o(0,3,5,C.red,.8).o(-1,2,1.7,C.gold,0);
+      });
+    }
     if (hatId === 'bow' || hatId === 'flower') b.at(-20,-26,.83,-21,c=>hat(c,hatId,cloth));
     else if (hatId) b.at(0,-28,.95,-5,c=>hat(c,hatId,cloth));
   });

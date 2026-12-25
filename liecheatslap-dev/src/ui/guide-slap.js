@@ -71,11 +71,13 @@ export const slapTopics = [
     ],
   },
   {
-    id: 'rules', title: 'Why a combo didn’t count', terms: 'deck rules all combos special restricted opposites mixed odds evens cursed card patience flipped hidden shifting sands blackout dark learn market',
+    id: 'rules', title: 'Why a combo didn’t count', terms: 'deck rules all combos special restricted sun bark sunbark daylight nightfall obelisk floodplain twin crowns twincrowns opposites mixed odds evens cursed card patience flipped hidden shifting sands blackout dark learn market',
     paragraphs: [
       'A combo must include the {top card}. Standard starts with seven patterns. Buy an extra combo at the market to learn it for this run, or keep a joker that grants it. Some decks replace the standard patterns entirely.',
       '{Opposites} requires both red and black in the combo. {Odds} and {Evens} check the top rank. Aces, Jacks and Kings are odd. Queens are even.',
       '{Patience} requires five live cards in the pile. A {Cursed Card} spoils any combo that uses its rank. {Flipped} changes the challenge tries to Jack 4, Queen 3, King 2 and ace 1.',
+      '{Sun Bark} needs a red card on top at the first table and the gatekeeper, and a black one at the middle table. Malachite counts as either. On {Obelisk}, watch for a one-rank step in either direction.',
+      '{Twin Crowns} doubles the Queens and Kings at the expense of Jacks and aces. Watch for Marriages. {Floodplain} trades the 10s, Queens and Kings for extra 3s, 4s and 7s. You know Pyramid from the first deal.',
       '{Shifting Sands} changes the rule each round. A {Hidden Rule} changes each gate. Watch what your rivals slap. When cards go dark, they still count, so remember their ranks.',
     ],
   },
@@ -148,18 +150,26 @@ export const slapTopics = [
     examples: [{ cards: ['A♠', 'J♥'], text: 'Count the ace as 11 and the Jack as 10.' }],
   },
   {
+    id: 'pyramid', group: 'Extra combos', title: 'Pyramid', terms: 'pyramid add sum middle outer ptah floodplain',
+    paragraphs: ['Learn Pyramid in the market or start on {Floodplain}. Look at the last three live cards. The first and third must add up to the second. Faces count as 10 and aces as 1. The {Ptah} god card raises its level.'],
+    examples: [
+      { cards: ['2♠', '7♥', '5♦'], text: 'Slap on the 5. The 2 and 5 add up to the 7 in the middle.' },
+      { cards: ['A♦', 'K♣', '9♠'], text: 'The King counts as 10. The ace and 9 add up to 10.' },
+    ],
+  },
+  {
     id: 'joker', group: 'Deck combos', title: 'Joker card', terms: 'wild deck jokers slap playing card',
     paragraphs: ['The {Wild} deck adds four Joker playing cards. Slap one as soon as it lands. Jokers you buy for your row stay beside the pile and give bonuses instead.'],
     examples: [{ cards: ['*'], text: 'This single playing card is enough to claim the pile.' }],
   },
   {
     id: 'climb', group: 'Deck combos', title: 'Climb', terms: 'ascending long climb higher up',
-    paragraphs: ['On {Ascending}, slap only when the new card is one rank higher than the last. {Long Climb} also requires at least five live cards in the pile. Longer climbs pay more.'],
+    paragraphs: ['On {Obelisk}, slap either a Climb or a Descent. On {Ascending}, slap only when the new card is one rank higher than the last. {Long Climb} also requires at least five live cards in the pile. Longer climbs pay more.'],
     examples: [{ cards: ['6♦', '7♠'], text: 'Slap the 7 on Ascending. You don’t need a third card.' }],
   },
   {
     id: 'fall', group: 'Deck combos', title: 'Descent', terms: 'descending fall lower down solitaire',
-    paragraphs: ['On {Descending}, slap only when the new card is one rank lower than the last. On {Solitaire}, the color must also alternate between red and black.'],
+    paragraphs: ['On {Obelisk}, slap either a Climb or a Descent. On {Descending}, slap only when the new card is one rank lower than the last. On {Solitaire}, the color must also alternate between red and black.'],
     examples: [{ cards: ['8♣', '7♥'], text: 'One rank lower and a different color. Both decks allow this slap.' }],
   },
   {

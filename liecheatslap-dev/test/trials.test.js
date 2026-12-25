@@ -9,7 +9,7 @@ const JUMPY = { quick: 300, spread: 0.6, miss: 3, slip: 0.15, flip: 250, bluff: 
 
 test('trials: every one is an ordinary run somebody else set up, and the words say the numbers', () => {
   for (const [game, G] of Object.entries(GAMES)) {
-    assert.equal(TRIALS[game].length, 12); assert.equal(new Set(TRIALS[game].map(t => t.id)).size, 12);
+    assert.equal(TRIALS[game].length, 15); assert.equal(new Set(TRIALS[game].map(t => t.id)).size, 15);
     for (const t of TRIALS[game]) {
       assert.ok(G.decks[t.deck], t.id); assert.ok(t.heart >= 1 && t.heart <= 8 && t.gates === 8, t.id); for (const j of t.jokers) assert.ok(G.jokers[j], t.id + ' ' + j);
       const all = G.levelRules(t.heart); for (const k in t.rules) assert.ok(k in all, `${t.id}: there is no rule called ${k}`);

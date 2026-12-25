@@ -1,5 +1,6 @@
 // What spells, curses, amulets and omens do. Wording is in src/content/shared.js. Shared by both games.
 // A spell or curse: { can: (run, cards) => true, run: (run, cards, did) => {} }. cards are the chosen ones.
+import { westernSpells } from './cheat/charms.js';
 import { isCourt, SUITS } from './cards.js';
 
 const turn = up => ({ run: (run, cards) => cards.forEach(c => run.changeCard(c, { up })) });
@@ -10,6 +11,7 @@ const step = by => ({
 });
 
 export const SPELL_LOGIC = {
+  ...westernSpells,
   s_ace: { can: (run,[c]) => c.rank>=2 && c.rank<=10 && c.up!=='basalt', run: (run,[c])=>run.changeCard(c,{rank:1}) },
   s_split: { can: (run,[c])=>c.rank>=2 && c.rank<=9 && c.up!=='basalt', run: (run,[c])=>run.addCard(c) },
   s_chill: { can: run=>!run.s.ice, run: run=>{run.s.ice=true;} },

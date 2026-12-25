@@ -136,6 +136,11 @@ export const JOKERS = [
   J('ra', 'Ra at Noon', 'L', 20, 'Every card in every pile scores {one more time}'),
   J('thoth', 'Thoth, Who Gambled With the Moon', 'L', 20, 'Every {fifth} pile you win gives {x5 mult}'),
   J('nut', 'Nut, Who Swallows the Sun', 'L', 20, 'Gains {x0.02 mult} for every rival’s card you win'),
+  J('maat_scales', 'Ma’at, Keeper of Balance', 'L', 20, 'If a rival won the last pile, your next pile gives {x3 mult}'),
+  J('ptah', 'Ptah, the Builder', 'L', 20, 'Gain {x0.5 mult} for each different combo or challenge you score this round, including this pile. Up to {x4 mult}'),
+  J('neith', 'Neith, the Weaver', 'L', 20, 'Every live card that shares a rank with another live card in the pile scores {two more times}'),
+  J('khonsu', 'Khonsu, Lord of Time', 'L', 20, 'Each perfect slap earns {1 gold} and gives {x2 mult}'),
+  J('atum', 'Atum, the Setting Sun', 'L', 20, 'Tap to give your next winning pile this round {x4 mult}', { use: 1 }),
   J('isis', 'Isis, Who Gathered the Pieces', 'L', 20, 'At the end of every round, add a copy of the best card you won to your deck, with a {random material}'),
 ];
 
@@ -154,6 +159,7 @@ export const GODS = [
   { id: 'g_mirror', combo: 'mirror', name: 'Nephthys', line: 'The sister’s face' },
   { id: 'g_fifteen', combo: 'fifteen', name: 'Khonsu', line: 'The moon on the fifteenth night' },
   { id: 'g_twentyone', combo: 'twentyone', name: 'Seshat', line: 'Keeper of the count' },
+  { id: 'g_pyramid', combo: 'pyramid', name: 'Ptah', line: 'The stones beneath the summit' },
   { id: 'g_challenge', combo: 'challenge', name: 'Horus and Set', line: 'The contenders' },
 ];
 
@@ -179,6 +185,11 @@ export const BOSSES = [
 ];
 
 export const AMULETS = [
+  { id: 'lotus1', name: 'Golden Lotus', price: 10, text: 'Your first perfect slap each round earns {2 gold}' },
+  { id: 'shell1', name: 'River Shell', price: 10, text: 'Your wrong slaps burn {one fewer card} when the penalty is two or more, before gatekeeper penalties' },
+  { id: 'drum1', name: 'Marching Drum', price: 10, text: 'Win consecutive piles for {+25 chips} each, starting with the second' },
+  { id: 'torch1', name: 'Tomb Torch', price: 10, text: 'Burned cards in piles you win pay their {base chips}' },
+  { id: 'reed1', name: 'Royal Reed', price: 10, text: 'A pile you win by challenge gives {+5 mult}' },
   { id: 'falcon1', name: 'Falcon Amulet', price: 10, text: 'Start every round with {5 extra cards}, copied from your deck' },
   { id: 'falcon2', name: 'Great Falcon', price: 10, needs: 'falcon1', text: 'Start with {10 extra cards} instead of 5' },
   { id: 'cobra1', name: 'Cobra Amulet', price: 10, text: 'Rivals slap {6% slower}' },
@@ -186,6 +197,10 @@ export const AMULETS = [
 ];
 
 export const SPELLS = [
+  { id: 's_tide', name: 'Turn of the Tide', text: 'At the table, {reverse the live pile}. Needs two unburned cards. Challenges stay in force.', table: true },
+  { id: 's_silt', name: 'Gift of the Silt', text: 'At the table, copy the top {3 live cards} under your stack for this round. Fewer if the pile is smaller.', table: true },
+  { id: 's_lullaby', name: 'Temple Lullaby', text: 'At the table, time moves at {half speed} for 6 seconds.', table: true },
+  { id: 's_dusk', name: 'Long Dusk', text: 'At the table, deal {24 extra cards} before dawn ends the round.', table: true },
   { id: 's_sun', name: 'Spell for Stopping the Sun', text: 'Use at the table: {freeze every rival} for 3 seconds', table: true },
   { id: 's_hour', name: 'Spell for Knowing the Hour', text: 'Use at the table: see {the next 5 cards} before they are played', table: true },
   { id: 's_twice', name: 'Spell for Not Dying Twice', text: 'Use at the table: take {5 cards} from the rival with the most', table: true },

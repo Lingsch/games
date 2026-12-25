@@ -24,5 +24,9 @@ export const JOKER_GOALS = {
   ra:               { goal: 'Win a run on Clay or harder', need: { winHeart: 3 } },
   thoth:            { goal: 'Slap 100 tens', need: { combo: 'ten', n: 100 } },
   nut:              { goal: 'Win 500 cards from rivals', need: { stat: 'cardsTaken', n: 500 } },
+  maat_scales:      { goal: 'Beat 40 gatekeepers without a wrong slap', need: { stat: 'cleanKeepers', n: 40 } },
+  ptah:             { goal: 'Slap 15 Pyramids', need: { combo: 'pyramid', n: 15 } },
+  neith:            { goal: 'Slap 400 Doubles or Sandwiches', need: { combo: ['double','sandwich'], n: 400 } },
+  khonsu:           { goal: 'Land 300 perfect slaps', need: { stat: 'perfects', n: 300 } },
   isis:             { goal: 'Use 5 curses', need: { stat: 'cursesUsed', n: 5 } },
 };

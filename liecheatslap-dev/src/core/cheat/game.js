@@ -45,8 +45,10 @@ export const CHEAT = {
     const table=Table.start({seed:[s.seed,s.gate,s.round].join('/'),deck:s.deck,gate:s.gate,heart:s.heart,
       round:s.round,gatekeeper:o.gatekeeper,rivals:o.rivals,bet:o.bet,gold:s.gold,cards:s.cards,
       rules:s.rules,jokers:s.jokers,items:s.items,itemRoom:run.itemRoom(),combos:s.combos,
-      amulets:s.amulets,ice:s.ice,thin:s.thin,classic:s.mode==='classic'});
+      amulets:s.amulets,ice:s.ice,thin:s.thin,hotMoney:s.hotMoney,overtime:s.overtime,classic:s.mode==='classic'});
     s.ice=false;
+    delete s.hotMoney;
+    delete s.overtime;
     return table;
   },
   sealsAtEnd(run,r,pay) {

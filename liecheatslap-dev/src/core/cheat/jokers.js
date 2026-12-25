@@ -249,6 +249,23 @@ joker('totem','Trail Marker','R','{x2 mult} if a marked card in hand or in your 
 joker('redemption','Redemption','R','Bank {+3 mult} for every curse used while owned, up to 18',
   bank('cast','mult',3,18,x=>x.kind==='curse'));
 
+// The five riverboat legends come from Dead Man’s Deal outside trials.
+joker('marigold','Marigold May','L','{x2.5 mult} and {1 gold} if your sleeve shares a suit with any winning card',
+  (x,s)=>{if(x.cards.some(c=>suited(c,s.sleeve)))x.xmult(2.5).gold(1);});
+joker('raven','Raven Rose','L','{x3 mult} on an honest win at a negative count or a swapped win at a positive count',
+  times(x=>x.count<0?x.has('honest'):x.count>0&&x.has('crook'),3));
+joker('mesa','Mesa Jo','L','{+8 mult} per winning card after the second, up to 24. Win with four or more cards for a {spell} once per table if you have room.',
+  (x,s)=>{
+    x.mult(8*Math.min(3,x.cards.length-2));
+    if(x.cards.length>=4 && !s.mesaGift && x.t.makeItem('spell')){
+      s.mesaGift=true;
+      x.note('Spell');
+    }
+  });
+joker('maverick','Maverick Miles','L','{x4 mult} if you stand on 18 or less and win',times(x=>x.value<=18,4));
+joker('grizzly','Grizzly Boone','L','{x2 chips} when the dealer busts. Make it {x4 chips} if the dealer reaches 25 or more.',
+  x=>{if(x.other>21)x.xchips(x.other>=25?4:2);});
+
 // Match the other modes' long-term joker tracks. Every 2.0 joker remains
 // available under the same conditions as before.
 const challenges={
@@ -273,6 +290,11 @@ const challenges={
   echo:[{winHeart:5},'Win on Deputy or harder'],
   dynamite:[{winDecks:['penny','colt']},'Win with both Penny Ante and Six Shooter'],
   totem:[{decks:12},'Win with 12 different Cheat decks'],
+  marigold:[{winDeck:'redrock'},'Win with Red Rock'],
+  raven:[{winDeck:'crossroads'},'Win with Crossroads'],
+  mesa:[{decks:16},'Win with 16 different Cheat decks'],
+  maverick:[{combo:'turnabout',n:160},'Score 160 Turnabouts'],
+  grizzly:[{winHeart:6},'Win on Sheriff or harder'],
   redemption:[{stat:'cursesUsed',n:16},'Use 16 curses'],
 };
 for (const [id,[need,goal]] of Object.entries(challenges)) Object.assign(jokers[id],{need,goal});

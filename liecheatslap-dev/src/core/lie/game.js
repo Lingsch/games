@@ -84,6 +84,7 @@ export const LIE = {
   combosToLearn: () => [],
   jokerFits(run, id) {
     const need = NEEDS[id], { cards, deck } = run.s, has = f => cards.some(f), claim = DECKS[deck].claim;
+    if (id === 'blue_ox' && new Set(cards.filter(c => c.suit && c.up !== 'basalt').map(c => c.suit)).size < 3) return false;
     if (id === 'river_delta' && (DECKS[deck].max === 1 || new Set(cards.filter(c => c.suit).map(c => c.suit)).size < 2)) return false;
     if (RANKED.includes(id) && ['suit', 'color', 'parity'].includes(claim)) return false;
     if (id === 'court_gossip' && new Set(cards.filter(isCourt).map(c => c.rank)).size < 2) return false;

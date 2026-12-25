@@ -1,9 +1,8 @@
 // A reproducible public-information blackjack player. The only strategy inputs
 // are t.view(), the available market offers and its own row of cards.
 import { pathToFileURL } from 'node:url';
-import { Run, GAME_LIST } from '../src/core/run.js';
-import { CHEAT } from '../src/core/cheat/game.js';
-GAME_LIST.cheat=CHEAT;
+import { beginRun } from '../src/core/progress.js';
+
 export function act(t,skill='smart'){
   const v=t.view();
   if(v.phase==='result')return t.next();
@@ -46,8 +45,8 @@ function shop(run,skill){
   }
   run.leave();
 }
-export function play({seed,heart=1,deck='standard',skill='smart',profile=null}){
-  const run=Run.start({game:'cheat',seed,heart,deck,profile});
+export function play({seed,heart=1,deck='standard',skill='smart',profile=null,trial=null}){
+  const run=beginRun({game:'cheat',seed,heart,deck,profile,...(trial?{mode:'trial',trial}:{})});
   while(run.s.phase==='offer'){
     const t=run.sit();
     while(t.s.phase!=='over') if(!act(t,skill)) throw Error('No action');

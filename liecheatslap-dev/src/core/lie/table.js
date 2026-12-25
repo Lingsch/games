@@ -464,7 +464,7 @@ export class Table extends BaseTable {
     }
     this.moveOn(claim);
     this.emit('claim', { seat, n: play.quiet ? null : n, claim: shown(claim), words: spoken(claim, play.quiet ? null : n), ids: play.quiet ? null : play.ids, cards: open ? cards.map(bare) : faces, pile: play.quiet ? null : s.pile.length, ...(open ? { open: true } : null) });
-    if (play.sealed) this.emit('sealed', { seat });
+    if (play.sealed) this.emit('sealed', { seat, played: true });
     this.look();
     if (open) { s.phase = 'window'; play.you = false; play.until = s.at + 700; return; }
     s.phase = 'window';
@@ -766,7 +766,13 @@ export class Table extends BaseTable {
       if (cards.length >= 10) reads.push({ id: 'hayride', n: 1 });
       if (!held.length) reads.push({ id: 'lastword', n: 1 });
     }
-    else reads = [{ id: 'catch', n: 1 }, ...(how === 'catch' && held.filter(c => this.trueFor(0, c, play.claim)).length >= 3 ? [{ id: 'proof', n: 1 }] : [])];
+    else {
+      reads = [{ id: 'catch', n: 1 }];
+      if (how === 'catch') {
+        if (held.filter(c => this.trueFor(0, c, play.claim)).length >= 3) reads.push({ id: 'proof', n: 1 });
+        if (!this.hand(s.seats[play.seat]).length) reads.push({ id: 'gatecrash', n: 1 });
+      }
+    }
     // own: it is your play that scores, whether it passed or was called and true. played: the cards of that play
     const own = mine || how === 'bait', played = own ? cards.slice(-play.n) : [];
     const x = new Tally({ t: this, how, play, combos: reads, cards, size: s.pile.length, before: play.before, held: held.length, own, played, lie: mine && play.lie, truth: own && !(mine && play.lie), grade: how === 'catch' ? s.call.grade : null, shattered: [] });
@@ -910,6 +916,25 @@ export class Table extends BaseTable {
 
 // Deck tricks that work at the table
 const DECK_TRICKS = {
+  orchard: { on: { pile: ({ s }) => {
+    if (s.how !== 'play') return;
+    if (s.play.trues === 1) s.chips(30);
+    if (!s.play.trues) s.xmult(0.75);
+  } } },
+  barbed_wire: {
+    mods: { caughtDraw: v => v + 2 },
+    on: { took: ({ t, seat, caught }) => {
+      if (seat !== 0 || caught || t.s.stats.wrongCalls !== 1) return;
+      t.you.miss = t.you.mute = false;
+      t.emit('mute', { seat: 0, on: false });
+    } },
+  },
+  market_day: { on: { pile: ({ s, t }) => {
+    if ((s.how === 'bait' || s.how === 'catch') && t.s.stats.catches + t.s.stats.baits === 1) s.gold(3);
+  } } },
+  lantern_walk: { mods: { see: v => v + 1 }, on: { pile: ({ s }) => {
+    if (s.how === 'play' && !s.before) s.xmult(1.5);
+  } } },
   switchback: { on: { pile: ({ s }) => {
     if (s.own && s.play.previousSize) s.xmult(s.play.n === s.play.previousSize ? 0.75 : 1.5);
   } } },

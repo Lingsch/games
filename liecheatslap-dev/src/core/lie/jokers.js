@@ -22,6 +22,12 @@ const you = t => t.you.hand.length;
 
 const rack = combos => x1(0.2 * Math.min(6, Object.values(combos).filter(c => c.level >= 2).length));
 
+// The current play is credited for practice only after scoring finishes.
+const spindle = (t, reads = []) => {
+  const kinds = new Set([...Object.keys(t.s.stats.combos), ...reads.map(r => r.id)]);
+  return x1(0.15 * Math.min(10, kinds.size));
+};
+
 export const JOKER_LOGIC = {
   bean_counter: pile((s,t) => {
     if (s.how !== 'catch') return;
@@ -210,6 +216,25 @@ export const JOKER_LOGIC = {
   old_echo: { copies: 'first' },
 
   // --- legends
+  barnstormer: pile(s => { if (s.how === 'catch' || s.how === 'bait') s.xmult(3); }),
+  blue_ox: { on: {
+    // A voided card never reaches this hook. Repeats and copies share the set.
+    card: ({ s, card }) => { if (card.suit && card.up !== 'basalt') (s.oxSuits ||= new Set()).add(card.suit); },
+    pile: ({ s }) => {
+      if (s.oxSuits?.size === 4) s.xmult(2.5);
+      else if (s.oxSuits?.size === 3) s.mult(10);
+    },
+  } },
+  wool_spinner: {
+    ...pile((s,t) => s.xmult(spindle(t, s.combos))),
+    now: (me, { t }) => times(t ? spindle(t) : 1),
+  },
+  silo_king: pile((s,t) => {
+    if ((s.how === 'catch' || s.how === 'bait') && t.s.stats.catches + t.s.stats.baits === 1) s.xmult(4).gold(2);
+  }),
+  molly_mule: { on: { passed: ({ t, play }, me) => {
+    if (play.lie && !play.sealed && !t.s.sealed) { t.seal(); me.say('Sealed'); }
+  } } },
   maat: pile(s => { if (s.truth) s.xmult(3); }),
   set: pile(s => { if (s.lie) s.xmult(3); }),
   anubis: { on: { rivalPlayed: ({ t }, me) => { if (t.learn()) me.say('Weighed'); } } },

@@ -362,9 +362,9 @@ export class CheatTable {
     const steps = (a.steps || []).map(s => {
       const c = v.hand.find(x => x.id === s.card) || (v.sleeve?.id === s.card ? v.sleeve : null);
       const name = s.by === 'combo' ? this.game.combos[s.id]?.name : s.by === 'joker' ? this.game.jokers[s.id]?.name :
-        c ? [short(c), MARKS[s.mark]?.name].filter(Boolean).join(' · ') : 'Bonus';
+        s.by === 'amulet' ? this.game.amulets[s.id]?.name : c ? [short(c), MARKS[s.mark]?.name].filter(Boolean).join(' · ') : 'Bonus';
       const gain = [s.chips && '{+' + num(s.chips) + ' chips}', s.mult && '{+' + mul(s.mult) + ' mult}',
-        s.xmult && '{x' + mul(s.xmult) + ' mult}', s.gold && '{+' + s.gold + ' gold}', s.text].filter(Boolean).join(' ');
+        s.xchips && '{x' + mul(s.xchips) + ' chips}', s.xmult && '{x' + mul(s.xmult) + ' mult}', s.gold && '{+' + s.gold + ' gold}', s.text].filter(Boolean).join(' ');
       return h('div.rrow', h('span', name || 'Bonus', gain ? h('small', rich(gain)) : null),
         s.run ? h('b', num(s.run[0]) + ' × ' + mul(s.run[1])) : null);
     });

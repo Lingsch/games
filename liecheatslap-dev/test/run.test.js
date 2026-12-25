@@ -116,7 +116,7 @@ test('every goal can be measured', () => {
   const p = Profile.load(null);
   for (const kind of ['decks', 'jokers']) for (const id in SLAP[kind]) { const d = SLAP[kind][id]; assert.equal(!!d.goal, !!d.need, id); if (d.goal) { const g = p.goal('slap', kind, id); assert.ok(g.text && g.need > 0 && g.have === 0 && !g.done, id); } }
   for (const [kind, list] of [['boards', BOARDS], ['backs', BACKS]]) for (const b of list) { assert.equal(!!b.goal, !b.start); const g = p.goal('slap', kind, b.id); if (b.goal) assert.ok(g && g.need > 0 && g.have === 0, b.id); else assert.equal(g, null); }
-  const locked = p.locked('slap'), by = r => locked.filter(id => SLAP.jokers[id].r === r).length, all = r => Object.values(SLAP.jokers).filter(j => j.r === r).length; assert.equal(by('L'), all('L')); assert.equal(by('C'), 0); assert.ok(Math.abs(by('U') / all('U') - 1 / 3) < 0.08 && Math.abs(by('R') / all('R') - 1 / 3) < 0.08, `${by('U')}/${all('U')} ${by('R')}/${all('R')}`);
+  const locked = p.locked('slap'), by = r => locked.filter(id => SLAP.jokers[id].r === r).length, all = r => Object.values(SLAP.jokers).filter(j => j.r === r).length; assert.equal(by('L'), all('L') - 1); assert.equal(by('C'), 0); assert.ok(Math.abs(by('U') / all('U') - 1 / 3) < 0.08 && Math.abs(by('R') / all('R') - 1 / 3) < 0.08, `${by('U')}/${all('U')} ${by('R')}/${all('R')}`);
 });
 
 test('bots play whole runs on every deck and heart without a hitch', () => {

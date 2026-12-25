@@ -27,5 +27,9 @@ export const JOKER_GOALS = {
   set:              { goal: 'Tell 200 lies that pass', need: { stat: 'liesPassed', n: 200 } },
   anubis:           { goal: 'Make 100 catches', need: { stat: 'catches', n: 100 } },
   apep:             { goal: 'Take 300 cards from piles', need: { stat: 'taken', n: 300 } },
+  barnstormer:      { goal: 'Win with Windrows', need: { winDeck: 'windrows' } },
+  blue_ox:          { goal: 'Win with Four Fields and Fallow Field', need: { winDecks: ['suits', 'cursed_suits'] } },
+  wool_spinner:     { goal: 'Collect 90 different farm jokers', need: { found: 90 } },
+  molly_mule:       { goal: 'Win a run on Pig or harder', need: { winHeart: 6 } },
   medjed:           { goal: 'Win a run on Rabbit or harder', need: { winHeart: 3 } },
 };

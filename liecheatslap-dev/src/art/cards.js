@@ -209,6 +209,12 @@ const GOD_LOOK = {
     mirror: ['violet:0', a => { a.at(-20, 16, .6, 0, b => bust(b, { skin: C.woman, hair: 'long', crown: 'house', wear: 'dress', wearc: C.red })); a.c.save(); a.c.globalAlpha = .6; a.at(20, 16, .6, 0, b => bust(b, { skin: C.lilac, hair: 'long', crown: 'house', wear: 'dress', wearc: C.wine }), true); a.c.restore(); }],
     fifteen: ['night:0', a => { a.at(0, -18, 1.2, 0, b => P.moon(b, { full: 1 })); a.at(0, 20, .78, 0, b => bust(b, { hair: 'sidelock', crown: 'moon', beard: 'false', wear: 'wraps' })); }],
     twentyone: ['lime:0', a => { a.at(-4, 18, .8, 0, b => bust(b, { skin: C.woman, hair: 'long', wear: 'leopard' })); a.at(30, 8, .5, 10, b => P.palette(b)); a.at(-6, -44, .3, 0, b => P.star(b)); }],
+    pyramid: ['sky:24', a => {
+      a.at(-24, -37, .45, 0, b => P.sun(b, { rays: 1 }));
+      a.at(8, 6, .67, 0, b => bust(b, { skin: C.green, hair: 'none', crown: 'blue', wear: 'wraps', beard: 'false' }));
+      a.at(-12, 26, .83, 0, b => P.pyramid(b));
+      a.at(26, 40, .5, 0, b => P.pyramid(b));
+    }],
     challenge: ['wine:0', a => { a.at(-20, 14, .6, 0, b => bust(b, { beast: 'falcon', crown: 'double' })); a.at(22, 14, .6, 0, b => bust(b, { beast: 'set', hairc: C.ink }), true); }],
   },
   lie: {
@@ -232,13 +238,33 @@ const SPELL_ART = {
   s_south: a => a.p(SUIT.H, C.red, 1.2), s_east: a => a.p(SUIT.D, C.carnelian, 1.2), s_north: a => a.p(SUIT.S, C.ink, 1.2), s_west: a => a.p(SUIT.C, C.green, 1.2),
   s_names: a => { ['ibis', 'jackal'].forEach((k, i) => a.at(-22 + i * 44, 8, .52, 0, b => head(b, { beast: k }), i === 1)); }, s_voices: a => { a.at(-20, 0, .56, 0, b => P.lips(b)); a.at(20, 14, .56, 0, b => P.lips(b)); }, s_purse: a => P.sack(a, { mark: b => P.coins(b, { n: 3 }) }), s_market: a => P.scales(a, { l: b => P.loaf(b), r: b => P.coins(b, { n: 3 }) }),
   s_company: a => a.at(0, 6, .9, 0, b => B.baboon(b)), s_again: a => { a.at(0, 0, .8, 0, b => B.coil(b, { c: C.turq })); }, s_shine: a => a.at(0, 0, .8, 0, b => { P.mirror(b); }),
+  s_tide: a => {
+    a.at(0, -19, .75, 0, b => P.boat(b, { cabin: 1 }));
+    a.at(0, 26, .86, 0, b => P.waves(b, { n: 3 }));
+  },
+  s_silt: a => {
+    for (let i = -1; i <= 1; i++) a.at(i * 20, 6 * Math.abs(i) - 8, .65, i * 20, b => P.card(b, { s: 'D' }));
+    a.at(0, 40, .88, 0, b => P.waves(b, { n: 2 }));
+  },
+  s_lullaby: a => { P.harp(a); a.at(29, 14, .5, 0, b => P.moon(b)); },
+  s_dusk: a => { a.at(0, -12, .83, 0, b => P.sun(b, { rays: 1 })); a.at(0, 18, .74, 0, b => P.pyramid(b)); },
   s_sun: a => P.sun(a, { hands: 1 }), s_hour: a => P.clock(a), s_twice: a => P.ankh(a), s_mouth: a => { P.lips(a); a.at(18, -26, .5, 40, b => P.hoe(b)); }, s_hearts: a => P.heartjar(a), s_away: a => P.boat(a, { mast: 1 }),
 };
 const CURSE_ART = {
   c_thin: a => { a.at(0, 0, .9, 0, b => P.heartjar(b)); a.l('4,18 6,34 0,46', 3, C.red); }, c_jewels: a => P.necklace(a), c_twin: a => { a.at(-18, 0, .7, 0, b => P.mask(b)); a.at(20, 0, .7, 0, b => P.mask(b, { c: C.stone })); }, c_oneface: a => P.mask(a, { c: C.dead }), c_onesuit: a => { a.p(SUIT.S, C.ink, 1.2); a.at(0, 4, .34, 0, b => b.p(SUIT.H, C.red, 0)); },
   c_grave: a => P.mummy(a), c_ennead: a => { for (let i = 0; i < 9; i++) a.at(-28 + (i % 3) * 28, -28 + Math.floor(i / 3) * 28, .26, 0, b => P.star(b)); }, c_soul: a => { a.at(0, 0, .94, 0, b => B.vulture(b)); }, c_guest: a => a.at(0, 6, .9, 0, b => head(b, { beast: 'serpent', hair: 'none' }, { mouth: 'gape' })), c_crypt: a => P.gate(a, { open: 1 }), c_ink: a => P.ink(a), c_royal: a => { a.at(0, 14, .8, 0, b => head(b, { hair: 'nemes', beard: 'false', skin: C.dead }, { eye: .1 })); },
 };
-const AMULET_ART = { loop: a => P.ankh(a), scales: a => P.scales(a), scarab: (a, g) => B.scarab(a, { wings: g }), case: a => P.scroll(a), djed: a => P.djed(a), knot: a => P.knot(a), plume: a => P.feather(a, { c: C.turq }), eye: a => P.wedjat(a), falcon: a => B.falcon(a), cobra: a => B.cobra(a), cat: a => B.cat(a), ear: a => P.ear(a, { c: C.turq }) };
+const AMULET_ART = {
+  lotus: a => P.lotus(a, { c: C.gold }),
+  reed: a => P.papyrus(a),
+  drum: a => P.drum(a),
+  shell: a => {
+    a.s('-9,36 -40,-12 -34,-28 -14,-40 10,-40 38,-22 40,-10 9,36', C.turq);
+    for (let i = -2; i <= 2; i++) a.l((i * 3) + ',32 ' + (i * 14) + ',' + (-38 + 6 * Math.abs(i)), 2, C.lapis);
+    a.e(0, 35, 15, 6, C.gold);
+  },
+  torch: a => { a.r(-5, 0, 10, 45, C.brick); P.flame(a, { y: -16, s: .75 }); a.r(-16, 8, 32, 8, C.gold); },
+  loop: a => P.ankh(a), scales: a => P.scales(a), scarab: (a, g) => B.scarab(a, { wings: g }), case: a => P.scroll(a), djed: a => P.djed(a), knot: a => P.knot(a), plume: a => P.feather(a, { c: C.turq }), eye: a => P.wedjat(a), falcon: a => B.falcon(a), cobra: a => B.cobra(a), cat: a => B.cat(a), ear: a => P.ear(a, { c: C.turq }) };
 const drawers = {
   face: (x, px, o) => drawFace(x, px, o, o.four),
   back: (x, px, o) => drawBack(x, px, o.game==='cheat'?'west-'+o.id:o.id),
@@ -249,7 +275,7 @@ const drawers = {
   amulet: (x, px, o) => { const g = o.id.endsWith('2'); frame(x, px, g ? ['#9a6a12', '#ffe08a'] : ['#6d2442', '#dd8d74'], a => { a.r(-60, -80, 120, 160, g ? '#6d2442' : '#a5566c', 0); a.l('-44,-62 -20,-40 0,-34 20,-40 44,-62', 2.4, C.gold); a.o(0, 6, 40, g ? C.gold : C.bone); a.at(0, 6, .56, 0, b => AMULET_ART[o.id.slice(0, -1)](b, g)); }, o.id); },
   jar: (x, px, o) => drawGoods(frame, x, px, o),
   mark: (x, px, o) => drawMarkChoice(frame, x, px, o),
-  combo: (x, px, o) => { const E = { double: '7S 7H', ten: '6D 4C', sandwich: '7S 2H 7D', topbottom: '9C 9H', marriage: 'KH QS', sixnine: '6S 9D', run: '4S 5H 6D', triple: '8S 8H 8D', four: '5S 5H 5D 5C', flush: '3H 9H KH', mirror: '4S 7H 7C 4D', fifteen: '8S 7H', twentyone: '9S 7H 5D' }[o.id] || 'AS AH';
+  combo: (x, px, o) => { const E = { double: '7S 7H', ten: '6D 4C', sandwich: '7S 2H 7D', topbottom: '9C 9H', marriage: 'KH QS', sixnine: '6S 9D', run: '4S 5H 6D', triple: '8S 8H 8D', four: '5S 5H 5D 5C', flush: '3H 9H KH', mirror: '4S 7H 7C 4D', fifteen: '8S 7H', twentyone: '9S 7H 5D', pyramid: '2S 7H 5D' }[o.id] || 'AS AH';
     frame(x, px, ['#2b7d78', '#a5d6c8'], a => { a.r(-60, -80, 120, 160, '#55b8aa', 0); for (let i = 0; i < 12; i++) a.at(0, 0, 1, i * 30, c => c.s('-2,0! -12,-120! 12,-120! 2,0!', '#63c4b6', 0)); const L = E.split(' '), n = L.length, w = n > 3 ? 38 : 44; L.forEach((t, i) => { const r = { A: 1, J: 11, Q: 12, K: 13 }[t.slice(0, -1)] || +t.slice(0, -1), c = render('face', { rank: r, suit: t.slice(-1) }, Math.round(w * px * 1.4)); a.c.save(); a.c.translate((i - (n - 1) / 2) * (n > 3 ? 15 : 20), Math.abs(i - (n - 1) / 2) * 5 - 2); a.c.rotate((i - (n - 1) / 2) * .16); a.c.drawImage(c, -w / 2, -w * .7, w, w * 1.4); a.c.restore(); }); }, 'combo' + o.id); },
 };
 // Render any card to a canvas `w` pixels wide.

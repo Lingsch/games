@@ -5,7 +5,7 @@ import { Table } from '../src/core/cheat/table.js';
 import { parseCards } from '../src/core/cards.js';
 import { frontier } from '../src/art/frontier.js';
 
-const ids=Object.keys(CHEAT.jokers).slice(45);
+const ids=Object.keys(CHEAT.jokers).slice(45,115);
 const start=()=>Run.start({game:'cheat',seed:'TRAIL'});
 const fixtures={
   checkers:['10C 9H','chips',32],

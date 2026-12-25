@@ -17,6 +17,11 @@ const x1 = v => Math.round((1 + v) * 1000) / 1000;
 const plus = (v, what) => `{+${Math.round(v * 100) / 100} ${what}}`;
 const times = v => `{x${Math.round(v * 100) / 100} mult}`;
 
+// The current pile earns its use credit after scoring. Include it once here.
+function built(t, current = []) {
+  const moves = new Set([...Object.keys(t.s.stats.combos), ...current]);
+  return 1 + 0.5 * Math.min(6, moves.size);
+}
 const mosaic = combos => 4 * Math.min(6, Object.values(combos).filter(c => c.level >= 3).length);
 const scales = run => Math.min(7, run.s.stats.sold || 0);
 
@@ -248,6 +253,17 @@ export const JOKER_LOGIC = {
   first_memory: { copies: 'first' },
 
   // --- legends
+  maat_scales: pile((s, t) => { if (t.s.lastWin?.seat > 0) s.xmult(3); }),
+  ptah: {
+    ...pile((s, t) => s.xmult(built(t, s.how === 'challenge' ? ['challenge'] : s.combos.map(c => c.id)))),
+    now: (me, { t }) => t ? times(built(t)) : null,
+  },
+  neith: again((card, { s }) => rankOf(card) > 0 && s.cards.some(other => card !== other && rankOf(other) === rankOf(card)), 2),
+  khonsu: pile(s => { if (s.grade === 'perfect') s.gold(1).xmult(2); }),
+  atum: {
+    ...use(1, ({ t }, me) => { t.s.saved[me.key] = true; me.say('Next pile x4'); }),
+    ...pile((s, t, me) => { if (t.s.saved[me.key]) { delete t.s.saved[me.key]; s.xmult(4); } }),
+  },
   osiris: { on: { save: ({ t, why }, me) => {
     if (t.s.saved[me.key]) return undefined;
     t.s.saved[me.key] = true;

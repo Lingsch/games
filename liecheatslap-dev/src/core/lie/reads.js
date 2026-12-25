@@ -18,6 +18,7 @@ export const READS = {
   proof:    { name: 'Proof',        text: 'A Catch while you hold three or more of what they claimed', chips: 20, mult: 2, up: [15, 1], size: 1, extra: true },
   cuckoo:   { name: 'Cuckoo Eggs', text: 'Pass exactly two false cards of the same rank', chips: 10, mult: 2, up: [10, 1], size: 1, extra: true },
   hayride:  { name: 'Hayride', text: 'A Bait on a pile of at least 10 cards, including your play', chips: 15, mult: 2, up: [10, 1], size: 1, extra: true },
+  gatecrash: { name: 'Gate Crash', text: 'Catch a rival bluffing with the last of their cards', chips: 25, mult: 2, up: [20, 1], size: 1, extra: true },
   lastword: { name: 'Last Word',    text: 'The play that empties your hand and wins the round. Pays 1 gold for every level',                     chips: 40, mult: 3, up: [30, 2], size: 1, extra: true },
 };
 for (const id in READS) READS[id].id = id;

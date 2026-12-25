@@ -1,5 +1,5 @@
 // The slap rule: what counts at this table. Decks set it. Two-rule decks merge two.
-//   base     'combos' (everything you know), 'climb', 'fall', 'suits' or 'magic'
+//   base     'combos' (everything you know), 'climb', 'fall', 'suits', 'steps' or 'magic'
 //   mixed    the cards of a combo must be red and black
 //   parity   'odd' or 'even': only when the top card is
 //   cursed   a rank that spoils any combo it is part of
@@ -13,6 +13,9 @@ export const RULES = {
   opposites: { name: 'Opposites',       text: () => 'Combos count only when they mix red and black', set: { mixed: true } },
   climb:     { name: 'Climb',           text: () => 'Slap a card one higher than the last. Longer climbs pay far more', set: { base: 'climb' } },
   fall:      { name: 'Descent',         text: () => 'Slap a card one lower than the last. Longer descents pay far more', set: { base: 'fall' } },
+  steps:     { name: 'Obelisk', text: () => 'Slap one rank higher or lower than the last card', set: { base: 'steps' } },
+  daylight:  { name: 'Red finish', text: () => 'Slap a combo only when its last card is red', set: { lastColor: 'red' } },
+  nightfall: { name: 'Black finish', text: () => 'Slap a combo only when its last card is black', set: { lastColor: 'black' } },
   suits:     { name: 'Suits',           text: () => 'Slap three or more of one suit in a row', set: { base: 'suits' } },
   odds:      { name: 'Odds',            text: () => 'Combos count only on odd cards. Aces, Jacks and Kings are odd', set: { parity: 'odd' } },
   evens:     { name: 'Evens',           text: () => 'Combos count only on even cards. Queens are even', set: { parity: 'even' } },
@@ -30,9 +33,9 @@ const blank = () => ({ ids: ['all'], base: 'combos', mixed: false, parity: null,
 
 // Build the rule for one round. ids: from RULES, plus 'shifting' and 'hidden'. cards: the player's deck, so the
 // magic number and the cursed rank fit what is really in it.
-export function makeRule(ids, rng, cards = [], secret = null) {
+export function makeRule(ids, rng, cards = [], secret = null, round = 0) {
   const rule = blank();
-  let list = [...ids];
+  let list = ids.map(id => id === 'sunbark' ? (round === 1 ? 'nightfall' : 'daylight') : id);
   if (list.includes('shifting')) list = list.map(x => (x === 'shifting' ? rng.pick(SHIFTS.filter(y => fits(y, cards))) : x));
   if (list.includes('hidden')) {
     rule.hidden = true;
@@ -51,7 +54,7 @@ export function fits(id, cards) {
   const ranks = new Set(cards.map(c => c.rank)), suits = new Set(cards.map(c => c.suit));
   const colors = new Set(cards.map(c => (c.suit === 'H' || c.suit === 'D' ? 'r' : c.suit ? 'b' : ''))); colors.delete('');
   if (id === 'opposites') return colors.size > 1;
-  if (id === 'climb' || id === 'fall') return [...ranks].some(r => r && (ranks.has(r + 1) || (r === 13 && ranks.has(1))));
+  if (id === 'climb' || id === 'fall' || id === 'steps') return [...ranks].some(r => r && (ranks.has(r + 1) || (r === 13 && ranks.has(1))));
   if (id === 'odds') return [...ranks].some(r => r % 2 === 1);
   if (id === 'evens') return [...ranks].some(r => r && r % 2 === 0);
   if (id === 'suits') return [...suits].some(s => cards.filter(c => c.suit === s).length >= 3);

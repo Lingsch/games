@@ -1,6 +1,6 @@
 // Crooked 21 uses one shared shoe. The dealer can draw any of the fancy cards
 // too. Give every physical copy its own id so a shatter only removes one.
-import { full, onlyRanks, twoOfEach } from '../recipes.js';
+import { full, onlyRanks, onlySuits, twoOfEach } from '../recipes.js';
 
 const ranks = (...rs) => onlyRanks(rs);
 const extra = (...rs) => () => [...full(), ...ranks(...rs)()];
@@ -96,4 +96,15 @@ export const westDecks = [
     '4C 10C QD', ranks(2,3,4,5,6,7,8,9,10,11,12,13), .87, ['curfew','sundowner'], {deals:-1,cost:-1}),
   west('lastcall','Last Call','Two fewer deals. Every 10 and face card adds 35 chips on a winning two-card hand.',
     '10S JH QC', dress(c => c.rank>=10, {mark:'fence'}), .87, collection(18), {deals:-2}),
+  // The final four open through wins with specific shoes or wider mastery.
+  west('crossroads','Crossroads','A positive count gives red 4s through 6s +4 mult each. A negative count gives black tens and faces +32 chips each.',
+    '4H 6D KS', dress(c => red(c) && c.rank>=4 && c.rank<=6, {mark:'spur'},
+      dress(c => !red(c) && c.rank>=10, {mark:'mine'})), 1.09, ['switchback','sundowner']),
+  west('silverline','Silver Line','Swaps cost 1 extra heat. Every 7, 8 and 9 is Silver and cools 1 heat on a win.',
+    '7C~natron 8H~natron 9D~natron', dress(c => c.rank>=7 && c.rank<=9, {up:'natron'}), .96,
+    ['salts','clean'], {cost:1}),
+  west('faro','Faro','Only aces, 2s, 3s, 4s, 7s, 8s, 9s, tens and Kings. Twice as many 7s as any other rank.',
+    '7S 7S KH', ranks(1,2,3,4,7,7,8,9,10,13), 1.03, collection(14)),
+  west('redrock','Red Rock','Only Hearts and Clubs. Both 9s are Glass. Each gives ×1.5 mult on a win but can shatter.',
+    '9H~alabaster 9C~alabaster KH', dress(one(9), {up:'alabaster'}, onlySuits(['H','C'])), 1.14, ['crossroads','silverline']),
 ];

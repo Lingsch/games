@@ -2,7 +2,7 @@
 import * as TEXT from '../../content/slap.js';
 import * as SHARED from '../../content/shared.js';
 import { byId, nameOf, textOf } from '../words.js';
-import { worth, isCourt } from '../cards.js';
+import { worth, isCourt, countOf } from '../cards.js';
 import { COMBOS, START_COMBOS, EXTRA_COMBOS } from './combos.js';
 import { DECKS, deckCards } from './decks.js';
 import { HEARTS, levelRules } from './levels.js';
@@ -31,7 +31,23 @@ const KEEPS_DECK = ['embalmer', 'grave_digger', 'isis'];              // all the
 
 // Triples and Fours count face cards in a row, so they make no sense with none of them, or with little else
 const someFaces = run => { const f = run.s.cards.filter(isCourt).length / Math.max(1, run.s.cards.length); return f > 0 && f < 0.4; };
-const baseOf = deck => { const r = DECKS[deck].rule || []; return r.includes('shifting') || r.includes('hidden') ? 'any' : r.includes('climb') || r.includes('fall') ? 'climb' : r.includes('suits') ? 'suits' : r.includes('magic') ? 'magic' : 'combos'; };
+// A Pyramid needs two distinct outer cards. Their sum always exceeds each
+// one, so a matching center must already be a third physical card.
+function canBuildPyramid(run) {
+  const counts = Array(11).fill(0);
+  for (const card of run.s.cards) {
+    const value = countOf(card);
+    if (value > 0) counts[value]++;
+  }
+  for (let a = 1; a <= 5; a++) {
+    if (!counts[a]) continue;
+    for (let b = a; a + b <= 10; b++) {
+      if (counts[b] >= (a === b ? 2 : 1) && counts[a + b]) return true;
+    }
+  }
+  return false;
+}
+const baseOf = deck => { const r = DECKS[deck].rule || []; return r.includes('shifting') || r.includes('hidden') ? 'any' : r.includes('climb') || r.includes('fall') || r.includes('steps') ? 'climb' : r.includes('suits') ? 'suits' : r.includes('magic') ? 'magic' : 'combos'; };
 
 export const SLAP = {
   id: 'slap', name: 'Slap',
@@ -75,7 +91,9 @@ export const SLAP = {
   godUseful(run, god) { return SLAP.levelIds(run).includes(god.combo); },
   combosToLearn(run) {
     if (!['combos', 'any'].includes(baseOf(run.s.deck))) return [];
-    return EXTRA_COMBOS.filter(id => !run.s.known.includes(id) && (!['triple', 'four'].includes(id) || someFaces(run)));
+    return EXTRA_COMBOS.filter(id => !run.s.known.includes(id)
+      && (!['triple', 'four'].includes(id) || someFaces(run))
+      && (id !== 'pyramid' || canBuildPyramid(run)));
   },
   // Gatekeepers that would do nothing on this deck stay away from it
   keeperFits(run, id) {
@@ -85,7 +103,14 @@ export const SLAP = {
     if (id === 'wepwawet') return deck !== 'nofaces' && deck !== 'jacks';                      // nothing to answer, or only one chance anyway
     return true;
   },
-  amuletFits: () => true,
+  amuletFits(run, id) {
+    if (id === 'reed1') return run.s.cards.some(c => c.up !== 'basalt' && (c.rank === 1 || c.rank > 10));
+    if (id === 'shell1') {
+      const r = levelRules(run.s.heart, run.s.rules);
+      return r.burn > 1 || r.burnGrow > 0;
+    }
+    return true;
+  },
   // A shared table deals the run's deck, so the market can change it too.
   ownDeck: run => run.s.mode !== 'classic',
   jokerFits(run, id) {
@@ -140,7 +165,7 @@ export const SLAP = {
     }));
     let secret = null;
     if ((DECKS[s.deck].rule || []).includes('hidden')) secret = run.stream('secret', gate).pick(SECRETS.filter(x => fits(x, s.cards)));
-    const rule = makeRule(DECKS[s.deck].rule || [], run.stream('rule', gate, round), s.cards, secret);
+    const rule = makeRule(DECKS[s.deck].rule || [], run.stream('rule', gate, round), s.cards, secret, round);
     return { rivals, slapRule: rule, rule: describeRule(rule) };
   },
 

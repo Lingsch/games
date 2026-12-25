@@ -283,8 +283,48 @@ it('bean_counter', () => {
   gives('bean_counter', { how:'catch', due:7, hand:'7S 7H 2C', play:'9H' }, {mult:4});
   gives('bean_counter', { how:'bait' });
 });
+it('barnstormer', () => {
+  for (const how of ['catch', 'bait']) gives('barnstormer', { how }, { xmult: 3 });
+  gives('barnstormer');
+  const shared = reckon({ how: 'other', jokers: ['barnstormer', 'false_friend'] });
+  assert.equal(shared.joker.xmult, 1);
+});
+it('blue_ox', () => {
+  gives('blue_ox', { how: 'bait', pile: '2C 3D 4H' }, { xmult: 2.5 });
+  gives('blue_ox', { how: 'bait', pile: '2C 3D 4H', keeper: 'blood' }, { mult: 10 });
+  gives('blue_ox', { how: 'bait', pile: '2C 3D 4H/basalt' }, { mult: 10 });
+  gives('blue_ox', { play: '7H KS' });
+  const r = lieRun();
+  r.s.cards = r.s.cards.filter(c => 'CS'.includes(c.suit));
+  assert.equal(LIE.jokerFits(r, 'blue_ox'), false);
+});
+it('wool_spinner', () => {
+  const r = reckon({ jokers: ['wool_spinner'], how: 'catch' });
+  assert.equal(r.joker.xmult, 1.3, 'Catch plus Proof count immediately');
+  const t = LIE.Table.load(r.t.save());
+  t.turnTo(0);
+  assert.equal(reckon({t, how: 'catch', theirs: '3S'}).joker.xmult, 1.3, 'same moves do not grow it');
+  gives('wool_spinner', { before: t => { for (const id in LIE.combos) t.s.stats.combos[id] = 1; } }, { xmult: 2.5 });
+});
+it('silo_king', () => {
+  for (const how of ['catch', 'bait']) gives('silo_king', { how }, { xmult: 4, gold: 2 });
+  gives('silo_king', { how: 'catch', before: t => { t.s.stats.baits = 1; } });
+  gives('silo_king', { how: 'bait', before: t => { t.s.stats.catches = 1; } });
+});
+it('molly_mule', () => {
+  const r = reckon({ jokers: ['molly_mule'], play: '9H' });
+  const t = LIE.Table.load(r.t.save());
+  assert.equal(t.s.sealed, 1);
+  t.turnTo(0);
+  say(t, 'KS');
+  assert.ok(t.s.play.sealed);
+  settled(t);
+  assert.equal(t.s.sealed, 0, 'a sealed lie never seals the next one');
+  assert.equal(reckon({jokers:['molly_mule']}).t.s.sealed, 0);
+});
+
 test('every Lie joker has logic, a test and words that say what it does now', () => {
-  assert.equal(JOKERS.length, 115); const missing = JOKERS.filter(j => !LIE.jokerLogic[j.id]).map(j => j.id); assert.deepEqual(missing, []); assert.deepEqual(Object.keys(LIE.jokerLogic).filter(id => !LIE.jokers[id]), []);
+  assert.equal(JOKERS.length, 120); const missing = JOKERS.filter(j => !LIE.jokerLogic[j.id]).map(j => j.id); assert.deepEqual(missing, []); assert.deepEqual(Object.keys(LIE.jokerLogic).filter(id => !LIE.jokers[id]), []);
   for (const j of ['nervous_laugh', 'maat', 'set', 'old_reputation', 'gold_tooth', 'crowd_pleaser']) seen.add(j);
   assert.deepEqual(JOKERS.filter(j => !seen.has(j.id)).map(j => j.id), []);
   // anything whose worth changes shows it

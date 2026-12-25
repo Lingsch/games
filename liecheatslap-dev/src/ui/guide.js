@@ -52,6 +52,13 @@ function shared(g) {
         'Some rewards also require a total number of tables won in this game. Both goals count from the start. If you meet one first, it stays earned. Skips add no wins.',
         'A check means you already won. Replay any open difficulty or try the next one. Wins on one deck never skip a level on another.',
         'See every deck in {Collection} under {Record}. Tap a deck to play or tap its lock to see how to earn it. Only normal runs count. Classic, Trials, Custom and runs helped by the test panel earn no checks.'] },
+    { id: 'restart', section: 'run', title: 'Restarting and resetting', terms: 'restart reset from beginning erase progress start over replay seed trials',
+      paragraphs: [
+        'To try this run again, open {Pause} and tap {Restart from gate 1}. You keep the seed, starting deck and difficulty. A trial also gives you its starting jokers again. Your records and unlocked rewards stay.',
+        'For a different deal, choose {Save and leave} and start a {New run} from the title.',
+        'To start your collection over, go to the title, open {Settings} and tap {Reset from beginning}. Choose the current game or all three. Read the confirmation before you erase your progress.',
+        'See your difficulty wins, Legendary finds, trials and cosmetics under {Collection}, then {Progress}. Tap a row to visit that part of the game.',
+      ] },
     { id: 'gates', section: 'run', title: 'Gates, bets and omens', terms: 'round heart difficulty level ante run boss table rewards dawn unlock save leave gold skip',
       paragraphs: ['A normal {run} has eight gates. Each gate has two regular tables followed by a {gatekeeper}, a boss with a special rule. Tap the rule at the gate to read more.',
         'The {bet} is the number of points you need at this table. Losing a table ends your run. Winning earns gold to spend in the market. The next table starts at zero points.',
@@ -70,10 +77,21 @@ function shared(g) {
         'For example, {Straight Plow} raises Plain Truth. Every Plain Truth you play after that starts with more chips and mult. Open {Moves} to check your levels.',
       ],
       goods: Object.values(G.gods).map(d => ['god', d.name, G.text('god', d.id), d.id]),
-    }] : []),
+    }] : [{id:'gods',section:'run',title:'God cards',terms:'slap combo upgrades levels',
+      paragraphs:['A God card raises one combo for the rest of this run. Some combos must be learned at the market before their cards appear.'],
+      goods:Object.values(G.gods).map(d=>['god',d.name,G.text('god',d.id),d.id])}]),
+    ...['spell','amulet'].map(kind=>{
+      const defs = Object.values(G[kind+'s']);
+      return {id:kind+'s',section:'run',title:kind==='spell'?'Spells':'Amulets',
+        terms:defs.map(d=>d.name).join(' '),
+        paragraphs:[kind==='spell'?'Use each spell once. Some work at the table, others change the cards in your deck between tables.':
+          'One amulet is offered per gate. Its effect lasts for the rest of the run. Some amulets appear only after you buy their first level.'],
+        goods:defs.map(d=>[kind,d.name,G.text(kind,d.id),d.id])};
+    }),
     { id: 'legends', section: 'run', title: 'Legendary jokers', terms: 'legendaries rarity rare ' + legends.map(j => j.name).join(' '),
       paragraphs: [
         'Look for {' + G.curses.c_soul.name + '} in a {Curses} ' + (west ? 'saddlebag' : slap ? 'Papyrus Scroll' : 'Farm Box') + '. The {' + G.omens.o_grave.name + '} omen also lets you open one. Rerolling the joker row will never turn up a Legendary.',
+        'There are {10 Legendary jokers} here. Some have unlock goals. Tap a lock in {Collection} to see the goal. Each of the final three {Trials} lends you one to try. Trial cards stay in the trial.',
         'Take the curse to trade your cheapest joker for a random {Legendary}. If you have no jokers, you still get one. A full row is fine. If your cheapest joker takes up no space, its replacement can fit there too.',
       ],
       goods: legends.map(j => ['joker', j.name, G.text('joker', j.id), j.id]),

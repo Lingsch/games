@@ -9,9 +9,9 @@ import { CHEAT_TIPS } from '../src/core/cheat/guide.js';
 const start = (deck, heart=1, extra={}) => Run.start({ game:'cheat', seed:'SILVER', deck, heart, ...extra });
 const table = (deck, heart, extra) => start(deck,heart,extra).sit();
 
-test('Cheat has 36 independent shoes with unique card ids and visible samples drawn from each shoe',()=>{
+test('Cheat has 40 independent shoes with unique card ids and visible samples drawn from each shoe',()=>{
   const {decks,materials,cartouches}=CHEAT, seen=new Set();
-  assert.equal(Object.keys(decks).length,36);
+  assert.equal(Object.keys(decks).length,40);
   for(const d of Object.values(decks)){
     const cards=d.recipe();
     assert.equal(d.n,cards.length,d.name);
@@ -59,7 +59,7 @@ test('Cheat unlocks Bootleg gradually and gates the rest by milestones with no c
   Object.assign(g.combos,{longshot:60});
   g.wins=10;
   g.marks.standard=3;
-  for(let pass=0;pass<36;pass++){
+  for(let pass=0;pass<40;pass++){
     p.unlock('cheat');
     for(const id of opened())g.marks[id] ||= 1;
   }

@@ -17,6 +17,7 @@ import { icon } from './icons.js';
 import { portrait, LOOKS } from '../art/looks.js';
 import { drawHall, modeArt } from '../art/hall.js';
 import { drawBoard, BOARD } from '../art/boards.js';
+import { completion } from '../core/progress.js';
 import { GAMES } from '../core/index.js';
 import * as SHARED from '../content/shared.js';
 import { TRIALS } from '../content/trials.js';
@@ -207,7 +208,7 @@ export function showDeck(run) {
 }
 export function pickCards(run, def, ok) { const max = Math.min(def.targets.max, run.s.cards.length), min = def.targets.min, sel = []; return overlay('deckview', close => { const go = btn(def.inscribe ? 'Pick a card' : 'Use', () => close(sel.map(c => c.id)), 'gold off'); const note = h('p', rich(def.text)); const upd = () => { go.classList.toggle('off', sel.length < min || (ok && !yes(ok(sel.map(c => c.id))))); go.textContent = def.inscribe ? (sel.length ? 'Apply ' + def.name : 'Pick a card') : sel.length ? `Use on ${sel.length}` : 'Use'; }; const yes = r => r === true || r?.ok; return h('div.sheet.big' + (def.inscribe ? '.inscribe' : ''), h('h2', def.name), note, h('p.sub', def.inscribe ? 'Choose one unmarked card.' : def.id === 's_becoming' ? 'Pick the card to change first, then the card to copy.' : min === max ? `Pick ${max}.` : `Pick up to ${max}.`), deckGrid(run, sel, (c, el) => { if (def.inscribe && c.mark) { sfx('no'); toast('That card already has a mark.'); return; } const i = sel.indexOf(c); if (i >= 0) { sel.splice(i, 1); el.classList.remove('sel'); } else { if (sel.length >= max) { const old = sel.shift(); el.closest('.dgrid').querySelector(`[data-id="${old.id}"]`)?.classList.remove('sel'); } sel.push(c); el.classList.add('sel'); } sfx('tick'); upd(); }, deckW()), h('div.acts.stick', go, btn('Cancel', () => close(null), 'quiet'))); }, { stay: false }).then(r => r || null); }
 
-const EX = { double: '7S 7H', ten: '6D 4C', sandwich: '7S 2H 7D', topbottom: '9C … 9H', marriage: 'KH QS', sixnine: '6S 9D', run: '4S 5H 6D 7C', triple: '8S 8H 8D', four: '5S 5H 5D 5C', flush: '3H 9H KH', mirror: '4S 7H 7C 4D', fifteen: '8S 7H', twentyone: '9S 7H 5D', joker: '*', climb: '5S 6H', fall: '9C 8H', magic: '9S 4H', challenge: 'KS' };
+const EX = { pyramid: '2S 7H 5D', double: '7S 7H', ten: '6D 4C', sandwich: '7S 2H 7D', topbottom: '9C … 9H', marriage: 'KH QS', sixnine: '6S 9D', run: '4S 5H 6D 7C', triple: '8S 8H 8D', four: '5S 5H 5D 5C', flush: '3H 9H KH', mirror: '4S 7H 7C 4D', fifteen: '8S 7H', twentyone: '9S 7H 5D', joker: '*', climb: '5S 6H', fall: '9C 8H', magic: '9S 4H', challenge: 'KS' };
 export function exampleCards(str, w = 34) { return h('span.exs', str.split(' ').map(t => t === '…' ? h('i', '…') : h('span', { style: { width: w + 'px' } }, t === '*' ? picture('face', { game: app.mode, rank: 0 }, w) : t.endsWith('b') && t[0] === '*' ? picture('back', { id: 'lotus' }, w) : picture('face', { rank: { A: 1, J: 11, Q: 12, K: 13 }[t.slice(0, -1)] || +t.slice(0, -1), suit: t.slice(-1) }, w)))); }
 export function comboRow(G, id, st, known) { const c = G.combos[id], lv = st?.level || 1, up = c.up || [10, 1], ch = c.chips + up[0] * (lv - 1), mu = c.mult + up[1] * (lv - 1); return h('button.combo' + (known ? '' : '.unk'), { tap: () => openGuide(G.id, id) }, h('div.cname', h('b', c.name, icon('help')), h('p', c.text)), EX[id] && G.id === 'slap' ? exampleCards(EX[id], 30) : null, h('div.cval', h('small', `Level ${lv}`), h('span.vc', num(ch)), h('i', '×'), h('span.vm', mul(mu)))); }
 export function showCombos(run) { const G = run.game, s = run.s, known = new Set(G.id === 'lie' ? Object.keys(G.combos) : s.known || G.startCombos || Object.keys(G.combos)); const ids = Object.keys(G.combos).filter(i => known.has(i) || i === 'challenge' || !G.combos[i].hidden); const K = ids.filter(i => known.has(i) || i === 'challenge'), U = ids.filter(i => !K.includes(i) && !['climb', 'fall', 'magic', 'joker'].includes(i)); return overlay('combos', close => h('div.sheet.big', h('h2', G.id !== 'slap' ? 'Moves' : 'Combos'), h('p.sub', 'Tap a name for the rule and an example. These are your current chips and mult. Use ' + (G.id==='cheat' ? 'Wanted Posters' : G.id === 'lie' ? 'Tractor Cards' : 'god cards') + ' to level up faster.'), ...K.map(i => comboRow(G, i, s.combos[i], true)), U.length ? h('h3', 'Not learned yet. The market sells them') : null, ...U.map(i => comboRow(G, i, null, false)), h('div.acts', btn('Close', () => close(), 'quiet')))); }
@@ -218,9 +219,45 @@ export class Collection extends Screen {
   resized() { this.fill(); }
   build() { const G = GAMES[this.app.mode]; this.tabs = h('div.tabsrow'); this.body = h('div.body.grid'); this.el.replaceChildren(hallCanvas(this.app.mode, true), h('div.veil'), head(GNAME[this.app.mode] + ' collection', () => this.app.title()), this.tabs, this.body); this.fill(); }
   fill() {
-    const { app } = this, g = app.mode, G = GAMES[g], pr = app.profile, T = [['jokers', 'Jokers'], ['record', 'Record'], ['gods', g==='cheat' ? 'Posters' : g === 'lie' ? 'Tractor Cards' : 'Gods'], ['spells', 'Spells'], ['curses', 'Curses'], ['amulets', 'Amulets'], ['rivals', 'Regulars'], ['gatekeepers', 'Gatekeepers']]; this.tabs.replaceChildren(...T.map(([id, n]) => h('button.tb' + (this.tab === id ? '.on' : ''), { tap: () => { this.tab = id; sfx('click'); this.fill(); this.body.scrollTop = 0; } }, n))); requestAnimationFrame(() => this.tabs.querySelector('.on')?.scrollIntoView({ inline: 'center', block: 'nearest' })); this.io?.disconnect(); const w = clamp((Math.min(vw(), 900) - 30) / Math.max(4, Math.floor(Math.min(vw(), 900) / 92)) - 8, 62, 100);
-    if (this.tab === 'record') return this.record(); const kind = { jokers: 'joker', gods: 'god', spells: 'spell', curses: 'curse', amulets: 'amulet', rivals: 'rival', gatekeepers: 'gatekeeper' }[this.tab], all = Object.keys(G[this.tab]), seen = all.filter(i => pr.found(g, kind, i)); const io = this.io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); e.target._draw(); } }, { root: this.body, rootMargin: '300px' });
-    this.body.className = 'body grid'; this.body.replaceChildren(h('p.tally', `${seen.length} of ${all.length} found`), ...all.map(id => { const f = pr.found(g, kind, id), people = kind === 'rival' || kind === 'gatekeeper', el = h('button.cell' + (f ? '' : '.unk'), { style: { width: w + 'px', height: w * (people ? 1.16 : 1.4) + 'px' }, 'aria-label': f ? G[this.tab][id].name : 'Not found yet' }); el._draw = () => { el.append(f ? people ? bigPortrait(id, w, {}, g) : goodPicture(G, { kind, id }, w) : h('div.mystery', icon(kind === 'joker' && !pr.open(g, 'jokers', id) ? 'lock' : 'help'))); }; io.observe(el); tap(el, () => { sfx('click'); if (f) return people ? detail({ game: G, kind: 'rival', id }) : detail({ game: G, kind, id, lore: 1 }); const goal = kind === 'joker' && !pr.open(g, 'jokers', id) ? pr.goal(g, 'jokers', id) : null; toast(goal ? `Locked. ${goal.text}${goal.need > 1 ? ` (${num(goal.have)} of ${num(goal.need)})` : ''}` : people ? 'You haven’t met yet.' : 'Not found yet.'); }); return el; }));
+    const { app } = this, g = app.mode, G = GAMES[g], pr = app.profile, T = [['jokers', 'Jokers'], ['record', 'Record'], ['progress', 'Progress'], ['legends', 'Legendary'], ['gods', g==='cheat' ? 'Posters' : g === 'lie' ? 'Tractor Cards' : 'Gods'], ['spells', 'Spells'], ['curses', 'Curses'], ['amulets', 'Amulets'], ['rivals', 'Regulars'], ['gatekeepers', 'Gatekeepers']]; this.tabs.replaceChildren(...T.map(([id, n]) => h('button.tb' + (this.tab === id ? '.on' : ''), { tap: () => { this.tab = id; sfx('click'); this.fill(); this.body.scrollTop = 0; } }, n))); requestAnimationFrame(() => this.tabs.querySelector('.on')?.scrollIntoView({ inline: 'center', block: 'nearest' })); this.io?.disconnect(); const w = clamp((Math.min(vw(), 900) - 30) / Math.max(4, Math.floor(Math.min(vw(), 900) / 92)) - 8, 62, 100);
+    if (this.tab === 'progress') return this.progress();
+    if (this.tab === 'record') return this.record(); const kind = { legends: 'joker', jokers: 'joker', gods: 'god', spells: 'spell', curses: 'curse', amulets: 'amulet', rivals: 'rival', gatekeepers: 'gatekeeper' }[this.tab], all = this.tab === 'legends' ? Object.keys(G.jokers).filter(id=>G.jokers[id].r==='L') : Object.keys(G[this.tab]), seen = all.filter(i => pr.found(g, kind, i)); const io = this.io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); e.target._draw(); } }, { root: this.body, rootMargin: '300px' });
+    this.body.className = 'body grid'; this.body.replaceChildren(h('p.tally', `${seen.length} of ${all.length} found`),
+      this.tab==='legends' ? h('div.legendhelp',btn('How to find Legendaries',()=>openGuide(g,'legends'),'small quiet')) : null,
+      ...all.map(id => { const f = pr.found(g, kind, id), people = kind === 'rival' || kind === 'gatekeeper', el = h('button.cell' + (f ? '' : '.unk'), { style: { width: w + 'px', height: w * (people ? 1.16 : 1.4) + 'px' }, 'aria-label': f ? G[this.tab==='legends'?'jokers':this.tab][id].name : 'Not found yet' }); el._draw = () => { el.append(f ? people ? bigPortrait(id, w, {}, g) : goodPicture(G, { kind, id }, w) : h('div.mystery', icon(kind === 'joker' && !pr.open(g, 'jokers', id) ? 'lock' : 'help'))); }; io.observe(el); tap(el, () => { sfx('click'); if (f) return people ? detail({ game: G, kind: 'rival', id }) : detail({ game: G, kind, id, lore: 1 }); const goal = kind === 'joker' && !pr.open(g, 'jokers', id) ? pr.goal(g, 'jokers', id) : null; toast(goal ? `Locked. ${goal.text}${goal.need > 1 ? ` (${num(goal.have)} of ${num(goal.need)})` : ''}` : people ? 'You haven’t met yet.' : this.tab==='legends' ? 'Available through {' + G.curses.c_soul.name + '} in a regular run.' : 'Not found yet.'); }); return el; }));
+  }
+  progress() {
+    const {app} = this, trials = store.get('trials', {});
+    const games = ['lie','cheat','slap'], all = games.map(g => completion(app.profile,g,trials));
+    const sum = id => [0,1].map(i => all.reduce((n,p)=>n+p[id][i],0));
+    const total = sum('checks'), beaten = sum('trials');
+    const meter = (name,[a,b],open) => h('button.goalrow', {tap:open},
+      h('span',name), h('b',a+' / '+b), icon(a===b ? 'check' : 'right'),
+      h('span.goalline',h('i',{style:{width:(100*a/b)+'%'}})));
+    const boxes = games.map((g,i)=>{
+      const d = all[i], label = {lie:'Ribbons',cheat:'Badges',slap:'Hearts'}[g];
+      const open = tab => () => {
+        sfx('click');
+        if (g!==app.mode) { app.setMode(g); music('menu',{mode:g}); }
+        if (tab==='trials') return app.show(new Trials(app));
+        if (tab==='looks') return app.show(new Looks(app));
+        const page = g===this.el.dataset.game ? this : app.show(new Collection(app));
+        page.tab = tab;
+        page.fill();
+        page.body.scrollTop = 0;
+      };
+      return h('section.sheet.plain.goalbox',{'data-game':g},
+        h('div.goalintro',award(g,39,Math.max(1,...Object.values(app.profile.s[g].marks)),d.checks[0] ? 'won' : 'locked'),
+          h('div',h('h2',GNAME[g]),h('small',d.mastered.join(' / ')+' decks mastered'))),
+        meter(label,d.checks,open('record')),meter('Trials beaten',d.trials,open('trials')),
+        meter('Collection',d.collection,open('jokers')),meter('Legendaries found',d.legends,open('legends')),
+        meter('Tables',d.boards,open('looks')),meter('Card backs',d.backs,open('looks')));
+    });
+    const i = games.indexOf(app.mode);
+    this.body.className = 'body milestones';
+    this.body.replaceChildren(h('div.goalhead',h('h2','All three games'),
+      h('p',total.join(' / ')+' difficulty wins · '+beaten.join(' / ')+' trials')),
+      h('div.goalgrid', boxes[i], boxes.filter((_,j)=>i!==j)));
   }
   record() { const g = this.app.mode, G = GAMES[g], s = this.app.profile.s[g] || {}, st = s.stats || {}; const row = (a, b) => h('div.rrow', h('span', a), h('b', b)); this.body.className = 'body'; const best = Object.entries(s.combos || {}).sort((a, b) => (b[1].uses || b[1]) - (a[1].uses || a[1]))[0]; const p = this.app.profile, ids = Object.keys(G.decks), total = ids.reduce((n, id) => n + p.cleared(g, id), 0);
     const complete = ids.filter(id => p.cleared(g, id) === 8).length, label = g==='cheat' ? 'Badges' : g === 'lie' ? 'Ribbons' : 'Hearts';
@@ -244,21 +281,44 @@ export class Collection extends Screen {
 export class Looks extends Screen {
   constructor(app) { super(app, 'looks', app.mode); this.build(); } resized() { this.build(); }
   build() { const { app } = this, p = app.profile, top = this.body?.scrollTop || 0; const bw = clamp((Math.min(vw(), 900) - 40) / 3 - 8, 90, 190), cw = clamp((Math.min(vw(), 900) - 40) / 5 - 8, 56, 110); const cell = (kind, d, pic, w) => { const open = p.open(app.mode, kind + 's', d.id), on = p.s[app.mode].looks[kind] === d.id, goal = open ? null : p.goal(app.mode, kind + 's', d.id); return h('button.lookc' + (on ? '.on' : '') + (open ? '' : '.locked'), { style: { width: w + 'px' }, 'aria-label': app.mode==='cheat' ? westName(d.id) : app.mode === 'lie' ? farmName(d.id) : d.name, tap: () => { if (!open) { sfx('no'); toast(`Locked. ${goal?.text || d.goal}${goal?.need > 1 ? ` (${num(goal.have)} of ${num(goal.need)})` : ''}`); return; } p.pick(app.mode, kind, d.id); app.saveProfile(); sfx('deal'); this.build(); } }, pic, open ? null : h('i.lock', icon('lock')), h('span', app.mode==='cheat' ? westName(d.id) : app.mode === 'lie' ? farmName(d.id) : d.name)); };
-    this.body = h('div.body', h('h3.lite', 'Tables'), h('div.wrap', SHARED.BOARDS.map(d => { const c = thumb(skin(app.mode, d.id), bw); return cell('board', d, c, bw); })), h('h3.lite', 'Card backs'), h('div.wrap', SHARED.BACKS.map(d => cell('back', d, picture('back', { id: skin(app.mode, d.id) }, cw), cw)))); this.el.replaceChildren(hallCanvas(app.mode, true), h('div.veil'), head('Tables and backs', () => app.title()), h('p.note', app.mode === 'lie' ? 'Earn these on the farm.' : 'Earn these at the Egyptian tables.'), this.body); this.body.scrollTop = top; }
+    this.body = h('div.body', h('h3.lite', 'Tables'), h('div.wrap', SHARED.BOARDS.map(d => { const c = thumb(skin(app.mode, d.id), bw); return cell('board', d, c, bw); })), h('h3.lite', 'Card backs'), h('div.wrap', SHARED.BACKS.map(d => cell('back', d, picture('back', { id: skin(app.mode, d.id) }, cw), cw)))); this.el.replaceChildren(hallCanvas(app.mode, true), h('div.veil'), head('Tables and backs', () => app.title()), h('p.note', app.mode === 'lie' ? 'Earn these on the farm.' : app.mode === 'cheat' ? 'Earn these in Crooked 21.' : 'Earn these at the Egyptian tables.'), this.body); this.body.scrollTop = top; }
 }
 const thumbs = {}; export function thumb(id, w) { const k = id + w; if (!thumbs[k]) thumbs[k] = id.startsWith('west-') ? saloonBoard(canvas(300,210),id.slice(5),200,140) : drawBoard(id, 300, 210, Math.min(1.5, w * DPR / 300)); const s = thumbs[k], c = canvas(s.width, s.height); c.getContext('2d').drawImage(s, 0, 0); c.className = 'bthumb'; return c; }
 
 // --- settings --------------------------------------------------------------------------------------
+function resetOptions(app) {
+  const mode = app.mode, game = GNAME[mode];
+  return overlay('resetmenu', close => {
+    const choose = async scope => {
+      const all = scope==='all', games = all ? ['lie','cheat','slap'] : [mode];
+      const wins = games.reduce((n,id)=>n+app.profile.s[id].wins,0);
+      const who = all ? 'Lie, Cheat and Slap' : game;
+      const text = 'Erase all saved runs, unlocks, trial results and records for {' + who +
+        '}, including '+num(wins)+' run '+(wins===1?'win':'wins')+'? This cannot be undone.';
+      if (await ask(all ? 'Reset all three games?' : 'Reset '+game+'?',text,all?'Reset all three':'Reset '+game,'Cancel')) {
+        close();
+        app.reset(scope);
+      }
+    };
+    return h('div.sheet.narrow',h('h2','Reset from beginning'),
+      h('p','Choose which progress to erase. Your sound, speed and accessibility settings stay.'),
+      window.RodSync ? h('p.sub','If save sync is on, the reset carries over to your other devices.') : null,
+      h('div.stackb',btn('Reset '+game+' only',()=>choose(mode),'quiet'),
+        btn('Reset all three games',()=>choose('all'),'red'),btn('Cancel',()=>close(),'gold')));
+  });
+}
+
 export function settings(app, o = {}) {
   const slide = (k, name, min, max, step, fmt) => { const v = h('b', fmt(set[k])), i = h('input', { type: 'range', min: String(min), max: String(max), step: String(step), 'aria-label': name, on: { input: e => { save(k, +e.target.value); v.textContent = fmt(set[k]); }, change: () => sfx('coin') } }); i.value = set[k]; return h('label.srow', h('span', name), i, v); };
   const flip = (k, name, sub) => { const b = h('button.check' + (set[k] ? '.on' : ''), { role: 'switch', 'aria-checked': !!set[k], tap: () => { save(k, !set[k]); b.classList.toggle('on', set[k]); b.setAttribute('aria-checked', !!set[k]); sfx('click'); } }, h('i', icon('check')), h('span', name, sub ? h('small', sub) : null)); return b; };
   const choice = (k, name, opts) => { const box = h('div.seg'); const draw = () => box.replaceChildren(...opts.map(([v, n]) => h('button' + (set[k] === v ? '.on' : ''), { tap: () => { save(k, v); sfx('click'); draw(); } }, n))); draw(); return h('div.srow.col', h('span', name), box); };
   return overlay('settings', close => h('div.sheet', h('h2', 'Settings'), h('p.offlineinfo', { role: 'status' }, offlineStatus()),
+    o.inRun ? null : btn([icon('reroll'),'Reset from beginning'], () => resetOptions(app), 'quiet small wide resetgo'),
     window.SITE_BUILD && !navigator.standalone && /iPhone|iPad|iPod/.test(navigator.userAgent)
       ? h('p.sub', 'In Safari, tap Share, Add to Home Screen, then Add. Leave Open as Web App on if shown. Launch the icon once online and check for Ready offline here.') : null, slide('sound', 'Sound', 0, 1, .05, v => Math.round(v * 100) + '%'), slide('music', 'Music', 0, 1, .05, v => Math.round(v * 100) + '%'),
     h('div.playpace', slide('playSpeed', 'Rival card speed', .5, 3, .25, v => v + '×'),
       h('p.sub', 'Changes the wait before rivals play. Slap timing and bluff calls stay the same.')),
-    choice('speed', 'Counting speed', [[1, 'Normal'], [2, 'Fast'], [4, 'Instant']]), choice('call', 'What you shout', [['Bullshit', 'Bullshit'], ['Cheat', 'Cheat'], ['Liar', 'Liar']]), choice('cast', 'Rivals', [['named', 'Named regulars'], ['bosses', 'Only gatekeepers'], ['none', 'Strangers']]), app.mode === 'slap' ? flip('hints', 'Show combos I missed', 'On Feather and Reed') : null, flip('tips', 'Tips for new players'), flip('four', 'Four-color suits'), flip('big', 'Bigger text'), flip('shake', 'Screen shake'), canBuzz ? flip('buzz', 'Vibration') : null, flip('calm', 'Less motion'), flip('lefty', 'Left-handed layout'), h('div.acts', btn('Done', () => close(), 'gold'), o.inRun ? null : btn('Erase progress', async () => { if (await ask('Erase everything?', 'All unlocks, records and saved runs in both games will be gone. This cannot be undone.', 'Erase')) { app.erase(); close(); } }, 'red small')), h('p.sub', 'Version ' + (typeof VERSION === 'string' ? VERSION : 'dev'))));
+    choice('speed', 'Counting speed', [[1, 'Normal'], [2, 'Fast'], [4, 'Instant']]), choice('call', 'What you shout', [['Bullshit', 'Bullshit'], ['Cheat', 'Cheat'], ['Liar', 'Liar']]), choice('cast', 'Rivals', [['named', 'Named regulars'], ['bosses', 'Only gatekeepers'], ['none', 'Strangers']]), app.mode === 'slap' ? flip('hints', 'Show combos I missed', 'On Feather and Reed') : null, flip('tips', 'Tips for new players'), flip('four', 'Four-color suits'), flip('big', 'Bigger text'), flip('shake', 'Screen shake'), canBuzz ? flip('buzz', 'Vibration') : null, flip('calm', 'Less motion'), flip('lefty', 'Left-handed layout'), h('div.acts', btn('Done', () => close(), 'gold')), h('p.sub', 'Version ' + (typeof VERSION === 'string' ? VERSION : 'dev'))));
 }
 
 // --- custom run: everything is a dial ------------------------------------------------------------------
@@ -270,7 +330,7 @@ export class Custom extends Screen {
 export class Trials extends Screen {
   constructor(app) { super(app, 'trials', app.mode); this.build(); } resized() { this.build(); }
   build() { const { app } = this, g = app.mode, G = GAMES[g], done = store.get('trials', {})[g] || {}, slot = 'run.' + g + '.trial', old = store.get(slot), w = clamp(vw() * .13, 44, 66), top = this.body?.scrollTop || 0;
-    this.body = h('div.body', h('div.rows', TRIALS[g].map(t => { const row = h('button.seatrow.trial' + (done[t.id] ? '.beaten' : ''), { 'aria-label': t.name, tap: () => { sfx('click'); app.newRun({ mode: 'trial', trial: t.id, deck: t.deck, heart: t.heart, rules: t.rules, gates: t.gates, gold: t.gold }); } }, t.jokers.length ? h('div.tj', t.jokers.map(id => h('div', { style: { width: w + 'px', height: w * 1.4 + 'px' } }, goodPicture(G, { kind: 'joker', id }, w)))) : deckFan(app, t.deck, w * .8), h('div.about', h('h2', t.name), h('p.power', rich(t.text)), h('small.ttl', `${G.decks[t.deck].name} deck, ${G.hearts[t.heart - 1].name} ${g === 'lie' ? 'ribbon' : 'heart'}`)), done[t.id] ? h('div.tick', award(g, 34, 7), h('small', 'Beaten')) : null); return row; })));
+    this.body = h('div.body', h('div.rows', TRIALS[g].map(t => { const row = h('button.seatrow.trial' + (done[t.id] ? '.beaten' : ''), { 'aria-label': t.name, tap: () => { sfx('click'); app.newRun({ mode: 'trial', trial: t.id, deck: t.deck, heart: t.heart, rules: t.rules, gates: t.gates, gold: t.gold }); } }, t.jokers.length ? h('div.tj', t.jokers.map(id => h('div', { style: { width: w + 'px', height: w * 1.4 + 'px' } }, goodPicture(G, { kind: 'joker', id }, w)))) : deckFan(app, t.deck, w * .8), h('div.about', h('h2', t.name), h('p.power', rich(t.text)), h('small.ttl', `${G.decks[t.deck].name} deck, ${G.hearts[t.heart - 1].name} ${g === 'lie' ? 'ribbon' : g === 'cheat' ? 'badge' : 'heart'}`)), done[t.id] ? h('div.tick', award(g, 34, 7), h('small', 'Beaten')) : null); return row; })));
     this.el.replaceChildren(hallCanvas(g, true), h('div.veil'), head('Trials', () => app.title()), h('p.note', `${Object.keys(done).length} of ${TRIALS[g].length} beaten`), this.body, ...(old?.d ? [h('footer', btn(['Continue', h('small', old.t)], () => app.resume(slot), 'gold wide two'))] : [])); this.body.scrollTop = top; }
 }
 export const unlockName = n => cosmetic(n.game, n) + ({ decks: ' deck', backs: ' card back', boards: ' table' }[n.kind] || '');

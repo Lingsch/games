@@ -29,7 +29,7 @@ export const lieTopics = [
     id: 'lie-call', title: 'Call or let it go?', terms: 'bullshit cheat liar challenge accuse bluff pass skip wrong call missed turn barred reveal take pile',
     paragraphs: [
       'Tap {Bullshit!} to challenge the latest claim. Depending on your settings, the button may say {Cheat!} or {Liar!}. The first call counts. The latest player shows just the cards they put down.',
-      'If even one card is false, the liar takes the {whole pile}. If every card matches, the caller takes it. A wrong call in a run costs you your next turn. You can’t call again until that turn passes.',
+      'If even one card is false, the liar takes the {whole pile}. If every card matches, the caller takes it. A wrong call in a run costs you your next turn. {Barbed Wire} forgives this penalty on your first wrong call each round. You still take the pile. You can’t call again until that turn passes.',
       'Tap {Let it go} to pass up the challenge. Someone else can still call. With a big pile at stake, count the cards you know before you risk it.',
     ],
     examples: [{ cards: ['K♣', 'K♦', 'K♠'], text: 'You hold these three kings. A plain deck has four. If a rival says “two kings,” call! Only one king is unaccounted for.' }],
@@ -84,6 +84,9 @@ export const lieTopics = [
   move('hayride', 'bonus bait large pile call ten',
     'Get called on the truth when the pile holds at least ten cards, counting the cards you just played. Hayride stacks with Bait.',
     ['7♠', '7♥'], 'Eight cards are on the pile. A rival calls your two sevens and you show them both. All ten score.'),
+  move('gatecrash', 'bonus final rival bluff catch empty hand',
+    'Call a bluff that would empty a rival’s hand. Gate Crash stacks with Catch. You can also earn Proof if you hold three of the claimed rank.',
+    ['7♠', '9♥'], 'A rival claims “two sevens” and has no cards left. You call. The nine proves the bluff and the rival takes the pile.'),
   move('lastword', 'last word bonus finish empty hand gold',
     'Win with your final play and this bonus stacks with your move, even on a Bait. Emptying your hand in a run pays one gold per Last Word level.',
     ['7♠'], 'Your last card is a seven. Say “one seven.” If nobody calls, you score Plain Truth plus Last Word.'),
@@ -99,7 +102,7 @@ export const lieTopics = [
     id: 'lie-pile', title: 'Pile, heat and nerve', terms: 'mult score points chips pile size seal sealed nerve risk crowded crowd heavy light hand',
     paragraphs: [
       'Tap the pile count to see the cards you know. When nobody calls, only the cards you just played score. A {Catch} or {Bait} scores the whole pile.',
-      '{Heat} adds 1 mult per four cards already in the pile when your play passes. Eight cards there before you play give you +2 mult.',
+      '{Heat} adds 1 mult per four cards already in the pile when your play passes. Eight cards there before you play give you +2 mult. With the {Cast Iron Stove}, six cards are enough.',
       '{Nerve} rewards a risky bluff that passes. One false card gives ×1.4 and two give ×1.8. A {sealed} play can’t be called and earns no Nerve.',
       'A {light hand} scores more and a {heavy hand} scores less. Compare what you hold to the usual deal at this table. {Crowd} boosts your own successful plays by 40% per rival beyond the first.',
     ],
@@ -108,7 +111,7 @@ export const lieTopics = [
     id: 'lie-speed', title: 'Clocks and quick calls', terms: 'time timer late speed snap quick call ring turn clock countdown difficulty hearts',
     paragraphs: [
       '{Chick} gives you time to think. From Duck on, you start with four seconds to call. Let the ring run out and you pass. From Pig on, each lap shortens the call window.',
-      'A correct call within 0.8 seconds earns {Snap} and 20% more chips. Within 1.6 seconds you still earn {Quick} and 10% more chips.',
+      'A correct call within 0.8 seconds earns {Snap} and 20% more chips. Within 1.6 seconds you still earn {Quick} and 10% more chips. {Shepherd’s Whistle} extends those windows to 1.2 and 2 seconds.',
       'From Goat on, you have ten seconds to play. If time runs out, the game plays for you.',
     ],
   },

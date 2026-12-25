@@ -149,7 +149,7 @@ test('cartouches', () => {
 
 test('gods', () => {
   for (const g of TEXT.GODS) { done.add(g.id); const r = shopping(); r.cheat({ god: g.id }); assert.ok(SLAP.combos[g.combo], g.id); assert.match(r.text('god', g.id), /Raises \{.+\} one level/); r.useItem(0); assert.equal(r.levelOf(g.combo), 2); assert.equal(r.s.stats.godsUsed, 1); }
-  assert.equal(SLAP.jokers && Object.keys(SLAP.gods).length, 14);
+  assert.equal(SLAP.jokers && Object.keys(SLAP.gods).length, 15);
   const a = score({ combos: {} }), b = score({ combos: { double: { level: 3, uses: 0, xp: 0 } } }); assert.equal(b.e.steps[0].chips - a.e.steps[0].chips, 20); assert.equal(b.e.steps[0].mult - a.e.steps[0].mult, 2);
 });
 
@@ -176,6 +176,67 @@ it('geb', () => { const r = run(), bet = r.cheat({ gate: 4, gatekeeper: 'sobek' 
 it('apep', () => { const t = boss('apep', { pile: '7S 2H' }); assert.equal(t.view().pile[1].dark, false); t.advance(850); assert.equal(t.view().pile[1].dark, true); assert.ok(t.val('hurry') > 0.09); });
 it('ammit', () => { const r = score({ keeper: 'ammit', rivals: [{ id: 'ammit', cards: 20 }], pile: '2S 9C KD 7S 7H' }); assert.equal(r.events.find(e => e.type === 'eat').cards.length, 2); assert.equal(r.cards.length, 3); assert.ok(r.events.findIndex(e => e.type === 'eat') < r.events.findIndex(e => e.type === 'score')); });
 it('osiris_boss', () => { const t = boss('osiris_boss', { pile: '7S 7H' }); t.rivals[0].stack = []; t.hit(0, 900); assert.equal(t.rivals[0].stack.length, 20); assert.equal(count(t.drain(), 'refill'), 1); t.rivals[0].stack = []; lay(t, '7S 7H'); t.hit(0, 900); assert.equal(t.s.result.why, 'sweep'); });
+
+it('s_tide', () => {
+  const t = table({ pile:'7C 7S 9H', dead:'6S', items:[{ id:'s_tide' }] });
+  assert.equal(t.found().length, 0);
+  assert.ok(t.useItem(0));
+  assert.equal(t.found()[0].id, 'double');
+  assert.ok(t.s.pile[0].dead);
+  assert.deepEqual(t.live().map(c=>c.rank), [9,7,7]);
+});
+it('s_silt', () => {
+  const t = table({ items:[{ id:'s_silt' }] });
+  assert.equal(t.useItem(0), false);
+  lay(t, '4S 5C 6H 7D');
+  t.s.edge = { cards:1, until:500 };
+  assert.ok(t.useItem(0));
+  assert.equal(t.s.edge, null);
+  assert.equal(t.s.stats.comebacks, 0);
+  const copies = t.you.stack.slice(-3);
+  assert.deepEqual(copies.map(c=>c.rank), [5,6,7]);
+  assert.ok(copies.every(c=>c.temp));
+});
+it('s_lullaby', () => {
+  const t = table({ items:[{ id:'s_lullaby' }] });
+  assert.ok(t.useItem(0));
+  t.advance(6000);
+  assert.equal(t.s.at, 3000);
+  assert.equal(t.s.slow, null);
+});
+it('s_dusk', () => {
+  const t = table({ rules:{dawn:20}, pile:'7C 7D', items:[{id:'s_dusk'}] });
+  t.s.dealt = 20;
+  t.arm();
+  assert.equal(t.s.settle.how, 'dawn');
+  assert.ok(t.useItem(0));
+  assert.equal(t.s.settle, null);
+  assert.equal(t.s.rules.dawn, 44);
+  assert.ok(t.flip());
+});
+it('lotus1', () => {
+  const t = table({ amulets:['lotus1'], pile:'7S 7H' });
+  assert.equal(score({ t, ms:400 }).t.s.earned, 2);
+  assert.equal(score({ t:lay(t,'7S 7D'), ms:380 }).t.s.earned, 2);
+});
+it('shell1', () => {
+  const t = table({ amulets:['shell1'], heart:3, pile:'5S 3H' });
+  t.miss(0, 20); t.miss(0, 20); t.miss(0, 20);
+  assert.equal(t.s.burned, 4);
+});
+it('drum1', () => {
+  const t = table({ amulets:['drum1'], pile:'7S 7H' });
+  const a = score({ t }).e, b = score({ t:lay(t,'7S 7H') }).e;
+  assert.equal(b.chips - a.chips, 25);
+});
+it('torch1', () => {
+  const r = score({ amulets:['torch1'], dead:'5S 7D' });
+  assert.deepEqual(r.cards.filter(c=>c.dead).map(c=>c.chips), [5,7]);
+});
+it('reed1', () => {
+  const r = score({ amulets:['reed1'], how:'challenge', rank:11 });
+  assert.equal(r.e.mult, 7);
+});
 
 test('everything in the content list has logic and a test', () => {
   const missing = [];

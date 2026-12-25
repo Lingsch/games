@@ -10,13 +10,13 @@ import { play } from '../tools/cheatbot.mjs';
 
 for(const [game,G] of Object.entries(GAMES)){
   test(game+' complete roster and upgrade coverage',()=>{
-    for(const [kind,n] of Object.entries({decks:36,jokers:115,hearts:8,rivals:30,gatekeepers:17,
-      spells:26,amulets:20,gods:14,omens:12,curses:12,materials:8,cartouches:4,finishes:4,jars:11})){
+    for(const [kind,n] of Object.entries({decks:40,jokers:120,hearts:8,rivals:30,gatekeepers:17,
+      spells:30,amulets:25,gods:15,omens:12,curses:12,materials:8,cartouches:4,finishes:4,jars:11})){
       assert.equal(Object.keys(G[kind]).length,n,kind);
     }
-    assert.equal(Object.values(G.jokers).filter(j=>j.r==='L').length,5);
+    assert.equal(Object.values(G.jokers).filter(j=>j.r==='L').length,10);
     assert.equal(Object.keys(markSet(game)).length,16);
-    assert.equal(TRIALS[game].length,12);
+    assert.equal(TRIALS[game].length,15);
     assert.deepEqual(new Set(Object.values(G.gods).map(x=>x.combo)),new Set(Object.keys(G.combos).filter(k=>!G.combos[k].level)));
     const p=Profile.load(null);
     for (const [kind,ids] of Object.entries({boards:BOARDS,backs:BACKS,decks:Object.values(G.decks),jokers:Object.values(G.jokers)})) {
@@ -36,7 +36,7 @@ test('All Crooked 21 badges survive independently, including every new deck',()=
     p.record(r);p.record(r);
   }
   const q=Profile.load(p.save());
-  assert.equal(q.s.cheat.wins,288);
+  assert.equal(q.s.cheat.wins,320);
   for(const deck of Object.keys(GAMES.cheat.decks))assert.equal(q.cleared('cheat',deck),8);
   assert.equal(q.s.lie.wins+q.s.slap.wins,0);
 });

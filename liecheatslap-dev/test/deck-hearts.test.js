@@ -20,7 +20,7 @@ test('all 576 deck and heart wins are independent and survive the 20-run history
   const p = Profile.load(null);
   for (const game of [SLAP, LIE]) {
     const g = game.id;
-    assert.equal(Object.keys(game.decks).length, 36);
+    assert.equal(Object.keys(game.decks).length, 40);
     for (const deck of Object.keys(game.decks)) {
       for (let heart = 1; heart <= 8; heart++) {
         const label = [g, deck, heart].join(' ');

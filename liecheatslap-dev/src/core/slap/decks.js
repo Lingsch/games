@@ -45,6 +45,28 @@ export const DECKS = {
   darkmagic: { name: 'Dark Magic', text: 'The magic number, on a pile that goes dark.', rule: ['magic'], slow: 1.5, trick: 'blackout', late: true, goal: 'Win with both the Magic Number and Blackout decks', need: { winDecks: ['magic', 'blackout'] } },
   upsidedown: { name: 'Upside Down', text: 'Combos count only on odd cards, and the chances are flipped.', rule: ['odds', 'flipped'], slow: 1.25, late: true, goal: 'Win with both the Odds and Flipped decks', need: { winDecks: ['odds', 'flipped'] } },
   blindfaith: { name: 'Blind Faith', text: 'A hidden rule on a pile that goes dark.', rule: ['hidden'], slow: 1.5, trick: 'blackout', late: true, goal: 'Win with both the Hidden Rule and Blackout decks', need: { winDecks: ['hidden', 'blackout'] } },
+  floodplain: {
+    name: 'Floodplain', sample: '3S 7H 4D', learn: ['pyramid'], bets: 1.1,
+    text: 'Aces through 9 and Jacks, with extra 3s, 4s and 7s. Start with Pyramid. Bets are 10% higher.',
+    cards: onlyRanks([1,2,3,4,5,6,7,8,9,11,3,4,7]),
+    goal: 'Win runs with 7 different decks', need: { decks: 7 },
+  },
+  twincrowns: {
+    name: 'Twin Crowns', sample: 'QS KH KD', bets: 1.15,
+    text: '2 through 10, plus two Queens and two Kings of each suit. Bets are 15% higher.',
+    cards: onlyRanks([2,3,4,5,6,7,8,9,10,12,12,13,13]),
+    goal: 'Win runs with both the Queens and Kings decks', need: { winDecks: ['queens','kings'] },
+  },
+  obelisk: {
+    name: 'Obelisk', sample: '5H 6D 5S', rule: ['steps'], bets: 1.25, late: true,
+    text: 'Slap one rank higher or lower. Both directions level up with Run. Bets are 25% higher.',
+    goal: 'Win a run with the Descending deck', need: { winDeck: 'descending' },
+  },
+  sunbark: {
+    name: 'Sun Bark', sample: '5H 5C 5D', rule: ['sunbark'], slow: 1.4, late: true,
+    text: 'Combos must end on red at the first table and the gatekeeper. At the middle table, end on black.',
+    goal: 'Win runs with both the Red and Black decks', need: { winDecks: ['red','black'] },
+  },
 };
 for (const id in DECKS) DECKS[id].id = id;
 

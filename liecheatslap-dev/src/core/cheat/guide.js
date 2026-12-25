@@ -31,7 +31,7 @@ export const CHEAT_BASICS=[
   topic('cheat-score','Scoring and Wanted Posters','pot chips mult scoring moves levels poster saddlebag',[
     'A win always scores Payday with either Straight Arrow or Crooked Hand. Add the chips and mult of each matching move, then count the cards in your hand. Aces give 11 chips even when they count as 1 toward 21.',
     'Apply card bonuses and jokers, then multiply total chips by total mult. A loss or tie pays zero points.',
-    'Each move gains a level after six uses. A {Wanted Poster} raises its matching move immediately. Look for posters at the market or in a saddlebag.',
+    'Each move earns 1 XP when it scores. Every 6 XP raises it one level. A {Wanted Poster} raises its matching move immediately. Look for posters at the market or in a saddlebag.',
   ]),
 ];
 const samples={
@@ -49,6 +49,7 @@ const samples={
   razor:[['8♣','Q♠'],'A swap takes you to 5 of 6 heat. Win before the dealer inspects you.'],
   evening:[['K♥','9♦'],'Stand with 19 at count zero. The dealer turns up 18, so you score High Noon.'],
   streak:[['J♦','10♥'],'This 20 wins your third deal in a row.'],
+  turnabout:[['8♣','K♦'],'You just lost, busted or got caught. Beat 17 with this 18 without swapping. A push on the previous deal does not count.'],
 };
 export const CHEAT_MOVES=Object.values(combos).map(c=>({
   id:c.id,section:'combos',title:c.name,terms:'cheat moves combos '+c.name,

@@ -21,6 +21,8 @@ const PLAY = {
   suits: { claim: 'suit' }, colors: { claim: 'color', bets: 0.85 }, oddeven: { claim: 'parity', bets: 0.72 },
   singles: { max: 1, bets: 0.7 }, loud: { min: 2, bets: 1.1 }, skips: { claim: 'skips' }, shifting: { claim: 'shifting' }, cursed: { cursed: true },
   blindfold: { trick: ['blindfold'], bets: 0.85 }, silence: { trick: ['silence'] }, confession: { trick: ['confession'], bets: 0.9 },
+  orchard: { trick: ['orchard'] }, barbed_wire: { trick: ['barbed_wire'] },
+  market_day: { trick: ['market_day'], bets: 1.1 }, lantern_walk: { trick: ['lantern_walk', 'silence'] },
   switchback: { trick: ['switchback'] }, windrows: { trick: ['windrows'], bets: 1.05 },
   cursed_suits: { claim: 'suit', cursed: true }, blind_stuck: { claim: 'stuck', trick: ['blindfold'], bets: 0.8 }, loud_colors: { claim: 'color', min: 2, max: 3, hand: 17, keep: 0.9, bets: 0.7 }, silent_blackout: { trick: ['silence', 'blackout'] },
 };
@@ -31,6 +33,8 @@ const NEEDS = {
   nofaces: { stat: 'plainRounds', n: 1 }, faces: { stat: 'faceLies', n: 1 }, wild: { combo: 'twin', n: 5 }, glass: { best: 'playScore', n: 10000 }, oracle: { stat: 'catches', n: 50 }, thief: { best: 'catches', n: 3 },
   blackout: { winHeart: 2 }, updown: { combo: 'web', n: 3 }, stuck: { stat: 'baits', n: 10 }, free: { stat: 'liesPassed', n: 100 }, suits: { stat: 'honestRounds', n: 1 }, colors: { winDeck: 'suits' }, oddeven: { winDeck: 'colors' },
   singles: { stat: 'singleRounds', n: 1 }, loud: { stat: 'fourPassed', n: 1 }, skips: { combo: 'bold', n: 15 }, shifting: { decks: 5 }, cursed: { winHeart: 3 }, blindfold: { stat: 'emptied', n: 1 }, silence: { winHeart: 4 },
+  orchard: { winDecks: ['low', 'cursed'] }, barbed_wire: { winHeart: 5 },
+  market_day: { decks: 18 }, lantern_walk: { winDecks: ['oracle', 'silence'] },
   switchback: { winDecks: ['eggbasket', 'stampede'] }, windrows: { winDecks: ['scarecrow', 'high'] },
   confession: { stat: 'cleanLastGate', n: 1 }, cursed_suits: { decks: 10 }, blind_stuck: { decks: 12 }, loud_colors: { decks: 15 }, silent_blackout: { winHeart: 7 },
 };

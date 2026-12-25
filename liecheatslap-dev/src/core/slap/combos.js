@@ -20,6 +20,7 @@ export const COMBOS = {
   mirror:    { name: 'Mirror',        text: 'Four cards that read the same both ways, by suit or by rank. By rank pays far more', chips: 25, mult: 4, up: [20, 1], size: 4, more: [15, 2], see: 1.30, miss: 0.14 },
   fifteen:   { name: 'Fifteen',       text: 'Cards in a row that add to 15. Face cards are 10, aces are 1', chips: 15, mult: 2, up: [15, 1], size: 2, more: [10, 1], see: 1.35, miss: 0.16 },
   twentyone: { name: 'Twenty-One',    text: 'Cards in a row that add to 21. Face cards are 10, aces are 1 or 11', chips: 21, mult: 2, up: [15, 1], size: 2, more: [10, 1], see: 1.35, miss: 0.16 },
+  pyramid:   { name: 'Pyramid',       text: 'Of three cards, the outer two add up to the middle. Faces count as 10 and aces as 1', chips: 30, mult: 5, up: [20, 2], size: 3, see: 1.32, miss: 0.13 },
   joker:     { name: 'Joker',         text: 'Any Joker card, the moment it lands',              chips: 20, mult: 2, up: [10, 1],  size: 1, level: 'double', see: 0.85, miss: 0.01 },
   // Only on rule decks
   climb:     { name: 'Climb',         text: 'A card one higher than the last. Longer climbs pay far more', chips: 20, mult: 4, up: [20, 1], size: 2, level: 'run', see: 1.08, miss: 0.04, long: true },
@@ -33,7 +34,7 @@ const LONG = [[20, 4], [50, 12], [100, 30], [160, 60], [240, 100]];
 for (const id in COMBOS) COMBOS[id].id = id;
 
 export const START_COMBOS = Object.keys(COMBOS).filter(id => COMBOS[id].start && id !== 'challenge');
-export const EXTRA_COMBOS = ['triple', 'four', 'flush', 'mirror', 'fifteen', 'twentyone'];
+export const EXTRA_COMBOS = ['triple', 'four', 'flush', 'mirror', 'fifteen', 'twentyone', 'pyramid'];
 export const levelKey = id => COMBOS[id].level || id;
 
 // Which challenge card won the pile: the easier it is to win with, the less it adds. [more chips, mult]
@@ -110,9 +111,11 @@ function patterns(live, rule, known, bend) {
   const add = (id, cards, size = cards.length) => out.push({ id, n: size, cards });
   if (isJoker(top)) add('joker', [top]);
 
-  if (rule.base === 'climb' || rule.base === 'fall') {
-    const len = stretch(live, rule.base === 'climb' ? 1 : -1, rule.mixed ? opposite : null);
-    if (len >= 2) add(rule.base, last(live, len));
+  if (rule.base === 'climb' || rule.base === 'fall' || rule.base === 'steps') {
+    for (const dir of rule.base === 'steps' ? ['climb', 'fall'] : [rule.base]) {
+      const len = stretch(live, dir === 'climb' ? 1 : -1, rule.mixed ? opposite : null);
+      if (len >= 2) add(dir, last(live, len));
+    }
     return out;
   }
   if (rule.base === 'suits') {
@@ -168,6 +171,7 @@ function patterns(live, rule, known, bend) {
     if (exact) { add('mirror', last(live, exact)); out[out.length - 1].exact = true; }
     else if (twin(four[0], four[3]) && twin(four[1], four[2]) && suited(four, bend.smudge) < 4) add('mirror', four);
   }
+  if (q && known.has('pyramid') && countOf(q) + countOf(top) === countOf(p)) add('pyramid', [q, p, top]);
   if (known.has('fifteen')) { const len = sumTo(live, 15, false); if (len) add('fifteen', last(live, len)); }
   if (known.has('twentyone')) { const len = sumTo(live, 21, true); if (len) add('twentyone', last(live, len)); }
   return out;
@@ -179,6 +183,8 @@ function blocked(combo, live, rule) {
   const top = live[live.length - 1];
   if (rule.cursed != null && combo.cards.some(c => rankOf(c) === rule.cursed)) return 'cursed';
   if (combo.id === 'joker') return null;
+  if (rule.lastColor === 'red' && !isRed(top)) return 'red';
+  if (rule.lastColor === 'black' && !isBlack(top)) return 'black';
   if (rule.parity === 'odd' && rankOf(top) % 2 !== 1) return 'odd';
   if (rule.parity === 'even' && rankOf(top) % 2 !== 0) return 'even';
   if (rule.mixed && !mixed(combo.cards)) return 'color';

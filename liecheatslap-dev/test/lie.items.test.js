@@ -35,6 +35,70 @@ it('ear1', () => { const a = tells([], '2S'), b = tells(['ear1'], '2S'); assert.
 it('ear2', () => { assert.ok(tells(['ear1', 'ear2'], '2S') > 0.86); });
 test('ears stay away from decks without tells', () => { for (const deck of ['silence', 'silent_blackout']) assert.equal(LIE.amuletFits(lieRun({ deck }), 'ear1'), false); const seen = new Set(); for (let i = 0; i < 60; i++) seen.add(market({ deck: 'silence', seed: 'e' + i }).shop().amulet.id); assert.ok(!seen.has('ear1')); });
 
+it('s_lavender', () => {
+  const t = sit({items:item('s_lavender'), others:['2D 3D','4H 5H']});
+  t.calm();
+  assert.equal(t.useItem(0), false);
+  t.rivals[0].sus = 90;
+  assert.ok(t.useItem(0));
+  assert.equal(t.mood(), 0);
+});
+it('s_feral', () => {
+  const t = sit({items:item('s_feral')});
+  t.turnTo(1);
+  assert.equal(t.useItem(0), false);
+  t.turnTo(0);
+  assert.ok(t.useItem(0));
+  const wild = t.you.hand.at(-1);
+  assert.ok(wild.temp && t.read([wild.id]).lie === false);
+  assert.equal(t.result().added.length, 0);
+});
+it('s_auctioneer', () => {
+  const t = sit({items:item('s_auctioneer'),pile:'3D 4S 5H 2H 8S'});
+  assert.ok(t.useItem(0));
+  assert.equal(t.s.earned, 2);
+  assert.equal(t.s.pile.length, 5);
+  assert.equal(sit({items:item('s_auctioneer'),pile:'2D'}).useItem(0),false);
+  const u = sit({items:item('s_auctioneer'),pile:'2D 3D 4D 5D 6D 7D 8D 9D 10D JD QD KD AD 2C'});
+  assert.ok(u.useItem(0));
+  assert.equal(u.s.earned, 6);
+});
+it('s_crows', () => {
+  const t = sit({items:item('s_crows'),others:['4D 5D','2D','3D'],well:'9S 8S'});
+  assert.ok(t.useItem(0));
+  assert.deepEqual(t.rivals.map(p => t.hand(p).length),[2,3,1]);
+  assert.equal(t.s.well.length,0);
+  assert.equal(sit({items:item('s_crows'),well:''}).useItem(0),false);
+});
+it('rosette', () => {
+  assert.equal(reckon({amulets:['rosette'],how:'bait'}).t.s.earned, 2);
+  assert.equal(reckon({amulets:['rosette'],how:'bait',before:t=>{t.s.stats.baits=1;}}).t.s.earned, 0);
+});
+it('quilt', () => {
+  const plain = sit(), quilt = sit({amulets:['quilt']});
+  assert.equal(quilt.weight(),plain.weight());
+  for (const t of [plain,quilt]) t.s.norm=t.you.hand.length-4;
+  assert.equal(plain.weight(),.8);
+  assert.equal(quilt.weight(),.9);
+});
+it('whistle', () => {
+  const test = ms => reckon({amulets:['whistle'],how:'catch',ms}).e.grade;
+  assert.equal(test(1150),'snap');
+  assert.equal(test(1900),'quick');
+  assert.equal(test(2050),null);
+});
+it('hotplate', () => {
+  const t=sit({amulets:['hotplate']});
+  assert.equal(t.heatOf(2),0);
+  assert.equal(t.heatOf(6),2);
+  assert.equal(sit({amulets:['hotplate'],keeper:'shades'}).heatOf(6),0);
+});
+it('spurs', () => {
+  const t=sit({amulets:['spurs']});
+  assert.equal(t.nerve(2),2.1);
+  assert.equal(t.nerve(0),1);
+});
+
 // --- materials
 const card = (text, more) => t => { const c = t.you.hand[0]; Object.assign(c, more); };
 const mat = (up, o = {}) => reckon({ play: '7S', before: card('7S', { up }), ...o });

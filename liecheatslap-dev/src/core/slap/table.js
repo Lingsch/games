@@ -67,12 +67,12 @@ export class Table extends BaseTable {
 
     const t = new Table({
       v: 1, game: 'slap', seed, rng: rng.s, deck, heart, gate: o.gate || 1, round: o.round || 0, keeper: o.gatekeeper || null,
-      rules, rule: o.rule || makeRule(DECKS[deck].rule || [], Rng.from(seed, 'rule'), mine, o.secret),
+      rules, rule: o.rule || makeRule(DECKS[deck].rule || [], Rng.from(seed, 'rule'), mine, o.secret, o.round),
       bet: o.bet == null ? 300 : o.bet, score: 0, gold: o.gold || 0, earned: 0,
       at: 0, real: 0, phase: 'deal',
       seats, pile: [], gone: [], air: null, turn: 0, wait: null, due: null, last: 0, rest: 0, beat: null,
       challenge: null, settle: null, early: false, back: null, prev: null, landAt: 0,
-      jokers: o.jokers || [], combos: o.combos || {}, known: [...(o.known || START_COMBOS)], amulets: [...(o.amulets || [])],
+      jokers: o.jokers || [], combos: o.combos || {}, known: [...new Set([...(o.known || START_COMBOS), ...(DECKS[deck].learn || [])])], amulets: [...(o.amulets || [])],
       items: o.items || [], itemRoom: o.itemRoom == null ? 2 : o.itemRoom, used: o.used || null,
       uses: {}, dealt: 0, lap: 0, hurry: 1, restless: 0,
       slapsLeft: null, pilesLeft: null, comebacks: 0, edge: null, strikes: rules.strikes, saved: {},

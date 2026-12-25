@@ -380,6 +380,37 @@ it('twin_horizons', () => {
   gives('twin_horizons', { pile: '3D 7S 7H' }, { chips: 25 });
 });
 
+it('maat_scales', () => {
+  const t = table({ pile: '7H 7S', jokers: ['maat_scales'] });
+  t.hit(1, 10);
+  assert.equal(score({ t:lay(t, '6C 6D') }).joker.xmult, 3);
+  assert.equal(score({ t:lay(t, '7C 7D') }).joker.xmult, 1);
+});
+it('ptah', () => {
+  const t = table({ pile:'5C 5S', jokers:['ptah'] });
+  assert.equal(score({ t }).joker.xmult, 2);
+  assert.equal(score({ t:lay(t, '7H 7D') }).joker.xmult, 2);
+  assert.equal(score({ t:lay(t, 'QC 3S 4H'), how:'challenge' }).joker.xmult, 2.5);
+  for (const id of ['sandwich','marriage','run','sixnine']) t.practice(id);
+  assert.equal(score({ t:lay(t, '7H 7D') }).joker.xmult, 4);
+});
+it('neith', () => {
+  const r = score({ pile:'5S 8H 5C 8C 4H 7S 7D', jokers:['neith'] });
+  assert.deepEqual(r.cards.filter(c=>c.again).map(c=>c.card), ['p0','p0','p1','p1','p2','p2','p3','p3','p5','p5','p6','p6']);
+});
+it('khonsu', () => {
+  gives('khonsu', { ms:420 }, { xmult:2, gold:1 });
+  gives('khonsu', { ms:421 });
+});
+it('atum', () => {
+  const t = table({ jokers:['atum'] });
+  assert.ok(t.use(0));
+  const copy = SLAP.Table.load(t.save());
+  assert.equal(score({ t:lay(copy, '7S 7H') }).joker.xmult, 4);
+  assert.equal(score({ t:lay(copy, '7S 7H') }).joker.xmult, 1);
+  assert.equal(copy.use(0), false);
+});
+
 test('every joker has a test, and the ones that grow say their value', () => {
   assert.deepEqual(JOKERS.map(j => j.id).filter(id => !seenTests.has(id)), []);
   assert.deepEqual(JOKERS.map(j => j.id).filter(id => !SLAP.jokerLogic[id]), []);

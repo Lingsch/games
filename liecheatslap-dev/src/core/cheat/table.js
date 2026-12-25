@@ -48,8 +48,9 @@ export class Table {
     };
     const t=new Table(s), d=dealerFor(s);
     s.deals=classic?1:Math.max(3,t.val('deals',rules.deals+(s.gatekeeper&&!d.short?1:0))-(o.thin||0));
+    if(o.overtime&&!classic)s.deals++;
     const chilled=s.amulets.includes('flask2')?2:s.amulets.includes('flask1')?1:0;
-    s.heat=Math.max(0,Math.min(t.maxHeat()-1,(d.startHeat||0)-chilled));
+    s.heat=Math.max(0,Math.min(t.maxHeat()-1,(d.startHeat||0)+(o.hotMoney&&!classic?2:0)-chilled));
     t.resetCount();
     if(!classic) s.sleeve=t.draw();
     t.next();
@@ -106,6 +107,7 @@ export class Table {
     const s=this.s;
     if(s.phase!=='result') return false;
     s.priorSwap=!!s.swapped;
+    s.priorLoss=['loss','bust','caught'].includes(s.last?.outcome);
     s.swapped=s.rescue=false;
     s.swapIndex=null;
     s.discard.push(...[...s.hand,...s.dealer].filter(c=>!s.broken.includes(c.id)));
@@ -187,7 +189,10 @@ export class Table {
     s.stats.best.handScore=Math.max(s.stats.best.handScore,points);
     if(caught) s.heat=0;
     else if(!s.swapped){s.heat=Math.max(0,s.heat-this.cool());s.ice=false;}
-    const text=caught?'Caught! Heat reset.':outcome==='bust'?'You went over 21.':
+    // A refunded push still counts as a played deal for the dealer's schedule.
+    const refund=outcome==='push' && !s.watchUsed && s.amulets?.includes('pocketwatch');
+    if(refund){s.watchUsed=true; s.deals++;}
+    const text=refund?'Pocket Watch gives back the tied deal.':caught?'Caught! Heat reset.':outcome==='bust'?'You went over 21.':
       outcome==='push'?'Push. Both hands tie.':win?(natural?'Natural 21!':other>21?'Dealer busts.':p+' beats '+other+'.'):
       dNat?'Dealer has a natural.':p===other?'Dealer takes ties.':other+' beats '+p+'.';
     s.last={outcome,natural,points,chips:x?.c||0,mult:x?.m||0,combos:x?.combos||[],steps:x?.steps||[],text,count,heat,gold:x?.gold$||0};
@@ -211,16 +216,34 @@ export class Table {
     if(s.swapped && info.heat===this.maxHeat()-1)ids.push('razor');
     if(info.count===0 && info.other>=17 && info.other<=21 && !info.natural)ids.push('evening');
     if(s.streak>=3) ids.push('streak');
+    if(s.priorLoss&&!s.swapped) ids.push('turnabout');
     const x=new Tally({t:this,...info,cards,top:cards.at(-1),suit:(c,u)=>isSuit(c,u),shattered:[],combos:[]});
     const bounties=s.amulets?.includes('bounty2')?2:s.amulets?.includes('bounty1')?1:0;
     if(info.natural && s.stats.naturals<=bounties)x.step({by:'amulet',id:bounties===2?'bounty2':'bounty1',gold:1});
+    const trinket=(id,step)=>x.step({by:'amulet',id,...step});
+    if(s.swapped && !s.hatUsed && s.amulets?.includes('hatband')){
+      s.hatUsed=true;
+      s.heat=Math.max(0,s.heat-1);
+      trinket('hatband',{text:'−1 heat'});
+    }
+    if(info.heat===this.maxHeat()-1 && s.amulets?.includes('matchbook'))trinket('matchbook',{chips:25});
+    if(Math.abs(info.count)>=4 && !s.spyglassUsed && s.amulets?.includes('telescope')){
+      s.spyglassUsed=true;
+      trinket('telescope',{gold:1});
+    }
+    const chalk=ids.length>=3 && !s.chalkUsed && s.amulets?.includes('chalk');
+    if(chalk){
+      s.chalkUsed=true;
+      trinket('chalk',{text:'+1 XP per move'});
+    }
     for(const id of ids){
       const move=combos[id], c=s.combos[id]||={level:1,uses:0,xp:0};
       x.combos.push({id,name:move.name,level:c.level});
       x.step({by:'combo',id,chips:move.chips+move.up[0]*(c.level-1),mult:move.mult+move.up[1]*(c.level-1)});
       s.stats.combos[id]=(s.stats.combos[id]||0)+1;
       c.uses++;
-      if(++c.xp>=6){c.level++;c.xp=0;}
+      c.xp+=chalk?2:1;
+      if(c.xp>=6){c.level++;c.xp-=6;}
     }
     for(const c of cards) {
       const plays=this.val('replays',1)+(c.seal==='red'?1:0)+(markSet('cheat')[c.mark]?.score?.again?1:0);

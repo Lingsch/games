@@ -413,3 +413,21 @@ button.combo.down,.bosshelp.down{background:#f6e8b2}
 
 .titlebox.tight .mode small{font-size:clamp(8px,2.6vw,12px)}
 @media(max-width:365px){.titlebox.tight .logo{font-size:min(23vw,12vh)}.titlebox.tight .mode small{font-size:8.3px;letter-spacing:-.04em}}
+
+/* Completion record */
+.legendhelp{width:100%;text-align:center;padding:2px 0 8px}
+.milestones .goalhead{text-align:center;color:var(--cream);padding:4px 0 14px}
+.goalhead h2{font-size:25px;color:var(--goldhi)}
+.goalhead p{font-size:15px}
+.goalgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;max-width:1140px;margin:auto}
+.goalgrid .goalbox{padding:16px 20px;margin:0}
+.goalintro{display:flex;align-items:center;gap:12px;border-bottom:2px solid #ac925e;padding-bottom:10px}
+.goalintro h2{line-height:1.1;font-size:24px}
+.goalintro small{font-size:14px}
+.goalrow{width:100%;display:grid;grid-template-columns:1fr auto 16px;gap:3px 9px;align-items:center;text-align:left;padding:11px 0 5px;line-height:1.35}
+.goalrow b{font:900 16px Lintel;white-space:nowrap}
+.goalrow .icon{width:17px;height:17px;color:var(--a)}
+.goalline{grid-column:1/4;background:#d0c1a4;height:5px;overflow:hidden;border-radius:3px}
+.goalline i{background:var(--a);height:100%;display:block}
+.goalrow.down{opacity:.6}
+.settings .resetgo{margin:4px 0 10px}

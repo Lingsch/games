@@ -3,9 +3,9 @@ import { assert, SLAP, LIE, Run } from './helpers.mjs';
 
 for (const G of [SLAP, LIE]) {
   const start = (seed='STAR144') => Run.start({ game:G.id, seed });
-  test(G.id + ' all five Legendaries can be found in ordinary Curses offers', () => {
+  test(G.id + ' all ten Legendaries can be found in ordinary Curses offers', () => {
     const found = new Set();
-    for (const seed of [144,793,1047,1522,1656]) {
+    for (const seed of [144,793,1047,1339,1522,1656,2438,3351,4197,4574]) {
       const r = start('STAR'+seed);
       assert.equal(r.skipTable().omen, 'o_grave');
       const i = r.jar().cards.findIndex(c => c.id==='c_soul');
@@ -15,7 +15,7 @@ for (const G of [SLAP, LIE]) {
       assert.equal(G.jokers[id].r, 'L');
       found.add(id);
     }
-    assert.equal(found.size, 5);
+    assert.equal(found.size, 10);
     assert.deepEqual(found,new Set(Object.keys(G.jokers).filter(k=>G.jokers[k].r==='L')));
   });
 
@@ -40,7 +40,7 @@ for (const G of [SLAP, LIE]) {
   });
 }
 
-test('The farm uses Tractor Cards for all fourteen moves and retains item IDs on reload', () => {
+test('The farm uses Tractor Cards for all fifteen moves and retains item IDs on reload', () => {
   for (const pool of Object.values(LIE)) if (pool && typeof pool==='object') {
     for (const d of Object.values(pool)) for(const k of ['name','line','text','goal','label']) {
       if (typeof d?.[k]==='string') assert.doesNotMatch(d[k],/\bgods?\b/i);
@@ -49,7 +49,7 @@ test('The farm uses Tractor Cards for all fourteen moves and retains item IDs on
   assert.equal(LIE.jars.god.label,'Tractor Cards');
   assert.equal(LIE.jars.god_big.label,'Tractor Cards');
   assert.equal(SLAP.jars.god.label,'God cards');
-  assert.equal(Object.keys(LIE.gods).length,14);
+  assert.equal(Object.keys(LIE.gods).length,15);
   assert.deepEqual(new Set(Object.keys(LIE.combos)), new Set(Object.values(LIE.gods).map(d=>d.combo)));
   for (const {id,combo} of Object.values(LIE.gods)) {
     const run=Run.start({game:'lie',seed:'FIELD'});

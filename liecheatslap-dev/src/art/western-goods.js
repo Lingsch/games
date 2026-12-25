@@ -52,11 +52,11 @@ function hat(a,c=hide,band=red){
 function outlaw(a,id,legend=false){
   const pick=rng('wanted-'+id);
   const face=['#a4562c','#efb56e','#c27b47','#ffd69a'][pick()*4|0];
-  const hatCol=({midnight:navy,reed:'#a14828',dandy:ivory,grace:wine,goldrush:gold})[id]||[hide,ink,gold,ivory,teal,wine][pick()*6|0];
-  const coat=({midnight:wine,dandy:'#90452d',grace:navy,reed:teal,goldrush:teal})[id]||[wine,navy,teal,hide,red][pick()*5|0];
+  const hatCol=({midnight:navy,reed:'#a14828',dandy:ivory,grace:wine,goldrush:gold,marigold:teal,raven:ink,mesa:'#d3652a',maverick:ivory,grizzly:hide})[id]||[hide,ink,gold,ivory,teal,wine][pick()*6|0];
+  const coat=({midnight:wine,dandy:'#90452d',grace:navy,reed:teal,goldrush:teal,marigold:rust,raven:wine,mesa:teal,maverick:navy,grizzly:'#b66935'})[id]||[wine,navy,teal,hide,red][pick()*5|0];
   const scarf=({wanted_longshot:navy,wanted_streak:gold,wanted_natural:wine,wanted_payday:teal,wanted_flush:ink})[id] || (coat===red?navy:red);
-  const hair=({midnight:ink,grace:'#b94420',goldrush:'#ede2c7'})[id]||[ink,'#aa4320','#eba93a','#857770'][pick()*4|0];
-  const long=['grace','midnight','velvet','wanted_perfect','wanted_drawdown'].includes(id)||(!legend&&pick()<.38);
+  const hair=({midnight:ink,grace:'#b94420',goldrush:'#ede2c7',marigold:'#e79a23',raven:ink,mesa:'#4c2327',maverick:hide,grizzly:'#48302a'})[id]||[ink,'#aa4320','#eba93a','#857770'][pick()*4|0];
+  const long=['grace','midnight','marigold','raven','mesa','velvet','wanted_perfect','wanted_drawdown'].includes(id)||(!legend&&pick()<.38);
   if(long) mirror(a,b=>b.s('7,-18 22,-9 24,12 31,32 13,28 6,13',hair));
   a.p('M-36 38Q-36 26 -23 22L0 13L23 22Q36 26 36 38Z',coat,1.2);
   mirror(a,b=>b.p('M14 19L25 26L17 27L22 33L7 38Z',shade(coat,.3),.8));
@@ -87,6 +87,30 @@ function outlaw(a,id,legend=false){
     a.p('M-19 5Q0 19 19 5L18 20L7 30L6 26L1 33L-13 27Z',hair,1.08);
     a.p('M-10 14Q0 18 10 14M-13 18L-9 23M9 19L5 24',null,.88,hide);
   }
+  if(id==='marigold'){
+    for(let i=0;i<8;i++)a.at(-19,-23,1,i*45,b=>b.e(0,-6,3.2,5,'#ffba23',.58));
+    a.o(-19,-23,4.5,rust,.82);
+  }
+  if(id==='raven'){
+    a.p('M15 -18Q13 -41 34 -44L31 -33L27 -32L29 -29L23 -23Z',navy,.9)
+     .p('M17 -18L30 -39',null,1,metal);
+    a.p('M-20 -4L-5 -1L0 -5L5 -1L20 -4L14 5L5 4L0 1L-5 4L-14 5Z',ink,.64);
+    mirror(a,b=>b.p('M5 0L14 -1L10 2Z',ivory,0));
+  }
+  if(id==='mesa'){
+    mirror(a,b=>b.p('M20 4L24 12L20 19L16 12Z','#43d0bc',.72).o(20,6,2.2,gold,.58));
+    a.p('M-13 -23L-5 -29L0 -25L6 -31L15 -23Z',ivory,.75);
+    a.o(0,25,5.5,gold,.8).o(0,25,3,teal,.55);
+  }
+  if(id==='maverick'){
+    a.at(-19,-24,.32,-23,b=>card(b,'A',red)).at(-10,-24,.31,8,b=>card(b,'7',ink));
+    a.p('M-14 6L-8 -3',null,1,rust);
+  }
+  if(id==='grizzly'){
+    mirror(a,b=>b.o(17,-34,7,hide,1).o(17,-34,3,ink,0));
+    a.p('M-20 4Q0 20 20 4L18 22L13 20L4 32L0 28L-6 34L-8 27L-16 25Z',hair,1.1)
+     .p('M-12 14L-9 19M8 24L12 15M-2 18L-3 26',null,1,'#c77f47');
+  }
   if(id==='dandy')a.at(0,-28,.23,0,b=>diamond(b,teal));
 }
 // Each poster carries a wax seal for its move, independent of the portrait.
@@ -99,6 +123,7 @@ function posterSeal(a,combo){
   if(combo==='longshot')a.o(0,0,8,paper,0).o(0,0,6,rust,0).o(0,0,4,paper,0).o(0,0,2,rust,0);
   if(combo==='natural')a.at(0,0,.25,-12,b=>card(b,'A',ink));
   if(combo==='honest')a.p('M-6 6L6 -6M0 -6L6 -6L6 0M-7 2L-3 6',null,1.22,ivory);
+  if(combo==='turnabout')a.arc(0,0,6,-65,199,1.4,ivory).p('M-8 -1L-5 -7L-2 -1Z',ivory,0);
   if(combo==='streak')a.at(0,0,.27,0,bonfire);
   if(combo==='rescue')a.at(0,0,.24,-12,b=>b.o(0,0,28,null,1.3,paper).p('M0 22Q17 36 27 16',null,1.25,paper));
   if(combo==='drawdown')a.p('M-5 -5L5 5M5 -5L-5 5',null,1.6,paper);
@@ -388,6 +413,28 @@ const art={
   scarab1:coin,scarab2:spoke,case1:holster,case2:a=>twins(a,holster),
   djed1:ticket,djed2:roof,knot1:book,knot2:safe,plume1:poncho,plume2:a=>gem(a,metal),
   s_ace:a=>fan(a,'A',1),s_split:a=>fan(a,'8',2),s_chill:a=>{glass(a,true);a.at(15,-20,1,0,b=>sparkle(b,ivory));},
+  s_westpair:a=>a.at(-14,0,.77,-12,b=>card(b,'6',red)).at(14,0,.77,12,b=>card(b,'4',ink)),
+  s_westbrand:a=>{card(a,'K',navy);a.at(12,11,.54,-10,b=>starBadge(b,'#407ecd'));},
+  s_westbargain:a=>{bonfire(a);a.at(0,10,.76,0,coin);},
+  s_westdraw:a=>{pocket(a);a.at(14,13,.48,18,b=>card(b,'+',teal));},
+  hatband:a=>{hat(a,navy,gold);a.p('M-19 -5L-14 0L-9 -4L-4 1L1 -4L6 1',null,1,rust);},
+  matchbook:a=>{
+    a.r(-20,-25,40,50,red,1,null,3).r(-17,-22,34,41,ivory,.8);
+    for(let i=-12;i<=12;i+=8)a.r(i-2,-14,4,27,paper,.65).e(i,-14,3,5,red,.68);
+    a.r(-20,1,40,24,wine,1,null,2).r(-17,17,34,5,ink,0);
+    a.at(0,9,.21,0,b=>star(b,gold));
+  },
+  telescope:a=>a.at(0,0,1,-30,b=>{
+    b.r(-32,-5,17,10,metal,.87).r(-24,-8,28,16,hide,1).r(0,-11,23,22,gold,1);
+    b.r(-33,-7,6,14,gold,.88).r(-7,-9,6,18,gold,.8).r(17,-13,9,26,hide,1)
+     .e(25,0,7,13,teal,1).e(26,-5,2.4,5,ivory,0);
+  }),
+  pocketwatch:a=>a.at(0,2,.93,-14,pocket).at(-16,-11,.7,0,sparkle),
+  chalk:a=>{
+    a.r(-28,-22,56,42,hide,1,null,3).r(-24,-18,48,34,'#24443b',.72);
+    a.p('M-15 -11V9M-6 -11V9M3 -11V9M12 -11V9M-20 7L17 -10',null,1.5,ivory);
+    a.at(12,19,1,-21,b=>b.r(-14,-4,28,8,ivory,.95,null,2));
+  },
   flask1:a=>glass(a,false),flask2:a=>twins(a,b=>glass(b,false)),
   bounty1:a=>{a.p('M-30 3H30L19 20H-19Z',metal);a.at(0,-4,.63,0,coin);},
   bounty2:a=>{a.p('M-30 3H30L19 20H-19Z',gold);a.at(0,-6,.56,0,b=>twins(b,coin));},

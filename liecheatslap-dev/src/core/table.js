@@ -114,6 +114,7 @@ export class BaseTable {
     if (s.phase === 'over' || !spell || (spell.ready && !spell.ready(this))) return false;
     s.items.splice(i, 1);
     s.used = item.id;
+    this.onCast?.(item.id);
     this.emit('spell', { i, id: item.id });
     spell.run(this);
     return true;

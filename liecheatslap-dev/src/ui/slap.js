@@ -5,7 +5,7 @@ import { CardEl, DPR, warmFaces } from './cards.js';
 import { TableScreen, LOOKS, handArt } from './table.js';
 import { icon } from './icons.js';
 
-const WHY = { nothing: 'Nothing to slap', color: 'Same color', odd: 'Not an odd card', even: 'Not an even card', cursed: 'Cursed card', patience: 'Too soon. Five cards first', blocked: 'You can’t slap right now', slaps: 'No slaps left' };
+const WHY = { nothing: 'Nothing to slap', color: 'Same color', red: 'Finish on red', black: 'Finish on black', odd: 'Not an odd card', even: 'Not an even card', cursed: 'Cursed card', patience: 'Too soon. Five cards first', blocked: 'You can’t slap right now', slaps: 'No slaps left' };
 const FACES = { 1: 'Ace', 11: 'Jack', 12: 'Queen', 13: 'King' }, WORD = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
 
 export class SlapTable extends TableScreen {

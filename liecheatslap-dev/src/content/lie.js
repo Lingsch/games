@@ -135,6 +135,11 @@ export const JOKERS = [
   J('set', 'Rusty, the Henhouse Thief', 'L', 20, 'Lies give {x3 mult}'),
   J('anubis', 'Buck, the Watchdog', 'L', 20, '{You are always shown} whether a rival’s claim is a lie'),
   J('apep', 'Chomper, the Bottomless Goat', 'L', 20, 'Piles you would take {are swallowed}. Gains {x0.02 mult} for every card'),
+  J('barnstormer', 'Ace, the Barnstormer', 'L', 20, 'Your Catches and Baits give {x3 mult}'),
+  J('blue_ox', 'Blue, the Prize Ox', 'L', 20, 'Score three different suits for {+10 mult}, or all four for {x2.5 mult} instead'),
+  J('wool_spinner', 'Dolly, the Wool Spinner', 'L', 20, 'Gains {x0.15 mult} per different move you score this round, including bonus moves. Caps at {x2.5 mult}'),
+  J('silo_king', 'Pip, the Silo King', 'L', 20, 'Your first Catch or Bait each round gives {x4 mult} and {2 gold}'),
+  J('molly_mule', 'Molly, the Mail Mule', 'L', 20, 'When an unsealed lie passes, {nobody can call your next play}'),
   J('medjed', 'Moss, the Ghost Cat', 'L', 20, 'You cannot be called when a play leaves you holding {an even number} of cards'),
 ];
 
@@ -153,6 +158,7 @@ export const GODS = [
   { id: 'g_proof', combo: 'proof', name: 'Field Roller', line: 'You can see where it went.' },
   { id: 'g_cuckoo', combo: 'cuckoo', name: 'Nest Box', line: 'Those eggs look just alike.' },
   { id: 'g_hayride', combo: 'hayride', name: 'Bale Trailer', line: 'Climb aboard. There’s room for one more.' },
+  { id: 'g_gatecrash', combo: 'gatecrash', name: 'Gate Hauler', line: 'Shut it before the last cow slips out.' },
   { id: 'g_lastword', combo: 'lastword', name: 'Night Shift', line: 'The last lights in the field.' },
 ];
 
@@ -178,6 +184,11 @@ export const BOSSES = [
 ];
 
 export const AMULETS = [
+  { id: 'rosette', name: 'Red Rosette', price: 9, text: 'Your first Bait each round pays {2 gold}' },
+  { id: 'quilt', name: 'Patchwork Quilt', price: 10, text: 'Each card above your starting hand size costs {half the usual mult penalty}' },
+  { id: 'hotplate', name: 'Cast Iron Stove', price: 10, text: 'Heat builds every {3 cards} on the pile instead of 4' },
+  { id: 'whistle', name: 'Shepherd’s Whistle', price: 9, text: 'Gain {0.4 seconds} to earn Snap or Quick on a correct call. The call clock stays the same' },
+  { id: 'spurs', name: 'Brass Spurs', price: 11, text: 'Each false card in a risky bluff adds {x0.15 mult} to Nerve' },
   { id: 'cat1', name: 'Barn Cat', price: 10, text: 'You are dealt {1 card fewer}' },
   { id: 'cat2', name: 'Master Mouser', price: 10, needs: 'cat1', text: 'You are dealt {2 cards fewer} instead' },
   { id: 'ear1', name: 'Rabbit’s Ear', price: 10, text: 'Rivals’ tells show {more often} when they lie' },
@@ -185,6 +196,10 @@ export const AMULETS = [
 ];
 
 export const SPELLS = [
+  { id: 's_lavender', name: 'Lavender Mist', text: 'On your turn, bring all rivals back to {calm}', table: true },
+  { id: 's_feral', name: 'Wild Clover', text: 'On your turn, add a {wild card} to your hand for this round. It matches any claim', table: true },
+  { id: 's_auctioneer', name: 'Loose Change', text: 'On your turn, earn {1 gold} per 2 cards on the pile, up to {6 gold}. The pile stays put', table: true },
+  { id: 's_crows', name: 'Startle the Crows', text: 'On your turn, the rival with the fewest cards draws {up to 3} from the well. Ties go to the first seat', table: true },
   { id: 's_mouth', name: 'Hush the Hens', text: 'At the table, your next play {cannot be called}', table: true },
   { id: 's_hearts', name: 'Sniff Out a Lie', text: 'During a claim, learn {whether it is a lie}', table: true },
   { id: 's_away', name: 'Weed the Garden', text: 'At the table, return up to {3 hard-to-play cards} to the well. You keep at least one card', table: true },
@@ -227,6 +242,10 @@ export const DECKS = [
   { id: 'silent_blackout', name: 'Midnight Shift', text: 'No tells, no suspicion to see, no card counts.', goal: 'Win a run on Bull or harder', late: true },
   { id: 'switchback', name: 'Switchback Trail', text: 'After your first play, change your card count for {x1.5 mult}. Repeat it for {x0.75 mult}. Includes Baits.', goal: 'Win with both Egg Basket and Stampede', late: true },
   { id: 'windrows', name: 'Windrows', text: 'Catches and Baits on 6+ cards give {x1.5 mult}. Call wrong and draw two extra cards if the well allows.', goal: 'Win with both Scarecrow and High Pasture', late: true },
+  { id: 'orchard', name: 'Apple Orchard', text: 'Pass a play with exactly one true card for {+30 chips}. A pure bluff earns {x0.75 mult}.', goal: 'Win with Little Sprouts and Bad Apple', late: true },
+  { id: 'barbed_wire', name: 'Barbed Wire', text: 'Keep your turn after your first wrong call each round. When caught lying, draw two extra cards if available.', goal: 'Win a run on Goat or harder', late: true },
+  { id: 'market_day', name: 'Farm Auction', text: 'Your first Catch or Bait each round pays {3 gold}. Bets rise by 10%.', goal: 'Win with 18 different farm decks', late: true },
+  { id: 'lantern_walk', name: 'Lantern Walk', text: 'No tells. See one card in each rival hand. Play onto an empty pile and pass for {x1.5 mult}.', goal: 'Win with Barn Owl and Sleeping Dogs', late: true },
 ];
 
 export const HEARTS = [

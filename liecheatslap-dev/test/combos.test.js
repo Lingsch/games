@@ -218,5 +218,5 @@ test('every deck can make its rule, and says so', () => {
   const count = id => deckCards(id).length;
   assert.deepEqual(['standard', 'jacks', 'pairs', 'red', 'black', 'low', 'high', 'double', 'nofaces', 'faces', 'wild'].map(count), [52, 52, 26, 26, 26, 26, 26, 104, 36, 48, 56]);
   assert.equal(deckCards('jacks').filter(c => c.rank === 11).length, 16);
-  assert.equal(Object.keys(DECKS).length, 36);
+  assert.equal(Object.keys(DECKS).length, 40);
 });

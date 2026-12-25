@@ -17,6 +17,9 @@ export const SLAP_TRIALS = [
   T('stair', 'The Long Stair', 'Only climbs count, and the night is over after {210 cards}. You already own the {Broken Stair}', { deck: 'ascending', heart: 3, rules: { dawn: 210 }, jokers: ['broken_stair'] }),
   T('borrowed', 'Borrowed Money', 'Start {20 gold} in debt with a {Pawned Necklace}, and get {24 slaps} a round to pay it off', { heart: 2, gold: -20, rules: { slaps: 24 }, jokers: ['pawned_necklace'] }),
   T('court', 'The Whole Court', 'Nothing but faces and aces, so every card is a challenge, and {40 piles} to a round. You already own the {Barred Gate}', { deck: 'faces', rules: { piles: 40 }, jokers: ['barred_gate'] }),
+  T('masons', 'The Mason’s Wager', 'Outside ranks add up to the middle? Slap a Pyramid. {Ptah} rewards variety. Just {14 slaps} each round.', {deck:'floodplain',heart:3,jokers:['ptah'],rules:{slaps:14}}),
+  T('twilight', 'Last Light', 'End on red, then black, then red again at each gate. Tap {Atum} to quadruple one pile. Night falls after {170 cards}.', {deck:'sunbark',heart:2,jokers:['atum'],rules:{dawn:170}}),
+  T('sandclock', 'The Sand Clock', 'Slap one step up or down. Cards flip every {700 ms}. {Khonsu} rewards perfect timing. You have {24 piles}.', {deck:'obelisk',heart:3,jokers:['khonsu'],rules:{deal:'beat',pace:700,piles:24}}),
 ];
 export const LIE_TRIALS = [
   T('liars', 'Full Barn', 'Six rivals at every table, 7 cards each, all of them {racing you to the bet}. You start with a {Fence Sitter}', { rules: { rivals: 6, rivalsMin: 6, handSize: 7, race: true, raceCards: 11, rivalOut: 'stay' }, jokers: ['false_friend'] }),
@@ -31,6 +34,9 @@ export const LIE_TRIALS = [
   T('long_memory', 'Small Town', 'Suspicion {never fades}, rivals race you to the bet, and you start with a {Town Crier}', { heart: 2, rules: { fade: 0, race: true, raceCards: 24 }, jokers: ['loud_mouth'] }),
   T('saint', 'Honor System', 'You own {Scout’s Honor} and {Farm Stand}. Win it with the truth', { heart: 4, rules: { raceCards: 23 }, jokers: ['temple_oath', 'honest_merchant'] }),
   T('blind_faith', 'Blind as a Bat', 'Half your cards are {face down}, and three rivals race you to the bet', { deck: 'blindfold', heart: 2, rules: { race: true, raceCards: 27, rivals: 3, rivalsMin: 2 } }),
+  T('cider', 'Cider Press', 'Play one true card for the orchard bonus. {Dolly} rewards different moves. After {5 lies} they always know. Finish in {15 laps}.', {deck:'orchard',heart:3,jokers:['wool_spinner'],rules:{lies:5,dawn:15,patience:15}}),
+  T('rumor', 'After Dark', 'No tells. Watch the exposed cards and let {Ace} triple your Catches and Baits. You have {3 seconds} to call and {14 laps} to win.', {deck:'lantern_walk',heart:3,jokers:['barnstormer'],rules:{callClock:3000,dawn:14,patience:14}}),
+  T('gavel', 'Going Twice', 'Three rivals race you to the bet at regular tables. {Pip} rewards the first Catch or Bait each round. Start with {2 gold}.', {deck:'market_day',heart:4,gold:2,jokers:['silo_king'],rules:{rivals:3,rivalsMin:3,race:true,raceCards:23}}),
 ];
 export const CHEAT_TRIALS = [
   T('rail','Railroad Math','Start with the Ledger. Win 8 gates with just 7 deals per regular table.',{jokers:['ledger'],rules:{deals:7}}),
@@ -45,5 +51,8 @@ export const CHEAT_TRIALS = [
   T('dust','Six Feet Deep','Six Shooter on Sheriff with 6 deals. Saddle Horn pays for long hands.',{deck:'colt',heart:6,rules:{deals:6},jokers:['saddle']}),
   T('big','High Noon','High Stakes on Marshal. A swap costs 3 heat. Look for a natural.',{deck:'high',heart:7,rules:{cost:3},jokers:['pocket']}),
   T('last','The Last Outlaw','Outlaw. Six deals per regular table and just 1 gold. Bring your Ledger and Silk Sleeves.',{heart:8,gold:1,jokers:['ledger','sleeves'],rules:{deals:6}}),
+  T('fork', 'Fork in the Road', 'Seven deals per regular table. Follow the count with {Raven Rose}. Stay honest below zero or swap above zero for ×3 mult on a win.', {deck:'crossroads',heart:5,jokers:['raven'],rules:{deals:7}}),
+  T('lowball', 'Lowball', 'Seven deals per regular table. Stand low with {Maverick Miles} for ×4 mult on wins at 18 or less. Inspection at 4 heat.', {deck:'faro',heart:4,jokers:['maverick'],rules:{deals:7,maxHeat:4}}),
+  T('landslide', 'Landslide', 'Seven deals per regular table and a tiny shoe. Make the dealer bust for double chips from {Grizzly Boone}, or quadruple at 25 and up.', {deck:'redrock',heart:3,jokers:['grizzly'],rules:{deals:7}}),
 ];
 export const TRIALS = { cheat:CHEAT_TRIALS, slap: SLAP_TRIALS, lie: LIE_TRIALS };
