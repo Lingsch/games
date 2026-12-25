@@ -28,3 +28,18 @@ jobs:
           node --version
           node tools/sweep.mjs sample 150 4 lie,slap,cheat 0,1
           node tools/summarize-sweep.mjs sample.jsonl
+      - uses: actions/checkout@v5
+        with:
+          ref: 24e628532ecb5d97215bb72fd20facfa6ea769eb
+          path: baseline
+          persist-credentials: false
+          sparse-checkout: liecheatslap-dev
+      - name: Recheck the released Lie decks with independent shopping decisions
+        working-directory: baseline/liecheatslap-dev
+        env:
+          PART: ${{ matrix.part }}
+          PARTS: 12
+        run: |
+          cp ../../liecheatslap-dev/tools/{sweep,liebot,summarize-sweep}.mjs tools/
+          node tools/sweep.mjs sample 150 4 lie 0
+          node tools/summarize-sweep.mjs sample.jsonl | sed 's/^SEEDS /BASE /'
