@@ -1,6 +1,10 @@
 # Lie, Cheat and Slap handoff
 
-25 December 2026, version 2.6.1.
+25 December 2026, version 2.6.2.
+
+## 2.6.2 Egg Money
+
+Egg Money now appears in the Rare joker pool in Lie. It still gives 1 gold per catch, costs 5 gold and sells for 2 before modifiers. Existing copies keep their effects. Loaded markets keep the offers they already rolled.
 
 ## 2.6.1 Aces and Cursed Suits
 

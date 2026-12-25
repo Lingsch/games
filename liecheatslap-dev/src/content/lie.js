@@ -50,7 +50,7 @@ export const JOKERS = [
   J('palm_reader', 'Sheep Whisperer', 'U', 6, 'A tell {always means a lie}'),
   // --- gold
   J('crocodile_tears', 'Piggy Bank', 'C', 4, 'Earn {2 gold} each time you are caught, up to 4 a round'),
-  J('fine_collector', 'Egg Money', 'C', 5, 'Earn {1 gold} for every catch'),
+  J('fine_collector', 'Egg Money', 'R', 5, 'Earn {1 gold} for every catch'),
   J('night_porter', 'Night Watch', 'C', 6, 'Earn {4 gold} at the end of every round'),
   J('borrowed_rings', 'Feed Tab', 'C', 1, 'You can go {20 gold} into debt'),
   J('honest_merchant', 'Farm Stand', 'C', 4, 'When a truth of yours passes, {1 in 3} chance to earn {1 gold}'),

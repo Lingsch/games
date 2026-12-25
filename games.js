@@ -31,7 +31,7 @@ window.GAMES = [
   {
     title: "Lie, Cheat and Slap",
     folder: "liecheatslap",
-    version: "Build 2.6.1",
+    version: "Build 2.6.2",
     updated: "December 2026",
     kind: "Three card roguelites in one",
     blurb: "Bluff the barnyard in Bullshit, slip a card up your sleeve in Crooked 21 or race the Egyptian gods to slap the pile in Egyptian Ratscrew. Count cards, build your joker row and beat eight difficulties with each deck.",

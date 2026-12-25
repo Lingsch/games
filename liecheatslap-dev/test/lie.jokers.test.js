@@ -80,6 +80,16 @@ it('palm_reader', () => { assert.ok(tells({}, '7C') > 8); assert.equal(tells({ j
 
 // --- gold
 it('crocodile_tears', () => { const t = sit({ jokers: ['crocodile_tears'], due: 7, gold: 0, hand: '9H KS 2C 3H 4H' }); for (const [card, gold] of [['9H', 2], ['KS', 4], ['2C', 4], ['3H', 4]]) { t.s.pos = 6; t.turnTo(0); say(t, card); t.accuse(1); settled(t); assert.equal(t.s.gold, gold); } });
+test('Egg Money rolls as Rare and keeps its normal buy and sell prices', () => {
+  const r = lieRun(), id = 'fine_collector';
+  // Choose Egg Money whenever it is in the offered rarity pool.
+  const rng = { pick: pool => pool.find(j => j.id === id) || pool[0] };
+  assert.notEqual(r.make('joker', null, { rarity: 'C', rng }).id, id);
+  const egg = r.make('joker', null, { rarity: 'R', rng });
+  assert.equal(egg.id, id);
+  assert.equal(r.fullPrice(egg), 5);
+  assert.equal(r.sellPrice(egg), 2);
+});
 it('fine_collector', () => { assert.equal(reckon({ jokers: ['fine_collector'], how: 'catch', gold: 0 }).t.s.gold, 1); assert.equal(reckon({ jokers: ['fine_collector'], how: 'bait', gold: 0 }).t.s.gold, 0); });
 const won = r => { r.sit(); r.table.give({ score: 1e12 }); return r.settle(); };
 it('night_porter', () => { const r = lieRun(); r.cheat({ joker: 'night_porter' }); assert.deepEqual(won(r).lines.filter(l => l.why === 'joker').map(l => l.amount), [4]); });
