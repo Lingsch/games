@@ -1,0 +1,212 @@
+/* Crooked 21. The center stays clear for the two fans and the sleeve. */
+.crooked {
+  --ct-font:Lintel,var(--body);
+  --ct-ivory:#fff3d1;
+  --ct-cut:#071f1bc7;
+  --ct-edge:#ddb96980;
+  --ct-metal:#f5cd79;
+  --ct-gap:clamp(3px, .72vh, 12px);
+  --ct-small:clamp(12px,1.6vh,19px);
+  --ct-mid:clamp(15px,2.12vh,25px);
+  --ct-big:clamp(19px,2.7vh,34px);
+  color:var(--ct-ivory);
+}
+.ctBoard { position:absolute; top:0; left:calc(-1 * var(--sl)); width:100vw; height:100%; pointer-events:none }
+.ctGrid {
+  position:absolute;
+  inset:max(var(--st),14px) 0 max(var(--sb),18px);
+  width:min(100%,920px); margin:auto; padding:0 clamp(17px,5.5vw,48px);
+  display:grid; grid-template-columns:minmax(0,1fr);
+  grid-template-rows:clamp(44px,6.3vh,80px) auto auto minmax(0,1fr) clamp(46px,7.2vh,90px) minmax(0,1.17fr) clamp(44px,6.3vh,74px) clamp(49px,7.2vh,86px);
+  grid-template-areas:"hud" "goods" "dealer" "house" "meters" "mine" "hint" "acts";
+  gap:var(--ct-gap);
+}
+.ctGrid > * { min-width:0; min-height:0 }
+.ctGrid .hud { grid-area:hud; position:relative; justify-content:space-between; gap:6px; padding:0 }
+.ctGrid .hud .ic, .ctGrid .purse { background:var(--ct-cut); border:1px solid var(--ct-edge); color:var(--ct-metal) }
+.ctGrid .hud .ic { width:40px; height:40px }
+.ctGrid .purse { font-size:var(--ct-big); min-width:44px; padding:0 8px 0 5px; gap:2px }
+.ctGrid .nums { font-size:var(--ct-mid); gap:6px }
+.ctGrid .nums .now { font-size:calc(var(--ct-big) * 1.16) }
+.ctGrid .nums .goal { font-size:var(--ct-big) }
+.ctGrid .bar { border-color:#090e0d; margin-top:3px }
+.ctGrid .k-b { color:var(--ct-metal) }
+.ctDealer {
+  grid-area:dealer; display:flex; align-items:center; gap:9px;
+  text-align:left; text-shadow:0 2px 1px #001713;
+  padding:0 3px; min-height:clamp(44px,6.6vh,90px);
+}
+.ctFace {
+  width:clamp(40px,6vh,84px); aspect-ratio:1/1.1; flex-shrink:0;
+  border-radius:14%; border:2px solid #cba564; outline:2px solid #281b12; box-shadow:0 3px 8px #00100e88;
+}
+.ctWho { flex:1 1 0; line-height:1.08 }
+.ctWho b, .ctDealer .ctDeal b { display:block; font:900 var(--ct-mid)/1.1 var(--ct-font); color:var(--ct-metal) }
+.ctWho span { font-size:var(--ct-small); display:inline }
+.ctDeal { flex:none; text-align:center; padding:3px 9px 5px; border-left:1px solid var(--ct-edge) }
+.ctDealer .ctDeal small { font:900 var(--ct-small)/1.05 var(--ct-font); letter-spacing:.06em; display:block }
+.ctDealer .ctDeal b { font-size:var(--ct-big); color:#fff2c9 }
+.ctDealer .ctDeal.ctWarn b { color:#ff9a74 }
+.ctTray {
+  grid-area:goods; display:flex; justify-content:center; align-items:center; gap:4px;
+  height:clamp(44px,8vh,120px);
+  background:#021c193d; border-radius:8px;
+}
+.ctTray:empty { display:none }
+.ctGood {
+  position:relative; display:block; flex:none; aspect-ratio:5/7;
+  width:min(calc(92% / var(--n)),clamp(30px,5.4vh,82px));
+  box-shadow:0 3px 4px #00100e88; border-radius:8%/5.7%;
+}
+.ctItem { margin-left:5px }
+.ctHouse, .ctMine, .ctHand, .ctCards, .ctHolster { position:relative; min-width:0; min-height:0 }
+.ctHouse { grid-area:house }
+.ctMine { grid-area:mine; display:flex; align-items:stretch; gap:3px }
+.ctHand { flex:1 }
+.ctCards { position:absolute; inset:0 }
+.ctPaper {
+  position:absolute; display:block; aspect-ratio:5/7;
+  transform:translate(-50%,-50%) rotate(var(--tilt,0deg)); transform-origin:center;
+  border-radius:8%/5.7%; box-shadow:0 5px 8px #00130c70; padding:0;
+}
+.ctPaper.chosen { z-index:3; box-shadow:0 0 0 3px #ffe589,0 4px 15px #ebbc4d88; transform:translate(-50%,-56%) }
+.ctPaper.chosen::after {
+  content:"✓"; position:absolute; top:4%; right:5%; width:1.38em; height:1.38em;
+  border-radius:50%; line-height:1.38em; background:#184d39; color:white; font-weight:bold;
+}
+.ctPaper.down { filter:brightness(1.08) }
+.ctTotal {
+  position:absolute; left:50%; bottom:1px; z-index:4; transform:translateX(-50%);
+  padding:3px .75em 4px; border-radius:30px; white-space:pre; pointer-events:none;
+  font:900 var(--ct-mid)/1 var(--ct-font); letter-spacing:.03em;
+  background:#2c1b18; color:var(--ct-ivory); border:1px solid #cfa456;
+  box-shadow:0 2px 0 #140f0e,0 4px 7px #0004;
+}
+.ctTotal.ctWarn { background:#a4311b; color:#fff }
+.ctTotal.ctPerfect { background:#f3c461; border-color:#fff2b5; color:#352113 }
+.ctHolster {
+  flex:0 0 28%; align-self:center; height:95%; max-width:24vh;
+  border:2px solid #26160c; border-radius:12px;
+  background:linear-gradient(115deg,#3e2217,#5d321d 60%,#452419); box-shadow:inset 1px 2px 7px #1a0b0599,0 1px 1px #e7c09266;
+}
+.ctHolster::before { content:""; position:absolute; inset:3px; border:1px dashed #d2a762a6; border-radius:7px }
+.ctHolster .ctPaper { width:var(--cw); top:45%; left:50%; --tilt:4deg }
+.ctHolster b {
+  position:absolute; bottom:6%; left:-3px; right:-3px; z-index:1;
+  font:900 var(--ct-mid)/1 var(--ct-font); color:#ffe3a2;
+  background:linear-gradient(#8b4928,#5d2d18); border:1px solid #2c160f;
+  box-shadow:0 2px 5px #1c0c0988,inset 0 0 0 1px #f7d49759; border-radius:5px; padding:5px 0;
+}
+.ctHolster.spent .ctPaper { opacity:.74 }
+.ctHolster.chosen { border-color:var(--ct-metal) }
+.ctMeters { grid-area:meters; display:flex; justify-content:space-between; align-items:center; gap:2%; position:relative }
+.ctMeter {
+  position:relative; width:31%; height:100%; border-radius:9px; overflow:hidden;
+  background:var(--ct-cut); color:var(--ct-ivory);
+  border:1px solid var(--ct-edge); box-shadow:0 2px 4px #0003;
+  display:flex; flex-direction:column; justify-content:center; align-items:center; gap:3px; padding:3px 2.2%;
+}
+.ctMeter div { display:flex; width:100%; gap:4px; align-items:baseline; justify-content:center; font:900 var(--ct-small)/1 var(--ct-font) }
+.ctMeter strong { font-size:var(--ct-big); color:#fadd94 }
+.ctCount small { display:flex; gap:4px; align-items:center; color:#cae7d7; font-size:var(--ct-small); line-height:1 }
+.ctCount .icon, .ctHint .icon { width:1em; height:1em }
+.ctMeter.ctKnown { border-color:#e1be75 }
+.ctMeter.ctKnown .icon { color:var(--ct-metal) }
+.ctMeter.ctWarn { background:#6e241c; border-color:#fd9874 }
+.ctMeter .ctPips { height:clamp(7px,.95vh,14px); gap:2px; padding:0 2px }
+.ctPips i { background:#ede0b832; border-radius:3px; flex:1; height:100% }
+.ctPips i.filled { background:linear-gradient(#ffce74,#f07d31) }
+.ctPips i.due { outline:1.5px solid #ffc759; outline-offset:-1px }
+.ctLogo { opacity:.63; width:32%; max-height:100%; object-fit:contain; pointer-events:none }
+.ctHint {
+  grid-area:hint; align-self:stretch; justify-self:center;
+  display:flex; flex-direction:column; gap:3px; align-items:center; justify-content:center;
+  min-width:0; text-align:center; line-height:1.05; text-shadow:0 2px #082c27;
+}
+.ctHint b { display:flex; align-items:center; justify-content:center; gap:8px; white-space:pre-wrap; font:900 var(--ct-mid)/1.08 var(--ct-font) }
+.ctHint small { font-size:var(--ct-small); line-height:1.1 }
+.ctHint.ctCaution b { color:#ffb28b }
+.ctHint.ctWin b { color:var(--ct-metal); font-size:var(--ct-big) }
+.ctActions { grid-area:acts; display:flex; gap:6px; justify-content:center; align-items:stretch; padding:0 0 4px }
+.ctActions .btn { flex:1; min-height:0; padding:4px 5px; font-size:var(--ct-big) }
+.ctActions .btn > span { display:block }
+.ctActions .btn small { display:block; font-size:var(--ct-small); color:#ffebbe; margin-top:2px }
+.ctActions .btn.green { background:#236f57 }
+.ctActions .btn.ctSwap { background:#914320 }
+.ctActions .btn:disabled { color:#dbdfce; background:#34483c; filter:none; opacity:.68 }
+.ctActions .btn.ctSwap:disabled small { color:inherit }
+.ctClassic .ctMeters { justify-content:center }
+.ctClassic :is(.ctHeat,.ctCount,.ctHolster,.ctDeal) { display:none }
+.ctClassic .ctHint b { font-size:var(--ct-mid) }
+.ctClassic .ctLogo { opacity:.75 }
+.ctCompare, .ctKey, .ctLedger { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:14px 0; text-align:center }
+.ctCompare { gap:20px }
+.ctCompare .pic { width:94px; height:auto; margin:0 auto 5px }
+.ctCompare button { font:900 15px var(--ct-font) }
+.ctInfo .rrow small { display:block; font-size:.9em }
+.ctInfo .rrow > b { align-self:center; white-space:nowrap }
+.ctInfo .sheet { width:min(430px,100%) }
+.ctInfo .ctKey div, .ctInfo .ctLedger div { background:#57360f17; flex:1 0 auto; padding:4px 9px; border-radius:4px; font-size:14px }
+.ctInfo .ctKey b, .ctInfo .ctLedger b { display:block; font:900 20px/1.1 Lintel,var(--body); color:#703819 }
+.ctInfo .ctLedger div { flex:1 0 12% }
+.ctInfo .ctLedger b { font-size:16px }
+.ctInfo .ctLedger { margin-top:7px }
+@media(max-width:360px),(max-height:620px) {
+  .crooked { --ct-gap:3px; --ct-mid:14px; --ct-big:18px; --ct-small:12px }
+  .ctGrid { padding:0 16px }
+  .ctDealer { gap:6px }
+  .ctDeal { padding:0 4px }
+  .ctMeter { padding:2px }
+  .ctGrid .nums { gap:4px }
+  .ctGrid .purse { padding:0 4px }
+  .ctGrid .nums .now { font-size:18px }
+  .ctGrid .nums .goal { font-size:16px }
+  .ctGrid .hud .ic { width:37px; height:37px }
+  .ctGrid .purse .icon { width:17px }
+  .ctMeter strong { font-size:16px }
+}
+@media(min-aspect-ratio:23/20) {
+  .ctGrid {
+    width:min(100%,1900px); padding:0 clamp(14px,3vw,54px);
+    grid-template-columns:minmax(0,22fr) minmax(0,56fr) minmax(0,22fr);
+    grid-template-rows:clamp(40px,8vh,80px) minmax(0,1fr) clamp(32px,8vh,90px) minmax(0,1.14fr) clamp(38px,7vh,80px);
+    grid-template-areas:"hud hud hud" "dealer house goods" "dealer meters goods" "dealer mine acts" "dealer hint acts";
+    column-gap:clamp(7px,1.5vw,24px);
+  }
+  .ctGrid .hud { gap:22px }
+  .ctGrid .nums .now { font-size:calc(var(--ct-big) * 1.16) }
+  .ctGrid .nums .goal { font-size:var(--ct-mid) }
+  .ctDealer { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; text-align:center; padding:0; gap:8px }
+  .ctFace { width:min(11vw,18vh); max-width:95% }
+  .ctDealer .ctDeal { order:-1; border-left:0; display:flex; gap:6px; align-items:baseline; justify-content:center }
+  .ctWho { flex:0; max-width:95%; line-height:1.12 }
+  .ctWho b { font-size:var(--ct-big); margin-bottom:6px }
+  .ctTray { align-self:center; flex-flow:row wrap; height:auto; max-height:100%; gap:5px; overflow:auto; padding:3px }
+  .ctGood { width:min(28%,7vh) }
+  .ctItem { margin-left:0 }
+  .ctActions { flex-direction:column; align-self:end; gap:clamp(7px,1.6vh,18px) }
+  .ctActions .btn { flex:auto; min-height:clamp(36px,8vh,92px) }
+  .ctActions .btn small { display:inline; padding-left:.4em }
+  .ctMeters { justify-content:center }
+  .ctMeter { width:29%; height:clamp(43px,7vh,85px); padding:2px 3%; }
+  .ctLogo { width:27%; max-height:110% }
+  .ctHint b { font-size:var(--ct-mid) }
+  .ctTray:not(:empty) ~ .ctActions { align-self:center }
+  .ctResolved .ctActions { height:auto }
+  .lefty .ctGrid { grid-template-areas:"hud hud hud" "goods house dealer" "goods meters dealer" "acts mine dealer" "acts hint dealer" }
+}
+@media(min-aspect-ratio:23/20) and (max-height:420px) {
+  .ctGrid { inset:max(var(--st),10px) 0 max(var(--sb),14px); padding:0 16px }
+  .ctGrid .hud { gap:12px }
+  .ctGrid .betbox { max-width:55% }
+  .ctGrid .ctDealer { gap:5px }
+  .ctGrid .ctWho b { font-size:16px; margin:0 0 3px }
+  .ctGrid .ctMeter { height:34px; gap:1px; width:32%; padding:1px 4% }
+  .ctGrid .ctMeter strong, .ctGrid .ctHint.ctWin b { font-size:15px }
+  .ctGrid .ctMeter .ctPips { height:6px }
+  .ctGrid .ctCount small { font-size:11px }
+  .ctGrid .ctActions .btn { min-height:32px; font-size:15px; padding-inline:1px }
+  .ctGrid .ctHolster b { padding:3px 0 }
+  .ctTray { gap:3px }
+  .ctGrid .ctTotal { padding:2px .6em; font-size:12px }
+}

@@ -2,7 +2,7 @@
 
 The second game in Lie, Cheat and Slap. Same run as Slap (8 gates, 3 rounds each, last one a gatekeeper, bets, shop, jokers), its own table. Turn-based with a call window, not a reflex game: it is about reading people, managing how much they suspect you, and setting traps.
 
-The mirror that ties the two games together: in Slap you win outright by TAKING every card. In Lie you win outright by GETTING RID of every card.
+A Slap sweep triples your score. Going out in Lie doubles it. In a regular run either finish must reach the bet.
 
 ## The table
 
@@ -14,7 +14,7 @@ The mirror that ties the two games together: in Slap you win outright by TAKING 
   - Called and it was a lie (any card is not the claimed rank): the liar takes the whole pile into their hand.
   - Called and it was the truth: the caller takes the whole pile.
   - Not called: the play passes and the turn moves on.
-- Empty your hand and get away with the last play: you win the round outright.
+- Empty your hand and get away with the last play: double your total and compare it to the bet. Finish below it and the run ends.
 - A rival who empties their hand: see `rivalOut` in the levels. This is the main way to lose.
 - Reach the bet: the round is won on the spot.
 

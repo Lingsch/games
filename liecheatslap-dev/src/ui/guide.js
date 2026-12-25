@@ -10,7 +10,8 @@ import { badge } from '../art/marks.js';
 import { slapTopics } from './guide-slap.js';
 import { lieTopics } from './guide-lie.js';
 
-const names = { slap: 'Egyptian Ratscrew', lie: 'Bullshit' };
+import { CHEAT_BASICS, CHEAT_MOVES, CHEAT_TIPS } from '../core/cheat/guide.js';
+const names = { lie:'Bullshit', cheat:'Crooked 21', slap:'Egyptian Ratscrew' };
 const suits = { '♠': 'S', '♥': 'H', '♣': 'C', '♦': 'D' };
 const plain = s => s.toLowerCase().replace(/[{}’']/g, '').replace(/[-.,!?]/g, ' ').trim();
 const card = token => {
@@ -26,10 +27,10 @@ function sequence(cards, mini, game) {
 }
 
 function shared(g) {
-  const slap = g === 'slap', theme = slap ? 'Papyrus Scrolls' : 'Farm Boxes';
-  const G = GAMES[g], levelCard = slap ? 'god card' : 'Tractor Card';
+  const west=g==='cheat', slap = g === 'slap', theme = west ? 'Saddlebags' : slap ? 'Papyrus Scrolls' : 'Farm Boxes';
+  const G = GAMES[g], levelCard = west ? 'Wanted Poster' : slap ? 'god card' : 'Tractor Card';
   const legends = Object.values(G.jokers).filter(j => j.r === 'L');
-  const container = slap ? 'scroll' : 'box', marks = slap ? 'Glyphs' : 'Emoji';
+  const container = west ? 'saddlebag' : slap ? 'scroll' : 'box', marks = west ? 'Marks' : slap ? 'Glyphs' : 'Emoji';
   return [
     { id: 'vocab', title: 'Reading a card', terms: 'suits rank number face pip jack queen king ace spades clubs hearts diamonds red black',
       paragraphs: ['The {rank} is the letter or number in the corner. The {suit} is the symbol next to it. Hearts and diamonds are red. Clubs and spades are black. Four-color suits in Settings change their appearance only.',
@@ -37,7 +38,7 @@ function shared(g) {
       examples: [{ cards: ['8♥','8♠','K♠'], text: 'The first two cards share a rank. The last two share a suit.' }] },
     { id:'count-cards', section:'run', title:'Counting cards', terms:'joker count census bean counter faces aces catch',
       paragraphs:slap ? ['Buy {Royal Census} to count live aces, Jacks, Queens and Kings in the pile. Each adds 2 mult when you win the pile, up to 6. Burned cards do not count.'] :
-      ['Buy {Bean Counter} to compare your visible hand with the original deck. If the display reads sevens 3/4, three of the four sevens are in your hand. A rival claiming two sevens looks suspicious. Wild cards and special rules can help them.','A correct call gives 2 extra mult per matching card you hold, up to 6. The counter never looks at rival hands or hidden cards.'] },
+      ['Buy {Bean Counter} to compare your visible hand with the original deck. If the display reads sevens 3/4, three of the four sevens are in your hand. A rival claiming two sevens looks suspicious. Wild cards and special rules can help them.','A correct call gives 2 extra mult per matching card you hold, up to 6. The counter never looks at rival hands or hidden cards. The Common joker {Counting Sheep} instead shows how many matching cards are still unaccounted for when a rival makes a claim.'] },
     { id:'rentals', section:'run', title:'Renting a joker', terms:'market shop temporary bargains discounted price rental',
       paragraphs:['From difficulty 3 and gate 2, a market may offer an Uncommon or Rare joker at about one third of its price. Look for {3 tables} on the card. It takes a joker slot, has no resale value and leaves after three tables you play. Skipping a table keeps the remaining uses.'] },
     { id: 'controls', title: 'Card speed and controls', terms: 'NPC rival fast slow slider counting keyboard shortcut pause time settings',
@@ -47,7 +48,7 @@ function shared(g) {
         'Tap the pause button to stop the table. Open this guide or change a setting while you think. Close the pause menu to resume.'],
       keys: [...(slap ? [['Flip your card', 'D'], ['Slap', 'Space'], ['Fake', 'B']] : [['Play selected cards', 'Enter'], ['Call', 'Space'], ['Let it go', 'L']]), ['Use a joker', '1 to 9'], ['Pause or close a menu', 'Esc']] },
     { id: 'progress', section: 'run', title: 'Mastering a deck', terms: 'hearts ribbons difficulty record decks levels wins unlock ladder complete',
-      paragraphs: [`Each deck has eight ${slap ? 'hearts' : 'ribbons'}. Start with {${slap ? 'Feather' : 'Chick'}} and win a full run to open {${slap ? 'Reed' : 'Duck'}} for that deck. Win each difficulty in order to master it.`,
+      paragraphs: [`Each deck has eight ${west ? 'badges' : slap ? 'hearts' : 'ribbons'}. Start with {${west ? 'Greenhorn' : slap ? 'Feather' : 'Chick'}} and win a full run to open {${west ? 'Drifter' : slap ? 'Reed' : 'Duck'}} for that deck. Win each difficulty in order to master it.`,
         'A check means you already won. Replay any open difficulty or try the next one. Wins on one deck never skip a level on another.',
         'See every deck in {Collection} under {Record}. Tap a deck to play or tap its lock to see how to earn it. Only normal runs count. Classic, Trials, Custom and runs helped by the test panel earn no checks.'] },
     { id: 'gates', section: 'run', title: 'Gates, bets and omens', terms: 'round heart difficulty level ante run boss table rewards dawn unlock save leave gold skip',
@@ -59,7 +60,9 @@ function shared(g) {
       paragraphs: ['{Chips} are the starting points. {Mult} is the number you multiply them by. For example, 30 chips with 4 mult earns 120 points.',
         'With 4 mult, a {+2 mult} bonus brings it to 6. A {×2 mult} bonus doubles it to 8. If both apply in that order, you get 12 mult.',
         'Open {' + (slap ? 'Combos' : 'Moves') + '} to see the current levels in this run. Using one repeatedly raises its level. A matching ' + levelCard + ' raises it immediately.'] },
-    ...(!slap ? [{
+    ...(west ? [{id:'posters', section:'run', title:'Wanted Posters', terms:'level upgrades posters moves',
+      paragraphs:['Pick a poster from a saddlebag to raise the matching move by one level. Posters bought individually stay in your items until you use them.'],
+      goods:Object.values(G.gods).map(d=>['god',d.name,G.text('god',d.id),d.id])}] : !slap ? [{
       id: 'tractors', section: 'run', title: 'Tractor Cards', terms: 'upgrades level moves ' + Object.values(G.gods).map(d => d.name).join(' '),
       paragraphs: [
         'Each {Tractor Card} levels up one move for the rest of the run. Open a Tractor Card {Farm Box} to apply your pick immediately. A card you buy from the market row goes into your items until you use it.',
@@ -69,29 +72,29 @@ function shared(g) {
     }] : []),
     { id: 'legends', section: 'run', title: 'Legendary jokers', terms: 'legendaries rarity rare ' + legends.map(j => j.name).join(' '),
       paragraphs: [
-        'Look for {' + G.curses.c_soul.name + '} in a {Curses} ' + (slap ? 'Papyrus Scroll' : 'Farm Box') + '. The {' + G.omens.o_grave.name + '} omen also lets you open one. Rerolling the joker row will never turn up a Legendary.',
+        'Look for {' + G.curses.c_soul.name + '} in a {Curses} ' + (west ? 'saddlebag' : slap ? 'Papyrus Scroll' : 'Farm Box') + '. The {' + G.omens.o_grave.name + '} omen also lets you open one. Rerolling the joker row will never turn up a Legendary.',
         'Take the curse to trade your cheapest joker for a random {Legendary}. If you have no jokers, you still get one. A full row is fine. If your cheapest joker takes up no space, its replacement can fit there too.',
       ],
       goods: legends.map(j => ['joker', j.name, G.text('joker', j.id), j.id]),
     },
     { id: 'market', section: 'run', title: 'What to buy at the market', terms: 'joker swap trade sell order gold interest reroll slots scroll box packs jar spell amulet curse consumable deck buy remove cut trim mark shared ' + levelCard,
-      paragraphs: ['The first row starts with two offers. Tap a picture to see what it does. Reroll replaces only that row. The amulet stays for the gate. Gold carries forward and earns interest.',
+      paragraphs: ['The first row starts with two offers. Tap a picture to see what it does. Reroll replaces only that row. Selling a purchase before playing another table pays at most what you spent. The amulet stays for the gate. Gold carries forward and earns interest.',
         `Below the offers are two {${theme}}. Check the category and pick count, then pay to see what’s inside. A {Pick 1 of 3} offer lets you keep just one choice. Leaving gives up the remaining picks. You don’t get the gold back.`,
         `Open a {Playing cards} ${container} to add a card, or a {${marks}} ${container} to mark one you already have. The first two regular wins of Gate 1 introduce them in that order.`,
-        `To remove cards, look for {${slap ? 'Spell for Being Forgotten' : 'Pruning Shears'}}. You choose up to two cards to destroy. {${slap ? 'Curse of the Hungry Grave' : 'Hungry Harvester'}} destroys five at random and pays 20 gold. These effects need to leave 14 cards.` + (slap ? ' {Grave Digger} destroys your lowest card after each round while you have more than 14.' : ''),
+        `To remove cards, look for {${west ? G.spells.s_forgetting.name : slap ? 'Spell for Being Forgotten' : 'Pruning Shears'}}. You choose up to two cards to destroy. {${west ? G.curses.c_grave.name : slap ? 'Curse of the Hungry Grave' : 'Hungry Harvester'}} destroys five at random and pays 20 gold. These effects need to leave 14 cards.` + (slap ? ' {Grave Digger} destroys your lowest card after each round while you have more than 14.' : ''),
         'Jokers count from left to right. Drag them to change the order. When the row is full, tap {Swap} to compare the new joker with yours. Check the price after trade credit before confirming.'],
       goods: [
         ['joker', 'Jokers', 'Stay in your row. Most work automatically. Tap an active joker at the table to use its power.'],
-        ['god', slap ? 'God cards' : 'Tractor Cards', 'Use one to level up its ' + (slap ? 'combo.' : 'move.')],
+        ['god', west ? 'Wanted Posters' : slap ? 'God cards' : 'Tractor Cards', 'Use one to level up its ' + (slap ? 'combo.' : 'move.')],
         ['spell', 'Spells', 'Use once to change cards or bend a table rule. Read the card to see when to play it.'],
         ['curse', 'Curses', 'A powerful effect with a cost. Check what you give up first.'],
         ['amulet', 'Amulets', 'Give a benefit for the rest of the run.'],
         ['jar', theme, 'The symbol and label tell you what’s inside. A gold border marks a larger selection.'],
       ] },
-    { id: 'marks', section: 'run', title: slap ? 'All 16 hieroglyphs' : 'All 16 emoji marks',
+    { id: 'marks', section: 'run', title: west ? 'All 16 frontier marks' : slap ? 'All 16 hieroglyphs' : 'All 16 emoji marks',
       terms: 'mark cards scribe card bonuses material cartouche seal glass ' + Object.values(markSet(g)).map(m => m.name + ' ' + m.icon + ' ' + m.text).join(' '),
-      paragraphs: [`Each playing card can have one {mark}, one material and one ${slap ? 'cartouche' : 'ribbon'}. Tap the card in your deck to read its bonuses. A mark stays on that card for the run.`,
-        (slap ? 'Standard' : 'Farmstead') + ' starts with plain cards. Everyone shares one deck by default, so any player can be dealt a marked card. In Classic there is no market.',
+      paragraphs: [`Each playing card can have one {mark}, one material and one ${west ? 'brand' : slap ? 'cartouche' : 'ribbon'}. Tap the card in your deck to read its bonuses. A mark stays on that card for the run.`,
+        (west ? 'Riverboat' : slap ? 'Standard' : 'Farmstead') + ' starts with plain cards. Everyone shares one deck by default, so any player can be dealt a marked card. In Classic there is no market.',
         `At the market look for {${theme}}. {Playing cards} always offers at least two marked cards. {${marks}} lets you choose a bonus and apply it to an unmarked card. Each pick marks one card. Open {Deck} to see all your marks.`] },
   ];
 }
@@ -135,16 +138,16 @@ const tips = {
 
 function topicsFor(g) {
   const G = GAMES[g], slap = g === 'slap';
-  const base = (slap ? slapTopics : lieTopics).map(t => {
+  const base = (g==='cheat' ? [...CHEAT_BASICS,...CHEAT_MOVES] : slap ? slapTopics : lieTopics).map(t => {
     const group = t.group || (!slap && G.combos[t.id] ? (G.combos[t.id].extra ? 'Bonus moves' : 'Moves') : '');
     return { ...t, group, section: group ? 'combos' : 'basics' };
   });
   const keepers = Object.values(G.gatekeepers).map(k => ({
     id: 'boss-' + k.id, keeper: k.id, title: k.name, section: 'bosses', group: 'Gatekeepers',
-    terms: 'boss gatekeeper ' + k.title, paragraphs: [k.text.replace(/\.?$/, '.'), ...(k.id === 'khepri' ? base.find(t => t.id === 'turnover').paragraphs.slice(1) : [tips[k.id]])],
+    terms: 'boss gatekeeper ' + k.title, paragraphs: [k.text.replace(/\.?$/, '.'), ...(k.id === 'khepri' ? base.find(t => t.id === 'turnover').paragraphs.slice(1) : [g==='cheat'?CHEAT_TIPS[k.id]:tips[k.id]].filter(Boolean))],
     examples: k.id === 'khepri' ? base.find(t => t.id === 'turnover').examples : undefined,
   }));
-  return [...base, ...shared(g), ...materialTopics(G), ...keepers].map(t => {
+  return [...base, ...shared(g).filter(t=>g!=='cheat'||!['count-cards','controls'].includes(t.id)), ...materialTopics(G), ...keepers].map(t => {
     const group = t.group || (t.section === 'run' ? 'The run' : 'Getting started');
     return { ...t, section: t.section || 'basics', group,
       search: plain([t.title, t.terms, group, ...t.paragraphs, ...(t.examples || []).map(e => e.text)].join(' ')) };
@@ -199,7 +202,7 @@ export function openGuide(game, initial = '') {
     function index() {
       const modes = h('div.gmodes', Object.keys(names).map(id => h('button', {
         'aria-pressed': g === id ? 'true' : 'false', tap: () => { if (g !== id) { sfx('switch'); setup(id); index(); } },
-      }, h('b', id === 'slap' ? 'Slap' : 'Lie'), h('small', names[id]))));
+      }, h('b', id==='cheat' ? 'Cheat' : id === 'slap' ? 'Slap' : 'Lie'), h('small', names[id]))));
       const input = h('input', { type: 'search', 'aria-label': 'Search the guide', placeholder: g === 'slap' ? 'Find a rule, combo or boss' : 'Find a rule, move or boss',
         autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
       input.value = query;

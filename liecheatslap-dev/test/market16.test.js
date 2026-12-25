@@ -33,3 +33,22 @@ for(const game of ['lie','slap']){
     assert.equal(r.s.jokers.length,0);
   });
 }
+
+for (const game of ['slap','lie','cheat']) {
+  test(game+' same-table discounts and full-price sales cannot print gold',()=>{
+    const r=run({game,seed:'DISCOUNT',gold:60});
+    r.cheat({amulet:'djed1'});
+    r.cheat({amulet:'scales2'});
+    r.openShop();
+    const gold=r.s.gold;
+    for(const kind of ['joker','god']){
+      const g=r.good(kind,r.rng,[]);
+      r.s.shop.goods.push(g);
+      assert.ok(r.buy(g.key).ok);
+      const sale=r.sell(kind==='joker'?'joker':'item',0);
+      assert.ok(sale.ok);
+      assert.ok(sale.price<=g.price);
+    }
+    assert.equal(r.s.gold,gold);
+  });
+}

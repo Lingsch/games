@@ -1,3 +1,4 @@
+import {westPortrait} from './west-portraits.js';
 // What everyone at the table looks like.
 import { C, Brush, mural, canvas, pave, shade } from './kit.js';
 import { bust } from './people.js';
@@ -75,6 +76,7 @@ export const LOOKS = {
 const tall = o => { const c = [].concat(o.crown || []); return c.some(k => ['plumes', 'atef', 'double', 'horns', 'house', 'disc', 'feather', 'scorpion', 'goose', 'key', 'scales', 'white', 'reeds', 'moon'].includes(k)) || o.special === 'fire' || o.beast === 'hare'; };
 // Portrait in a painted niche. w,h in pixels.
 export function portrait(x, w, h, id, mood = {}, o = {}) {
+  if (o.game==='cheat') return westPortrait(x,w,h,id,mood,o);
   const L = LOOKS[id] || LOOKS.ipuy, u = 100, uh = h / w * 100, px = w / 100;
   x.save(); x.scale(px, px);
   if (o.bg !== 0) { x.fillStyle = o.plain ? '#3a332b' : L.bg; x.fillRect(0, 0, u, uh); const g = x.createLinearGradient(0, 0, 0, uh); g.addColorStop(0, 'rgba(0,0,0,.26)'); g.addColorStop(.5, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.18)'); x.fillStyle = g; x.fillRect(0, 0, u, uh); }

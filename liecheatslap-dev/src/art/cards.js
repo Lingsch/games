@@ -1,3 +1,6 @@
+import {westernBust} from './west-portraits.js';
+import {westBack} from './west.js';
+import { westernGood } from './western-goods.js';
 import { farmBack } from './farm.js';
 import { farmBust } from './farm-portraits.js';
 import { farmGood } from './farm-goods.js';
@@ -54,7 +57,7 @@ function drawFace(x, px, card, four) {
   if (pp.over) { x.save(); plate(x); x.clip(); const a = new Brush(x, 1.4); pp.over(a, rng(up)); x.restore(); pave(x, 'grain', W, H, .3, .5); }
   mural(x, W, H, px, card.rank + (card.suit || 'j'), a => {
     a.lw = 1.5;
-    if (blank) { a.at(card.mark ? 65 : 50, 70, .5, 0, b => { b.ink = '#26231f'; if (card.game === 'lie') b.s('-37,30! -44,7! -24,-29! 19,-36! 44,-10! 36,29!', '#766f68', 2); else P.pyramid(b); }); return; }
+    if (blank) { a.at(card.mark ? 65 : 50, 70, .5, 0, b => { b.ink = '#26231f'; if (card.game !== 'slap' && card.game) b.s('-37,30! -44,7! -24,-29! 19,-36! 44,-10! 36,29!', '#766f68', 2); else P.pyramid(b); }); return; }
     if (card.rank === 0 && card.game === 'lie') {
       a.r(9, 9, 82, 122, '#f7c444', 1.2, null, 5);
       a.at(50, 61, .8, 0, b => farmBust(b, 'rooster', { mouth: 'smile' }));
@@ -79,12 +82,28 @@ function drawFace(x, px, card, four) {
         continue;
       }
       a.c.save(); if (f) { a.c.translate(W, H); a.c.rotate(Math.PI); } a.c.fillStyle = ink; a.c.font = `900 ${card.rank === 10 ? 27 : 32}px Lintel`; a.c.textAlign = 'center'; a.c.letterSpacing = card.rank === 10 ? '-3.2px' : '0px'; a.c.fillText(r, card.rank === 10 ? 14.8 : 16, 31.5); a.c.letterSpacing = '0px'; a.at(16, 44.5, .165, 0, b => b.p(SUIT[card.suit], ink, 0)); a.c.restore(); }
-    if (card.game === 'lie' && card.rank === 1) {
+    if (card.game==='cheat' && card.rank===1){
+      a.at(card.mark?63:50,70,card.mark?.78:1,0,b=>{
+        for(let i=0;i<12;i++)b.at(0,0,1,30*i,d=>d.s('-4,-24! 0,-37! 4,-24!',C.gold,1));
+        b.o(0,0,25,C.bone,1.4,ink);b.o(0,0,22,null,1.5,C.gold);
+        b.at(0,0,.34,0,d=>d.p(SUIT[card.suit],ink,0));
+      });
+    }
+    else if (card.game === 'lie' && card.rank === 1) {
       a.at(card.mark ? 64 : 50, 70, card.mark ? .8 : 1, 0, b => {
         for (let i = 0; i < 14; i++) b.at(0, 0, 1, i * 360 / 14, d => d.e(0, -26, 6.6, 12, i % 2 ? '#f5a82e' : '#ffd860', .8));
         b.o(0, 0, 21, C.bone, 1.4);
         b.at(0, 0, .36, 0, d => d.p(SUIT[card.suit], ink, 0));
       });
+    }
+    else if(card.game==='cheat' && card.rank>10){
+      const i='SHDC'.indexOf(card.suit), id=[['eddie','smoky','bullet','blind'],['pearl','velvet','ginger','rain'],['judge','captain','ace','warden']][card.rank-11][i];
+      const color=['#558886','#be5c38','#aa644c','#487964'][i];
+      a.r(31,9,61,121,color,1.3,C.ink,4);
+      a.r(34,12,55,115,null,1.1,C.gold,3);
+      a.o(62,56,25,'#f1bb79',1);
+      a.at(card.mark?65:61,62,card.mark?.51:.59,0,b=>westernBust(b,id));
+      a.at(62,112,.14,0,b=>b.p(SUIT[card.suit],C.bone,0));
     }
     else if (card.game === 'lie' && card.rank > 10) {
       const index = 'SHCD'.indexOf(card.suit);
@@ -159,7 +178,7 @@ export const BACK_ART = {
   gold: ['#d9a534', a => { for (let i = -6; i < 16; i++) a.l(`${i * 10},-5 ${i * 10 + 40},145`, 4, i % 2 ? '#e9c05b' : '#c48c24'); }, a => { a.at(50, 70, .9, 0, b => B.vulture(b)); }],
 };
 function drawBack(x, px, id) {
-  const [bg, pat, mid] = id?.startsWith('farm-') ? farmBack(id) : BACK_ART[id] || BACK_ART.lotus; base(x, px, C.bone, 'back');
+  const [bg, pat, mid] = id?.startsWith('west-') ? westBack(id) : id?.startsWith('farm-') ? farmBack(id) : BACK_ART[id] || BACK_ART.lotus; base(x, px, C.bone, 'back');
   mural(x, W, H, px, id, a => { a.lw = 1.3; a.c.save(); a.c.beginPath(); a.c.roundRect(6, 6, 88, 128, 4); a.c.clip(); a.r(0, 0, W, H, bg, 0); pat(a); a.c.restore();
     a.r(6, 6, 88, 128, null, 1.4, null, 4); a.r(9.5, 9.5, 81, 121, null, 1, C.gold, 2.5); mid(a); }, { wear: .5, grain: .5 });
   edge(x, '#c8b48a');
@@ -222,7 +241,7 @@ const CURSE_ART = {
 const AMULET_ART = { loop: a => P.ankh(a), scales: a => P.scales(a), scarab: (a, g) => B.scarab(a, { wings: g }), case: a => P.scroll(a), djed: a => P.djed(a), knot: a => P.knot(a), plume: a => P.feather(a, { c: C.turq }), eye: a => P.wedjat(a), falcon: a => B.falcon(a), cobra: a => B.cobra(a), cat: a => B.cat(a), ear: a => P.ear(a, { c: C.turq }) };
 const drawers = {
   face: (x, px, o) => drawFace(x, px, o, o.four),
-  back: (x, px, o) => drawBack(x, px, o.id),
+  back: (x, px, o) => drawBack(x, px, o.game==='cheat'?'west-'+o.id:o.id),
   joker: (x, px, o) => { const s = (o.game === 'lie' ? LIE_ART : SLAP_ART)[o.id]; frame(x, px, RARE[o.r || 'C'], a => s ? paint(a, s) : a.r(-60, -80, 120, 160, C.stone, 0), o.id); },
   god: (x, px, o) => { const g = GOD_LOOK[o.game][o.combo]; frame(x, px, ['#24449c', '#e3b04b'], a => { paint(a, [g[0]]); g[1](a); }, 'g' + o.combo); },
   spell: (x, px, o) => { frame(x, px, ['#8a5a24', '#f0dcab'], a => { a.r(-60, -80, 120, 160, '#ecdcb0', 0); for (let i = 0; i < 24; i++) a.l(`-50,${-70 + i * 6} 50,${-69 + i * 6}`, .4, '#d3bd86'); for (const y of [-46, 48]) for (let i = 0; i < 8; i++) a.r(-38 + i * 10, y, 5, 7, i % 3 ? C.ink : C.red, 0); a.at(0, 2, .74, 0, b => (SPELL_ART[o.id] || P.scroll)(b)); }, o.id); },
@@ -235,7 +254,10 @@ const drawers = {
 };
 // Render any card to a canvas `w` pixels wide.
 export function render(kind, o, w) { const px = w / W, c = canvas(W * px, H * px), x = c.getContext('2d'); x.scale(px, px);
-  if (o.game === 'lie' && ['joker', 'god', 'spell', 'curse', 'amulet'].includes(kind)) {
+  if (o.game === 'cheat' && ['joker','god','spell','curse','amulet','jar'].includes(kind)) {
+    const colors = {joker:RARE[o.r||'C'],god:['#603425','#eab957'],spell:['#295e59','#7fe2ce'],curse:['#511e31','#e78070'],amulet:['#8e4a25','#ffc766'],jar:['#6d3728',o.id.endsWith('_big')?'#ffd347':'#edbe80']};
+    frame(x,px,colors[kind],a=>westernGood(a,kind,o),o.id);
+  } else if (o.game === 'lie' && ['joker', 'god', 'spell', 'curse', 'amulet'].includes(kind)) {
     const colors = { joker: RARE[o.r || 'C'], god: ['#26576c','#ffcf50'], spell: ['#307251','#ffdfa3'], curse: ['#552347','#e07874'], amulet: ['#8e4a25','#ffc766'] };
     frame(x, px, colors[kind], a => farmGood(a, kind, o), o.id);
   } else drawers[kind](x, px, o);

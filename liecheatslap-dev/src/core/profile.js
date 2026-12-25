@@ -64,7 +64,7 @@ export class Profile {
   static load(obj) {
     const s = obj ? copy(obj) : {};
     s.v = 2;
-    for (const id of ['slap', 'lie']) {
+    for (const id of Object.keys(GAME_LIST)) {
       const base = fresh(), have = s[id] || {};
       s[id] = { ...base, ...have, open: { ...base.open, ...(have.open || {}) } };
       const g = s[id];
@@ -86,6 +86,8 @@ export class Profile {
 
   need(game, kind, id) {
     if (kind === 'boards' || kind === 'backs') {
+      if (game==='cheat' && kind==='boards' && id==='malachite') return {stat:'swaps', n:30};
+      if (game==='cheat' && kind==='backs' && id==='ibis') return {found:30};
       if (game === 'lie' && FARM_GOALS[kind][id]) return FARM_GOALS[kind][id][0];
       return LOOK_GOALS[kind][id] || null;
     }
@@ -93,6 +95,12 @@ export class Profile {
     return def ? def.need || null : null;
   }
   words(game, kind, id) {
+    if (game==='cheat' && LOOK_GOALS[kind]) {
+      if (id==='malachite') return 'Make 30 sleeve swaps';
+      if (id==='ibis') return 'Collect 30 different jokers';
+      const n = LOOK_GOALS[kind][id]?.winHeart;
+      if (n) return 'Win on ' + GAME_LIST.cheat.hearts[n-1].name + (n===8 ? '' : ' or harder');
+    }
     if (game === 'lie' && FARM_GOALS[kind]) {
       const goal = FARM_GOALS[kind][id];
       if (goal) return goal[1];

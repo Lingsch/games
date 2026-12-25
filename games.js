@@ -31,11 +31,11 @@ window.GAMES = [
   {
     title: "Lie, Cheat and Slap",
     folder: "liecheatslap",
-    version: "Build 1.6.0",
+    version: "Build 2.0.0",
     updated: "December 2026",
-    kind: "Two card roguelites in one",
-    blurb: "Slap your way through the gates of ancient Egypt in Egyptian Ratscrew. Spot doubles, sandwiches and runs before your rivals do. Or take a seat at the county fair for Bullshit. Slip a bluff past the farm animals, call their lies and empty your hand. Each deck has eight difficulties to beat.",
-    facts: ["228 jokers, 70 decks, 32 card marks", "560 deck challenges, 24 trials", "Plays offline"],
+    kind: "Three card roguelites in one",
+    blurb: "Bluff the barnyard in Bullshit, slip a card up your sleeve in Crooked 21 or race the Egyptian gods to slap the pile in Egyptian Ratscrew. Count cards, build your joker row and beat eight difficulties with each deck.",
+    facts: ["273 jokers, 78 decks, 48 card marks", "624 deck challenges, 36 trials", "Plays offline"],
     accent: "#e0674a"
   },
   {

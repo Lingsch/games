@@ -1,3 +1,4 @@
+import { westHall } from './west.js';
 // The card hall past the western horizon: the picture behind the menus.
 import { C, mural, canvas, rng, shade } from './kit.js';
 import { B } from './beasts.js';
@@ -8,6 +9,7 @@ const PAL = {
   slap: { back: '#1d2f6b', back2: '#101a3f', wall: '#c4793f', wall2: '#8a4526', floor: '#5b2c1c', floor2: '#7a3d26', glow: '#ffb35a', trim: C.lapis, dark: '#140f18' },
 };
 export function drawHall(w, h, px, mode, o = {}) {
+  if (mode === 'cheat') return westHall(w,h,px);
   if (mode === 'lie') return farmHall(w, h, px);
   const p = PAL[mode], c = canvas(w * px, h * px), x = c.getContext('2d'); x.scale(px, px); x.fillStyle = p.back2; x.fillRect(0, 0, w, h);
   const wide = w > h * 1.05, cx = w / 2, hz = h * (wide ? .56 : .5), dw = Math.min(w * .3, h * .24), u = Math.min(w, h * .62) / 100; // hz: where the floor meets the back wall
@@ -31,6 +33,7 @@ export function drawHall(w, h, px, mode, o = {}) {
 }
 // Two pictures for the switch on the title
 export function modeArt(w, h, px, mode) {
+  if (mode === 'cheat') return westHall(w,h,px,true);
   if (mode === 'lie') return farmSwitch(w, h, px);
   const c = canvas(w * px, h * px), x = c.getContext('2d'); x.scale(px, px); x.fillStyle = '#24449c'; x.fillRect(0, 0, w, h); const k = Math.min(w / 120, h / 100);
   mural(x, w, h, px, 'm' + mode, a => { for (let i = 0; i < 16; i++) a.at(w / 2, h * .62, 1, i * 22.5, b => b.s(`-3,0! -${w * .12},-${h * 1.4}! ${w * .12},-${h * 1.4}! 3,0!`, '#2c52b4', 0));

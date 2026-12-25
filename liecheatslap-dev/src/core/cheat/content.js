@@ -1,0 +1,118 @@
+// Tables on the riverboat. A dealer's posted rule is public before any wager.
+import { byId } from '../words.js';
+import { full, several, onlyRanks, onlySuits, plus } from '../recipes.js';
+import * as shared from '../../content/shared.js';
+
+const deck = (id, name, text, recipe, need, goal) => ({
+  id, name, text, recipe, cards:recipe, need, goal, rule: [], n: recipe().length,
+  bets:({high:.8,colt:.8,penny:.95})[id]||1,
+});
+export const decks = byId([
+  deck('standard', 'Riverboat', 'One plain deck. You and the dealer draw from the same 52 cards.', full),
+  deck('bootleg', 'Bootleg', 'Two decks shuffled together. All 104 cards count.', several(full, 2), {stat:'rounds',n:3}, 'Win 3 tables'),
+  deck('derby', 'Black Derby', 'Just the 26 black cards. Expect a fresh count more often.', onlySuits(['C','S']), {stat:'swaps',n:12}, 'Make 12 sleeve swaps'),
+  deck('sunset', 'Red Sunset', 'Just the 26 red cards. Build around Hearts and Diamonds.', onlySuits(['H','D']), {stat:'naturals',n:4}, 'Win with 4 naturals'),
+  deck('penny', 'Penny Ante', 'Aces through nines only. A hand needs at least three cards to make 21.', onlyRanks([1,2,3,4,5,6,7,8,9]), {combo:'longshot',n:6}, 'Make 6 Long Shots'),
+  deck('aces', 'Aces High', 'Eight extra aces. Aces can each count as 1 or 11.', plus(full, Array.from('HCDSHCDS',s=>[1,s])), {best:'gate',n:5}, 'Reach gate 5'),
+  deck('colt', 'Six Shooter', 'Aces through sixes only. Watch your count on this short deck.', onlyRanks([1,2,3,4,5,6]), {stat:'bustSaves',n:6}, 'Turn 6 busts into wins with your sleeve'),
+  deck('high', 'High Stakes', 'Only eights, nines, tens, faces and aces. Every hit is a gamble.', onlyRanks([1,8,9,10,11,12,13]), {wins:1}, 'Win a run of Cheat'),
+]);
+export const hearts = [
+  ['Greenhorn','9 deals per table. Swaps cost 2 heat. Get caught at 6. Bosses give one extra deal.', {deals:9,maxHeat:6,cost:2,bets:1}],
+  ['Drifter','Bets rise by 8%.',{bets:1.08}],
+  ['Scout','Inspections start at 5 heat.',{maxHeat:5}],
+  ['Ranger','One fewer deal per table.',{deals:8}],
+  ['Deputy','Bets reach 16% above Greenhorn.',{bets:1.16}],
+  ['Sheriff','Inspections start at 4 heat.',{maxHeat:4}],
+  ['Marshal','Bets reach 25% above Greenhorn.',{bets:1.25}],
+  ['Outlaw','Just 7 deals per table and 8 against a boss.',{deals:7}],
+].map(([name,text,rules],i)=>({id:name.toLowerCase(),name,n:i+1,text,rules}));
+export function levelRules(n=1, more={}) {
+  return Object.assign({shared:true,rivals:1}, ...hearts.slice(0,Math.max(1,n)).map(h=>h.rules), more);
+}
+
+const regular = (id,name,trade,stop=17,soft=false) => ({
+  id,name,trade,gate:1,stop,soft,habit:'Stands on '+(soft?'hard ':'')+stop+(soft?' and hits soft '+stop:'')+'.',
+});
+export const rivals = byId([
+  regular('eddie','Eddie Black','engineer'), regular('abby','Abby West','innkeeper',16),
+  regular('rock','Rock Hart','miner',18), regular('ginger','Ginger Rose','pianist',17,true),
+  regular('smoky','Smoky Pete','rail hand',16,true), regular('annie','Annie Lee','courier',18,true),
+]);
+const boss = (id,name,title,gate,text,rule={}) => ({
+  id,name,title,gate,text,habit:text,last:gate===8,stop:17,soft:false,...rule,
+});
+export const gatekeepers = byId([
+  boss('pearl','Pearl Grey','The look-out',1,'Start with 2 heat.',{startHeat:2}),
+  boss('warden','Silas Ward','The jailer',1,'Draws until at least 18, even on a soft 17.',{stop:18}),
+  boss('velvet','Velvet May','The card sharp',1,'Wins all ties except two naturals.',{ties:true}),
+  boss('blind','One-Eyed Clay','The deputy',2,'Every third deal costs 1 extra heat to swap.',{watch:3}),
+  boss('jackpot','Jasper Vale','The banker',3,'Asks for a 20% higher bet.',{premium:1.2}),
+  boss('rain','Rain Carter','The cattle thief',4,'Each swap costs 1 extra heat.',{tax:1}),
+  boss('frost','Maude Frost','The ice queen',5,'An honest hand only cools you on even deals.',{freeze:true}),
+  boss('bullet','Caleb Cross','The bounty hunter',6,'Takes away the extra boss deal. Hits soft 17.',{short:true,soft:true}),
+  boss('ace','Ace Boone','The river king',8,'Wins ties except two naturals. Starts you at 1 heat.',{ties:true,startHeat:1}),
+  boss('judge','Judge Thorne','The last lawman',8,'Hits soft 17 and charges 1 extra heat on even deals.',{soft:true,watch:2}),
+  boss('captain','Captain Bell','The last crossing',8,'No extra boss deal. Starts you at 2 heat.',{short:true,startHeat:2}),
+]);
+export const keeperLogic = Object.fromEntries(Object.values(gatekeepers).map(d=>[d.id,d.premium?{mods:{bet:b=>b*d.premium}}:{}]));
+
+const move = (id,name,text,chips,mult,up) => ({id,name,text,chips,mult,up});
+export const combos = byId([
+  move('payday','Payday','Win a deal',20,2,[8,1]),
+  move('natural','Natural','Win on a dealt ace and ten-value card without a swap',45,3,[20,2]),
+  move('perfect','Twenty-One','Win with 21 after a hit or swap',22,2,[12,1]),
+  move('honest','Straight Arrow','Win without swapping',12,1,[8,1]),
+  move('crook','Crooked Hand','Win after swapping',10,1,[8,1]),
+  move('rescue','Narrow Escape','Swap out of a bust and win',18,2,[12,1]),
+  move('longshot','Long Shot','Win with four or more cards',24,2,[12,1]),
+  move('flush','Same Suit','Win with all your cards in one suit',14,1,[10,1]),
+  move('drawdown','Showdown','Win by exactly one point without a dealer bust',15,2,[12,1]),
+  move('streak','Hot Streak','Win three or more deals in a row',16,2,[12,1]),
+]);
+export const gods = byId(Object.values(combos).map(c=>({id:'wanted_'+c.id,name:c.name,combo:c.id,text:'Raise {' + c.name + '} one level.'})));
+
+const rename = (list,names,texts={}) => byId(list.map((d,i)=>({
+  ...d,name:names[i]||d.name,text:texts[d.id]||d.text,
+})));
+export const materials = rename(shared.MATERIALS,['Turquoise','Copper','Glass','Lead','Gold Dust','Rail Iron','Opal','Silver'],{
+  basalt:'Worth {zero} toward 21, with {+60 chips} when it scores. Has no suit.',
+  iron:'{x1.2 mult} while held in your sleeve on a win.',
+  malachite:'Counts as {every suit}.',
+  natron:'Lose {1 heat} when this card scores.',
+});
+export const cartouches = rename(shared.CARTOUCHES,['Red Brand','Gold Brand','Blue Brand','Violet Brand'],{
+  gold:'{2 gold} if in your hand or sleeve when you win the table.',
+  blue:'A {Wanted Poster} for your most played move if in your hand or sleeve when you win the table.',
+  violet:'A {spell} when it scores, once per table if you have room.',
+});
+export const finishes = rename(shared.FINISHES,['Gilded','Painted','Jeweled','Ghost'],{ka:'Takes up {no joker space}.'});
+export const spells = byId(shared.SPELLS.map(d=>{
+  if(d.makes) return {...d,name:materials[d.makes].name+' Charm',text:d.text.split(' into ')[0]+' into '+materials[d.makes].name};
+  const name = {
+    s_rising:'Stairway',s_sinking:'Trapdoor',s_becoming:'Carbon Copy',s_forgetting:'Burn Notice',
+    s_south:'Hearts',s_east:'Diamonds',s_north:'Spades',s_west:'Clubs',s_names:'Wanted List',
+    s_voices:'Double Whiskey',s_purse:'Gold Strike',s_market:'Appraisal',s_company:'Round Up',s_again:'Encore',s_shine:'Polish',
+  }[d.id];
+  return {...d,name,text:d.text.replace(/god card(s?)/ig,'Wanted Poster$1')};
+}));
+export const curses = rename(shared.CURSES, ['Ghost Rider','The Diamond Mine','Twins','One Face','One Suit','Buried Treasure','The Last Train','Dead Man’s Deal','Hired Gun','Triplets','Hot Iron','Royal Flush'],{
+  c_thin:'One joker takes {no space}. Lose {one deal} on every table, down to a minimum of three.',
+  c_ennead:'Raise {every move} by one level. Lose all your gold.',
+  c_ink:'Stamp up to {2 cards} with a random brand. Lose 5 gold.',
+});
+export const amulets = rename(shared.AMULETS, ['Handcart','Stagecoach','Copper Token','Silver Token','Spinning Coin','Roulette Wheel','Holster','Twin Holsters','Consignment','Showcase','Bankbook','Bank Vault','Buffing Rag','Silver Polish','Bounty Notice','Reward Doubled'],{
+  case1:'{1 more} space for Wanted Posters, spells and curses.',
+  eye1:'Wanted Poster saddlebags include your {most used move}.',
+  eye2:'Each Wanted Poster raises its move {two levels}.',
+});
+export const omens = rename(shared.OMENS,['New Arrival','High Roller','Most Wanted','Medicine Show','Passing Stranger','Payday Loan','Gold Rush','Schoolhouse','New Coat','Change of Guard','Wheel of Fortune','Boot Hill'],{
+  o_gods:'Open a {Wanted Poster saddlebag} now.',o_scribe:'Open a {spell saddlebag} now.',
+  o_stranger:'Open a {joker saddlebag} now.',o_school:'Raise a random move by {3 levels}.',o_grave:'Open a {curse saddlebag} now.',
+});
+export const jars = byId(shared.bundles('lie').map(d=>{
+  const label = ({god:'Wanted Posters',mark:'Marks'})[d.holds] || d.label;
+  let text = d.text;
+  if(d.holds==='spell') text='Choose {' + d.picks + ' of ' + d.size + '}. Cast each spell immediately.';
+  return {...d,label,text,name:(d.large?'Large ':'')+'Saddlebag · '+label};
+}));

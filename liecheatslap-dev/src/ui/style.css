@@ -400,3 +400,16 @@ button.combo.down,.bosshelp.down{background:#f6e8b2}
   .setup .body>h3{grid-row:1}.setup .hearts{grid-row:2}.setup .htext{grid-row:3;font-size:14px;min-height:46px}.setup .opts{grid-row:4}
   .setup .hearts .hj{padding:3px 1px}.setup .hj canvas{max-width:clamp(22px,4.25vw,38px);max-height:clamp(25px,4.8vw,43px)}
 }
+/* Preserve all three touch targets even on narrow phones. */
+.titlebox .modes{gap:clamp(7px,2.6vw,12px);justify-content:center}
+.titlebox .mode{flex:0 0 auto}
+.titlebox .mode canvas{display:block}
+.titlebox .mode small{white-space:nowrap;font-size:clamp(9px,2.64vw,13px);bottom:6px;left:3px;right:3px;text-align:center}
+.titlebox .mode b{left:0;right:0;text-align:center;bottom:19px}
+.titlebox .mode::before{position:absolute;content:'';inset:45% 0 0;background:linear-gradient(transparent,#180f0bcc)}
+.screen[data-game=cheat]{--a:#8e3d22;--ac:#ffca74}
+.good .gift.rent{white-space:nowrap;background:#733529;color:#fff0be}
+@media(max-width:360px){.titlebox .mode small{letter-spacing:-.04em;font-size:8.5px}.titlebox .mode b{font-size:21px}.gmodes small{font-size:10px}}
+
+.titlebox.tight .mode small{font-size:clamp(8px,2.6vw,12px)}
+@media(max-width:365px){.titlebox.tight .logo{font-size:min(23vw,12vh)}.titlebox.tight .mode small{font-size:8.3px;letter-spacing:-.04em}}

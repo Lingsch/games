@@ -56,8 +56,27 @@ export const LIE_MARKS = {
   bomb: mark('Bomb', '💣', '{x1.65 mult} with a {1 in 5} chance to shatter', fragile),
 };
 
-export const MARKS = { ...SLAP_MARKS, ...LIE_MARKS };
-export const markSet = game => game === 'lie' ? LIE_MARKS : SLAP_MARKS;
+// Frontier marks score on the player's winning cards, never on a hidden deal.
+export const CHEAT_MARKS = {
+  trail:mark('Trail Dust','✦','{+18 chips} when scored',()=>({chips:18})),
+  badge:mark('Deputy','★','{+2 mult} when scored',()=>({mult:2})),
+  stake:mark('Silver Dollar','$','{1 gold} the first time it scores each table',purse),
+  rodeo:mark('Rodeo','↻','Score this card {one extra time}',repeat),
+  wheel:mark('Wagon Wheel','✺','{+5 mult} on a win with at least four cards', x=>x.cards.length>=4&&{mult:5}),
+  fence:mark('Fence Post','Ⅱ','{+35 chips} when you win with two cards',x=>x.cards.length===2&&{chips:35}),
+  cactus:mark('Prickly Pear','✚','{×1.35 mult} after a sleeve swap',x=>x.t.s.swapped&&{xmult:1.35}),
+  deputy:mark('Clean Cuffs','✓','{+3 mult} without a swap',x=>!x.t.s.swapped&&{mult:3}),
+  shade:mark('Sundown','☾','{+35 chips} at 3 heat or more',x=>x.heat>=3&&{chips:35}),
+  spur:mark('Spur','↑','{+4 mult} if the count was positive at Stand',x=>x.count>0&&{mult:4}),
+  mine:mark('Mine Shaft','↓','{+32 chips} if the count was negative at Stand',x=>x.count<0&&{chips:32}),
+  bustsave:mark('Last Chance','!','{×1.6 mult} on a bust saved by the sleeve',x=>x.t.s.rescue&&{xmult:1.6}),
+  trailboss:mark('Trail Boss','♠','{+40 chips} against a gatekeeper',x=>x.t.s.gatekeeper&&{chips:40}),
+  glassjaw:mark('Glass Jaw','◇','{×1.65 mult}. A 1 in 5 chance to break when scored',fragile),
+  twentyone:mark('Lucky 21','21','{×1.4 mult} on any winning 21',x=>x.value===21&&{xmult:1.4}),
+  streaker:mark('Hot Streak','♨','{+1 mult} per win in a row, capped at 5',x=>({mult:Math.min(5,x.t.s.streak)})),
+};
+export const MARKS = { ...SLAP_MARKS, ...LIE_MARKS, ...CHEAT_MARKS };
+export const markSet = game => game==='cheat' ? CHEAT_MARKS : game === 'lie' ? LIE_MARKS : SLAP_MARKS;
 export function markPool(run) {
   const { game, deck } = run.s;
   const rules = run.game.decks[deck].rule || [];

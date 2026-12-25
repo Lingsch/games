@@ -45,7 +45,7 @@ export class Run {
     const heart = Math.max(1, Math.min(8, o.heart || 1));
     const mode = o.mode || 'run';
     // Lie and Classic always split one deck. An explicit Slap opt-out applies only to this run.
-    const shared = game.id === 'lie' || mode === 'classic' || (o.shared ?? o.rules?.shared ?? true);
+    const shared = game.id !== 'slap' || mode === 'classic' || (o.shared ?? o.rules?.shared ?? true);
     const run = new Run({
       v: 1, game: game.id, mode, seed: String(o.seed), rng: Rng.from(o.seed, 'run').s, deck, heart,
       gate: 1, round: 0, gates: o.gates || 8, endless: false, phase: 'offer',
@@ -408,7 +408,13 @@ export class Run {
   sellPrice(j) { const p = this.fullPrice(j); if (j.tablesLeft) return 0;
     const value = this.val('sellFull',false) ? p : Math.max(1,Math.floor(p/2));
     return j.purchaseTable === this.s.stats.tables ? Math.min(value,j.cost) : value; }
-  worth(kind, i) { const x = (kind === 'joker' ? this.s.jokers : this.s.items)[i]; return !x ? 0 : kind === 'joker' ? this.sellPrice(x) : this.val('sellFull', false) ? 3 : 1; }
+  worth(kind, i) {
+    const x = (kind === 'joker' ? this.s.jokers : this.s.items)[i];
+    if (!x) return 0;
+    if (kind === 'joker') return this.sellPrice(x);
+    const value = this.val('sellFull',false) ? 3 : 1;
+    return x.purchaseTable===this.s.stats.tables ? Math.min(value,x.cost) : value;
+  }
   rerollPrice() { return this.s.shop.free ? 0 : Math.max(0, this.val('reroll', 5) + this.s.shop.rerolls); }
 
   // Destruction is an item or joker effect. There is no repeatable market service.
@@ -599,7 +605,7 @@ export class Run {
       this.pushJoker(j);
     } else if (g.kind === 'god' || g.kind === 'spell' || g.kind === 'curse') {
       if (this.itemSpace() <= 0) return no('room');
-      s.items.push({ key: this.key('i'), id: g.id, kind: g.kind });
+      s.items.push({ key: this.key('i'), id: g.id, kind: g.kind, purchaseTable:s.stats.tables, cost:price });
     } else if (g.kind === 'card') this.addCard(g.card);
     else if (g.kind === 'combo') { s.known.push(g.id); this.did({ type: 'known', id: g.id }); }
     else if (g.kind === 'amulet') { s.amulets.push(g.id); s.amulet.sold = true; this.own('amulet', g.id); this.dirty(); }

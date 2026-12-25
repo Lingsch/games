@@ -1,6 +1,18 @@
 # Lie, Cheat and Slap handoff
 
-24 December 2026, version 1.6.0.
+24 December 2026, version 2.0.0.
+
+## Cheat · Crooked 21
+
+Choose Cheat at the title. Riverboat on Greenhorn uses a shared 52-card shoe and a nine-deal limit, usually ten for a gatekeeper. Dealing a natural and winning a 21 made from a swap score different moves. A sleeve swap is allowed once per deal, even after busting. Your outgoing card stays in your sleeve for the next deal. Hitting the inspection limit forfeits the deal before the swap and resets heat. Clean deals usually cool one heat. Tap the dealer, count, heat and result for their rules and breakdowns.
+
+Use seed ACE104 on the starting deck. Hit the opening 16. Select the eight, swap it with the five up your sleeve and stand on 21. The first win earns 637 points. The count includes the first sleeve card and all other revealed cards exactly once. The Pocket Ledger shows unseen rank totals, including the hidden dealer card. It never identifies that card.
+
+The market sells Saddlebags and Wanted Posters. Eight decks have eight independent difficulty badges each. Cheat has 45 jokers including five Legendaries, 16 frontier marks, 8 materials, 4 brands, 10 moves, 11 gatekeepers, 6 other dealers and 12 trials. The collection, guide, records and ongoing runs are separate for all three games. Classic is one honest blackjack hand with ties replayed. Trials and custom runs award no progress.
+
+Run the suite with npm test. The simulation in tools/cheatbot.mjs uses only public information. Browser checks use simulated mobile screens. Test physical iPhones separately.
+
+## 1.6.0 balance changes
 
 ## Finishing a table
 
@@ -55,12 +67,12 @@ X closes the current menu. At the gate or market it saves and leaves. Closing a 
 
 ## Where it stands
 
-Play both games at https://lingsch.github.io/games/liecheatslap/. The eight gates now have steeper bets and shorter windows to score. Each market has at least one joker and two sealed offers. When the row fills, select Swap to see your trade credit and confirm the net cost. The replacement takes the same position.
+Play all three games at https://lingsch.github.io/games/liecheatslap/. The eight gates now have steeper bets and shorter windows to score. Each market has at least one joker and two sealed offers. When the row fills, select Swap to see your trade credit and confirm the net cost. The replacement takes the same position.
 
 | | Slap | Lie |
 |---|---|---|
 | Card game underneath | Egyptian Ratscrew | Bullshit |
-| Jokers | 114 | 112 |
+| Jokers | 115 | 113 |
 | Playing card marks | 16 hieroglyphs | 16 emoji |
 | Decks | 36 | 34 |
 | Gatekeepers (bosses) | 17 | 17 |

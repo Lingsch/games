@@ -32,4 +32,18 @@ export const LIE_TRIALS = [
   T('saint', 'Honor System', 'You own {Scout’s Honor} and {Farm Stand}. Win it with the truth', { heart: 4, rules: { raceCards: 23 }, jokers: ['temple_oath', 'honest_merchant'] }),
   T('blind_faith', 'Blind as a Bat', 'Half your cards are {face down}, and three rivals race you to the bet', { deck: 'blindfold', heart: 2, rules: { race: true, raceCards: 27, rivals: 3, rivalsMin: 2 } }),
 ];
-export const TRIALS = { slap: SLAP_TRIALS, lie: LIE_TRIALS };
+export const CHEAT_TRIALS = [
+  T('rail','Railroad Math','Start with the Ledger. Win 8 gates with just 7 deals per regular table.',{jokers:['ledger'],rules:{deals:7}}),
+  T('twin','Two Shoes','Bootleg on Drifter. Two decks, 7 deals and a pair of Brass Spurs.',{deck:'bootleg',heart:2,jokers:['spurs'],rules:{deals:7}}),
+  T('honest','Sunday Service','An inspection at 3 heat. Every swap adds 3. Stay cool for Strongbox.',{rules:{cost:3,maxHeat:3},jokers:['safe']}),
+  T('hurry','Last Train','Five deals per regular table. Start with a Lasso and 8 gold.',{rules:{deals:5},gold:8,jokers:['lasso']}),
+  T('low','Small Change','Penny Ante on Scout. Start with Saddle Horn. No tens or faces.',{deck:'penny',heart:3,jokers:['saddle']}),
+  T('watch','Under Watch','Each swap costs 3 heat. Start with Silk Sleeves on Ranger.',{heart:4,jokers:['sleeves'],rules:{cost:3}}),
+  T('aces','Ace in the Hole','Eight extra aces. Seven deals. Start on Deputy with the Ledger.',{deck:'aces',heart:5,rules:{deals:7},jokers:['ledger']}),
+  T('black','Midnight Run','Black Derby on Sheriff with 3 gold and a Lasso.',{deck:'derby',heart:6,gold:3,jokers:['lasso']}),
+  T('red','Red River','Red Sunset on Marshal. Two gold and a Bay Colt.',{deck:'sunset',heart:7,gold:2,jokers:['colt']}),
+  T('dust','Six Feet Deep','Six Shooter on Sheriff with 6 deals. Saddle Horn pays for long hands.',{deck:'colt',heart:6,rules:{deals:6},jokers:['saddle']}),
+  T('big','High Noon','High Stakes on Marshal. A swap costs 3 heat. Look for a natural.',{deck:'high',heart:7,rules:{cost:3},jokers:['pocket']}),
+  T('last','The Last Outlaw','Outlaw. Six deals per regular table and just 1 gold. Bring your Ledger and Silk Sleeves.',{heart:8,gold:1,jokers:['ledger','sleeves'],rules:{deals:6}}),
+];
+export const TRIALS = { cheat:CHEAT_TRIALS, slap: SLAP_TRIALS, lie: LIE_TRIALS };

@@ -6,7 +6,12 @@ What the screen needs from `src/core/index.js`. No DOM, no timers, no Math.rando
 import { GAMES, SLAP, LIE, Run, Profile } from './src/core/index.js';
 ```
 
-## Two games, one shape
+## Three games, one shape
+
+Cheat is registered as CHEAT in GAMES.cheat. See src/core/cheat/game.js for the adapter and test/cheat-engine.test.js for examples. Cheat uses synchronous hit(), swap(handIndex), stand() and next(). Use view() for the public state. Its phase is play, result or over. A result waits for the next deal. The shared settlement path handles an over table. The in-progress table, count, sleeve and RNG are serializable.
+
+In a normal Slap or Lie run, a deck clear reports killMult on the end event and settlement. Score already includes this factor. The reason short means the player ended the table with too few points. Classic and trial rules are independent.
+
 
 `SLAP` and `LIE` are game definitions with the same shape, so menus, shop, collection and unlock screens can be written once. `GAMES = { slap: SLAP, lie: LIE }`.
 

@@ -1,6 +1,6 @@
 // The badge stays below the left index so it is visible even in a fanned hand.
 // Reuse the painted tomb symbols in Slap and the device's color emoji in Lie.
-import { MARKS, SLAP_MARKS } from '../core/marks.js';
+import { MARKS, SLAP_MARKS, CHEAT_MARKS } from '../core/marks.js';
 import { Brush, canvas, C } from './kit.js';
 import { P } from './props.js';
 
@@ -14,7 +14,12 @@ export function drawMark(ctx, id, x, y, size) {
   const a = new Brush(ctx, 3.5);
   a.o(0, 0, 47.5, C.gold, 1.3);
   a.o(0, 0, 40, glyph ? '#cceee8' : '#fff2cc', 1, glyph ? C.lapis : C.wine);
-  if (glyph) {
+  if (CHEAT_MARKS[id]) {
+    a.o(0,0,38,'#522a20',2,'#e0b35a');
+    a.o(0,0,33,'#8a3625',1.4,'#edcb7d');
+    ctx.font = '900 '+(id==='twentyone'? '39':'48')+'px Georgia, serif';
+    ctx.fillStyle='#ffebaa';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(mark.icon,0,3,56);
+  } else if (glyph) {
     a.lw = ['wedjat', 'waves'].includes(mark.icon) ? 1.4 : 2.5;
     const scale = { pyramid: .62, scroll: .69, scales: .66, moon: 1.02, star: .83, flame: .81, boat: .69 }[mark.icon] || .76;
     a.at(0, 0, scale, mark.icon === 'feather' ? 23 : 0, b => P[mark.icon](b, { rays: true }));

@@ -41,9 +41,9 @@ const CHANGES = [
   { mercy: 1, bets: 1, dawn: 18, patience: 16 },
   { mercy: 0, callClock: 4000, rivals: 2, trust: 1.1, bets: 1.2, dawn: 17, patience: 15 },
   { caughtDraw: 1, caughtGrow: 1, trust: 1, bets: 1.3 },
-  { race: true, rivals: 3, raceCards: 30, bets: 1.4 },
-  { turnClock: 10000, rivals: 4, trust: 0.95, raceCards: 24, bets: 1.5 },
-  { fade: 0, clockShrink: 0.08, rivals: 5, trust: 0.9, raceCards: 21 },
+  { race: true, rivals: 3, raceCards: 26, bets: 1.4 },
+  { turnClock: 10000, rivals: 4, trust: 0.95, raceCards: 22, bets: 1.5 },
+  { fade: 0, clockShrink: 0.08, rivals: 5, trust: 0.9, raceCards: 20 },
   { lies: 5, toll: 1, raceCards: 17 },
   { rivals: 6, rivalsMin: 3, fakeTells: 0.18, rivalOut: 'end', trust: 0.85, raceCards: 15 },
 ];
