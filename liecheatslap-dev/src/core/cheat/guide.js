@@ -44,6 +44,10 @@ const samples={
   longshot:[['4♦','3♣','6♠','7♥'],'Four cards make 20. Beat the dealer to score Long Shot.'],
   flush:[['9♠','J♠'],'The cards in your winning hand are both Spades.'],
   drawdown:[['K♦','9♥'],'Beat the dealer’s 18 with 19.'],
+  twinscore:[['9♥','9♣'],'Your opening nines stay put and beat 17. Swapping a later card still counts.'],
+  bustline:[['9♥','5♦'],'Stand on 14. A dealer total of 24 wins you Dust Cloud.'],
+  razor:[['8♣','Q♠'],'A swap takes you to 5 of 6 heat. Win before the dealer inspects you.'],
+  evening:[['K♥','9♦'],'Stand with 19 at count zero. The dealer turns up 18, so you score High Noon.'],
   streak:[['J♦','10♥'],'This 20 wins your third deal in a row.'],
 };
 export const CHEAT_MOVES=Object.values(combos).map(c=>({
@@ -52,6 +56,13 @@ export const CHEAT_MOVES=Object.values(combos).map(c=>({
 }));
 
 export const CHEAT_TIPS={
+  buck:'Swapping forces Buck to draw on 18. A good reason to save your sleeve for a close hand.',
+  lucy:'Deals four and eight cost extra heat. Raise your scoring moves before taking on the larger bet.',
+  ash:'Ash stands on 16, so a plain 17 can win. A tied 20 goes to Ash.',
+  ivy:'Check the inspection limit before swapping. On Sheriff or harder, start with two clean deals to make room.',
+  pete:'On an odd deal, consider a swap if you can reach 18 or higher. Save the even deal to cool off.',
+  dolly:'Dolly draws on 17. Save a swap for a deal that misses her inspection schedule.',
+
   pearl:'Stay clean on your opening deal if you can. That frees enough room for two swaps in a row on Greenhorn.',
   warden:'Silas must hit on 17. A weak upcard makes him more likely to bust.',
   velvet:'A natural still beats an ordinary 21. If you have 20, check whether your sleeve can give you an edge.',

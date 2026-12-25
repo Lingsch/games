@@ -26,20 +26,20 @@ Your own play, scored when it passes uncalled. Card chips are the real values of
 
 | id | name | when | base chips x mult |
 |---|---|---|---|
-| truth | Plain Truth | 1 true card | 5 x 1 |
+| truth | Plain Truth | 1 true card | 10 x 1 |
 | twin | Twin Truth | 2 true cards | 15 x 2 |
 | whole | Whole Truth | 3 or more true cards | 30 x 3, +20 and +2 for the 4th and each after |
-| half | Half-Truth | true and false cards together | 15 x 2, +5 and +1 per false card after the first |
-| white | White Lie | 1 false card | 10 x 2 |
-| bold | Bold Lie | 2 false cards | 20 x 3 |
-| whopper | Whopper | 3 or more cards, all false | 35 x 5, +15 and +3 for the 4th and each after |
+| half | Half-Truth | true and false cards together | 20 x 2, +15 and +1 per false card after the first |
+| white | White Lie | 1 false card | 10 x 1 |
+| bold | Bold Lie | 2 false cards | 20 x 2 |
+| whopper | Whopper | 3 or more cards, all false | 35 x 3, +15 and +1 for the 4th and each after |
 
 Calls. Card chips are every card in the pile.
 
 | id | name | when | base |
 |---|---|---|---|
-| catch | Catch | you call and it was a lie | 15 x 3 |
-| bait | Bait | you told the truth and got called | 25 x 4 |
+| catch | Catch | you call and it was a lie | 10 x 2 |
+| bait | Bait | you told the truth and got called | 20 x 3 |
 
 Extras. They land on top of another read, and like two combos at once in Slap the mults MULTIPLY and the chips add.
 
@@ -47,7 +47,9 @@ Extras. They land on top of another read, and like two combos at once in Slap th
 |---|---|---|---|
 | web | Web of Lies | your third lie in a row to pass, and each one after | 20 x 2 |
 | proof | Proof | a catch while you hold 3 or more of the claimed rank yourself | 20 x 2 |
-| lastword | Last Word | the play that empties your hand passes | 40 x 3 |
+| cuckoo | Cuckoo Eggs | pass two false cards of the same rank | 10 x 2 |
+| hayride | Hayride | score Bait on a pile of at least ten cards, counting your play | 15 x 2 |
+| lastword | Last Word | empty your hand with a play that passes or scores Bait | 40 x 3 |
 
 Heat: when your own play passes, add +1 mult for every 4 cards that were already on the pile. A big pile makes lying pay more and hurt more.
 
@@ -97,7 +99,7 @@ Each deck has eight ribbons. Win a regular run to unlock the next ribbon on that
 7. **Bull**. Five lies a round. After that, every lie gets called. Everyone draws a card each lap.
 8. **Stallion**. Up to six rivals. Tells can be faked. When a rival runs out of cards, you lose on the spot.
 
-## The 34 farm decks
+## The 36 farm decks
 
 | Deck | How it plays | Unlock |
 |---|---|---|
@@ -135,6 +137,8 @@ Each deck has eight ribbons. Win a regular run to unlock the next ribbon on that
 | Fogbound | Half your hand is hidden and the rank stays put until a call. | Win with 12 different farm decks |
 | Barn Dance | Alternate red and black. Play two or three cards when you can. | Win with 15 different farm decks |
 | Midnight Shift | No tells, no suspicion to see, no card counts. | Win a run on Bull or harder |
+| Switchback Trail | After your first play, changing the number of cards gives ×1.5 mult. Repeating it gives ×0.75 mult. | Win with Egg Basket and Stampede |
+| Windrows | Catches and Baits on piles of six or more cards give ×1.5 mult. A wrong call draws two extra cards if available. | Win with Scarecrow and High Pasture |
 
 ## Classic
 

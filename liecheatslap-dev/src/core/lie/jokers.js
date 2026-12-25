@@ -1,4 +1,5 @@
 import { isTrue } from './claims.js';
+import { rankPair } from './reads.js';
 // What every Lie joker does. Names and wording are in src/content/lie.js; this follows that wording.
 // See src/core/effects.js for how a joker is put together.
 import { rankOf, isCourt, SUITS } from '../cards.js';
@@ -34,6 +35,9 @@ export const JOKER_LOGIC = {
   bright_faience: perCard((c, s) => s.suit(c, 'D'), s => s.mult(3)),
   digging_stick: perCard((c, s) => s.suit(c, 'S'), s => s.mult(3)),
   lotus_pond: perCard((c, s) => s.suit(c, 'C'), s => s.mult(3)),
+
+  calf_yoke: pile(s => { if (s.how === 'play' && rankPair(s.played)) s.mult(16); }),
+  pitchfork: pile(s => { if ((s.how === 'catch' || s.how === 'bait') && s.size >= 6) s.chips(55); }),
 
   // --- reads
   plain_speaker: read('truth', s => s.mult(12)),

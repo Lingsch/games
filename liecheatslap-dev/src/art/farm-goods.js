@@ -35,6 +35,32 @@ function wheel(a) {
 }
 const coal='#353037';
 const art={
+  yoke(a) {
+    mirror(a,b=>{
+      b.p('M6 -22V7C6 31 29 31 29 7V-22',null,6);
+      b.p('M6 -22V7C6 31 29 31 29 7V-22',null,3.5,gold);
+      b.r(3,-23,6,9,steel,1,null,2).r(26,-23,6,9,steel,1,null,2);
+    });
+    a.p('M-34 -15H34V-3Q18 -10 8 0H-8Q-18 -10 -34 -3Z',C.woman,1.4);
+    a.l('-28,-11 9,-11 19,-9',1,cream).r(-5,-17,10,19,dark,1,null,2);
+    a.o(0,7,7.5,steel,1).o(0,7,4,cream,.8);
+    mirror(a,b=>b.o(27,-10,1.7,coal,.75));
+  },
+  fork(a) {
+    a.at(0,0,1,32,b=>{
+      b.r(-3,-8,6,45,C.woman,1.25,null,2).l('-1,2 -1,29',1,cream);
+      b.r(-4,-8,8,11,steel,1,null,1);
+      for (const x of [-13,0,13]) {
+        b.p('M0 -5Q'+x+' -7 '+x+' -17V-33',null,4);
+        b.p('M0 -5Q'+x+' -7 '+x+' -17V-33',null,2,steel);
+        b.at(x,-32,1,0,c=>c.p('M-1.8 0L0 -7L1.8 0Z',steel,.7));
+      }
+    });
+    a.at(14,-18,1,32,b=>{
+      b.r(-17,-4,34,12,gold,.85,null,2).l('-14,-1 13,-1',1,cream);
+      for(const x of [-10,10])b.at(x,0,1,0,d=>d.l('0,-4 0,8',1.3,dark));
+    });
+  },
   hay(a) {
     a.s('-32,-19! 18,-23! 33,-14! 33,18! -17,24! -32,15!',gold,1.25);
     a.p('M-32 -19L-17 -10L33 -14L18 -23Z',cream,.9);
@@ -389,6 +415,7 @@ Object.assign(art,{
 });
 
 const pictures = {
+  calf_yoke:'yoke', pitchfork:'fork',
   bean_counter:'book', stray_dog:'dog', limestone_block:'hay', heart_scarab:'hen', bright_faience:'diamond', digging_stick:'shovel', lotus_pond:'clover',
   plain_speaker:'wheat', twin_sisters:'eggs', whole_loaf:'pig', watered_beer:'crate', white_linen:'goose', bold_painter:'paint', guard_goose:'userhat',
   baited_hook:'worm', fish_story:'fish', the_weaver:'spider', sealed_ledger:'book', final_breath:'wagon',
@@ -463,6 +490,8 @@ const tractors = {
   bait:     ['#168576','#ffd66a','#efb2a0', 1],
   web:      ['#7c4480','#fff2bc','#77b9c3', 1],
   proof:    ['#3666a6','#f7b34c','#add998', 1],
+  cuckoo:   ['#227c81','#f2e5b2','#edc980', 1],
+  hayride:  ['#91303c','#f7ba41','#91ccea', 1],
   lastword: ['#f07d24','#ffe7ae','#25325c', 0],
 };
 function tire(a,hub) {
@@ -489,6 +518,18 @@ function implement(a,key,body) {
     a.l('-54,-8 -40,11',2.1);
     for(let x=-57;x<=-41;x+=5)a.at(x,0,1,0,b=>b.p('M0 2L-2 18Q-3 23 -6 20',null,1.25));
     a.r(-59,0,22,5,gold,.9);
+  } else if(key==='cuckoo') {
+    a.r(-61,-14,25,24,C.woman,1.2).p('M-64 -13L-49 -26L-33 -13Z',red);
+    a.o(-49,-5,5,coal,.8).l('-61,3 -37,3',1,dark);
+    for(const x of [-55,-48])a.at(x,4,.29,0,egg);
+    a.at(-49,15,.59,0,wheel);
+  } else if(key==='hayride') {
+    for(const [x,y] of [[-55,-2],[-42,-2],[-49,-12]])a.at(x,y,1,0,b=>{
+      b.r(-7,-5,14,10,gold,.75,null,2).l('-4,-2 4,-2',.8,cream);
+      for(const x of [-3,3])b.at(x,0,1,0,c=>c.l('0,-5 0,5',.7,dark));
+    });
+    a.r(-64,3,31,8,body,1,null,2).l('-62,6 -36,6',.9,cream);
+    for(const x of [-57,-40])a.at(x,15,.61,0,wheel);
   } else if(key==='proof') {
     a.r(-57,0,21,22,steel,1,null,3).r(-56,4,18,4,cream,0);
     a.e(-55,11,7,11,coal,1).e(-55,11,4,7,gold,.8);
@@ -537,7 +578,7 @@ function machine(a,key,body,hub,tool) {
 }
 function tractorCard(a,o,key){
   const [body,hub,sky,tool]=tractors[key], night=key==='lastword', snow=key==='white';
-  const mirror=['web','twin','proof','bold','half'].includes(key);
+  const mirror=['web','twin','proof','bold','half','cuckoo'].includes(key);
   a.r(-50,-65,100,135,sky,0);
   a.at(0,0,1,0,b=>{
     b.o(24,-35,14,night||snow?cream:'#ffe47b',0);

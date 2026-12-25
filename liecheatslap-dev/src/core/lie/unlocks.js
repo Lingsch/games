@@ -1,6 +1,8 @@
 // Lie jokers that start locked, and what opens them. need is explained in src/core/profile.js.
 export const JOKER_GOALS = {
   // uncommon
+  calf_yoke:        { goal: 'Pass 5 pairs as Cuckoo Eggs', need: { combo: 'cuckoo', n: 5 } },
+  pitchfork:        { goal: 'Score 3 Hayrides', need: { combo: 'hayride', n: 3 } },
   fish_story:       { goal: 'Get away with 5 Whoppers', need: { combo: 'whopper', n: 5 } },
   the_weaver:       { goal: 'Get away with 3 lies in a row', need: { combo: 'web', n: 1 } },
   sealed_ledger:    { goal: 'Make 10 Proofs', need: { combo: 'proof', n: 10 } },

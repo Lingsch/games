@@ -10,6 +10,9 @@ const step = by => ({
 });
 
 export const SPELL_LOGIC = {
+  s_ace: { can: (run,[c]) => c.rank>=2 && c.rank<=10 && c.up!=='basalt', run: (run,[c])=>run.changeCard(c,{rank:1}) },
+  s_split: { can: (run,[c])=>c.rank>=2 && c.rank<=9 && c.up!=='basalt', run: (run,[c])=>run.addCard(c) },
+  s_chill: { can: run=>!run.s.ice, run: run=>{run.s.ice=true;} },
   s_lapis: turn('lapis'), s_carnelian: turn('carnelian'), s_malachite: turn('malachite'), s_alabaster: turn('alabaster'),
   s_basalt: turn('basalt'), s_gold: turn('gold'), s_iron: turn('iron'), s_natron: turn('natron'),
   s_rising: step(1), s_sinking: step(-1),

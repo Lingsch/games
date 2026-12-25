@@ -3,7 +3,7 @@ import * as TEXT from '../../content/lie.js';
 import * as SHARED from '../../content/shared.js';
 import * as FARM from '../../content/farm.js';
 import { byId, nameOf, textOf } from '../words.js';
-import { worth, isCourt } from '../cards.js';
+import { worth, isCourt, rankOf } from '../cards.js';
 import { READS } from './reads.js';
 import { EASY } from './claims.js';
 import { DECKS, deckCards } from './decks.js';
@@ -19,12 +19,18 @@ const possible = (run, id) => {
   const own = DECKS[run.s.deck], deck = { ...EASY[own.claim], ...own }, max = (deck.max || 4) + (run.s.jokers.some(j => j.id === 'extra_finger') ? 2 : 0), min = deck.min || 1;
   if (id === 'truth' || id === 'white') return min < 2;
   if (id === 'twin' || id === 'half' || id === 'bold') return max >= 2;
+  if (id === 'cuckoo') {
+    if (max < 2) return false;
+    const ranks = run.s.cards.map(rankOf).filter(n => n > 0);
+    return ranks.length > new Set(ranks).size;
+  }
   if (id === 'whopper') return max >= 3;
   if (id === 'proof') { const n = {}; for (const c of run.s.cards) n[c.rank] = (n[c.rank] || 0) + 1; return !!EASY[own.claim] || Object.values(n).some(k => k >= 3); }
   if (id === 'whole') return max >= 3 && (run.s.deck !== 'pairs' || run.s.cards.length > 30);
   return true;
 };
 const NEEDS = {
+  calf_yoke: { read: 'cuckoo' },
   heart_scarab: { suit: 'H' }, bright_faience: { suit: 'D' }, digging_stick: { suit: 'S' }, lotus_pond: { suit: 'C' },
   plain_speaker: { read: 'truth' }, twin_sisters: { read: 'twin' }, whole_loaf: { read: 'whole' }, watered_beer: { read: 'half' }, white_linen: { read: 'white' }, bold_painter: { read: 'bold' }, fish_story: { read: 'whopper' },
   name_dropper: { court: true }, choir_of_frogs: { court: true }, bald_faced: { court: true }, small_talk: { low: true }, pair_of_oxen: { read: 'twin' }, one_voice: { read: 'twin' }, loose_count: { read: 'twin' }, sealed_ledger: { read: 'proof' },

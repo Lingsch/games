@@ -49,6 +49,7 @@ function shared(g) {
       keys: [...(slap ? [['Flip your card', 'D'], ['Slap', 'Space'], ['Fake', 'B']] : [['Play selected cards', 'Enter'], ['Call', 'Space'], ['Let it go', 'L']]), ['Use a joker', '1 to 9'], ['Pause or close a menu', 'Esc']] },
     { id: 'progress', section: 'run', title: 'Mastering a deck', terms: 'hearts ribbons difficulty record decks levels wins unlock ladder complete',
       paragraphs: [`Each deck has eight ${west ? 'badges' : slap ? 'hearts' : 'ribbons'}. Start with {${west ? 'Greenhorn' : slap ? 'Feather' : 'Chick'}} and win a full run to open {${west ? 'Drifter' : slap ? 'Reed' : 'Duck'}} for that deck. Win each difficulty in order to master it.`,
+        'Some rewards also require a total number of tables won in this game. Both goals count from the start. If you meet one first, it stays earned. Skips add no wins.',
         'A check means you already won. Replay any open difficulty or try the next one. Wins on one deck never skip a level on another.',
         'See every deck in {Collection} under {Record}. Tap a deck to play or tap its lock to see how to earn it. Only normal runs count. Classic, Trials, Custom and runs helped by the test panel earn no checks.'] },
     { id: 'gates', section: 'run', title: 'Gates, bets and omens', terms: 'round heart difficulty level ante run boss table rewards dawn unlock save leave gold skip',

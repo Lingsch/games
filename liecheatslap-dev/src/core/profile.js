@@ -1,4 +1,4 @@
-// What outlives a run: unlocks, marks, records, the collection. One profile holds two independent games.
+// What outlives a run: unlocks, marks, records, the collection. One profile holds three independent games.
 //
 // A goal's need is one of:
 //   { stat: 'knockouts', n: 50 }          added up over every run
@@ -46,6 +46,65 @@ const FARM_GOALS = {
     flames: [{ combo: 'whopper', n: 40 }, 'Play 40 Whoppers'],
   },
 };
+
+// Award a milestone as soon as both parts have been earned. There is no reward
+// queue, and no work done on the original goal is discarded. Counts are won
+// tables, not attempts or skips. Difficulty badges never require a table count.
+const milestones = {
+  cheat: {
+    decks:{penny:55, aces:70, colt:86},
+    jokers:{feather:34, pan:52, press:66, tonic:81, shortcut:97, auction:106, fuse:117, stage:124},
+  },
+  lie: {
+    decks:{scarecrow:14,fox:31,stampede:43,low:58,high:69,nofaces:81,faces:95,wild:108,
+      glass:126,oracle:137,thief:148,updown:163,stuck:178,free:189,suits:203,singles:214,loud:226,
+      skips:237,blindfold:253,confession:275},
+    jokers:{the_weaver:27,fish_story:39,scapegoat:50,bribe_purse:62,clean_record:73,mirror_behind_them:84,
+      one_voice:97,final_breath:109,bald_faced:120,doorstop:131,infamous:142,calf_yoke:156,
+      pitchfork:165,overloaded_donkey:176,gold_tooth:187,balanced_heart:198,temple_dues:210,
+      sealed_ledger:222,maat:234,set:246,anubis:258,apep:270},
+    boards:{ochre:37,lapis:87,papyrus:125,river:167,carnelian:229},
+    backs:{reeds:8,waves:51,feathers:74,night:101,pyramids:115,sun:135,moon:155,cobra:177,
+      jackal:197,cat:208,bees:233,ibis:260,flames:286},
+  },
+  slap: {
+    decks:{pairs:14,blackout:31,opposites:43,faces:58,ascending:69,double:81,red:95,black:108,
+      high:126,low:137,oracle:148,wild:163,thief:178,suits:189,glass:203,magic:214,patience:226},
+    jokers:{stone_stair:27,patient_fisherman:39,royal_granary:50,war_chariot:62,gold_weigher:73,
+      mirror_lake:84,water_clock:97,scarab_swarm:109,reed_boat:120,face_thief:131,shedding_snake:142,
+      fed_crocodile:156,last_throw:165,crowded_table:176,empty_chairs:187,osiris:210,thoth:222,nut:234,isis:246},
+    boards:{ochre:37,malachite:87,papyrus:125,river:167,carnelian:229},
+    backs:{reeds:8,waves:51,feathers:74,night:101,pyramids:115,sun:135,moon:155,cobra:177,
+      jackal:197,cat:208,bees:233,ibis:260,flames:286},
+  },
+};
+// Riverboat unlocks come from blackjack milestones. The remaining looks have
+// the same difficulty or deck mastery goals as the other two games.
+const WEST_GOALS = {
+  boards: {
+    ochre:[{stat:'keepers',n:12},'Beat 12 gatekeepers'],
+    lapis:[{wins:1},'Win a run of Cheat'],
+    malachite:[{stat:'swaps',n:210},'Make 210 sleeve swaps'],
+    papyrus:[{found:50},'Collect 50 different jokers'],
+    river:[{combo:'drawdown',n:45},'Win 45 Showdowns'],
+    carnelian:[{combo:'rescue',n:70},'Win 70 Narrow Escapes'],
+  },
+  backs:{
+    reeds:[{stat:'rounds',n:8},'Win 8 tables'],
+    waves:[{stat:'rounds',n:48},'Win 48 tables'],
+    feathers:[{stat:'rounds',n:96},'Win 96 tables'],
+    night:[{stat:'rounds',n:180},'Win 180 tables'],
+    pyramids:[{stat:'naturals',n:40},'Win with 40 naturals'],
+    sun:[{combo:'perfect',n:120},'Score Twenty-One 120 times'],
+    moon:[{combo:'streak',n:100},'Score Hot Streak 100 times'],
+    cobra:[{wins:5},'Win 5 runs of Cheat'],
+    jackal:[{stat:'keepers',n:42},'Beat 42 gatekeepers'],
+    cat:[{stat:'keepers',n:85},'Beat 85 gatekeepers'],
+    bees:[{stat:'godsUsed',n:55},'Use 55 Wanted Posters'],
+    ibis:[{found:80},'Collect 80 different jokers'],
+    flames:[{combo:'crook',n:500},'Win 500 Crooked Hands'],
+  }
+};
 const looks = () => ({ boards: {}, backs: {}, board: 'limestone', back: 'lotus' });
 function credit(g, deck, heart) {
   if (!Number.isInteger(heart) || heart < 1 || heart > 8) return;
@@ -86,8 +145,7 @@ export class Profile {
 
   need(game, kind, id) {
     if (kind === 'boards' || kind === 'backs') {
-      if (game==='cheat' && kind==='boards' && id==='malachite') return {stat:'swaps', n:30};
-      if (game==='cheat' && kind==='backs' && id==='ibis') return {found:30};
+      if (game==='cheat' && WEST_GOALS[kind][id]) return WEST_GOALS[kind][id][0];
       if (game === 'lie' && FARM_GOALS[kind][id]) return FARM_GOALS[kind][id][0];
       return LOOK_GOALS[kind][id] || null;
     }
@@ -96,8 +154,7 @@ export class Profile {
   }
   words(game, kind, id) {
     if (game==='cheat' && LOOK_GOALS[kind]) {
-      if (id==='malachite') return 'Make 30 sleeve swaps';
-      if (id==='ibis') return 'Collect 30 different jokers';
+      if (WEST_GOALS[kind][id]) return WEST_GOALS[kind][id][1];
       const n = LOOK_GOALS[kind][id]?.winHeart;
       if (n) return 'Win on ' + GAME_LIST.cheat.hearts[n-1].name + (n===8 ? '' : ' or harder');
     }
@@ -134,7 +191,16 @@ export class Profile {
     const need = this.need(game, kind, id);
     if (!need) return null;
     const p = this.progress(need, [game]);
-    return { text: this.words(game, kind, id), have: Math.min(p.have, p.need), need: p.need, done: this.open(game, kind, id) || p.have >= p.need };
+    const floor=milestones[game]?.[kind]?.[id]||0, tables=this.s[game].stats.rounds||0;
+    const open=this.open(game,kind,id);
+    const text=this.words(game,kind,id);
+    if (open) return {text,have:p.need,need:p.need,done:true};
+    if (floor>tables) {
+      const earned=p.have>=p.need;
+      const detail=earned?'Goal met.':text+(p.need>1?' ('+p.have+'/'+p.need+')':'')+'.';
+      return {text:detail+' Win '+floor+' tables in total.',have:tables,need:floor,done:false};
+    }
+    return {text, have:Math.min(p.have,p.need),need:p.need,done:p.have>=p.need};
   }
 
   open(game, kind, id) {
@@ -192,7 +258,7 @@ export class Profile {
       for (const id of ids) {
         if (this.open(game, kind, id)) continue;
         const goal = this.goal(game, kind, id);
-        if (goal.have < goal.need) continue;
+        if (!goal.done) continue;
         if (both) this.s[game].looks[kind][id] = true; else this.s[game].open[kind][id] = true;
         const name = both ? (kind === 'boards' ? BOARDS : BACKS).find(x => x.id === id).name : GAME_LIST[game][kind][id].name;
         out.push({ game, kind, id, name });

@@ -1,5 +1,9 @@
 // Everything that scores in Lie. chips x mult at level 1, up: what a level adds, more: what each card past `size` adds.
 // An extra lands on top of another read: chips add, mults multiply.
+import { rankOf } from '../cards.js';
+
+export const rankPair = cards => cards.length === 2 && rankOf(cards[0]) > 0 && rankOf(cards[0]) === rankOf(cards[1]);
+
 export const READS = {
   truth:    { name: 'Plain Truth',  text: 'One true card, and nobody called',                    chips: 10, mult: 1, up: [10, 1], size: 1 },
   twin:     { name: 'Twin Truth',   text: 'Two true cards together',                             chips: 15, mult: 2, up: [15, 1], size: 2 },
@@ -12,6 +16,8 @@ export const READS = {
   bait:     { name: 'Bait',         text: 'You told the truth and got called. The whole pile scores', chips: 20, mult: 3, up: [20, 2], size: 1 },
   web:      { name: 'Web of Lies',  text: 'Your third lie in a row to pass, and every one after', chips: 20, mult: 2, up: [15, 1], size: 1, extra: true },
   proof:    { name: 'Proof',        text: 'A Catch while you hold three or more of what they claimed', chips: 20, mult: 2, up: [15, 1], size: 1, extra: true },
+  cuckoo:   { name: 'Cuckoo Eggs', text: 'Pass exactly two false cards of the same rank', chips: 10, mult: 2, up: [10, 1], size: 1, extra: true },
+  hayride:  { name: 'Hayride', text: 'A Bait on a pile of at least 10 cards, including your play', chips: 15, mult: 2, up: [10, 1], size: 1, extra: true },
   lastword: { name: 'Last Word',    text: 'The play that empties your hand and wins the round. Pays 1 gold for every level',                     chips: 40, mult: 3, up: [30, 2], size: 1, extra: true },
 };
 for (const id in READS) READS[id].id = id;

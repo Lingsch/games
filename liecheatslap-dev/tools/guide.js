@@ -34,7 +34,7 @@ for (const [mode, name, spell] of [['Slap', 'Sky Iron', 'Spell of Sky Iron'], ['
   await tap('.gback');
   if(mode==='Lie') {
     await tap('[data-topic=tractors]');
-    expect(await p.locator('.gtopic .kind').count()===12,'tractor card for each move');
+    expect(await p.locator('.gtopic .kind').count()===14,'tractor card for each move');
     expect(!/\bgods?\b/i.test(await p.locator('.gtopic').innerText()),'farm names');
     await tap('.gback');
   }
@@ -59,7 +59,7 @@ expect(await p.locator('.gexample .pic').count() === 8,'both piles');
 await shot('khepri'); await tap('.gback');
 expect(await p.locator('.guide input').inputValue() === 'pile turns over','search survived');
 await tap('.gmodes button:has-text("Lie")'); await tap('.gtabs button:has-text("Moves")');
-expect(await p.locator('.gentry').count() === 12,'12 moves');
+expect(await p.locator('.gentry').count() === 14,'14 moves');
 await tap('[data-topic=half]'); await shot('half'); await tap('.gback');
 await tap('.gtabs button:has-text("The run")'); await tap('[data-topic=market]'); await shot('goods');
 await tap('.gback'); await tap('[data-topic=marks]'); expect(await p.locator('.markrow').count()===16,'marks'); await checkX('.guide');

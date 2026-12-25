@@ -1,6 +1,19 @@
 # Lie, Cheat and Slap handoff
 
-24 December 2026, version 2.0.0.
+24 December 2026, version 2.1.0.
+
+## Rosters and progression
+
+Each game has 36 decks with eight independent difficulty wins each, 115 jokers including five Legendaries, 30 rivals or dealers, 17 gatekeepers, 16 card marks, 14 move upgrades, 26 spells, 20 amulets, 12 curses and 12 trials. Slap has four more named ways of scoring that share upgrade levels. Lie adds Switchback Trail and Windrows, Cuckoo Eggs and Hayride. Cheat adds 28 decks, 70 jokers, 24 regular dealers and six gatekeepers.
+
+Unlocks are earned in their own mode. Some achievements also require a total number of table wins. The two requirements accumulate together. Skips and repeated loads do not count. Earned decks, checks and looks still belong to the player. On a fresh Riverboat profile, the first card back needs eight table wins and Bootleg needs 18. Winning a run also earns a table and opens the next difficulty for that deck.
+
+## Measuring balance
+
+Run `node tools/sweep.mjs report 150 4` on a fresh output prefix. This uses the normal run engine with the full shop pool available, the DUST0 through DUST149 seeds, 4 workers and two fixed players per game. It records each result in report.jsonl with the mode, deck, difficulty, strategy, seed, win flag, gate, zero-based table and finish reason. The metadata goes in report.json. Use a different prefix after changing code or strategies. For an interrupted job, use the same prefix to resume. The runner keeps just the bot events. Set FULL_EVENTS=1 for the full animation event stream.
+
+Use the same bot, deck and difficulty to compare different builds. The stronger Slap bot acts in about 420 ms and the average one in 560 ms. The two Lie bots differ in timing, tells and estimates of suspicion. The two Cheat bots differ in when they stand and how they shop. The bots do not model a human player's memory, reaction variability or ability to build around every special rule. A zero in 150 runs is a signal to investigate and does not prove that a deck is impossible.
+
 
 ## Cheat · Crooked 21
 
@@ -8,7 +21,7 @@ Choose Cheat at the title. Riverboat on Greenhorn uses a shared 52-card shoe and
 
 Use seed ACE104 on the starting deck. Hit the opening 16. Select the eight, swap it with the five up your sleeve and stand on 21. The first win earns 637 points. The count includes the first sleeve card and all other revealed cards exactly once. The Pocket Ledger shows unseen rank totals, including the hidden dealer card. It never identifies that card.
 
-The market sells Saddlebags and Wanted Posters. Eight decks have eight independent difficulty badges each. Cheat has 45 jokers including five Legendaries, 16 frontier marks, 8 materials, 4 brands, 10 moves, 11 gatekeepers, 6 other dealers and 12 trials. The collection, guide, records and ongoing runs are separate for all three games. Classic is one honest blackjack hand with ties replayed. Trials and custom runs award no progress.
+The market sells Saddlebags and Wanted Posters. Its 36 decks have eight independent difficulty badges each. Cheat has 115 jokers including five Legendaries, 16 frontier marks, 8 materials, 4 brands, 14 moves, 17 gatekeepers, 30 other dealers and 12 trials. The collection, guide, records and ongoing runs are separate for all three games. Classic is one honest blackjack hand with ties replayed. Trials and custom runs award no progress.
 
 Run the suite with npm test. The simulation in tools/cheatbot.mjs uses only public information. Browser checks use simulated mobile screens. Test physical iPhones separately.
 
@@ -30,11 +43,11 @@ A burn during a landing now waits for the new challenge to resolve before decidi
 
 Ember Bowl and Burnt Offering are Rare. Their effects and prices are unchanged. Each game has five Legendary jokers. Look for Curse of the Open Mouth in a Curses scroll, or Wolf at the Door in a Curses box. If the cheapest joker takes no slot and the row is full, the replacement keeps that feature.
 
-Lie's 12 Tractor Cards raise its 12 moves. Slap uses God Cards. Internal IDs stay the same so cards, unlocks and saves carry over. In the guide, The run lists Tractor Cards and Legendary jokers.
+Lie's 14 Tractor Cards raise its 14 moves. Slap uses God Cards. Internal IDs stay the same so cards, unlocks and saves carry over. In the guide, The run lists Tractor Cards and Legendary jokers.
 
 ## Farm tables, deck records and the materials guide
 
-Lie takes place on a farm. The 34 decks have farm rules and unlocks. Egg Basket, Scarecrow, Fox in the Coop and Stampede replace the four single-rank face decks. Old runs on the four retired decks cannot resume. The first table seats you with two rivals. Every deal, including Classic, Custom, Trials and boss tables, has at least two independent opposing hands. The Henhouse no longer continues in a two-player rotation.
+Lie takes place on a farm. The 36 decks have farm rules and unlocks. Egg Basket, Scarecrow, Fox in the Coop and Stampede replace the four single-rank face decks. Old runs on the four retired decks cannot resume. The first table seats you with two rivals. Every deal, including Classic, Custom, Trials and boss tables, has at least two independent opposing hands. The Henhouse no longer continues in a two-player rotation.
 
 Collection → Record tracks each of eight difficulties on each deck. Tap a deck to play the next unbeaten difficulty. A win on one deck never unlocks a difficulty on another. There are 288 Slap hearts and 272 Lie ribbons. Old profiles keep wins documented by a deck's highest difficulty and recent history. Unrecorded wins are left blank.
 
