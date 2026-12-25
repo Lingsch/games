@@ -1,3 +1,4 @@
+import { marketOutlook } from './outlook.js';
 import { recapButton, tableResult } from './recap.js';
 import { tableName } from './recap-data.js';
 import { farmVictory } from '../art/farm.js';
@@ -152,7 +153,7 @@ export class Market extends Screen {
       won.length ? [line('Thief', sh.won.some(g => g.free) ? 'Keep one free' : 'Recovered goods'), ...won.map(offer)] : null);
     const services = h('section', line('Services', 'Choose after paying'), sh.jars.map(offer),
       sh.amulet ? [line('Gate amulet'), offer(sh.amulet)] : null);
-    this.body = h('div.body', h('div.store', storefront(G, s, wide), h('div.ledger', stock, services)), this.shelf.el);
+    this.body = h('div.body', h('div.store', storefront(G, s, wide), marketOutlook(run), h('div.ledger', stock, services)), this.shelf.el);
     this.el.replaceChildren(
       head('Market · Gate ' + s.gate, () => app.pauseMenu(null), h('div.purse', icon('ring'), this.goldEl), () => app.title()), this.body,
       h('footer.duo', btn('Deck', () => showDeck(run), 'quiet'),

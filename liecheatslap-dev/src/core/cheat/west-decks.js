@@ -82,7 +82,7 @@ export const westDecks = [
     '6D 7C 8S', dress(c => c.rank>=6 && c.rank<=8, {seal:'red'}), 1.04, ['sevens','cactus']),
   west('post','Pony Express','Each King has a Blue Brand. Win a table holding one to earn a Wanted Poster if you have room.',
     'KD KH KC', dress(one(13), {seal:'blue'}), 1.02, ['prospect','opal']),
-  west('hardscrabble','Hard Country','Only aces through 8s. Wagon Wheel 4s and 5s pay 5 mult each in wins with four or more cards.',
+  west('hardscrabble','Hard Country','Aces to 8s. Three fewer deals in a run. Wagon Wheel 4s and 5s pay 5 mult each in wins with four or more cards.',
     'AH 4C 5S', dress(c => c.rank===4 || c.rank===5, {mark:'wheel'}, ranks(1,2,3,4,5,6,7,8)), 1, ['colt','even']),
   west('roulette','Glass River','Twice as many aces and 10s. Every one carries Glass Jaw for ×1.65 mult with a chance to break.',
     '10H AC 10H', dress(c => c.rank===1 || c.rank===10, {mark:'glassjaw'}, extra(1,10)), 1.19, ['glasspass','royals']),

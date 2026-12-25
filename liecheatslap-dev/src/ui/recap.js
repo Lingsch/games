@@ -1,3 +1,4 @@
+import { liveBudget } from './outlook.js';
 import { h, tap, rich } from './core.js';
 import { overlay, btn } from './sheets.js';
 import { exact, recentScores, tableName, tableMargin } from './recap-data.js';
@@ -32,11 +33,9 @@ export function scoreBook(run) {
     if (list.length > 1) list.forEach((r,i) => tabs.append(h('button', {tap:() => show(i)}, ['Latest','Previous','Earlier'][i])));
     if (list.length) show(0);
     else {
-      const v = run.table?.view();
       page.append(h('p', 'Multiply chips by mult to get points. Your next scoring play will appear here, step by step.'));
-      if (v?.bet) page.prepend(tableResult(v));
     }
-    return h('div.sheet', h('h2','Score breakdown'), tabs, page);
+    return h('div.sheet', h('h2','Score breakdown'), liveBudget(run), tabs, page);
   });
 }
 

@@ -16,19 +16,19 @@ export const decks = byId([
   deck('sunset', 'Red Sunset', 'Just the 26 red cards. Build around Hearts and Diamonds.', onlySuits(['H','D']), {winDeck:'bootleg'}, 'Win with Bootleg'),
   deck('penny', 'Penny Ante', 'Aces through nines only. A hand needs at least three cards to make 21.', onlyRanks([1,2,3,4,5,6,7,8,9]), {combo:'longshot',n:36}, 'Make 36 Long Shots'),
   deck('aces', 'Aces High', 'Eight extra aces. Aces can each count as 1 or 11.', plus(full, Array.from('HCDSHCDS',s=>[1,s])), {stat:'naturals',n:30}, 'Win with 30 naturals'),
-  deck('colt', 'Six Shooter', 'Aces through sixes only. Watch your count on this short deck.', onlyRanks([1,2,3,4,5,6]), {stat:'bustSaves',n:24}, 'Turn 24 busts into wins with your sleeve'),
+  deck('colt', 'Six Shooter', 'Aces through sixes only. Three fewer deals in a run.', onlyRanks([1,2,3,4,5,6]), {stat:'bustSaves',n:24}, 'Turn 24 busts into wins with your sleeve'),
   deck('high', 'High Stakes', 'Only eights, nines, tens, faces and aces. Every hit is a gamble.', onlyRanks([1,8,9,10,11,12,13]), {wins:3}, 'Win 3 runs of Cheat'),
   ...westDecks,
 ]);
 export const hearts = [
-  ['Greenhorn','9 deals per table. Swaps cost 2 heat. Get caught at 6. Bosses give one extra deal.', {deals:9,maxHeat:6,cost:2,bets:1}],
+  ['Greenhorn','Start with 9 deals before deck changes. Swaps cost 2 heat. Get caught at 6. Most bosses add a deal.', {deals:9,maxHeat:6,cost:2,bets:1}],
   ['Drifter','Bets rise by 8%.',{bets:1.08}],
   ['Scout','Inspections start at 5 heat.',{maxHeat:5}],
-  ['Ranger','One fewer deal per table.',{deals:8}],
-  ['Deputy','Bets reach 16% above Greenhorn.',{bets:1.16}],
+  ['Ranger','One fewer deal per table. Later bets adjust to the shorter table.',{deals:8}],
+  ['Deputy','Higher bets than Ranger at every gate.',{bets:1.16}],
   ['Sheriff','Inspections start at 4 heat.',{maxHeat:4}],
-  ['Marshal','Bets reach 25% above Greenhorn.',{bets:1.25}],
-  ['Outlaw','Just 7 deals per table and 8 against a boss.',{deals:7}],
+  ['Marshal','Higher bets than Sheriff at every gate.',{bets:1.25}],
+  ['Outlaw','One fewer deal again. Most bosses add one deal.',{deals:7}],
 ].map(([name,text,rules],i)=>({id:name.toLowerCase(),name,n:i+1,text,rules}));
 export function levelRules(n=1, more={}) {
   return Object.assign({shared:true,rivals:1}, ...hearts.slice(0,Math.max(1,n)).map(h=>h.rules), more);

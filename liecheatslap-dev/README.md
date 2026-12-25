@@ -1,8 +1,36 @@
 # Lie, Cheat and Slap handoff
 
-25 December 2026, version 2.5.0.
+25 December 2026, version 2.6.0.
 
-## Practice and table feedback
+## 2.6.0 difficulty and planning
+
+New regular runs use curve 26. Runs already in progress keep their previous targets and allowances, including later gates and a same-seed restart. Choose a new run to try the new settings. Classic games, custom tables and trials retain their rules. No adjustment uses the player's history, streak, current score or purchases. The scoring formulas, finish multipliers, shop economy and reaction windows stay the same.
+
+* Lie starts at 18 laps on Chick, then 16 at Gate 2, 15 at Gates 3 and 4, and 14 from Gate 5. Higher ribbons start at 17. The standard two-rival Gate 8 target before any gatekeeper modifiers rises from 108,000 to 151,200.
+* Slap on Feather with a shared Standard deck and one rival starts at 180 flips and ends at 115. The usual final bet goes from 165,000 to 227,700. Jacks has a shorter window in the late gates because its one-chance challenges resolve quickly. No Faces gets higher late bets. With a shared deck, Reed and Clay no longer grant extra flips for another rival. From Granite on, an extra rival allows five more flips.
+* Cheat on Riverboat keeps nine deals on Greenhorn, plus one against most bosses. The ordinary final target rises from 33,600 to 50,400. Shorter tables at higher badge levels temper the target increase. Six Shooter and Hard Country give three fewer deals in regular runs because low cards make hitting and recovering with the sleeve much safer. Deal extensions and explicit overrides still work.
+
+Tap the next bet beneath the market sign to see the next table, its scoring budget and the gatekeeper's rule. The game forecasts the next table using a copy of the run. The offer, cards, gold, progress and randomness stay untouched. The gate shows the allowance before sitting. Tapping the score during play shows the remaining gap and flips, laps or deals alongside the recent scoring plays.
+
+### Reproducing the checks
+
+Run `npm test`, `node tools/check-resume.mjs`, then `node tools/build.mjs --qa` followed by `node tools/check-practice.mjs` and `node tools/check-polish.mjs`. Checks cover 960 market-to-gatekeeper previews, saved runs and live budgets.
+
+Run `node tools/advanced.mjs 70 25 > old.jsonl` and `node tools/advanced.mjs 70 current > new.jsonl` to replay the same 70 seeds with the same bot on each of the seven initially available decks. Each attempt starts with fresh unlocks. The strategy saves gold, values scaling effects, uses trades and rerolls and considers the sleeve as insurance in Cheat.
+
+| Starter deck | Previous wins | New wins |
+| --- | ---: | ---: |
+| Lie, Farmstead | 62 | 42 |
+| Lie, Egg Basket | 67 | 46 |
+| Lie, Two by Two | 49 | 47 |
+| Cheat, Riverboat | 59 | 51 |
+| Slap, Standard | 65 | 43 |
+| Slap, Jacks | 65 | 42 |
+| Slap, No Faces | 67 | 52 |
+
+The full pool uses different starting conditions. Run `node tools/advanced.mjs 16 current all lie,cheat,slap 1 NEWSTART26/` for all 120 decks on the opening difficulty. Compare with `25` in place of `current`. The standard sweep uses `node tools/sweep.mjs tiers 3 5 lie,cheat,slap 0,1 GATE25` with an unused output prefix. This covers all eight levels and two simpler strategies. At Outlaw those bots went 0 for 240. The shopper using sleeve rescues won 89 of 480 on a separate sample across all 40 decks with `node tools/advanced.mjs 12 current all cheat 8 CHECK26/`. These are simulated outcomes. They do not predict individual players' win rates, and small deck samples cannot establish that a deck is unwinnable. Physical iPhone testing is still open.
+
+## 2.5.0 practice and table feedback
 
 Choose a game and tap Play, then Practice on the deck screen. Practice also opens from Pause. The examples use their own cards and never touch the run, its random stream or unlocks. Slap covers a double and a queen challenge. Lie shows how to bluff and how to prove a rival is lying. Cheat walks through a bust, a sleeve swap and a stand. Each example has a replay button.
 

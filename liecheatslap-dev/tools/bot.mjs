@@ -77,8 +77,8 @@ export function playSlap(t, { person = PEOPLE.average, seed = 1, watch = null, l
 export const trialRun = t => ({ mode: 'trial', deck: t.deck, heart: t.heart, rules: t.rules, gates: t.gates, gold: t.gold, start: run => { for (const joker of t.jokers) run.cheat({ joker }); } });
 
 // Plays a whole run, shopping the way a sensible person might. wild: also tries every kind of thing at random.
-export function playRun({ game = 'slap', deck = 'standard', heart = 1, seed = 'BOT', profile = null, person = game === 'lie' ? LIARS.good : PEOPLE.average, wild = false, gates = 8, onRound = null, rules = {}, buys = true, start = null, mode = 'run', gold = null, watch = null } = {}) {
-  const run = Run.start({ game, deck, heart, seed, profile, gates, rules, mode, gold }), rng = Rng.from(seed, 'shopper'), play = game === 'lie' ? playLie : playSlap;
+export function playRun({ game = 'slap', deck = 'standard', heart = 1, seed = 'BOT', profile = null, person = game === 'lie' ? LIARS.good : PEOPLE.average, wild = false, gates = 8, onRound = null, rules = {}, buys = true, start = null, mode = 'run', gold = null, watch = null, curve, shopper } = {}) {
+  const run = Run.start({ game, deck, heart, seed, profile, gates, rules, mode, gold, curve }), rng = Rng.from(seed, 'shopper'), play = game === 'lie' ? playLie : playSlap;
   if (start) start(run);
   const cards = n => rng.sample(run.s.cards, n).map(c => c.id);
   const use = () => {
@@ -89,7 +89,14 @@ export function playRun({ game = 'slap', deck = 'standard', heart = 1, seed = 'B
     }
   };
   const jar = () => { for (let guard = 0; run.s.phase === 'jar' && guard < 12; guard++) { const list = run.jar().cards.map((c, i) => ({ c, i })).filter(x => !x.c.taken); const { c, i } = rng.pick(list); const def = c.kind === 'spell' || c.kind === 'curse' ? run.definition(c.kind, c.id) : {}; const r = run.take(i, c.kind === 'mark' ? run.s.cards.filter(k => !k.mark).slice(0, 1).map(k => k.id) : def.targets ? cards(def.targets.max) : []); if (!r.ok && guard > 6) run.skip(); } };
-  const value = id => { const j = run.game.jokers[id]; return { C: 1, U: 1.7, R: 2.4, L: 4 }[j.r] + (MULTS.has(id) ? 1.2 : 0) + (TIME.has(id) ? (heart - 3) * 0.45 : 0) - (LATER.has(id) ? 0.8 : 0); };
+  // Optional shop policy keeps the same table decisions and random streams.
+  const multiplier = id => MULTS.has(id) || shopper?.multipliers?.has(id);
+  const value = id => {
+    const j = run.game.jokers[id];
+    const base = { C: 1, U: 1.7, R: 2.4, L: 4 }[j.r];
+    return shopper?.priority?.[id] ?? (base + (multiplier(id) ? 1.2 : 0) +
+      (TIME.has(id) ? (heart - 3) * 0.45 : 0) - (LATER.has(id) ? 0.8 : 0));
+  };
   while (!['won', 'lost'].includes(run.s.phase)) {
     if (run.s.phase === 'jar') { jar(); continue; }
     if (run.s.phase === 'offer') {
@@ -107,13 +114,14 @@ export function playRun({ game = 'slap', deck = 'standard', heart = 1, seed = 'B
         for (const g of [...shop.goods].sort((a, b) => (b.kind === 'joker' ? value(b.id) : 0.5) - (a.kind === 'joker' ? value(a.id) : 0.5))) {
           if (g.sold || !g.can) continue;
           if (g.kind === 'joker') {
+            if (shopper?.pass?.(run, value(g.id))) continue;
             if (run.jokerSpace() <= 0) {
               const worst = run.s.jokers.map((j, i) => ({ i, v: value(j.id) })).sort((a, b) => a.v - b.v)[0];
               if (value(g.id) <= worst.v + 0.3) continue;
               run.sell('joker', worst.i);
             }
             run.buy(g.key);
-          } else if (run.s.gold - g.price >= 5 || wild) run.buy(g.key);
+          } else if (run.s.gold - g.price >= (shopper?.reserve ?? 5) || wild) run.buy(g.key);
           use();
         }
         // of the cards won, the one that makes the most pairs; high cards invite challenges, so number cards come first
@@ -124,7 +132,7 @@ export function playRun({ game = 'slap', deck = 'standard', heart = 1, seed = 'B
         if (run.s.gold > 22 || (wild && rng.chance(0.3))) { if (!run.reroll().ok) break; } else break;
       }
       use();
-      arrange(run);
+      arrange(run, multiplier);
     }
     run.leave();
   }
@@ -137,7 +145,7 @@ const LATER = new Set(['overloaded_donkey', 'swift_sandals', 'mirror_behind_them
 // Adding goes left, multiplying goes right
 const MULTS = new Set(['fish_story', 'the_weaver', 'sealed_ledger', 'final_breath', 'infamous', 'old_reputation', 'two_faced', 'balanced_heart', 'clean_record', 'tall_stack', 'last_cards', 'overloaded_donkey', 'one_voice', 'bald_faced', 'old_magistrate', 'temple_dues', 'maat', 'set', 'apep',
   'stone_stair', 'patient_fisherman', 'royal_granary', 'war_chariot', 'old_king', 'shedding_snake', 'royal_tally', 'last_throw', 'black_land', 'red_land', 'crowded_table', 'empty_chairs', 'balanced_scales', 'four_corners', 'thoth', 'nut']);
-function arrange(run) {
+function arrange(run, multiplier) {
   const list = run.s.jokers;
-  for (let i = 0; i < list.length; i++) for (let k = 0; k + 1 < list.length; k++) if (MULTS.has(list[k].id) && !MULTS.has(list[k + 1].id)) run.move(k, k + 1);
+  for (let i = 0; i < list.length; i++) for (let k = 0; k + 1 < list.length; k++) if (multiplier(list[k].id) && !multiplier(list[k + 1].id)) run.move(k, k + 1);
 }

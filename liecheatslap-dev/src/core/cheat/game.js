@@ -1,3 +1,4 @@
+import { dealRules } from '../pressure.js';
 // Crooked 21 is a full Run game. Only its table is specific to blackjack.
 import { nameOf, textOf } from '../words.js';
 import { worth, isSuit } from '../cards.js';
@@ -44,7 +45,7 @@ export const CHEAT = {
     const s=run.s;
     const table=Table.start({seed:[s.seed,s.gate,s.round].join('/'),deck:s.deck,gate:s.gate,heart:s.heart,
       round:s.round,gatekeeper:o.gatekeeper,rivals:o.rivals,bet:o.bet,gold:s.gold,cards:s.cards,
-      rules:s.rules,jokers:s.jokers,items:s.items,itemRoom:run.itemRoom(),combos:s.combos,
+      rules:dealRules(s,levelRules(s.heart)),jokers:s.jokers,items:s.items,itemRoom:run.itemRoom(),combos:s.combos,
       amulets:s.amulets,ice:s.ice,thin:s.thin,hotMoney:s.hotMoney,overtime:s.overtime,classic:s.mode==='classic'});
     s.ice=false;
     delete s.hotMoney;

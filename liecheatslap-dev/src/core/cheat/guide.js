@@ -5,7 +5,7 @@ export const CHEAT_BASICS=[
   topic('cheat-start','Your first deal','how to play blackjack 21 hit stand fold bust beginner controls',[
     'Try {Riverboat} on {Greenhorn}. You and the dealer draw from one deck. Try to get closer to 21 than the dealer without going over. Only the face-up dealer card counts in the display until you finish your hand.',
     'Tap {Hit} to take a card. Tap {Stand} to finish. The dealer then turns over the hidden card and draws up to the posted stopping point. Go over 21 and you bust, unless you can save the hand with your sleeve.',
-    'Win deals to earn points. Reach the {bet} before your last deal ends. Each loss or tie costs one deal. Greenhorn gives nine deals plus one more against most bosses.',
+    'Win deals to earn points. Reach the {bet} before your last deal ends. Each loss or tie costs one deal. Riverboat on Greenhorn gives nine deals plus one more against most bosses. Six Shooter and Hard Country start with six on Greenhorn.',
     '{Classic} is a single honest hand of blackjack. A tie deals a fresh hand until someone wins. There is no score target or sleeve.',
   ],[{cards:['10♥','8♣'],text:'Your 18 beats 17 and loses to 19. If you stand and the dealer busts, you win.'}]),
   topic('cheat-values','Aces, faces and ties','soft hard blackjack natural push value king queen jack',[

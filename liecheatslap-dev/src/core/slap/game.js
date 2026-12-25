@@ -1,4 +1,5 @@
 // The Slap game: content from src/content plus the logic in this folder, in the shape the shared run layer expects.
+import { flipLimit, revised } from '../pressure.js';
 import * as TEXT from '../../content/slap.js';
 import * as SHARED from '../../content/shared.js';
 import { byId, nameOf, textOf } from '../words.js';
@@ -171,15 +172,16 @@ export const SLAP = {
 
   makeTable(run, offer) {
     const s = run.s;
-    // The allowance tapers once per gate. A second seat on Reed no longer
-    // buys an extra 81 plays over Feather. Separate stacks keep their laps.
+    // A shared deck does not grow with the table. Only the races need
+    // extra flips for each rival. Keep old runs and separate stacks intact.
     const rules = { ...s.rules };
     if (s.mode === 'run') rules.killMult = 3;
     if (s.mode === 'run' && rules.dawn == null) {
       const step = rules.shared ? Math.min(7, offer.gate - 1) : 0;
       const taper = [6, 5, 3, 3][s.heart - 1] || 0;
-      const base = (s.heart === 1 ? 180 : 165) - taper * step;
-      const crowd = rules.shared && s.heart === 2 ? 20 : 40;
+      const base = flipLimit(s, offer.gate, (s.heart === 1 ? 180 : 165) - taper * step);
+      const legacyCrowd = rules.shared && s.heart === 2 ? 20 : 40;
+      const crowd = revised(s) && rules.shared && s.heart > 1 ? (s.heart < 4 ? 0 : 5) : legacyCrowd;
       rules.dawn = Math.round((base + crowd * (offer.rivals.length - 1)) * (DECKS[s.deck].slow || 1));
     }
     return Table.start({

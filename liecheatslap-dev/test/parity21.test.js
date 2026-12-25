@@ -42,7 +42,8 @@ test('All Crooked 21 badges survive independently, including every new deck',()=
 });
 test('Opening Riverboat clears grant a back, a table and Bootleg. Old looks and decks stay earned',()=>{
   const p=Profile.load(null);
-  const s=play({seed:'DUST0',profile:p});
+  // The 2.6 curve stops the old DUST0 bot. DUST4 clears all 24 tables.
+  const s=play({seed:'DUST4',profile:p});
   assert.equal(s.phase,'won');
   assert.deepEqual(Object.keys(p.s.cheat.open.decks),['bootleg']);
   assert.deepEqual(Object.keys(p.s.cheat.looks.boards),['lapis']);

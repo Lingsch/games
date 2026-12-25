@@ -49,7 +49,7 @@ export function beginRun(options) {
 
 export function restartRun(run, profile) {
   const {game,mode,trial,deck,heart,seed,shared,gates,rules} = run.s;
-  return beginRun({game,mode,trial,deck,heart,seed,profile,shared,
+  return beginRun({game,mode,trial,deck,heart,seed,profile,shared,curve:run.s.curve ?? 25,
     ...(mode === 'custom' ? {gates,rules} : {})});
 }
 

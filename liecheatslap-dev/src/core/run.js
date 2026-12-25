@@ -1,5 +1,6 @@
 // A run: gates, tables, gold, the shop, items and saves. Knows nothing about slapping or lying: the game it is
 // given supplies decks, jokers, rivals and the table itself (see src/core/slap/game.js for the shape).
+import { currentCurve, targetFactor } from './pressure.js';
 import { Rng } from './rng.js';
 import { Effects, jokerSources, freshState } from './effects.js';
 import { SPELL_LOGIC, CURSE_LOGIC, AMULET_MODS, OMEN_LOGIC, worksOnDeck } from './items.js';
@@ -47,7 +48,7 @@ export class Run {
     // Lie and Classic always split one deck. An explicit Slap opt-out applies only to this run.
     const shared = game.id !== 'slap' || mode === 'classic' || (o.shared ?? o.rules?.shared ?? true);
     const run = new Run({
-      v: 1, game: game.id, mode, seed: String(o.seed), rng: Rng.from(o.seed, 'run').s, deck, heart,
+      v: 1, game: game.id, mode, ...(mode === 'run' && o.curve !== 25 ? {curve: currentCurve} : {}), seed: String(o.seed), rng: Rng.from(o.seed, 'run').s, deck, heart,
       gate: 1, round: 0, gates: o.gates || 8, endless: false, phase: 'offer',
       gold: o.gold == null ? 4 : o.gold,
       jokers: [], items: [], amulets: [], omens: [], thin: 0, used: null,
@@ -137,7 +138,18 @@ export class Run {
     const list = this.game.bets, over = Math.max(0, gate - list.length);
     let bet = list[Math.min(gate, list.length) - 1] * [1, 1.5, 2][round];
     if (over) bet *= Math.pow(2.4, over) * Math.pow(1.12, over * over);
-    return bet * this.game.levelRules(this.s.heart, this.s.rules).bets * (this.game.decks[this.s.deck].bets || 1) * (this.game.tableBet ? this.game.tableBet(this, gate, round) : 1);
+    return bet * targetFactor(this.s, gate) * this.game.levelRules(this.s.heart, this.s.rules).bets * (this.game.decks[this.s.deck].bets || 1) * (this.game.tableBet ? this.game.tableBet(this, gate, round) : 1);
+  }
+
+  // Gates, market previews and the actual deal must quote the same bet.
+  targetAt(gate, round) {
+    if (this.s.mode === 'classic') return 0;
+    let bet = this.betAt(gate,round);
+    if (round === 2) {
+      const mod = this.game.keeperLogic?.[this.keeperAt(gate)]?.mods;
+      if (mod?.bet) bet = mod.bet(bet);
+    }
+    return bet > 1e6 ? Number(bet.toPrecision(3)) : bet > 2000 ? Math.round(bet / 100) * 100 : Math.round(bet / 10) * 10;
   }
 
   // Lay out the next table
@@ -145,12 +157,9 @@ export class Run {
     const s = this.s;
     const { gate, round } = s, classic = s.mode === 'classic';
     const keeper = round === 2 && !classic ? this.keeperAt(gate) : null;
-    let bet = classic ? 0 : this.betAt(gate, round);
-    const mod = keeper && this.game.keeperLogic[keeper] && this.game.keeperLogic[keeper].mods;
-    if (mod && mod.bet) bet = mod.bet(bet);
     const offer = {
       gate, round, kind: classic ? 'classic' : KINDS[round],
-      bet: bet > 1e6 ? Number(bet.toPrecision(3)) : bet > 2000 ? Math.round(bet / 100) * 100 : Math.round(bet / 10) * 10,
+      bet: this.targetAt(gate, round),
       pay: classic ? 0 : 3 + round, gatekeeper: keeper,
       omen: round < 2 && !classic ? this.omenAt(gate, round) : null,
     };

@@ -40,7 +40,7 @@ export const lieTopics = [
       'An empty hand ends the table once the last play survives a challenge or passes unchallenged. In a regular run your final score doubles. If the result is below the bet, the run ends. You can also win a run’s table by reaching the bet with cards still in hand.',
       'Starting at gate 4, a rival who catches your bluff will watch for the same number of cards on your next claim. Try telling the truth with that many cards to bait a call.',
       'The {well} holds the undealt cards. On Chick, the first rival to run out draws up to four more if the well has any. When a rival goes out, you get {one last turn} to win. On Stallion, you lose immediately. The hens in {The Henhouse} follow their own rule.',
-      'A {lap} is one trip around the table. In a run, win before {dawn} or lose the table. You have 18 laps on Chick and 17 on higher ribbons.',
+      'A {lap} is one trip around the table. In a run, win before {dawn} or lose the table. Chick starts at 18 laps. By Gate 5, new runs give you 14. Check the gate for your limit.',
       'In {Classic}, there’s no bet or missed turn for a wrong call. First out wins. If time runs out after 20 laps, having the fewest cards wins.',
     ],
   },

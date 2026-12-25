@@ -31,7 +31,9 @@ test('Lie: Chick still gives time to think, but limits how long a player can gri
   assert.ok(t.s.rules.patience < t.s.rules.dawn && t.s.rules.dawn < 30);
   assert.ok(r.betAt(8, 2) > 2 * r.betAt(6, 2));
   const custom = start(1, { mode: 'custom', rules: { bets: 0.5, dawn: 42, patience: 38 } });
-  assert.equal(custom.betAt(5, 0), r.betAt(5, 0) / 2);
+  // Custom uses its own multiplier and preserves the original target curve.
+  assert.equal(custom.betAt(5, 0), start(1,{mode:'custom'}).betAt(5, 0) / 2);
+  assert.equal(custom.betAt(5, 0), start(1,{curve:25}).betAt(5, 0) / 2);
   assert.equal(custom.sit().s.rules.dawn, 42);
   const classic = start(1, { mode: 'classic' });
   assert.equal(classic.offer().bet, 0);
