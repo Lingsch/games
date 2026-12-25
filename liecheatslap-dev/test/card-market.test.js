@@ -2,11 +2,11 @@ import test from 'node:test';
 import { assert, run, shopping, Run } from './helpers.mjs';
 import { markPool } from '../src/core/marks.js';
 
-const sealed = (r, kind) => r.shop().jars.find(j => r.game.jars[j.id].holds === kind);
+const service = (r, kind) => r.shop().jars.find(j => r.game.jars[j.id].holds === kind);
 const reload = r => Run.load(JSON.parse(JSON.stringify(r.save())));
 
 for (const game of ['slap', 'lie']) {
-  test(game + ' offers two changing items, two distinct sealed choices and one amulet per gate', () => {
+  test(game + ' offers two changing items, two distinct services and one amulet per gate', () => {
     const kinds = new Set(), seconds = new Set();
     for (let seed = 1; seed <= 12; seed++) {
       const r = shopping({ game, seed, gold: 500 });
@@ -61,7 +61,7 @@ for (const game of ['slap', 'lie']) {
       for (const [id, size, picks] of [['card', 3, 1], ['card_big', 5, 2]]) {
         r.openJar(id);
         const j = r.jar(), cards = j.cards.map(c => c.card);
-        assert.match(j.name, game === 'slap' ? /Papyrus Scroll/ : /Farm Box/);
+        assert.equal(j.name, (game === 'slap' ? 'Scribe' : 'Farmhand') + ' · ' + r.game.jars[id].label);
         assert.equal(cards.length, size);
         assert.equal(j.picks, picks);
         const marks = cards.map(c => c.mark).filter(Boolean);
@@ -73,8 +73,8 @@ for (const game of ['slap', 'lie']) {
     }
   });
 
-  test(game + ' buys one sealed offer, adds a choice and removes cards only through an effect', () => {
-    const r = shopping({ game, gold: 30 }), g = sealed(r, 'card'), id = r.s.cards[0].id;
+  test(game + ' orders one service, adds a choice and removes cards only through an effect', () => {
+    const r = shopping({ game, gold: 30 }), g = service(r, 'card'), id = r.s.cards[0].id;
     assert.equal(r.trim, undefined);
     assert.equal(r.removal, undefined);
     assert.equal(r.scribe, undefined);
@@ -110,7 +110,7 @@ for (const game of ['slap', 'lie']) {
     assert.equal(all.length, 52);
     saved.table.give({ score: 1e9 }); saved.settle();
     assert.equal(saved.buy(g.key).why, 'phase');
-    const reward = sealed(saved, 'mark');
+    const reward = service(saved, 'mark');
     assert.ok(saved.buy(reward.key).ok);
     const mark = saved.jar().cards[0].id;
     assert.ok(saved.take(0, [saved.s.cards[0].id]).ok);
@@ -123,12 +123,12 @@ for (const game of ['slap', 'lie']) {
     const [blank, ...other] = r.s.cards;
     for (const c of other) c.mark = markPool(r)[0];
     r.openShop();
-    const offer = sealed(r, 'mark');
+    const offer = service(r, 'mark');
     assert.equal(offer.id, 'mark');
     assert.equal(offer.can, true);
     const reject = (run, key) => {
       const before = run.save();
-      assert.equal(sealed(run, 'mark').can, false);
+      assert.equal(service(run, 'mark').can, false);
       assert.equal(run.buy(key).why, 'targets');
       assert.deepEqual(run.save(), before);
     };
@@ -142,12 +142,12 @@ for (const game of ['slap', 'lie']) {
     assert.ok(r.s.cards.every(c => c.mark));
     reject(r, offer.key);
     r.openShop();
-    assert.equal(sealed(r, 'mark'), undefined);
-    assert.ok(sealed(r, 'card'));
+    assert.equal(service(r, 'mark'), undefined);
+    assert.ok(service(r, 'card'));
   });
 
   test(game + ' unaffordable offers stay closed and skipped picks give no refund or cards', () => {
-    const r = shopping({ game, gold: 0 }), g = sealed(r, 'card'), before = r.save();
+    const r = shopping({ game, gold: 0 }), g = service(r, 'card'), before = r.save();
     assert.equal(r.buy(g.key).why, 'gold');
     assert.deepEqual(r.save(), before);
     r.s.gold = g.price;

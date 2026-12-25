@@ -280,8 +280,8 @@ const drawers = {
 };
 // Render any card to a canvas `w` pixels wide.
 export function render(kind, o, w) { const px = w / W, c = canvas(W * px, H * px), x = c.getContext('2d'); x.scale(px, px);
-  if (o.game === 'cheat' && ['joker','god','spell','curse','amulet','jar'].includes(kind)) {
-    const colors = {joker:RARE[o.r||'C'],god:['#603425','#eab957'],spell:['#295e59','#7fe2ce'],curse:['#511e31','#e78070'],amulet:['#8e4a25','#ffc766'],jar:['#6d3728',o.id.endsWith('_big')?'#ffd347':'#edbe80']};
+  if (o.game === 'cheat' && ['joker','god','spell','curse','amulet'].includes(kind)) {
+    const colors = {joker:RARE[o.r||'C'],god:['#603425','#eab957'],spell:['#295e59','#7fe2ce'],curse:['#511e31','#e78070'],amulet:['#8e4a25','#ffc766']};
     frame(x,px,colors[kind],a=>westernGood(a,kind,o),o.id);
   } else if (o.game === 'lie' && ['joker', 'god', 'spell', 'curse', 'amulet'].includes(kind)) {
     const colors = { joker: RARE[o.r || 'C'], god: ['#26576c','#ffcf50'], spell: ['#307251','#ffdfa3'], curse: ['#552347','#e07874'], amulet: ['#8e4a25','#ffc766'] };

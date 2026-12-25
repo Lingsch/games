@@ -59,7 +59,7 @@ export const AMULETS = farm(shared.AMULETS, {
   plume1: 'Fair Ticket', plume2: 'Golden Ticket', eye1: 'Weathercock', eye2: 'Windmill',
 }, {
   case1: '{1 more} space for Tractor Cards, spells and curses',
-  eye1: 'Tractor Card boxes always include the card for {your most used move}',
+  eye1: '“Raise a move” always includes the Tractor Card for {your most used move}',
   eye2: 'Every Tractor Card raises its move {two levels}',
 });
 
@@ -67,4 +67,4 @@ export const OMENS = farm(shared.OMENS, {
   o_guest: 'Stray at the Gate', o_prince: 'Prize Bull', o_gods: 'Morning Crow', o_scribe: 'Seed Delivery',
   o_stranger: 'New Neighbor', o_debt: 'Bounty', o_mirror: 'Double Harvest', o_school: 'One-Room School',
   o_shine: 'Show Day', o_door: 'Changing Shifts', o_wheel: 'Free Rides', o_grave: 'Black Cloud',
-}, { o_gods: 'Open a {Tractor Card} Farm Box now' });
+}, { o_gods: 'Choose a {Tractor Card} for free now' });

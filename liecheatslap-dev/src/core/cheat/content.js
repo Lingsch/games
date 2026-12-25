@@ -130,16 +130,16 @@ export const amulets = rename([...shared.AMULETS,
   {id:'chalk',price:12,text:'On your first win each table with at least three moves, each scoring move earns {1 extra XP}. Every 6 XP raises a move a level.'},
 ], ['Handcart','Stagecoach','Copper Token','Silver Token','Spinning Coin','Roulette Wheel','Holster','Twin Holsters','Consignment','Showcase','Bankbook','Bank Vault','Buffing Rag','Silver Polish','Bounty Notice','Reward Doubled','Canteen','Silver Canteen','Gold Pan','Sluice Box','Braided Hatband','Matchbook','Brass Spyglass','Pocket Watch','Saloon Chalk'],{
   case1:'{1 more} space for Wanted Posters, spells and curses.',
-  eye1:'Wanted Poster saddlebags include your {most used move}.',
+  eye1:'“Raise a move” always includes the Wanted Poster for {your most used move}.',
   eye2:'Each Wanted Poster raises its move {two levels}.',
 });
 export const omens = rename(shared.OMENS,['New Arrival','High Roller','Most Wanted','Medicine Show','Passing Stranger','Payday Loan','Gold Rush','Schoolhouse','New Coat','Change of Guard','Wheel of Fortune','Boot Hill'],{
-  o_gods:'Open a {Wanted Poster saddlebag} now.',o_scribe:'Open a {spell saddlebag} now.',
-  o_stranger:'Open a {joker saddlebag} now.',o_school:'Raise a random move by {3 levels}.',o_grave:'Open a {curse saddlebag} now.',
+  o_gods:'Choose a {Wanted Poster} for free now.',o_scribe:'Choose a {spell} for free now.',
+  o_stranger:'Choose a {joker} for free now.',o_school:'Raise a random move by {3 levels}.',o_grave:'Choose a {curse} for free now.',
 });
 export const jars = byId(shared.bundles('lie').map(d=>{
   const label = ({god:'Wanted Posters',mark:'Marks'})[d.holds] || d.label;
   let text = d.text;
-  if(d.holds==='spell') text='Choose {' + d.picks + ' of ' + d.size + '}. Cast each spell immediately.';
-  return {...d,label,text,name:(d.large?'Large ':'')+'Saddlebag · '+label};
+  if(d.holds==='spell') text='Pay first, then choose {' + d.picks + ' of ' + d.size + '}. Cast each spell immediately.';
+  return {...d,label,text,name:'Broker · '+label};
 }));

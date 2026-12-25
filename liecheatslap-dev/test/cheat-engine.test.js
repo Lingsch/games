@@ -243,7 +243,7 @@ test('Cheat Wanted Poster at table carries through settlement as the latest cast
   r.settle();
   assert.equal(r.s.used,'wanted_honest');
 });
-test('Cheat every type of saddlebag works in a real market, including two-pick offers',()=>{
+test('Cheat every Broker service works in a real market, including two-pick offers',()=>{
   for(const d of Object.values(CHEAT.jars)){
     const r=start('GIFT'+d.id,{gold:50});
     r.addJoker('lasso');
@@ -258,7 +258,7 @@ test('Cheat every type of saddlebag works in a real market, including two-pick o
     const snap=r.jar();
     assert.equal(snap.cards.length,d.size);
     assert.equal(snap.picks,d.picks);
-    assert.match(snap.name,/Saddlebag/);
+    assert.equal(snap.name,'Broker · '+d.label);
     for(let i=0;i<d.picks;i++){
       const item=snap.cards[i];
       const len=item.kind==='mark'?1:CHEAT[item.kind+'s']?.[item.id]?.targets?.min||0;

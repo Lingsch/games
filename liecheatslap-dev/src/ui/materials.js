@@ -35,7 +35,7 @@ export function materialTopics(G) {
     id: 'materials', section: 'materials', group, title: 'How materials work', terms: 'material cards bonuses enhancements replace combine stack upgrade',
     paragraphs: [
       `A material changes a playing card for this run. A card can have {one material}, one ${west ? 'frontier mark' : slap ? 'hieroglyph' : 'emoji mark'} and one ${seal} at the same time. A new material replaces just the old material.`,
-      `Buy a material spell or find one in a {Spells} ${west ? 'saddlebag' : slap ? 'Papyrus Scroll' : 'Farm Box'}. Choose the card to change. Some {Playing cards} offers already have materials. Tap a card to check before taking it.`,
+      `Look for a material spell in {Today’s stock} or order {Cast a spell}. Choose the card you want to change. Some cards offered by {Add a card} already have materials. Tap a card to check before taking it.`,
       west ? 'Your winning cards score. Some materials also work while held in your sleeve.' : slap ? 'When you win a pile, the cards in it score. Some materials work while a card stays in your stack or when a rival takes it.' :
         'Your cards score when your play goes through. A successful Catch or Bait scores the whole pile. Some materials work while you hold a card or pick up a pile.',
     ],

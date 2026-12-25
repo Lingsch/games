@@ -1,0 +1,35 @@
+/* Enamel pins and velvet display case */
+.honor-pin{display:block;flex:none;pointer-events:none;filter:drop-shadow(0 2px 1px #120c0a88);image-rendering:auto}
+.titlebox .mode .honor-pin{position:absolute;left:1px;top:1px;max-width:35%;height:auto!important}
+.titlebox .mode .honor-pin+.sv{right:3px;top:4px;padding:4px;font-size:12px}
+.pin-dot{display:inline-block;background:var(--goldhi);border:1px solid #93601a;border-radius:50%;width:8px;height:8px;box-shadow:0 0 7px #e59829;vertical-align:top;margin:0 -8px 0 0}
+.pin-head{color:var(--cream);padding:11px 14px 13px;background:#271e18ed;border:1px solid #a78855;border-radius:11px;box-shadow:inset 0 0 0 3px #271e18,inset 0 0 0 4px #dcb96b33}
+.pin-head>div,.pin-section h3{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pin-head b,.pin-section h3{font:900 21px/1.1 Lintel;color:var(--goldhi)}
+.pin-head strong,.pin-section h3 small{font:900 14px/1.1 Lintel;color:var(--cream)}
+.pin-head p{font-size:.93em;line-height:1.3;margin:5px 0 0}
+.pin-section{padding:0 0 5px}
+.pin-section h3{font-size:18px;padding:0 4px;margin:15px 0 8px}
+.pin-section h3:after{content:"";height:1px;background:#ebc3727a;flex:1;order:1}
+.pin-section h3 small{order:2}
+.pin-list{--velvet:#162c43;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,316px),1fr));gap:7px}
+[data-game=lie] .pin-list{--velvet:#133b33}
+[data-game=cheat] .pin-list{--velvet:#50241e}
+.pin-section:last-child .pin-list{--velvet:#412442}
+.pin-row{display:flex;align-items:center;position:relative;text-align:left;gap:9px;border-radius:10px;min-height:77px;width:100%;padding:8px 11px 9px 6px;background:radial-gradient(circle at 35px 50%,#ffc65336,transparent 53px),linear-gradient(135deg,#fff1d919,#1a0b0729),var(--velvet);border:1px solid #aa895a;box-shadow:0 2px 4px #0005;overflow:hidden}
+.pin-row.pinned{border-color:var(--goldhi);box-shadow:inset 0 0 0 2px var(--gold),0 2px 4px #0005}
+.pin-row.locked{background:linear-gradient(95deg,#332b22e6,#271e1afc);border-color:#786749}
+.pin-row.down{filter:brightness(1.3)}
+.pin-row.locked .honor-pin{filter:saturate(.35);opacity:.75}
+.pin-info{display:flex;flex-direction:column;font-size:.9em;color:var(--plaster);line-height:1.24;flex:1;gap:3px}
+.pin-info b{font:900 17px/1.12 Lintel;color:var(--goldhi)}
+.locked .pin-info b{color:var(--cream)}
+.pin-row small{display:flex;flex-direction:column;align-items:center;color:var(--goldhi);font:900 13px/1.2 Lintel}
+.pin-row small .icon{height:19px;width:19px}
+.pin-row i{position:absolute;bottom:0;left:0;height:3px;background:#e8b955;border-radius:1px}
+.pin-display{background:radial-gradient(ellipse at 50% 25%,#584235,#20150f);border:3px double #ac925e;padding:10px;border-radius:11px}
+.pin-display .honor-pin{margin:auto;filter:drop-shadow(0 5px 4px #130e0b)}
+.pin-detail{text-align:center;padding:13px 0 0}
+.pin-detail b{font:900 18px/1.1 Lintel;color:var(--a)}
+.pin-detail p{margin:4px auto}
+@media(max-width:359px){.pin-row{gap:6px;padding-right:8px}.pin-row .honor-pin{max-width:48px;height:auto!important}.pin-info b{font-size:16px}}

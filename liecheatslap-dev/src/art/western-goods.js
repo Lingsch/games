@@ -442,37 +442,9 @@ const art={
 };
 const stone={s_lapis:'#00b9b5',s_malachite:'#9a70e0',s_alabaster:'#b7eaf4'};
 const pips={heart:'heart',club:'club',diamond:'diamond',spade:'spade',s_north:'spade',s_east:'diamond',s_west:'club',s_south:'heart'};
-const bagInk={god:'#973122',spell:teal,joker:'#3e558e',card:'#2b6b48',mark:'#71457a',curse:'#681f35'};
-function saddlebag(a,id){
-  const large=id.endsWith('_big'), key=id.replace('_big',''), color=bagInk[key]||teal;
-  a.r(-50,-70,100,140,color,0);rays(a,'#fff8d21a');
-  a.o(0,-7,38,'#ffdf903b',.7,paper);
-  a.at(0,-6,large?1.01:.92,-6,b=>{
-    b.p('M-26 4Q-30 -57 0 -46Q29 -41 28 7',null,6.5).p('M-26 4Q-30 -57 0 -46Q29 -41 28 7',null,4.6,hide);
-    b.r(-35,-21,70,56,hide,1.5,null,9).r(-32,-15,64,46,null,.65,paper,7);
-    b.p('M-36 -22Q-36 -30 -29 -30H29Q36 -30 36 -22V-4L1 16L-36 -4Z','#c46b35',1.2);
-    b.p('M-32 -26H32M-31 -6L0 11L31 -6',null,.86,paper);
-    mirror(b,c=>{
-      c.r(18,-31,10,53,hide,1,null,3).r(16,-4,14,11,large?gold:metal,.82,null,2).r(19,-1,8,5,hide,.48,null,1);
-      c.o(23,13,1.9,paper,.55).o(23,-21,2,gold,.42);
-    });
-    b.o(0,1,17,large?gold:paper,1.18).o(0,1,14,color,.9);
-    const motif={god:handbill,spell:c=>sparkle(c,paper),joker:hat,card:card,mark:c=>star(c,ivory),curse:skull}[key]||star;
-    b.at(0,1,key==='spell'?1.18:key==='joker' ? .36 : .39,0,motif);
-  });
-  if(large){
-    mirror(a,b=>b.at(35,-32,1.15,0,sparkle).at(33,27,.8,0,sparkle));
-    a.p('M-48 -56H-7L-48 -18Z',gold,.95);
-    a.at(-33,-43,.28,0,b=>star(b,shade(color,-.38)));
-  }
-  const word={god:'Wanted Posters',spell:'Spells',joker:'Jokers',card:'Playing Cards',mark:'Marks',curse:'Curses'}[key];
-  label(a,(large?'Large · ':'')+(word||'Saddlebag'),shade(color,-.45));
-}
-
 export function westernGood(a,kind,o){
   const id=o.id || 'wanted_'+o.combo;
   if(kind==='god')return poster(a,o,id);
-  if(kind==='jar')return saddlebag(a,id);
   const random=rng('saloon:'+id), pick=random();
   const pal=palettes[['night','beacon','midnight','tin'].includes(id)?3:Math.floor(pick*palettes.length)];
   const legend=kind==='joker'&&o.r==='L', rare=o.r==='R', curse=kind==='curse',

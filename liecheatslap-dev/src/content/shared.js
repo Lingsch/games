@@ -74,8 +74,8 @@ export const AMULETS = [
   { id: 'loop2', name: 'Great Ankh', price: 10, needs: 'loop1', text: 'The market shows {2 more items} instead' },
   { id: 'scales1', name: 'Honest Scales', price: 10, text: 'Everything in the market costs {a quarter less}' },
   { id: 'scales2', name: 'Friendly Scales', price: 10, needs: 'scales1', text: 'Everything in the market costs {half}' },
-  { id: 'scarab1', name: 'Scarab', price: 10, text: 'Rerolls cost {2 less}' },
-  { id: 'scarab2', name: 'Winged Scarab', price: 10, needs: 'scarab1', text: 'Rerolls cost {4 less} instead' },
+  { id: 'scarab1', name: 'Scarab', price: 10, text: 'Refresh costs {2 less gold}' },
+  { id: 'scarab2', name: 'Winged Scarab', price: 10, needs: 'scarab1', text: 'Refresh costs {4 less gold} instead' },
   { id: 'case1', name: 'Papyrus Case', price: 10, text: '{1 more} space for gods, spells and curses' },
   { id: 'case2', name: 'Great Papyrus Case', price: 10, needs: 'case1', text: '{2 more} spaces instead' },
   { id: 'djed1', name: 'Djed', price: 10, text: 'Jokers sell for {their full price}' },
@@ -84,7 +84,7 @@ export const AMULETS = [
   { id: 'knot2', name: 'Great Knot', price: 10, needs: 'knot1', text: 'Interest can pay up to {20 gold} a round' },
   { id: 'plume1', name: 'Plume', price: 10, text: 'Jokers with a finish turn up {twice as often}' },
   { id: 'plume2', name: 'Double Plume', price: 10, needs: 'plume1', text: 'Jokers with a finish turn up {four times as often}' },
-  { id: 'eye1', name: 'Eye of Horus', price: 10, text: { slap: 'God scrolls always include the god of {your most used combo}', lie: 'God boxes always include the god of {your most used move}' } },
+  { id: 'eye1', name: 'Eye of Horus', price: 10, text: { slap: '“Raise a combo” always includes the God card for {your most used combo}', lie: '“Raise a move” always includes the Tractor Card for {your most used move}' } },
   { id: 'eye2', name: 'Both Eyes', price: 10, needs: 'eye1', text: { slap: 'Every god card raises its combo {two levels}', lie: 'Every god card raises its move {two levels}' } },
 ];
 
@@ -92,16 +92,16 @@ export const AMULETS = [
 export const OMENS = [
   { id: 'o_guest', name: 'Omen of the Guest', text: 'The next market has a {free uncommon joker}' },
   { id: 'o_prince', name: 'Omen of the Prince', text: 'The next market has a {rare joker} at half price' },
-  { id: 'o_gods', name: 'Omen of the Gods', text: { slap: 'Open a {god scroll} now', lie: 'Open a {god box} now' } },
-  { id: 'o_scribe', name: 'Omen of the Scribe', text: { slap: 'Open a {spell scroll} now', lie: 'Open a {spell box} now' } },
-  { id: 'o_stranger', name: 'Omen of the Stranger', text: { slap: 'Open a {joker scroll} now', lie: 'Open a {joker box} now' } },
+  { id: 'o_gods', name: 'Omen of the Gods', text: { slap: 'Choose a {God card} for free now', lie: 'Choose a {Tractor Card} for free now' } },
+  { id: 'o_scribe', name: 'Omen of the Scribe', text: { slap: 'Choose a {spell} for free now', lie: 'Choose a {spell} for free now' } },
+  { id: 'o_stranger', name: 'Omen of the Stranger', text: { slap: 'Choose a {joker} for free now', lie: 'Choose a {joker} for free now' } },
   { id: 'o_debt', name: 'Omen of the Debt', text: 'Beat this gate’s gatekeeper to earn {15 gold} on top' },
   { id: 'o_mirror', name: 'Omen of the Mirror', text: '{Doubles your gold}, adding 25 at most' },
   { id: 'o_school', name: 'Omen of the School', text: { slap: 'Raises a random combo you know by {3 levels}', lie: 'Raises a random move by {3 levels}' } },
   { id: 'o_shine', name: 'Omen of the Bright Face', text: 'The next joker you buy comes with a {finish}' },
   { id: 'o_door', name: 'Omen of the Other Door', text: 'A {different gatekeeper} stands at this gate' },
-  { id: 'o_wheel', name: 'Omen of the Turning Wheel', text: 'Rerolls are {free} at the next market' },
-  { id: 'o_grave', name: 'Omen of the Grave', text: { slap: 'Open a {curse scroll} now', lie: 'Open a {curse box} now' } },
+  { id: 'o_wheel', name: 'Omen of the Turning Wheel', text: 'Refresh stock for {free} at the next market' },
+  { id: 'o_grave', name: 'Omen of the Grave', text: { slap: 'Choose a {curse} for free now', lie: 'Choose a {curse} for free now' } },
 ];
 
 // Keep stable internal product IDs for omens, the shop, and an open selection.
@@ -120,7 +120,7 @@ export const JARS = [
 ];
 
 export function bundles(game) {
-  const slap = game === 'slap', theme = slap ? 'Papyrus Scroll' : 'Farm Box';
+  const slap = game === 'slap', merchant = slap ? 'Scribe' : 'Farmhand';
   const labels = { joker: 'Jokers', god: slap ? 'God cards' : 'Tractor Cards', spell: 'Spells', card: 'Playing cards', mark: slap ? 'Glyphs' : 'Emoji', curse: 'Curses' };
   const notes = {
     joker: 'Keep a joker or swap one from your row.',
@@ -132,8 +132,8 @@ export function bundles(game) {
   };
   return JARS.map(j => {
     const label = labels[j.holds], large = j.id.endsWith('_big');
-    return { ...j, label, large, name: (large ? 'Large ' : '') + theme + ' · ' + label,
-      text: `Choose {${j.picks} of ${j.size}}. ${notes[j.holds]} You pay before you see the choices.` };
+    return { ...j, label, large, name: merchant + ' · ' + label,
+      text: `Pay first, then choose {${j.picks} of ${j.size}}. ${notes[j.holds]}` };
   });
 }
 

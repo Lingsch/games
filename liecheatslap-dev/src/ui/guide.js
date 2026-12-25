@@ -27,10 +27,10 @@ function sequence(cards, mini, game) {
 }
 
 function shared(g) {
-  const west=g==='cheat', slap = g === 'slap', theme = west ? 'Saddlebags' : slap ? 'Papyrus Scrolls' : 'Farm Boxes';
+  const west=g==='cheat', slap = g === 'slap', booth = west ? 'The Brass Spur' : slap ? 'The Ibis Quill' : 'Mabel’s Farm Stand';
   const G = GAMES[g], levelCard = west ? 'Wanted Poster' : slap ? 'god card' : 'Tractor Card';
   const legends = Object.values(G.jokers).filter(j => j.r === 'L');
-  const container = west ? 'saddlebag' : slap ? 'scroll' : 'box', marks = west ? 'Marks' : slap ? 'Glyphs' : 'Emoji';
+  const merchant = west ? 'Broker' : slap ? 'Scribe' : 'Farmhand';
   return [
     { id: 'vocab', title: 'Reading a card', terms: 'suits rank number face pip jack queen king ace spades clubs hearts diamonds red black',
       paragraphs: ['The {rank} is the letter or number in the corner. The {suit} is the symbol next to it. Hearts and diamonds are red. Clubs and spades are black. Four-color suits in Settings change their appearance only.',
@@ -40,7 +40,7 @@ function shared(g) {
       paragraphs:slap ? ['Buy {Royal Census} to count live aces, Jacks, Queens and Kings in the pile. Each adds 2 mult when you win the pile, up to 6. Burned cards do not count.'] :
       ['Buy {Bean Counter} to compare your visible hand with the original deck. If the display reads sevens 3/4, three of the four sevens are in your hand. A rival claiming two sevens looks suspicious. Wild cards and special rules can help them.','A correct call gives 2 extra mult per matching card you hold, up to 6. The counter never looks at rival hands or hidden cards. The Common joker {Counting Sheep} instead shows how many matching cards are still unaccounted for when a rival makes a claim.'] },
     { id:'rentals', section:'run', title:'Renting a joker', terms:'market shop temporary bargains discounted price rental',
-      paragraphs:['From difficulty 3 and gate 2, a market may offer an Uncommon or Rare joker at about one third of its price. Look for {3 tables} on the card. It takes a joker slot, has no resale value and leaves after three tables you play. Skipping a table keeps the remaining uses.'] },
+      paragraphs:['From difficulty 3 and gate 2, a market may offer an Uncommon or Rare joker at about one third of its price. Look for {3-table rental} beside the name. It takes a joker slot, has no resale value and leaves after three tables you play. Skipping a table keeps the remaining uses.'] },
     { id: 'controls', title: 'Card speed and controls', terms: 'NPC rival fast slow slider counting keyboard shortcut pause time settings',
       paragraphs: ['Open {Settings} from the title or pause menu. {Rival card speed} changes how long other players wait to play a card. At 2× they take half as long. {Counting speed} changes how fast the score appears.',
         slap ? 'When you can slap, the normal wait stays in place. Your rivals react at the same speed. Your own turns and the time to score a Perfect or Great slap stay the same.' :
@@ -52,6 +52,10 @@ function shared(g) {
         'Some rewards also require a total number of tables won in this game. Both goals count from the start. If you meet one first, it stays earned. Skips add no wins.',
         'A check means you already won. Replay any open difficulty or try the next one. Wins on one deck never skip a level on another.',
         'See every deck in {Collection} under {Record}. Tap a deck to play or tap its lock to see how to earn it. Only normal runs count. Classic, Trials, Custom and runs helped by the test panel earn no checks.'] },
+    { id: 'achievements', section: 'run', title: 'Achievements and pins', terms: 'collection medal enamel reward badge completion grandmaster',
+      paragraphs: ['In {Collection}, open {Achievements} to see the 12 pins for this game and four shared pins. Your existing records count. Tap a pin to see its goal and your progress.',
+        'Tap an earned pin to wear it on the title screen and in Progress. Each game remembers one pin on this device. You can wear a shared pin in all three games.',
+        'Pins have no effect on your run. For {Grandmaster}, earn the other 39 pins.'] },
     { id: 'restart', section: 'run', title: 'Restarting and resetting', terms: 'restart reset from beginning erase progress start over replay seed trials',
       paragraphs: [
         'To try this run again, open {Pause} and tap {Restart from gate 1}. You keep the seed, starting deck and difficulty. A trial also gives you its starting jokers again. Your records and unlocked rewards stay.',
@@ -69,16 +73,16 @@ function shared(g) {
         'With 4 mult, a {+2 mult} bonus brings it to 6. A {×2 mult} bonus doubles it to 8. If both apply in that order, you get 12 mult.',
         'Open {' + (slap ? 'Combos' : 'Moves') + '} to see the current levels in this run. Using one repeatedly raises its level. A matching ' + levelCard + ' raises it immediately.'] },
     ...(west ? [{id:'posters', section:'run', title:'Wanted Posters', terms:'level upgrades posters moves',
-      paragraphs:['Pick a poster from a saddlebag to raise the matching move by one level. Posters bought individually stay in your items until you use them.'],
+      paragraphs:['Order {Raise a move} and pick a Wanted Poster to level up its move immediately. Posters bought from {Today’s stock} stay in your items until you use them.'],
       goods:Object.values(G.gods).map(d=>['god',d.name,G.text('god',d.id),d.id])}] : !slap ? [{
       id: 'tractors', section: 'run', title: 'Tractor Cards', terms: 'upgrades level moves ' + Object.values(G.gods).map(d => d.name).join(' '),
       paragraphs: [
-        'Each {Tractor Card} levels up one move for the rest of the run. Open a Tractor Card {Farm Box} to apply your pick immediately. A card you buy from the market row goes into your items until you use it.',
+        'Each {Tractor Card} levels up one move for the rest of the run. Order {Raise a move} to apply your pick immediately. A Tractor Card bought from {Today’s stock} stays in your items until you use it.',
         'For example, {Straight Plow} raises Plain Truth. Every Plain Truth you play after that starts with more chips and mult. Open {Moves} to check your levels.',
       ],
       goods: Object.values(G.gods).map(d => ['god', d.name, G.text('god', d.id), d.id]),
     }] : [{id:'gods',section:'run',title:'God cards',terms:'slap combo upgrades levels',
-      paragraphs:['A God card raises one combo for the rest of this run. Some combos must be learned at the market before their cards appear.'],
+      paragraphs:['A God card raises one combo for the rest of this run. Order {Raise a combo} to apply your pick immediately. God cards bought from {Today’s stock} stay in your items until you use them. Some combos must be learned at the market before their cards appear.'],
       goods:Object.values(G.gods).map(d=>['god',d.name,G.text('god',d.id),d.id])}]),
     ...['spell','amulet'].map(kind=>{
       const defs = Object.values(G[kind+'s']);
@@ -90,16 +94,17 @@ function shared(g) {
     }),
     { id: 'legends', section: 'run', title: 'Legendary jokers', terms: 'legendaries rarity rare ' + legends.map(j => j.name).join(' '),
       paragraphs: [
-        'Look for {' + G.curses.c_soul.name + '} in a {Curses} ' + (west ? 'saddlebag' : slap ? 'Papyrus Scroll' : 'Farm Box') + '. The {' + G.omens.o_grave.name + '} omen also lets you open one. Rerolling the joker row will never turn up a Legendary.',
+        'Order {Take a curse} and look for {' + G.curses.c_soul.name + '}. The {' + G.omens.o_grave.name + '} omen also offers a choice of curses for free. Refreshing stock never turns up a Legendary.',
         'There are {10 Legendary jokers} here. Some have unlock goals. Tap a lock in {Collection} to see the goal. Each of the final three {Trials} lends you one to try. Trial cards stay in the trial.',
         'Take the curse to trade your cheapest joker for a random {Legendary}. If you have no jokers, you still get one. A full row is fine. If your cheapest joker takes up no space, its replacement can fit there too.',
       ],
       goods: legends.map(j => ['joker', j.name, G.text('joker', j.id), j.id]),
     },
-    { id: 'market', section: 'run', title: 'What to buy at the market', terms: 'joker swap trade sell order gold interest reroll slots scroll box packs jar spell amulet curse consumable deck buy remove cut trim mark shared ' + levelCard,
-      paragraphs: ['The first row starts with two offers. Tap a picture to see what it does. Reroll replaces only that row. Selling a purchase before playing another table pays at most what you spent. The amulet stays for the gate. Gold carries forward and earns interest.',
-        `Below the offers are two {${theme}}. Check the category and pick count, then pay to see what’s inside. A {Pick 1 of 3} offer lets you keep just one choice. Leaving gives up the remaining picks. You don’t get the gold back.`,
-        `Open a {Playing cards} ${container} to add a card, or a {${marks}} ${container} to mark one you already have. The first two regular wins of Gate 1 introduce them in that order.`,
+    { id: 'market', section: 'run', title: 'What to buy at the market', terms: 'shop joker swap trade sell order gold interest refresh stock slots services spell amulet curse consumable deck buy remove cut trim mark shared ' + [booth, merchant, levelCard].join(' '),
+      paragraphs: [`At {${booth}}, {Today’s stock} starts with two offers. Tap an item to see what it does. {Refresh} changes only the stock. Gold carries forward and earns interest. Selling a purchase before playing another table pays at most what you spent.`,
+        `Under {Services}, tap either offer from the ${merchant} to check the price and pick count. Tap the gold price to pay right away, or tap the name and choose {Order}. You pay before you see the choices. Unused picks expire when you leave. There are no refunds.`,
+        'The {Gate amulet} stays on offer until you buy it or pass the gate. Its effect lasts for the rest of the run.',
+        `The first two regular wins of Gate 1 introduce {Add a card} and {Mark a card} in that order. Other services let you {Recruit a joker}, {Raise a ${slap ? 'combo' : 'move'}}, {Cast a spell} or {Take a curse}. Some omens give you the choices right away for free.`,
         `To remove cards, look for {${west ? G.spells.s_forgetting.name : slap ? 'Spell for Being Forgotten' : 'Pruning Shears'}}. You choose up to two cards to destroy. {${west ? G.curses.c_grave.name : slap ? 'Curse of the Hungry Grave' : 'Hungry Harvester'}} destroys five at random and pays 20 gold. These effects need to leave 14 cards.` + (slap ? ' {Grave Digger} destroys your lowest card after each round while you have more than 14.' : ''),
         'Jokers count from left to right. Drag them to change the order. When the row is full, tap {Swap} to compare the new joker with yours. Check the price after trade credit before confirming.'],
       goods: [
@@ -108,13 +113,12 @@ function shared(g) {
         ['spell', 'Spells', 'Use once to change cards or bend a table rule. Read the card to see when to play it.'],
         ['curse', 'Curses', 'A powerful effect with a cost. Check what you give up first.'],
         ['amulet', 'Amulets', 'Give a benefit for the rest of the run.'],
-        ['jar', theme, 'The symbol and label tell you what’s inside. A gold border marks a larger selection.'],
       ] },
     { id: 'marks', section: 'run', title: west ? 'All 16 frontier marks' : slap ? 'All 16 hieroglyphs' : 'All 16 emoji marks',
       terms: 'mark cards scribe card bonuses material cartouche seal glass ' + Object.values(markSet(g)).map(m => m.name + ' ' + m.icon + ' ' + m.text).join(' '),
       paragraphs: [`Each playing card can have one {mark}, one material and one ${west ? 'brand' : slap ? 'cartouche' : 'ribbon'}. Tap the card in your deck to read its bonuses. A mark stays on that card for the run.`,
         (west ? 'Riverboat' : slap ? 'Standard' : 'Farmstead') + ' starts with plain cards. Everyone shares one deck by default, so any player can be dealt a marked card. In Classic there is no market.',
-        `At the market look for {${theme}}. {Playing cards} always offers at least two marked cards. {${marks}} lets you choose a bonus and apply it to an unmarked card. Each pick marks one card. Open {Deck} to see all your marks.`] },
+        'Look under {Services}. With {Add a card}, at least two choices carry marks. With {Mark a card}, pick a bonus and apply it to an unmarked card in your deck. Each pick marks one card. Open {Deck} to see all your marks.'] },
   ];
 }
 

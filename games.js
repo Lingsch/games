@@ -31,11 +31,11 @@ window.GAMES = [
   {
     title: "Lie, Cheat and Slap",
     folder: "liecheatslap",
-    version: "Build 2.2.0",
+    version: "Build 2.3.0",
     updated: "December 2026",
     kind: "Three card roguelites in one",
     blurb: "Bluff the barnyard in Bullshit, slip a card up your sleeve in Crooked 21 or race the Egyptian gods to slap the pile in Egyptian Ratscrew. Count cards, build your joker row and beat eight difficulties with each deck.",
-    facts: ["360 jokers, 120 decks, 48 card marks", "960 deck challenges, 45 trials", "Plays offline"],
+    facts: ["360 jokers, 120 decks, 48 card marks", "960 deck challenges, 45 trials, 40 pins", "Plays offline"],
     accent: "#e0674a"
   },
   {

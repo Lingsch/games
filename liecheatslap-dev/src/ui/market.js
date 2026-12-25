@@ -1,6 +1,6 @@
 import { farmVictory } from '../art/farm.js';
 // Between tables: getting paid, the market, jars, and the end of a run.
-import { h, tap, rich, num, set, sfx, music, wait, clamp, roll, pop, rand, safe, zoom } from './core.js';
+import { h, rich, num, set, sfx, music, wait, clamp, roll, pop, safe, zoom } from './core.js';
 import { picture, goodPicture, DPR } from './cards.js';
 import { overlay, btn, detail, toast, ask, sheetHeading, closeButton, bigPortrait, RAR, cardName, cardText } from './sheets.js';
 import { icon } from './icons.js';
@@ -8,16 +8,57 @@ import { MARKS } from '../core/marks.js';
 import { badge } from '../art/marks.js';
 import { Screen, trialOf, comingUp, unlockName, thumb, head, Shelf, WHYNOT, cant, showDid, pickCards, showDeck, showCombos, deckFan, skin } from './menus.js';
 import { drawHall } from '../art/hall.js';
-import { Brush, mural, canvas, C, shade } from '../art/kit.js';
+import { Brush, canvas } from '../art/kit.js';
 import { P } from '../art/props.js';
-import { B } from '../art/beasts.js';
+
 
 const vw = () => { const s = safe(); return (innerWidth - s.l - s.r) / zoom; }, vh = () => innerHeight / zoom;
-let stallCache = {}; function stall(mode, W, H) { // striped awning over a dark back room
-  const k = [mode, W, H].join(); if (stallCache.k !== k) { const px = Math.min(2, DPR), c = canvas(W * px, H * px), x = c.getContext('2d'); x.scale(px, px); const [a1, a2, bg] = mode==='cheat' ? ['#85452d','#dfab62','#2a1713'] : mode === 'lie' ? ['#1f6f55', '#efe2c0', '#231c33'] : ['#b23a24', '#efe2c0', '#2a1d18']; x.fillStyle = bg; x.fillRect(0, 0, W, H);
-    mural(x, W, H, px, 'stall' + mode, a => { for (let y = 60; y < H; y += 34) { a.r(-4, y, W + 8, 30, shade(bg, .06 + (y / 34 % 2) * .03), 1, shade(bg, -.4)); } const n = Math.max(7, Math.round(W / 54)), w = W / n; for (let i = 0; i < n; i++) { a.r(i * w, 0, w, 40, i % 2 ? a2 : a1, 1.2); a.s(`${i * w},40! ${i * w + w},40! ${i * w + w * .86},56 ${i * w + w / 2},61 ${i * w + w * .14},56`, i % 2 ? a2 : a1, 1.2); } for (const X of [W * .04, W * .96]) { a.r(X - 5, 40, 10, H, C.brick, 1.2); }   }, { wear: .22, grain: .7 }); const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(0,0,0,.05)'); g.addColorStop(.3, 'rgba(0,0,0,.25)'); g.addColorStop(1, 'rgba(0,0,0,.55)'); x.fillStyle = g; x.fillRect(0, 0, W, H); stallCache = { k, c }; }
-  const s = stallCache.c, c = canvas(s.width, s.height); c.getContext('2d').drawImage(s, 0, 0); c.className = 'hall'; return c;
+import { keeperScene } from '../art/keepers.js';
+
+// A service is the same saved offer as in earlier runs. The receipt and
+// description come from the actual offer, even when resuming mid-order.
+const STORES = {
+  lie: ['Mabel’s', 'Farm Stand'],
+  cheat: ['The Brass', 'Spur'],
+  slap: ['The Ibis', 'Quill'],
+};
+function serviceName(G, d) {
+  const move = G.id === 'slap' ? 'combo' : 'move';
+  return ({
+    joker: 'Recruit a joker', god: d.picks === 2 ? 'Raise two ' + move + 's' : 'Raise a ' + move,
+    card: d.picks === 2 ? 'Add two cards' : 'Add a card',
+    mark: d.picks === 2 ? 'Mark two cards' : 'Mark a card',
+    spell: d.picks === 2 ? 'Cast two spells' : 'Cast a spell', curse: 'Take a curse',
+  })[d.holds];
 }
+function illustration(G, g) {
+  return h('span.engraving' + (g.card ? '.playing' : '') + (g.kind === 'jar' ? '.insignia' : ''),
+    goodPicture(G, g, 94), g.finish ? h('i.fin.' + g.finish) : null);
+}
+const money = n => h('span.tender', icon('ring'), num(n));
+const caption = (G, g) => g.card ? cardName(g.card, G.id) : g.name;
+function description(G, g) {
+  const info = g.card ? cardText(G, g.card) : g.text;
+  const mark = g.card?.mark && MARKS[g.card.mark].name;
+  return h('span.explain', mark ? h('strong.markname', mark + ' · ') : null, rich(info || ''));
+}
+function entry(G, g, title, info, inspect, action, sold) {
+  const j = g.kind === 'joker' && G.jokers[g.id];
+  const rarity = j && RAR[j.rarity || j.r];
+  const flags = [g.gift && 'Omen', g.tablesLeft && '3-table rental', rarity, g.finish && G.finishes?.[g.finish]?.name].filter(Boolean);
+  const copy = h('span.entrycopy', h('span.entryname', title),
+    flags.length ? h('span.imprint', flags.join(' · ')) : null, info);
+  return h('div.billrow' + (sold ? '.settled' : ''),
+    h('button.inspect', { disabled: !!sold, 'aria-label': 'Inspect ' + title, tap: () => { sfx('click'); inspect(); } },
+      illustration(G, g), copy), sold ? h('span.stamp', sold) : action);
+}
+function storefront(G, s, wide) {
+  const [name, place] = STORES[G.id], size = wide ? 222 : Math.min(168, Math.round(vw() * .44));
+  const sign = h('div.shopname', h('span', name), h('b', place),
+    h('small', s.cards.length + ' cards  ·  ' + s.cards.filter(c => c.mark).length + ' marked'));
+  return h('div.storefront', sign, keeperScene(G.id, size, Math.round(size * .665), Math.min(2, DPR)));
+}
+
 const LINE = { table: 'Won at the table', round: 'Table won', sweep: 'Clean sweep', empty: 'Out first', interest: 'Interest, 1 for every 5', cartouche: 'Gold cartouches', omen: 'Omen' };
 
 export function cashOut(app, res) { // the lines come up one at a time
@@ -62,85 +103,70 @@ export class Market extends Screen {
   build() {
     const { app } = this, run = app.run, G = run.game, s = run.s;
     if (s.phase === 'jar' && this.el.firstChild) return;
-    const sh = run.shop(), W = Math.min(vw() - 24, 900), H = vh() - safe().t - safe().b, top = this.body?.scrollTop || 0;
-    const wide = W >= 565 && W > H * .94, flat = wide && H < 540;
-    const won = sh.won.filter(x => !x.sold), n = sh.goods.length;
-    this.shelf = new Shelf(app, run, { onChange: () => this.build() });
-    const w = wide ? clamp(Math.min((W - 110) / (n + 3), flat ? (H - 288) / 1.4 : H * .19), 65, 138)
-      : clamp(Math.min((W + 10) / Math.max(3, n) - 10, (H - 420) / 2.8), 65, 130);
-    const boxW = wide ? w : Math.min(w, Math.floor((W - 42) / 3));
-    const tile = (g, width) => {
-      const bundle = g.kind === 'jar' ? G.jars[g.id] : null, swap = fullRow(run, g);
-      const el = h('div.good' + (g.sold ? '.sold' : ''), { style: { width: width + 'px' } });
-      const name = g.name || (g.card ? cardName(g.card, G.id) : '');
-      const height = width * 1.4 + 'px';
-      if (g.sold) {
-        el.append(h('div.gone', { style: { height } }, bundle ? 'Opened' : 'Sold'));
-        return el;
-      }
-      const pic = h('button.gp', { style: { height }, 'aria-label': 'Inspect ' + name,
-        tap: () => { sfx('click'); this.look(g); } }, goodPicture(G, g, width),
-        g.finish ? h('i.fin.' + g.finish) : null, g.tablesLeft ? h('i.gift.rent', '3 tables') : g.gift ? h('i.gift', 'Omen') : null);
-      const label = bundle ? h('b.gn.bundlelabel', bundle.holds === 'card' && width < 104 ? 'Cards' : bundle.label, h('small', 'Pick ' + bundle.picks + ' of ' + bundle.size)) : h('b.gn', name);
-      const cost = h('span.pr', icon('ring'), String(g.price));
-      const action = swap ? 'Swap' : bundle ? 'Open' : g.price === 0 ? 'Free' : '';
-      const price = h('button.price' + (swap ? '.swap' : '') + (bundle ? '.openprice' : ''), {
-        'aria-label': `${swap ? 'Trade for' : bundle ? 'Open' : 'Buy'} ${name} for ${g.price} gold`,
-        tap: () => this.buy(g),
-      }, action, g.price ? cost : null);
-      if (!swap && !g.can) {
-        price.classList.add('off');
-        price.disabled = true;
-        if (bundle?.holds === 'mark' && !run.fitsBundle(g)) price.textContent = 'No room';
-      }
-      el.append(pic, label, price);
-      return el;
-    };
-    this.el.classList.toggle('compact', !wide && H < 620);
-    this.el.classList.toggle('flat', flat);
-    this.el.classList.toggle('broad', wide && !flat);
+    const sh = run.shop(), top = this.body?.scrollTop || 0, wide = vw() >= 715;
+    const won = sh.won.filter(x => !x.sold);
+    this.el.classList.toggle('spread', wide);
+    this.shelf = new Shelf(app, run, { w: Math.min(vw() - 20, 775), onChange: () => this.build() });
     this.goldEl = h('b', num(s.gold));
-    const reroll = btn(['Reroll', h('span.pr', icon('ring'), String(sh.reroll))], () => {
+    const offer = g => {
+      const d = g.kind === 'jar' && G.jars[g.id], swap = fullRow(run, g);
+      const name = d ? serviceName(G, d) : caption(G, g);
+      const price = h('button.till' + (swap ? '.tradein' : ''), {
+        'aria-label': (swap ? 'Trade for ' : d ? 'Order ' : 'Buy ') + name + ' for ' + g.price + ' gold',
+        tap: () => this.buy(g), disabled: !swap && !g.can,
+      }, swap ? h('small', 'Swap') : null, g.price ? money(g.price) : 'Free');
+      if (d?.holds === 'mark' && !run.fitsBundle(g)) price.textContent = 'No room';
+      const note = d ? h('span.explain', 'Choose ', h('b', d.picks + ' of ' + d.size), ' · ', d.label) : description(G, g);
+      const row = entry(G, g, name, note, () => this.look(g), price, g.sold && (d ? 'Done' : 'Sold'));
+      if (d) row.dataset.service = d.holds;
+      return row;
+    };
+    const refresh = h('button.refresh', { disabled: !sh.canReroll, 'aria-label': 'Refresh stock for ' + sh.reroll + ' gold', tap: () => {
       const r = run.reroll();
       if (!r.ok) return toast(WHYNOT[r.why]);
       sfx('shuffle'); this.build(); app.saveRun(true);
-      if (!set.calm) this.el.querySelector('.goods')?.animate([{ transform: 'translateY(-10px)', opacity: .3 }, { transform: 'none', opacity: 1 }], 200);
-    }, 'a small');
-    reroll.classList.toggle('off', !sh.canReroll);
-    const theme = s.game==='cheat' ? 'Saddlebags' : s.game === 'slap' ? 'Papyrus Scrolls' : 'Farm Boxes';
-    const summary = h('span', s.cards.length + ' cards · ' + s.cards.filter(c => c.mark).length + ' marked');
-    const offers = h('div.stall.counter', h('div.sech', summary, reroll), h('div.goods', sh.goods.map(g => tile(g, w))));
-    const sealed = h('div.two',
-      h('div.stall.sealed', h('div.sech', theme), h('div.goods', sh.jars.map(g => tile(g, boxW)))),
-      sh.amulet ? h('div.stall.am', h('div.sech', 'Amulet'), h('div.goods', tile(sh.amulet, boxW))) : null);
-    const loot = won.length ? h('div.stall.loot', h('div.sech', 'Thief · Keep one free'),
-      h('div.goods.won', won.map(g => tile(g, Math.min(88, boxW * .8))))) : null;
-    this.body = h('div.body', offers, sealed, loot, this.shelf.el);
-    this.el.replaceChildren(stall(s.game, innerWidth, innerHeight),
-      head('The market', () => app.pauseMenu(null), h('div.purse', icon('ring'), this.goldEl), () => app.title()), this.body,
+      if (!set.calm) this.el.querySelector('.inventory')?.animate([{ opacity: .2 }, { opacity: 1 }], 210);
+    } }, icon('reroll'), 'Refresh', money(sh.reroll));
+    const line = (label, right) => h('div.chapter', h('h2', label), h('i'), right);
+    const stock = h('section', line('Today’s stock', refresh), h('div.inventory', sh.goods.map(offer)),
+      won.length ? [line('Thief', sh.won.some(g => g.free) ? 'Keep one free' : 'Recovered goods'), ...won.map(offer)] : null);
+    const services = h('section', line('Services', 'Choose after paying'), sh.jars.map(offer),
+      sh.amulet ? [line('Gate amulet'), offer(sh.amulet)] : null);
+    this.body = h('div.body', h('div.store', storefront(G, s, wide), h('div.ledger', stock, services)), this.shelf.el);
+    this.el.replaceChildren(
+      head('Market · Gate ' + s.gate, () => app.pauseMenu(null), h('div.purse', icon('ring'), this.goldEl), () => app.title()), this.body,
       h('footer.duo', btn('Deck', () => showDeck(run), 'quiet'),
         btn(s.game !== 'slap' ? 'Moves' : 'Combos', () => showCombos(run), 'quiet'),
         btn('Next table', () => { run.leave(); app.saveRun(true); app.route(); }, 'gold')));
     this.body.scrollTop = top;
   }
   look(g) {
-    const run = this.app.run, swap = fullRow(run, g), bundle = g.kind === 'jar';
-    const label = swap ? 'Compare and swap' : !g.price ? 'Take it' : (bundle ? 'Open' : 'Buy') + ' for ' + g.price;
+    const run = this.app.run, swap = fullRow(run, g), G = run.game;
+    if (g.kind === 'jar') {
+      const d = G.jars[g.id];
+      return overlay('service', close => h('div.sheet',
+        sheetHeading(serviceName(G, d), close),
+        h('div.intaglio', illustration(G, g), h('h3', d.label)),
+        h('p', rich(d.text)), !run.fitsBundle(g) ? h('p.sub', 'You need ' + d.picks + ' unmarked ' + (d.picks === 1 ? 'card.' : 'cards.')) : null,
+        h('div.acts', btn('Cancel', close, 'quiet'),
+          btn('Order for ' + g.price + ' gold', () => { close(); this.buy(g); }, g.can ? 'gold' : 'off'))));
+    }
+    const label = swap ? 'Compare and swap' : !g.price ? 'Take it' : 'Buy for ' + g.price;
     const buy = { label, cls: !swap && !g.can ? 'off' : 'gold', fn: () => this.buy(g) };
-    detail({ game: run.game, run, kind: g.kind, id: g.id, card: g.card, finish: g.finish, tablesLeft:g.tablesLeft, actions: [buy], lore: 1 });
+    detail({ game: G, run, kind: g.kind, id: g.id, card: g.card, finish: g.finish, tablesLeft:g.tablesLeft, actions: [buy], lore: 1 });
   }
   async buy(g) { const { app } = this, run = app.run, r = fullRow(run,g) ? await tradePicker(run, g, g.key) : run.buy(g.key); if (!r) return; if (!r.ok) { sfx('no'); toast(r.why === 'room' ? (g.kind === 'joker' ? 'No room for another joker. Sell one first.' : 'No room. Use or sell an item first.') : WHYNOT[r.why] || 'Not now.'); return; } sfx('buy'); app.saveRun(true); if (run.s.phase === 'jar') { roll(this.goldEl, run.s.gold, 200); this.jar(); return; } showDid(run, (r.did || []).filter(d => !['gold', 'jokerNew', 'item', 'cardNew', 'jar'].includes(d.type))); if (g.kind === 'card') toast(`{${cardName(g.card, run.s.game)}} joins your deck`, picture('face', { ...g.card, game: run.s.game }, 34)); this.build(); pop(this.goldEl, 1.3); }
   async jar() { const run=this.app.run; await openJar(this.app); if (!run || this.dead || this.app.run!==run || this.app.screen!==this) return; this.app.saveRun(true); if (this.app.run.s.phase === 'jar') return; if (this.app.run.s.phase !== 'shop') this.app.route(); else this.build(); }
 }
 
-// Omens and purchased scrolls or boxes use the same picker. Cards stay hidden until opened.
+// Omens and paid services share the same selection screen.
 export function openJar(app) {
-  const run = app.run, G = run.game, noun = G.id==='cheat' ? 'saddlebag' : G.id === 'slap' ? 'scroll' : 'box';
+  const run = app.run, G = run.game;
   sfx('jar');
   return overlay('jarov', close => {
-    const box = h('div.sheet.big.jarbox');
+    const box = h('div.sheet.receipt', { 'data-game': G.id });
     const leave = async () => {
-      const yes = await ask('Leave this ' + noun + '?', 'You’ll lose the remaining picks. Anything you already took stays yours.', 'Leave ' + noun, 'Keep choosing');
+      const yes = await ask('Finish choosing?', 'You’ll lose the remaining picks. Anything you already took stays yours.', 'Finish', 'Keep choosing');
       if (yes && app.run === run && run.s.phase === 'jar') { run.skip(); close(); }
     };
     const take = async (i, c, def) => {
@@ -168,34 +194,23 @@ export function openJar(app) {
     const draw = first => {
       const j = run.jar();
       if (!j || run.s.phase !== 'jar') { close(); return; }
-      const kind = G.jars[j.id].holds, n = j.cards.length;
-      const w = clamp(Math.min((Math.min(vw(), 760) - 64) / Math.min(n, vw() < 520 ? 3 : 5) - 10, vh() * .22), 72, 140);
+      const service = G.jars[j.id], kind = service.holds;
       const choice = (c, i) => {
-        const name = c.card ? cardName(c.card, G.id) : c.name;
         const def = c.kind === 'mark' ? { ...MARKS[c.id], id: c.id, inscribe: true, targets: { min: 1, max: 1 } }
           : c.id ? { god: G.gods, spell: G.spells, curse: G.curses, joker: G.jokers }[c.kind]?.[c.id] : null;
-        const text = c.card ? cardText(G, c.card) : c.text;
-        const pic = h('div.gp', { style: { height: w * 1.4 + 'px' }, 'aria-label': 'Inspect ' + name },
-          goodPicture(G, c, w), c.finish ? h('i.fin.' + c.finish) : null);
-        const el = h('div.jc' + (c.taken ? '.taken' : ''), { style: { width: w + 'px' } }, pic);
-        if (!c.taken) {
-          const swap = fullRow(run, c), label = swap ? 'Swap' : c.kind === 'mark' ? 'Apply' : c.card ? 'Add' : 'Take';
-          tap(pic, () => {
-            sfx('click');
-            detail({ game: G, run, kind: c.kind, id: c.id, card: c.card, finish: c.finish,
-              actions: [{ label: swap ? 'Compare and swap' : label, cls: 'gold', fn: () => take(i, c, def) }] });
-          });
-          el.append(h('b.jn', name), c.card?.mark ? h('b.markname', MARKS[c.card.mark].name) : '',
-            h('p.jt', rich(text)), btn(label, () => take(i, c, def), 'gold small'));
-        } else el.append(h('b.jn', 'Taken'));
-        if (first && !set.calm) el.animate([{ transform: 'translateY(30px) scale(.7)', opacity: 0 }, { transform: 'none', opacity: 1 }],
-          { duration: 240, delay: i * 55, easing: 'cubic-bezier(.2,1.3,.4,1)', fill: 'backwards' });
-        return el;
+        const swap = fullRow(run, c), label = swap ? 'Swap' : c.kind === 'mark' ? 'Apply' : c.card ? 'Add' : 'Take';
+        const inspect = () => detail({ game: G, run, kind: c.kind, id: c.id, card: c.card, finish: c.finish,
+          actions: [{ label: swap ? 'Compare and swap' : label, cls: 'gold', fn: () => take(i, c, def) }] });
+        const row = entry(G, c, caption(G, c), description(G, c), inspect,
+          h('button.till', { tap: () => take(i, c, def) }, label), c.taken && 'Taken');
+        if (first && !set.calm) row.animate([{ transform: 'translateX(-8px)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+          { duration: 180, delay: i * 40, fill: 'backwards' });
+        return row;
       };
-      const note = kind === 'mark' ? 'Choose a mark, then a card to put it on.'
-        : kind === 'card' ? 'Add your picks to the deck for the next deal.' : 'Tap a picture for details.';
-      box.replaceChildren(sheetHeading(j.name, leave), h('p.sub', h('b', j.picks + (j.picks === 1 ? ' pick left. ' : ' picks left. ')), note),
-        h('div.jarcards', j.cards.map(choice)),
+      const note = kind === 'mark' ? 'Choose a mark and an unmarked card.'
+        : kind === 'card' ? 'Add your choices to this run’s deck.' : 'Tap a name to inspect it.';
+      box.replaceChildren(sheetHeading(serviceName(G, service), leave), h('p.sub', h('b', j.picks + (j.picks === 1 ? ' pick left. ' : ' picks left. ')), note),
+        h('div.orderlist', j.cards.map(choice)),
         h('div.acts', btn(j.cards.some(c => c.taken) ? 'Leave the rest' : 'Take nothing', () => { run.skip(); sfx('click'); close(); }, 'quiet')));
     };
     draw(true);

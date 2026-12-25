@@ -4,7 +4,7 @@ import * as esbuild from 'esbuild'; import fs from 'node:fs'; import path from '
 const root = path.resolve(import.meta.dirname, '..'), read = f => fs.readFileSync(path.join(root, f)), site = process.argv.includes('--site');
 const font = f => read('tools/font/' + f).toString('base64'); const version = JSON.parse(read('package.json')).version;
 const js = await esbuild.build({ entryPoints: [path.join(root, 'src/ui/main.js')], bundle: true, write: false, format: 'iife', minify: !process.argv.includes('--dev'), target: ['safari15', 'chrome100'], logLevel: 'error', define: { VERSION: JSON.stringify(version) } });
-const css = await esbuild.transform(read('src/ui/style.css').toString()+'\n'+read('src/ui/cheat.css').toString(), { loader: 'css', minify: true, target: ['safari15'] });
+const css = await esbuild.transform(['style','cheat','market','honors'].map(name => read('src/ui/'+name+'.css').toString()).join('\n'), { loader: 'css', minify: true, target: ['safari15'] });
 const faces = `@font-face{font-family:Lintel;src:url(data:font/woff2;base64,${font('Lintel.woff2')}) format("woff2")}@font-face{font-family:Lintel;font-weight:900;src:url(data:font/woff2;base64,${font('Lintel-Heavy.woff2')}) format("woff2")}`;
 const code = js.outputFiles[0].text.replace(/<\/script/g, '<\\/script'), put = (s, k, v) => s.replace(k, () => v);
 let html = read('src/index.html').toString(); html = put(html, '<!--HEAD-->', `<style>${faces}${css.code}</style>`); html = put(html, '<!--BODY-->', `<script>${code}</script>`);

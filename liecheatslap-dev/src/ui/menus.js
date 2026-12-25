@@ -1,3 +1,4 @@
+import { honorState, awardPin, renderHonors } from './honors.js';
 import {backName,badgeArt} from '../art/west.js';
 import {saloonBoard,WEST_BOARDS} from '../art/saloon.js';
 const westName=id=>WEST_BOARDS[id]||backName(id);
@@ -41,12 +42,13 @@ export class Title extends Screen {
   layout() { const m = this.el.querySelector('.modes').getBoundingClientRect(), l = this.el.querySelector('.w4').getBoundingClientRect(), beside = l.right < m.left; document.body.style.setProperty('--hint', Math.round(beside ? 10 : Math.max((l.bottom + m.top) / 2 - 20, m.top - 52)) + 'px'); }
   build() {
     const { app } = this, m = app.mode, saved = app.savedRun(m), W = vw() * zoom, H = innerHeight, wide = W > H * 1.05, tight = wide ? H < 460 : H < (saved ? 740 : 660); this.el.dataset.game = m;
-    const swW = Math.min(wide ? 196 : 180,(vw() - 78) / 3), swH = Math.min(wide ? H * (tight ? .235 : .27) : H * (tight ? .15 : .18), 150); const half = (id, name, sub) => { const on = id === m, b = h('button.mode' + (on ? '.on' : ''), { 'aria-pressed': on, tap: () => { if (id !== app.mode) { app.setMode(id); sfx('switch'); this.build(); music('menu', { mode: id }); } } }); const c = modeArt(swW, swH, DPR, id); c.style.width = swW + 'px'; c.style.height = swH + 'px'; const sv = app.savedRun(id); b.append(c, h('b', name), h('small', sub)); if (sv) b.append(h('i.sv', sv.split(',')[0])); return b; };
+    const {pins,fresh} = honorState(app);
+    const swW = Math.min(wide ? 196 : 180,(vw() - 78) / 3), swH = Math.min(wide ? H * (tight ? .235 : .27) : H * (tight ? .15 : .18), 150); const half = (id, name, sub) => { const on = id === m, b = h('button.mode' + (on ? '.on' : ''), { 'aria-pressed': on, tap: () => { if (id !== app.mode) { app.setMode(id); sfx('switch'); this.build(); music('menu', { mode: id }); } } }); const c = modeArt(swW, swH, DPR, id); c.style.width = swW + 'px'; c.style.height = swH + 'px'; const sv = app.savedRun(id); b.append(c, h('b', name), h('small', sub)); if (pins[id]) b.append(awardPin(pins[id])); if (sv) b.append(h('i.sv', sv.split(',')[0])); return b; };
     this.el.replaceChildren(hallCanvas(m), h('div.light'), h('div.titlebox' + (wide ? '.wide' : '') + (tight ? '.tight' : ''),
       h('div.logo', { 'aria-label': 'Lie, Cheat and Slap' }, h('span.w1' + (m === 'lie' ? '.lit' : ''), 'Lie,'), h('span.w2' + (m === 'cheat' ? '.lit' : ''), 'Cheat'), h('span.w3', 'and'), h('span.w4' + (m === 'slap' ? '.lit' : ''), 'Slap')),
       h('div.below', h('div.modes', { role: 'group', 'aria-label': 'Choose a game' }, half('lie', 'Lie', 'Bullshit'), half('cheat', 'Cheat', 'Crooked 21'), half('slap', 'Slap', 'Egyptian Ratscrew')),
         h('div.plays', saved ? btn(['Continue', h('small', saved)], () => app.resume(), 'gold wide two') : null, btn(saved ? 'New run' : 'Play', () => app.show(new Setup(app)), (saved ? 'a' : 'gold') + ' wide'), h('div.pairs', ...[['Classic', 'Plain cards', () => app.classic()], ['Trials', 'Hard starts', () => app.show(new Trials(app))], ['Custom', 'Your own rules', () => app.show(new Custom(app))]].map(([n, t, f]) => btn(tight ? n : [n, h('small', t)], f, 'quiet' + (tight ? '' : ' two'))))),
-        h('nav.icons', ...[['book', 'Collection', () => app.show(new Collection(app))], ['help', 'Guide', () => openGuide(app.mode)], ['board', 'Tables', () => app.show(new Looks(app))], ['gear', 'Settings', () => settings(app)], ['flask', 'Test', () => app.testTable()]].map(([i, n, f]) => h('button.nav', { tap: () => { sfx('click'); f(); } }, icon(i), h('span', n)))))));
+        h('nav.icons', ...[['book', 'Collection', () => app.show(new Collection(app))], ['help', 'Guide', () => openGuide(app.mode)], ['board', 'Tables', () => app.show(new Looks(app))], ['gear', 'Settings', () => settings(app)], ['flask', 'Test', () => app.testTable()]].map(([i, n, f]) => h('button.nav', { tap: () => { sfx('click'); f(); } }, icon(i), h('span', n, n==='Collection' && fresh[m] ? h('i.pin-dot',{'aria-label':'New achievement'}) : null)))))));
   }
 }
 
@@ -178,7 +180,7 @@ export function markList(game, ids, choose) {
 export function markGuide(game) {
   return overlay('markguide', close => h('div.sheet', h('h2', game === 'cheat' ? 'Frontier marks' : game === 'slap' ? 'Hieroglyphs' : 'Emoji marks'),
     h('p', `A mark stays with its card for the run, alongside any material and ${game==='cheat' ? 'brand' : game === 'lie' ? 'ribbon' : 'cartouche'}. ` +
-      (game==='cheat' ? 'Open a Playing cards or Marks saddlebag.' : game === 'slap' ? 'Open a Playing cards or Glyphs scroll.' : 'Open a Playing cards or Emoji box.')),
+      'Look for Add a card or Mark a card under Services at the market.'),
     markList(game, Object.keys(markSet(game))), h('div.acts.stick', btn('Close', () => close(), 'quiet'))));
 }
 
@@ -201,7 +203,7 @@ export function showDeck(run) {
       body.replaceChildren(h('div.cardoffers', rows));
     }, 'small markedonly') : h('b', '0 marked');
     return h('div.sheet.big', h('h2', `Your deck, ${s.cards.length} cards`),
-      h('p.sub', note + (canMark && !marked.length ? (s.game==='cheat' ? ' Look for Playing cards or Marks in Saddlebags.' : s.game === 'slap' ? ' Look for Playing cards or Glyphs in Papyrus Scrolls.' : ' Look for Playing cards or Emoji in Farm Boxes.') : '')),
+      h('p.sub', note + (canMark && !marked.length ? ' Look for Add a card or Mark a card under Services at the market.' : '')),
       canMark ? h('div.markhead', toggle, btn('All 16 marks', () => markGuide(s.game), 'small quiet'), btn('Materials', () => openGuide(s.game, 'materials'), 'small quiet')) : null,
       body, h('div.acts', btn('Close', () => close(), 'quiet')));
   });
@@ -219,7 +221,8 @@ export class Collection extends Screen {
   resized() { this.fill(); }
   build() { const G = GAMES[this.app.mode]; this.tabs = h('div.tabsrow'); this.body = h('div.body.grid'); this.el.replaceChildren(hallCanvas(this.app.mode, true), h('div.veil'), head(GNAME[this.app.mode] + ' collection', () => this.app.title()), this.tabs, this.body); this.fill(); }
   fill() {
-    const { app } = this, g = app.mode, G = GAMES[g], pr = app.profile, T = [['jokers', 'Jokers'], ['record', 'Record'], ['progress', 'Progress'], ['legends', 'Legendary'], ['gods', g==='cheat' ? 'Posters' : g === 'lie' ? 'Tractor Cards' : 'Gods'], ['spells', 'Spells'], ['curses', 'Curses'], ['amulets', 'Amulets'], ['rivals', 'Regulars'], ['gatekeepers', 'Gatekeepers']]; this.tabs.replaceChildren(...T.map(([id, n]) => h('button.tb' + (this.tab === id ? '.on' : ''), { tap: () => { this.tab = id; sfx('click'); this.fill(); this.body.scrollTop = 0; } }, n))); requestAnimationFrame(() => this.tabs.querySelector('.on')?.scrollIntoView({ inline: 'center', block: 'nearest' })); this.io?.disconnect(); const w = clamp((Math.min(vw(), 900) - 30) / Math.max(4, Math.floor(Math.min(vw(), 900) / 92)) - 8, 62, 100);
+    const { app } = this, g = app.mode, G = GAMES[g], pr = app.profile, T = [['jokers', 'Jokers'], ['honors', 'Achievements'], ['record', 'Record'], ['progress', 'Progress'], ['legends', 'Legendary'], ['gods', g==='cheat' ? 'Posters' : g === 'lie' ? 'Tractor Cards' : 'Gods'], ['spells', 'Spells'], ['curses', 'Curses'], ['amulets', 'Amulets'], ['rivals', 'Regulars'], ['gatekeepers', 'Gatekeepers']]; this.tabs.replaceChildren(...T.map(([id, n]) => h('button.tb' + (this.tab === id ? '.on' : ''), { tap: () => { this.tab = id; sfx('click'); this.fill(); this.body.scrollTop = 0; } }, n))); requestAnimationFrame(() => this.tabs.querySelector('.on')?.scrollIntoView({ inline: 'center', block: 'nearest' })); this.io?.disconnect(); const w = clamp((Math.min(vw(), 900) - 30) / Math.max(4, Math.floor(Math.min(vw(), 900) / 92)) - 8, 62, 100);
+    if (this.tab === 'honors') return renderHonors(this);
     if (this.tab === 'progress') return this.progress();
     if (this.tab === 'record') return this.record(); const kind = { legends: 'joker', jokers: 'joker', gods: 'god', spells: 'spell', curses: 'curse', amulets: 'amulet', rivals: 'rival', gatekeepers: 'gatekeeper' }[this.tab], all = this.tab === 'legends' ? Object.keys(G.jokers).filter(id=>G.jokers[id].r==='L') : Object.keys(G[this.tab]), seen = all.filter(i => pr.found(g, kind, i)); const io = this.io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); e.target._draw(); } }, { root: this.body, rootMargin: '300px' });
     this.body.className = 'body grid'; this.body.replaceChildren(h('p.tally', `${seen.length} of ${all.length} found`),
@@ -227,6 +230,7 @@ export class Collection extends Screen {
       ...all.map(id => { const f = pr.found(g, kind, id), people = kind === 'rival' || kind === 'gatekeeper', el = h('button.cell' + (f ? '' : '.unk'), { style: { width: w + 'px', height: w * (people ? 1.16 : 1.4) + 'px' }, 'aria-label': f ? G[this.tab==='legends'?'jokers':this.tab][id].name : 'Not found yet' }); el._draw = () => { el.append(f ? people ? bigPortrait(id, w, {}, g) : goodPicture(G, { kind, id }, w) : h('div.mystery', icon(kind === 'joker' && !pr.open(g, 'jokers', id) ? 'lock' : 'help'))); }; io.observe(el); tap(el, () => { sfx('click'); if (f) return people ? detail({ game: G, kind: 'rival', id }) : detail({ game: G, kind, id, lore: 1 }); const goal = kind === 'joker' && !pr.open(g, 'jokers', id) ? pr.goal(g, 'jokers', id) : null; toast(goal ? `Locked. ${goal.text}${goal.need > 1 ? ` (${num(goal.have)} of ${num(goal.need)})` : ''}` : people ? 'You haven’t met yet.' : this.tab==='legends' ? 'Available through {' + G.curses.c_soul.name + '} in a regular run.' : 'Not found yet.'); }); return el; }));
   }
   progress() {
+    const {book,pins} = honorState(this.app);
     const {app} = this, trials = store.get('trials', {});
     const games = ['lie','cheat','slap'], all = games.map(g => completion(app.profile,g,trials));
     const sum = id => [0,1].map(i => all.reduce((n,p)=>n+p[id][i],0));
@@ -247,9 +251,10 @@ export class Collection extends Screen {
         page.body.scrollTop = 0;
       };
       return h('section.sheet.plain.goalbox',{'data-game':g},
-        h('div.goalintro',award(g,39,Math.max(1,...Object.values(app.profile.s[g].marks)),d.checks[0] ? 'won' : 'locked'),
+        h('div.goalintro',pins[g] ? awardPin(pins[g],45) : award(g,39,Math.max(1,...Object.values(app.profile.s[g].marks)),d.checks[0] ? 'won' : 'locked'),
           h('div',h('h2',GNAME[g]),h('small',d.mastered.join(' / ')+' decks mastered'))),
         meter(label,d.checks,open('record')),meter('Trials beaten',d.trials,open('trials')),
+        meter('Achievements',[book[g].filter(a=>a.earned).length,book[g].length],open('honors')),
         meter('Collection',d.collection,open('jokers')),meter('Legendaries found',d.legends,open('legends')),
         meter('Tables',d.boards,open('looks')),meter('Card backs',d.backs,open('looks')));
     });

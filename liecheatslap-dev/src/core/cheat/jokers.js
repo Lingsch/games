@@ -187,7 +187,7 @@ joker('bluff','The Bluff','U','Earn {4 gold} for beating a gatekeeper with no sw
   {on:{settle:({t,pay})=>{if(t.keeper&&!t.stats.swaps)pay(4);}}});
 joker('awning','Trading Post','U','Markets offer {one extra item} on each new roll',
   {mods:{shopSlots:v=>v+1}});
-joker('wrench','Monkey Wrench','U','Rerolls cost {2 less gold}, down to zero',
+joker('wrench','Monkey Wrench','U','Refreshing stock costs {2 less gold}, down to zero',
   {mods:{reroll:v=>v-2}});
 joker('talltimber','Tall Timber','U','Each 10, face card or ace in your winning hand gives {+3 mult}, up to 9',
   x=>x.mult(3*Math.min(3,count(x.cards,tall))),inShoe(tall));

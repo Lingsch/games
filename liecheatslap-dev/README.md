@@ -1,6 +1,15 @@
 # Lie, Cheat and Slap handoff
 
-24 December 2026, version 2.2.0.
+25 December 2026, version 2.3.0.
+
+## Merchant shops and achievement pins
+
+Mabel’s Farm Stand serves Lie, The Brass Spur serves Cheat and The Ibis Quill serves Slap. On a phone, scroll down the ledger for stock, services, the gate amulet and your belongings. Wide screens open the ledger across two pages. Tap an entry for details. The gold button buys immediately. Refresh changes the stock and leaves services and the amulet in place. A service shows the number of available picks and choices before purchase.
+
+Open Collection → Achievements to see 12 pins per game and four shared pins. Existing progress counts. Tap an earned pin to wear it on the title screen and in Progress. Each game remembers one pin locally. Grandmaster requires the other 39. All rewards are cosmetic.
+
+The 2.2.0 balance sweep covered 288,000 runs. Both simulated players went winless in 10 Lie and two Slap deck and difficulty combinations on the tested seeds. All 12 decks introduced in 2.2.0 recorded wins on each difficulty with at least one strategy. Version 2.3.0 preserves scoring, odds, inventory, prices, progression rules and saved run data. A direct comparison of all 960 deck and difficulty combinations matched the previous build through refresh, buying, choosing, reloading and dealing again.
+
 
 ## Rosters and progression
 
@@ -37,7 +46,7 @@ Choose Cheat at the title. Riverboat on Greenhorn uses a shared 52-card shoe and
 
 Use seed ACE104 on the starting deck. Hit the opening 16. Select the eight, swap it with the five up your sleeve and stand on 21. The first win earns 637 points. The count includes the first sleeve card and all other revealed cards exactly once. The Pocket Ledger shows unseen rank totals, including the hidden dealer card. It never identifies that card.
 
-The market sells Saddlebags and Wanted Posters. Its 40 decks have eight independent difficulty badges each. Cheat has 120 jokers including ten Legendaries, 16 frontier marks, 8 materials, 4 brands, 15 moves, 17 gatekeepers, 30 other dealers and 15 trials. The collection, guide, records and ongoing runs are separate for all three games. Classic is one honest blackjack hand with ties replayed. Trials and custom runs award no progress.
+The Brass Spur sells Wanted Posters and other upgrades. Its 40 decks have eight independent difficulty badges each. Cheat has 120 jokers including ten Legendaries, 16 frontier marks, 8 materials, 4 brands, 15 moves, 17 gatekeepers, 30 other dealers and 15 trials. The collection, guide, records and ongoing runs are separate for all three games. Classic is one honest blackjack hand with ties replayed. Trials and custom runs award no progress.
 
 Run the suite with npm test. The simulation in tools/cheatbot.mjs uses only public information. Browser checks use simulated mobile screens. Test physical iPhones separately.
 
@@ -57,7 +66,7 @@ Slap releases the player's deck animation when the table closes. Only three over
 
 A burn during a landing now waits for the new challenge to resolve before deciding who plays next. A pending play is rescheduled if a burn or theft empties that seat's stack. Older saves with an empty play in flight or in the pile can resume.
 
-Ember Bowl and Burnt Offering are Rare. Their effects and prices are unchanged. Each game has ten Legendary jokers. Look for Curse of the Open Mouth in a Curses scroll, or Wolf at the Door in a Curses box. If the cheapest joker takes no slot and the row is full, the replacement keeps that feature.
+Ember Bowl and Burnt Offering are Rare. Their effects and prices are unchanged. Each game has ten Legendary jokers. Choose Take a curse for a chance at Curse of the Open Mouth in Slap or Wolf at the Door in Lie. If the cheapest joker takes no slot and the row is full, the replacement keeps that feature.
 
 Lie's 15 Tractor Cards raise its 15 moves. Slap uses God Cards. Internal IDs stay the same so cards, unlocks and saves carry over. In the guide, The run lists Tractor Cards and Legendary jokers.
 
@@ -77,8 +86,8 @@ New runs share one deck by default. Slap lets you turn this off in setup or Cust
 
 | Market area | How it works |
 |---|---|
-| Main row | Starts with two offers, including a joker. Ankh upgrades expand the row. Reroll replaces the main offers and keeps unclaimed omen gifts. |
-| Papyrus Scrolls in Slap, Farm Boxes in Lie | Two different categories per visit. Check category, price and number of picks before paying. The contents stay hidden until opened. Unused picks are lost when you leave. |
+| Today’s stock | Starts with two offers, including a joker. Ankh upgrades expand the row. Refresh replaces the main offers and keeps unclaimed omen gifts. |
+| Services | Two different categories per visit. Check category, price and number of picks before paying. You see the choices after you pay. Unused picks are lost when you leave. |
 | Amulet | One offer stays for the gate. Buying it takes it off sale for the rest of that gate. |
 | Thief in Slap | Keep one free card from the cards you won from rivals. |
 
@@ -92,11 +101,11 @@ Cards enter the next deal and can go to any seat at a shared table. In Lie they 
 
 Open Guide on the title or Game guide from Pause. Search the selected game, or browse Basics, Combos or Moves, The run, Materials and Bosses. Tap a gatekeeper’s rule at a gate, Rule explained on their portrait, or a combo or move in its list to see its entry. The guide uses the same examples in every location. Switching games inside it leaves the run alone.
 
-X closes the current menu. At the gate or market it saves and leaves. Closing a scroll or box with X asks before discarding unclaimed picks. In Settings, Rival card speed adjusts future rival play delays from 0.5× to 3× in steps of 0.25×. Default is 1×. This preference stays on the device. It leaves valid slap windows, planned hand actions, grace periods, player timers and calls alone. Counting speed is separate.
+X closes the current menu. At the gate or market it saves and leaves. Closing an unfinished order with X asks before discarding unclaimed picks. In Settings, Rival card speed adjusts future rival play delays from 0.5× to 3× in steps of 0.25×. Default is 1×. This preference stays on the device. It leaves valid slap windows, planned hand actions, grace periods, player timers and calls alone. Counting speed is separate.
 
 ## Where it stands
 
-Play all three games at https://lingsch.github.io/games/liecheatslap/. The eight gates now have steeper bets and shorter windows to score. Each market has at least one joker and two sealed offers. When the row fills, select Swap to see your trade credit and confirm the net cost. The replacement takes the same position.
+Play all three games at https://lingsch.github.io/games/liecheatslap/. The eight gates now have steeper bets and shorter windows to score. Each market has at least one joker and two services. When the row fills, select Swap to see your trade credit and confirm the net cost. The replacement takes the same position.
 
 | | Slap | Lie |
 |---|---|---|
@@ -131,7 +140,7 @@ It needs Node 22 or newer. The browser checks use Google Chrome at `/usr/bin/goo
 
 You are dead, and eight gates of card players stand between you and the western horizon. Each gate has three tables: two gamblers, then a gatekeeper with a power of its own. Every table sets a bet. Reach it and you get paid and visit the market. Miss it and the run is over.
 
-The market sells jokers, spells, combos, sealed choices and amulets. Buy God Cards in Slap or Tractor Cards in Lie. Sealed choices can also bring new playing cards, marks and curses.
+The market sells jokers, spells, combos, services and amulets. Buy God Cards in Slap or Tractor Cards in Lie. Services can also bring new playing cards, marks and curses.
 
 Slap: everyone feeds one pile, and the first hand down on a double, a sandwich, a run or another combo takes it. You score the combo's chips plus every card in the pile, times the mult. Face cards start a challenge, and winning one scores the pile without a slap. A wrong slap burns your cards.
 
@@ -231,7 +240,7 @@ The engine in `src/core` knows nothing about the screen. Every frame the screen 
 | To change | Go to |
 |---|---|
 | A joker's name, text, price or rarity | `src/content/slap.js`, `src/content/lie.js`. God Cards and Tractor Cards, gatekeepers, and each game’s spells and amulets are worded there too |
-| Card bonuses, badges and sealed offers | `src/core/marks.js`, `src/art/marks.js`, `src/art/market.js`, `src/core/run.js`, `src/ui/market.js` |
+| Card bonuses, badges and services | `src/core/marks.js`, `src/art/marks.js`, `src/art/market.js`, `src/core/run.js`, `src/ui/market.js` |
 | What a joker does | `jokers.js` in `slap/` and `lie/`. How effects are built: `src/core/effects.js` |
 | Shared item effects and game-specific names | `src/content/shared.js`, `src/content/farm.js` and `src/content/lie.js` |
 | What spells, curses, amulets and omens do | `src/core/items.js`, then `spells.js` and `amulets.js` in both folders |
@@ -246,7 +255,8 @@ The engine in `src/core` knows nothing about the screen. Every frame the screen 
 | The table on screen | `src/ui/table.js` for both games, then `src/ui/slap.js` and `src/ui/lie.js` |
 | Guide and examples | `src/ui/guide.js`, `src/ui/guide-slap.js`, `src/ui/guide-lie.js` |
 | Menus, gates, settings | `src/ui/menus.js`, `src/ui/sheets.js` |
-| The market and payouts on screen | `src/ui/market.js` |
+| The market and payouts on screen | `src/ui/market.js`, `src/ui/market.css`, `src/art/keepers.js` |
+| Achievement pins | `src/core/honors.js`, `src/ui/honors.js`, `src/ui/honors.css` |
 | Pictures, all drawn in code | `src/art/` |
 | Sound and music, all made in code | `src/audio/audio.js` |
 
@@ -267,7 +277,7 @@ Build with `node tools/build.mjs --dev` before any browser check. `tools/TESTING
 | Balance, Lie | `node tools/liesim.mjs hearts standard good 100` | Compare hearts on the same seeds |
 | Burns and recovery | `node tools/play.mjs "" 393x852@3 shots/burn tools/burn.js` | 25 burns, Rare tags, saved pile, Continue and the next deal |
 | Guide and menus | `node tools/play.mjs "" 390x760@1 shots/guide tools/guide.js` | Search, illustrations, nested exits, speed and saves |
-| Shared deck market | `G=slap node tools/play.mjs "" 390x760@1 shots/buy tools/card-market.js`, then Lie with Bigger text | Reroll, open, add, reload, cancel, mark, inspect marks and deal |
+| Shared deck market | `G=slap node tools/play.mjs "" 390x760@1 shots/buy tools/card-market.js`, then Lie with Bigger text | Refresh, order, add, reload, cancel, mark, inspect marks and deal |
 | Marks and swaps | `G=lie node tools/play.mjs "" 375x548@2 shots/lie tools/marks.js`, then Slap at 844x390 | 16 guide rows, 2 successful trades, return to the table |
 
 In 1.4.0 the average Slap bot won 22 of 50 Standard Feather runs and the good Lie bot won 26 of 50. Both can now spend mark picks. The installed build and the standalone file passed cold offline launch and resume checks in Chromium with the server stopped.

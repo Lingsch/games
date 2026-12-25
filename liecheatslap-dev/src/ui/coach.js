@@ -9,7 +9,7 @@ const T = {
     start: ['Pick your cards and play them face down. Match the {claim} or try to bluff your rivals.', 10000], call: ['Think they’re lying? {Call it} before the next play. Call wrong and the pile is yours.', 7000], score: ['Cards add {chips}, what you did adds {mult}. Chips times mult is your score.', 6500],
     sus: ['The eye on a face shows how much they {suspect you}. When it’s wide open, tell the truth: if they call you, it pays well.', 8000], caught: ['Caught, so the pile is yours. A {heavy hand} makes everything score less.', 6000], tell: ['Did you see that? Everybody has a {tell}, and it mostly shows when they lie. Tap a face to read up on it.', 8000],
   },
-  any: { gate: ['Score the {bet} to win a table. Win three to pass a gate. At the third sits a {gatekeeper}, who bends the rules.', 9000], market: ['Spend your gold here. {Jokers} change how you score. Tap anything to read it before you buy.', 8000], items: ['{Items} wait here until you use them. Tap one to see what it does.', 6500] },
+  any: { gate: ['Score the {bet} to win a table. Win three to pass a gate. At the third sits a {gatekeeper}, who bends the rules.', 9000], market: ['Tap an item to read it. {Refresh} changes only Today’s stock. For {Services}, pay first, then choose.', 8000], items: ['{Items} wait here until you use them. Tap one to see what it does.', 6500] },
 };
 export function coach(app) {
   const seen = new Set(store.get('seen', [])); let box, last = -1e9;

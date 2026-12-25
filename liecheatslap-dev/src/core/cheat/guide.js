@@ -28,10 +28,10 @@ export const CHEAT_BASICS=[
     'The {Pocket Ledger} joker shows how many of each rank are unseen, including the hidden dealer card. It adds 2 mult on a win if the count was +3 or higher when you stood.',
     'If fewer than 12 cards remain between deals, the discards go back into the shoe. The count resets. Your sleeve stays out of that shuffle.',
   ],[{cards:['2♥','6♣','K♠','9♦'],text:'Add one twice, subtract one for the King and ignore the nine. The count is +1.'}]),
-  topic('cheat-score','Scoring and Wanted Posters','pot chips mult scoring moves levels poster saddlebag',[
+  topic('cheat-score','Scoring and Wanted Posters','pot chips mult scoring moves levels poster service broker',[
     'A win always scores Payday with either Straight Arrow or Crooked Hand. Add the chips and mult of each matching move, then count the cards in your hand. Aces give 11 chips even when they count as 1 toward 21.',
     'Apply card bonuses and jokers, then multiply total chips by total mult. A loss or tie pays zero points.',
-    'Each move earns 1 XP when it scores. Every 6 XP raises it one level. A {Wanted Poster} raises its matching move immediately. Look for posters at the market or in a saddlebag.',
+    'Each move earns 1 XP when it scores. Every 6 XP raises it one level. A {Wanted Poster} raises its matching move immediately. At The Brass Spur, buy a poster from {Today’s stock} or order {Raise a move} from the Broker.',
   ]),
 ];
 const samples={
