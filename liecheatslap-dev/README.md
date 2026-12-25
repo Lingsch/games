@@ -1,6 +1,12 @@
 # Lie, Cheat and Slap handoff
 
-25 December 2026, version 2.3.0.
+25 December 2026, version 2.3.1.
+
+## Card inspection
+
+Tap a material spell to see its effect and an example card. In a run, expand Preview on your cards to compare the current card with a preview. It reports material replacement, retained marks and other bonuses. This is read-only. Choose the actual target when using the spell.
+
+Move and combo upgrades show the scoring condition and the level change. Random finishes and seals list their possible effects. These details use each game's own definitions. No changes to the guide, rules, timing, prices, odds or saves.
 
 ## Merchant shops and achievement pins
 
