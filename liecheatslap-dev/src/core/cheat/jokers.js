@@ -10,9 +10,19 @@ function joker(id,name,r,text,effect,extra={}) {
 const mult = (test,k) => (x,s) => { if(test(x,s)) x.mult(k); };
 const times = (test,k) => (x,s) => { if(test(x,s)) x.xmult(k); };
 const count = (cards,predicate) => cards.filter(predicate).length;
+// Table memory survives a save but resets on the next table. Each physical
+// joker, including a copy, has its own two payouts regardless of row order.
+const firstTwoGold = test => (x,s,me) => {
+  if(!test(x)) return;
+  const paid = s.paidWins ??= {};
+  const key = me.key ?? me.i;
+  if(paid[key]>=2) return;
+  paid[key]=(paid[key]||0)+1;
+  x.gold(2);
+};
 joker('spurs','Brass Spurs','C','{+25 chips} on every win',x=>x.chips(25),{price:3});
 joker('lasso','Lasso','C','{+2 mult} on every win',x=>x.mult(2));
-joker('saddle','Saddle Horn','C','{+5 chips} for every card in your winning hand',x=>x.chips(5*x.cards.length),{price:3});
+joker('saddle','Saddle Horn','C','{+8 chips} for every card in your winning hand',x=>x.chips(8*x.cards.length),{price:3});
 joker('colt','Bay Colt','C','{+3 mult} on a win with 18 or more',mult(x=>x.value>=18,3));
 joker('sleeves','Silk Sleeves','C','{+4 mult} after a swap',mult(x=>x.has('crook'),4));
 joker('bible','Sunday Best','C','{+4 mult} on an honest win after a swap on the previous deal',mult((x,s)=>x.has('honest')&&s.priorSwap,4));
@@ -23,7 +33,7 @@ joker('mustang','Wild Mustang','C','Score {+50 chips} when the dealer busts', (x
 joker('fence','Fence Post','C','{+3 mult} when the count is zero or below when you stand',mult(x=>x.count<=0,3));
 joker('ticket','Ferry Ticket','C','Earn {2 gold} after winning a table',{on:{settle:({pay})=>pay(2)}});
 joker('spurline','Rail Line','C','{+10 chips} per deal left, up to 60',(x,s)=>x.chips(Math.min(60,(s.deals-s.deal)*10)));
-joker('handbill','Handbill','C','{+2 mult} for each move after Payday',x=>x.mult((x.combos.length-1)*2));
+joker('handbill','Handbill','C','{+1 mult} for each move after Payday',x=>x.mult(x.combos.length-1));
 joker('poncho','Red Poncho','C','Win with a pair of equal ranks for {+8 mult}',mult(x=>x.cards.some((c,i)=>c.up!=='basalt'&&x.cards.slice(i+1).some(d=>d.up!=='basalt'&&d.rank===c.rank)),8));
 for(const [suit,id,name,line] of [['S','spade','Silver Shovel','Spade'],['H','heart','Painted Heart','Heart'],['D','diamond','Prospector','Diamond'],['C','club','Clover Patch','Club']]) {
   joker(id,name,'C','Each '+line+' in your hand gives {+3 mult}',x=>x.mult(3*count(x.cards,c=>isSuit(c,suit))),{suit});
@@ -40,7 +50,8 @@ joker('clutch','Last Cartridge','U','{x2 mult} on your last two deals',times((x,
 joker('night','Night Train','U','{x1.5 mult} on the second win of a streak and each win after',times((x,s)=>s.streak>=2,1.5));
 joker('beacon','Signal Lantern','U','{x1.7 mult} on 21',times(x=>x.value===21,1.7));
 joker('custom','Custom Leather','U','Each marked card in your hand gives {+6 mult}',x=>x.mult(6*count(x.cards,c=>c.mark)),{needsMark:true});
-joker('stray','Stray Dog','U','{+1 gold} for each winning hand of four cards or more',x=>{if(x.cards.length>=4)x.gold(1);});
+joker('stray','Stray Dog','U','Earn {2 gold} on each of your first two wins with four or more cards per table',
+  firstTwoGold(x=>x.cards.length>=4));
 joker('wagon','Wagon Train','U','Gain {+3 chips} for each sleeve swap you make from now on, up to 120',{
   init:()=>({n:0}),now:me=>'{+'+Math.min(120,3*me.st.n)+' chips}',
   on:{swap:(_,me)=>me.grow('n',1),pile:({s},me)=>s.chips(Math.min(120,3*me.st.n))},
@@ -60,7 +71,7 @@ joker('midnight','Midnight Nell','L','Every swap costs {1 less heat}, down to 1.
 });
 joker('reed','Read ’Em Reed','L','{x3 mult} when the count is at least 2 from zero as you stand',times(x=>Math.abs(x.count)>=2,3));
 joker('dandy','Diamond Dandy','L','Every winning card scores {one more time}',{mods:{replays:v=>v+1}});
-joker('grace','Calamity Grace','L','{x4 mult} at 20 or 21',times(x=>x.value===20||x.value===21,4));
+joker('grace','Calamity Grace','L','{x3 mult} at 20 or 21',times(x=>x.value===20||x.value===21,3));
 joker('goldrush','Gold Rush Jack','L','{x2 mult} and {1 gold} for each deal you win',x=>x.xmult(2).gold(1));
 
 // The frontier set. A count, value or heat condition always uses the snapshot
@@ -146,8 +157,8 @@ joker('drawbridge','Toll Bridge','C','{+24 chips} per card the dealer draws afte
   (x,s)=>x.chips(24*Math.min(4,Math.max(0,s.dealer.length-2))));
 joker('soup','Chuckwagon','C','Earn {3 gold} for winning a table with 12 gold or less before payout',
   {on:{settle:({t,pay})=>{if(t.gold<=12)pay(3);}}});
-joker('quickchange','Quick Change','C','{+40 chips} for swapping on two deals in a row and winning the second',
-  chips((x,s)=>x.has('crook')&&s.priorSwap,40));
+joker('quickchange','Quick Change','C','{+70 chips} for swapping on two deals in a row and winning the second',
+  chips((x,s)=>x.has('crook')&&s.priorSwap,70));
 joker('whistle','Steam Whistle','C','{+5 mult} if your heat plus the posted swap cost reaches the inspection limit',
   mult(x=>x.heat+x.t.cost()>=x.t.maxHeat(),5));
 joker('prairie','Prairie Grass','C','{+10 chips} per card in hand without a mark, brand or material',
@@ -167,8 +178,8 @@ joker('wink','Knowing Wink','U','{+5 mult} if your last card and the dealer’s 
   mult((x,s)=>suited(x.top,s.dealer[0]),5));
 joker('hush','Hush Money','U','Swaps cost {1 less heat} on the first deal of each table, down to 1',
   {mods:{cost:(v,{t})=>t.s.deal===1?Math.max(1,v-1):v}});
-joker('pan','Pay Dirt','U','Earn {1 gold} on an honest win with a count of −2 or less',
-  gold(x=>x.count<=-2&&x.has('honest'),1),inShoe(tall));
+joker('pan','Pay Dirt','U','Earn {2 gold} on each of your first two honest wins per table with a count of −2 or less',
+  firstTwoGold(x=>x.count<=-2&&x.has('honest')),inShoe(tall));
 joker('forge','Blacksmith','U','Each card in hand made of a special material gives {+40 chips}, up to 120',
   x=>x.chips(40*Math.min(3,count(x.cards,c=>c.up))),inShoe(c=>c.up));
 joker('brand','Branding Iron','U','{+8 mult} if a card in hand or in your sleeve has a brand',
@@ -183,8 +194,8 @@ joker('shackles','Chain Gang','U','{+2 mult} per earlier win at this table, up t
   (x,s)=>x.mult(2*Math.min(5,s.stats.winsHand-1)));
 joker('boots','Shoestring','U','{+7 mult} when you have less than 5 gold as you stand',
   mult((x,s)=>s.gold<5,7));
-joker('bluff','The Bluff','U','Earn {4 gold} for beating a gatekeeper with no swaps at that table',
-  {on:{settle:({t,pay})=>{if(t.keeper&&!t.stats.swaps)pay(4);}}});
+joker('bluff','The Bluff','U','Win a table without swapping to earn {2 gold}, or {8 gold} against a gatekeeper',
+  {on:{settle:({t,pay})=>{if(!t.stats.swaps)pay(t.keeper?8:2);}}});
 joker('awning','Trading Post','U','Markets offer {one extra item} on each new roll',
   {mods:{shopSlots:v=>v+1}});
 joker('wrench','Monkey Wrench','U','Refreshing stock costs {2 less gold}, down to zero',
@@ -229,7 +240,7 @@ joker('windmill','Windmill','U','Bank {+10 chips} for each table you win with at
 // Rares. Multipliers tend to be stronger when steering the hand takes risk.
 joker('lightning','Lightning Strike','R','{x2.5 mult} and {1 gold} on a winning natural',
   x=>{if(x.natural)x.xmult(2.5).gold(1);},{fits:naturalFits});
-joker('revolver','Sundial','R','{x2 mult} on a win with all your cards in one suit',times(x=>x.has('flush'),2));
+joker('revolver','Sundial','R','{x3 mult} on a win with all your cards in one suit',times(x=>x.has('flush'),3));
 joker('border','Border Crossing','R','{x1.8 mult} whenever your count is +3 or higher or −3 or lower as you stand',
   times(x=>Math.abs(x.count)>=3,1.8));
 joker('fuse','Short Fuse','R','{x2.4 mult} if you stand just 1 heat short of inspection',
@@ -262,7 +273,7 @@ joker('mesa','Mesa Jo','L','{+8 mult} per winning card after the second, up to 2
       x.note('Spell');
     }
   });
-joker('maverick','Maverick Miles','L','{x4 mult} if you stand on 18 or less and win',times(x=>x.value<=18,4));
+joker('maverick','Maverick Miles','L','{x4 mult} if you stand on 19 or less and win',times(x=>x.value<=19,4));
 joker('grizzly','Grizzly Boone','L','{x2 chips} when the dealer busts. Make it {x4 chips} if the dealer reaches 25 or more.',
   x=>{if(x.other>21)x.xchips(x.other>=25?4:2);});
 

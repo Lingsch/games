@@ -45,8 +45,8 @@ test('the size of the pile', () => {
   gives('grain_basket', { pile: '2S 9C 7S 7H', dead: '3C' }, { chips: 40 });
   gives('quick_sparrow', { pile: '2S 9C 7S 7H' }, { mult: 10 });
   gives('quick_sparrow', { pile: '2S 9C KD 7S 7H' }, {});
-  gives('patient_fisherman', { pile: '2S 9C KD 3S 8H JC 4D 2C 7S 7H' }, { xmult: 2 });
-  gives('patient_fisherman', { pile: '9C KD 3S 8H JC 4D 2C 7S 7H' }, {});
+  gives('patient_fisherman', { pile: 'KD 3S 8H JC 4D 2C 7S 7H' }, { xmult: 2 });
+  gives('patient_fisherman', { pile: '3S 8H JC 4D 2C 7S 7H' }, {});
   gives('odd_sandal', { pile: '9C 7S 7H' }, { mult: 8 });
   gives('odd_sandal', { pile: '7S 7H' }, {});
   gives('paired_oars', { pile: '7S 7H' }, { chips: 60 });
@@ -105,8 +105,8 @@ it('hostage_taker', () => {
 });
 
 test('gold', () => {
-  gives('salt_trader', { pile: '2S 9C KD 3S 8H JC 4D 2C 9H 5S 7S 7H' }, { gold: 3 });
-  gives('salt_trader', { pile: '7S 7H' }, {});
+  gives('salt_trader', { pile: '3S 8H JC 4D 2C 9H 5S 7S 7H' }, { gold: 3 });
+  gives('salt_trader', { pile: '8H JC 4D 2C 9H 5S 7S 7H' }, {});
   gives('gold_weigher', { gold: 11 }, { mult: 3 });
   gives('gold_weigher', { gold: -4 }, {});
 });
@@ -146,8 +146,8 @@ test('scoring again', () => {
   assert.deepEqual(times('echoing_hall', { pile: '2S 7S 7H' }), [1, 1, 3]);
   assert.deepEqual(times('mirror_lake', { pile: 'KS AS 7S 7H' }), [2, 1, 1, 1]);
   assert.deepEqual(times('small_drum', { pile: '2S 5S AS 6D 7S 7H' }), [2, 2, 1, 1, 1, 1]);
-  assert.deepEqual(times('funeral_song', { pile: '7S 7H', stack: 12 }), [2, 2]);
-  assert.deepEqual(times('funeral_song', { pile: '7S 7H', stack: 13 }), [1, 1]);
+  assert.deepEqual(times('funeral_song', { pile: '7S 7H', stack: 16 }), [2, 2]);
+  assert.deepEqual(times('funeral_song', { pile: '7S 7H', stack: 17 }), [1, 1]);
   assert.deepEqual(times('ra', { pile: '2S 7S 7H' }), [2, 2, 2]);
 });
 
@@ -181,7 +181,7 @@ it('blue_lotus', () => {
   assert.equal(k(0).toFixed(3), '1.300'); assert.equal(k(1), 1);
 });
 it('stung_hand', () => { const t = table({ jokers: ['stung_hand'], pile: '7S 2H' }); t.miss(1, 300); assert.equal(t.view().seats[1].frozen, 6000); });
-it('scarab_swarm', () => { const { t } = score({ jokers: ['scarab_swarm'], rivals: two }); assert.ok(t.view().seats.slice(1).every(p => p.frozen === 2000)); });
+it('scarab_swarm', () => { const { t } = score({ jokers: ['scarab_swarm'], rivals: two }); assert.ok(t.view().seats.slice(1).every(p => p.frozen === 4000)); });
 it('cobra_basket', () => {
   const t = table({ jokers: ['cobra_basket'], pile: '7S 7H', rivals: two }); t.hit(1, 300);
   assert.equal(t.view().seats[1].frozen, 5000); assert.equal(t.view().seats[2].frozen, 0);
@@ -259,8 +259,8 @@ it('ripe_fig', () => {
   for (let i = 0; i < 200; i++) { const r = run({ seed: 'fig' + i }); r.cheat({ joker: 'ripe_fig' }); r.sit().give({ score: 1e9 }); r.settle(); gone += r.s.jokers.length ? 0 : 1; }
   assert.ok(gone > 24 && gone < 60, 'about one in five: ' + gone);
 });
-it('cheap_wine', () => { const got = new Set(); for (let seed = 1; seed < 400; seed++) got.add(score({ jokers: ['cheap_wine'], seed }).joker.mult); assert.equal(Math.min(...got), 0); assert.equal(Math.max(...got), 20); });
-it('knucklebones', () => { let hit = 0; for (let seed = 1; seed <= 600; seed++) { const m = score({ jokers: ['knucklebones'], seed }).joker.mult; assert.ok(m === 0 || m === 30); hit += m ? 1 : 0; } assert.ok(hit > 160 && hit < 240, 'one in three: ' + hit); });
+it('cheap_wine', () => { const got = new Set(); for (let seed = 1; seed < 400; seed++) got.add(score({ jokers: ['cheap_wine'], seed }).joker.mult); assert.equal(Math.min(...got), 0); assert.equal(Math.max(...got), 12); });
+it('knucklebones', () => { let hit = 0; for (let seed = 1; seed <= 600; seed++) { const m = score({ jokers: ['knucklebones'], seed }).joker.mult; assert.ok(m === 0 || m === 18); hit += m ? 1 : 0; } assert.ok(hit > 160 && hit < 240, 'one in three: ' + hit); });
 
 test('multipliers with a condition', () => {
   gives('last_throw', { stack: 10 }, { xmult: 3 }); gives('last_throw', { stack: 11 }, {});

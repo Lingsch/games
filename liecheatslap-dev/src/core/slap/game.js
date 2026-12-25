@@ -3,7 +3,7 @@ import { flipLimit, revised } from '../pressure.js';
 import * as TEXT from '../../content/slap.js';
 import * as SHARED from '../../content/shared.js';
 import { byId, nameOf, textOf } from '../words.js';
-import { worth, isCourt, countOf } from '../cards.js';
+import { worth, isCourt, isRed, isBlack, countOf } from '../cards.js';
 import { COMBOS, START_COMBOS, EXTRA_COMBOS } from './combos.js';
 import { DECKS, deckCards } from './decks.js';
 import { HEARTS, levelRules } from './levels.js';
@@ -29,6 +29,21 @@ const NEEDS = {
 };
 
 const KEEPS_DECK = ['embalmer', 'grave_digger', 'isis'];              // all they do is change your deck
+
+const maxRivals = (rules, cards) => Math.max(1, Math.min(6, rules.rivals, rules.shared ? cards.length - 1 : 6));
+
+// Separate rivals can bring back ranks removed from the player's own stack.
+// Palace Gossip needs a new pairing. Wedding Cup also pays on ordinary marriages.
+function canMarry({ deck, cards, shared, jokers }, gossipOnly) {
+  const faces = (shared ? cards : cards.concat(deckCards(deck))).filter(isCourt);
+  const rules = DECKS[deck].rule || [];
+  const mixed = rules.includes('opposites');
+  const pair = (lo, hi) => faces.some(a => a.rank === lo && faces.some(b => b.rank === hi &&
+    (!mixed || (isRed(a) && isBlack(b)) || (isBlack(a) && isRed(b)))));
+  if (!gossipOnly && pair(12, 13)) return true;
+  if (!gossipOnly && !jokers.some(j => j.id === 'palace_gossip')) return false;
+  return pair(11, 12) || (!rules.includes('evens') && pair(11, 13));
+}
 
 // Triples and Fours count face cards in a row, so they make no sense with none of them, or with little else
 const someFaces = run => { const f = run.s.cards.filter(isCourt).length / Math.max(1, run.s.cards.length); return f > 0 && f < 0.4; };
@@ -119,11 +134,17 @@ export const SLAP = {
     if (id === 'royal_census' && run.s.shared && !cards.some(c => c.up !== 'basalt' && (c.rank===1 || c.rank>=11))) return false;
     if (KEEPS_DECK.includes(id) && !SLAP.ownDeck(run)) return false;
     if (id === 'second_heart') return levelRules(run.s.heart, run.s.rules).comebacks >= 0;
+    if (id === 'empty_chairs') {
+      // The final knockout ends a sweep before a later pile can benefit.
+      // Returning rivals only count once they are actually out.
+      const rules = levelRules(run.s.heart, run.s.rules);
+      return !rules.sweep || maxRivals(rules, cards) >= 2;
+    }
     if (!need) return true;
     const base = baseOf(deck), free = base === 'combos' || base === 'any', has = f => cards.some(f);
     if (need.free && !free) return false;
     if (need.combo && !(free || (need.combo === 'run' && base === 'climb') || (need.combo === 'ten' && base === 'magic' && false))) return false;
-    if (need.combo === 'marriage' && !need.free && !(has(c => c.rank === 12) && has(c => c.rank === 13))) return false;
+    if (need.combo === 'marriage') return canMarry(run.s, id === 'palace_gossip');
     if (need.combo === 'sixnine' && !(has(c => c.rank === 6) && has(c => c.rank === 9))) return false;
     if (need.combo === 'ten' && !has(c => c.rank >= 1 && c.rank <= 9)) return false;
     if (need.learn && need.learn.every(x => run.s.known.includes(x))) return false;
@@ -148,7 +169,7 @@ export const SLAP = {
   seat(run, offer) {
     const s = run.s, { gate, round } = offer, rules = levelRules(s.heart, s.rules), rng = run.stream('seats', gate, round);
     // A trimmed shared deck must still put a card in every occupied seat.
-    const max = Math.max(1, Math.min(6, rules.rivals, rules.shared ? s.cards.length - 1 : 6)), min = Math.min(max, rules.rivalsMin || 1);
+    const max = maxRivals(rules, s.cards), min = Math.min(max, rules.rivalsMin || 1);
     const far = Math.min(1, ((gate - 1) * 3 + round) / 14);
     let n = s.mode === 'classic' ? max : Math.min(max, min + Math.floor((max - min + 0.999) * far));
     if (n > min && s.mode !== 'classic' && round < 2 && rng.chance(0.25)) n--;

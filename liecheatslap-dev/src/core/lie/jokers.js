@@ -51,13 +51,13 @@ export const JOKER_LOGIC = {
   whole_loaf: read('whole', s => s.chips(100)),
   watered_beer: read('half', s => s.mult(12)),
   white_linen: read('white', s => s.chips(50)),
-  bold_painter: read('bold', s => s.mult(14)),
-  guard_goose: read('catch', s => s.mult(12)),
+  bold_painter: read('bold', s => s.mult(9)),
+  guard_goose: read('catch', s => s.mult(8)),
   baited_hook: read('bait', s => s.mult(15)),
   fish_story: read('whopper', s => s.xmult(2)),
   the_weaver: read('web', s => s.xmult(2)),
   sealed_ledger: read('proof', s => s.xmult(2)),
-  final_breath: { on: { settle: ({ t, pay }) => { if (t.why === 'empty') pay(5); } } },
+  final_breath: { on: { settle: ({ t, pay }) => { pay(t.left === 0 ? 8 : t.left <= 5 ? 5 : 3); } } },
 
   // --- suspicion
   straight_face: mods({ susRise: v => v * 0.5 }),
@@ -91,7 +91,7 @@ export const JOKER_LOGIC = {
   fine_collector: { on: { catch: ({ t }, me) => { t.addGold(1, 'joker'); me.say('+1 gold'); } } },
   night_porter: { on: { settle: ({ pay }) => pay(4) } },
   borrowed_rings: mods({ debt: v => v + 20 }),
-  honest_merchant: pile((s, t) => { if (s.how === 'play' && s.truth && t.odds(1, 3)) s.gold(1); }),
+  honest_merchant: pile((s, t) => { if (s.truth && t.s.stats.truthsPassed + t.s.stats.baits <= 3) s.gold(1); }),
   gold_tooth: { ...pile((s, t) => s.mult(Math.max(0, Math.floor(t.s.gold / 3)))), now: (me, x) => plus(Math.max(0, Math.floor(x.gold / 3)), 'mult') },
   buried_savings: mods({ interestRate: v => v + 1 }),
 
@@ -99,7 +99,12 @@ export const JOKER_LOGIC = {
   forked_tongue: { ...pile((s, t) => s.mult(4 * t.s.streak.lies)), now: (me, x) => (x.t ? plus(4 * x.t.s.streak.lies, 'mult') : null) },
   temple_oath: { ...pile((s, t) => s.chips(20 * t.s.streak.truths)), now: (me, x) => (x.t ? plus(20 * x.t.s.streak.truths, 'chips') : null) },
   two_faced: pile(s => { if (s.own && s.play.switched) s.xmult(1.75); }),
-  balanced_heart: pile((s, t) => { if (t.s.told.lies && t.s.told.lies === t.s.told.truths) s.xmult(2.5); }),
+  balanced_heart: pile((s, t) => {
+    const { truths, lies } = t.s.told;
+    if (!truths || !lies) return;
+    if (truths === lies) s.xmult(3);
+    else if (Math.abs(truths - lies) === 1) s.xmult(1.5);
+  }),
   first_impression: pile((s, t) => { if (s.own && t.s.stats.plays === 1) s.mult(20); }),
   clean_record: {
     init: () => ({ n: 0 }),
@@ -112,7 +117,7 @@ export const JOKER_LOGIC = {
 
   // --- the pile
   kindling: pile(s => s.mult(2 * s.before)),
-  cold_hands: pile(s => { if (s.size <= 3) s.mult(12); }),
+  cold_hands: pile(s => { if (s.size <= 3) s.mult(8); }),
   tall_stack: pile(s => { if (s.size >= 10) s.xmult(2); }),
   hungry_goat: {
     on: {
@@ -123,20 +128,20 @@ export const JOKER_LOGIC = {
   },
 
   // --- your hand
-  light_pack: mods({ dealt: v => v - 3 }),
-  deep_sleeves: { ...pile(s => s.mult(6)), mods: { dealt: v => v + 3 } },
+  light_pack: { ...pile((s,t) => { if (you(t) <= 9) s.chips(12); }), mods: { dealt: v => v - 3 } },
+  deep_sleeves: { ...pile(s => s.mult(4)), mods: { dealt: v => v + 3 } },
   sleight_of_hand: use(1, ({ t }) => t.swap(3), ({ t }) => t.s.phase === 'turn' && t.s.turn === 0 && t.s.well.length > 0),
-  card_up_the_sleeve: { on: { start: ({ t }) => t.addCards([{ rank: 0, suit: null }]) } },
-  extra_finger: mods({ maxCards: v => v + 2 }),
+  card_up_the_sleeve: { on: { pile: ({ s }) => { if (s.truth) s.mult(4); }, start: ({ t }) => t.addCards([{ rank: 0, suit: null }]) } },
+  extra_finger: { ...pile(s => { if (s.played.length >= 3) s.mult(2 * s.played.length); }), mods: { maxCards: v => v + 2 } },
   thin_excuse: pile((s, t) => { if (you(t) <= 6) s.mult(18); }),
   last_cards: pile((s, t) => { if (you(t) <= 5) s.xmult(2.5); }),
   overloaded_donkey: pile((s, t) => { if (you(t) >= 18) s.xmult(2.5); }),
 
   // --- their hands
-  heavy_bag: { on: { took: ({ t, seat }) => { if (seat) t.draw(seat, 2); } } },
+  heavy_bag: { on: { pile: ({ s }) => { if (s.how === 'catch' || s.how === 'bait') s.chips(40); }, took: ({ t, seat }) => { if (seat) t.draw(seat, 2); } } },
   doorstop: { on: { dying: ({ t, p }, me) => { if (t.s.once[me.key] || !t.s.well.length) return false; t.s.once[me.key] = true; me.say('Not yet'); t.draw(p.seat, 4); return true; } } },
   sore_loser: { on: { took: ({ t, seat, p }) => { if (seat) p.noCall = t.s.plays + t.people.length; } } },
-  crowd_pleaser: { ...pile((s, t) => s.mult(4 * t.inPlay.length)), now: (me, x) => (x.t ? plus(4 * x.t.inPlay.length, 'mult') : null) },
+  crowd_pleaser: { ...pile((s, t) => s.mult(3 * t.inPlay.length)), now: (me, x) => (x.t ? plus(3 * x.t.inPlay.length, 'mult') : null) },
   street_argument: grows('argue', 6, (s, v) => s.chips(v), v => plus(v, 'chips')),
   false_friend: { on: { shares: () => true } },
 
@@ -164,8 +169,8 @@ export const JOKER_LOGIC = {
   fresh_bread: { init: () => ({ n: 12 }), on: { start: (x, me) => { me.grow('n', 12 - n(me)); }, lap: (x, me) => { me.grow('n', -Math.min(2, n(me))); }, pile: ({ s }, me) => { s.mult(n(me)); } }, now: me => plus(n(me), 'mult') },
 
   // --- chance
-  cheap_perfume: pile((s, t) => { const v = t.rng.int(21); if (v) s.mult(v); else s.note('+0 mult'); }),
-  throwing_sticks: pile((s, t) => { if (t.odds(1, 3)) s.mult(30); }),
+  cheap_perfume: pile((s, t) => { const v = t.rng.int(13); if (v) s.mult(v); else s.note('+0 mult'); }),
+  throwing_sticks: pile((s, t) => { if (t.odds(1, 3)) s.mult(18); }),
 
   // --- bending the truth
   court_gossip: bends('court'),
@@ -230,7 +235,7 @@ export const JOKER_LOGIC = {
     now: (me, { t }) => times(t ? spindle(t) : 1),
   },
   silo_king: pile((s,t) => {
-    if ((s.how === 'catch' || s.how === 'bait') && t.s.stats.catches + t.s.stats.baits === 1) s.xmult(4).gold(2);
+    if ((s.how === 'catch' || s.how === 'bait') && t.s.stats.catches + t.s.stats.baits === 1) s.xmult(6).gold(3);
   }),
   molly_mule: { on: { passed: ({ t, play }, me) => {
     if (play.lie && !play.sealed && !t.s.sealed) { t.seal(); me.say('Sealed'); }

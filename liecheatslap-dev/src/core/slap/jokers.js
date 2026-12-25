@@ -54,7 +54,7 @@ export const JOKER_LOGIC = {
   // --- the size of the pile
   grain_basket: pile(s => s.chips(8 * s.size)),
   quick_sparrow: pile(s => { if (s.size <= 4) s.mult(10); }),
-  patient_fisherman: pile(s => { if (s.size >= 10) s.xmult(2); }),
+  patient_fisherman: pile(s => { if (s.size >= 8) s.xmult(2); }),
   odd_sandal: pile(s => { if (s.size % 2 === 1) s.mult(8); }),
   paired_oars: pile(s => { if (s.size % 2 === 0) s.chips(60); }),
   royal_granary: pile(s => s.xmult(x1(0.1 * s.size))),
@@ -94,7 +94,7 @@ export const JOKER_LOGIC = {
       rivalWrong: ({ t }, me) => { if (n(me) < 5) { me.grow('n', 1); t.addGold(1, 'joker'); me.say('+1 gold'); } },
     },
   },
-  salt_trader: pile(s => { if (s.size >= 12) s.gold(3); }),
+  salt_trader: pile(s => { if (s.size >= 9) s.gold(3); }),
   pawned_necklace: mods({ debt: v => v + 20 }),
   court_jeweler: { on: { card: ({ t, s, card }) => { if (isCourt(card) && t.odds(1, 5)) s.gold(1); } } },
   gold_weigher: { ...pile((s, t) => s.mult(Math.max(0, Math.floor(t.s.gold / 3)))), now: (me, x) => plus(Math.max(0, Math.floor(x.gold / 3)), 'mult') },
@@ -104,7 +104,7 @@ export const JOKER_LOGIC = {
   echoing_hall: again((c, { s }) => c === s.top, 2),
   mirror_lake: again(isCourt),
   small_drum: again(rank(2, 5)),
-  funeral_song: again((c, { t }) => t.you.stack.length <= 12),
+  funeral_song: again((c, { t }) => t.you.stack.length <= 16),
 
   // --- time and rivals
   held_breath: use(2, ({ t }) => t.slowTime(0, 500)),
@@ -115,7 +115,7 @@ export const JOKER_LOGIC = {
   heavy_air: mods({ rivalMs: v => v + 100 }),
   blue_lotus: mods({ rivalMs: (v, { t, p }) => (t.quickest() === p ? v * 1.3 : v) }),
   stung_hand: { on: { rivalWrong: ({ t, seat }) => t.freeze(seat, 6000) } },
-  scarab_swarm: { on: { won: ({ t }) => t.freeze(null, 2000) } },
+  scarab_swarm: { on: { won: ({ t }) => t.freeze(null, 4000) } },
   cobra_basket: { on: { lostPile: ({ t, seat, how }) => { if (how === 'slap') t.freeze(seat, 5000); } } },
   shadow_clock: mods({ hold: v => Math.max(v, 250) }),
 
@@ -186,8 +186,8 @@ export const JOKER_LOGIC = {
   ripe_fig: { on: { pile: ({ s }) => { s.mult(15); }, settle: ({ run }, me) => { if (!me.copy && run.odds(1, 5)) { me.say('It rotted'); me.die(); } } } },
 
   // --- chance
-  cheap_wine: pile((s, t) => { const v = t.rng.int(21); if (v) s.mult(v); else s.note('+0 mult'); }),
-  knucklebones: pile((s, t) => { if (t.odds(1, 3)) s.mult(30); }),
+  cheap_wine: pile((s, t) => { const v = t.rng.int(13); if (v) s.mult(v); else s.note('+0 mult'); }),
+  knucklebones: pile((s, t) => { if (t.odds(1, 3)) s.mult(18); }),
 
   // --- multipliers with a condition
   last_throw: pile((s, t) => { if (t.you.stack.length <= 10) s.xmult(3); }),

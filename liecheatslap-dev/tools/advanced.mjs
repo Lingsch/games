@@ -3,6 +3,7 @@
 // Starter uses fresh unlocks every run. Explicit deck IDs and all use open pools.
 // JSONL: game, deck, level, cohort, seed, win, gate, zero-based table, reason,
 // final jokers, total spent. The cohort groups results by deck.
+import { pathToFileURL } from 'node:url';
 import { GAMES, Profile, Run } from '../src/core/index.js';
 import { currentCurve } from '../src/core/pressure.js';
 import { playRun, PEOPLE } from './bot.mjs';
@@ -24,11 +25,12 @@ const slapShopper = {
   reserve: 15
 };
 
-function simulate(opts) {
+export function simulate(opts) {
   const { game, seed, profile, deck } = opts;
   if (game === 'slap') return playRun({...opts, person:PEOPLE.sharp, shopper:slapShopper});
   if (game === 'lie') resetAppraisal();
   const run = Run.start(opts);
+  opts.start?.(run);
   const s = run.s;
   while (s.phase === 'offer') {
     const table = run.sit();
@@ -49,27 +51,29 @@ function simulate(opts) {
   return run;
 }
 
-const [n='70',version='current',set='starter',modes='lie,cheat,slap',level='1',prefix='PRAIRIE26/'] = process.argv.slice(2);
-const curve = version === 'current' ? currentCurve : Number(version), heart = Number(level);
-if (![25,26,currentCurve].includes(curve) || !Number.isInteger(heart) || heart < 1 || heart > 8 ||
-    !Number.isSafeInteger(+n) || +n < 1) throw Error('Use a positive seed count, curve 25, 26 or current, and level 1 to 8.');
-const starter = Profile.load();
-const cases = modes.split(',').flatMap(game => {
-  if (!Object.hasOwn(GAMES,game)) throw Error('Unknown game '+game);
-  const all = Object.keys(GAMES[game].decks);
-  const decks = set === 'starter' ? all.filter(id => starter.open(game,'decks',id))
-    : set === 'all' ? all : set.split(',');
-  return decks.map(deck => {
-    if (!all.includes(deck)) throw Error('Unknown '+game+' deck '+deck);
-    return {game,deck};
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
+  const [n='70',version='current',set='starter',modes='lie,cheat,slap',level='1',prefix='PRAIRIE26/'] = process.argv.slice(2);
+  const curve = version === 'current' ? currentCurve : Number(version), heart = Number(level);
+  if (![25,26,currentCurve].includes(curve) || !Number.isInteger(heart) || heart < 1 || heart > 8 ||
+      !Number.isSafeInteger(+n) || +n < 1) throw Error('Use a positive seed count, curve 25, 26 or current, and level 1 to 8.');
+  const starter = Profile.load();
+  const cases = modes.split(',').flatMap(game => {
+    if (!Object.hasOwn(GAMES,game)) throw Error('Unknown game '+game);
+    const all = Object.keys(GAMES[game].decks);
+    const decks = set === 'starter' ? all.filter(id => starter.open(game,'decks',id))
+      : set === 'all' ? all : set.split(',');
+    return decks.map(deck => {
+      if (!all.includes(deck)) throw Error('Unknown '+game+' deck '+deck);
+      return {game,deck};
+    });
   });
-});
 
-for (let i=0; i<+n; i++) for (const {game,deck} of cases) {
-  const seed = prefix+i;
-  const profile = set === 'starter' ? Profile.load() : null;
-  const {s} = simulate({deck,heart,seed,game,profile,curve});
-  if (!['won','lost'].includes(s.phase)) throw Error('Incomplete '+game+' run on '+seed);
-  console.log(JSON.stringify([game,deck,heart,deck,seed,Number(s.phase==='won'),s.gate,s.round,
-    s.result.why,s.jokers.map(j=>j.id),s.stats.spent]));
+  for (let i=0; i<+n; i++) for (const {game,deck} of cases) {
+    const seed = prefix+i;
+    const profile = set === 'starter' ? Profile.load() : null;
+    const {s} = simulate({deck,heart,seed,game,profile,curve});
+    if (!['won','lost'].includes(s.phase)) throw Error('Incomplete '+game+' run on '+seed);
+    console.log(JSON.stringify([game,deck,heart,deck,seed,Number(s.phase==='won'),s.gate,s.round,
+      s.result.why,s.jokers.map(j=>j.id),s.stats.spent]));
+  }
 }

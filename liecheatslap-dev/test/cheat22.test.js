@@ -81,7 +81,8 @@ test('Marigold, Raven, Maverick and Grizzly use sleeve, count, stand and final d
   assert.equal(bonus('raven','KH 8C','KS 7H',{count:1,swapped:true})[0].xmult,3);
   assert.equal(bonus('raven','KH 8C','KS 7H',{count:0}).length,0);
   assert.equal(bonus('maverick','6H QC 2H')[0].xmult,4);
-  assert.equal(bonus('maverick','9C 10H').length,0);
+  assert.equal(bonus('maverick','9C 10H')[0].xmult,4);
+  assert.equal(bonus('maverick','KC 10H').length,0);
   assert.equal(bonus('grizzly','KH 7C','6H 8D 10S')[0].xchips,2);
   assert.equal(bonus('grizzly','KH 7C','6H 9D 10S')[0].xchips,4);
 });

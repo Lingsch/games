@@ -1,6 +1,19 @@
 # Lie, Cheat and Slap handoff
 
-25 December 2026, version 2.6.2.
+25 December 2026, version 2.7.0.
+
+## 2.7.0 joker balance
+
+All 360 jokers keep their IDs, prices and unlock requirements. 13 promotions, 19 increases and 11 reductions. No changes to global target curves or reaction windows. Existing copies use the new effects. On an old Cheat save in the middle of a table, the new counters for Stray Dog and Pay Dirt start at zero. Markets already rolled keep their offers.
+
+* Lie has 20 balance changes. Night Watch, Nervous Nellie and Barnyard Brawl move to Uncommon. Gold Tooth and Hungry Goat move to Rare. Farm Stand pays for up to three truthful plays, including Baits. Last Load pays 3, 5 or 8 based on cards left. Seed Catalog and Mixed Flock check the current play limit, including Extra Farmhand.
+* Cheat has 9 balance changes. Handbill pays +1 per extra move. Calamity Grace pays x3 at 20 or 21. Maverick Miles now covers wins up to 19. Sundial pays x3. Stray Dog and Pay Dirt each pay twice at most per table. The Bluff covers normal tables as well as gatekeepers.
+* Slap has 14 balance changes. Rope Maker, Date Cluster, Ripe Fig and Tax Scribe move to Uncommon. Rower's Drum, Gold Weigher, Grave Digger and Rising Nile move to Rare. Palace Gossip, Wedding Cup and Empty Chairs use pairing and opponent checks when the market chooses offers.
+* The two pairs of chance bonuses now average +6 mult per scoring event. Cheap Wine and Skunk Spray roll from 0 to 12. Knucklebones and Horseshoes have a one in three chance of +18.
+
+### Replay the joker tests
+
+Run `node tools/joker-audit.mjs audit.jsonl 500 100 7 '' CATCH 100` and `node tools/joker-runs.mjs runs.jsonl 20 6` with fresh output paths. Each command includes a control for each mode. For the 2.6.2 comparison use the same test runners and exported simulate entry point against that version's engine, content and bot settings. The audit forces the joker into each slot even if locked or normally unavailable. Some support and information effects require separate playtests. Whole runs start with the joker free, use the full market, and may sell it. Use the twenty runs to check for extremes. Individual win rates have high uncertainty. The test runners are excluded from both player builds.
 
 ## 2.6.2 Egg Money
 

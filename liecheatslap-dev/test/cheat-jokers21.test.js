@@ -34,7 +34,7 @@ const fixtures={
   rebound:['9D KC','mult',5,{deal:3}],
   coinpurse:['9D 5C 7D','gold',1],
   drawbridge:['9D KC','chips',48,{dealer:'2S 4S 6D 6H'}],
-  quickchange:['9D KC','chips',40,{swapped:true,priorSwap:true,heat:4}],
+  quickchange:['9D KC','chips',70,{swapped:true,priorSwap:true,heat:4}],
   whistle:['9D KC','mult',5,{heat:4}],
   prairie:['9D KC 6C/basalt','chips',20],
   feather:['AC 8S','xmult',1.8],
@@ -42,7 +42,7 @@ const fixtures={
   signal:['5H 4S QH','mult',6,{count:3}],
   lastdrop:['5H 4S QH','xmult',1.7,{shoe:Array(15).fill({})}],
   wink:['10H QS','mult',5],
-  pan:['9C QH','gold',1,{count:-2}],
+  pan:['9C QH','gold',2,{count:-2}],
   forge:['5H/lapis 4S/carnelian 10D','chips',80],
   brand:['9H QC','mult',8,{seal:'gold'}],
   mountains:['6S 9S 4D','xmult',1.5],
@@ -55,7 +55,7 @@ const fixtures={
   ribbons:['10S AD','mult',4,{finish:'ka'}],
   track:['5D 6C 9S','mult',6],
   lightning:['AC KC','xmult',2.5],
-  revolver:['10S 9S','xmult',2],
+  revolver:['10S 9S','xmult',3],
   border:['10S 9D','xmult',1.8,{count:-3}],
   fuse:['AD 8D','xmult',2.4,{heat:5}],
   sundown:['KH 9C','xmult',1.8],
@@ -138,7 +138,7 @@ test('Trading Post and Monkey Wrench affect rolls without paying out negative pr
   assert.equal(r.rerollPrice(),0);
 });
 test('Chuckwagon and The Bluff pay only at qualifying tables',()=>{
-  for(const [gold,swaps,expected] of [[12,0,7],[13,0,4],[8,1,3],[15,1,0]]){
+  for(const [gold,swaps,expected] of [[12,0,11],[13,0,8],[8,1,3],[15,1,0]]){
     const r=start();
     r.addJoker('soup');r.addJoker('bluff');
     r.s.gold=gold;

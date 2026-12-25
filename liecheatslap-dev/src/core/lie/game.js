@@ -32,6 +32,7 @@ const possible = (run, id) => {
 };
 const NEEDS = {
   calf_yoke: { read: 'cuckoo' },
+  fine_print: { read: 'half' }, river_delta: { read: 'twin' },
   heart_scarab: { suit: 'H' }, bright_faience: { suit: 'D' }, digging_stick: { suit: 'S' }, lotus_pond: { suit: 'C' },
   plain_speaker: { read: 'truth' }, twin_sisters: { read: 'twin' }, whole_loaf: { read: 'whole' }, watered_beer: { read: 'half' }, white_linen: { read: 'white' }, bold_painter: { read: 'bold' }, fish_story: { read: 'whopper' },
   name_dropper: { court: true }, choir_of_frogs: { court: true }, bald_faced: { court: true }, small_talk: { low: true }, pair_of_oxen: { read: 'twin' }, one_voice: { read: 'twin' }, loose_count: { read: 'twin' }, sealed_ledger: { read: 'proof' },
@@ -86,7 +87,7 @@ export const LIE = {
   jokerFits(run, id) {
     const need = NEEDS[id], { cards, deck } = run.s, has = f => cards.some(f), claim = DECKS[deck].claim;
     if (id === 'blue_ox' && new Set(cards.filter(c => c.suit && c.up !== 'basalt').map(c => c.suit)).size < 3) return false;
-    if (id === 'river_delta' && (DECKS[deck].max === 1 || new Set(cards.filter(c => c.suit).map(c => c.suit)).size < 2)) return false;
+    if (id === 'river_delta' && new Set(cards.filter(c => c.suit && c.up !== 'basalt').map(c => c.suit)).size < 2) return false;
     if (RANKED.includes(id) && ['suit', 'color', 'parity'].includes(claim)) return false;
     if (id === 'court_gossip' && new Set(cards.filter(isCourt).map(c => c.rank)).size < 2) return false;
     if (id === 'palm_reader' && DECKS[deck].trick.includes('silence')) return false;

@@ -206,7 +206,7 @@ const HELP = {
 };
 // Memory a growing joker will have about halfway through what is left of the run, per round
 const GROWS = { salted_wound: 9, practiced_liar: 2.5, fishing_cat: 10, old_magistrate: 0.11, temple_dues: 0.05, street_argument: 5, clean_record: 0.06, apep: 0.12 };
-const CHANCY = { cheap_perfume: 10, throwing_sticks: 10 };
+const CHANCY = { cheap_perfume: 6, throwing_sticks: 6 };
 
 export function appraise(run, id, style = 'any', shares = null) {
   const s = run.s, own = s.jokers.map(j => ({ ...j })), share = shares || STYLES[style].share, left = Math.max(1, 24 - ((s.gate - 1) * 3 + s.round));
