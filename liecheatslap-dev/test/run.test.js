@@ -9,7 +9,7 @@ test('a run goes gate by gate', () => {
   while (r.s.phase !== 'won') { const o = r.offer(); seen.push(`${o.gate}${o.round}${o.kind[0]}`); assert.equal(!!o.gatekeeper, o.round === 2); assert.equal(!!o.omen, o.round < 2); assert.ok(o.rivals.length >= 1); r.sit().give({ score: 1e12 }); r.settle(); if (r.s.phase === 'shop') r.leave(); }
   assert.equal(seen.length, 24); assert.equal(seen[23], '82g'); assert.equal(new Set(Object.values(r.s.keepers)).size, 8, 'eight different gatekeepers');
   assert.ok(SLAP.gatekeepers[r.s.keepers[8]].last); for (let g = 1; g < 8; g++) assert.ok(!SLAP.gatekeepers[r.s.keepers[g]].last && SLAP.gatekeepers[r.s.keepers[g]].gate <= g);
-  assert.ok(r.endless().ok); r.leave(); assert.equal(r.offer().gate, 9); assert.ok(r.offer().bet > SLAP.bets[7] * 2);
+  assert.ok(r.endless().ok); r.leave(); assert.equal(r.offer().gate, 9); assert.ok(r.offer().bet > r.betAt(8, 2));
 });
 
 test('bets climb, tables fill up and stacks grow', () => {

@@ -5,6 +5,7 @@
 const J = (id, name, r, price, text, extra) => ({ id, name, r, price, text, ...extra });
 
 export const JOKERS = [
+  J('royal_census', 'Royal Census', 'U', 5, 'Counts live face cards and aces in the pile. Each gives {+2 mult}, up to {+6 mult}'),
   // --- plain and suits
   J('jackal_pup', 'Jackal Pup', 'C', 4, '{+4 mult}'),
   J('mud_brick', 'Mud Brick', 'C', 3, '{+40 chips}'),
@@ -72,9 +73,9 @@ export const JOKERS = [
   // --- staying alive
   J('linen_wrapping', 'Linen Wrapping', 'C', 4, 'Your first wrong slap each round {burns nothing}'),
   J('second_heart', 'Second Heart', 'U', 6, 'You can slap back in {one more time} each round'),
-  J('reed_boat', 'Reed Boat', 'U', 5, 'When you would lose a round, come back with {10 cards} instead. Then it sinks'),
-  J('ember_bowl', 'Ember Bowl', 'R', 4, '{+3 mult} for every card you have burned this round'),
-  J('burnt_offering', 'Burnt Offering', 'R', 6, 'Gains {+5 chips} for every card you burn'),
+  J('reed_boat', 'Reed Boat', 'U', 5, 'When you would lose a round, come back with {10 cards} instead. Then it sinks. Cannot rescue a short sweep.'),
+  J('ember_bowl', 'Ember Bowl', 'R', 4, '{+3 mult} for every card you have burned this round. Only the first wrong slap per new card counts'),
+  J('burnt_offering', 'Burnt Offering', 'R', 6, 'Gains {+5 chips} for every card you burn. Only the first wrong slap per new card counts'),
   // --- cards, yours and theirs
   J('pickpocket', 'Pickpocket', 'C', 5, 'When you win a pile by slapping, take {1 card} from the rival with the most'),
   J('face_thief', 'Face Thief', 'U', 7, 'At the start of a round, steal {a face card} from every rival'),
@@ -131,7 +132,7 @@ export const JOKERS = [
   J('your_own_shadow', 'Your Own Shadow', 'R', 9, 'Copies the joker to its {right}'),
   J('first_memory', 'First Memory', 'R', 9, 'Copies your {leftmost} joker'),
   // --- legends
-  J('osiris', 'Osiris, Who Came Back', 'L', 20, 'The first time you would lose in every round, come back with {half your deck}'),
+  J('osiris', 'Osiris, Who Came Back', 'L', 20, 'The first time you would lose in every round, come back with {half your deck}. Cannot rescue a short sweep.'),
   J('ra', 'Ra at Noon', 'L', 20, 'Every card in every pile scores {one more time}'),
   J('thoth', 'Thoth, Who Gambled With the Moon', 'L', 20, 'Every {fifth} pile you win gives {x5 mult}'),
   J('nut', 'Nut, Who Swallows the Sun', 'L', 20, 'Gains {x0.02 mult} for every rival’s card you win'),

@@ -31,6 +31,20 @@ export class BaseTable {
   get rivals() { return this.s.seats.slice(1); }
   get inPlay() { return this.s.seats.filter(p => p.seat && !p.out); }
 
+  // A sweep or an empty hand ends play. In a run the final capture boosts
+  // the whole table once, including points from the last play. A mid-table
+  // save from before this rule, like Classic and Trials, keeps its old win.
+  clearDeck(why) {
+    const s = this.s;
+    if (s.phase === 'over') return;
+    if (s.bet > 0 && s.rules.killMult) {
+      s.killMult = s.rules.killMult;
+      s.score *= s.killMult;
+      if (s.score < s.bet) return this.finish(false, 'short');
+    }
+    this.finish(true, why);
+  }
+
   // ---------------------------------------------------------------- time
 
   // Only applied when scheduling the next rival card. Never rescale the table clock.

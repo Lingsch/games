@@ -3,6 +3,7 @@
 const J = (id, name, r, price, text, extra) => ({ id, name, r, price, text, ...extra });
 
 export const JOKERS = [
+  J('bean_counter', 'Bean Counter', 'U', 5, 'Shows how many cards match the claim in your visible hand and the whole deck. Each visible match gives {+2 mult} on a Catch, up to {+6 mult}'),
   // --- plain and suits
   J('stray_dog', 'Stray Dog', 'C', 4, '{+4 mult}'),
   J('limestone_block', 'Hay Bale', 'C', 4, '{+30 chips}'),

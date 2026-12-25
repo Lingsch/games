@@ -123,7 +123,7 @@ export const LIE = {
   setup(run, offer) {
     const s = run.s;
     return {
-      seed: `${s.seed}/${offer.gate}/${offer.round}`, deck: s.deck, heart: s.heart, gate: offer.gate, round: offer.round, gatekeeper: offer.gatekeeper, rules: s.rules, bet: offer.bet, gold: s.gold,
+      seed: `${s.seed}/${offer.gate}/${offer.round}`, deck: s.deck, heart: s.heart, gate: offer.gate, round: offer.round, gatekeeper: offer.gatekeeper, rules: s.mode === 'run' ? { ...s.rules, killMult: 2, learnClaims: offer.gate >= 4 } : s.rules, bet: offer.bet, gold: s.gold,
       cards: s.cards, jokers: s.jokers, combos: s.combos, amulets: s.amulets, items: s.items, itemRoom: run.itemRoom(), used: s.used, short: s.thin, rivals: offer.rivals, prefix: `g${offer.gate}${offer.round}-`,
     };
   },

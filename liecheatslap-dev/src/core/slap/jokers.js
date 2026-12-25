@@ -1,6 +1,6 @@
 // What every Slap joker does. Names and wording are in src/content/slap.js; this follows that wording.
 // See src/core/effects.js for how a joker is put together.
-import { rankOf, isCourt, isRed, isBlack, isSuit, worth, SUITS } from '../cards.js';
+import { isHigh, rankOf, isCourt, isRed, isBlack, isSuit, worth, SUITS } from '../cards.js';
 
 // --- small helpers
 const pile = f => ({ on: { pile: (x, me) => f(x.s, x.t, me) } });
@@ -28,6 +28,7 @@ function fourSuits(s) {
 }
 
 export const JOKER_LOGIC = {
+  royal_census: pile(s => s.mult(2 * Math.min(3, s.cards.filter(isHigh).length))),
   // --- plain and suits
   jackal_pup: pile(s => s.mult(4)),
   mud_brick: pile(s => s.chips(40)),
@@ -122,7 +123,7 @@ export const JOKER_LOGIC = {
     me.die();
     return true;
   } } },
-  ember_bowl: { ...pile((s, t) => s.mult(3 * t.s.burned)), now: (me, x) => (x.t ? plus(3 * x.t.s.burned, 'mult') : null) },
+  ember_bowl: { ...pile((s, t) => s.mult(3 * (t.s.burnCredit ?? t.s.burned))), now: (me, x) => (x.t ? plus(3 * (x.t.s.burnCredit ?? x.t.s.burned), 'mult') : null) },
   burnt_offering: {
     init: () => ({ n: 0 }),
     on: { burned: ({ cards }, me) => { me.grow('n', 5 * cards.length); me.say(plus(n(me), 'chips')); }, pile: ({ s }, me) => { s.chips(n(me)); } },

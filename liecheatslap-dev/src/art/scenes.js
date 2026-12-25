@@ -49,6 +49,7 @@ export function paint(a, scene) {
 }
 
 export const SLAP_ART = {
+  royal_census: ['sky:28', ['sun', 14, -38, .55], ['scroll', 0, 4, .94], ['tally', 0, -4, .76, -8], ['tally', 0, 16, .76, -8]],
   jackal_pup: ['sand', ['sun', 24, -40, .5], ['pup', -2, 8, .84]],
   mud_brick: ['rose', ['bricks', 0, 18, .84], ['brick', 2, -30, .6]],
   carnelian_bead: ['lime:0', ['bead', 0, 0, .86, 0, { s: 'H' }]],

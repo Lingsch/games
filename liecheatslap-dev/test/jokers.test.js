@@ -12,6 +12,11 @@ function gives(id, setup, want = {}) {
 }
 const it = (id, f) => { seenTests.add(id); test(id, f); };
 
+it('royal_census', () => {
+  gives('royal_census', {pile:'AS KC 5S 5D'}, {mult:4});
+  gives('royal_census', {pile:'AS KS QD JC JC'}, {mult:6});
+  gives('royal_census', {pile:'8S 8D'});
+});
 test('plain and suits', () => {
   gives('jackal_pup', {}, { mult: 4 });
   gives('mud_brick', {}, { chips: 40 });
@@ -200,8 +205,8 @@ it('reed_boat', () => {
   assert.equal(t.you.stack.length, 10); assert.equal(t.s.jokers.length, 0, 'then it sinks'); assert.notEqual(t.s.phase, 'over');
   const ids = t.you.stack.map(c => c.id); assert.equal(new Set(ids).size, 10);
 });
-it('ember_bowl', () => { const t = table({ jokers: ['ember_bowl'], pile: '7S 2H' }); t.miss(0, 1); t.miss(0, 1); lay(t, '7S 7H'); assert.equal(score({ t }).joker.mult, 6); });
-it('burnt_offering', () => { const t = table({ jokers: ['burnt_offering'], pile: '7S 2H' }); t.miss(0, 1); t.miss(0, 1); lay(t, '7S 7H'); assert.equal(score({ t }).joker.chips, 10); });
+it('ember_bowl', () => { const t = table({ jokers: ['ember_bowl'], pile: '7S 2H' }); t.miss(0, 1); lay(t, '7S 2H 3C'); t.miss(0, 1); lay(t, '7S 7H'); assert.equal(score({ t }).joker.mult, 6); });
+it('burnt_offering', () => { const t = table({ jokers: ['burnt_offering'], pile: '7S 2H' }); t.miss(0, 1); lay(t, '7S 2H 3C'); t.miss(0, 1); lay(t, '7S 7H'); assert.equal(score({ t }).joker.chips, 10); });
 
 it('pickpocket', () => {
   const r = score({ jokers: ['pickpocket'], rivals: [{ id: 'ipuy', cards: 8 }, { id: 'baki', cards: 15 }] }), e = r.events.find(x => x.type === 'steal');

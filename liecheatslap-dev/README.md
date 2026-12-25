@@ -1,6 +1,14 @@
 # Lie, Cheat and Slap handoff
 
-24 December 2026, version 1.5.1. This revision supersedes the 1.5.0 handoff.
+24 December 2026, version 1.6.0.
+
+## Finishing a table
+
+Regular runs still pay immediately at the bet. A Slap sweep triples the whole score. Going out in Lie doubles it. The total must cover the bet or the run ends. The current gate and table show the minimum before the multiplier. Earlier saved tables retain the rules in force when dealt. Classic, custom and trials retain their win conditions.
+
+Royal Census counts live aces and court cards in Slap. Bean Counter compares a visible Lie hand with the original deck. Each is an Uncommon joker with a bonus capped at 6 mult. A repeated wrong slap on one landing costs cards without another burn bonus. Lie rivals start remembering the size of caught bluffs at gate 4.
+
+On difficulty 3 and up from gate 2, markets sometimes offer an optional three-table rental. It sells for zero. The main permanent joker offer remains. Skips do not consume a use. The market after the first played table includes a broadly useful joker. Selling bought jokers before playing the next table can no longer generate immediate profit.
 
 ## Burn fixes, rare jokers and Tractor Cards
 

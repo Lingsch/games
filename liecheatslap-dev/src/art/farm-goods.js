@@ -389,7 +389,7 @@ Object.assign(art,{
 });
 
 const pictures = {
-  stray_dog:'dog', limestone_block:'hay', heart_scarab:'hen', bright_faience:'diamond', digging_stick:'shovel', lotus_pond:'clover',
+  bean_counter:'book', stray_dog:'dog', limestone_block:'hay', heart_scarab:'hen', bright_faience:'diamond', digging_stick:'shovel', lotus_pond:'clover',
   plain_speaker:'wheat', twin_sisters:'eggs', whole_loaf:'pig', watered_beer:'crate', white_linen:'goose', bold_painter:'paint', guard_goose:'userhat',
   baited_hook:'worm', fish_story:'fish', the_weaver:'spider', sealed_ledger:'book', final_breath:'wagon',
   straight_face:'roma', kind_eyes:'merit', nervous_laugh:'hori', loud_mouth:'rooster', quiet_room:'barn', burnt_incense:'lavender',

@@ -264,8 +264,12 @@ it('scroll_rack', () => {
   gives('scroll_rack', { combos: Object.fromEntries(Object.keys(LIE.combos).map(k => [k, { level: 2 }])) }, { xmult: 2.2 });
 });
 
+it('bean_counter', () => {
+  gives('bean_counter', { how:'catch', due:7, hand:'7S 7H 2C', play:'9H' }, {mult:4});
+  gives('bean_counter', { how:'bait' });
+});
 test('every Lie joker has logic, a test and words that say what it does now', () => {
-  assert.equal(JOKERS.length, 112); const missing = JOKERS.filter(j => !LIE.jokerLogic[j.id]).map(j => j.id); assert.deepEqual(missing, []); assert.deepEqual(Object.keys(LIE.jokerLogic).filter(id => !LIE.jokers[id]), []);
+  assert.equal(JOKERS.length, 113); const missing = JOKERS.filter(j => !LIE.jokerLogic[j.id]).map(j => j.id); assert.deepEqual(missing, []); assert.deepEqual(Object.keys(LIE.jokerLogic).filter(id => !LIE.jokers[id]), []);
   for (const j of ['nervous_laugh', 'maat', 'set', 'old_reputation', 'gold_tooth', 'crowd_pleaser']) seen.add(j);
   assert.deepEqual(JOKERS.filter(j => !seen.has(j.id)).map(j => j.id), []);
   // anything whose worth changes shows it

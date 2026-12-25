@@ -467,6 +467,14 @@ export class Table extends BaseTable {
     this.look();
     if (open) { s.phase = 'window'; play.you = false; play.until = s.at + 700; return; }
     s.phase = 'window';
+    // An exposed bluff gives the table one tell. Rivals can punish your
+    // next matching claim, or be baited with a truthful one of that size.
+    if (seat === 0 && s.rules.learnClaims && s.lastBluffSize) {
+      if (!play.quiet && n === s.lastBluffSize) {
+        for (const r of this.inPlay) this.suspect(r, 12 * this.fx.val('susRise', 1, { t: this }));
+      }
+      s.lastBluffSize = 0;
+    }
     play.caller = this.caller(play);
     if (seat === 0) for (const r of this.rivals) if (!r.out) this.suspect(r, RAISE[Math.min(n, 7)] * this.fx.val('susRise', 1, { t: this }));
     play.until = s.at + this.val('window') * this.pace() * this.rng.range(0.9, 1.4);
@@ -544,6 +552,7 @@ export class Table extends BaseTable {
     this.takePile(loser, lie && loser === 0 && maker === 0, !lie);
     if (winner && loser === 0) this.race(s.seats[winner], 1 + size / 2);
     if (by === 0 && lie && this.has('thief')) this.giveTo(maker, this.most(0, Math.min(2, this.you.hand.length - 1)));
+    if (s.rules.learnClaims && maker === 0 && lie && !play.quiet) s.lastBluffSize = play.n;
     // how they feel about you now
     if (maker === 0) for (const p of this.rivals) if (!p.out) this.suspect(p, lie ? 25 * this.fx.val('susRise', 1, { t: this }) : p.seat === by ? -35 : -12);
     if (maker === 0 && !lie) this.fx.fire('baited', x);
@@ -585,7 +594,7 @@ export class Table extends BaseTable {
     if (s.phase === 'over') return;
     this.fx.fire('settled', { t: this, maker });
     this.look();
-    if (!this.you.hand.length) return this.finish(true, 'empty');
+    if (!this.you.hand.length) return this.clearDeck('empty');
     if (s.bet > 0 && s.score >= s.bet) return this.finish(true, 'bet');
     if (this.val('race') && s.bet > 0 && this.rivals.some(p => p.score >= s.bet)) return this.finish(false, 'race');
     for (const p of this.rivals) if (!p.out && !this.hand(p).length) { this.goesOut(p); if (s.phase === 'over' || s.last === 'now') { if (s.last === 'now') { s.last = true; this.you.miss = this.you.mute = false; this.turnTo(0); } return; } }
@@ -815,8 +824,8 @@ export class Table extends BaseTable {
     const s = this.s;
     if (s.phase === 'over') return;
     s.phase = 'over'; s.wait = null; s.due = null; s.plan = null; s.last = !!s.last;
-    s.result = { won, why };
-    this.emit('end', { won, why, score: s.score, bet: s.bet, gold: s.earned, ms: Math.round(s.real) });
+    s.result = { won, why, ...(s.killMult ? { killMult: s.killMult } : {}) };
+    this.emit('end', { ...s.result, score: s.score, bet: s.bet, gold: s.earned, ms: Math.round(s.real) });
   }
 
   result() {

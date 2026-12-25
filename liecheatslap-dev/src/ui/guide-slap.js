@@ -14,8 +14,8 @@ export const slapTopics = [
   {
     id: 'win', title: 'How to win before dawn', terms: 'bet score target sweep classic race knockout deadline till dawn laps automatic timer deal pace difficulty hearts',
     paragraphs: [
-      'Win by reaching the {bet}, your target score for this table. You can also win by taking every card for a {clean sweep}. Everyone shares one deck by default. You can switch to separate decks in setup. In Classic you must take every card.',
-      '{Till dawn} counts cards left to play across the whole table. On Standard with one rival on Feather, you start with 180 plays. With a shared deck, each new gate gives you 8 fewer plays, down to 124. The warning appears with 100 left. You can still slap the last card if it makes a combo. If dawn comes before you win, you lose the table.',
+      'Win by reaching the {bet}, your target score for this table. In a regular run, taking every card ends the table. A {clean sweep} triples your total after the last pile scores. Fall short of the bet and the run ends. Read the {Sweep ×3} number to see how many points you need before the bonus. Everyone shares one deck by default. You can switch to separate decks in setup. In Classic you must take every card.',
+      '{Till dawn} counts cards left to play across the whole table. On Standard with one rival on Feather, you start with 180 plays. With a shared deck, each new gate gives you 6 fewer plays, down to 138. The warning appears with 100 left. You can still slap the last card if it makes a combo. If dawn comes before you win, you lose the table.',
       'Reed adds a timer that flips your card if you wait. From Bronze on, cards play themselves. On Lead and above, the deal speeds up each lap of 40 cards.',
       'From Granite on, rivals race you to the bet. Gold limits you to 25 slaps, including mistakes. Devourer adds a limit of 50 piles.',
     ],
@@ -47,7 +47,7 @@ export const slapTopics = [
     id: 'mistakes', title: 'Wrong slaps and burned cards', terms: 'penalty late missed hint burn live dead face down out of cards strike comeback slap back in',
     paragraphs: [
       'Slap without a valid combo and you {burn} a card. It goes face down under the pile. The winner collects it. Only the unburned cards, called {live cards}, form combos and normally earn points. From Clay on, each wrong slap burns one more card than the last.',
-      'Two {Rare} jokers reward burns. {Ember Bowl} adds 3 mult per card burned this round. {Burnt Offering} gains 5 chips per card burned and keeps that bonus between rounds.',
+      'Only the first wrong slap on a newly exposed card gives burn bonuses. Tapping it again still costs cards. Two {Rare} jokers reward burns. {Ember Bowl} adds 3 mult per card burned this round. {Burnt Offering} gains 5 chips per card burned and keeps that bonus between rounds.',
       'Out of cards? Watch {Cards to get back in}. Slap a combo before that count runs out. Three wrong slaps with an empty stack cost you the round. Feather lets you make repeated comebacks. Devourer allows none.',
       'On Feather and Reed, turn on {Show combos I missed} in Settings to learn the patterns as you play.',
     ],

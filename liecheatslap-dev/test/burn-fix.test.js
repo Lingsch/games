@@ -70,19 +70,20 @@ test('Old saves with a missing card in the air or on the pile keep every valid c
   }
 });
 
-test('Both burn jokers are Rare and eleven burns still give 33 mult and 55 chips', () => {
+test('Both Rare burn jokers pay once for repeated misses on the same face', () => {
   const jokers = ['ember_bowl', 'burnt_offering'];
   const t = table({ pile:'7S 2D', stack:18, jokers });
   for (const id of jokers) assert.equal(SLAP.jokers[id].r, 'R');
   t.arm();
-  for (let i=0; i<11; i++) assert.equal(t.slap(), 'wrong');
+  assert.equal(t.slap(), 'wrong');
   const saved = SLAP.Table.load(t.save());
+  for (let i=1; i<11; i++) assert.equal(saved.slap(), 'wrong');
   assert.equal(saved.s.burned, 11);
   assert.equal(saved.s.pile.filter(c=>c.dead).length, 11);
   assert.equal(saved.you.stack.length, 7);
   saved.take(0, 'challenge', {rank:12});
   const steps = saved.drain().find(e => e.type === 'score').steps.filter(s=>s.by==='joker');
-  assert.equal(steps.find(s=>s.i===0).mult, 33);
-  assert.equal(steps.find(s=>s.i===1).chips, 55);
+  assert.equal(steps.find(s=>s.i===0).mult, 3);
+  assert.equal(steps.find(s=>s.i===1).chips, 5);
   assert.equal(saved.you.stack.length, 20);
 });

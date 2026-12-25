@@ -35,6 +35,11 @@ function shared(g) {
       paragraphs: ['The {rank} is the letter or number in the corner. The {suit} is the symbol next to it. Hearts and diamonds are red. Clubs and spades are black. Four-color suits in Settings change their appearance only.',
         'A is an ace. J, Q and K stand for Jack, Queen and King. Those last three are the {face cards}.'],
       examples: [{ cards: ['8♥','8♠','K♠'], text: 'The first two cards share a rank. The last two share a suit.' }] },
+    { id:'count-cards', section:'run', title:'Counting cards', terms:'joker count census bean counter faces aces catch',
+      paragraphs:slap ? ['Buy {Royal Census} to count live aces, Jacks, Queens and Kings in the pile. Each adds 2 mult when you win the pile, up to 6. Burned cards do not count.'] :
+      ['Buy {Bean Counter} to compare your visible hand with the original deck. If the display reads sevens 3/4, three of the four sevens are in your hand. A rival claiming two sevens looks suspicious. Wild cards and special rules can help them.','A correct call gives 2 extra mult per matching card you hold, up to 6. The counter never looks at rival hands or hidden cards.'] },
+    { id:'rentals', section:'run', title:'Renting a joker', terms:'market shop temporary bargains discounted price rental',
+      paragraphs:['From difficulty 3 and gate 2, a market may offer an Uncommon or Rare joker at about one third of its price. Look for {3 tables} on the card. It takes a joker slot, has no resale value and leaves after three tables you play. Skipping a table keeps the remaining uses.'] },
     { id: 'controls', title: 'Card speed and controls', terms: 'NPC rival fast slow slider counting keyboard shortcut pause time settings',
       paragraphs: ['Open {Settings} from the title or pause menu. {Rival card speed} changes how long other players wait to play a card. At 2× they take half as long. {Counting speed} changes how fast the score appears.',
         slap ? 'When you can slap, the normal wait stays in place. Your rivals react at the same speed. Your own turns and the time to score a Perfect or Great slap stay the same.' :

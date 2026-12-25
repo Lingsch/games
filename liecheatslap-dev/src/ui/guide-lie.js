@@ -10,7 +10,7 @@ export const lieTopics = [
   {
     id: 'lie-start', title: 'Your first turn', terms: 'how to play bullshit cheat liar BS beginner basics start controls say play pick cards',
     paragraphs: [
-      'Try {Farmstead} on {Chick}. You face two rivals. Win by getting rid of every card in your hand or by scoring enough points to meet the {bet}.',
+      'Try {Farmstead} on {Chick}. You face two rivals. Score enough points to meet the {bet}. Going out doubles your points in a regular run, so watch the {Go out ×2} target before you play your last card.',
       'You go first. The table asks for aces. Tap an ace if you have one. Otherwise, pick a card you want to get rid of and bluff. Tap a raised card again to put it back.',
       'Tap {Say “one ace”}. Your card goes face down on the pile in the middle. If nobody calls you a liar, it stays there and you score. The first rival claims twos, the second claims threes, then you claim fours.',
     ],
@@ -37,7 +37,8 @@ export const lieTopics = [
   {
     id: 'lie-win', title: 'Going out and the last turn', terms: 'win lose empty lap dawn end rival out last turn bet well draw classic',
     paragraphs: [
-      'An empty hand wins once the last play survives a challenge or passes unchallenged. You can also win a run’s table by reaching the bet with cards still in hand.',
+      'An empty hand ends the table once the last play survives a challenge or passes unchallenged. In a regular run your final score doubles. If the result is below the bet, the run ends. You can also win a run’s table by reaching the bet with cards still in hand.',
+      'Starting at gate 4, a rival who catches your bluff will watch for the same number of cards on your next claim. Try telling the truth with that many cards to bait a call.',
       'The {well} holds the undealt cards. On Chick, the first rival to run out draws up to four more if the well has any. When a rival goes out, you get {one last turn} to win. On Stallion, you lose immediately. The hens in {The Henhouse} follow their own rule.',
       'A {lap} is one trip around the table. In a run, win before {dawn} or lose the table. You have 18 laps on Chick and 17 on higher ribbons.',
       'In {Classic}, there’s no bet or missed turn for a wrong call. First out wins. If time runs out after 20 laps, having the fewest cards wins.',

@@ -1,3 +1,4 @@
+import { isTrue } from './claims.js';
 // What every Lie joker does. Names and wording are in src/content/lie.js; this follows that wording.
 // See src/core/effects.js for how a joker is put together.
 import { rankOf, isCourt, SUITS } from '../cards.js';
@@ -21,6 +22,11 @@ const you = t => t.you.hand.length;
 const rack = combos => x1(0.2 * Math.min(6, Object.values(combos).filter(c => c.level >= 2).length));
 
 export const JOKER_LOGIC = {
+  bean_counter: pile((s,t) => {
+    if (s.how !== 'catch') return;
+    const hand = t.you.hand.filter(c => !t.s.blind.includes(c.id) && isTrue(c,s.play.claim));
+    if (hand.length) s.mult(2 * Math.min(3,hand.length));
+  }),
   // --- plain and suits
   stray_dog: pile(s => s.mult(4)),
   limestone_block: pile(s => s.chips(30)),

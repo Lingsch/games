@@ -8,6 +8,12 @@ import { markPool } from './marks.js';
 const copy = o => (o == null ? o : JSON.parse(JSON.stringify(o)));
 const ok = { ok: true };
 const no = why => ({ ok: false, why });
+// Starter offers work without another purchase, a particular boss or a mark.
+const starters = {
+  slap: ['jackal_pup','mud_brick','carnelian_bead','gold_ring','obsidian_flake','papyrus_stem'],
+  lie: ['stray_dog','limestone_block','heart_scarab','bright_faience','digging_stick','lotus_pond'],
+  cheat: ['spurs','lasso','saddle','colt'],
+};
 const KINDS = ['small', 'big', 'gatekeeper'];
 
 export const FINISH_PRICE = { gilded: 2, painted: 3, jeweled: 5, ka: 5 };
@@ -223,6 +229,11 @@ export class Run {
     for (const l of lines) total += l.amount;
     s.gold += total;
     s.stats.mostGold = Math.max(s.stats.mostGold, s.gold);
+    // Rentals last three tables actually played. No loss on a skipped table.
+    if (won) for (const j of [...s.jokers]) if (j.tablesLeft && --j.tablesLeft === 0) {
+      this.destroyJoker(j.key);
+      this.did({type:'expired',id:j.id});
+    }
     s.wonCards = won ? r.won$ : [];
     for (const p of s.offer.rivals) this.own(p.id === s.offer.gatekeeper ? 'gatekeeper' : 'rival', p.id);
 
@@ -230,7 +241,7 @@ export class Run {
     else if (s.mode === 'classic') { s.phase = 'won'; s.result = { won: true, why: r.why }; }
     else if (s.offer.gatekeeper && s.gate === s.gates && !s.endless) { s.phase = 'won'; s.result = { won: true, why: r.why }; }
     else this.openShop();
-    const out = { won, why: r.why, score: r.score, bet: r.bet, lines, total, gold: s.gold, did: this.collect(), stats: copy(r.stats) };
+    const out = { won, why: r.why, ...(r.killMult ? {killMult:r.killMult} : {}), score: r.score, bet: r.bet, lines, total, gold: s.gold, did: this.collect(), stats: copy(r.stats) };
     this.table = null;
     this.dirty();
     return out;
@@ -394,7 +405,9 @@ export class Run {
   canAfford(price) { return price <= 0 || this.s.gold - price >= -this.val('debt', 0); }
   priced(base) { return Math.max(1, Math.round(base * this.val('priceMult', 1))); }
   fullPrice(j) { return this.game.jokers[j.id].price + (FINISH_PRICE[j.finish] || 0); }
-  sellPrice(j) { const p = this.fullPrice(j); return this.val('sellFull', false) ? p : Math.max(1, Math.floor(p / 2)); }
+  sellPrice(j) { const p = this.fullPrice(j); if (j.tablesLeft) return 0;
+    const value = this.val('sellFull',false) ? p : Math.max(1,Math.floor(p/2));
+    return j.purchaseTable === this.s.stats.tables ? Math.min(value,j.cost) : value; }
   worth(kind, i) { const x = (kind === 'joker' ? this.s.jokers : this.s.items)[i]; return !x ? 0 : kind === 'joker' ? this.sellPrice(x) : this.val('sellFull', false) ? 3 : 1; }
   rerollPrice() { return this.s.shop.free ? 0 : Math.max(0, this.val('reroll', 5) + this.s.shop.rerolls); }
 
@@ -476,10 +489,26 @@ export class Run {
       if (g) shop.goods.push(g);
       else if (kind !== 'joker') shop.goods.push(this.good('joker', rng, have('joker')));
     };
-    put('joker');
+    const first = s.mode === 'run' && !s.firstMarket && s.gate === 1 && !shop.rerolls;
+    s.firstMarket = true;
+    const candidates = first && starters[s.game]?.filter(id => this.game.jokers[id] && !s.locked.includes(id)
+      && !have('joker').includes(id) && !s.jokers.some(j => j.id === id) && this.game.jokerFits(this,id));
+    if (candidates?.length) {
+      const id = rng.pick(candidates);
+      shop.goods.push({key:this.key('g'),kind:'joker',id,finish:null,sold:false,price:this.priced(this.game.jokers[id].price)});
+    } else put('joker');
     for (let i = 1; i < n; i++) {
       const feature = i === 1 && !shop.rerolls && this.featuredKind();
       put(feature && rng.chance(.38) ? feature : rng.weighted(kinds, k => k[1])[0]);
+    }
+    // The permanent choice stays. On difficulties 3+ a stronger joker
+    // sometimes takes a second slot at a steep, clearly marked discount.
+    if (s.mode === 'run' && s.heart >= 3 && s.gate >= 2 && !shop.rerolls && rng.chance(.24)) {
+      const spare = shop.goods.filter(g => !g.gift)[1];
+      const temp = spare && this.make('joker',null,{rng,rarity:rng.chance(.28)?'R':'U',not:have('joker')});
+      if (temp && ['U','R'].includes(this.game.jokers[temp.id].r)) {
+        Object.assign(spare,{kind:'joker',id:temp.id,finish:null,tablesLeft:3,price:this.priced(Math.ceil(this.fullPrice(temp)/3))});
+      }
     }
     s.recentJokers = [...(s.recentJokers || []), ...have('joker')].slice(-5);
   }
@@ -562,6 +591,9 @@ export class Run {
       if (this.jokerSpace() <= 0 && g.finish !== 'ka') return no('room');
       const j = this.make('joker', g.id);
       j.finish = g.finish || null;
+      j.purchaseTable = s.stats.tables;
+      j.cost = price;
+      if (g.tablesLeft) j.tablesLeft = g.tablesLeft;
       if (!j.finish && s.omens.includes('o_shine')) { j.finish = this.anyFinish(); s.omens.splice(s.omens.indexOf('o_shine'), 1); }
       s.stats.jokersBought++;
       this.pushJoker(j);
@@ -742,6 +774,7 @@ export class Run {
       }
       if (now) out += ` (now ${now})`;
     }
+    if (j?.tablesLeft) out += ' · {Rental} · ' + j.tablesLeft + ' table' + (j.tablesLeft===1?'':'s') + ' left. No resale value.';
     return out;
   }
 

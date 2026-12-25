@@ -523,8 +523,19 @@ export class Table extends BaseTable {
     for (const card of cards) s.pile.unshift({ card, dead: true, at: s.at });
     this.seen = null;
     this.emit('burn', { seat, cards, left: p.stack.length, why });
-    if (seat === 0) { s.burned += cards.length; s.stats.burned += cards.length; }
-    this.fx.fire(seat === 0 ? 'burned' : 'rivalBurned', { t: this, seat, cards, why });
+    if (seat === 0) {
+      // Remember the actual exposed entry through save, turnover and rewind.
+      // Every burn still costs cards. The two Rare jokers pay once per face.
+      const top = why === 'wrong' && s.pile[s.pile.length - 1];
+      s.burnCredit ??= s.burned;
+      s.burned += cards.length;
+      s.stats.burned += cards.length;
+      if (!top || !top.burnPaid) {
+        if (top) top.burnPaid = true;
+        s.burnCredit += cards.length;
+        this.fx.fire('burned', { t: this, seat, cards, why });
+      }
+    } else this.fx.fire('rivalBurned', { t: this, seat, cards, why });
     if (seat === 0) for (const c of cards) if (c.seal === 'violet') this.makeItem('spell');
     this.checkTurn(p);
     return cards.length;
@@ -612,9 +623,10 @@ export class Table extends BaseTable {
   // Who is out, and is it over? True if the round ended.
   afterPile(by) {
     const s = this.s;
-    if (s.bet > 0 && s.score >= s.bet) { this.knockouts(by); this.finish(true, 'bet'); return true; }
     this.knockouts(by);
-    if (this.val('sweep') && !this.inPlay.length) { this.finish(true, 'sweep'); return true; }
+    const swept = this.val('sweep') && !this.inPlay.length;
+    if (s.bet > 0 && s.score >= s.bet && !(swept && s.rules.killMult)) { this.finish(true, 'bet'); return true; }
+    if (swept) { this.clearDeck('sweep'); return true; }
     if (this.val('race')) {
       const ahead = s.bet > 0 && this.rivals.find(p => p.score >= s.bet);
       if (ahead && this.lose('race')) return true;
@@ -728,8 +740,8 @@ export class Table extends BaseTable {
     if (s.phase === 'over') return;
     for (const p of s.seats) p.plan = null;
     s.phase = 'over'; s.due = null; s.settle = null; s.wait = null;
-    s.result = { won, why };
-    this.emit('end', { won, why, score: s.score, bet: s.bet, gold: s.earned, ms: Math.round(s.real) });
+    s.result = { won, why, ...(s.killMult ? { killMult: s.killMult } : {}) };
+    this.emit('end', { ...s.result, score: s.score, bet: s.bet, gold: s.earned, ms: Math.round(s.real) });
   }
 
   // What the run wants to know afterwards

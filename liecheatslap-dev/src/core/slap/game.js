@@ -51,6 +51,16 @@ export const SLAP = {
   // a gate earlier. Even a normal gatekeeper after Geb asks for a step up.
   bets: [1400, 3400, 6400, 12000, 22000, 42000, 80000, 150000],
 
+  // Price shorter runs for the number of scoring piles available before a
+  // sweep. Tie the adjustment to the starting deck, never to shop edits.
+  tableBet(run, gate) {
+    const s = run.s;
+    if (s.mode !== 'run') return 1;
+    const stake = [0.55, 0.65, 0.68, 0.76, 0.85, 0.95, 1, 1][s.heart - 1];
+    const short = s.rules.shared && ['pairs', 'red', 'black', 'low', 'high'].includes(s.deck);
+    return (short ? 0.50 : 1) * (gate === 1 ? 1 : gate === 2 ? (1 + 3 * stake) / 4 : stake);
+  },
+
   sweepPay: () => 3,                                    // gold for winning by taking every card
   startCards: deckCards,
   cardWorth: worth,
@@ -80,6 +90,7 @@ export const SLAP = {
   ownDeck: run => run.s.mode !== 'classic',
   jokerFits(run, id) {
     const need = NEEDS[id], { deck, cards } = run.s;
+    if (id === 'royal_census' && run.s.shared && !cards.some(c => c.up !== 'basalt' && (c.rank===1 || c.rank>=11))) return false;
     if (KEEPS_DECK.includes(id) && !SLAP.ownDeck(run)) return false;
     if (id === 'second_heart') return levelRules(run.s.heart, run.s.rules).comebacks >= 0;
     if (!need) return true;
@@ -135,13 +146,16 @@ export const SLAP = {
 
   makeTable(run, offer) {
     const s = run.s;
-    // A single deck makes a sweep much easier than separate, growing stacks.
-    // On Feather shorten each later gate by eight flips, keeping the opening
-    // cushion and extra laps for crowds and slower decks.
+    // The allowance tapers once per gate. A second seat on Reed no longer
+    // buys an extra 81 plays over Feather. Separate stacks keep their laps.
     const rules = { ...s.rules };
+    if (s.mode === 'run') rules.killMult = 3;
     if (s.mode === 'run' && rules.dawn == null) {
-      const base = s.heart === 1 ? 180 - (rules.shared ? 8 * Math.min(7, offer.gate - 1) : 0) : 165;
-      rules.dawn = Math.round((base + 40 * (offer.rivals.length - 1)) * (DECKS[s.deck].slow || 1));
+      const step = rules.shared ? Math.min(7, offer.gate - 1) : 0;
+      const taper = [6, 5, 3, 3][s.heart - 1] || 0;
+      const base = (s.heart === 1 ? 180 : 165) - taper * step;
+      const crowd = rules.shared && s.heart === 2 ? 20 : 40;
+      rules.dawn = Math.round((base + crowd * (offer.rivals.length - 1)) * (DECKS[s.deck].slow || 1));
     }
     return Table.start({
       seed: `${s.seed}/${offer.gate}/${offer.round}`, deck: s.deck, heart: s.heart, gate: offer.gate, round: offer.round,
