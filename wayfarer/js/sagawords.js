@@ -208,3 +208,27 @@ export const END = {
   home: { back: 'There is smoke over Halwick again. It is only cooking.', stay: 'There is a street called the Vale, on {land}, a long way from any valley.', new: 'In {T} there is a quarter where they still say "up the hill" for everywhere, and there is no hill.', part: 'They live in four lands, and they do not write as often as they mean to. {K} has the list.' },
   lies: 'Somebody is still waiting for a person that you said was alive.' };
 export const DAY = { title: 'The day of the names', lines: ['It is thirty days since the last time, and {K} has cleared a space, and put the lamp on the box.', 'They read it from the top. You know most of it by heart now. When it comes to a name with nobody to answer for it, there is a short wait, and then you hear yourself say "here".'] };
+
+// The list is still being passed around after the first reading.
+export const NEWS_OF = {
+  late: 'I was there when they read the list. I heard that name. What do you want me to tell the others when they ask who said it was a mistake?',
+  early: 'Give me a minute. I just told the people at the next fire. You can go back there with me and tell them yourself.',
+  public: 'You looked right at me when you said you’d seen {X}. Did you practice that, or does it come easy?',
+  returned: 'I’ve been to see {X}. I know what happened now. You could have come and told me yourself.',
+  found: 'Here, show me. That’s the hand all right. Look at the tail on that last letter. Goes halfway across the page.',
+  missing: '{X} asked about {A}.',
+  refused: '{X} has handed the list back. “You saw {A} get out, did you? Find somebody else.”',
+  noHelp: '{names} won’t go back with you. They remember what you told them about the people on the list.',
+  mended: 'You went back and told the truth about what you saw.',
+  unanswered: 'You told {X} you saw {A} get out. You never took it back.',
+  many: 'You still owe {names} the truth about the people they asked after.',
+  returnedNews: 'I went up to the fire three times before I could say a word. {X} asked me to move over and make room. So I did.'
+};
+export const LIST_MEMORY = {
+  listFalse: ['The reading', ['I took your word about {a}. I’m glad there was somebody keeping the list.']],
+  listMended: ['The second time', ['You told me two different things about {a}. I remember which one I wanted to believe.']],
+  listFound: ['A name in a familiar hand', ['I’ve got a piece of the list with {a} on it. I had to copy the next two names onto the back.']],
+  listSafe: ['A familiar name', ['I ran all the way up the road to tell the others when I heard from you that {a} had got out.']],
+  listDead: ['The bad news', ['When you told me about {a}, you waited until I could speak again. I remember that.']],
+  listReturned: ['The name crossed out', ['I watched them cross {a} off the list of the dead. They wore a hole in the paper.']]
+};

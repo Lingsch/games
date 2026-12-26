@@ -19,6 +19,7 @@ import { M } from './toon.js';
 import { V as FX } from './vfx.js';
 import { card, bind, open, close } from './ui.js';
 import * as W from './sagawords.js';
+import { SINCE } from './since.js';
 const { QD, set, st, give, disp } = Q, { sin, cos, abs, min, max, hypot, atan2, floor, round, PI } = Math;
 const F = () => S.world?.vfall?.fall || null, V = () => S.world.scatter || (S.world.scatter = { cast: {}, names: {}, asks: {}, told: {}, out: {}, trust: 0 });
 const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); return (h ^ h >>> 15) >>> 0; };
@@ -75,14 +76,101 @@ const go = n => { set(SQ, n); S.track = SQ; };
 // ---------- what is said ----------
 // one after another from a shuffled list, so that no two people say the same thing until everything has been said
 const deal = (A, tag) => { const v = V(), n = (v.dealt = v.dealt || {})[tag] = (v.dealt[tag] || 0) + 1, o = A.map((t, i) => [hash(tag + i + (S.world.vfall.seed || 1)), t]).sort((a, b) => a[0] - b[0]); return o[(n - 1) % o.length][1]; };
-const listTopic = k => { const v = V(), D = (F().dead || []).filter(d => NPCS[d] && !GHOST.has(d)), at = landOfNpc(k), A = folk().filter(a => a !== k && a !== cast('keeper') && !GHOST.has(a) && landOfNpc(a) !== at && !(S.followers || []).includes(a)), h = hash(k + (S.world.vfall.seed || 1)); let X1 = v.asks[k]; if (X1 === undefined) { X1 = D.length && h % 100 < 62 ? D[(h >>> 8) % D.length] : A.length ? A[(h >>> 8) % A.length] : null; }
-  const dead = X1 && !npcAlive(X1), nm = X1 ? short(X1) : '', ask = X1 ? W.ASKS[(v.askAt || (v.askAt = {}))[k] ??= Object.keys(v.askAt).length * 5 % W.ASKS.length].replace(/\{X\}/g, nm) : '', done = (how, n, D2) => ({ lines: [deal(W.TOLD[how], how)].concat(D2 || []), then: null });
-  const tell = (how, n) => () => { v.told[k] = how; trust(n); if (how === 'dead' || how === 'alive') R.gain?.('speech', 1); return done(how); };
+// Each person remembers the answer they got. Keep one current account of the same news.
+Object.assign(SINCE, W.LIST_MEMORY);
+function remember(k, x, id) {
+  const log = S.world.since?.[k];
+  if (log) S.world.since[k] = log.filter(m => m.a !== x || !(W.LIST_MEMORY[m.id] || m.id === 'death' || m.id === 'kin'));
+  X.sinceAdd?.(k, id, x);
+}
+function expose(k, x, loss) {
+  const v = V(), seen = v.exposed || (v.exposed = {});
+  if (seen[k]) return;
+  seen[k] = dayOf();
+  v.liesOut = 1;
+  trust(-loss);
+  disp(k, -30);
+  remember(k, x, 'listFalse');
+}
+const unresolved = k => V().told[k] === 'lie' && !!NPCS[V().asks[k]];
+function account(v) {
+  const open = Object.keys(v.asks).filter(k => unresolved(k) && npcAlive(k));
+  if (open.length > 1) return say1(W.NEWS_OF.many, { names: open.map(short).join(', ').replace(/, ([^,]*)$/, ' and $1') });
+  if (!open.length) return v.corrected ? W.NEWS_OF.mended : '';
+  return say1(W.NEWS_OF.unanswered, { X: short(open[0]), A: short(v.asks[open[0]]) });
+}
+function newsFor(k) {
+  const v = V(), x = v.asks[k];
+  if (!NPCS[x] || !v.names[k] || !npcAlive(k)) return null;
+  const lost = !npcAlive(x), back = !lost && v.back?.[x], nm = short(x), told = v.told[k];
+  if (unresolved(k)) return {
+    q: back ? `I lied when I said I saw ${nm} get out.` : `I lied about ${nm}. I’m sorry.`,
+    a: () => {
+      // Saves from before 18.6 record the exposure once for the whole reading.
+      const publicLie = v.exposed?.[k] || v.liesOut && (v.readDay || st(SQ) > 30);
+      v.told[k] = lost ? 'dead' : 'alive';
+      (v.corrected || (v.corrected = {}))[k] = dayOf();
+      if (st(SQ) >= 100 && v.endText) {
+        // The journal can still be put right after the rebuilding vote.
+        const old = v.newsLine || W.END.lies;
+        v.endText = v.endText.filter(t => t !== old);
+        v.newsLine = account(v);
+        if (v.newsLine) v.endText.push(v.newsLine);
+        R.journal(`I went back to ${short(k)} and told the truth about ${nm}.`);
+      }
+      trust(publicLie ? 2 : -3);
+      disp(k, publicLie ? 8 : -8);
+      remember(k, x, 'listMended');
+      return [say1(W.NEWS_OF[back ? 'returned' : publicLie ? 'public' : 'early'], { X: nm })];
+    }
+  };
+  // A name on the list confirms a sighting. Never report a captive as safe merely because they survived the fall.
+  if (told === 'dead' && back) return {
+    q: `${nm} came back. I saw it.`,
+    a: () => { v.told[k] = 'alive'; remember(k, x, 'listReturned'); return [say1(W.NEWS_OF.returnedNews, { X: nm })]; }
+  };
+  if ((told === 'dunno' || !told) && (lost ? v.readDay || st(SQ) > 30 : v.names[x])) return {
+    q: lost ? `I found out what happened to ${nm}. I’m sorry.` : `I found ${nm} on the list.`,
+    a: () => {
+      v.told[k] = lost ? 'dead' : 'alive';
+      trust(lost ? 2 : 3);
+      disp(k, 6);
+      remember(k, x, lost ? 'listDead' : back ? 'listReturned' : 'listFound');
+      return [lost ? deal(W.TOLD.dead, 'dead') : back ? say1(W.NEWS_OF.returnedNews, { X: nm }) : W.NEWS_OF.found];
+    }
+  };
+  return null;
+}
+const listTopic = k => { const v = V(), D = (F().dead || []).filter(d => NPCS[d] && !GHOST.has(d)), at = landOfNpc(k), A = folk().filter(a => a !== k && a !== cast('keeper') && !GHOST.has(a) && landOfNpc(a) !== at && !(S.followers || []).includes(a)), h = hash(k + (S.world.vfall.seed || 1)); let X1 = v.asks[k]; if (X1 === undefined) { X1 = D.length && h % 100 < 62 ? D[(h >>> 8) % D.length] : A.length ? A[(h >>> 8) % A.length] : null;
+    // Preserve the seeded choice unless this survivor already knows of the death.
+    if (X1 && S.world.since?.[k]?.some(m => m.a === X1 && (m.id === 'kin' || m.id === 'death'))) X1 = null;
+  }
+  const dead = X1 && !npcAlive(X1), nm = X1 ? short(X1) : '', ask = X1 ? W.ASKS[(v.askAt || (v.askAt = {}))[k] ??= Object.keys(v.askAt).length * 5 % W.ASKS.length].replace(/\{X\}/g, nm) : '', done = how => ({ lines: [deal(W.TOLD[how], how)] });
+  const tell = (how, n) => () => {
+    v.told[k] = how;
+    trust(n);
+    if (how === 'dead' || how === 'alive') {
+      R.gain?.('speech', 1);
+      disp(k, 6);
+      remember(k, X1, how === 'dead' ? 'listDead' : 'listSafe');
+    }
+    if (how === 'lie' && (v.readDay || st(SQ) > 30)) {
+      expose(k, X1, 7);
+      return { lines: [W.NEWS_OF.late] };
+    }
+    return done(how);
+  };
   return { q: 'Put your name on the list.', a: () => { v.names[k] = dayOf(); if (X1) v.asks[k] = X1; trust(1); disp(k, 4); X.sfx?.('page'); const n = named(); if (st(SQ) === 20 && n >= need()) setTimeout(() => go(30), 50); else if (n % 4 === 0) X.toast?.(`${n} names on the list.`, 'quest'); return [(W.OWN_IN[k] && W.OWN_IN[k] !== F().line ? W.OWN2[k] : W.OWN[k]) || deal(W.CARRIED, 'carried'), ...(ask ? [ask] : [])]; },
     opts: !X1 ? undefined : dead ? [{ t: `${nm} is dead. I am sorry.`, then: tell('dead', 2) }, { t: 'I do not know.', then: tell('dunno', 0) }, { t: `${nm} got out. I saw it.`, then: () => { (v.lies = v.lies || {})[k] = X1; return tell('lie', 2)(); } }]
       : [{ t: `${nm} is alive.`, then: tell('alive', 3) }, { t: 'I do not know.', then: tell('dunno', 0) }] }; };
-const reading = () => { const v = V(), D = (F().dead || []).filter(k => NPCS[k] && !GHOST.has(k)), T = [...say(W.READING.open)], lies = Object.entries(v.lies || {}).filter(([k]) => npcAlive(k)); if (D.length) T.push(say1(W.READING.names, { names: D.slice(0, 16).map(k => NPCS[k].name).join('. ') + (D.length > 16 ? `. And ${D.length - 16} more, and it does not get any quicker` : '') })); else T.push(say1(W.READING.none));
-  for (const [k, x] of lies.slice(0, 2)) { T.push(say1(W.READING.liesOut, { X: short(x), L: short(k) })); trust(-7); disp(k, -30); v.liesOut = 1; } const more = lies.length - 2; if (more > 0) trust(-5 * more); const A = role('accuser'); T.push(say1(W.READING.after[0]), say1(W.READING.after[1])); if (A) T.push(say1(W.READING.after[2])); role('taken'); return T; };
+const reading = () => { const v = V(), D = (F().dead || []).filter(k => NPCS[k] && !GHOST.has(k)), T = [...say(W.READING.open)], lies = Object.entries(v.lies || {}).filter(([k]) => npcAlive(k) && unresolved(k)); if (D.length) T.push(say1(W.READING.names, { names: D.slice(0, 16).map(k => NPCS[k].name).join('. ') + (D.length > 16 ? `. And ${D.length - 16} more, and it does not get any quicker` : '') })); else T.push(say1(W.READING.none));
+  v.readDay = dayOf();
+  lies.forEach(([k, x], i) => {
+    if (i < 2) T.push(say1(W.READING.liesOut, { X: short(x), L: short(k) }));
+    expose(k, x, i < 2 ? 7 : 5);
+  });
+  if (lies.length > 2) T.push(`The others who took your word for it come forward too. ${lies.slice(2).map(([k]) => short(k)).join(', ')}.`);
+  const A = role('accuser'); T.push(say1(W.READING.after[0]), say1(W.READING.after[1])); if (A) T.push(say1(W.READING.after[2])); role('taken'); return T; };
 const mods = () => { const f = F(), out = { bad: [], good: [] }; (f.mods || []).forEach((t, i) => out[(f.tags?.[i] || '').endsWith('-') ? 'good' : 'bad'].push(t)); return out; };
 const accuse = () => { const { bad, good } = mods(), T = [...say(W.HEAR.open)]; if (!bad.length) return [W.HEAR.open[0], W.HEAR.nobad]; for (const m of bad.slice(0, 3)) T.push(W.HEAR.bad.replace('{m}', m)); for (const m of good.slice(0, 2)) T.push(W.HEAR.good.replace('{m}', m)); T.push(W.HEAR.end); return T; };
 const heard = how => { const v = V(); v.hear = how; go(45); X.sfx?.('quest'); };
@@ -105,14 +193,28 @@ function topicsFor(k) { const f = F(), s = st(SQ), v = S.world.scatter; if (!f |
   if (k === Wt) {
     if (s === 60) out.push({ q: 'You know what it was.', a: () => { setTimeout(() => go(70), 60); return [...inPlace('witness'), ...W.KNOW[f.line].lines, W.KNOW.go, W.KNOW.quiet]; } });
     if (s === 75) out.push({ q: 'I have it.', a: () => { setTimeout(pickHelpers, 80); return [...inPlace('witness'), ...say(W.STAND.ask)]; } }); }
+  if (s >= 20 && k === K) {
+    const due = Object.keys(v.asks).filter(q => !v.out[q] && available(q, 'news') && newsFor(q));
+    if (due.length) out.push({ q: 'Who still needs word?', a: () => due.map(q => {
+      const w = X.whereOver?.(NPCS[q], hourOf());
+      const place = w?.cell === 'vale' ? X.landName?.(w.x, w.z) : v.newAt && w?.cell === v.newAt.id ? v.newAt.town : null;
+      return say1(W.NEWS_OF.missing, { X: short(q), A: short(v.asks[q]) }) + (place ? ` (${place})` : '');
+    }) });
+  }
+  const news = newsFor(k);
+  if (news) out.push(news);
   if (s >= 20 && s < 100 && !v.names[k] && folk().includes(k) && !(k === cast('lost') && !v.lostEnd)) out.push(listTopic(k));
   return out; }
 { const t0 = X.topics; X.topics = k => { const a = topicsFor(k).map(t => typeof t.opts === 'function' ? { ...t, opts: t.opts() } : t), b = t0?.(k) || []; return a.length ? [...a, ...b] : b; }; }
 
 // who goes back there with you: as many as trust you enough, chosen by you
-function pickHelpers() { const v = V(), Wt = role('witness'), most = v.trust < 0 ? 0 : v.trust < 12 ? 1 : v.trust < 26 ? 2 : 3, C = folk().filter(k => v.names[k] && !YOUNG.has(k) && !GHOST.has(k) && k !== Wt && k !== v.cast.taken && k !== v.cast.lost && !v.out[k] && !(S.followers || []).includes(k)).sort((a, b) => (R.dispOf?.(NPCS[b]) || 0) + NPCS[b].lvl * 3 - (R.dispOf?.(NPCS[a]) || 0) - NPCS[a].lvl * 3).slice(0, most ? most + 3 : 0), sel = new Set();
-  const done = () => { v.help = [...sel]; v.helpDead = []; for (const k of v.help) disp(k, 6); close(); if (G.cell?.id === 'vale') for (const e of G.ents.slice()) if (e.key && (e.key === Wt || sel.has(e.key)) && hypot(e.x - site().x, e.z - site().z) > 60 && !(S.followers || []).includes(e.key)) Gm.removeEnt(e); go(80); };
-  const show = () => { const k = card({ title: 'Who will stand with you', sub: most ? `${sel.size} of ${most}` : '', cls: 'sm', noX: true, body: `${(!most ? W.STAND.few : sel.size === most || C.length && sel.size === C.length ? [W.STAND.go] : [W.STAND.pick]).map(t => `<p>${esc(t)}</p>`).join('')}<div class="rows">${C.map(q => `<div class="row${sel.has(q) ? ' on' : ''}" data-a="p" data-id="${q}"><span class="n">${sel.has(q) ? '✓ ' : ''}${esc(NPCS[q].name)}<small>${esc(W.STAND.offer[(hash(C[0] + 'o') + C.indexOf(q)) % W.STAND.offer.length])}</small></span></div>`).join('')}</div>`, foot: '<button data-a="go">Go back to the Vale</button>' }); bind(k, { p: d => { sel.has(d.id) ? sel.delete(d.id) : sel.size < most && sel.add(d.id); show(); }, go: done }); open(k, { name: 'sagahelp' }); }; show(); }
+function pickHelpers() { const v = V(), Wt = role('witness'), most = v.trust < 0 ? 0 : v.trust < 12 ? 1 : v.trust < 26 ? 2 : 3, willing = folk().filter(k => v.names[k] && !YOUNG.has(k) && !GHOST.has(k) && k !== Wt && k !== v.cast.taken && k !== v.cast.lost && !v.out[k] && !(S.followers || []).includes(k)),
+    refused = willing.filter(unresolved), C = willing.filter(k => !unresolved(k)).sort((a, b) => (R.dispOf?.(NPCS[b]) || 0) + NPCS[b].lvl * 3 - (R.dispOf?.(NPCS[a]) || 0) - NPCS[a].lvl * 3).slice(0, most ? most + 3 : 0), sel = new Set();
+  const refusals = refused.length < 2
+    ? refused.map(k => say1(W.NEWS_OF.refused, { X: short(k), A: short(v.asks[k]) }))
+    : [say1(W.NEWS_OF.noHelp, { names: refused.map(short).join(', ').replace(/, ([^,]*)$/, ' and $1') })];
+  const done = () => { v.help = [...sel]; v.helpDead ||= []; for (const k of v.help) disp(k, 6); close(); if (G.cell?.id === 'vale') for (const e of G.ents.slice()) if (e.key && (e.key === Wt || sel.has(e.key)) && hypot(e.x - site().x, e.z - site().z) > 60 && !(S.followers || []).includes(e.key)) Gm.removeEnt(e); go(80); };
+  const show = () => { const k = card({ title: 'Who will stand with you', sub: most && C.length ? `${sel.size} of ${min(most, C.length)}` : '', cls: 'sm', noX: true, body: `${(!most || !C.length ? W.STAND.few : sel.size === most || C.length && sel.size === C.length ? [W.STAND.go] : [W.STAND.pick]).map(t => `<p>${esc(t)}</p>`).join('')}${refusals.map(t => `<p class="dim">${esc(t)}</p>`).join('')}<div class="rows">${C.map(q => `<div class="row${sel.has(q) ? ' on' : ''}" data-a="p" data-id="${q}"><span class="n">${sel.has(q) ? '✓ ' : ''}${esc(NPCS[q].name)}<small>${esc(W.STAND.offer[(hash(C[0] + 'o') + C.indexOf(q)) % W.STAND.offer.length])}</small></span></div>`).join('')}</div>`, foot: '<button data-a="go">Go back to the Vale</button>' }); bind(k, { p: d => { sel.has(d.id) ? sel.delete(d.id) : sel.size < most && sel.add(d.id); show(); }, go: done }); open(k, { name: 'sagahelp' }); }; show(); }
 
 // ---------- the wrong road ----------
 let camp = null, chief = null;
@@ -139,13 +241,19 @@ function campTick(c, p) {
   if (camp.men && !V().lostFree && camp.men.every(e => e.dead)) freeLost(); }
 
 // ---------- back in the Vale ----------
-const SKIN = { choir: 0xb8c4b8, folly: 0x9a9488, harron: 0x6a4a40, river: 0x8aa8a8 }, KIN = () => { const v = V(), x = role('taken'); return Object.keys(v.asks).find(k => v.asks[k] === x && npcAlive(k) && v.names[k]) || null; };
+const SKIN = { choir: 0xb8c4b8, folly: 0x9a9488, harron: 0x6a4a40, river: 0x8aa8a8 }, KIN = () => { const v = V(), x = role('taken'); const kin = Object.keys(v.asks).filter(k => v.asks[k] === x && npcAlive(k) && v.names[k] && !v.out[k]); return kin.find(k => !unresolved(k)) || kin[0] || null; };
 function placeOf(c, s, line) { const q = Gm.safeSpot(s.x - 5, s.z + 4); if (line === 'choir' || line === 'folly') return q; let best = null;
   for (let i = 0; i < 24; i++) { const a = i / 24 * TAU + .3; for (let r = 16; r > 1; r -= .5) { const o = { x: s.x + sin(a) * r, z: s.z + cos(a) * r }, h = c.hgt(o.x, o.z), p = { ...o }; if (line === 'harron') { c.col.resolve(p, .5); if (hypot(p.x - o.x, p.z - o.z) > .06) { const k = { x: s.x + sin(a) * (r + .6), z: s.z + cos(a) * (r + .6) }; if (h > 1 && abs(c.hgt(k.x, k.z) - h) < .8 && (!best || r < best.r)) best = { ...k, r, yaw: a }; break; } } else { const w = c.water ?? 0; if (h < w + .55) { if (h > w + .12 && r < 15.5 && (!best || r < best.r)) best = { ...o, r, yaw: a + PI }; break; } } } }
   return best || q; }
 function takenUp(c) { const s = site(), x = role('taken'), f = F(), q = placeOf(c, s, f.line); const N = x && NPCS[x], e = Gm.spawnMob('traveller', q.x, q.z, { r: .5, gear: f.line === 'river' ? { weapon: 'w_sweeper' } : undefined, seed: hash(x || 'nobody'), tune: l => { if (N?.look) Object.assign(l, N.look); l.skin = SKIN[f.line]; } }); e.x = q.x; e.z = q.z; e.y = c.hgt(q.x, q.z); e.name = N ? N.name : 'Somebody from Halwick'; e.team = 'tame'; e.hostilePC = false; e.work = 'stand'; e.home = { x: q.x, z: q.z, r: .4 }; e.hp = e.hpMax = 260 + S.lvl * 26; e.saga = 1; e.taken = 1; e.pose = { act: { choir: 'sing', folly: 'kneel', harron: 'ground', river: 'sweep' }[f.line] }; if (q.yaw !== undefined) { e.yaw = q.yaw; e.pose.yaw = q.yaw; }
   c.objs.push({ kind: 'touch', id: 'saga_taken', saga: 1, x: q.x, y: e.y, z: q.z, r: 2.6, name: e.name, verb: 'Look', ent: null, act: () => takenTalk(c, e) }); return e; }
-function takenDone(how, x) { const v = V(), c = G.cells.vale; v.takenEnd = x ? how : 'none'; c.objs = c.objs.filter(o => o.id !== 'saga_taken'); give('q_vale_' + F().line); go(75); if (how === 'kin' || how === 'rest') { R.gain?.('lamp', 6); trust(4); } if (how === 'back') { const s = S.npc[x] = S.npc[x] || {}; delete s.dead; delete s.fellDay; (v.back = v.back || {})[x] = dayOf(); (S.world.moved = S.world.moved || {})[x] = { to: landOfNpc(role('keeper')) || F().exit, day: dayOf() }; v.names[x] = dayOf(); trust(12); } if (how === 'take') trust(-2); const kin = KIN(); if (how === 'fight') trust(-4); if (kin && (how === 'kin' || how === 'back')) disp(kin, 40); }
+function takenDone(how, x) { const v = V(), c = G.cells.vale; v.takenEnd = x ? how : 'none'; c.objs = c.objs.filter(o => o.id !== 'saga_taken'); give('q_vale_' + F().line); go(75); if (how === 'kin' || how === 'rest') { R.gain?.('lamp', 6); trust(4); } if (how === 'back') { const s = S.npc[x] = S.npc[x] || {}; delete s.dead; delete s.fellDay; (v.back = v.back || {})[x] = dayOf(); (S.world.moved = S.world.moved || {})[x] = { to: landOfNpc(role('keeper')) || F().exit, day: dayOf() }; v.names[x] = dayOf(); trust(12);
+    // A neighbour who saw a name struck off the death roll no longer tells the old story.
+    for (const [k, log] of Object.entries(S.world.since || {})) {
+      if (npcAlive(k) && log.some(m => m.a === x && ['kin', 'death', 'listDead'].includes(m.id))) remember(k, x, 'listReturned');
+    }
+  }
+  if (how === 'take') trust(-2); const kin = KIN(); if (how === 'fight') trust(-4); if (kin && (how === 'kin' || how === 'back')) disp(kin, 40); }
 function takenTalk(c, e) { if (e.dead || e.hostilePC) return; const x = role('taken'), T = W.TAKEN, D = T[F().line], nm = e.name.split(' ').length > 2 || !x ? e.name : short(x), kin = KIN(), kn = kin && short(kin), fin = t => t.replace(/\{X\}/g, nm).replace(/\{A\}/g, kn || ''), v = V(); const acts = {}, show = (lines, rows) => { const k = card({ title: e.name, cls: 'sm', noX: true, body: lines.map(t => `<p>${esc(fin(t))}</p>`).join('') + `<div class="rows" style="margin-top:8px">${rows.map(([a, t, s]) => `<div class="row" data-a="${a}"><span class="n">${esc(fin(t))}${s ? `<small>${esc(fin(s))}</small>` : ''}</span></div>`).join('')}</div>` }); bind(k, acts); open(k, { name: 'saga' }); }, ok = [['x', 'Go.', '']];
   const gone = how => { acts.x = () => { close(); FX.poof?.(e.x, e.y + 1, e.z, [.8, .9, .9]); Gm.removeEnt(e); takenDone(how, x); }; }; let left = null; acts.x = () => close();
   acts.kin = () => { gone('kin'); show(T.kin, ok); }; acts.rest = () => { const good = v.restTried || Math.random() * 100 < 34 + max(R.sk('lamp'), R.sk('speech'), R.sk('necro')) * 1.1; if (good) { gone('rest'); show(T.rest, ok); } else { v.restTried = 1; show(T.restNo, menu()); } };
@@ -165,12 +273,14 @@ function riteTick(dt, p) { const r = rite, D = W.CLOSE[F().line]; if (G.cell !==
   Wt.hp = min(Wt.hpMax, Wt.hp + dt * 4); r.t += dt; const u = r.t / r.T; if (r.w < 4 && u >= r.w * .235) { r.w++; wave(min(6, 2 + r.w + floor((F().sev || 0) / 2) - (helpers().length ? 0 : 1)), r.w === 4); } if (r.m < 3 && u >= (r.m + 1) * .24) X.toast?.(say1(D.mid[r.m++]), 'quest'); FX.burst?.(Wt.x, Wt.y + 1.2, Wt.z, { choir: [.7, 1, .9], folly: [1, .85, .5], harron: [1, .55, .2], river: [.4, .8, 1] }[F().line], 1, 1.4);
   if (u >= 1 && (!r.boss || r.boss.dead)) { rite = null; for (const e of r.foes) if (!e.dead) { FX.poof?.(e.x, e.y + 1, e.z, [.8, 1, .9]); Gm.removeEnt(e); } closed(); } }
 const endHelp = () => { for (const e of G.ents) if (e.sagaHelp) { e.sagaHelp = 0; e.team = 'free'; e.brawl = 0; e.waitHere = 0; e.follower = false; e.plKey = null; if (e.ai) e.ai.tgt = null; } };
-function closed() { const v = V(), D = W.CLOSE[F().line], dead = (v.helpDead || []).length, all = (v.help || []).length + 1; endHelp(); v.close = !dead ? 'clean' : dead < all / 2 ? 'scarred' : 'bitter'; v.closeDay = dayOf(); v.gone = (v.helpDead || []).slice(); S.world.vfall.closed = dayOf(); S.world.vfall.bossDown = 1; R.removeItem('q_vale_' + F().line, 1); X.sfx?.('quest'); X.shake?.(.8); X.say?.(W.KNOW[F().line].need.replace(/^the /, 'The '), [say1(D.end)]); R.journal(say1(D.end)); trust(8); v.help = []; go(90); }
-on('kill', e => { const v = S.world?.scatter; if (!v) return; if (e.key && e.sagaHelp) { (v.helpDead = v.helpDead || []).push(e.key); X.toast?.(W.CLOSE.lost.replace('{X}', short(e.key)), 'warn'); } if (e.taken && st(SQ) === 70) { X.toast?.(W.TAKEN.fight[0], 'quest'); takenDone('fight', role('taken')); } });
+function closed() { const v = V(), D = W.CLOSE[F().line], dead = (v.helpDead || []).length, all = new Set([...(v.help || []), ...(v.helpDead || []), v.cast.witness]).size; endHelp(); v.close = !dead ? 'clean' : dead < all / 2 ? 'scarred' : 'bitter'; v.closeDay = dayOf(); v.gone = (v.helpDead || []).slice(); S.world.vfall.closed = dayOf(); S.world.vfall.bossDown = 1; R.removeItem('q_vale_' + F().line, 1); X.sfx?.('quest'); X.shake?.(.8); X.say?.(W.KNOW[F().line].need.replace(/^the /, 'The '), [say1(D.end)]); R.journal(say1(D.end)); trust(8); v.help = []; go(90); }
+on('kill', e => { const v = S.world?.scatter; if (!v) return; if (e.key && e.sagaHelp && !v.helpDead?.includes(e.key)) { (v.helpDead = v.helpDead || []).push(e.key); X.toast?.(W.CLOSE.lost.replace('{X}', short(e.key)), 'warn'); } if (e.taken && st(SQ) === 70) { X.toast?.(W.TAKEN.fight[0], 'quest'); takenDone('fight', role('taken')); } });
 
 // ---------- the end of it, and after ----------
 function finish() { const v = V(), E = W.END, x = role('taken'), out = [], put = (t, o = {}) => t && out.push(say1(t, o)), nm = A => A.map(short).join(A.length > 2 ? ', ' : ' and ').replace(/, ([^,]*)$/, ' and $1');
-  put(E.close[v.close || 'clean'], { names: nm(v.gone || []) }); if (x && v.takenEnd) put(E.taken[v.takenEnd], { X: short(x) }); put(E.hear[v.hear] || '', { C: v.cast.culprit ? short(v.cast.culprit) : '' }); if (cast('lost')) put(v.lostEnd === 'dead' ? '{X} was found, and it was too late.' : E.lost[v.lostEnd || 'none'], { X: short(cast('lost')) }); put(E.home[v.home], { T: v.newAt ? cap(v.newAt.town) : '' }); if (v.liesOut) put(E.lies);
+  put(E.close[v.close || 'clean'], { names: nm(v.gone || []) }); if (x && v.takenEnd) put(E.taken[v.takenEnd], { X: short(x) }); put(E.hear[v.hear] || '', { C: v.cast.culprit ? short(v.cast.culprit) : '' }); if (cast('lost')) put(v.lostEnd === 'dead' ? '{X} was found, and it was too late.' : E.lost[v.lostEnd || 'none'], { X: short(cast('lost')) }); put(E.home[v.home], { T: v.newAt ? cap(v.newAt.town) : '' });
+  v.newsLine = account(v);
+  if (v.newsLine) out.push(v.newsLine);
   v.endText = out; v.endDay = dayOf(); go(100); S.stats.sagaVale = 1; R.gain?.('speech', 8); R.journal(out.join(' ')); setTimeout(() => X.say?.('What is left of the Vale', out), 900); if (S.track === SQ) S.track = null; if (v.home === 'new') X.sagaMoved?.(v.newAt); }
 // where everybody stands: held on the wrong road, gathered for the closing, or at home again
 { const w0 = X.whereOver; X.whereOver = (n, h) => { const v = S.world?.scatter, k = n.id; if (!v || !F() || (S.followers || []).includes(k)) return w0?.(n, h) ?? null; const s = st(SQ);
@@ -190,7 +300,12 @@ function townUp(c) { const v = V(), age = dayOf() - v.homeDay, lvl = BUILD.filte
   const m = gb.mesh(M.world); c.group.add(m); const s = { x: -6.4, z: 5.2 }; solid({ x: s.x, z: s.z, r: .9 }); c.objs.push({ kind: 'touch', id: 'saga_names', sagaTown: 1, x: s.x, y: y(s.x, s.z), z: s.z, r: 2.4, name: 'The names', verb: 'Read', act: readNames }); const gb2 = new GB(); gb2.push(s.x, y(s.x, s.z), s.z, .8); gb2.box(2.1, .3, .9, { p: [0, .15, 0], col: [0x7c7468, 0xa89e8c] }); gb2.box(1.7, 1.9, .34, { p: [0, 1.2, 0], col: [0x8a8274, 0xc4baa4] }); for (let i = 0; i < 7; i++) gb2.box(1.2 - (i * 7 % 4) * .12, .045, .02, { p: [-.06 + (i % 3) * .05, 1.86 - i * .2, .18], col: 0x4a4438 }); for (const e of [-1, 1]) { gb2.cyl(.12, .15, .24, 7, { p: [e * .72, .42, .3], col: 0xe8dcc0 }); gb2.sph(.07, 6, 5, { p: [e * .72, .6, .3], col: 0xffd070, glow: .9 }); } gb2.pop(); const m2 = gb2.mesh(M.world); c.group.add(m2); town = { c, lvl, m, m2, cols }; }
 function townDown() { if (!town) return; const { c, m, m2, cols } = town; for (const q of [m, m2]) { c.group.remove(q); q.geometry.dispose(); } for (const o of cols) o.off = true; c.fires = c.fires.filter(f => !f.sagaTown); c.objs = c.objs.filter(o => !o.sagaTown); town = null; }
 { const r0 = X.ruinSafe; X.ruinSafe = (x, z) => !!r0?.(x, z) || S.world?.scatter?.home === 'back' && st(SQ) >= 100 && hypot(x, z) < 48; }
-const readNames = () => { const D = (F()?.dead || []).filter(k => NPCS[k] && !npcAlive(k)), A = folk(); X.say?.('The names', [D.length ? `Not with us: ${D.map(k => NPCS[k].name).join(', ')}.` : 'There is nobody to put here.', `With us: ${A.map(k => NPCS[k].name).join(', ')}.`]); }; X.readVale = readNames;
+const readNames = () => {
+  const v = V(), f = F(), names = new Set([...(f?.dead || []), ...Object.keys(f?.moved || {}), ...Object.keys(v.names), ...(v.gone || []), ...(v.helpDead || []), v.cast.lost]);
+  const D = [...names].filter(k => NPCS[k] && !npcAlive(k)), A = folk();
+  X.say?.('The names', [D.length ? `Not with us: ${D.map(k => NPCS[k].name).join(', ')}.` : 'There is nobody to put here.', `With us: ${A.map(k => NPCS[k].name).join(', ')}.`]);
+};
+X.readVale = readNames;
 
 // ---------- the things ----------
 ITEMS.w_sweeper ||= { ...ITEMS.w_hoe, id: 'w_sweeper', name: 'Broom', look: { type: 'broom' } };

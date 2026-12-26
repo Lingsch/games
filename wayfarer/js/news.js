@@ -3,6 +3,15 @@ import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.6",
+    "Who still needs word?",
+    [
+      "Ask the keeper of the list who is waiting to hear from you. You’ll get names and a place to start looking.",
+      "If you tell someone you saw a friend escape, they’ll remember it when you ask for volunteers. You can go back and put a false report right. Check your journal when you do.",
+      "The memorial in Halwick now includes people lost on the way home."
+    ]
+  ],
+  [
     "Build 18.5",
     "A crowded counter",
     [
