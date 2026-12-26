@@ -1,6 +1,16 @@
 # Lie, Cheat and Slap handoff
 
-26 December 2026, version 3.6.1.
+26 December 2026, version 3.6.2.
+
+## 3.6.2 Deck selection and app icon
+
+Swipe between decks as before, or tap All decks to jump to a deck. Search by name, rule or deck number and filter by access. Rules shows the starting changes, tradeoffs and unlock requirements for comparison. Choosing a locked deck only previews it. The usual setup controls still choose the difficulty and start the run.
+
+Each of the 120 decks now describes the rule directly. For Crooked 21, the difficulty preview includes deck changes to deals, swap costs and the heat limit. All changes are presentation only.
+
+The app icon combines a farm cow, the Eye of Horus and a cowboy hat. The square master lives in src/icon-512.png. Run node tools/icon.js with ImageMagick 7 after changing the master. Build as usual. The artwork revision changes the launch icon URLs while keeping the installed app ID, scope and save keys stable.
+
+After building --qa, run node tools/check-decks.mjs to test the index and carousel. After --portable and --site, run node tools/check-offline.mjs to check offline navigation and icon decoding.
 
 ## 3.6.1 Base and Boost
 

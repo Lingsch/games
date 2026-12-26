@@ -348,8 +348,8 @@ button.combo.down,.bosshelp.down{background:#f6e8b2}
 .matcompare div{width:84px;display:grid;text-align:center;gap:6px}.matcompare b{font:900 15px Lintel}
 .matcompare>span{font:700 24px var(--body);color:#775024}.matdetail .markrow small{display:block;color:#775024;font-weight:700}
 @media(max-width:360px){.gtabs{gap:2px}.gtabs button{font-size:11.5px}.recordhead .lite{font-size:17px}.deckrow>span{font-size:13px}}
-@media(max-height:510px) and (min-width:610px){
-  .setup .body{display:grid;grid-template-columns:minmax(210px, .85fr) minmax(310px, 1.15fr);column-gap:12px;align-items:start;align-content:start;grid-template-rows:auto auto auto auto}
+@media(max-height:510px) and (min-width:548px){
+  .setup .body{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:12px;align-items:start;align-content:start;grid-template-rows:auto auto auto auto}
   .setup .body>.decks{grid-column:1;grid-row:1/4;margin:0;padding:4px 45% 0;align-self:start}
   .setup .info{grid-column:1;grid-row:4;min-height:0;padding:0}.setup .info h2{font-size:21px}.setup .info p{font-size:14px}
   .setup .body>h3,.setup .hearts,.setup .htext,.setup .opts{grid-column:2;align-self:start;margin-top:3px}

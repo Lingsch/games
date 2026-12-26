@@ -38,11 +38,12 @@ def inspect(folder):
     require((b'../sync.js' in files['sw.js']) == (folder == 'site'), 'Wrong worker configuration')
     manifest = json.loads(files['manifest.webmanifest'])
     require(all(manifest[k] == './' for k in ('scope','id','start_url')), 'Broken installation scope')
-    for size in [180,192,512]:
-        name = f'icon-{size}.png'
+    for key in [180,192,512,"maskable"]:
+        size = 512 if key=="maskable" else key
+        name = f'icon-{key}.png'
         image = files[name] = (base/name).read_bytes()
         require(image.startswith(b'\x89PNG\r\n\x1a\n') and struct.unpack('>II',image[16:24])==(size,size), name)
-        require(name in page or any(x['src']==name for x in manifest['icons']), 'Unreferenced icon '+name)
+        require(name in page or any(x['src'].split('?')[0]==name for x in manifest['icons']), 'Unreferenced icon '+name)
     return {'installable/'+name:data for name,data in files.items()}
 
 
@@ -73,7 +74,7 @@ Use your own backup files only. Keep a copy before changing browsers, moving
 a standalone file or clearing data.
 
 Independent installation
-Serve the six files in installable/ together at one HTTPS directory URL ending
+Serve all seven files in installable/ together at one HTTPS directory URL ending
 in a slash. Keep the filenames, serve sw.js as JavaScript and serve index.html
 as HTML without modifying its bytes. The worker verifies the page on install.
 Use a separate origin for independent testing. Paths on a single origin share

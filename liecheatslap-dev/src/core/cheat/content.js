@@ -10,14 +10,14 @@ const deck = (id, name, text, recipe, need, goal) => ({
   bets:({high:.8,colt:.8,penny:.95})[id]||1,
 });
 export const decks = byId([
-  deck('standard', 'Riverboat', 'One plain deck. You and the dealer draw from the same 52 cards.', full),
-  deck('bootleg', 'Bootleg', 'Two decks shuffled together. All 104 cards count.', several(full, 2), {stat:'rounds',n:18}, 'Win 18 tables'),
-  deck('derby', 'Black Derby', 'Just the 26 black cards. Expect a fresh count more often.', onlySuits(['C','S']), {stat:'rounds',n:42}, 'Win 42 tables'),
-  deck('sunset', 'Red Sunset', 'Just the 26 red cards. Build around Hearts and Diamonds.', onlySuits(['H','D']), {winDeck:'bootleg'}, 'Win with Bootleg'),
-  deck('penny', 'Penny Ante', 'Aces through nines only. A hand needs at least three cards to make 21.', onlyRanks([1,2,3,4,5,6,7,8,9]), {combo:'longshot',n:36}, 'Make 36 Long Shots'),
-  deck('aces', 'Aces High', 'Eight extra aces. Aces can each count as 1 or 11.', plus(full, Array.from('HCDSHCDS',s=>[1,s])), {stat:'naturals',n:30}, 'Win with 30 naturals'),
-  deck('colt', 'Six Shooter', 'Aces through sixes only. Three fewer deals in a run.', onlyRanks([1,2,3,4,5,6]), {stat:'bustSaves',n:24}, 'Turn 24 busts into wins with your sleeve'),
-  deck('high', 'High Stakes', 'Only eights, nines, tens, faces and aces. Every hit is a gamble.', onlyRanks([1,8,9,10,11,12,13]), {wins:3}, 'Win 3 runs of Cheat'),
+  deck('standard', 'Riverboat', 'One shared deck of 52 cards with no starting bonuses.', full),
+  deck('bootleg', 'Bootleg', 'Two full decks shuffled together. Two copies of every card.', several(full, 2), {stat:'rounds',n:18}, 'Win 18 tables'),
+  deck('derby', 'Black Derby', 'Only Clubs and Spades. All 26 cards are black.', onlySuits(['C','S']), {stat:'rounds',n:42}, 'Win 42 tables'),
+  deck('sunset', 'Red Sunset', 'Only Hearts and Diamonds. All 26 cards are red.', onlySuits(['H','D']), {winDeck:'bootleg'}, 'Win with Bootleg'),
+  deck('penny', 'Penny Ante', 'Only aces through 9s. You need at least three cards to make 21.', onlyRanks([1,2,3,4,5,6,7,8,9]), {combo:'longshot',n:36}, 'Make 36 Long Shots'),
+  deck('aces', 'Aces High', '12 aces instead of 4. Both players get more chances to start with 21.', plus(full, Array.from('HCDSHCDS',s=>[1,s])), {stat:'naturals',n:30}, 'Win with 30 naturals'),
+  deck('colt', 'Six Shooter', 'Only aces through 6s. Three fewer deals per table.', onlyRanks([1,2,3,4,5,6]), {stat:'bustSaves',n:24}, 'Turn 24 busts into wins with your sleeve'),
+  deck('high', 'High Stakes', 'Only aces and 8s through Kings. 16 of the 28 cards are worth 10.', onlyRanks([1,8,9,10,11,12,13]), {wins:3}, 'Win 3 runs of Cheat'),
   ...westDecks,
 ]);
 export const hearts = [

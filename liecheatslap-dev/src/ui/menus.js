@@ -1,3 +1,5 @@
+import { browseDecks } from './deck-browser.js';
+import { currentCurve, dealRules } from '../core/pressure.js';
 import { earned, moveValue, practiceLimit } from '../core/scoring.js';
 import { practiceNeeded } from '../core/table.js';
 import { credits } from './presentation.js';
@@ -150,7 +152,20 @@ export class Setup extends Screen {
     this.ids.forEach(id => { const d = G.decks[id], open = app.profile.open(g, 'decks', id), mk = app.profile.cleared(g, id); const el = h('button.deck' + (open ? '' : '.locked'), { 'aria-label': d.name, tap: () => this.pick(id) }, deckFan(app, id, cw, !open), h('b', d.name), mk ? h('div.mark' + (mk === 8 ? '.complete' : ''), award(g, 21, app.profile.mark(g, id)), mk + '/8') : null); el.dataset.id = id; this.list.append(el); });
     this.info = h('div.info'); this.hearts = h('div.hearts'); this.htext = h('div.htext', { 'aria-live': 'polite' }); this.heading = h('h3'); const seed = h('input', { type: 'text', placeholder: 'Random', maxlength: '12', 'aria-label': 'Seed', autocapitalize: 'characters', autocomplete: 'off', spellcheck: 'false', on: { input: e => this.seed = e.target.value.trim().toUpperCase() } }); seed.value = this.seed;
     const sh = g === 'slap' ? h('button.check' + (this.shared ? '.on' : ''), { role: 'switch', 'aria-checked': String(this.shared), tap: e => { this.shared = !this.shared; sh.classList.toggle('on', this.shared); sh.setAttribute('aria-checked', this.shared); sfx('click'); } }, h('i', icon('check')), h('span', 'One deck for the whole table')) : null;
-    this.go = btn('Sit down', () => this.start(), 'gold wide'); this.el.replaceChildren(hallCanvas(g, true), h('div.veil'), head('Choose your deck', () => app.title()), h('div.body', this.list, this.info, this.heading, this.hearts, this.htext, h('div.opts', sh, h('label.seed', h('span', 'Seed'), seed))), h('footer.duo', btn([icon('book'), 'Practice'], () => practice(g), 'quiet train'), this.go)); this.pick(this.deck, true);
+    this.go = btn('Sit down', () => this.start(), 'gold wide'); this.el.replaceChildren(hallCanvas(g, true), h('div.veil'), head('Choose deck', () => app.title(), h('button.db-open', {tap:()=>this.browse()},icon('grid'),'All decks')), h('div.body', this.list, this.info, this.heading, this.hearts, this.htext, h('div.opts', sh, h('label.seed', h('span', 'Seed'), seed))), h('footer.duo', btn([icon('book'), 'Practice'], () => practice(g), 'quiet train'), this.go)); this.pick(this.deck, true);
+  }
+  async browse() {
+    sfx('click');
+    const id = await browseDecks(this);
+    if (!id || this.dead) return;
+    this.pick(id, true);
+    // On short landscape screens, bring the rule above the footer.
+    const body = this.el.querySelector('.body'), rule = this.info.querySelector('p');
+    body.scrollTop = 0;
+    const overflow = rule.getBoundingClientRect().bottom - body.getBoundingClientRect().bottom;
+    if (overflow > -12) body.scrollTop = Math.ceil((overflow + 18) / zoom);
+    this.list.querySelector('.on').focus({preventScroll:true});
+    sfx('click');
   }
   pick(id, quiet) {
     const { app, G } = this, g = app.mode, p = app.profile, d = G.decks[id], open = p.open(g, 'decks', id);
@@ -191,10 +206,16 @@ export class Setup extends Screen {
       }, award(g, clamp((vw() - 92) / 8, 22, 46), k, locked ? 'locked' : ''),
       won ? h('i.hw', icon('check')) : locked ? h('i.hl', icon('lock')) : null);
     }));
-    this.htext.replaceChildren(...(open ? [h('b', G.hearts[n - 1].name), h('span', (g==='cheat' && ['colt','hardscrabble'].includes(deck)
-        ? (n===1?'6 deals. Swaps cost 2 heat. Get caught at 6. Most bosses add a deal.':G.hearts[n-1].text+' '+(G.levelRules(n).deals-3)+' base deals.')
-        : G.hearts[n - 1].text) +
-      (n > 1 ? ' Earlier rules still apply.' : ''))] : [h('span', 'Unlock this deck to begin at ' + G.hearts[0].name + '.')]));
+    let rule = G.hearts[n-1].text + (n>1 ? ' Earlier rules still apply.' : '');
+    if (g==='cheat') {
+      const changes=G.decks[deck].tableRules || {};
+      const rules=G.levelRules(n,dealRules({deck,rules:{},mode:'run',curve:currentCurve},G.levelRules(n)));
+      const deals=rules.deals+(changes.deals||0), cost=rules.cost+(changes.cost||0), limit=rules.maxHeat+(changes.maxHeat||0);
+      const extra=G.hearts[n-1].rules.bets && n>1 ? ' '+G.hearts[n-1].text : n===1 || n===8 ? ' Most bosses add a deal.' : '';
+      rule=deals+' deals. Swaps cost '+cost+' heat. Get caught at '+limit+'.'+extra;
+    }
+    this.htext.replaceChildren(...(open ? [h('b', G.hearts[n-1].name), h('span',rule)]
+      : [h('span','Unlock this deck to begin at '+G.hearts[0].name+'.')]));
   }
   start() { const { app } = this; if (!app.profile.open(app.mode, 'decks', this.deck) || this.heart > app.profile.topHeart(app.mode, this.deck)) return; store.set('deck.' + app.mode, this.deck); store.set('heart.' + app.mode, this.heart); app.newRun({ deck: this.deck, heart: this.heart, shared: this.shared, seed: this.seed || undefined }); }
 }

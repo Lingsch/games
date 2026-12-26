@@ -12,7 +12,8 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const mime = { js:'application/javascript', html:'text/html', webmanifest:'application/manifest+json', png:'image/png' };
 const root = fileURLToPath(new URL('../dist/', import.meta.url));
 function build(folder) {
-  return Object.fromEntries(['index.html','sw.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png']
+  const icons = JSON.parse(readFileSync(resolve(folder,'manifest.webmanifest'))).icons.map(x=>x.src.split('?')[0]);
+  return Object.fromEntries(['index.html','sw.js','manifest.webmanifest','icon-180.png',...icons]
     .map(file => [file, readFileSync(resolve(folder, file))]));
 }
 const game = build(resolve(root,'site')), portable = build(resolve(root,'portable'));
@@ -185,6 +186,20 @@ try {
   await p.context().setOffline(true);
   assert((await launch(p)).fromServiceWorker());
   await status(p);
+  const icons = await p.evaluate(async () => {
+    const savedManifest = await (await fetch(document.querySelector('link[rel=manifest]').href)).json();
+    const urls = [document.querySelector('link[rel=apple-touch-icon]').href,
+      document.querySelector('link[rel=icon]').href, ...savedManifest.icons.map(i=>i.src)];
+    return Promise.all(urls.map(async url => {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      return [img.naturalWidth,img.naturalHeight];
+    }));
+  });
+  assert.deepEqual(icons,[180,192,192,512,512].map(n=>[n,n]));
+  assert(manifest.icons.some(i=>i.purpose==='maskable'));
+  console.log('Offline Apple touch icon, favicon and all three launcher sizes decoded');
   assert.equal(helperRequests,0);
   for (const key of ['sw.js','index.html']) assert(!portable[key].includes('../sync.js'));
   assert.deepEqual(errors,[]);
