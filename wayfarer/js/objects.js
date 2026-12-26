@@ -366,9 +366,18 @@ export function endMove(drop=false) {
   drag = null;
   G.focus = null;
 }
-function inRange(o) {
+// The same physical stock backs the trader's list, precision cursor and ordinary Use.
+// A room display can include cottage props, which already have a regular interaction.
+export function visibleStock(c) {
+  if (!c || S.opts.art === false) return;
+  return c.outdoor ? stall(c)?.stock : c.roomAsset?.visible ? c.display : undefined;
+}
+export function displayReach(o, far = R.hasFxP('farhand')) {
+  return o.kind === 'display' && o.mesh?.visible && !S.world.taken[o.id] && inRange(o, far);
+}
+function inRange(o, far = R.hasFxP('farhand')) {
   const p = G.player;
-  return Math.hypot(p.x-o.x, p.z-o.z, p.y+1.3-o.y) <= (R.hasFxP('farhand') ? 6 : o.market ? 1.85 : 1.5);
+  return Math.hypot(p.x-o.x, p.z-o.z, p.y+1.3-o.y) <= (far ? 6 : o.market ? 1.85 : 1.5);
 }
 // Match the normal interaction distance for fixed objects. Only containers
 // inherit Far Hand here. Sitting and sleeping require physical proximity.
@@ -417,7 +426,10 @@ export function displayInfo(o) {
   const d = ITEMS[o.item], owner = NPCS[o.owner], red = !!G.player.sneak;
   const verb = !inRange(o) ? 'Move closer' : red ? 'Steal' : !seller(o) ? 'Seller unavailable' :
     'Buy · ' + R.buyPrice(d, owner) + ' coin';
-  return { name:d.name, verb, red, sub:owner.name + ' · ' + d.wt + ' wt', val:d.val };
+  const hours = o.market && o.owner === 'dunstan' && npcAlive(o.owner) &&
+    ({ f_apple:'8 to noon', f_fish:'noon to 3 pm', g_spice:'3 to 6 pm' })[o.item];
+  const sub = hours && verb === 'Seller unavailable' ? owner.name + ' · ' + hours : owner.name + ' · ' + d.wt + ' wt';
+  return { name:d.name, verb, red, sub, val:d.val };
 }
 export function stockOnDisplay(e) {
   if (stall(G.cell) && S.opts.art!==false)
@@ -449,7 +461,13 @@ export function transferDisplay(o, merchant, stolen = false) {
   return true;
 }
 export function useDisplay(commit) {
-  if (!G.input.precise || !aiming()) return false;
+  if (!G.input.precise) {
+    const o = G.focus?.ob;
+    if (o?.kind !== 'display' || G.player.carry) return false;
+    if (aiming() && !G.player.act && displayReach(o)) takeDisplay(o, commit);
+    return true;
+  }
+  if (!aiming()) return false;
   if (drag) {
     const door = G.cell.exit, p = G.player;
     if (door && Math.hypot(p.x-door.x,p.z-door.z) < 1.15) {
@@ -468,8 +486,15 @@ export function useDisplay(commit) {
   if (!inRange(o)) return true;
   if (o.kind === 'item') return false; // Original pickup, ownership and crime handling.
   if (o.kind !== 'display') return true;
-  const stolen = !!G.player.sneak;
-  if (transferDisplay(o, seller(o), stolen)) {
+  return takeDisplay(o, commit);
+}
+function takeDisplay(o, commit) {
+  const stolen = !!G.player.sneak, merchant = seller(o);
+  if (!stolen && !merchant) {
+    X.toast?.(displayInfo(o).sub + ' · Seller unavailable.');
+    return true;
+  }
+  if (transferDisplay(o, merchant, stolen)) {
     G.player.act = { name:'pickup', t:0, dur:.32, hitU:2 };
     if (stolen) commit('theft', ITEMS[o.item].val,undefined,undefined,o);
   }

@@ -2,7 +2,7 @@ import { onBack, shieldBack } from './swim.js';
 import {farLook} from './creation.js';
 import {frame as portraitFrame} from './studio.js';
 import { fillChest, tickChest } from './chests.js';
-import { approachGoods, byOrchard, tidyDisplay, clearCloseView, endMove, pointDisplay, useDisplay, displayInfo, syncDisplay } from './objects.js';
+import { approachGoods, byOrchard, tidyDisplay, clearCloseView, endMove, pointDisplay, useDisplay, displayInfo, syncDisplay, visibleStock, displayReach } from './objects.js';
 // Wayfarer: the running world. You, the camera, everyone's day, doors and rooms, what you can touch, what the Watch
 // thinks of it, and the passing of time.
 import * as THREE from './three.js';
@@ -305,13 +305,44 @@ const ownerAlive = o => !S.world?.allMine && !!o && o !== 'nobody' && o !== 'gil
 export const owned = o => ownerAlive(o.owner);
 function closedNow(o) { if (!o.hours) return false; const h = hourOf(), [a, b] = o.hours, hh = h < a && b > 24 ? h + 24 : h; return !(hh >= a && hh < b); }
 export function lockState(o) { const closed = closedNow(o), id = o.lockId || o.cid; if (!o.lock && !closed) return null; if (closed ? S.world.unlocked[id + '@' + dayOf()] : S.world.unlocked[id]) return null; return { lvl: closed ? Math.max(o.lock || 0, 2) : o.lock, key: !!o.key && R.itemCount(o.key) > 0, id: closed ? id + '@' + dayOf() : id, closed }; }
-function updateFocus() {
+// Collect alternatives only when the player asks. Keep the regular targeting rules
+// and scores so choosing a second target cannot bypass range or actor checks.
+function scanFocus(choices) {
+  let count = 0;
   const p = G.player, c = G.cell; let best = null, bs = 1e9; const far = R.hasFxP('farhand') ? 4 : 1, fy = p.yaw;
   for (const o of c.objs) { if (o.gone) continue; const dx = o.x - p.x, dz = o.z - p.z; if (dx > 8 * far || dx < -8 * far || dz > 8 * far || dz < -8 * far) continue; if (o.kind === 'plant' && X.picked(o.id)) continue; if (o.kind === 'dig' && S.world.flags['dug_' + o.id]) continue;
-    const d = Math.hypot(dx, dz); if (d > o.r * (o.kind === 'item' || o.kind === 'container' ? far : 1) || Math.abs((o.y || 0) - p.y) > 3.6) continue; const a = d < .7 ? 0 : Math.abs(angDiff(fy, Math.atan2(dx, dz))); if (a > 1.9) continue; const s = d + a * 1.1 - (o.kind === 'door' ? .3 : o.kind === 'item' ? .9 : 0); if (s < bs) { bs = s; best = { ob: o }; } }
+    const d = Math.hypot(dx, dz); if (d > o.r * (o.kind === 'item' || o.kind === 'container' ? far : 1) || Math.abs((o.y || 0) - p.y) > 3.6) continue; const a = d < .7 ? 0 : Math.abs(angDiff(fy, Math.atan2(dx, dz))); if (a > 1.9) continue; const s = d + a * 1.1 - (o.kind === 'door' ? .3 : o.kind === 'item' ? .9 : 0); count++; if (choices) choices.push({ ob:o, score:s }); if (s < bs) { bs = s; best = { ob: o }; } }
+  const stock = visibleStock(c);
+  if (stock && !p.carry && !G.cut && !G.lockOn && !(G.combatT > 0) && !p.swim && !p.ride && !p.boat) {
+    for (const o of stock.values()) {
+      if (!displayReach(o, far > 1)) continue;
+      const dx = o.x - p.x, dz = o.z - p.z;
+      const a = Math.abs(angDiff(fy, Math.atan2(dx, dz)));
+      if (a > 1.35) continue;
+      const s = Math.hypot(dx, dz) + a * 1.1 - .8;
+      count++;
+      if (choices) choices.push({ ob:o, score:s });
+      if (s < bs) { bs = s; best = { ob:o }; }
+    }
+  }
   for (const e of G.ents) { if (e === p || e.gone) continue; const d = dist(e, p); if (d > 2.6 + e.r) continue; if (e.dead) { if (!(e.loot && e.loot.length)) continue; } else if (e.def?.catchme) { /* the fair's piglet can be grabbed at */ } else if (e === p.ride || ((e.def?.mount || e.def?.pet) && !e.ai.tgt && !e.hostilePC && !(e.ai.alertT > 0))) { /* a pony will be ridden, a dog patted */ } else if (X.canHail?.(e)) { /* a necromancer can speak to the dead */ } else if (!e.yielded && (e.t !== 'npc' || e.hostilePC || C.hostile(e, p))) continue;
-    const mine = e === p.ride; if (mine && p.an.speed > 2.2) continue; const a = mine ? 0 : Math.abs(angDiff(fy, Math.atan2(e.x - p.x, e.z - p.z))); if (a > 1.8) continue; const s = mine ? 6 : d + a * 1.1 - .5 - (e.t === 'npc' && !e.dead && !e.yielded ? 2 * clamp((.45 - a) / .15, 0, 1) : 0); if (s < bs) { bs = s; best = { ent: e }; } }      // somebody you are looking at comes before what lies on the counter between you
-  G.focus = X.thingFocus ? X.thingFocus(best, bs) : best;      // everything.js: whatever else is standing there
+    const mine = e === p.ride; if (mine && p.an.speed > 2.2) continue; const a = mine ? 0 : Math.abs(angDiff(fy, Math.atan2(e.x - p.x, e.z - p.z))); if (a > 1.8) continue; const s = mine ? 6 : d + a * 1.1 - .5 - (e.t === 'npc' && !e.dead && !e.yielded ? 2 * clamp((.45 - a) / .15, 0, 1) : 0); count++; if (choices) choices.push({ ent:e, score:s }); if (s < bs) { bs = s; best = { ent: e }; } }      // somebody you are looking at comes before what lies on the counter between you
+  const f = X.thingFocus ? X.thingFocus(best, bs, choices) : best;
+  if (f && (count > 1 || (count && f.thing) || f.ob?.kind === 'display' || f.ob?.kind === 'casement' && f.ob.open)) f.more = true;
+  return f;
+}
+export function nearbyChoices() {
+  const choices = [], p = G.player;
+  if (!p || !G.cell || G.input.precise || G.cut || G.fishing || G.combatT > 0 || G.lockOn || G.busk ||
+      p.dead || p.act || p.carry || p.swim || p.boat || p.ride || p.glide || p.climb) return choices;
+  scanFocus(choices);
+  const window = choices.find(f => f.ob?.kind === 'casement' && f.ob.open && f.ob.house);
+  if (window && X.lookIn) choices.push({ ...window, peek:true });
+  return choices.sort((a,b) => a.score - b.score);
+}
+function updateFocus() {
+  const p = G.player;
+  G.focus = scanFocus();
   if (useQ) { if (G.time > useQ || G.menu || p.dead) useQ = 0; else if (!p.act && G.focus) { useQ = 0; interact(); } }
 }
 function knowsDeskCode(o,lk) {
@@ -332,7 +363,11 @@ export function focusInfo(f) {
   if (f.ent) { const e = f.ent; if (e.dead) return { name: e.name, verb: 'Search' }; if (e.def?.catchme) return { name: e.name, verb: 'Grab' }; if (e.t === 'mob' && X.canHail?.(e)) return { name: e.name, verb: e.npc ? 'Speak' : e.def?.beast ? 'Speak to it' : 'Speak to the dead' }; if (e.dog) return { name: e.name, verb: e.waitHere ? 'Call him on' : 'Tell him to stay', sub: e.waitHere ? 'staying' : 'with you' }; if (e.def?.pet) return { name: e.name, verb: 'Pat' }; if (e.def?.mount) return e.mk === 'horse_wild' ? { name: e.name, verb: 'Offer food' } : e.mine ? (p.ride === e ? { name: e.name, verb: 'Get down' } : { name: e.name, verb: 'Ride', sub: 'yours' }) : p.ride === e ? { name: e.name, verb: 'Get down' } : { name: e.name, verb: 'Ride', sub: ridePaid() || !ownerAlive('dapple') ? "the post-rider's pony" : 'not yours', red: !ridePaid() && ownerAlive('dapple') }; if (e.yielded) return { name: e.name, verb: 'Rob', sub: 'yielded', red: true }; if (p.sneak && !e.sees && e.t === 'npc') return { name: e.name, verb: 'Pickpocket', red: true }; return { name: e.name, sub: e.npc?.title, verb: e.asleep ? 'Wake' : 'Talk' }; }
   const o = f.ob, lk = (o.kind === 'door' || o.kind === 'container' || o.kind === 'celldoor') ? lockState(o) : null, lv = lk ? (lk.key ? 'Unlock' : `Pick lock: ${LOCK_NAMES[lk.lvl]}`) : null;
   switch (o.kind) {
-    case 'casement': return {name:o.name,verb:o.open?'Close':'Open',sub:'Pick the plants below the sill'};
+    case 'casement': {
+      if (f.peek) return {name:o.house.name || o.name, verb:'Look in'};
+      const left = o.crops?.filter(herb => !X.picked(herb.id)) || [];
+      return { name:o.name, verb:o.open?'Close':'Open', sub:left.length ? left.map(t=>t.name).join(' · ') : 'Window box picked clean' };
+    }
     case 'door': if (o.rubble && !S.world.flags[o.rubble]) return { name: o.name, verb: 'Clear the fall', sub: 'caved in' }; if (o.web && !S.world.flags[o.web]) return { name: o.name, verb: 'Burn the webs', sub: 'webbed shut' }; return { name: o.name, verb: lv || (o.returnStreet || o.to === 'vale' ? 'Leave' : 'Enter'), red: !!lk && !lk.key && owned(o) };
     case 'container': return { name: o.name, verb: knowsDeskCode(o,lk) ? 'Try combination' : lv || (G.cell.chests?.get(o)?.open ? 'Browse' : 'Open'), red: owned(o) }; case 'celldoor': return { name: o.name, verb: lv || 'Pass', red: !!lk && !lk.key };
     case 'item': { const it = ITEMS[o.item], own = owned(o), sale = own && X.forSale?.(o, o.item, o.n); return { name: it.name + (o.n > 1 ? ` (${o.n})` : ''), verb: sale ? 'Buy' : own ? 'Steal' : 'Take', red: own && !sale, val: sale ? sale.n : it.val }; }
@@ -378,6 +413,7 @@ export function interact() {
   const o = f.ob, lk = (o.kind === 'door' || o.kind === 'container' || o.kind === 'celldoor') ? lockState(o) : null;
   if(o.sill && (o.gone || S.opts.art===false || Math.hypot(p.x-o.x,p.z-o.z)>o.r || (o.plant && X.picked(o.id)))) return;
   if(o.kind==='casement'){
+    if (f.peek) { if (o.open && o.house) X.lookIn?.(o.house); return; }
     o.open=!o.open;
     S.world.flags[o.id]=o.open;
     X.sfx?.('ui');

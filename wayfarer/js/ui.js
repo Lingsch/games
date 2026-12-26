@@ -102,8 +102,9 @@ function hotUse(i) { const h = S.hot[i]; if (!h) return; if (h.t === 'spell') { 
 export function initInput() {
   const cv = $('c');
   addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; wake(); const c = e.code; if (c === 'Tab' || c === 'Space' || c.startsWith('Arrow')) e.preventDefault(); if (e.repeat) return;
-    if (G.creator) return; if (isOpen()) { if (c === 'Escape' || c === 'Tab') { const m = $('modal'); if (!m.querySelector('.card') || m.querySelector('.card > header .x')) close(); } else X.menuKey?.(c); return; } if (!G.player || $('title') && !$('title').classList.contains('hide')) return; keys[c] = true;
-    if (c === 'KeyZ') G.input.precise = true;
+    if (G.creator) return; if (isOpen()) { if (G.menu === 'nearby' && nearbyKey(c)) return; if (c === 'Escape' || c === 'Tab') { const m = $('modal'); if (!m.querySelector('.card') || m.querySelector('.card > header .x')) close(); } else X.menuKey?.(c); return; } if (!G.player || $('title') && !$('title').classList.contains('hide')) return; keys[c] = true;
+    if (c === 'KeyN') X.nearby();
+    else if (c === 'KeyZ') G.input.precise = true;
     else if (c === 'KeyR' && G.input.precise) returnTarget();
     else if (c === 'KeyI' && G.input.precise) showObject();
     else if (c === 'Space') tap.jump = 1; else if (c === 'KeyC' || c === 'ControlLeft') tap.sneak = 1; else if (c === 'KeyQ') tap.cast = 1; else if (c === 'KeyR') tap.roll = 1; else if (c === 'KeyV') X.throwWeapon?.(); else if (c === 'KeyE') { if (G.focus?.thing && !G.player.carry && X.thingInfo?.(G.focus.thing)?.two) eAt = performance.now(); else Gm.interact(); } else if (c === 'KeyF') Gm.toggleLock(); else if (c === 'KeyG') Gm.usePower(); else if (c === 'KeyT') X.wait?.(); else if (c === 'KeyX') X.sheath?.(); else if (c === 'KeyB') X.fpToggle?.(); else if (c === 'KeyH') X.dualToggle?.();
@@ -143,9 +144,79 @@ export function initInput() {
     const up = e => { for (const t of e.changedTouches) if (t.identifier === id) { id = null; off = setTimeout(() => { G.input.aim = null; }, 260); } }; b.addEventListener('touchend', up); b.addEventListener('touchcancel', up); }
   hold('bAtk', () => { tAtk = true; tap.atk = 1; }, () => { tAtk = false; }); hold('bBlk', () => { tAlt = true; }, () => { tAlt = false; }); hold('bCast', () => { tap.cast = 1; tCast = true; }, () => { tCast = false; }); hold('bJmp', () => { tap.jump = 1; tJmp = true; }, () => { tJmp = false; }); hold('bSnk', () => { tap.sneak = 1; }); hold('bLock', () => Gm.toggleLock()); hold('bRoll', () => { tap.roll = 1; });
   $('bAtk').innerHTML = icon('sword'); $('bBlk').innerHTML = icon('shield'); $('bCast').innerHTML = icon('spark'); $('bJmp').innerHTML = icon('up'); $('bSnk').innerHTML = icon('sneak'); $('bLock').innerHTML = icon('target'); $('bRoll').innerHTML = icon('roll'); { const d = $('bDual'); if (d) { d.innerHTML = icon('spark') + icon('spark'); d.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); X.dualToggle?.(); }); } } $('menuB').innerHTML = icon('menu');
-  $('menuB').addEventListener('click', () => { wake(); X.menu?.('items'); }); $('prompt').addEventListener('click', e => { if (e.target.closest('[data-two]')) X.useTwo?.(); else Gm.interact(); });
+  $('menuB').addEventListener('click', () => { wake(); X.menu?.('items'); }); $('prompt').addEventListener('click', e => { if (e.target.closest('[data-nearby]')) X.nearby(); else if (e.target.closest('[data-two]')) X.useTwo?.(); else Gm.interact(); });
   $('hot').addEventListener('click', e => { const b = e.target.closest('button'); if (b) hotUse(+b.dataset.i); });
 }
+
+// Nearby lists regular Use targets in front of you. At a crowded stall or
+// windowsill, choose the person or the individual action without precision aim.
+function nearbyKey(code) {
+  if (code === 'KeyN') { close(); return true; }
+  if (!['ArrowDown','ArrowUp'].includes(code)) return false;
+  const buttons = [...$('modal').querySelectorAll('[data-a="choose"]:enabled')];
+  if (buttons.length) {
+    const i = buttons.indexOf(document.activeElement);
+    const j = i < 0 ? 0 : (i + (code === 'ArrowUp' ? -1 : 1) + buttons.length) % buttons.length;
+    buttons[j].focus();
+  }
+  return true;
+}
+const focusTarget = f => f?.ent || f?.ob;
+X.nearby = preferred => {
+  if (isOpen() || G.creator || G.titleCam) return;
+  const list = Gm.nearbyChoices(), cell = G.cell;
+  const lead = list.find(f => focusTarget(f) === (preferred || focusTarget(G.focus)));
+  if (preferred && !lead) return X.toast?.('Move closer to the goods.');
+  if (!list.length) return X.toast?.('Nothing in reach.');
+  if (lead) list.unshift(...list.splice(list.indexOf(lead), 1));
+  // Keep the aimed target first, then people, then stock and other objects.
+  const priority = f => f === lead ? 0 : f.ent || f.peek ? 1 : f.ob?.kind === 'display' ? 2 : 3;
+  list.sort((a,b) => priority(a) - priority(b));
+  const rows = [], groups = new Map();
+  for (const f of list) {
+    const info = Gm.focusInfo(f), o = f.ob;
+    if (!info) continue;
+    // Stack only interchangeable display goods. The price and action are for one.
+    const id = o?.kind === 'display' ? o.owner + '/' + o.item + '/' + info.verb :
+      f.thing?.k === 'fruit' ? [o.owner,info.name,info.verb,info.val,info.red].join('/') :
+      f.peek ? 'peek/' + o.id : focusTarget(f);
+    if (groups.has(id)) { groups.get(id).n++; continue; }
+    const line = {f, info, n:1};
+    rows.push(line);
+    groups.set(id,line);
+  }
+  const body = '<div class="rows">' + rows.map(({info:v,n},i) => {
+    const same = rows.some((r,j) => i !== j && v.name === r.info.name && v.verb === r.info.verb);
+    let where = '';
+    if (same) {
+      const p = G.player, o = focusTarget(rows[i].f), dx = o.x-p.x, dz = o.z-p.z;
+      const side = dx * Math.cos(p.yaw) - dz * Math.sin(p.yaw);
+      where = (Math.abs(side)<.2 ? 'Ahead' : side<0 ? 'Left' : 'Right') + ' · ' + Math.hypot(dx,dz).toFixed(1) + ' m';
+    }
+    const sub = [v.sub, n > 1 ? n + ' in reach' : '', where].filter(Boolean).join(' · ');
+    const verb = v.verb === 'Buy' && v.val ? 'Buy · ' + v.val + ' coin' : v.verb;
+    return `<button class="row" data-a="choose" data-id="${i}" ${v.verb === 'Seller unavailable' ? 'disabled' : ''}>
+      <span class="n">${esc(v.name)}${sub ? '<small>' + esc(sub) + '</small>' : ''}</span>
+      <b style="color:var(--${v.red ? 'red' : 'acc'})">${esc(verb)}</b></button>`;
+  }).join('') + '</div>';
+  const panel = card({title:'Nearby', sub:G.touch ? 'Choose an action' : '↑ ↓ Choose · Enter · Esc', cls:'sm', body});
+  bind(panel, { choose: d => {
+    const row = rows[+d.id];
+    if (!row || G.menu !== 'nearby') return;
+    close();
+    // A vendor may have left or a replacement model loaded. Never substitute
+    // another object, a different price or theft for the player's choice.
+    const live = cell === G.cell && Gm.nearbyChoices().find(f => focusTarget(f) === focusTarget(row.f) && f.peek === row.f.peek);
+    const now = live && Gm.focusInfo(live);
+    if (!now || now.verb !== row.info.verb || !!now.red !== !!row.info.red || now.val !== row.info.val)
+      return X.toast?.('That choice has changed. Look again.');
+    G.focus = live;
+    Gm.interact();
+  }});
+  eAt = 0;
+  open(panel, {name:'nearby'});
+  if (!G.touch) panel.querySelector('[data-a="choose"]:enabled')?.focus();
+};
 
 // ---------- HUD ----------
 let hotDirty = true, lastFocus = undefined, lastClock = '', fxT = 0, lastW = {}, cmpCtx = null;
@@ -174,14 +245,16 @@ X.hud = dt => {
   const ck = `Day ${dayOf()} · ${fmtTime()}${S.bounty ? ` · Bounty ${S.bounty}` : ''}`; if (ck !== lastClock) { lastClock = ck; $('clock').textContent = ck; }
   const eye = $('eye'); if (X.eyeDraw) X.eyeDraw(eye, p.sneak); else if (p.sneak) { eye.classList.add('on'); eye.classList.toggle('seen', !!G.detected); eye.textContent = G.detected ? 'SEEN' : 'HIDDEN'; } else eye.classList.remove('on');
   const t = G.lockOn || (p.lastHit && !p.lastHit.dead && !p.lastHit.gone && G.combatT > 0 ? p.lastHit : null), tg = $('tgt'); if (t && !t.dead) { tg.classList.remove('hide'); const nm = (G.lockOn === t ? '◎ ' : '') + t.name; if (tg.dataset.n !== nm) { tg.dataset.n = nm; $('tgtN').textContent = nm; } setW('tgtB', t.hp / t.hpMax); } else tg.classList.add('hide');
-  const f = G.focus, fk = f ? (f.ent ? f.ent.id + (f.ent.dead ? 'd' : '') + (p.sneak ? 's' : '') : (f.ob.id || f.ob.cid || f.ob.name) + (f.ob.kind === 'display' ? Gm.focusInfo(f).verb : '') + (f.ob.gone ? 'g' : '')) + '|' + (G.menu ? 1 : 0) : 'none' + (G.menu ? 1 : 0);
-  const pr = $('prompt'); if (fk !== lastFocus || (f && (G.time * 2 | 0) !== (lastW.pt | 0))) { lastFocus = fk; lastW.pt = G.time * 2; const info = !G.menu && Gm.focusInfo(f); if (!info) pr.classList.add('hide'); else { pr.classList.remove('hide'); pr.classList.toggle('red', !!info.red); pr.classList.toggle('two', !!(info.two && G.touch)); const html = `<b>${esc(info.name)}</b><span>${G.touch ? '' : '<kbd>E</kbd>'}<em>${esc(info.verb)}</em>${info.two && !G.touch ? ` · <kbd>hold E</kbd><em>${esc(info.two)}</em>` : ''}${f?.precise && !G.touch && !f.tooFar && info.verb!=='Move closer' ? ' · <kbd>I</kbd> Examine' : ''}${f?.precise && canReturn(f.ob) ? ' · <kbd>R</kbd> Put back' : ''}${info.sub ? ' · ' + esc(info.sub) : ''}${info.val ? ` · worth ${info.val}` : ''}</span>${info.two && G.touch ? `<button data-two>${esc(info.two)}</button>` : ''}`; if (html !== lastW.html || pr.dataset.k !== fk) { lastW.html = html; pr.dataset.k = fk; pr.innerHTML = html; } } } mark(f);
+  const f = G.focus, more = f?.more && !G.menu && !G.input.precise && !p.carry && !p.swim && !p.boat &&
+    !p.ride && !p.glide && !p.climb && !G.cut && !(G.combatT > 0) && !G.lockOn && !G.busk && !G.fishing;
+  const fk = f ? (more ? 'more-' : '') + (f.ent ? f.ent.id + (f.ent.dead ? 'd' : '') + (p.sneak ? 's' : '') : (f.ob.id || f.ob.cid || f.ob.name) + (f.ob.kind === 'display' ? Gm.focusInfo(f).verb : '') + (f.ob.gone ? 'g' : '')) + '|' + (G.menu ? 1 : 0) : 'none' + (G.menu ? 1 : 0);
+  const pr = $('prompt'); if (fk !== lastFocus || (f && (G.time * 2 | 0) !== (lastW.pt | 0))) { lastFocus = fk; lastW.pt = G.time * 2; const info = !G.menu && Gm.focusInfo(f); if (!info) pr.classList.add('hide'); else { pr.classList.remove('hide'); pr.classList.toggle('red', !!info.red); pr.classList.toggle('two', !!(info.two && G.touch)); const html = `<b>${esc(info.name)}</b><span>${G.touch ? '' : '<kbd>E</kbd>'}<em>${esc(info.verb)}</em>${info.two && !G.touch ? ` · <kbd>hold E</kbd><em>${esc(info.two)}</em>` : ''}${f?.precise && !G.touch && !f.tooFar && info.verb!=='Move closer' ? ' · <kbd>I</kbd> Examine' : ''}${f?.precise && canReturn(f.ob) ? ' · <kbd>R</kbd> Put back' : ''}${info.sub ? ' · ' + esc(info.sub) : ''}${info.val ? ` · worth ${info.val}` : ''}${more ? ` <button class="flat" data-nearby style="font-size:12px;padding:3px 8px;min-height:${G.touch ? 36 : 24}px">${G.touch ? '' : '<kbd>N</kbd>'}Nearby</button>` : ''}</span>${info.two && G.touch ? `<button data-two>${esc(info.two)}</button>` : ''}`; if (html !== lastW.html || pr.dataset.k !== fk) { lastW.html = html; pr.dataset.k = fk; pr.innerHTML = html; } } } mark(f);
   if (hotDirty) buildHot();
   fxT -= dt; if (fxT <= 0) { fxT = .5; const seen = {}; let h = ''; for (const q of p.fx) { if (seen[q.id]) continue; seen[q.id] = 1; const e = EFFECTS[q.id]; if (!e) continue; h += `<span class="${e.bad ? 'bad' : ''}">${e.n} ${q.t > 60 ? Math.round(q.t / 60) + 'm' : Math.ceil(q.t) + 's'}</span>`; } if (S.lvlReady) h += '<span>Level up ready</span>'; h += X.needChips?.() || ''; if (R.carried() > R.carryMax()) h += '<span class="bad">Overloaded</span>'; if (S.poisoned) h += '<span>Blade poisoned</span>'; $('fxrow').innerHTML = h; hotDirty = true; }
   drawCompass(); updateBubbles(dt);
 };
 // a small gold mark over what you would use, so that you can tell which of several things is meant
-let dot = null; function mark(f) { const o = f?.ob; if (!o || G.menu || o.y == null) { if (dot && !dot.hidden) dot.hidden = true; return; } if (!dot) { dot = el('<i id="useDot"></i>'); $('hud').appendChild(dot); } const h = f.thing ? Math.min(o.h, 2.1) + .12 : o.kind === 'item' ? .34 : o.kind === 'plant' ? .7 : o.kind === 'door' ? 2.4 : 1.25; _v.set(o.x, (o.y || 0) + h, o.z).project(G.cam); if (_v.z > 1 || Math.abs(_v.x) > 1 || Math.abs(_v.y) > 1) { dot.hidden = true; return; } dot.hidden = false; dot.style.transform = `translate(${((_v.x * .5 + .5) * innerWidth).toFixed(1)}px,${((-_v.y * .5 + .5) * innerHeight).toFixed(1)}px)`; }
+let dot = null; function mark(f) { const o = f?.ob; if (!o || G.menu || o.y == null) { if (dot && !dot.hidden) dot.hidden = true; return; } if (!dot) { dot = el('<i id="useDot"></i>'); $('hud').appendChild(dot); } const h = f.thing ? Math.min(o.h, 2.1) + .12 : o.kind === 'display' || o.sill ? .2 : o.kind === 'item' ? .34 : o.kind === 'plant' ? .7 : o.kind === 'door' ? 2.4 : 1.25; _v.set(o.x, (o.y || 0) + h, o.z).project(G.cam); if (_v.z > 1 || Math.abs(_v.x) > 1 || Math.abs(_v.y) > 1) { dot.hidden = true; return; } dot.hidden = false; dot.style.transform = `translate(${((_v.x * .5 + .5) * innerWidth).toFixed(1)}px,${((-_v.y * .5 + .5) * innerHeight).toFixed(1)}px)`; }
 export function showHud(on) { $('hud').classList.toggle('hide', !on); }
 
 function showObject() {

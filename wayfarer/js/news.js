@@ -3,6 +3,15 @@ import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.5",
+    "A crowded counter",
+    [
+      "Press N or tap Nearby to choose what to use in front of you. If Odda’s apples are in the way, you can pick her name and talk to her.",
+      "Use a piece of fruit, a fish or a packet of spices at a staffed counter to see the price. Buying and stealing are separate choices. Look for Dunstan at the apples in the morning, the fish at noon and the spices from three to six.",
+      "Try the windows at Salter House. You can reach the shutters and each plant on the sill."
+    ]
+  ],
+  [
     "Build 18.4",
     "A moment to strike",
     [

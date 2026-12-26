@@ -36,7 +36,7 @@ export function mountSills(s){
     const id='vale/sill/'+s.key+'/'+side+'/'+bay;
     const frame=group(s.inst,side*offset,coastal?2.07:1.84,bay);
     frame.rotation.y=side*Math.PI/2;
-    const o=bind(frame,id,{kind:'casement',name:'Window shutters'});
+    const o=bind(frame,id,{kind:'casement',name:'Window shutters',house:s.b,crops:[]});
     const leaves=[];
     part(frame,0x241d29,0,0,0,2*w,1.22,.04);
     for(const dir of [-1,1]){
@@ -67,6 +67,7 @@ export function mountSills(s){
         part(crop,0xbb591b,0,0,.035,.065,.065,.05,bud);
       }
       const herb=bind(plant,id+'/'+dir,{kind:'plant',name:bush?'Hollinberry Bush':'Sunwort',plant:{kind:bush?'hollin':'sunwort',mesh:crop}});
+      o.crops.push(herb);
       crop.visible=!X.picked(herb.id);
     }
   }

@@ -16,6 +16,7 @@ import * as THREE from './three.js';
 import { G, S, X, on, emit, hash2, strSeed, dayOf, hourOf, isNight, fmtTime, angDiff, clamp, TAU, esc } from './core.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
+import { visibleStock, displayReach } from './objects.js';
 import * as C from './combat.js';
 import { V } from './vfx.js';
 import { ITEMS, LOOT } from './data.js';
@@ -64,7 +65,13 @@ function slot(c, ix, s) { const f = s.files[0], L = PARTS.at[f], h = s.holder; i
   if (!f.startsWith('p/')) return; const k = kindOfFile(f), it = X.artItem?.(f); if (!k || !it) { if (!k) ix.unknown.add(f); return; } const [mn, mx] = it.b, yaw = h.rotation.y, cs = Math.cos(yaw), sn = Math.sin(yaw), lx = (mn[0] + mx[0]) / 2, lz = (mn[2] + mx[2]) / 2;
   const t = add(ix, new Thing(c, k, h.position.x + lx * cs + lz * sn, h.position.y + mn[1], h.position.z - lx * sn + lz * cs, yaw, (mx[0] - mn[0]) / 2, mx[1] - mn[1], (mx[2] - mn[2]) / 2, { whole: s }, `${c.id}/${f.split('/').pop().slice(0, -4)}.${b36(h.position.x * 2)}.${b36(h.position.z * 2)}`)); t.label = it.n; }
 // p: [kind, middle x, foot, middle z, width, height, depth (in centimetres), colour, first triangle, how many, first, how many ...]
-function part(c, ix, p, i, f, X0, Y0, Z0, yaw, src) { const k = PARTS.kinds[p[0]]; if (!KIND[k]) { ix.unknown.add('part:' + k); return; } const cs = Math.cos(yaw), sn = Math.sin(yaw), lx = p[1] / 100, lz = p[3] / 100;
+function part(c, ix, p, i, f, X0, Y0, Z0, yaw, src) {
+  const k = PARTS.kinds[p[0]];
+  // These original triangles now belong to individually tracked stock. Leaving
+  // the old interaction creates a free spice bin and plums under Odda's apples.
+  if (k === 'spices' && src.slot?.key === 'shore/spices') return;
+  if (k === 'fruit' && c.id === 'in_store' && c.display?.size && p[1] < -165) return;
+  if (!KIND[k]) { ix.unknown.add('part:' + k); return; } const cs = Math.cos(yaw), sn = Math.sin(yaw), lx = p[1] / 100, lz = p[3] / 100;
   const t = add(ix, new Thing(c, k, X0 + lx * cs + lz * sn, Y0 + p[2] / 100, Z0 - lx * sn + lz * cs, yaw, p[4] / 200, p[5] / 100, p[6] / 200, src, `${f.slice(0, -4)}#${i}`)); src.t = p.slice(8); t.col = p[7]; return t; }
 
 // ---------- there, or not there ----------
@@ -130,7 +137,7 @@ const COVER = { container: ['search', .55], station: ['work', 1.9], seat: ['sit'
 const TOLD = (o, t) => o.kind === 'touch' && o.r !== 0 && Math.abs(o.x - t.x) < 1.5 && Math.abs(o.z - t.z) < 1.5 && Math.hypot(o.x - t.x, o.z - t.z) - Math.min(.8, Math.max(t.hx, t.hz) * .6) < .55;
 function covered(t, c) { if (t.cov) return true; const u = t.d[1]; for (const o of c.objs) { if (o.gone) continue; if (u !== 'take' && TOLD(o, t)) return true; const q = COVER[o.kind]; if (!q || q[0] !== u) continue; const d = Math.hypot(o.x - t.x, o.z - t.z) - (u === 'work' || u === 'search' || u === 'take' ? 0 : Math.min(1, Math.max(t.hx, t.hz) * .6)); if (d < q[1]) { if (o.kind !== 'item' && o.kind !== 'display') t.cov = 1; return true; } } return false; }
 const EYE = { x: 0, y: 0, z: 0, fx: 0, fy: 0, fz: 1 }, WEAK = { look: 1, heavy: 1, climb: 1, stone: 1 };      // (a tower to look at never comes before its own door)
-X.thingFocus = (best, bs) => { const p = G.player, c = G.cell, ix = c && IX.get(c); if (!ix || S.opts?.everything === false || p.carry || p.boat || p.swim || p.dead || p.seat || G.cut || G.combatT > 0 || G.lockOn || p.climb || p.glide) return best; if (p.ride) return best;
+X.thingFocus = (best, bs, choices) => { const p = G.player, c = G.cell, ix = c && IX.get(c); if (!ix || S.opts?.everything === false || p.carry || p.boat || p.swim || p.dead || p.seat || G.cut || G.combatT > 0 || G.lockOn || p.climb || p.glide) return best; if (p.ride) return best;
   let eye = null; if (S.opts?.fp && G.cam) { const e = G.cam.matrixWorld.elements; EYE.x = e[12]; EYE.y = e[13]; EYE.z = e[14]; EYE.fx = -e[8]; EYE.fy = -e[9]; EYE.fz = -e[10]; eye = EYE; }
   const slow = (p.an?.speed || 0) < 2.4, far = R.hasFxP('farhand') ? 2.5 : 1; cand.length = 0;
   const look = t => { if (!t || t.off || t.gone) return; const u = t.d[1], minor = t.o.small || t.src.wild; if (minor && !slow) return; const top = HIGH[u] || 2.25; if (t.y > p.y + top || t.y + t.h < p.y - .7) return; const H = (HANDS[u] || 1.5) * (u === 'take' ? far : 1), [d, a] = reach(t, p, eye); if (d > H || a > (d < .35 ? 2.2 : minor ? .8 : 1.35)) return;
@@ -138,7 +145,24 @@ X.thingFocus = (best, bs) => { const p = G.player, c = G.cell, ix = c && IX.get(
   const gx = Math.floor(p.x / CELL), gz = Math.floor(p.z / CELL); for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const t of ix.g.get((gx + i) * 8191 + gz + j) || []) if (Math.abs(t.x - p.x) < 12 && Math.abs(t.z - p.z) < 12 && !(t.src.slot && (t.src.slot.skip?.() || !X.artTest.artOn())) && !(t.src.whole && !t.src.whole.cur)) look(t);
   for (const o of c.pots || []) if (!o.gone && !o.held && Math.abs(o.x - p.x) < 2.5 && Math.abs(o.z - p.z) < 2.5) look(potThing(c, o));
   if (c.outdoor) { for (const o of ix.near || []) if (!o.gone && (o.mesh || o.key)) look(brThing(c, o)); if (slow) for (const q of propsNear(p.x, p.z, 3.2)) if (!q.felled || X.propType?.(q) === 'stump') look(q.felled ? stumpOf(c, q) : wild(c, q)); }
-  if (!cand.length) return best; cand.sort((a, b) => a[0] - b[0]); for (const [s, t] of cand) { if (s >= bs) break; if (best && (WEAK[t.d[1]] || Math.max(t.hx, t.hz) > 1.7) || covered(t, c)) continue; return { ob: t, thing: t }; } return best; };
+  if (!cand.length) return best;
+  cand.sort((a, b) => a[0] - b[0]);
+  let first = best;
+  for (const [s,t] of cand) {
+    // Keep the expensive coverage sweep off the per-frame path. The full list
+    // needs to resolve lower ranked items only when Nearby actually opens.
+    if (!choices && s >= bs) { if (best && !WEAK[t.d[1]]) best.more = true; break; }
+    if (best && (WEAK[t.d[1]] || Math.max(t.hx, t.hz) > 1.7) || covered(t, c)) continue;
+    if (choices) choices.push({ ob:t, thing:t, score:s });
+    if (first === best && s < bs) first = { ob:t, thing:t };
+    else if (first) { first.more = true; if (!choices) break; }
+    if (!choices) {
+      if (best || cand.length > 1) first.more = true;
+      break;
+    }
+  }
+  return first;
+};
 function stumpOf(c, q) { let t = wilds.get('s' + q.id); if (t && t.c === c) return t; if (!/^(tree|palm)$/.test(kindOfWild(q.t) || '')) return null; t = new Thing(c, 'stump', q.x, q.y, q.z, 0, .4 * q.s, .5 * q.s, .4 * q.s, { wild: q }, 's' + q.id); wilds.set('s' + q.id, t); return t; }
 
 // ---------- what it says ----------
@@ -150,7 +174,7 @@ X.thingInfo = t => { const o = t.o, r = rec(t), u = t.d[1], theirs = red(t); let
   const sale = u === 'take' && theirs && !o.stay && !o.x && X.forSale?.(t, itemOf(t), o.n || 1);      // wares.js: whoever stands behind the counter would take the money for it
   if (u === 'take' && theirs && !o.x) verb = sale ? 'Buy' : 'Steal'; if (u === 'work' && o.st === 'cook') verb = 'Cook'; if (u === 'spoil') verb = 'Dig'; if (t.k === 'spoil') verb = 'Dig';
   const it = u === 'take' && !o.stay && !Array.isArray(o.it) && ITEMS[itemOf(t)]; const main2 = lifts(t) && verb !== 'Lift';
-  return { name: t.name, verb, red: theirs && !sale && (u === 'take' || u === 'search'), sub, val: sale ? sale.n : it && !sub ? it.val * (o.n || 1) : 0, two: main2 ? 'Lift' : null }; };
+  return { name: t.k === 'fruit' && it ? it.name : t.name, verb, red: theirs && !sale && (u === 'take' || u === 'search'), sub, val: sale ? sale.n : it && !sub ? it.val * (o.n || 1) : 0, two: main2 ? 'Lift' : null }; };
 const FRUIT = c => { const r = parseInt(c[0], 16), g = parseInt(c[1], 16), b = parseInt(c[2], 16); return b > g && r > 7 || b >= g && g > r ? 'f_plum' : r > 12 && g > 11 ? 'f_pear' : r > 11 && g > 6 ? 'f_orange' : g >= r ? 'f_pear' : 'f_apple'; };
 function itemOf(t) { const it = t.give || t.o.it; if (it === 'fruit') return Math.max(t.hx, t.hz) > .16 && t.h > .22 && t.hx / t.hz < 1.5 && t.hz / t.hx < 1.5 ? 'f_melon' : FRUIT(t.col || 'f60'); if (Array.isArray(it)) return it[strSeed(t.id) % it.length]; return it; }
 
@@ -212,12 +236,27 @@ export function under(sx, sy, max = 15) { const p = G.player, c = G.cell, ix = c
   const n = Math.ceil(max / CELL), gx = Math.floor(p.x / CELL), gz = Math.floor(p.z / CELL), seen = new Set(); for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) for (const t of ix.g.get((gx + i) * 8191 + gz + j) || []) { if (seen.has(t) || t.off || !near(t.x, t.z) || covered(t, c)) continue; seen.add(t); const small = Math.max(t.hx, t.hz, t.h / 2) < .3, k = through(t, small ? .10 : .03); if (k != null) take(k - (small ? .7 : 0) + (t.o.small ? .6 : 0) + (t.d[1] === 'look' ? .3 : 0), { ob: t, thing: t }); }
   for (const o of c.pots || []) if (!o.gone && !o.held && near(o.x, o.z)) { const t = potThing(c, o), k = through(t, .10); if (k != null) take(k - .4, { ob: t, thing: t }); }
   if (c.outdoor) { for (const o of ix.near || []) if (!o.gone && (o.mesh || o.key)) { const t = brThing(c, o), k = t && !covered(t, c) && through(t, .05); if (k) take(k, { ob: t, thing: t }); } for (const q of propsNear(p.x, p.z, 9)) { const t = !q.felled && wild(c, q), k = t && through(t, .05); if (k) take(k + .8, { ob: t, thing: t }); } }
-  for (const o of c.objs) { if (o.gone || !near(o.x, o.z) || o.kind === 'plant' && X.picked(o.id)) continue; const door = o.kind === 'door', k = along(o.x, (o.y || 0) + (door ? 1.1 : o.kind === 'item' ? .12 : .6), o.z, door ? .95 : o.kind === 'item' ? .28 : .55); if (k) take(k[0] + k[1] - .5, { ob: o }); }
+  for (const o of c.objs) {
+    if (o.gone || !near(o.x, o.z) || o.kind === 'plant' && X.picked(o.id)) continue;
+    const door = o.kind === 'door', crop = o.sill && o.plant;
+    // Window coordinates already refer to the centre of the pane and the stem.
+    const h = crop ? .1 : o.sill ? 0 : door ? 1.1 : o.kind === 'item' ? .12 : .6;
+    const k = along(o.x, (o.y || 0) + h, o.z, crop ? .19 : door ? .95 : o.kind === 'item' ? .28 : .55);
+    if (k) take(k[0] + k[1] - (crop ? .9 : .5), { ob:o });
+  }
+  const stock = visibleStock(c);
+  if (stock) for (const o of stock.values()) {
+    if (o.kind !== 'display' || !o.mesh.visible || S.world.taken[o.id] || !near(o.x,o.z)) continue;
+    const k = along(o.x,o.y,o.z,.13);
+    if (k) take(k[0] + k[1] * 2 - .85, { ob:o });
+  }
   for (const e of G.ents) { if (e === p || e.gone || !near(e.x, e.z) || e === p.ride) continue; if (e.dead ? !e.loot?.length : e.t !== 'npc' && !e.def?.pet && !e.def?.mount && !e.yielded && !X.canHail?.(e) || e.hostilePC && !e.dead) continue; const k = along(e.x, (e.y || 0) + (e.dead ? .3 : (e.h || 1.7) * .55), e.z, e.dead ? .7 : .55); if (k) take(k[0] - .3, { ent: e }); }
   return best; }
-const spot = f => f.ent || f.ob, inReach = (f, p) => f.thing ? reach(f.thing, p)[0] <= (HANDS[f.thing.d[1]] || 1.5) * .92 : f.ent ? Math.hypot(f.ent.x - p.x, f.ent.z - p.z) < 2.0 + (f.ent.r || .4) : Math.hypot(f.ob.x - p.x, f.ob.z - p.z) < f.ob.r * .85;
+const spot = f => f.ent || f.ob, inReach = (f, p) => f.thing ? reach(f.thing, p)[0] <= (HANDS[f.thing.d[1]] || 1.5) * .92 : f.ent ? Math.hypot(f.ent.x - p.x, f.ent.z - p.z) < 2.0 + (f.ent.r || .4) : f.ob.kind === 'display' ? displayReach(f.ob) : Math.hypot(f.ob.x - p.x, f.ob.z - p.z) < f.ob.r * .85;
 let goal = null; const busy = p => p.dead || G.menu || G.cut || p.act || p.boat || p.swim || p.climb || p.glide || p.ride || p.seat || G.combatT > 0 || G.lockOn;
-const doIt = f => { const p = G.player, s = spot(f); p.yaw = Math.atan2(s.x - p.x, s.z - p.z); G.focus = f; Gm.interact(); };
+const doIt = f => { const p = G.player, s = spot(f); p.yaw = Math.atan2(s.x - p.x, s.z - p.z); // Tapping a stall points at the goods. Confirm price or theft before transferring.
+  if (f.ob?.kind === 'display') return X.nearby?.(f.ob);
+  G.focus = f; Gm.interact(); };
 X.tapWorld = (sx, sy) => { const p = G.player; goal = null; if (!p || busy(p) || p.carry || S.opts?.everything === false) return false; const f = under(sx, sy); if (!f) return false; X.sfx?.('ui'); if (inReach(f, p)) doIt(f); else goal = { f, t: 0, d: 1e9, stuck: 0 }; return true; };
 // walking there: the stick is moved for you, and lets go the moment you touch it yourself
 X.walkStep = (I, own) => { if (!goal) return; const p = G.player, f = goal.f, s = spot(f); if (own || !p || busy(p) || s.gone || s.off || I.jumpTap || I.atk) { goal = null; return; } if (inReach(f, p)) { goal = null; I.mx = I.my = 0; p.an.speed = 0; doIt(f); return; }
@@ -270,6 +309,7 @@ function grave(t) { const h = strSeed(t.id), f = h % 2 ? 'f' : 'm', nm = `${FIRS
 const SHELF = ['b_law', 'b_wars', 'b_peoples', 'b_luck', 'b_lamp', 'b_bestiary', 'b_cat', 'b_tusk', 'b_plumb', 'b_dice', 'b_socks', 'b_watch', 'b_alch', 'b_pearler'];
 function readBook(t) { const L = SHELF.filter(k => ITEMS[k]), id = L[strSeed(t.id) % L.length], d = ITEMS[id], own = red(t); S.books && (S.books[id] = 1); X.sfx?.('page'); const c = card({ title: esc(d.name), cls: 'sm', body: `<p class="say" style="white-space:pre-wrap">${esc(d.text)}</p>`, foot: `<button class="${own ? 'warn' : 'pri'}" data-a="take">${own ? 'Steal it' : 'Take it'}</button><button data-a="close">Put it back</button>` }); bind(c, { take: () => { close(); R.addItem(id, 1, own); note(t).g = dayOf(); hide(t, true); X.sfx?.('pick'); X.toast?.(d.name, 'loot'); if (own) Gm.commit('theft', d.val, undefined, undefined, { item: id, owner: ownerOf(t) }); emit('take', id); G.focus = null; } }); open(c, { name: 'book' }); }
 // through a window: who is in, and what they are doing
+X.lookIn = b => peek({ b });
 function peek(t) { const b = t.b || t.src.slot?.b || t.src.slot?.parent?.b; if (!b) return say(isNight() ? 'Dark inside, and a shape that may be a chair.' : 'Your own face, and a room behind it.'); const cell = 'in_' + b.key, h = hourOf(), L = []; for (const k in NPCS) { if (!npcAlive(k)) continue; const w = whereIs(NPCS[k], h); if (!w || w.gone || w.cell !== cell) continue; L.push([NPCS[k].name.split(',')[0], w.spot === 'bed' || w.sleep || w.pose?.sleep]); } const names = q => q.length === 1 ? q[0] : `${q.slice(0, -1).join(', ')} and ${q[q.length - 1]}`, up = L.filter(q => !q[1]).map(q => q[0]), abed = L.filter(q => q[1]).map(q => q[0]);
   const s = []; if (up.length) s.push(`${names(up.slice(0, 4))}${up.length > 4 ? ' and others' : ''} ${up.length > 1 ? 'are' : 'is'} inside.`); if (abed.length) s.push(`${names(abed.slice(0, 3))} ${abed.length > 1 ? 'are' : 'is'} asleep.`); if (!s.length) s.push(isNight() ? 'It is dark, and nothing moves.' : 'Nobody is in, as far as you can see.'); X.sfx?.('ui'); say(s.join(' ')); emit('peek', b.key); }
 // something out of your pack, put down on a table and left there
@@ -286,5 +326,5 @@ function tick(dt) { const c = G.cell, p = G.player; if (!c || !p || !S?.world) r
   if (dayN !== dayOf()) { const first = dayN < 0; dayN = dayOf(); prune(); if (!first) for (const t of ix.all) if (t.off && !t.wob && !away(rec(t)) && !t.src.pot) hide(t, false); }
   if (c.outdoor) { const L = ix.near = []; for (const o of X.wreckTest?.BR || []) if (Math.abs(o.x - p.x) < 9 && Math.abs(o.z - p.z) < 9) L.push(o); } }
 { const t0 = X.questTick; X.questTick = dt => { t0?.(dt); try { tick(dt); } catch (e) { (window.wfArtErrors ||= []).push('things: ' + String(e?.stack || e)); } }; }
-on('enter', () => { live.length = 0; tN = 0; });
+on('enter', () => { goal = null; live.length = 0; tN = 0; });
 X.things = { under, inReach, goal: () => goal, IX, build, KIND, USE, hide, solid, reach, covered, lift, burst, ownerOf, itemOf, rec, note, find: (k, c = G.cell) => IX.get(c)?.all.filter(t => t.k === k) || [], count: (c = G.cell) => { const n = {}; for (const t of IX.get(c)?.all || []) n[t.k] = (n[t.k] || 0) + 1; return n; }, unknown: (c = G.cell) => [...(IX.get(c)?.unknown || [])] };
