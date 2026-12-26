@@ -1,5 +1,19 @@
 # Wayfarer | 03 • Gameplay & Engineering
 
+## Build 18.3 • December 25, 2026 CT
+
+**Campaign playtest and repairs, 1 of 6 in the proposed 18.3 to 18.8 cycle.** Published [907b13d](https://github.com/Lingsch/games/commit/907b13d6ae93d560491d74770fd3c10ab9d5c800) to main and gh-pages. Both branch heads matched, and all 20 files in the release matched the tested Git objects. GitHub Pages deployment succeeded. The public game title and Game Hub both showed 18.3. The cloud browser timed out while opening What’s New. Check menu responsiveness on PC during the performance pass.
+
+[Campaign notes and script changes](https://github.com/Lingsch/games/blob/907b13d6ae93d560491d74770fd3c10ab9d5c800/wayfarer-dev/campaign-18.3.md)
+
+**Route for Writing.** Rowan, human Sellsword, small world 100042. Wake up, Ilse, Choir, the die to the Watch, river calamity, north to Saltmarrow, Salt-Warden, survivors back to Halwick, Far Lands, council and the List. A separate reload gave the die to Maren. The first route reached the ending on day 458 with test funds for two purchases. From the lighthouse checkpoint, the second run earned both payments through errands and sales and finished on day 615. The world simulation produced different surviving rulers. Neither completion time is a pacing estimate.
+
+**Repairs.** First autosave and temple defeat recovery, graveyard waiting, Choir handoffs, calamity exit saves, siege orders, Stroud and the cutlass, survivor witnesses and camp continuity. Dispossessed rulers can meet in remaining towns. Waiting at the council keeps the Hands and guests available. Defeat allows a retry. The ending and New Game Plus rewards save before the fade. Custom spell definitions travel with selected spells.
+
+**Evidence and limits.** Fresh browser creation, checkpoint replays, accelerated travel, interaction targeting, combat and time. Optional art was incomplete in the local test copy. No physical device or normal-speed balance verdict. Both completed saves reopened. A second slot started with Namekeeper, the Bone Crown and Athletics 25. Browser tests t407 and t408 passed, as did t409. Of 155 simulations, 153 reached the threshold by day 600 and none of those lacked reachable guests. The static scanner findings were identical to 18.2. The generated script had unrelated differences already present before this patch. Only the new dialogue diff is in the report. Preserve the existing script archive for Writing to reconcile. If rollback is needed, revert 907b13d through both release branches, retaining subsequent work.
+
+**Gameplay next.** 18.4 combat and enemy balance with Art, 18.5 object and NPC interactions, 18.6 choice consequences. Then 18.7 writing and 18.8 PC performance. The remaining regional campaigns and endings still need complete runs.
+
 ## Approved priorities • December 18, 2026 CT
 
 Rod approved the [Director’s roadmap](Wayfarer-01-Director.md). This section supersedes earlier task queues and sample prompts. At review, [16.27](https://github.com/Lingsch/games/commit/afdf3647307e7d7566b6afc45447f48f9c5b0bf1) was live. Recheck current source before starting.
@@ -56,6 +70,8 @@ The Ossuary guardian is still the named 208-HP wraith after Wait, blocks descent
 > This is Wayfarer 03 | Gameplay & Engineering in Jon’s Games. Use the GitHub connector for Lingsch/games. Read wayfarer-handoffs/Wayfarer-Start-Here.md and wayfarer-handoffs/Wayfarer-03-Gameplay.md on the wayfarer-handoffs branch, then check current source and relevant handoffs. Follow the December 18 priorities above. Complete pending integration, test a campaign route and prioritize combat. Stay within this role and the current request. Before finishing, update only your handoff with verified changes, open questions and the next step. If GitHub is unavailable, use the attached copy and give me the update to save. End replies with the three project links.
 
 ## Current status
+
+**December 25, 2026 CT.** Build 18.3 at [907b13d](https://github.com/Lingsch/games/commit/907b13d6ae93d560491d74770fd3c10ab9d5c800) is the latest release. See the campaign playtest at the top. Earlier entries below record previous cycles.
 
 **December 17, 2026 CT. All three builds in this cycle are live.** [16.25 at 3af2ed1](https://github.com/Lingsch/games/commit/3af2ed16c6489dbcc0a3df4f3e304d6f9f380fb5), [16.26 at 1ca2e05](https://github.com/Lingsch/games/commit/1ca2e0503e737fd184dcce9e76ba0fc638ab613a), [16.27 at afdf364](https://github.com/Lingsch/games/commit/afdf3647307e7d7566b6afc45447f48f9c5b0bf1). Gameplay published each to main and gh-pages after its playtest. All three Pages deployments and their changed public files were verified.
 
@@ -252,5 +268,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-17 | 16.22 live at 534a7b7. 34 shutters, 68 harvests, 27 market goods. | Gameplay checks approaches, merchant pathfinding and touch. |
 | 2026-12-17 | 16.23 live at 6c37f89. All three route and save checks complete, Vale and regional clocks corrected, Pages run 317 verified. | Gameplay owns the next approved integration and physical-device checks. |
 | 2026-12-18 | Director recorded Rod’s approved roadmap on wayfarer-handoffs at the 16.27 baseline. Planning only. | Complete pending integration, test a campaign route and prioritize combat. |
+| 2026-12-25 | 18.3 at [907b13d](https://github.com/Lingsch/games/commit/907b13d6ae93d560491d74770fd3c10ab9d5c800) on main and gh-pages. Two accelerated finishes on the north and List route. [Campaign notes and script changes](https://github.com/Lingsch/games/blob/907b13d6ae93d560491d74770fd3c10ab9d5c800/wayfarer-dev/campaign-18.3.md) | Gameplay and Art take 18.4 combat. Writing has the route and changed lines. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
