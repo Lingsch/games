@@ -1,0 +1,15 @@
+{
+  "url": "wayfarer/index.html",
+  "viewport": [
+    820,
+    530
+  ],
+  "ready": "!!window.wf && !!document.querySelector(\"#title button\") && document.getElementById(\"fade\").classList.contains(\"out\")",
+  "timeout": 180,
+  "steps": [
+    {
+      "js": "(async()=>{\n const {R,G,S,X,Gm}=wf, fire = k=>document.querySelector('#modal [data-a='+k+']').click();\n const state=window.controlsResult={};\n const raf=()=>new Promise(done=>requestAnimationFrame(done));\n R.newGame({name:'Quality',people:'human',calling:'sellsword',look:{seed:'quality'}});\n document.getElementById('title').classList.add('hide');G.titleCam=false;Gm.startGame();X.menu('system');\n const t0=S.clock, level0=G.quality, fps0=!!S.opts.fps30;\n state.quality=[];\n for(let i=0;i<3;i++){\n  fire('qual'); X.meadow.at(G.player.x,G.player.z);\n  state.quality.push([G.quality,S.opts.q,X.meadow.lv()]);\n }\n fire('fps');state.frameLimits=[S.opts.fps30];fire('fps');state.frameLimits.push(S.opts.fps30);\n fire('shade');state.shadows=[S.opts.shadows];fire('shade');state.shadows.push(S.opts.shadows);\n fire('news');\n for(let i=0;i<5;i++)await raf();\n state.paused=[G.menu,G.paused,S.clock-t0];\n fire('close');state.system=[G.menu,G.paused,S.clock-t0];\n fire('close');\n for(let i=0;i<5&&S.clock<=t0;i++)await raf();\n state.play=[G.menu,G.paused,S.clock-t0];\n state.ok=G.quality===level0&&S.opts.fps30===fps0&&state.quality.every(([k,q,lv])=>q===k&&lv===k+1)&&state.paused[2]===0&&state.system[2]===0&&state.play[2]>0;\n return state;\n})()\n",
+      "expect": "window.controlsResult.ok && !(window.wfErrors||[]).length"
+    }
+  ]
+}

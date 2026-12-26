@@ -135,25 +135,50 @@ let grounded = false, up = false, shown = 0, frames = 0, last = performance.now(
 function oops(e) { console.error(e); (window.wfErrors = window.wfErrors || []).push(String(e?.stack || e)); X.errLogTest?.keep(e?.message || e, (String(e?.stack || '').split('\n')[1] || '').trim(), e?.stack, true); if (shown++ < 3) X.toast?.('Something went wrong: ' + (e?.message || e) + ' (noted in your save)', 'warn'); }
 const playing = () => !!G.player && !G.creator && !G.titleCam && !G.player.dead;
 
+// Don't let an idle title queue several full landscape frames ahead of a
+// click on a busy GPU. Poll once without waiting. Never gate play or creation.
+let refreshBackdrop = false, titleFence = null;
+function drawingTitle() {
+  if (!titleFence) return false;
+  const gl = G.renderer.getContext();
+  if (G.titleCam && !refreshBackdrop && gl.clientWaitSync(titleFence, 0, 0) === gl.TIMEOUT_EXPIRED) return true;
+  gl.deleteSync(titleFence);
+  titleFence = null;
+  return false;
+}
+function resize() { Gm.resize(); refreshBackdrop = true; }
 function frame(now) {
-  requestAnimationFrame(frame); if (S.opts?.fps30 && now - last < 30) return;      // the 30-a-second setting skips every other screen refresh
+  requestAnimationFrame(frame); if ((S.opts?.fps30 || (G.titleCam && up)) && now - last < 30) return;      // the 30-a-second setting skips every other screen refresh
   const real = Math.min(1, Math.max(0, (now - last) / 1000)), dt = Math.min(.05, real); last = now; if (!dt) return;
   try {
+    // The notes are a static overlay. Keep the last full-quality view until
+    // the window changes size, and let the title music continue while reading.
+    if (drawingTitle() || (up && G.menu === 'news' && G.paused && !refreshBackdrop && !G.snap)) {
+      if (G.titleCam) X.musicTick?.(dt, 0, true);
+      return;
+    }
+    refreshBackdrop = false;
     if (G.titleCam) Gm.titleFrame(dt);
     else if (G.creator) Gm.creatorFrame(dt);
     else if (G.player && !G.paused) { poll(); Gm.update(dt); X.questTick?.(dt); fpsN++; fpsT += real; if (fpsT >= 4) { if (fpsN / fpsT < 25 && G.quality > 0 && S.opts && S.opts.q == null) { G.quality--; Gm.resize(); X.toast?.('Drawing a little softer to keep things smooth.'); } else if (fpsN / fpsT < 22 && G.quality === 0 && S.opts && S.opts.shadows == null && !X.shadeLow) { X.shadeLow = true; X.toast?.('Shadows are off, to keep things smooth. The switch is under System.'); } fpsN = 0; fpsT = 0; } }
     else if (G.player) { X.hud?.(dt); Gm.pausedFrame(dt); }
-    Gm.render(); if (++frames >= 3 && grounded && !up) { up = true; fade.classList.add('out'); }
+    if (G.titleCam || G.cell?.outdoor || G.cell?.far) X.meadow?.inView();
+    Gm.render();
+    if (G.titleCam && up) {
+      const gl = G.renderer.getContext();
+      titleFence = gl.fenceSync?.(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    }
+    if (++frames >= 3 && grounded && !up) { up = true; fade.classList.add('out'); }
   } catch (e) { oops(e); }
 }
 
 try {
   Gm.initWorld($('c')); initInput(); groundReady().then(async () => { grounded = true; await loadSurfaces(); groundRest(); });      // the ground you start on is there before the curtain goes up
-  addEventListener('resize', Gm.resize); addEventListener('orientationchange', () => setTimeout(Gm.resize, 250));
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing()) R.save(); } else last = performance.now(); });
+  addEventListener('resize', resize); addEventListener('orientationchange', () => setTimeout(resize, 250));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing()) R.save(); } else { last = performance.now(); refreshBackdrop = true; } });
   addEventListener('pagehide', () => { if (playing()) R.save(); });
   // A phone that takes the picture away mostly gives it back when you return, and ground.js fills it again. If it does not, then say so, and open the game anew.
-  { const cv = G.renderer.domElement; let t = 0; const look = () => { if (document.hidden) { t = setTimeout(look, 1500); return; } if (!G.renderer.getContext().isContextLost()) return; open(bind(card({ title: 'The picture is gone', cls: 'sm', noX: true, body: '<p class="say">Your phone has taken back the memory that the picture was drawn in. Nothing is lost. The game was saved when it happened.</p>', foot: '<button class="pri" data-a="anew">Open it again</button>' }), { anew: () => location.reload() }), { name: 'lost' }); }; cv.addEventListener('webglcontextlost', () => { if (playing()) R.save(); clearTimeout(t); t = setTimeout(look, 5000); }); cv.addEventListener('webglcontextrestored', () => clearTimeout(t)); }
+  { const cv = G.renderer.domElement; let t = 0; const look = () => { if (document.hidden) { t = setTimeout(look, 1500); return; } if (!G.renderer.getContext().isContextLost()) return; open(bind(card({ title: 'The picture is gone', cls: 'sm', noX: true, body: '<p class="say">Your phone has taken back the memory that the picture was drawn in. Nothing is lost. The game was saved when it happened.</p>', foot: '<button class="pri" data-a="anew">Open it again</button>' }), { anew: () => location.reload() }), { name: 'lost' }); }; cv.addEventListener('webglcontextlost', () => { if (playing()) R.save(); clearTimeout(t); t = setTimeout(look, 5000); }); cv.addEventListener('webglcontextrestored', () => { clearTimeout(t); titleFence = null; refreshBackdrop = true; }); }
   window.wf = { G, S, X, Gm, R, C, step: (n = 1, dt = 1 / 30) => { for (let i = 0; i < n; i++) { poll(); Gm.update(dt); X.questTick?.(dt); } } };      // a handle for testing from the console
   title(); requestAnimationFrame(frame);
 } catch (e) { console.error(e); fade.classList.remove('out'); fade.textContent = 'Wayfarer could not start: ' + (e?.message || e); (window.wfErrors = window.wfErrors || []).push(String(e?.stack || e)); }

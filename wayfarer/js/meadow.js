@@ -44,12 +44,72 @@ function square(i, j) { const key = i * 8192 + j, had = squares.get(key); if (ha
   for (const k in out.k) { const q = out.k[k]; q.m = new Float32Array(q.m); q.c = new Float32Array(q.c); } return out; }
 function make() { const q = lots(); if (kinds && q === lv) return; if (kinds) for (const k in kinds) { const m = kinds[k]; group.remove(m); m.geometry.dispose(); m.dispose?.(); } lv = q; squares.clear(); at = [1e9, 1e9]; kinds = {}; const g = shapes(q), [R, per, , T] = HOW[q]; M.turf.uniforms.uReach.value.set(R, .72); M.tall.uniforms.uReach.value.set(T, .45);
   for (const k in g) { const n = k === 'turf' ? Math.ceil(Math.PI * (R + 6) ** 2 * per) : k === 'tall' ? 2600 : 1400, mat = k === 'turf' ? M.turf : k === 'tall' ? M.tall : M.bloom, m = new THREE.InstancedMesh(g[k], mat, n); m.setColorAt(0, new THREE.Color(1, 1, 1)); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.instanceColor.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; m.count = 0; m.userData.max = n; m.userData.noShade = true; kinds[k] = m; group.add(m); } M.bloom.uniforms.uReach.value.set(-T, .45); }
-function lay(px, pz) { const [R, , , T] = HOW[lv]; for (const k in kinds) kinds[k].count = 0; const i0 = Math.floor((px - T) / SQ), i1 = Math.floor((px + T) / SQ), j0 = Math.floor((pz - T) / SQ), j1 = Math.floor((pz + T) / SQ);
-  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const d = Math.hypot((i + .5) * SQ - px, (j + .5) * SQ - pz); if (d > T + 4.3) continue; const q = square(i, j); for (const k in q.k) { if (k === 'turf' && d > R + 4.3) continue; const s = q.k[k], m = kinds[k], n = Math.min(s.n, m.userData.max - m.count); if (n <= 0) continue; m.instanceMatrix.array.set(n < s.n ? s.m.subarray(0, n * 16) : s.m, m.count * 16); m.instanceColor.array.set(n < s.n ? s.c.subarray(0, n * 3) : s.c, m.count * 3); m.count += n; } }
-  for (const k in kinds) { const m = kinds[k]; m.visible = m.count > 0; for (const [a, w] of [[m.instanceMatrix, 16], [m.instanceColor, 3]]) { a.clearUpdateRanges?.(); a.addUpdateRange?.(0, m.count * w); a.needsUpdate = true; } } }
+// Keep the same planted squares and the same per-species limits when turning.
+// Repack a draw only when a square enters or leaves the view. Allow for grass
+// bending in the wind and underfoot, including on a slope or at a cliff edge.
+const plots = [], frustum = new THREE.Frustum(), view = new THREE.Matrix4();
+let dirty = false;
+function inView() {
+  if (!plots.length && !dirty) return;
+  const cam = G.cam;
+  cam.updateMatrixWorld();
+  frustum.setFromProjectionMatrix(view.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+  for (const plot of plots) {
+    const show = frustum.intersectsSphere(plot.bounds);
+    if (plot.show !== show) { plot.show = show; dirty = true; }
+  }
+  if (!dirty) return;
+  dirty = false;
+  for (const k in kinds) kinds[k].count = 0;
+  for (const plot of plots) if (plot.show) for (const { m, s, n } of plot.parts) {
+    m.instanceMatrix.array.set(n < s.n ? s.m.subarray(0, n * 16) : s.m, m.count * 16);
+    m.instanceColor.array.set(n < s.n ? s.c.subarray(0, n * 3) : s.c, m.count * 3);
+    m.count += n;
+  }
+  for (const k in kinds) {
+    const m = kinds[k];
+    m.visible = m.count > 0;
+    if (!m.visible) continue;
+    for (const [a, w] of [[m.instanceMatrix, 16], [m.instanceColor, 3]]) {
+      a.clearUpdateRanges?.(); a.addUpdateRange?.(0, m.count * w); a.needsUpdate = true;
+    }
+  }
+}
+function bounds(q) {
+  if (q.bounds) return q.bounds;
+  let lo = Infinity, hi = -Infinity;
+  for (const k in q.k) {
+    const a = q.k[k].m;
+    for (let i = 13; i < a.length; i += 16) { lo = Math.min(lo, a[i]); hi = Math.max(hi, a[i]); }
+  }
+  const center = new THREE.Vector3(q.x, (lo + hi) / 2, q.z);
+  return q.bounds = new THREE.Sphere(center, Math.hypot(SQ / 2, SQ / 2, (hi - lo) / 2) + 5);
+}
+function lay(px, pz) {
+  const [R, , , T] = HOW[lv], left = {};
+  for (const k in kinds) left[k] = kinds[k].userData.max;
+  plots.length = 0;
+  const i0 = Math.floor((px - T) / SQ), i1 = Math.floor((px + T) / SQ);
+  const j0 = Math.floor((pz - T) / SQ), j1 = Math.floor((pz + T) / SQ);
+  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+    const d = Math.hypot((i + .5) * SQ - px, (j + .5) * SQ - pz);
+    if (d > T + 4.3) continue;
+    const q = square(i, j), parts = [];
+    for (const k in q.k) {
+      if (k === 'turf' && d > R + 4.3) continue;
+      const s = q.k[k], n = Math.min(s.n, left[k]);
+      if (n <= 0) continue;
+      left[k] -= n;
+      parts.push({m: kinds[k], s, n});
+    }
+    if (parts.length) plots.push({bounds: bounds(q), parts});
+  }
+  dirty = true;
+  inView();
+}
 const home = g => { if (g && g !== group) { if (kinds) for (const k in kinds) g.add(kinds[k]); group = g; } };
 function go(l, g) { if (l !== land) { land = l; squares.clear(); cuts.length = 0; at = [1e9, 1e9]; } home(g); }
-X.meadow = { init(g) { group = g; make(); },
+X.meadow = { inView, init(g) { group = g; make(); },
   at(px, pz) { if (!group) return; U.uFoot.value.set(px, G.player?.y ?? hgt(px, pz), pz, .9); if (cutDay !== dayOf()) { cutDay = dayOf(); if (cuts.length) { cuts.length = 0; squares.clear(); at[0] = 1e9; } } make(); if (Math.hypot(px - at[0], pz - at[1]) < 3) return; at = [px, pz]; lay(px, pz); },
   vale(g) { go(VALE, g); },
   // the grass of another land: l is { id, hgt, ok(x, z), tint(kind, 0..1) } as VALE above; ok says what it finds in `on`

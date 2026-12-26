@@ -492,11 +492,37 @@ export function updateChunks(cell, px, pz, all = false) {
 
 // ---------- water ----------
 function buildWater(group) {
-  const st = 4, n = (X1 - X0) / st, nz = (Z1 - Z0) / st, pos = [], dep = [], idx = [], map = new Map();
-  const vid = (i, j) => { const k = j * (n + 1) + i; let v = map.get(k); if (v === undefined) { v = pos.length / 3; const x = X0 + i * st, z = Z0 + j * st; pos.push(x, 0, z); dep.push(Math.max(0, -hgt(x, z))); map.set(k, v); } return v; };
-  for (let j = 0; j < nz; j++) for (let i = 0; i < n; i++) { const x = X0 + i * st, z = Z0 + j * st; if (!inPlay(x + 2, z + 2, -40) || Math.min(hgt(x, z), hgt(x + st, z), hgt(x, z + st), hgt(x + st, z + st)) > .25) continue; const a = vid(i, j), b = vid(i + 1, j), c = vid(i, j + 1), d = vid(i + 1, j + 1); idx.push(a, c, b, b, c, d); }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aDepth', new THREE.Float32BufferAttribute(dep, 1)); g.setIndex(idx);
-  const m = new THREE.Mesh(g, waterMat()); m.renderOrder = 2; group.add(m); return m;
+  // Each patch has its own bounds. Looking inland no longer submits the whole
+  // sea. Adjacent patches sample the same world grid, depth and waves at a seam.
+  const st = 4, n = (X1 - X0) / st, nz = (Z1 - Z0) / st, side = 60;
+  const water = new THREE.Group(), material = waterMat();
+  for (let j0 = 0; j0 < nz; j0 += side) for (let i0 = 0; i0 < n; i0 += side) {
+    const endI = Math.min(n, i0 + side), endJ = Math.min(nz, j0 + side);
+    const pos = [], dep = [], idx = [], vertices = new Int32Array((side + 1) ** 2);
+    const vid = (i, j) => {
+      const k = (j - j0) * (side + 1) + (i - i0);
+      if (vertices[k]) return vertices[k] - 1;
+      const x = X0 + i * st, z = Z0 + j * st;
+      pos.push(x, 0, z);
+      return (vertices[k] = dep.push(Math.max(0, -hgt(x, z)))) - 1;
+    };
+    for (let j = j0; j < endJ; j++) for (let i = i0; i < endI; i++) {
+      const x = X0 + i * st, z = Z0 + j * st;
+      if (!inPlay(x + 2, z + 2, -40) || Math.min(hgt(x, z), hgt(x + st, z), hgt(x, z + st), hgt(x + st, z + st)) > .25) continue;
+      const a = vid(i, j), b = vid(i + 1, j), c = vid(i, j + 1), d = vid(i + 1, j + 1);
+      idx.push(a, c, b, b, c, d);
+    }
+    if (!idx.length) continue;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('aDepth', new THREE.Float32BufferAttribute(dep, 1));
+    g.setIndex(idx);
+    const m = new THREE.Mesh(g, material);
+    m.renderOrder = 2;
+    water.add(m);
+  }
+  group.add(water);
+  return water;
 }
 
 // ---------- grass and flowers around you (meadow.js) ----------

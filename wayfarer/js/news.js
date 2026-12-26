@@ -1,7 +1,15 @@
 // Wayfarer: the in-game "What's new" note (Build 13.4 onward). Newest first. Opened from the title screen and from System.
-import { X, esc } from './core.js';
+import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  [
+    "Build 18.8",
+    "Back to the Vale",
+    [
+      "Open What’s New to read the latest changes. Choose Show earlier builds for the full list. If you open it from System, time stays paused until you return to play.",
+      "Looking inland leaves the distant sea out of the draw. Grass behind you stays planted and comes back into view as you turn. The title screen waits for the last view to finish drawing before asking for another."
+    ]
+  ],
   [
     "Build 18.7",
     "After the Vale",
@@ -465,4 +473,25 @@ export const NEWS = [
     'Teachers: Harron teaches Alteration, Mysticism and Conjuration; Granny Wenlow calls beasts; Brother Ansel raises the dead; Sister Maren, Quiet Tam, Mrs. Gubbins and Old Wenlock each teach a few.',
   ]],
 ];
-X.news = () => { const c = card({ title: "What's new", cls: 'sm', body: NEWS.map(([b, lead, list]) => `<h3 style="margin:6px 0 2px">${esc(b)}</h3><p class="say">${esc(lead)}</p><ul style="margin:6px 0 12px;padding-left:20px">${list.map(t => `<li style="margin:3px 0">${esc(t)}</li>`).join('')}</ul>`).join(''), foot: '<button data-a="close">Close</button>' }); bind(c, {}); const t = document.getElementById('title'), up = t && !t.classList.contains('hide'); if (up) t.classList.add('hide'); open(c, { name: 'news', pause: false, onClose: () => { if (up) t.classList.remove('hide'); } }); };      // the title steps aside: it lay over the card
+const entry = ([b, lead, list]) => `<h3 style="margin:6px 0 2px">${esc(b)}</h3><p class="say">${esc(lead)}</p><ul style="margin:6px 0 12px;padding-left:20px">${list.map(t => `<li style="margin:3px 0">${esc(t)}</li>`).join('')}</ul>`;
+X.news = () => {
+  const t = document.getElementById('title'), up = t && !t.classList.contains('hide');
+  const fromSystem = !up && G.menu === 'menu';
+  // Several notes can belong to one build. Keep all its entries together.
+  const older = NEWS.findIndex(([version]) => version !== NEWS[0][0]);
+  const recent = older < 0 ? NEWS : NEWS.slice(0, older);
+  const c = card({ title: "What's new", cls: 'sm', body: recent.map(entry).join(''),
+    foot: (older < 0 ? '' : '<button data-a="earlier">Show earlier builds</button>') + '<button data-a="close">Close</button>' });
+  bind(c, { earlier: (data, b) => {
+    const body = c.querySelector('.body');
+    const recentEnd = body.lastElementChild;
+    body.insertAdjacentHTML('beforeend', NEWS.slice(older).map(entry).join(''));
+    b.remove();
+    recentEnd.nextElementSibling.scrollIntoView({ block: 'start' });
+  } });
+  if (up) t.classList.add('hide');
+  open(c, { name: 'news', onClose: () => {
+    if (up) t.classList.remove('hide');
+    else if (fromSystem && !G.menu) X.menu?.('system');
+  } });
+};

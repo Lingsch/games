@@ -1,0 +1,15 @@
+{
+  "url": "wayfarer/index.html",
+  "viewport": [
+    920,
+    610
+  ],
+  "ready": "!!window.wf && !!document.querySelector(\"#title button\") && document.getElementById(\"fade\").classList.contains(\"out\")",
+  "timeout": 180,
+  "steps": [
+    {
+      "js": "(async () => {\n  const {G, S, R, X, Gm} = wf, {NEWS} = await import('./js/news.js');\n  const buttons = (root, a) => document.querySelector('#'+root+' [data-a=\"'+a+'\"]');\n  const title = document.getElementById('title'), modal = document.getElementById('modal');\n  const raf = () => new Promise(r => requestAnimationFrame(r));\n  async function frames(n = 5) { while(n--) await raf(); }\n  const count = () => G.renderer.info.render.frame;\n  const result = window.notesTest = {};\n  buttons('title', 'news').click();\n  const first = NEWS.filter(r=>r[0]===NEWS[0][0]).length;\n  result.shown = modal.querySelectorAll('h3').length;\n  result.current = result.shown === first && modal.innerText.includes(NEWS[0][1]);\n  result.nodes = modal.querySelectorAll('*').length;\n  const held = count();\n  await frames();\n  result.held = held === count() && G.menu === 'news';\n  buttons('modal','earlier')?.click();\n  result.archive = modal.querySelectorAll('h3').length === NEWS.length && modal.innerText.includes(NEWS.at(-1)[1]);\n  buttons('modal','close').click();\n  result.back = !G.menu && !title.classList.contains('hide');\n  R.newGame({name:'Reader',people:'human',calling:'sellsword',look:{seed:'reader'}});\n  title.classList.add('hide');\n  G.titleCam=false; Gm.startGame();\n  X.menu('system');\n  buttons('modal','news').click();\n  const clock = S.clock;\n  await frames();\n  result.clockElapsed = S.clock - clock;\n  result.paused = G.paused && G.menu==='news' && S.clock===clock;\n  const before = count();\n  window.dispatchEvent(new Event('resize'));\n  await frames();\n  result.resize = count()>before && G.paused && S.clock===clock;\n  buttons('modal','close').click();\n  result.backToSystem = G.menu==='menu' && G.paused && !!buttons('modal','news');\n  buttons('modal','close')?.click();\n  result.closed = !G.menu && !G.paused;\n  return result;\n})()\n",
+      "expect": "([\"current\",\"held\",\"archive\",\"back\",\"paused\",\"resize\",\"backToSystem\",\"closed\"].every(k=>window.notesTest[k])) && !(window.wfErrors||[]).length"
+    }
+  ]
+}
