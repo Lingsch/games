@@ -16,7 +16,7 @@ const dealt = (o = {}) => sit({ dealt: true, ...o }).you.hand.length;
 // --- gods
 test('every read has a god that raises it', () => {
   assert.deepEqual(Object.values(LIE.gods).map(g => g.combo).sort(), Object.keys(LIE.combos).sort());
-  for (const g of TEXT.GODS) { const r = market(), up = LIE.combos[g.combo].up; r.cheat({ god: g.id }); assert.equal(r.text('god', g.id), `Raises {${LIE.combos[g.combo].name}} one level: {+${up[0]} chips} and {+${up[1]} mult} (now {level 1})`); r.useItem(0); assert.equal(r.levelOf(g.combo), 2); }
+  for (const g of TEXT.GODS) { const r = market(), up = LIE.combos[g.combo].up; r.cheat({ god: g.id }); assert.equal(r.text('god', g.id), `Raises {${LIE.combos[g.combo].name}} one level for {+${up[0]} Base} and {+${up[1]} Boost} (now {level 1})`); r.useItem(0); assert.equal(r.levelOf(g.combo), 2); }
   const at = level => reckon({ play: '7S 7H', combos: { twin: { level, uses: 0, xp: 0 } } }).e.steps[0], a = at(1), b = at(3); assert.equal(b.chips - a.chips, 2 * LIE.combos.twin.up[0]); assert.equal(b.mult - a.mult, 2 * LIE.combos.twin.up[1]);
 });
 test('a god card works in the middle of a round', () => { const r = lieRun(); r.cheat({ god: 'g_truth' }); r.sit(); assert.ok(r.canUse(0).ok); r.useItem(0); assert.equal(r.table.levelOf('truth'), 2); });

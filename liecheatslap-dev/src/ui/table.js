@@ -1,3 +1,4 @@
+import { earned } from '../core/scoring.js';
 import { canApplyLive } from '../core/live-cards.js';
 import { useUpgrade } from './live-upgrade.js';
 import { TableOrder } from './table-order.js';
@@ -54,7 +55,7 @@ export class TableScreen {
     this.hud = h('header.hud', h('button.ic', { 'aria-label': 'Pause', tap: () => this.pause() }, icon('pause')), h('div.betbox', h('div.nums', this.score, h('em', 'of'), this.goal), h('div.bar', this.fill)), h('div.purse', icon('ring'), this.goldN));
     scoreTap(this);
     this.rivalBox = h('div.rivals'); this.jokerBox = h('div.jokers'); this.tray = h('div.tray', h('span', this.game.cast.group)); this.field = h('div.field'); this.items = h('div.items'); this.layer = h('div.layer'); this.words = h('div.words');
-    this.cN = h('b', '0'); this.mN = h('b', '0'); this.cBox = h('div.tab.chips', this.cN, h('span', 'chips')); this.mBox = h('div.tab.mult', this.mN, h('span', 'mult')); this.what = h('div.what'); this.countBox = h('div.count', this.what, h('div.pair', this.cBox, h('i.by', '×'), this.mBox), this.exBox = h('div.exs2'));
+    this.cN = h('b', '0'); this.mN = h('b', '0'); this.cBox = h('div.tab.chips', this.cN, h('span', 'Base')); this.mBox = h('div.tab.mult', this.mN, h('span', 'Boost')); this.what = h('div.what'); this.countBox = h('div.count', this.what, h('div.pair', this.cBox, h('i.by', '×'), this.mBox), this.exBox = h('div.exs2'));
     this.plaque = h('div.plaque'); this.ruleBox = h('div.rulebox');
     this.el.append(this.boardAt, this.light, this.field, this.hud, this.tags, this.ruleBox, this.rivalBox, this.tray, this.jokerBox, this.plaque, this.layer, this.items, this.countBox, this.words); this.fx = new Fx(this.el);
     const b = (this.game.id === 'lie' ? 'farm-' : '') + this.app.profile.s[this.game.id].looks.board; this.boardId = b; this.fx.dust((BOARD[b] || BOARD.limestone).mote);
@@ -188,8 +189,8 @@ export class TableScreen {
     for (const s of S) {
       if (this.dead) return;
       if (this.skipCount) { finishSound(); return this.receive(ev, true); }
-      if (s.by === 'combo') { names.push(h('span.cb', this.comboName(s), h('small', 'level ' + s.level))); this.what.replaceChildren(...names.flatMap((n, i) => i ? [h('i', '×'), n] : [n])); pop(this.what, 1.2); sfx('combo', { n: names.length }); }
-      const c = s.card && find ? find(s.card) : null; let txt = s.text || ''; if (s.xmult) txt = `{x${mul(s.xmult)} mult}`; else if (s.mult && s.by !== 'combo') txt = `{+${mul(s.mult)} mult}`; else if (s.chips && s.by !== 'combo') txt = `{+${num(s.chips)} chips}`; else if (s.gold) txt = `{+${s.gold} gold}`;
+      if (s.by === 'combo') { names.push(h('span.cb', this.comboName(s), h('small', 'level ' + s.level))); this.what.replaceChildren(...names.flatMap((n, i) => i ? [h('i', earned(this.run.s) ? '+' : '×'), n] : [n])); pop(this.what, 1.2); sfx('combo', { n: names.length }); }
+      const c = s.card && find ? find(s.card) : null; let txt = s.text || ''; if (s.xmult) txt = `{x${mul(s.xmult)} Boost}`; else if (s.xchips) txt = `{x${mul(s.xchips)} Base}`; else if (s.mult && s.by !== 'combo') txt = `{+${mul(s.mult)} Boost}`; else if (s.chips && s.by !== 'combo') txt = `{+${num(s.chips)} Base}`; else if (s.gold) txt = `{+${s.gold} gold}`;
       if (s.mark) txt = MARKS[s.mark].name + ' ' + txt;
       else if (s.up && this.game.materials?.[s.up]) txt = this.game.materials[s.up].name + ' ' + txt;
       if (s.by === 'joker' && s.id && this.game.jokers[s.id] && txt && this.H >= 520) {
@@ -209,7 +210,7 @@ export class TableScreen {
         }
         sfx(s.xmult ? 'xmult' : 'tick', { n: k });
       } else if (s.by === 'card' && s.held) { this.label(txt, this.W / 2, this.L.dock.y - 8, 'ct'); sfx('xmult', { n: k }); }
-      else if (s.by === 'joker') { this.jokerPop(s.i, txt); if (c) c.sp.kick(1.8); sfx(s.xmult ? 'xmult' : s.gold ? 'coin' : 'joker', { n: k }); if (s.xmult) this.shake(4); } else if (s.by === 'gatekeeper') { const g = Object.values(this.rivals).find(r => r.id === s.id) || this.rivals[1]; g?.nudge(); this.label(txt || s.text, c ? c.sp.x : g?.cx || this.W / 2, c ? c.sp.y : (g?.cy || 80) + 50, 'bad'); sfx('no'); } else if (s.by !== 'combo' && s.by !== 'card') { const n = s.grade ? s.grade[0].toUpperCase() + s.grade.slice(1) : { heat: 'Heat', nerve: 'Nerve', crowd: 'Crowd', hand: s.xmult < 1 ? 'Heavy hand' : 'Light hand' }[s.by] || s.text || ''; const x = s.xmult ? '×' + mul(s.xmult) : s.xchips ? '×' + mul(s.xchips) + ' chips' : s.mult ? '+' + mul(s.mult) : s.chips ? '+' + num(s.chips) : s.gold ? '+' + s.gold : ''; if (n || x) { const e = h('span' + (s.xmult < 1 ? '.low' : ''), n + ' ', x ? h('b', x) : null); this.exBox.append(e); pop(e, 1.3, 180); } sfx('grade'); }
+      else if (s.by === 'joker') { this.jokerPop(s.i, txt); if (c) c.sp.kick(1.8); sfx(s.xmult ? 'xmult' : s.gold ? 'coin' : 'joker', { n: k }); if (s.xmult) this.shake(4); } else if (s.by === 'gatekeeper') { const g = Object.values(this.rivals).find(r => r.id === s.id) || this.rivals[1]; g?.nudge(); this.label(txt || s.text, c ? c.sp.x : g?.cx || this.W / 2, c ? c.sp.y : (g?.cy || 80) + 50, 'bad'); sfx('no'); } else if (s.by !== 'combo' && s.by !== 'card') { const n = s.grade ? s.grade[0].toUpperCase() + s.grade.slice(1) : { heat: 'Heat', nerve: 'Nerve', crowd: 'Crowd', hand: s.xmult < 1 ? 'Heavy hand' : 'Light hand' }[s.by] || s.text || ''; const x = s.xmult ? '×' + mul(s.xmult) : s.xchips ? '×' + mul(s.xchips) + ' Base' : s.mult ? '+' + mul(s.mult) : s.chips ? '+' + num(s.chips) : s.gold ? '+' + s.gold : ''; if (n || x) { const e = h('span' + (s.xmult < 1 ? '.low' : ''), n + ' ', x ? h('b', x) : null); this.exBox.append(e); pop(e, 1.3, 180); } sfx('grade'); }
       const [a, b] = s.run;
       const sync = (el, box, val, scale, ms) => {
         if (el._t === val) return;

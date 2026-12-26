@@ -85,7 +85,7 @@ test('amulets of the shop', () => {
 test('the eye', () => {
   const r = withA('eye1'); r.s.combos.marriage = { level: 1, uses: 9, xp: 0 }; r.s.combos.ten = { level: 1, uses: 3, xp: 0 };
   for (let i = 0; i < 10; i++) { r.openJar('god'); assert.ok(r.jar().cards.some(c => c.id === 'g_marriage')); r.skip(); }
-  const e = withA('eye1', 'eye2'); e.cheat({ god: 'g_ten' }); e.useItem(0); assert.equal(e.levelOf('ten'), 3); assert.match(e.text('god', 'g_ten'), /two levels.*\+30 chips.*level 3/);
+  const e = withA('eye1', 'eye2'); e.cheat({ god: 'g_ten' }); e.useItem(0); assert.equal(e.levelOf('ten'), 3); assert.match(e.text('god', 'g_ten'), /two levels.*\+30 Base.*level 3/);
 });
 test('amulets of the table', () => {
   ['falcon1', 'falcon2', 'cobra1', 'cobra2'].forEach(i => done.add(i));

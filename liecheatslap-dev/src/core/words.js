@@ -1,3 +1,5 @@
+import { currentCurve } from './pressure.js';
+import { moveValue } from './scoring.js';
 // Names and words for everything in a game, shared by both. Words come from src/content.
 
 import { markSet } from './marks.js';
@@ -21,9 +23,14 @@ export function textOf(game, kind, id, run = null) {
   if (!d) return null;
   if (kind === 'god') {
     const c = game.combos[d.combo], by = run ? run.val('godLevels', 1) : 1, level = run ? run.levelOf(d.combo) : 0;
-    return `Raises {${c.name}} ${by > 1 ? 'two levels' : 'one level'}: {+${c.up[0] * by} chips} and {+${c.up[1] * by} mult}${level ? ` (now {level ${level}})` : ''}`;
+    return `Raises {${c.name}} ${by > 1 ? 'two levels' : 'one level'} for {+${c.up[0] * by} Base} and {+${c.up[1] * by} Boost}${level ? ` (now {level ${level}})` : ''}`;
   }
-  if (kind === 'combo' && !d.words) return `${d.text}. {${d.chips}} x {${d.mult}}`;
+  if (kind === 'combo' && !d.words) {
+    const level = run?.levelOf(d.level || id) ?? 1;
+    const {chips,mult} = moveValue(run?.s ?? {game:game.id,curve:currentCurve},d,level);
+    const value = mult ? `{${chips} Base} × {${mult} Boost}` : `{+${chips} Base}`;
+    return `${d.text}. ${value}`;
+  }
   if (kind === 'rival') return d.habit;
   return typeof d.text === 'object' && d.text ? d.text[game.id] : d.text || '';
 }

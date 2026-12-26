@@ -374,7 +374,7 @@ export class CheatTable {
       const paid = a?.points ? '  +' + num(a.points) + ' pts' : '';
       const gold = a?.gold ? ' · ' + signed(a.gold) + ' gold' : '';
       this.hint.replaceChildren(h('b', title, paid, a ? icon('info') : null),
-        h('small', a?.points ? num(a.chips) + ' chips × ' + mul(a.mult) + ' mult' + gold : a?.text || ''));
+        h('small', a?.points ? num(a.chips) + ' Base × ' + mul(a.mult) + ' Boost' + gold : a?.text || ''));
       if (a?.outcome === 'win' || v.won) this.hint.classList.add('ctWin');
       else if (a?.outcome !== 'push') this.hint.classList.add('ctCaution');
       this.actions.replaceChildren(done ? control('finish', this.classic ? 'Finish' : v.won ? 'Cash out' : 'End run', 'gold') :
@@ -510,8 +510,8 @@ export class CheatTable {
       const c = v.hand.find(x => x.id === s.card) || (v.sleeve?.id === s.card ? v.sleeve : null);
       const name = s.by === 'combo' ? this.game.combos[s.id]?.name : s.by === 'joker' ? this.game.jokers[s.id]?.name :
         s.by === 'amulet' ? this.game.amulets[s.id]?.name : c ? [short(c), MARKS[s.mark]?.name].filter(Boolean).join(' · ') : 'Bonus';
-      const gain = [s.chips && '{+' + num(s.chips) + ' chips}', s.mult && '{+' + mul(s.mult) + ' mult}',
-        s.xchips && '{x' + mul(s.xchips) + ' chips}', s.xmult && '{x' + mul(s.xmult) + ' mult}', s.gold && '{+' + s.gold + ' gold}', s.text].filter(Boolean).join(' ');
+      const gain = [s.chips && '{+' + num(s.chips) + ' Base}', s.mult && '{+' + mul(s.mult) + ' Boost}',
+        s.xchips && '{x' + mul(s.xchips) + ' Base}', s.xmult && '{x' + mul(s.xmult) + ' Boost}', s.gold && '{+' + s.gold + ' gold}', s.text].filter(Boolean).join(' ');
       return h('div.rrow', h('span', name || 'Bonus', gain ? h('small', rich(gain)) : null),
         s.run ? h('b', num(s.run[0]) + ' × ' + mul(s.run[1])) : null);
     });

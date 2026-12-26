@@ -13,8 +13,8 @@ const signed = n => (n < 0 ? '−' : '+') + exact(Math.abs(n));
 const effect = (n, type) => Number.isFinite(n) ? signed(n) + ' ' + type : '';
 function gains(s, game) {
   const note = s.text === 'God card' && game !== 'slap' ? (game === 'lie' ? 'Tractor card' : 'Wanted Poster') : s.text;
-  return [effect(s.chips, 'chips'), effect(s.mult, 'mult'),
-    s.xmult != null && '×' + exact(s.xmult) + ' mult', s.xchips != null && '×' + exact(s.xchips) + ' chips',
+  return [effect(s.chips, 'Base'), effect(s.mult, 'Boost'),
+    s.xmult != null && '×' + exact(s.xmult) + ' Boost', s.xchips != null && '×' + exact(s.xchips) + ' Base',
     effect(s.gold, 'gold'), note].filter(Boolean).join(' · ');
 }
 

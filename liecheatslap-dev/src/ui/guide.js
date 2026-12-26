@@ -16,6 +16,10 @@ import { CHEAT_BASICS, CHEAT_MOVES, CHEAT_TIPS } from '../core/cheat/guide.js';
 const names = { lie:'Bullshit', cheat:'Crooked 21', slap:'Egyptian Ratscrew' };
 const suits = { '♠': 'S', '♥': 'H', '♣': 'C', '♦': 'D' };
 const plain = s => s.toLowerCase().replace(/[{}’']/g, '').replace(/[-.,!?]/g, ' ').trim();
+// Players can still search with the scoring names from an earlier run.
+const scoreQuery = input => plain(input).replace(/\bchips?\b/g, 'base')
+  .replace(/\b(?:mults?|multi|multipliers?)\b/g, 'boost')
+  .replace(/\bbase\s*(?:x|×|and|\/)\s*boost\b/g, 'base × boost');
 const card = token => {
   if (token === '*') return { rank: 0 };
   const rank = token.slice(0, -1);
@@ -45,8 +49,8 @@ function shared(g) {
         (west ? 'Finish the deal animation before moving anyone.' : slap ? 'Wait until the flip and any slap are settled before moving anyone.' : 'Wait until the claim and any call are settled before moving anyone.') + ' Dragging keeps the clock running.',
         `The rarest recruits are the {${G.cast.legends}}. ` + (slap ? 'They stay in your row. {God cards} are separate items that level up a combo once.' : 'Look under {Collection} to check their unlock goals.') ] },
     { id:'count-cards', section:'run', title:'Counting cards', terms:'joker count census bean counter faces aces catch',
-      paragraphs:slap ? ['Recruit {Min the Registrar} to count live aces, Jacks, Queens and Kings in the pile. Each adds 2 mult when you win the pile, up to 6. Burned cards do not count.'] :
-      ['Recruit {Abacus the Barn Owl} to compare your visible hand with the original deck. If the display reads sevens 3/4, three of the four sevens are in your hand. A rival claiming two sevens looks suspicious. Wild cards and special rules can help them.','A correct call gives 2 extra mult per matching card you hold, up to 6. The counter never looks at rival hands or hidden cards. The Common Critter {Tally the Sheep} instead shows how many matching cards are still unaccounted for when a rival makes a claim.'] },
+      paragraphs:slap ? ['Recruit {Min the Registrar} to count live aces, Jacks, Queens and Kings in the pile. Each adds {2 Boost} when you win the pile, up to {6 Boost}. Burned cards do not count.'] :
+      ['Recruit {Abacus the Barn Owl} to compare your visible hand with the original deck. If the display reads sevens 3/4, three of the four sevens are in your hand. A rival claiming two sevens looks suspicious. Wild cards and special rules can help them.','A correct call adds {2 Boost} per matching card you hold, up to {6 Boost}. The counter never looks at rival hands or hidden cards. The Common Critter {Tally the Sheep} instead shows how many matching cards are still unaccounted for when a rival makes a claim.'] },
     { id:'rentals', section:'run', title:'Renting a ' + G.cast.one, terms:'market shop temporary bargains discounted price rental',
       paragraphs:[`From difficulty 3 and gate 2, a market may offer an Uncommon or Rare ${G.cast.one} at about one third of its price. Look for {3-table rental} beside the name. It takes a slot in your row, has no resale value and leaves after three tables you play. Skipping a table keeps the remaining uses.`] },
     west ? { id: 'controls', title: 'Card speed and controls', terms: 'deal animation dealer hit stand sleeve swap keyboard shortcut pause speed settings',
@@ -81,9 +85,9 @@ function shared(g) {
         'The {bet} is the number of points you need at this table. Losing a table ends your run. Winning earns gold to spend in the market. The next table starts at zero points.',
         'Skip a regular table to take the offered {omen} immediately. You give up that table’s payout and visit to the market. You must face the gatekeeper.',
         'Use {Save and leave} in the pause menu to finish later. On the gate and market screens, the X saves and takes you to the title. Classic is a single unsaved game.'] },
-    { id: 'points', section: 'run', title: 'Chips, mult and levels', terms: 'score points multiply combo move scoring level up ' + levelCard,
-      paragraphs: ['{Chips} are the starting points. {Mult} is the number you multiply them by. For example, 30 chips with 4 mult earns 120 points.',
-        'With 4 mult, a {+2 mult} bonus brings it to 6. A {×2 mult} bonus doubles it to 8. If both apply in that order, you get 12 mult.',
+    { id: 'points', section: 'run', title: 'Base × Boost', terms: 'base and boost score points multiply combo move scoring levels level up xp ' + levelCard,
+      paragraphs: ['Your score for a play is {Base} × {Boost}. Base is the starting value. Boost is the number you multiply it by. With {30 Base} and {4 Boost}, you score 120 points.',
+        'Order matters. Start with {4 Boost}. Apply {+2 Boost} first and you have 6. Then {×2 Boost} doubles it to 12. Reverse the order and you get 8 + 2 = 10 Boost.',
         'Open {' + (slap ? 'Combos' : 'Moves') + '} to see the current levels in this run. Using one repeatedly raises its level. A matching ' + levelCard + ' raises it immediately.'] },
     ...(west ? [{id:'posters', section:'run', title:'Wanted Posters', terms:'level upgrades posters moves',
       paragraphs:['Order {Raise a move} and pick a Wanted Poster to level up its move immediately. Posters bought from {Today’s stock} stay in your items until you use them.'],
@@ -91,7 +95,7 @@ function shared(g) {
       id: 'tractors', section: 'run', title: 'Tractor Cards', terms: 'upgrades level moves ' + Object.values(G.gods).map(d => d.name).join(' '),
       paragraphs: [
         'Each {Tractor Card} levels up one move for the rest of the run. Order {Raise a move} to apply your pick immediately. A Tractor Card bought from {Today’s stock} stays in your items until you use it.',
-        'For example, {Straight Plow} raises Plain Truth. Every Plain Truth you play after that starts with more chips and mult. Open {Moves} to check your levels.',
+        'For example, {Straight Plow} raises Plain Truth. Every Plain Truth you play after that starts with more Base and Boost. Open {Moves} to check your levels.',
       ],
       goods: Object.values(G.gods).map(d => ['god', d.name, G.text('god', d.id), d.id]),
     }] : [{id:'gods',section:'run',title:'God cards',terms:'slap combo upgrades levels',
@@ -152,7 +156,7 @@ const tips = {
   wepwawet: 'A Queen normally gives you two tries. Here you get one. A Jack still gives you one.',
   babi: 'Check the cards before you copy his slap. A rival’s mistake costs them cards, and copying it costs you too.',
   heket: 'The pause before the next card may be short or long. Watch the card itself instead of counting on a steady rhythm.',
-  khnum: 'A King can still start a challenge or complete a Marriage with a Queen. Its usual 10 chips are missing.',
+  khnum: 'A King can still start a challenge or complete a Marriage with a Queen. It adds no Base.',
   nephthys: 'Remember the last card you played. If she copies it straight away, look for a Double.',
   sekhmet: 'Her hands get quicker each time she wins a pile. Slap as soon as you spot a pattern.',
   set: 'Only your face-down stack is mixed up. You can no longer count on the order of cards you collected earlier.',
@@ -176,7 +180,7 @@ const tips = {
   swallower: 'Making him collect a huge pile only slows him down until he has ten cards. The extras disappear.',
   weigher: 'A normal target of 20,000 becomes 25,000. The gate already shows the higher bet.',
   maat_boss: 'Follow a successful bluff with a true play. A mixed claim with even one false card counts as a lie.',
-  anubis_boss: 'If you have told three lies and two truths, 8 mult becomes 4. Tell another truth to even the count.',
+  anubis_boss: 'If you have told three lies and two truths, your Boost drops from 8 to 4. Tell another truth to even the count.',
   fortytwo: 'All six hens grow wary together. On Chick, play continues when one leaves. Watch the smallest remaining hand.',
 };
 
@@ -184,12 +188,17 @@ function topicsFor(g, state) {
   const practice = 'Each '+(g==='slap'?'combo':'move')+' earns 1 practice XP each time it scores, up to the gate number per table. At Gate 1, only the first use counts toward a level. At Gate 2, the first two count. Later uses still score in full.';
   function scoringRules(t) {
     if (earned(state)) {
-      if (t.id==='points' || t.id==='cheat-score' || t.id==='score') return {...t, paragraphs:[...t.paragraphs,practice]};
+      if (t.id==='cheat-score') return {...t, paragraphs:[...t.paragraphs,practice],
+        examples:[{cards:['10♣','Q♥'],text:'You stand on 20 and beat 17. At level 1, Payday adds 10 Base and 1 Boost. Straight Arrow adds 5 Base. The cards add 20 Base. With no other bonuses, that’s 35 × 1 = 35 points.'}]};
+      if (t.id==='lie-pile') return {...t,
+        paragraphs:[t.paragraphs[0], 'When two moves score together, add their {Base} values and their {Boost} values. Each scoring card adds its value to Base.', ...t.paragraphs.slice(1)],
+        examples:[{cards:['7♠'],text:'Your last card is a seven. You tell the truth and nobody calls. At level 1, Plain Truth and Last Word give 25 Base and 3 Boost together. Add 7 Base for the card. That’s 32 × 3 = 96 points before other bonuses.'}]};
+      if (t.id==='points' || t.id==='score') return {...t, paragraphs:[...t.paragraphs,practice]};
       return t;
     }
     if (g==='slap' && t.id==='score') return {...t,
-      paragraphs:[...t.paragraphs.slice(0,2),'In this game, overlapping combos multiply their mult. Each use earns practice XP.'],
-      examples:[{cards:['5♣','5♦'],text:'Double and Ten give 25 chips together. Add 10 for the cards. At level 1, that’s 35 × 2 × 2 = 140 points before bonuses.'}]};
+      paragraphs:[...t.paragraphs.slice(0,2),'In this game, add the Base from overlapping combos and multiply their Boost values. Each use earns practice XP.'],
+      examples:[{cards:['5♣','5♦'],text:'Double and Ten give 25 Base together. Add 10 Base for the cards. At level 1, that’s 35 × 2 × 2 = 140 points before bonuses.'}]};
     if (t.id==='cheat-score') return {...t, paragraphs:[...t.paragraphs,'Each move earns 1 XP every time it scores.']};
     return t;
   }
@@ -216,7 +225,7 @@ function article(g, t, state) {
   const base=c && moveValue(state,c);
   return h('article.gtopic', h('div.eyebrow', t.group),
     h('h2', t.title), k ? h('div.keeperpic', bigPortrait(k.id, 96, {}, g), h('b', k.title)) : null,
-    c ? h('div.gscore', h('span', 'Level 1 base'), h('b.vc', base.chips + ' chips'), base.mult ? ['×', h('b.vm', base.mult + ' mult')] : null) : null,
+    c ? h('div.gscore', h('span', 'Level 1'), h('b.vc', base.chips + ' Base'), base.mult ? ['×', h('b.vm', base.mult + ' Boost')] : null) : null,
     t.paragraphs.map(p => h('p', rich(p))),
     t.section === 'materials' ? materialDetail(G, t) : null,
     t.examples?.map(({ cards, text }, i) => h('figure.gexample',
@@ -265,7 +274,7 @@ export function openGuide(game, initial = '', runState = null) {
         next ? btn('Next · ' + next.title, () => show(next.id), 'small') : null));
       body.scrollTop = 0; back.focus({preventScroll:true});
       // Bring the matching item into view on long reference pages.
-      const q = plain(query);
+      const q = scoreQuery(query);
       if (q && !plain(topic.title).includes(q)) {
         const rows = [...body.querySelectorAll('.kind,.markrow')];
         const match = rows.find(row=>plain(row.querySelector('b,h3')?.textContent || '').includes(q))
@@ -284,7 +293,7 @@ export function openGuide(game, initial = '', runState = null) {
       const filters = { basics: 'Basics', combos: g === 'slap' ? 'Combos' : 'Moves', run: 'The run', materials: 'Materials', bosses: 'Bosses' };
       const list = h('div.glist');
       function results() {
-        const q = plain(query), words = q.split(/\s+/);
+        const q = scoreQuery(query), words = q.split(/\s+/);
         tabs.hidden = !!q;
         tabs.replaceChildren(...Object.entries(filters).map(([id, title]) => h('button', {
           'aria-pressed': section === id ? 'true' : 'false', tap: () => { sfx('click'); section = id; results(); body.scrollTop = 0; },

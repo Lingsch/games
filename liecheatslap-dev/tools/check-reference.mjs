@@ -16,11 +16,17 @@ async function check(G) {
   await page.waitForSelector('body.ready');
   await page.tap('[data-mode='+G.id+']');
   await page.tap('nav button:has-text("Guide")');
+  const search = page.locator('input[aria-label="Search the guide"]');
+  for (const word of ['Base','Boost','base x boost','chips','mult','chips and mult']) {
+    await search.fill(word);
+    assert.match(await page.locator('.gentry[data-topic="points"]').innerText(), /Base × Boost/i);
+  }
+  await search.fill('');
   const {topics, links} = await page.evaluate(async () => {
     const first = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
     const topics=[], links=[];
     const checkText = (name,el) => {
-      if (/undefined|\bNaN\b|\[object Object\]|\.{2}/.test(el.innerText)) throw Error('Broken text in '+name);
+      if (/\b(?:chips|mults?|multi)\b|undefined|\bNaN\b|\[object Object\]|\.{2}/.test(el.innerText)) throw Error('Broken text in '+name);
       if (el.scrollWidth - el.clientWidth > 2) throw Error('Overflow in '+name);
     };
     for (let i=0; i<all('.gtabs button').length; i++) {

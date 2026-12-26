@@ -51,7 +51,7 @@ export function effectInfo(game, kind, id, run) {
 export function cardText(game, card) {
   const bonuses = [card.up && game.text('material', card.up),
     card.seal && game.text('cartouche', card.seal), MARKS[card.mark]?.text].filter(Boolean);
-  return bonuses.length ? bonuses.map(ending).join(' ') : '{+' + chipsOf(card) + ' chips} when it scores';
+  return bonuses.length ? bonuses.map(ending).join(' ') : '{+' + chipsOf(card) + ' Base} when it scores';
 }
 
 // Only the deck list is relevant here. Never use draw order, hidden hands or

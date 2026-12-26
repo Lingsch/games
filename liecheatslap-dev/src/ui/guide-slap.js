@@ -47,7 +47,7 @@ export const slapTopics = [
     id: 'mistakes', title: 'Wrong slaps and burned cards', terms: 'penalty late missed hint burn live dead face down out of cards strike comeback slap back in',
     paragraphs: [
       'Slap without a valid combo and you {burn} a card. It goes face down under the pile. The winner collects it. Only the unburned cards, called {live cards}, form combos and normally earn points. From Clay on, each wrong slap burns one more card than the last.',
-      'Only the first wrong slap on a newly exposed card gives burn bonuses. Tapping it again still costs cards. Two {Rare} Pharaohs reward burns. {Khepri the Firekeeper} adds 3 mult per card burned this round. {Hapu the Sacrificer} gains 5 chips per card burned and keeps that bonus between rounds.',
+      'Only the first wrong slap on a newly exposed card gives burn bonuses. Tapping it again still costs cards. Two {Rare} Pharaohs reward burns. {Khepri the Firekeeper} adds {3 Boost} per card burned this round. {Hapu the Sacrificer} gains {5 Base} per card burned and keeps that bonus between rounds.',
       'Out of cards? Watch {Cards to get back in}. Slap a combo before that count runs out. Three wrong slaps with an empty stack cost you the round. Feather lets you make repeated comebacks. Devourer allows none.',
       'On Feather and Reed, turn on {Show combos I missed} in Settings to learn the patterns as you play.',
     ],
@@ -60,14 +60,14 @@ export const slapTopics = [
     ],
   },
   {
-    id: 'score', title: 'Scoring and fast slaps', terms: 'chips multiplier mult good great perfect level practice timing hands points overlap',
+    id: 'score', title: 'Scoring and fast slaps', terms: 'base boost good great perfect level practice timing hands points overlap',
     paragraphs: [
-      'Add the combo’s chips to the chips from every live card in the pile. Multiply by {mult} for your score. Number cards give their number in chips, face cards give 10 and aces give 11.',
+      'Start with the combo’s {Base} and {Boost}. Each face-up card adds to Base. Number cards add their printed value, face cards add 10 and aces add 11. Multiply the final Base by Boost to get your score.',
       'A slap within 0.42 seconds normally earns {Perfect} for ×1.25. Within 0.70 seconds earns {Great} for ×1.1. A slower winning slap still scores.',
-      'When two combos land together, add their chips and add their mult. A {× mult} bonus can then multiply the result. Use a god card to raise a combo immediately.',
+      'When two combos land together, add their Base values and add their Boost values. A bonus like {×2 Boost} can then double your Boost. A god card raises the level of its combo immediately.',
     ],
     examples: [
-      { cards: ['5♣', '5♦'], text: 'Double and Ten both count. At level 1, the combos give 10 and 15 chips, plus 5 from each card. Each combo adds 1 mult. That’s 35 × 2 = 70 points before bonuses.' },
+      { cards: ['5♣', '5♦'], text: 'Double and Ten both count. At level 1, Double adds 10 Base and Ten adds 15 Base. Each five adds 5 Base. Each combo adds 1 Boost. That’s 35 × 2 = 70 points before bonuses.' },
     ],
   },
   {

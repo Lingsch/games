@@ -16,7 +16,7 @@ const rank = (lo, hi) => c => rankOf(c) >= lo && rankOf(c) <= hi;
 const n = me => me.st.n || 0;
 const x1 = v => Math.round((1 + v) * 1000) / 1000;
 const plus = (v, what) => `{+${Math.round(v * 100) / 100} ${what}}`;
-const times = v => `{x${Math.round(v * 100) / 100} mult}`;
+const times = v => `{x${Math.round(v * 100) / 100} Boost}`;
 
 // The current pile earns its use credit after scoring. Include it once here.
 function built(t, current = []) {
@@ -68,11 +68,11 @@ export const JOKER_LOGIC = {
     on: {
       taking: ({ grade }, me) => { if (grade === 'perfect') me.grow('n', 1); },
       pile: ({ s }, me) => { s.mult(n(me)); },
-      wrong: (x, me) => { if (n(me) > 0) { me.grow('n', -Math.min(5, n(me))); me.say(plus(n(me), 'mult')); } },
+      wrong: (x, me) => { if (n(me) > 0) { me.grow('n', -Math.min(5, n(me))); me.say(plus(n(me), 'Boost')); } },
     },
-    now: me => plus(n(me), 'mult'),
+    now: me => plus(n(me), 'Boost'),
   },
-  rope_maker: { ...pile((s, t) => s.mult(2 * t.s.streak)), now: (me, x) => (x.t ? plus(2 * x.t.s.streak, 'mult') : null) },
+  rope_maker: { ...pile((s, t) => s.mult(2 * t.s.streak)), now: (me, x) => (x.t ? plus(2 * x.t.s.streak, 'Boost') : null) },
   night_watchman: pile((s, t) => { if (t.s.wins === 1) s.mult(18); }),
 
   // --- challenges and faces
@@ -93,7 +93,7 @@ export const JOKER_LOGIC = {
   salt_trader: pile(s => { if (s.size >= 9) s.gold(3); }),
   pawned_necklace: mods({ debt: v => v + 20 }),
   court_jeweler: { on: { card: ({ t, s, card }) => { if (isCourt(card) && t.odds(1, 5)) s.gold(1); } } },
-  gold_weigher: { ...pile((s, t) => s.mult(Math.max(0, Math.floor(t.s.gold / 3)))), now: (me, x) => plus(Math.max(0, Math.floor(x.gold / 3)), 'mult') },
+  gold_weigher: { ...pile((s, t) => s.mult(Math.max(0, Math.floor(t.s.gold / 3)))), now: (me, x) => plus(Math.max(0, Math.floor(x.gold / 3)), 'Boost') },
   temple_tithe: mods({ interestRate: v => v + 1 }),
 
   // --- scoring again
@@ -124,11 +124,11 @@ export const JOKER_LOGIC = {
     me.die();
     return true;
   } } },
-  ember_bowl: { ...pile((s, t) => s.mult(3 * (t.s.burnCredit ?? t.s.burned))), now: (me, x) => (x.t ? plus(3 * (x.t.s.burnCredit ?? x.t.s.burned), 'mult') : null) },
+  ember_bowl: { ...pile((s, t) => s.mult(3 * (t.s.burnCredit ?? t.s.burned))), now: (me, x) => (x.t ? plus(3 * (x.t.s.burnCredit ?? x.t.s.burned), 'Boost') : null) },
   burnt_offering: {
     init: () => ({ n: 0 }),
-    on: { burned: ({ cards }, me) => { me.grow('n', 5 * cards.length); me.say(plus(n(me), 'chips')); }, pile: ({ s }, me) => { s.chips(n(me)); } },
-    now: me => plus(n(me), 'chips'),
+    on: { burned: ({ cards }, me) => { me.grow('n', 5 * cards.length); me.say(plus(n(me), 'Base')); }, pile: ({ s }, me) => { s.chips(n(me)); } },
+    now: me => plus(n(me), 'Base'),
   },
 
   // --- cards, yours and theirs
@@ -142,13 +142,13 @@ export const JOKER_LOGIC = {
       settle: ({ run }, me) => {
         if (me.copy || !run.canCut(1)) return;
         const low = [...run.s.cards].sort((a, b) => worth(a) - worth(b))[0];
-        run.removeCard(low); me.grow('n', 2); me.say(plus(n(me), 'mult'));
+        run.removeCard(low); me.grow('n', 2); me.say(plus(n(me), 'Boost'));
       },
       pile: ({ s }, me) => { s.mult(n(me)); },
     },
-    now: me => plus(n(me), 'mult'),
+    now: me => plus(n(me), 'Boost'),
   },
-  full_storehouse: { ...pile((s, t) => s.chips(2 * t.you.stack.length)), now: (me, x) => (x.t ? plus(2 * x.t.you.stack.length, 'chips') : null) },
+  full_storehouse: { ...pile((s, t) => s.chips(2 * t.you.stack.length)), now: (me, x) => (x.t ? plus(2 * x.t.you.stack.length, 'Base') : null) },
   river_stones: perCard(rank(1, 5), s => s.mult(2)),
   scribes_palette: perCard(rank(6, 10), s => s.chips(12)),
 
@@ -159,9 +159,9 @@ export const JOKER_LOGIC = {
       taking: (x, me) => { me.grow('n', 2); },
       pile: ({ s }, me) => { s.chips(n(me)); },
     },
-    now: me => plus(n(me), 'chips'),
+    now: me => plus(n(me), 'Base'),
   },
-  rising_nile: { init: () => ({ n: 0 }), on: { settle: ({ won }, me) => { if (won) { me.grow('n', 3); me.say(plus(n(me), 'mult')); } }, pile: ({ s }, me) => { s.mult(n(me)); } }, now: me => plus(n(me), 'mult') },
+  rising_nile: { init: () => ({ n: 0 }), on: { settle: ({ won }, me) => { if (won) { me.grow('n', 3); me.say(plus(n(me), 'Boost')); } }, pile: ({ s }, me) => { s.mult(n(me)); } }, now: me => plus(n(me), 'Boost') },
   shedding_snake: { init: () => ({ n: 0 }), on: { god: (x, me) => { me.grow('n', 0.1); me.say(times(1 + n(me))); }, pile: ({ s }, me) => { s.xmult(x1(n(me))); } }, now: me => times(1 + n(me)) },
   royal_tally: { init: () => ({ n: 0 }), on: { knockout: (x, me) => { me.grow('n', 0.1); me.say(times(1 + n(me))); }, pile: ({ s }, me) => { s.xmult(x1(n(me))); } }, now: me => times(1 + n(me)) },
   fed_crocodile: {
@@ -170,26 +170,26 @@ export const JOKER_LOGIC = {
       sit: ({ run }, me) => {
         const next = me.copy ? null : run.s.jokers[me.i + 1];
         if (!next) return;
-        me.grow('n', 2 * run.sellPrice(next)); run.destroyJoker(next.key); me.say(plus(n(me), 'mult'));
+        me.grow('n', 2 * run.sellPrice(next)); run.destroyJoker(next.key); me.say(plus(n(me), 'Boost'));
       },
       pile: ({ s }, me) => { s.mult(n(me)); },
     },
-    now: me => plus(n(me), 'mult'),
+    now: me => plus(n(me), 'Boost'),
   },
   melting_wax: {
     init: () => ({ n: 120 }),
     on: { pile: ({ s }, me) => { s.chips(n(me)); }, won: (x, me) => { me.grow('n', -4); if (n(me) <= 0) me.die(); } },
-    now: me => plus(n(me), 'chips'),
+    now: me => plus(n(me), 'Base'),
   },
   date_cluster: {
     init: () => ({ n: 20 }),
-    on: { pile: ({ s }, me) => { s.mult(n(me)); }, settle: (x, me) => { me.grow('n', -4); if (n(me) <= 0) me.die(); else me.say(plus(n(me), 'mult')); } },
-    now: me => plus(n(me), 'mult'),
+    on: { pile: ({ s }, me) => { s.mult(n(me)); }, settle: (x, me) => { me.grow('n', -4); if (n(me) <= 0) me.die(); else me.say(plus(n(me), 'Boost')); } },
+    now: me => plus(n(me), 'Boost'),
   },
   ripe_fig: { on: { pile: ({ s }) => { s.mult(15); }, settle: ({ run }, me) => { if (!me.copy && run.odds(1, 5)) { me.say('It rotted'); me.die(); } } } },
 
   // --- chance
-  cheap_wine: pile((s, t) => { const v = t.rng.int(13); if (v) s.mult(v); else s.note('+0 mult'); }),
+  cheap_wine: pile((s, t) => { const v = t.rng.int(13); if (v) s.mult(v); else s.note('+0 Boost'); }),
   knucklebones: pile((s, t) => { if (t.odds(1, 3)) s.mult(18); }),
 
   // --- multipliers with a condition
@@ -238,7 +238,7 @@ export const JOKER_LOGIC = {
     }),
   },
   mirror_bank: again(c => c.owner > 0),
-  paved_court: { ...pile((s, t) => s.mult(mosaic(t.s.combos))), now: (me, { run }) => plus(mosaic(run.s.combos), 'mult') },
+  paved_court: { ...pile((s, t) => s.mult(mosaic(t.s.combos))), now: (me, { run }) => plus(mosaic(run.s.combos), 'Boost') },
   vault_key: pile((s, t) => s.xmult(t.s.keeper ? 2.5 : 0.85)),
   market_scales: {
     // Sales are tracked by the run, including those made before buying the Scales.

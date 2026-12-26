@@ -174,7 +174,7 @@ for(const [id,[event,extra,step,cap,key]] of Object.entries(growing)){
     for(let i=0;i<20;i++)fire();
     assert.equal(j.state.n,cap);
     const again=Run.load(r.save());
-    assert.match(again.text('joker',id,0),new RegExp('now .*'+cap+' '+key));
+    assert.match(again.text('joker',id,0),new RegExp('now .*'+cap+' '+(key==='chips'?'Base':'Boost')));
     const t=again.sit();
     t.s.hand=parseCards('10S 9C');
     t.s.dealer=parseCards('9D 8H');

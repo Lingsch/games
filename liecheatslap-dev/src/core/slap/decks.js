@@ -23,7 +23,7 @@ export const DECKS = {
   // Tricks
   thief:     { name: 'Thief',     text: 'After every round, keep one of the cards you won. Free.', trick: 'thief', goal: 'Knock out 50 rivals', need: { stat: 'knockouts', n: 50 } },
   oracle:    { name: 'Oracle',    text: 'You always see your next card.', trick: 'oracle', goal: 'Land 100 perfect slaps', need: { stat: 'perfects', n: 100 } },
-  glass:     { name: 'Glass',     text: 'Your cards are glass: triple chips, and a 1 in 30 chance to shatter each time they score. A shattered card is gone for good.', trick: 'glass', goal: 'Score 50,000 with one pile', need: { best: 'pileScore', n: 50000 } },
+  glass:     { name: 'Glass',     text: 'Each glass card adds triple its usual Base and has a 1 in 30 chance to shatter when it scores. Shattered cards are gone for good.', trick: 'glass', goal: 'Score 50,000 with one pile', need: { best: 'pileScore', n: 50000 } },
   blackout:  { name: 'Blackout',  text: 'Cards on the pile go dark after a moment. Slap from memory.', trick: 'blackout', goal: 'Beat a gatekeeper without one wrong slap', need: { stat: 'cleanKeepers', n: 1 } },
   // Rules: harder, and no perk
   opposites: { name: 'Opposites', text: 'Combos count only when they mix red and black.', rule: ['opposites'], slow: 1.25, goal: 'Reach gate 4', need: { best: 'gate', n: 4 } },

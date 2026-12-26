@@ -85,8 +85,8 @@ const rename = (list,names,texts={}) => byId(list.map((d,i)=>({
   ...d,name:names[i]||d.name,text:texts[d.id]||d.text,
 })));
 export const materials = rename(shared.MATERIALS,['Turquoise','Copper','Glass','Lead','Gold Dust','Rail Iron','Opal','Silver'],{
-  basalt:'Worth {zero} toward 21, with {+60 chips} when it scores. Has no suit.',
-  iron:'{x1.2 mult} while held in your sleeve on a win.',
+  basalt:'Worth {zero} toward 21, with {+60 Base} when it scores. Has no suit.',
+  iron:'{x1.2 Boost} while held in your sleeve on a win.',
   malachite:'Counts as {every suit}.',
   natron:'Lose {1 heat} when this card scores.',
 });
@@ -124,7 +124,7 @@ export const amulets = rename([...shared.AMULETS,
   {id:'bounty1',price:10,text:'Earn {1 gold} on the first natural you win at each table.'},
   {id:'bounty2',needs:'bounty1',price:10,text:'Earn {1 gold} on each of the first two naturals you win at each table.'},
   {id:'hatband',price:10,text:'Lose {1 heat} on your first win with a sleeve swap each table.'},
-  {id:'matchbook',price:10,text:'Score {+25 chips} if you win at exactly 1 heat below inspection.'},
+  {id:'matchbook',price:10,text:'Score {+25 Base} if you win at exactly 1 heat below inspection.'},
   {id:'telescope',price:10,text:'Earn {1 gold} on your first win each table at a count of +4 or higher, or −4 or lower.'},
   {id:'pocketwatch',price:12,text:'Your first tie each table gives back {one deal}. A tie that goes to the dealer is a loss.'},
   {id:'chalk',price:12,text:'On your first win each table with at least three moves, each scoring move earns {1 extra XP}. Every 6 XP raises a move a level.'},

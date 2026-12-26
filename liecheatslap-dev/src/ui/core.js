@@ -38,8 +38,8 @@ export function tap(el, fn) {
   return el;
 }
 
-// "{+4 mult}" and friends become colored words
-const kind = t => /mult/.test(t) ? (/x\s?\d|×/.test(t) ? 'x' : 'm') : /chips/.test(t) ? 'c' : /gold/.test(t) ? 'g' : /\d in \d/.test(t) ? 'n' : 'b';
+// "{+4 Boost}" and friends become colored words
+const kind = t => /\bBoost\b/.test(t) ? (/[x×]\s?\d/.test(t) ? 'x' : 'm') : /\bBase\b/.test(t) ? 'c' : /gold/.test(t) ? 'g' : /\d in \d/.test(t) ? 'n' : 'b';
 export function rich(text) {
   const f = document.createDocumentFragment(); let s = String(text ?? '');
   const put = (str, cls) => { if (!str) return; const p = document.createElement(cls ? 'b' : 'span'); if (cls) p.className = 'k-' + cls; p.textContent = str.replace(/(^|[^a-z])x(?=\d)/g, '$1×'); f.append(p); };

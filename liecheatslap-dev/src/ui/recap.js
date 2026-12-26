@@ -23,8 +23,8 @@ export function scoreBook(run) {
       page.replaceChildren(
         h('div.scoremeta', tableName(rec.gate, rec.round) + (rec.deal ? ' · Deal ' + rec.deal : '')),
         h('div.playtotal', h('h3', rec.title), h('strong', exact(rec.total) + ' pts'),
-          h('div', h('b', exact(rec.chips) + ' chips'), ' × ', h('b', exact(rec.mult) + ' mult'))),
-        h('div.scorelegend', h('span','In scoring order'), h('span','Chips × mult')),
+          h('div', h('b', exact(rec.chips) + ' Base'), ' × ', h('b', exact(rec.mult) + ' Boost'))),
+        h('div.scorelegend', h('span','In scoring order'), h('span','Base × Boost')),
         ...rec.rows.map(r => h('div.scorecredit.from-' + r.by,
           h('div', h('strong', r.name), h('small', rich(r.effect))),
           r.running ? h('b', exact(r.running[0]) + ' × ' + exact(r.running[1])) : null)),
@@ -33,7 +33,7 @@ export function scoreBook(run) {
     if (list.length > 1) list.forEach((r,i) => tabs.append(h('button', {tap:() => show(i)}, ['Latest','Previous','Earlier'][i])));
     if (list.length) show(0);
     else {
-      page.append(h('p', 'Multiply chips by mult to get points. Your next scoring play will appear here, step by step.'));
+      page.append(h('p', 'Multiply Base by Boost to get points. Your next scoring play will appear here, step by step.'));
     }
     return h('div.sheet', h('h2','Score breakdown'), liveBudget(run), tabs, page);
   });

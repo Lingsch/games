@@ -116,7 +116,7 @@ function crew(G,r) {
   const left = list.filter(c=>!c.active), active = list.filter(c=>c.active);
   return h('section',heading(G.cast.group),active.length ? active.map(member) : sub('No '+G.cast.many+' in the row.'),
     left.length ? [heading('Earlier in the run'),left.map(member)] : null,
-    r.crew && list.length ? sub('Totals include direct bonuses and net gold. Multipliers show how often they applied. Scouting, extra chances and other indirect effects have no point value here.') : null);
+    r.crew && list.length ? sub('Totals include direct bonuses and net gold. The count beside each × bonus shows how often it applied. Scouting, extra chances and other indirect effects have no point value here.') : null);
 }
 
 function trail(r) {

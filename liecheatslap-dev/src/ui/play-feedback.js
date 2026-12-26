@@ -35,7 +35,7 @@ export function verdict(table,e) {
       { 'aria-label':match?'Matches claim':safe?'Protected':'Off claim' }, icon(match?'check':safe?'info':'close'));
     c.el.append(seal);
   }
-  // The chips and mult will take this space at the next score event.
+  // Base and Boost will take this space at the next score event.
   const ms=set.speed>=4?380:760;
   stamp(table,heading,detail,safe?'perfect':e.lie?'falsehood':'honest',L.px,L.field.y+30,ms);
 }

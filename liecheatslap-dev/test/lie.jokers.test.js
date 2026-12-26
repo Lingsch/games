@@ -119,7 +119,7 @@ test('streaks', () => {
   gives('first_impression', {}, { mult: 20 }); gives('first_impression', { how: 'bait' }, { mult: 20 }); gives('first_impression', { before: t => { t.s.stats.plays = 1; } }, {}); gives('first_impression', { how: 'catch' }, {});
 });
 it('clean_record', () => {
-  const r = lieRun(); r.cheat({ joker: 'clean_record' }); won(r); assert.equal(r.s.jokers[0].state.n, 0.2); r.leave(); won(r); assert.equal(r.s.jokers[0].state.n, 0.4); assert.match(r.text('joker', 'clean_record', 0), /\(now \{x1\.4 mult\}\)$/);
+  const r = lieRun(); r.cheat({ joker: 'clean_record' }); won(r); assert.equal(r.s.jokers[0].state.n, 0.2); r.leave(); won(r); assert.equal(r.s.jokers[0].state.n, 0.4); assert.match(r.text('joker', 'clean_record', 0), /\(now \{x1\.4 Boost\}\)$/);
   gives('clean_record', { state: { clean_record: { n: 0.5 } } }, { xmult: 1.5 }); gives('clean_record', {}, {});
   r.leave(); r.sit(); r.table.s.stats.caught = 1; r.table.give({ score: 1e12 }); r.settle(); assert.equal(r.s.jokers[0].state.n, 0.4, 'a round with a slip adds nothing, and takes nothing');
 });

@@ -24,7 +24,7 @@ for (let i=1;i<=11;i++) {
 await tap('.jk');
 await p.locator('.detail .closex').waitFor();
 const detail = await p.locator('.detail .sheet').innerText();
-check(/rare joker/i.test(detail) && detail.includes('+33 mult'), 'Ember Bowl detail');
+check(/rare pharaoh/i.test(detail) && detail.includes('+33 Boost'), 'Ember Bowl detail');
 await shot('ember');
 await tap('.detail .closex'); await wait(320);
 await tap('.zone');
@@ -45,7 +45,7 @@ await tap('.readyb'); await wait(320);
 await shot('restored');
 await p.locator('.jk').nth(1).tap(); await p.locator('.detail .closex').waitFor();
 const twin=await p.locator('.detail .sheet').innerText();
-check(/rare joker/i.test(twin) && twin.includes('+60 chips'), 'Burnt Offering detail');
+check(/rare pharaoh/i.test(twin) && twin.includes('+60 Base'), 'Burnt Offering detail');
 await tap('.detail .closex'); await wait(320);
 for(let i=13; i<=25; i++){
   await tap('.zone');await p.waitForFunction(n=>!game.screen.busy && game.run.table.s.burned===n,i);

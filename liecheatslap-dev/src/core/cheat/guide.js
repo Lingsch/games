@@ -25,12 +25,12 @@ export const CHEAT_BASICS=[
     'The {shoe} holds the cards left to draw. Start at zero. Add 1 for each visible 2 through 6. Subtract 1 for a 10, Jack, Queen, King or ace. Sevens through nines and rankless Lead cards add nothing.',
     'Your first sleeve card counts once. Swapping adds nothing. A face-down dealer card counts only after it turns over. Cowboy bonuses use the count when you stand, before the dealer reveals.',
     'On a regular deck a positive count suggests more high cards remain. Think twice before hitting a hard 15. Special decks can start with many more low or high cards.',
-    '{Ledger Len} shows how many of each rank are unseen, including the hidden dealer card. It adds 2 mult on a win if the count was +3 or higher when you stood.',
+    '{Ledger Len} shows how many of each rank are unseen, including the hidden dealer card. He adds {2 Boost} on a win if the count was +3 or higher when you stood.',
     'If fewer than 12 cards remain between deals, the discards go back into the shoe. The count resets. Your sleeve stays out of that shuffle.',
   ],[{cards:['2♥','6♣','K♠','9♦'],text:'Add one twice, subtract one for the King and ignore the nine. The count is +1.'}]),
-  topic('cheat-score','Scoring and Wanted Posters','pot chips mult scoring moves levels poster service broker',[
-    'A win always scores Payday with either Straight Arrow or Crooked Hand. Add the chips and mult of each matching move, then count the cards in your hand. Aces give 11 chips even when they count as 1 toward 21.',
-    'Apply card bonuses and Cowboys, then multiply total chips by total mult. A loss or tie pays zero points.',
+  topic('cheat-score','Scoring and Wanted Posters','pot base boost scoring moves levels poster service broker',[
+    'A win always scores Payday with either Straight Arrow or Crooked Hand. Add up the {Base} and {Boost} from all matching moves. Then add each card’s value to Base. An ace adds {11 Base} even when it counts as 1 toward 21.',
+    'Apply your card bonuses and Cowboy effects, then multiply Base by Boost. A loss or tie pays zero points.',
     'A move gains one level for every 6 XP. A {Wanted Poster} raises its matching move immediately. At The Brass Spur, buy a poster from {Today’s stock} or order {Raise a move} from the Broker.',
   ]),
 ];

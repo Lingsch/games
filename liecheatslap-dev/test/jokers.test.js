@@ -371,7 +371,7 @@ it('market_scales', () => {
   const r = shopping();
   const sell = () => { r.cheat({ joker: 'mud_brick' }); assert.ok(r.sell('joker', r.s.jokers.length - 1).ok); };
   for (let i = 0; i < 3; i++) sell();
-  r.cheat({ joker: 'market_scales' }); assert.match(r.text('joker', 'market_scales', 0), /x1.6 mult/);
+  r.cheat({ joker: 'market_scales' }); assert.match(r.text('joker', 'market_scales', 0), /x1.6 Boost/);
   for (let i = 0; i < 6; i++) sell();
   r.leave(); assert.equal(score({ t: lay(r.sit(), '7S 7H') }).joker.xmult, 2.4);
 });

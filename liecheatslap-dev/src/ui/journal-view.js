@@ -1,13 +1,14 @@
 // Pure presentation helpers shared by the market and the journal. Additive
 // effects are totals, while a multiplier is reported once per activation.
 import { exact } from './recap-data.js';
+const labels = {chips:'Base',mult:'Boost',gold:'gold'};
 const sign = n => (n > 0 ? '+' : '−') + exact(Math.abs(n));
 export function credits(c) {
   if (!c) return [];
   const out = [];
-  for (const key of ['chips','mult','gold']) if (c[key]) out.push([key,sign(c[key])+' '+key]);
+  for (const key of ['chips','mult','gold']) if (c[key]) out.push([key,sign(c[key])+' '+labels[key]]);
   for (const key of ['xmult','xchips']) for (const [value,n] of c[key] || []) {
-    out.push([key.slice(1),'×'+exact(value)+' '+key.slice(1)+(n>1?' ('+exact(n)+' times)':'')]);
+    out.push([key.slice(1),'×'+exact(value)+' '+labels[key.slice(1)]+(n>1?' ('+exact(n)+' times)':'')]);
   }
   if (c.replays) out.push(['again',exact(c.replays)+' card replay'+(c.replays===1?'':'s')]);
   return out;
@@ -24,7 +25,7 @@ export function finishReason(r, mode) {
 }
 export function recordsFor(mode, records = {}, lifetime = false) {
   const r = records;
-  const rows = [['Best single play',r.play],['Highest mult',r.mult]];
+  const rows = [['Best single play',r.play],['Highest Boost',r.mult]];
   if (mode === 'slap') rows.push(['Fastest slap',r.slapMs,' ms'],['Pile win streak',r.streak]);
   if (mode === 'lie') rows.push(['Largest bluff',r.bluff,r.bluff === 1?' card':' cards'],['Bluff streak',r.streak]);
   if (mode === 'cheat') rows.push(['Deal win streak',r.streak]);

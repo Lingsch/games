@@ -51,8 +51,8 @@ export const CHEAT_TRIALS = [
   T('dust','Six Feet Deep','Six Shooter on Sheriff with 6 deals. {Saddle Sal} pays for long hands.',{deck:'colt',heart:6,rules:{deals:6},jokers:['saddle']}),
   T('big','High Noon','High Stakes on Marshal. A swap costs 3 heat. Look for a natural.',{deck:'high',heart:7,rules:{cost:3},jokers:['pocket']}),
   T('last','The Last Outlaw','Outlaw. Six deals per regular table and just 1 gold. Bring {Ledger Len} and {Silk Delia}.',{heart:8,gold:1,jokers:['ledger','sleeves'],rules:{deals:6}}),
-  T('fork', 'Fork in the Road', 'Seven deals per regular table. Follow the count with {Raven Rose}. Stay honest below zero or swap above zero for ×3 mult on a win.', {deck:'crossroads',heart:5,jokers:['raven'],rules:{deals:7}}),
-  T('lowball', 'Lowball', 'Seven deals per regular table. Stand low with {Maverick Miles} for ×4 mult on wins at 18 or less. Inspection at 4 heat.', {deck:'faro',heart:4,jokers:['maverick'],rules:{deals:7,maxHeat:4}}),
-  T('landslide', 'Landslide', 'Seven deals per regular table and a tiny shoe. Make the dealer bust for double chips from {Grizzly Boone}, or quadruple at 25 and up.', {deck:'redrock',heart:3,jokers:['grizzly'],rules:{deals:7}}),
+  T('fork', 'Fork in the Road', 'Seven deals per regular table. Follow the count with {Raven Rose}. Stay honest below zero or swap above zero for ×3 Boost on a win.', {deck:'crossroads',heart:5,jokers:['raven'],rules:{deals:7}}),
+  T('lowball', 'Lowball', 'Seven deals per regular table. Stand low with {Maverick Miles} for ×4 Boost on wins at 18 or less. Inspection at 4 heat.', {deck:'faro',heart:4,jokers:['maverick'],rules:{deals:7,maxHeat:4}}),
+  T('landslide', 'Landslide', 'Seven deals per regular table and a tiny shoe. When the dealer busts, {Grizzly Boone} doubles your Base. At 25 or higher, he quadruples it.', {deck:'redrock',heart:3,jokers:['grizzly'],rules:{deals:7}}),
 ];
 export const TRIALS = { cheat:CHEAT_TRIALS, slap: SLAP_TRIALS, lie: LIE_TRIALS };

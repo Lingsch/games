@@ -50,8 +50,8 @@ for (const [game,G] of Object.entries(GAMES)) {
     assert.equal(r.s.items[0].id,god.id);
   });
 
-  test(game + ' inspection uses scoring chips and clean punctuation for layered cards', () => {
-    if (G.decks.wild) assert.match(cardText(G,{rank:0}),/\+20 chips/);
+  test(game + ' inspection uses scoring Base and clean punctuation for layered cards', () => {
+    if (G.decks.wild) assert.match(cardText(G,{rank:0}),/\+20 Base/);
     for (const up of Object.keys(G.materials)) for (const seal of Object.keys(G.cartouches)) {
       const mark=Object.keys(markSet(game))[0];
       const text=cardText(G,{rank:7,suit:'H',up,seal,mark});

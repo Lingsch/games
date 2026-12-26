@@ -11,7 +11,7 @@ test('Slap shows the full burn payout from Khepri the Firekeeper and the timing 
   const [play] = recentScores(r);
   assert.equal(play.total, e.total);
   assert.deepEqual(play.rows.map(x=>x.running),e.steps.map(s=>s.run));
-  assert.equal(play.rows.find(x=>x.name === 'Khepri the Firekeeper').effect, '+33 mult');
+  assert.equal(play.rows.find(x=>x.name === 'Khepri the Firekeeper').effect, '+33 Boost');
   assert.ok(play.rows.some(x=>x.by === 'grade' && x.effect.includes('×')));
   assert.deepEqual(e,original);
 });
@@ -73,8 +73,8 @@ test('Recap preserves fractional, negative, zero, mark, gold and replay effects'
   ]},r.s);
   assert.equal(entry.rows[0].name,'Ankh');
   assert.ok(entry.rows[1].name.endsWith('again'));
-  assert.equal(entry.rows[1].effect,'+0 chips');
-  assert.equal(entry.rows[2].effect,'−2 mult · ×1.125 mult · +1 gold');
+  assert.equal(entry.rows[1].effect,'+0 Base');
+  assert.equal(entry.rows[2].effect,'−2 Boost · ×1.125 Boost · +1 gold');
   assert.equal(tableMargin({score:1200001,bet:1200000}).label,'1 over the bet');
   assert.equal(tableMargin({score:400,bet:400}).label,'Bet met exactly');
   assert.equal(tableMargin({score:0,bet:100}).ratio,0);

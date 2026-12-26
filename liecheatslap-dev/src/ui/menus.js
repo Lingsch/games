@@ -420,7 +420,7 @@ export function comboRow(G, id, st, known, state) {
     EX[id] && G.id==='slap' ? exampleCards(EX[id],30,G.id) : null,
     h('div.cval',h('small','Level '+level),
       mult ? [h('span.vc',num(chips)),h('i','×'),h('span.vm',mul(mult))] :
-        h('span.vc',{style:{gridColumn:'1/4'}},'+'+num(chips)+' chips'),
+        h('span.vc',{style:{gridColumn:'1/4'}},'+'+num(chips)+' Base'),
       known && earned(state) ? h('small',(st?.xp || 0)+' / '+xp+' XP') : null));
 }
 export function showCombos(run) {

@@ -21,7 +21,7 @@ try {
       await page.locator('.market footer button').nth(1).tap();
       const row=page.locator('button.combo').filter({has:page.locator('.cname b',{hasText:name})}).first();
       const [chips,mult]=curve===340?old:base;
-      assert.equal(await row.locator('.vc').innerText(),mult?String(chips):'+'+chips+' chips');
+      assert.equal(await row.locator('.vc').innerText(),mult?String(chips):'+'+chips+' Base');
       assert.equal(await row.locator('.vm').count(),mult?1:0);
       if (mult)assert.equal(await row.locator('.vm').innerText(),String(mult));
       assert.equal((await row.innerText()).includes('XP'),curve===360);
@@ -29,9 +29,9 @@ try {
       if(process.env.CAPTURES && curve===360)await page.screenshot({path:process.env.CAPTURES+'/'+game+'-xp.png'});
       await row.tap();
       await page.waitForSelector('.gtopic .gscore');
-      assert.equal(await page.locator('.gscore .vc').innerText(),chips+' chips');
+      assert.equal(await page.locator('.gscore .vc').innerText(),chips+' Base');
       assert.equal(await page.locator('.gscore .vm').count(),mult?1:0);
-      if(mult)assert.equal(await page.locator('.gscore .vm').innerText(),mult+' mult');
+      if(mult)assert.equal(await page.locator('.gscore .vm').innerText(),mult+' Boost');
       console.log(game,curve,'moves and guide agree');
       await page.close();
     }

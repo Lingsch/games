@@ -17,7 +17,7 @@ const bends = flag => mods({ bend: v => ({ ...v, [flag]: true }) });
 const n = me => me.st.n || 0;
 const x1 = v => Math.round((1 + v) * 1000) / 1000;
 const plus = (v, what) => `{+${Math.round(v * 100) / 100} ${what}}`;
-const times = v => `{x${Math.round(v * 100) / 100} mult}`;
+const times = v => `{x${Math.round(v * 100) / 100} Boost}`;
 const grows = (moment, by, use, words) => ({ init: () => ({ n: 0 }), on: { [moment]: (x, me) => { me.grow('n', by); me.say(words(n(me))); }, pile: ({ s }, me) => { use(s, n(me)); } }, now: me => words(n(me)) });
 const you = t => t.you.hand.length;
 
@@ -63,7 +63,7 @@ export const JOKER_LOGIC = {
   // --- suspicion
   straight_face: mods({ susRise: v => v * 0.5 }),
   kind_eyes: { on: { start: ({ t }) => t.calm() } },
-  nervous_laugh: { ...pile((s, t) => s.mult(3 * t.mood())), now: (me, x) => (x.t && !x.t.has('blackout') ? plus(3 * x.t.mood(), 'mult') : null) },
+  nervous_laugh: { ...pile((s, t) => s.mult(3 * t.mood())), now: (me, x) => (x.t && !x.t.has('blackout') ? plus(3 * x.t.mood(), 'Boost') : null) },
   loud_mouth: { ...pile(s => s.mult(6)), mods: { callChance: v => v * 1.35 } },
   quiet_room: mods({ callChance: v => v * 0.75 }),
   burnt_incense: { on: { baited: ({ t }) => t.calm() } },
@@ -93,12 +93,12 @@ export const JOKER_LOGIC = {
   night_porter: { on: { settle: ({ pay }) => pay(4) } },
   borrowed_rings: mods({ debt: v => v + 20 }),
   honest_merchant: pile((s, t) => { if (s.truth && t.s.stats.truthsPassed + t.s.stats.baits <= 3) s.gold(1); }),
-  gold_tooth: { ...pile((s, t) => s.mult(Math.max(0, Math.floor(t.s.gold / 3)))), now: (me, x) => plus(Math.max(0, Math.floor(x.gold / 3)), 'mult') },
+  gold_tooth: { ...pile((s, t) => s.mult(Math.max(0, Math.floor(t.s.gold / 3)))), now: (me, x) => plus(Math.max(0, Math.floor(x.gold / 3)), 'Boost') },
   buried_savings: mods({ interestRate: v => v + 1 }),
 
   // --- streaks and balance
-  forked_tongue: { ...pile((s, t) => s.mult(4 * t.s.streak.lies)), now: (me, x) => (x.t ? plus(4 * x.t.s.streak.lies, 'mult') : null) },
-  temple_oath: { ...pile((s, t) => s.chips(20 * t.s.streak.truths)), now: (me, x) => (x.t ? plus(20 * x.t.s.streak.truths, 'chips') : null) },
+  forked_tongue: { ...pile((s, t) => s.mult(4 * t.s.streak.lies)), now: (me, x) => (x.t ? plus(4 * x.t.s.streak.lies, 'Boost') : null) },
+  temple_oath: { ...pile((s, t) => s.chips(20 * t.s.streak.truths)), now: (me, x) => (x.t ? plus(20 * x.t.s.streak.truths, 'Base') : null) },
   two_faced: pile(s => { if (s.own && s.play.switched) s.xmult(1.75); }),
   balanced_heart: pile((s, t) => {
     const { truths, lies } = t.s.told;
@@ -122,10 +122,10 @@ export const JOKER_LOGIC = {
   tall_stack: pile(s => { if (s.size >= 10) s.xmult(2); }),
   hungry_goat: {
     on: {
-      lap: ({ t }, me) => { if (t.s.pile.length) { t.vanish(null, [t.s.pile[0].card], 'pile', 'goat'); t.s.eaten++; me.say(plus(4 * t.s.eaten, 'mult')); } },
+      lap: ({ t }, me) => { if (t.s.pile.length) { t.vanish(null, [t.s.pile[0].card], 'pile', 'goat'); t.s.eaten++; me.say(plus(4 * t.s.eaten, 'Boost')); } },
       pile: ({ s, t }) => { s.mult(4 * t.s.eaten); },
     },
-    now: (me, x) => (x.t ? plus(4 * x.t.s.eaten, 'mult') : null),
+    now: (me, x) => (x.t ? plus(4 * x.t.s.eaten, 'Boost') : null),
   },
 
   // --- your hand
@@ -142,8 +142,8 @@ export const JOKER_LOGIC = {
   heavy_bag: { on: { pile: ({ s }) => { if (s.how === 'catch' || s.how === 'bait') s.chips(40); }, took: ({ t, seat }) => { if (seat) t.draw(seat, 2); } } },
   doorstop: { on: { dying: ({ t, p }, me) => { if (t.s.once[me.key] || !t.s.well.length) return false; t.s.once[me.key] = true; me.say('Not yet'); t.draw(p.seat, 4); return true; } } },
   sore_loser: { on: { took: ({ t, seat, p }) => { if (seat) p.noCall = t.s.plays + t.people.length; } } },
-  crowd_pleaser: { ...pile((s, t) => s.mult(3 * t.inPlay.length)), now: (me, x) => (x.t ? plus(3 * x.t.inPlay.length, 'mult') : null) },
-  street_argument: grows('argue', 6, (s, v) => s.chips(v), v => plus(v, 'chips')),
+  crowd_pleaser: { ...pile((s, t) => s.mult(3 * t.inPlay.length)), now: (me, x) => (x.t ? plus(3 * x.t.inPlay.length, 'Boost') : null) },
+  street_argument: grows('argue', 6, (s, v) => s.chips(v), v => plus(v, 'Base')),
   false_friend: { on: { shares: () => true } },
 
   // --- what you play
@@ -161,16 +161,16 @@ export const JOKER_LOGIC = {
   repeated_oath: again((c, { s }) => s.falses.includes(c)),
 
   // --- things that grow or fade
-  salted_wound: grows('caught', 4, (s, v) => s.chips(v), v => plus(v, 'chips')),
-  practiced_liar: { init: () => ({ n: 0 }), on: { passing: ({ play }, me) => { if (play.lie) me.grow('n', 1); }, pile: ({ s }, me) => { s.mult(n(me)); } }, now: me => plus(n(me), 'mult') },
-  fishing_cat: grows('bait', 8, (s, v) => s.chips(v), v => plus(v, 'chips')),
+  salted_wound: grows('caught', 4, (s, v) => s.chips(v), v => plus(v, 'Base')),
+  practiced_liar: { init: () => ({ n: 0 }), on: { passing: ({ play }, me) => { if (play.lie) me.grow('n', 1); }, pile: ({ s }, me) => { s.mult(n(me)); } }, now: me => plus(n(me), 'Boost') },
+  fishing_cat: grows('bait', 8, (s, v) => s.chips(v), v => plus(v, 'Base')),
   old_magistrate: grows('catch', 0.05, (s, v) => s.xmult(x1(v)), v => times(1 + v)),
   temple_dues: grows('god', 0.1, (s, v) => s.xmult(x1(v)), v => times(1 + v)),
-  candle_end: { init: () => ({ n: 80 }), on: { pile: ({ s }, me) => { s.chips(n(me)); }, passed: (x, me) => { me.grow('n', -4); if (n(me) <= 0) me.die(); } }, now: me => plus(n(me), 'chips') },
-  fresh_bread: { init: () => ({ n: 12 }), on: { start: (x, me) => { me.grow('n', 12 - n(me)); }, lap: (x, me) => { me.grow('n', -Math.min(2, n(me))); }, pile: ({ s }, me) => { s.mult(n(me)); } }, now: me => plus(n(me), 'mult') },
+  candle_end: { init: () => ({ n: 80 }), on: { pile: ({ s }, me) => { s.chips(n(me)); }, passed: (x, me) => { me.grow('n', -4); if (n(me) <= 0) me.die(); } }, now: me => plus(n(me), 'Base') },
+  fresh_bread: { init: () => ({ n: 12 }), on: { start: (x, me) => { me.grow('n', 12 - n(me)); }, lap: (x, me) => { me.grow('n', -Math.min(2, n(me))); }, pile: ({ s }, me) => { s.mult(n(me)); } }, now: me => plus(n(me), 'Boost') },
 
   // --- chance
-  cheap_perfume: pile((s, t) => { const v = t.rng.int(13); if (v) s.mult(v); else s.note('+0 mult'); }),
+  cheap_perfume: pile((s, t) => { const v = t.rng.int(13); if (v) s.mult(v); else s.note('+0 Boost'); }),
   throwing_sticks: pile((s, t) => { if (t.odds(1, 3)) s.mult(18); }),
 
   // --- bending the truth

@@ -2,12 +2,12 @@
 // A `text` that is an object has one line for each game. `targets` is how many of your cards it needs.
 
 export const MATERIALS = [
-  { id: 'lapis', name: 'Lapis', text: '{+30 chips} when it scores' },
-  { id: 'carnelian', name: 'Carnelian', text: '{+4 mult} when it scores' },
-  { id: 'alabaster', name: 'Alabaster', text: '{x1.5 mult} when it scores. {1 in 6} chance to shatter' },
-  { id: 'basalt', name: 'Basalt', text: { slap: '{+60 chips} when it scores. No rank and no suit', lie: '{+60 chips} when it scores. No rank, so it is never the truth' } },
+  { id: 'lapis', name: 'Lapis', text: '{+30 Base} when it scores' },
+  { id: 'carnelian', name: 'Carnelian', text: '{+4 Boost} when it scores' },
+  { id: 'alabaster', name: 'Alabaster', text: '{x1.5 Boost} when it scores. {1 in 6} chance to shatter' },
+  { id: 'basalt', name: 'Basalt', text: { slap: '{+60 Base} when it scores. No rank and no suit', lie: '{+60 Base} when it scores. No rank, so it is never the truth' } },
   { id: 'gold', name: 'Gold Leaf', text: '{1 in 3} chance to earn {1 gold} when it scores' },
-  { id: 'iron', name: 'Sky Iron', text: { slap: '{x1.1 mult} while it is in your stack', lie: '{x1.2 mult} while it is in your hand' } },
+  { id: 'iron', name: 'Sky Iron', text: { slap: '{x1.1 Boost} while it is in your stack', lie: '{x1.2 Boost} while it is in your hand' } },
   { id: 'malachite', name: 'Malachite', text: { slap: 'Counts as {every suit}', lie: 'Also the truth for the rank {above and below}' } },
   { id: 'natron', name: 'Natron', text: { slap: 'When a rival takes it, it {comes straight back} to your stack', lie: 'If you would pick it up with the pile, it {leaves the round} instead' } },
 ];
@@ -20,9 +20,9 @@ export const CARTOUCHES = [
 ];
 
 export const FINISHES = [
-  { id: 'gilded', name: 'Gilded', text: '{+50 chips}' },
-  { id: 'painted', name: 'Painted', text: '{+10 mult}' },
-  { id: 'jeweled', name: 'Jeweled', text: '{x1.5 mult}' },
+  { id: 'gilded', name: 'Gilded', text: '{+50 Base}' },
+  { id: 'painted', name: 'Painted', text: '{+10 Boost}' },
+  { id: 'jeweled', name: 'Jeweled', text: '{x1.5 Boost}' },
   { id: 'ka', name: 'Ka', text: 'A spirit double. Takes up {no joker space}' },
 ];
 

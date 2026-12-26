@@ -3,19 +3,19 @@ import { h, rich } from './core.js';
 import { picture, goodPicture } from './cards.js';
 
 const examples = {
-  lapis: 'A seven normally adds 7 chips. This seven adds 37 before any other bonuses.',
-  carnelian: 'If you have 3 mult when this card scores, you now have 7 mult.',
-  alabaster: 'A score of 10 mult becomes 15 mult. The card can break after scoring, removing it from the deck.',
+  lapis: 'A seven normally adds 7 Base. This seven adds 37 Base before any other bonuses.',
+  carnelian: 'If your Boost is 3, this card raises it to 7.',
+  alabaster: 'A Boost of 10 becomes 15. The card can break after scoring, removing it from the deck.',
   basalt: {
-    cheat:'A hand of ten, seven and Lead is still 17. Win and Lead adds its chips.',
+    cheat:'A hand of ten, seven and Lead is still 17. Win the deal and Lead adds 60 Base.',
     slap: 'This block between two sevens can be the middle of a Sandwich. It cannot make a Double with another block.',
     lie: 'You can slip a Fieldstone in with a real seven and claim two sevens. That is a Half-Truth. A rival who calls it will catch you.',
   },
   gold: 'Each time the card scores you get a fresh chance. Three scores can pay anywhere from 0 to 3 gold.',
   iron: {
-    cheat:'With Rail Iron up your sleeve, 10 mult becomes 12.',
-    slap: 'Leave this card in your stack. If you score 10 mult while it is there, you get 11 mult. Playing it into the pile loses that bonus until you win it back.',
-    lie: 'Hold this card and 10 mult becomes 12 mult. Playing it gives up the bonus until you get it back.',
+    cheat:'With Rail Iron up your sleeve, a Boost of 10 becomes 12.',
+    slap: 'Leave this card in your stack. While it’s there, a Boost of 10 becomes 11. Playing it into the pile loses that bonus until you win it back.',
+    lie: 'Hold this card and a Boost of 10 becomes 12. Playing it gives up the bonus until you get it back.',
   },
   malachite: {
     cheat:'An Opal heart and a spade can score Same Suit. The heart keeps its number.',

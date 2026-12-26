@@ -1,14 +1,20 @@
 # Lie, Cheat and Slap handoff
 
-26 December 2026, version 3.6.0.
+26 December 2026, version 3.6.1.
+
+## 3.6.1 Base and Boost
+
+The score for a play is Base × Boost in Slap, Lie and Crooked 21. A bonus of +2 Boost adds two to Boost. A bonus of ×2 Boost doubles the current value. The guide also recognizes the previous search terms. Character cards, upgrades, level previews, animated scoring, receipts and journal entries use the new names.
+
+This is a wording update. Keep the save keys, effect hooks, statistics and scoring curve at their existing values. Compare identical seeds across versions with the opening and deck checks below.
 
 ## 3.6.0 Opening scores and practice
 
 Fresh regular runs use scoring curve 360. A continued or restarted run uses the rules it began with. Classic, trial and custom rules are unchanged.
 
-- Slap halves the starting multiplier of each combo, rounded up. Simultaneous combos add both chips and mult. Two fives score 70 before timing or upgrades. Timing windows and grade rewards are unchanged.
+- Slap halves the starting multiplier of each combo, rounded up. Simultaneous combos add both Base and Boost. Two fives score 70 before timing or upgrades. Timing windows and grade rewards are unchanged.
 - Lie starts with smaller move values. Extra reads add their values to the main play. The preview, score receipt and practice example use the same math. Heat, nerve, quick calls and the reward for going out are unchanged.
-- In Crooked 21 a win with an unsuited ten and queen against 17 can be worth just 35. Straight Arrow and Crooked Hand start as chip bonuses. A level adds mult. Naturals, rescues and special wins still pay more.
+- In Crooked 21 a win with an unsuited ten and queen against 17 can be worth just 35. Straight Arrow and Crooked Hand start as Base bonuses. A level adds Boost. Naturals, rescues and special wins still pay more.
 - At Gate 1 each move or combo earns up to 1 practice XP per table. The limit rises by one each gate. Repeated uses still pay in full and count toward stats. Purchased levels and bonus XP bypass this limit. Open Moves or Combos to see progress.
 - Card ranks, materials, character effects, purchased level increments and finishing bonuses keep their values. Targets are set by the mode, gate, deck, difficulty and encounter. They do not respond to the player's purchases or performance.
 
