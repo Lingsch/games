@@ -415,7 +415,7 @@ export function pointDisplay() {
     return;
   }
   const ob = pick();
-  marker.style.background = ob ? (G.player.sneak ? '#ef6956' : '#ffce63') : 'transparent';
+  marker.style.background = ob ? (G.player.sneak && !S.world.allMine ? '#ef6956' : '#ffce63') : 'transparent';
   G.focus = ob ? { ob, precise:true, tooFar:!ob.movable && !fixtureReach(ob) } : null;
 }
 function seller(o) {
@@ -423,8 +423,8 @@ function seller(o) {
     !e.asleep && !e.hostilePC && npcAlive(o.owner));
 }
 export function displayInfo(o) {
-  const d = ITEMS[o.item], owner = NPCS[o.owner], red = !!G.player.sneak;
-  const verb = !inRange(o) ? 'Move closer' : red ? 'Steal' : !seller(o) ? 'Seller unavailable' :
+  const d = ITEMS[o.item], owner = NPCS[o.owner], red = !!G.player.sneak && !S.world.allMine;
+  const verb = !inRange(o) ? 'Move closer' : S.world.allMine ? 'Take' : red ? 'Steal' : !seller(o) ? 'Seller unavailable' :
     'Buy · ' + R.buyPrice(d, owner) + ' coin';
   const hours = o.market && o.owner === 'dunstan' && npcAlive(o.owner) &&
     ({ f_apple:'8 to noon', f_fish:'noon to 3 pm', g_spice:'3 to 6 pm' })[o.item];
@@ -432,6 +432,7 @@ export function displayInfo(o) {
   return { name:d.name, verb, red, sub, val:d.val };
 }
 export function stockOnDisplay(e) {
+  if (S.world.allMine) return [];
   if (stall(G.cell) && S.opts.art!==false)
     return [...stall(G.cell).stock.values()].filter(o=>o.mesh.visible && seller(o)===e);
   if (!G.cell?.display || !G.cell.roomAsset?.visible || S.opts.art === false) return [];
@@ -443,7 +444,10 @@ export function transferDisplay(o, merchant, stolen = false) {
     c?.display?.get(o.mesh)===o && c.roomAsset?.visible;
   if (!active || !o.mesh.visible || S.opts.art===false || S.world.taken[o.id]) return false;
   const d = ITEMS[o.item];
-  if (!stolen) {
+  // The deed covers display stock as well as loose items, even with no clerk nearby.
+  const free = !!S.world.allMine;
+  if (free) stolen = false;
+  if (!free && !stolen) {
     if (!merchant || merchant !== seller(o)) return false;
     const price = R.buyPrice(d, merchant.npc);
     if (S.gold < price) { X.toast('Not enough coin.', 'warn'); return false; }
@@ -454,8 +458,8 @@ export function transferDisplay(o, merchant, stolen = false) {
   o.mesh.visible = false;
   G.focus = null;
   R.addItem(o.item, 1, stolen);
-  if (!stolen) R.gain('merc', .3 + R.buyPrice(d, merchant.npc) / 60);
-  X.sfx?.(stolen ? 'pick' : 'coin');
+  if (!stolen && !free) R.gain('merc', .3 + R.buyPrice(d, merchant.npc) / 60);
+  X.sfx?.(stolen || free ? 'pick' : 'coin');
   X.toast?.(d.name, 'loot');
   emit('take', o.item);
   return true;
@@ -475,7 +479,7 @@ export function useDisplay(commit) {
       endMove();
       if (chair) X.toast('Furniture stays in the cottage.');
       else if (!stock) X.toast('Item returned. Take it first to carry it outside.');
-      else X.toast('Apple returned. Buy it or take it while sneaking before leaving.', 'warn');
+      else X.toast(S.world.allMine ? 'Item returned. Take it before leaving.' : 'Item returned. Buy it or take it while sneaking before leaving.', 'warn');
     }
     return true;
   }
@@ -489,8 +493,8 @@ export function useDisplay(commit) {
   return takeDisplay(o, commit);
 }
 function takeDisplay(o, commit) {
-  const stolen = !!G.player.sneak, merchant = seller(o);
-  if (!stolen && !merchant) {
+  const stolen = !!G.player.sneak && !S.world.allMine, merchant = seller(o);
+  if (!S.world.allMine && !stolen && !merchant) {
     X.toast?.(displayInfo(o).sub + ' · Seller unavailable.');
     return true;
   }

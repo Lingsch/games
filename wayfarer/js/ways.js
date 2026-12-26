@@ -1,6 +1,6 @@
 // Wayfarer: other ways of being the one who can sign (Build 18.0). Rod's design, 15 December (section 9): "There are many routes to victory. Conquest,
 // diplomacy, economic influence, magic and defeating every calamity leader without governing their former territories are supported directions."
-//   The last story begins when one hand holds more than two parts of the world in three (realms.js). It can begin in four other ways, too: when there
+//   The last story begins when one hand holds at least seven parts of the world in ten (realms.js). It can begin in four other ways, too: when there
 // has been no war anywhere for four weeks, and you had a part in that; when none of the four is left, and you never took what was theirs; when you
 // have a hall in every other town; and when you can read what the makers wrote underneath. W.last.how says which: peace, heads, coin or lore.
 import { G, S, X, on, dayOf } from './core.js';

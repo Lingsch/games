@@ -73,7 +73,7 @@ export const NEWS = {
   free: ['{R} has got {T} back from {O}. There are people walking home to it. Think of that.', '{T} is free of {O}. {R} went in at night. They say that the first thing they did was to open all the doors.'],
   bow: ['{R} has bent the knee to {O}. It kept its own name, and that is about all that it kept.', '{R} answers to {O} now. They had nothing left to fight with.'],
   end: ['There is no {R0} any more. I do not know what became of {A}.', '{R} is finished. I had a coin of theirs, and I find that I do not want to spend it.'],
-  most: ['{R} has more than two parts of the world in three. I had to have it explained to me with beans.'] };
+  most: ['{R} has at least seven parts of the world in ten. I had to have it explained to me with beans.'] };
 export const NONEWS = ['Nothing that I would call news. The road is dry, and the harvest is about what it was.', 'It has been quiet. I am not complaining.', 'Nobody has come through here for days. I expect that it is the state of the road.'];
 // ---------- what is posted at the gate. [name, what the paper says, what is said about it] ----------
 export const LAWS = {

@@ -3,6 +3,15 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.10",
+    "Who signs the paper?",
+    [
+      "The clerk and the First Hand now give the same figure as the world map. When one power controls seven parts in ten, the last story begins.",
+      "If you sign for the world yourself, goods on display are yours too. You can take them even when the shopkeeper has gone home. Let another ruler sign and the shop still charges its usual price.",
+      "The seat in the machine tells you when there’s nothing left to mend."
+    ]
+  ],
+  [
     "Build 18.9",
     "The roads out of the Vale",
     [
