@@ -1,6 +1,16 @@
 # Lie, Cheat and Slap handoff
 
-25 December 2026, version 3.0.0.
+25 December 2026, version 3.1.0.
+
+## 3.1.0 character books, reactions and responsive dragging
+
+Each mode has its own illustrated album under Collection. Find discovered characters by their former name, current name or effect. Tap a locked slot for its goal. The guide and the Legendary book offer entrance previews. Previewing a recruit does not change progress. New trial loans and actual Legendary recruits get separate titles.
+
+Every character has an individual line, a blink and an ability pose. Alternate frames warm between interactions under the same bounded image cache as the original faces. The portrait effects honor Less motion, and the short arrival noises use the effects volume. The table clock and all scoring, shop rolls, save IDs, deck definitions and unlock conditions are unchanged.
+
+Dragging a card or using Move left and Move right now moves the existing element. A move keeps the rest of the market and all portraits in place. Updated effects still drive deal limits, borrowing and refresh prices. Save after a short batch of moves, or flush immediately when leaving.
+
+For regression testing, run npm test, build the QA version and run tools/check-reorder.mjs and tools/check-cast.mjs with Playwright. The first checks live node identity, copy effects, touch and mouse movement, cancellation, both detail actions and saved order. The second covers old names, previews, Legendary rewards, trial loans, reactions and Less motion.
 
 ## 3.0.0 character portraits
 

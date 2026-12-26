@@ -6,7 +6,7 @@ import { openGuide } from './guide.js';
 import { MARKS } from '../core/marks.js';
 // What both games' tables have in common: header, rivals, your jokers and items, the count, pop-up words.
 import { h, tap, rich, num, mul, set, sfx, wait, now, clamp, rand, roll, pop, loop, Spr, pick, lerp, safe, onSize, onSetting, tallK } from './core.js';
-import { CardEl, picture, goodPicture, DPR } from './cards.js';
+import { livingPortrait, CardEl, picture, goodPicture, DPR } from './cards.js';
 import { Fx } from './fx.js';
 import { portrait, handArt, LOOKS } from '../art/looks.js';
 import { drawBoard, BOARD } from '../art/boards.js';
@@ -90,13 +90,14 @@ export class TableScreen {
   }
   placeJokers(redraw) {
     const L = this.L; if (!L || !this.jk) return; const n = this.jk.length, jw = L.jw, step = n ? Math.min(jw + 7, (L.jokers.w - jw) / Math.max(1, n - 1)) : 0, x0 = L.wide ? L.jokers.x + jw / 2 : this.W / 2 - step * (n - 1) / 2;
-    this.jk.forEach((o, i) => { o.i = i; const d = this.run.s.jokers[i] || o.j; if (o.w !== jw || redraw) { o.w = jw; o.el.style.width = jw + 'px'; o.el.style.height = jw * 1.4 + 'px'; o.el.style.marginLeft = -jw / 2 + 'px'; o.el.style.marginTop = -jw * .7 + 'px'; o.el.querySelector('.pic')?.remove(); o.el.querySelector('.fin')?.remove(); o.el.append(goodPicture(this.game, { kind: 'joker', id: o.j.id }, jw)); if (d.finish) o.el.append(h('i.fin.' + d.finish)); if (o.j.active) o.el.append(h('i.useit', icon('tap'))); } o.sp.to(x0 + i * step, L.jokers.y + jw * .7, ((i * 37) % 5 - 2) * .7, 1); if (!o.set) { o.sp.jump(); o.set = true; } });
+    this.jk.forEach((o, i) => { o.i = i; const d = this.run.s.jokers[i] || o.j; if (o.w !== jw || redraw) { o.w = jw; o.el.style.width = jw + 'px'; o.el.style.height = jw * 1.4 + 'px'; o.el.style.marginLeft = -jw / 2 + 'px'; o.el.style.marginTop = -jw * .7 + 'px'; o.el.querySelector('.pic')?.remove(); o.el.querySelector('.fin')?.remove(); o.el.querySelector('.useit')?.remove(); o.el.append(livingPortrait(this.game, o.j.id, jw)); if (d.finish) o.el.append(h('i.fin.' + d.finish)); if (o.j.active) o.el.append(h('i.useit', icon('tap'))); } o.sp.to(x0 + i * step, L.jokers.y + jw * .7, ((i * 37) % 5 - 2) * .7, 1); if (!o.set) { o.sp.jump(); o.set = true; } });
   }
   syncJokers(v) { v.jokers.forEach((j, i) => { const o = this.jk[i]; if (!o) return; o.j = j; o.el.classList.toggle('spent', !!j.active && !j.ready); o.el.classList.toggle('off', !!j.off); }); }
   jokerPop(i, text, cls = '') {
     const o = this.jk[i];
     if (!o) return;
     o.el.classList.add('activated');
+    o.el.querySelector('[data-actor]')?.respond();
     clearTimeout(o.highlight);
     o.highlight = setTimeout(() => o.el.classList.remove('activated'), 420);
     o.sp.kick(4.2, rand(-1, 1) * 160); if (text) this.label(text, o.sp.x, o.sp.y + (this.L.wide ? -o.w * .8 - i % 2 * 19 : o.w * .58 + i % 2 * 17), cls || 'jt'); }

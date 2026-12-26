@@ -1,0 +1,135 @@
+/* Printed albums and illuminated character cards */
+[data-game=lie] { --binding:#702b39;--leather:#973c49;--foil:#ffdfa0;--leaf:#fff1d1;--cloth:#355b48;--darkcloth:#153b30 }
+[data-game=cheat] { --binding:#47291f;--leather:#804122;--foil:#ffca73;--leaf:#f7e2ba;--cloth:#714429;--darkcloth:#351d18 }
+[data-game=slap] { --binding:#103958;--leather:#124f68;--foil:#f9d06e;--leaf:#f4e0b0;--cloth:#206875;--darkcloth:#0c293c }
+.die {display:block;width:44px;height:44px;flex:none;color:var(--foil)}
+.coll .body.bookcase {max-width:914px;margin:auto;padding:5px 10px calc(20px + var(--sb));mask-image:none;-webkit-mask-image:none}
+.album {--grain:#8b51230b;overflow:hidden;background:linear-gradient(90deg,#10060340,transparent 5%,#ffffff07 66%,#10060335),var(--binding);
+  border:2px solid #201610;border-radius:16px 10px 10px 16px;box-shadow:inset 0 0 0 1px var(--foil),0 5px 0 #170f0c,0 7px 12px #14090485;padding:5px 6px 8px 11px}
+.album:before,.legend-scene:before {content:'';display:block;height:8px;background:repeating-linear-gradient(90deg,var(--foil) 0 10px,transparent 10px 12px,var(--leather) 12px 23px,#fff1af 23px 25px);border-radius:3px}
+.album[data-game=lie]:before,.legend-scene[data-game=lie]:before {
+  background:repeating-linear-gradient(90deg,#ffefcd6b 0 7px,transparent 7px 14px),repeating-linear-gradient(0deg,#ffedd361 0 5px,transparent 5px 10px),#b73638;height:10px}
+.album[data-game=cheat]:before,.legend-scene[data-game=cheat]:before {height:6px;background:repeating-linear-gradient(118deg,#edbd72 0 3px,#935b2b 3px 5px,#ffde9f 5px 6px)}
+.album-title {position:relative;display:flex;gap:10px;align-items:center;padding:11px 8px 12px;color:var(--leaf);background:radial-gradient(ellipse at left,var(--leather),transparent 85%)}
+.album-title h2 {font:900 clamp(21px,5.6vw,28px)/1.04 Lintel;overflow-wrap:anywhere}
+.album-title small,.arrival .legend-copy small {display:block;font:900 11px/1.3 Lintel;letter-spacing:1px;color:var(--foil)}
+.book-count {margin-left:auto;text-align:center;flex:none;padding-inline:8px 3px;border-left:1px solid #efd39866}
+.book-count b {font:900 18px/1.26 Lintel}
+.album-paper {background:linear-gradient(90deg,#642f1b45,transparent 4%,#fffcda42 50%,transparent 98%,#6f4a2a38),repeating-linear-gradient(0deg,var(--grain) 0 1px,transparent 1px 4px),var(--leaf);
+  color:var(--binding);padding:11px 9px 7px;border-radius:4px 6px 6px 4px;box-shadow:0 2px #9b704b,0 4px #dabd81,inset 0 0 0 2px #b79962}
+.album-tools {display:flex;gap:6px;margin-bottom:12px;align-items:stretch}
+.album-tools input,.album-tools select {padding:6px 8px;border:1px solid #8b6b43;border-radius:6px;background:#fff7e6;min-height:40px;color:#342619;min-width:0;font:16px/1.2 var(--body);user-select:text;-webkit-user-select:text}
+.album-tools input {flex:1}
+.album-tools input::placeholder {font-size:13px;color:#76604e}
+.album-tools select {font:900 16px Lintel;background:var(--binding);color:var(--leaf);width:31%;max-width:145px}
+.album-field {display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:13px 8px;align-content:start;touch-action:pan-y}
+.album .album-card {width:100%;display:grid;justify-items:center;position:relative;touch-action:pan-y;color:var(--binding)}
+.album .album-card.down {transform:translateY(2px)}
+.mount {position:relative;width:min(100%,var(--portrait));aspect-ratio:5/7;box-shadow:0 2px 3px #42291452; border-radius:8%/5.7%}
+.mount>.pic,.card-back {position:absolute;inset:0}
+.card-back {display:grid;place-items:center;overflow:hidden;color:var(--foil);border-radius:inherit;
+  background:linear-gradient(115deg,#fffff012,transparent 43%),repeating-linear-gradient(45deg,transparent 0 4px,#fff7c30e 4px 5px),radial-gradient(ellipse at center,var(--cloth),var(--darkcloth));
+  box-shadow:inset 0 0 0 2px var(--darkcloth),inset 0 0 0 3px var(--foil),inset 0 0 0 5px var(--darkcloth),inset 0 0 0 6px #ffdd8150}
+.card-back .die{width:51%;height:auto;margin-bottom:12%;opacity:.78}
+.card-back .icon{position:absolute;bottom:10%;width:20%;height:16%;stroke-width:2.1}
+.card-back:before{content:'◆';font-size:10px;position:absolute;top:8%}
+[data-game=cheat] .card-back{background:repeating-linear-gradient(90deg,#17080313 0 2px,transparent 2px 8px),radial-gradient(ellipse,#90532f,var(--darkcloth))}
+[data-game=slap] .card-back{background:repeating-linear-gradient(135deg,#030a1e19 0 3px,transparent 3px 9px),radial-gradient(ellipse,#27778b,var(--darkcloth))}
+.album-card .caption{display:flex;align-items:center;justify-content:center;gap:5px;font:900 13px/1.2 Lintel;margin-top:6px;white-space:nowrap}
+.album-card .caption span {font-size:11px;opacity:.72}
+.ink-U {color:#07695e}.ink-R {color:#a52c1e}.ink-L {color:#744505}
+.bookmark {position:absolute;right:6%;top:-2px;z-index:2;color:#fff1b5;background:var(--binding);border:1px solid var(--foil);border-bottom-left-radius:9px;border-bottom-right-radius:9px;padding:3px 2px}
+.bookmark .icon {height:14px;width:14px;fill:currentColor}
+.album-nav {display:flex;align-items:center;gap:12px;justify-content:space-between;border-top:1px solid #a48c646b;margin-top:11px;padding:6px 0 1px;font:900 18px Lintel}
+.album-nav button {display:grid;place-items:center;min-width:54px;min-height:40px;border-radius:7px;background:var(--binding);color:var(--leaf)}
+.album-nav button:disabled {opacity:.32}
+.album-nav .icon {width:20px;stroke-width:2.8}
+.no-entries {grid-column:1/-1;padding:40px 18px;text-align:center}
+.no-entries p {margin-bottom:12px}
+.bookcase .legendhelp {padding-top:18px}
+@media(max-width:372px){
+  .album-title {gap:6px;padding:8px 4px}.album-title .die{width:33px;height:33px}
+  .album-title small{font-size:10px;letter-spacing:.4px}.book-count b{font-size:15px}
+  .album-card .caption{font-size:12px;gap:3px}.album-card .caption span {font-size:10px}
+  .album-tools input::placeholder{font-size:12px}.album-tools select{padding:4px;font-size:14px}
+}
+@media(min-width:700px){.album-title {padding:12px 18px}.album-paper{padding:16px 20px 10px}.album .caption{font-size:15px}.album-tools{margin-bottom:18px}}
+@media(max-height:760px) and (orientation:portrait) {.album .mount{max-width:14vh}.album-title{padding-block:6px}.album-field{row-gap:8px}}
+
+/* The card face stays completely still during input. Only prepared portraits blink. */
+.sheet.card.character .line {font-size:.95rem;line-height:1.29;border-top:1px solid #97764765;color:var(--binding);padding-top:8px;margin-top:10px}
+.sheet.card.character p.former {font:900 14px Lintel;color:#68513c;margin-top:6px}
+.sheet.card.character .bigpic {cursor:pointer;max-width:43%}
+.sheet.card.character .tagline {text-wrap:balance;line-height:1.12}
+@media(max-width:520px) and (orientation:portrait){
+  .sheet.card.character .cardbody {gap:11px}
+  .sheet.card.character .bigpic {max-width:min(61%, 29vh)}
+  .sheet.card.character .acts {margin-top:11px;gap:7px}
+  .sheet.card.character .btn {padding-inline:12px}
+}
+@media(max-height:672px) and (orientation:portrait){
+  .sheet.card.character .bigpic {max-width:min(47%,21vh)}
+  .sheet.card.character p {font-size:1rem}
+  .sheet.card.character .sheetbar h2 {font-size:20px}
+  .sheet.card.character .btn {min-height:40px;font-size:15px}
+}
+@media(orientation:landscape) and (max-height:480px) {.sheet.card.character .bigpic {max-width:30%}.sheet.card.character .words p{font-size:14px}}
+.legend-preview {text-align:left;border-radius:8px;padding:7px;border:1px solid #94734469;background:#fff8ea54}
+.legend-preview small {display:block;margin-top:5px;color:var(--a);font:900 16px Lintel;text-decoration:underline}
+
+/* Encounters. The three entrances use different motion and materials. */
+.arrival {background:#0d0a09db}
+.arrival .legend-scene {width:min(440px,100%);padding:10px 12px 15px;border:2px solid var(--foil);color:var(--leaf);
+  background:radial-gradient(ellipse at 50% 26%,var(--leather),transparent 54%),linear-gradient(115deg,var(--binding),var(--darkcloth));
+  box-shadow:0 10px 60px #070503cc,inset 0 0 0 4px var(--binding),inset 0 0 0 5px #fbcc7159;overflow-x:hidden}
+.arrival .sheetbar {margin:2px -5px 4px;padding:0 3px;background:var(--binding);top:-10px;border-bottom:1px solid #e7c98575;z-index:4}
+.arrival-title {flex:1;display:flex;align-items:center;gap:9px;padding-left:6px}
+.arrival-title .die {width:32px;height:32px}
+.arrival-title h2{font-size:23px;color:var(--foil)}
+.legend-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:center}
+.legend-stage {position:relative;display:grid;place-items:center;isolation:isolate;padding:13px 0}
+.legend-art {position:relative;width:min(57%,220px,31vh);aspect-ratio:5/7;box-shadow:0 8px 14px #080308ab,0 0 28px #ffd3734a;border-radius:8%/5.7%;overflow:hidden}
+.legend-art canvas {position:absolute;inset:0}
+.rays {position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;mask-image:radial-gradient(ellipse,#000 10%,transparent 71%);-webkit-mask-image:radial-gradient(ellipse,#000 10%,transparent 71%)}
+.rays:before {content:'';position:absolute;width:165%;aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-50%) rotate(var(--glint));background:repeating-conic-gradient(#ffeb995c 0 5deg,transparent 6deg 14deg)}
+.flashfoil {position:absolute;inset:0;opacity:0;background:linear-gradient(115deg,transparent 20%,#ffe08d55 35%,#fffce3d4 45%,transparent 54%);pointer-events:none}
+.sparks {position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sparks i {position:absolute;left:50%;bottom:50%;height:var(--reach);width:1px;transform-origin:50% 100%;transform:rotate(var(--angle));opacity:0}
+.sparks i:after {content:'';position:absolute;top:0;left:-5px;width:11px;height:16px;clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%);background:#fff1ac}
+.legend-copy {position:relative;text-align:center;z-index:1;padding:0 8px 3px}
+.legend-copy h3 {font:900 clamp(26px,7vw,35px)/1.07 Lintel;margin:4px 0 9px;text-wrap:balance}
+.legend-copy p {text-wrap:balance}
+.legend-quote {font:italic 1rem/1.32 var(--body);color:#ffefd2}
+.legend-power {margin:13px 0 12px;background:var(--leaf);color:var(--ink);border-radius:6px;box-shadow:inset 0 0 0 3px var(--leaf),inset 0 0 0 4px #906b383f;padding:11px 12px}
+html:not(.calm) .arrival.in .legend-art {animation:ascend .8s cubic-bezier(.17,.7,.14,1) both}
+html:not(.calm) .arrival.in [data-game=lie] .legend-art {animation-name:bound}
+html:not(.calm) .arrival.in [data-game=cheat] .legend-art {animation-name:draw-card}
+html:not(.calm) .arrival.in .sparks i {animation:spark .8s var(--delay) ease-out}
+html:not(.calm) .arrival.in .rays:before {animation:sunburst 2s ease-out both}
+html:not(.calm) .arrival.in .flashfoil {animation:foilpass .73s .42s ease-out}
+html:not(.calm) .arrival.in .legend-copy {animation:ink-in .42s .16s ease-out both}
+.calm .arrival.in .sheet {animation:none}
+@keyframes ink-in {from{opacity:0;transform:translateY(8px)}}
+@keyframes foilpass {0%{transform:translateX(-78%)}40%{opacity:1}100%{transform:translateX(88%)}}
+@keyframes sunburst {from{opacity:.15;transform:translate(-50%,-50%) rotate(calc(var(--glint) - 36deg)) scale(.52)}}
+@keyframes spark {0%{opacity:0;transform:rotate(var(--angle)) scale(.46)}36%{opacity:1}100%{opacity:0;transform:rotate(var(--angle)) scale(1.18)}}
+@keyframes bound {0%{opacity:0;transform:translateY(35%) scale(.54) rotate(var(--tilt))}52%{opacity:1;transform:translateY(-4%) scale(1.05)}75%{transform:translateY(2%) scale(.97)}}
+@keyframes draw-card {0%{opacity:0;transform:translateX(-65%) rotate(-40deg) scale(.74)}57%{transform:translateX(4%) rotate(var(--tilt)) scale(1.04)}}
+@keyframes ascend {0%{opacity:0;transform:perspective(600px) rotateY(74deg) translateY(20%) scale(.75)}65%{opacity:1;transform:perspective(600px) rotateY(-5deg) translateY(-2%)}}
+@media(max-height:700px){.legend-art{width:min(44%,24vh)}.legend-copy h3{font-size:24px}.legend-quote,.legend-power{font-size:14px}.legend-stage{padding:5px 0}.legend-power{margin:9px 0}.legend-copy{padding-inline:2px}}
+@media(min-aspect-ratio:6/5) and (max-height:650px),(min-width:720px){
+  .arrival .legend-scene{width:min(690px,100%)}.legend-layout{grid-template-columns:40% minmax(0,1fr)}
+  .legend-art{width:min(88%,215px,44vh)}.legend-copy{padding:8px 5px}
+}
+.sheet.card.character .sheetbar h2 {text-wrap:balance}
+.arrival .sheetbar h2 {text-wrap:balance}
+@media(max-height:365px) and (orientation:landscape) {
+  .arrival .legend-scene {padding:5px 9px 9px}
+  .arrival .sheetbar {top:-5px;margin-top:0;margin-bottom:0}
+  .legend-art {width:min(85%,42vh)}
+  .legend-copy h3 {font-size:21px;margin:2px 0 4px}
+  .legend-copy {padding:4px 4px 2px}
+  .legend-power,.legend-quote {font-size:13px;line-height:1.22}
+  .legend-power{padding:8px;margin:6px 0}
+  .legend-copy .btn {min-height:38px;padding:6px 12px;font-size:16px}
+}

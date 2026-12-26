@@ -202,7 +202,7 @@ function headwear(a,k,c){
 }
 
 // Barnyard silhouettes
-function silhouette(a,t,c){
+function silhouette(a,t,c,pose){
   const fur=shade(c,-.28);
   if(has(t,'sheep ram black')){
     const wool=t==='black'?dark:cream;
@@ -217,7 +217,9 @@ function silhouette(a,t,c){
       b.s('17,-18 30,-24 44,-21! 38,-9 23,-9',t==='holstein'?dark:c,1.25);
       b.s('23,-16! 38,-19 33,-14 24,-12',pink,.6);
     }else if(has(t,'horse bay mule hare rabbit')){
-      b.at(14,-19,has(t,'horse bay')?.74:1,has(t,'hare rabbit')?13:-3,d=>{
+      const angle=has(t,'hare rabbit')?13:-3;
+      const ears=pose==='idle'?(t==='mule'?13:angle+9):pose==='react'?(t==='mule'?11:angle-4):angle;
+      b.at(14,-19,has(t,'horse bay')?.74:1,ears,d=>{
         d.s('-4,1 2,-21 12,-35 19,-27 16,-10 10,4',c,1.3);
         d.s('2,-5! 9,-25 14,-28 13,-15 9,-6',pink,.65);
       });
@@ -239,12 +241,12 @@ function silhouette(a,t,c){
   if(has(t,'hen rooster'))a.s('-17,-22 -18,-39 -10,-38 -3,-47 7,-38 17,-39 11,-24',red,1.3);
   if(t==='goat')a.p('M-11 13L-5 34L0 29L6 36L13 11Z',cream);
 }
-function head(a,t,c){
+function head(a,t,c,pose){
   const long=has(t,'horse bay mule goat sheep ram black'), fluffy=has(t,'fox cat blackcat raccoon skunk ghost collie');
   const outline=long?'-25,-6 -20,-25 0,-32 20,-25 25,-6 18,20 8,27 -8,27 -18,20':
     fluffy?'-31,-8 -21,-25 0,-31 21,-25 31,-8 38,6! 29,7! 34,14! 0,27 -34,14! -29,7! -38,6!':
     '-31,-3 -23,-23 0,-32 23,-23 31,-3 31,11 20,23 0,27 -20,23 -31,11';
-  silhouette(a,t,c);
+  silhouette(a,t,c,pose);
   a.s(outline,c,1.45);
   a.clip(outline,b=>{
     if(has(t,'dog cow holstein')){
@@ -273,25 +275,36 @@ function head(a,t,c){
   if(has(t,'sheep ram black'))for(let i=-2;i<=2;i++)a.o(i*9,-29+Math.abs(i)*2,7,t==='black'?dark:cream,.65);
 }
 
-function expression(a,t,m,k,c,dir){
+function expression(a,t,m,k,c,dir,pose){
   const glasses=m==='keen'||k==='shades', f=t==='frog';
+  const idle=pose==='idle', react=pose==='react';
   if(f)both(a,b=>b.o(23,1,2.7,'#67852d',0).o(18,4,1.8,'#67852d',0));
   if(k==='mask')a.s('-32,-15 0,-12 32,-15 27,2 12,6 0,0 -12,6 -27,2',dark,1.2);
   if(glasses)a.l('-30,-6 30,-6',2.6);
   for(const side of [-1,1])a.at(side*12,f?-14:-5,1,0,b=>{
     const mad=m==='mad', sad=m==='sad', sleepy=m==='tired'||m==='smug';
-    const h=sleepy?5.6:mad&&side===1?10.2:mad?6.3:8.6;
+    const h=react?(sleepy?8:9.8):idle?5.6:sleepy?5.6:mad&&side===1?10.2:mad?6.3:8.6;
     if(f)b.o(0,-2,13,c,1.1);
-    if(m==='soft'||(m==='wink'&&side===1))b.l('-7,1 0,-3 7,1',1.9);
-    else if(k==='patch'&&side===1)b.l('-20,-18 20,11',2).o(0,0,10,dark,1.2);
-    else if(k==='shades')b.r(-11,-7,22,15,dark,1.4,null,6).l('-6,3 0,-4',1.8,cream).l('1,3 6,-3',1,cream);
+    if(k==='patch'&&side===1)b.l('-20,-18 20,11',2).o(0,0,10,dark,1.2);
+    else if(k==='shades'){
+      b.r(-11,-7,22,15,dark,1.4,null,6);
+      if(react)b.at(-2,0,.77,0,gleam).l('3,3 7,-2',1,cream);
+      else b.l(idle?'-8,2 -3,-4':'-6,3 0,-4',1.8,cream).l(idle?'-3,3 2,-3':'1,3 6,-3',1,cream);
+    }else if(!idle&&!react&&(m==='soft'||(m==='wink'&&side===1)))b.l('-7,1 0,-3 7,1',1.9);
     else{
-      b.e(0,0,8.4,h,'#fffbea',1.15);
-      b.e(dir,.2,4.9,h*.78,t==='ghost'?'#2e9086':C.ink,0).o(dir+1.5,-h*.31,1.6,'white',0);
+      if(idle&&m!=='soft'){
+        b.l('-7,0 0,2 7,0',3,'#fff1ca99').l('-7,0 0,2 7,0',1.85);
+      }else{
+        const look=react?dir*.4:idle?-dir:dir;
+        b.e(0,0,8.4,h,'#fffbea',1.15);
+        b.e(look,react?-.7:.2,4.9,h*.78,t==='ghost'?'#2e9086':C.ink,0).o(look+1.5,-h*.31,react?2.1:1.6,'white',0);
+        if(react)b.o(look-1.6,1.8,1,'white',0);
+      }
       if(glasses)b.o(0,0,10.8,'#e0fbff21',1.65).l('-5,-6 -2,-8',1.1,cream);
     }
-    const slope=m==='angry'?-26:sad||m==='soft'?21:mad?22*side:m==='smug'?-12:0;
-    b.at(0,-h-3,1,side*slope,d=>d.l('-6,0 0,-1 6,0',2.7,'#fff1ca6a').l('-6,0 0,-1 6,0',1.65));
+    const slope=react?(mad||m==='angry'?-18:side*11):m==='angry'?-26:sad||m==='soft'?21:mad?22*side:m==='smug'?-12:0;
+    const brow=idle&&glasses?-13:-h-3;
+    b.at(0,brow,1,side*slope,d=>d.l('-6,0 0,-1 6,0',2.7,'#fff1ca6a').l('-6,0 0,-1 6,0',1.65));
   });
   if(has(t,'horse mule bay cow pig bull holstein')){
     const long=has(t,'horse mule bay'), pig=t==='pig';
@@ -303,7 +316,8 @@ function expression(a,t,m,k,c,dir){
     if(has(t,'hen rooster'))a.e(3,19,8,10,red);
     a.at(0,2,broad?1.18:short?.73:1,0,b=>{
       b.s('-16,9 0,3 16,9 8,18 0,20 -8,18','#e8761c');
-      if(m==='shout')b.e(0,12,11,6,C.ink,0).e(0,15,6,2,pink,0);
+      if(react)b.e(0,13,11,5.8,C.ink,0).e(0,16,6.5,2.2,pink,0);
+      else if(m==='shout')b.e(0,12,11,6,C.ink,0).e(0,15,6,2,pink,0);
       b.s('-18,8 0,-1 18,8 10,12 -10,12',gold,1.15);
       b.l('-9,6 -5,4',1.4,cream);
     });
@@ -319,7 +333,9 @@ function expression(a,t,m,k,c,dir){
   else if(t==='spider')both(a,b=>b.o(25,-7,3,cream).o(25,-7,1.7,dark,0));
   const y=has(t,'horse mule bay cow pig bull holstein')?20:has(t,'worm fish frog snake spider firefly')?10:16;
   a.at(0,y,1,0,b=>{
-    if(m==='shout'||m==='mad')b.e(0,1,9,6,dark).e(0,4,5,2,pink,0);
+    if(react&&has(m,'smug flat keen wink'))b.l('-10,-1 -1,2 7,1 13,-5',1.7).l('10,-6 15,-4',1);
+    else if(react)b.p('M-11 -2Q0 1 11 -2Q9 6 0 6Q-9 6 -11 -2Z',dark,1.15).e(0,3.5,5.2,1.8,pink,0);
+    else if(m==='shout'||m==='mad')b.e(0,1,9,6,dark).e(0,4,5,2,pink,0);
     else if(m==='happy')b.s('-11,-2 0,0 11,-2 6,4 -6,4',cream,1.2);
     else if(m==='smug'||m==='wink')b.l('-7,0 4,1 13,-4',1.4).l('11,-5 15,-3',.95);
     else if(m==='sad'||m==='angry')b.l('-7,2 0,-1 7,2',1.4);
@@ -331,13 +347,26 @@ function expression(a,t,m,k,c,dir){
   });
 }
 
-function bust(a,t,k,m,cloth,dir,royal){
+// The tilt also carries anything pinned to the face or hat.
+function poseHead(a,dir,pose,draw){
+  const side=Math.sign(dir);
+  if(pose==='idle')return a.at(side,1.4,1,4*side,draw);
+  if(pose==='react')return a.at(-side,-2,1,-5*side,draw);
+  return draw(a);
+}
+
+function bust(a,t,k,m,cloth,dir,royal,pose){
   const coat=coats[t], trim=royal?gold:shade(cloth,-.36);
+  const face=b=>b.at(0,-2,t==='worm'?.95:1,dir*3,d=>{
+    head(d,t,coat,pose);
+    headwear(d,k,cloth);
+    expression(d,t,m,k,coat,dir,pose);
+  });
   const body='-49,57! -42,34 -24,22 0,18 24,22 42,34 49,57!';
   if(t==='worm'){
     a.s('-17,55! -10,38 -18,17 16,18 22,33 15,54!',coat,1.35);
     for(let i=0;i<3;i++)a.at(0,31+i*8,1,0,b=>b.l('-10,0 6,2 17,-1',1.4,'#b85653'));
-    a.at(0,-2,.95,dir*3,b=>{head(b,t,coat);headwear(b,k,cloth);expression(b,t,m,k,coat,dir);});
+    poseHead(a,dir,pose,face);
     a.at(0,28,.82,0,b=>bow(b,cloth));
     return;
   }
@@ -352,11 +381,7 @@ function bust(a,t,k,m,cloth,dir,royal){
   });
   a.s('-25,17 0,23 25,17 22,30 0,40! -22,30',trim);
   a.l('-19,28 0,36! 19,28',1.2,cream);
-  a.at(0,-2,1,dir*3,b=>{
-    head(b,t,coat);
-    headwear(b,k,cloth);
-    expression(b,t,m,k,coat,dir);
-  });
+  poseHead(a,dir,pose,face);
   if(has(k,'top visor shades wig'))a.at(0,32,.8,0,b=>bow(b,red));
 }
 
@@ -456,7 +481,7 @@ function setting(a,r,rank,night){
 }
 
 export function portrait(a,o){
-  const id=o.id, r=rng('portrait:'+id), rank=o.r||'C';
+  const id=o.id, r=rng('portrait:'+id), rank=o.r||'C', pose=o.pose;
   const [t,k,m,p]=(cast[id]||cast.stray_dog).split(' ');
   const cloth=shirts[Math.floor(r()*shirts.length)], dir=r()<.5?-1.9:1.9, mirror=r()<.5;
   const flip=id==='old_echo'||(id!=='mimic_ibis'&&mirror);
@@ -464,22 +489,29 @@ export function portrait(a,o){
   setting(a,r,rank,has(id,'night_porter candle_end old_echo oil_wick'));
   if(t==='peacock')for(let i=-3;i<=3;i++)a.at(0,-2,1,21*i,b=>b.e(0,-37,10,18,'#218475').o(0,-45,6,C.gold).o(0,-45,4,C.blue));
   // Keep the painted legend costumes shared with the farm cast.
-  if(!p)return a.at(0,-5,.94,0,b=>farmBust(b,id,{mouth:m==='happy'?'smile':'flat',look:.42}));
+  if(!p){
+    const mood=pose==='idle'?{eye:.12,mouth:'flat'}:
+      pose==='react'?{eye:1.12,brow:.6,look:-.22,mouth:id==='barnstormer'?'talk':'smile'}:
+      {mouth:m==='happy'?'smile':'flat',look:.42};
+    // Molly's ears reach the rarity band when she stands up straight.
+    const y=id==='molly_mule'&&pose==='react'?-2:-5;
+    return a.at(0,y,.94,0,b=>poseHead(b,dir,pose,d=>farmBust(d,id,mood)));
+  }
   if(pair){
-    both(a,b=>b.at(18,-8,.56,9,d=>bust(d,t,k,m,cloth,1,false)));
+    both(a,b=>b.at(18,-8,.56,9,d=>bust(d,t,k,m,cloth,1,false,pose)));
     a.p('M-47 18Q0 29 47 18V44H-47Z',cloth);
     a.at(0,27,.93,0,b=>prop(b,p));
     return;
   }
   a.at(0,-6,.95,0,b=>{
-    bust(b,t,k,m,cloth,dir,royal);
+    bust(b,t,k,m,cloth,dir,royal,pose);
     if(id==='fine_collector')b.e(-28,28,9.4,12,cream,1.15,null,-15).l('-34,28 -32,22',1.8,'white');
-    if(id==='infamous')b.p('M-23 -25L-12 -29L-5 -24L-2 -31L8 -26L16 -32L22 -26Q24 -16 18 -24L13 -23Q11 -10 7 -21L1 -25L-9 -20L-15 -25Z','#99b443',.7);
-    if(id==='heart_scarab')both(b,d=>d.e(21,3,5,3.5,'#ed8844',0));
+    if(id==='infamous')poseHead(b,dir,pose,d=>d.p('M-23 -25L-12 -29L-5 -24L-2 -31L8 -26L16 -32L22 -26Q24 -16 18 -24L13 -23Q11 -10 7 -21L1 -25L-9 -20L-15 -25Z','#99b443',.7));
+    if(id==='heart_scarab')poseHead(b,dir,pose,d=>both(d,e=>e.e(21,3,5,3.5,'#ed8844',0)));
     if(id==='mimic_ibis'||id==='old_echo')b.p('M-42 24L-24 23L-25 15L-10 26L-24 37L-24 30L-43 31Z',gold,.9);
-    if(p==='tag')b.at(35,-6,.82,-14,props.tag);
-    else if(p==='bite')b.at(12,21,.24,-36,P.card);
-    else if(p==='sweat')b.s('25,-12! 20,-1 25,3 30,-1',C.sky,1);
+    if(p==='tag')poseHead(b,dir,pose,d=>d.at(35,-6,.82,-14,props.tag));
+    else if(p==='bite')poseHead(b,dir,pose,d=>d.at(12,21,.24,-36,P.card));
+    else if(p==='sweat')poseHead(b,dir,pose,d=>d.s('25,-12! 20,-1 25,3 30,-1',C.sky,1));
     else if(p==='pearls')for(let i=-4;i<=4;i++)b.o(i*6,33-i*i*.55,3.5,cream,.85);
     else if(p==='sparkle'||p==='gold')b.at(25,13,1.25,0,gleam).at(-22,27,1,0,gleam).at(9,21,.7,0,gleam);
     else b.at(28,30,1.04,12,d=>prop(d,p));

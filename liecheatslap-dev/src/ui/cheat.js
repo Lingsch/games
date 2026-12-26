@@ -3,7 +3,7 @@ import { scoreTap } from './recap.js';
 // Turn-based table. All player decisions wait for input. Only the public
 // snapshot is drawn, so even a suspended hand keeps the hole card secret.
 import { h, num, mul, rich, tap, onSize, set, sfx, clamp, buzz, roll } from './core.js';
-import { picture, goodPicture } from './cards.js';
+import { livingPortrait, picture, goodPicture } from './cards.js';
 import { ask, btn, cardName, detail, overlay, toast } from './sheets.js';
 import { icon } from './icons.js';
 import { MARKS } from '../core/marks.js';
@@ -137,7 +137,7 @@ export class CheatTable {
     this.tray.replaceChildren(...goods.map(g => h('button.ctGood' + (g.kind !== 'joker' && !g.i ? '.ctItem' : ''), {
       tap: () => this.showGood(g),
       'aria-label': this.game[g.kind + 's'][g.id]?.name || g.id
-    }, goodPicture(this.game, g, 66), g.finish ? h('i.fin.' + g.finish) : null)));
+    }, g.kind === 'joker' ? livingPortrait(this.game, g.id, 66) : goodPicture(this.game, g, 66), g.finish ? h('i.fin.' + g.finish) : null)));
   }
   buildJokers() { this.inventory(); }
   buildItems() { this.inventory(); }
@@ -318,6 +318,9 @@ export class CheatTable {
         for (const i of used) {
           const el = this.tray.children[i];
           if (!el) continue;
+          setTimeout(() => {
+            if (el.isConnected && this.v.deal === v.deal) el.querySelector('[data-actor]')?.respond();
+          }, reveal + delay / tempo);
           this.animate(el, [{ transform:'none' }, { transform:'translateY(-4px) scale(1.06)', boxShadow:'0 0 10px #f8d783' },
             { transform:'none' }], 300 / tempo, reveal + delay / tempo);
           delay += 68;

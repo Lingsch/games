@@ -28,3 +28,18 @@ test('Wild still adds playing-card Jokers, separate from the Court', () => {
   assert.equal(GAMES.slap.name('combo','joker'), 'Joker');
   assert.match(GAMES.slap.decks.wild.goal, /five Pharaohs/);
 });
+
+test('all characters have individual flavor lines separate from their rules', () => {
+  const lines = new Set();
+  for (const G of Object.values(GAMES)) {
+    assert.deepEqual(Object.keys(G.cast.lines).sort(),Object.keys(G.jokers).sort());
+    for (const {id,line} of Object.values(G.jokers)) {
+      assert.equal(line,G.cast.lines[id]);
+      assert.ok(line.length >= 10 && line.length <= 100, id);
+      assert.doesNotMatch(line,/[{}<>]/);
+      assert.ok(!G.text('joker',id).includes(line));
+      lines.add(line.toLowerCase().trim());
+    }
+  }
+  assert.equal(lines.size,360);
+});

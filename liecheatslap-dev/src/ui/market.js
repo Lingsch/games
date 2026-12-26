@@ -126,7 +126,22 @@ export class Market extends Screen {
     const sh = run.shop(), top = this.body?.scrollTop || 0, wide = vw() >= 715;
     const won = sh.won.filter(x => !x.sold);
     this.el.classList.toggle('spread', wide);
-    this.shelf = new Shelf(app, run, { w: Math.min(vw() - 20, 775), onChange: () => this.build() });
+    // A copy ability moving next to a lender, discount or extra deal can
+    // change the quoted price or preview. Update only those controls.
+    const quotes = [];
+    const onMove = limitChanged => {
+      if (limitChanged) this.el.querySelector('.next-bet')?.replaceWith(marketOutlook(run));
+      if (!s.jokers.some(j => G.jokerLogic[j.id].copies)) return;
+      const cost = run.rerollPrice();
+      refresh.disabled = !run.canAfford(cost);
+      refresh.setAttribute('aria-label', 'Refresh stock for ' + cost + ' gold');
+      if (cost !== sh.reroll) {
+        sh.reroll = cost;
+        refresh.querySelector('.tender').replaceWith(money(cost));
+      }
+      for (const update of quotes) update();
+    };
+    this.shelf = new Shelf(app, run, { w: Math.min(vw() - 20, 775), onChange: () => this.build(), onMove });
     this.goldEl = h('b', num(s.gold));
     const offer = g => {
       const d = g.kind === 'jar' && G.jars[g.id], swap = fullRow(run, g);
@@ -136,6 +151,12 @@ export class Market extends Screen {
         'aria-label': (swap ? 'Trade for ' : d ? 'Order ' : 'Buy ') + name + ' for ' + g.price + ' gold' + (hint ? '. ' + hint : ''),
         tap: () => this.buy(g), disabled: !swap && (!g.can || !!hint),
       }, swap ? h('small', 'Swap') : null, itemsFull(run, g) ? h('span', h('small', 'Full'), h('br'), cost) : cost);
+      if (!g.sold && !swap) quotes.push(() => {
+        const next = purchaseHint(run, g);
+        g.can = run.canAfford(g.price) && run.fitsBundle(g);
+        price.disabled = !g.can || !!next;
+        price.setAttribute('aria-label', (d ? 'Order ' : 'Buy ') + name + ' for ' + g.price + ' gold' + (next ? '. ' + next : ''));
+      });
       if (d?.holds === 'mark' && !run.fitsBundle(g)) price.textContent = 'No room';
       const note = d ? h('span.explain', 'Choose ', h('b', d.picks + ' of ' + d.size), ' · ', d.label) : description(G, g);
       const row = entry(G, g, name, note, () => this.look(g), price, g.sold && (d ? 'Done' : 'Sold'));
@@ -176,7 +197,7 @@ export class Market extends Screen {
     const buy = { label: hint || label, cls: !swap && (!g.can || hint) ? 'off' : 'gold', fn: () => this.buy(g) };
     detail({ game: G, run, kind: g.kind, id: g.id, card: g.card, finish: g.finish, tablesLeft:g.tablesLeft, actions: [buy], lore: 1 });
   }
-  async buy(g) { const { app } = this, run = app.run, r = fullRow(run,g) ? await tradePicker(run, g, g.key) : run.buy(g.key); if (!r) return; if (!r.ok) { sfx('no'); toast(r.why === 'room' ? (g.kind === 'joker' ? 'No room for another joker. Sell one first.' : 'No room. Use or sell an item first.') : WHYNOT[r.why] || 'Not now.'); return; } sfx('buy'); app.saveRun(true); if (run.s.phase === 'jar') { roll(this.goldEl, run.s.gold, 200); this.jar(); return; } showDid(run, (r.did || []).filter(d => !['gold', 'jokerNew', 'item', 'cardNew', 'jar'].includes(d.type))); if (g.kind === 'card') toast(`{${cardName(g.card, run.s.game)}} joins your deck`, picture('face', { ...g.card, game: run.s.game }, 34)); this.build(); pop(this.goldEl, 1.3); }
+  async buy(g) { const { app } = this, run = app.run, r = fullRow(run,g) ? await tradePicker(run, g, g.key) : run.buy(g.key); if (!r) return; if (!r.ok) { sfx('no'); toast(r.why === 'room' ? (g.kind === 'joker' ? 'Your row is full. Sell someone first.' : 'No room. Use or sell an item first.') : WHYNOT[r.why] || 'Not now.'); return; } sfx('buy'); app.saveRun(true); if (run.s.phase === 'jar') { roll(this.goldEl, run.s.gold, 200); this.jar(); return; } showDid(run, (r.did || []).filter(d => !['gold', 'jokerNew', 'item', 'cardNew', 'jar'].includes(d.type))); if (g.kind === 'card') toast(`{${cardName(g.card, run.s.game)}} joins your deck`, picture('face', { ...g.card, game: run.s.game }, 34)); this.build(); pop(this.goldEl, 1.3); }
   async jar() { const run=this.app.run; await openJar(this.app); if (!run || this.dead || this.app.run!==run || this.app.screen!==this) return; this.app.saveRun(true); if (this.app.run.s.phase === 'jar') return; if (this.app.run.s.phase !== 'shop') this.app.route(); else this.build(); }
 }
 

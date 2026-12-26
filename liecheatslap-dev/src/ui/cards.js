@@ -8,9 +8,10 @@ const bank = new Map(); let bytes = 0;
 // Leave room for the board and particles on phones. The last cache entry
 // must survive eviction so picture() can copy it onto the table.
 const maxBytes = matchMedia('(pointer:coarse)').matches ? 48 * 1024 * 1024 : 9e7;
-function master(kind, o, w) {
-  const key = kind + '|' + w + '|' + (kind === 'face' ? [o.game || '', o.rank, o.suit, o.up || '', o.seal || '', o.mark || '', o.markFit || '', set.four ? 4 : 2] : [o.game || '', o.id || o.combo, o.r || '']).join(',');
+function master(kind, o, w, cached = false) {
+  const key = kind + '|' + w + '|' + (kind === 'face' ? [o.game || '', o.rank, o.suit, o.up || '', o.seal || '', o.mark || '', o.markFit || '', set.four ? 4 : 2] : [o.game || '', o.id || o.combo, o.r || '', o.pose || '']).join(',');
   let c = bank.get(key); if (c) { bank.delete(key); bank.set(key, c); return c; }
+  if (cached) return null;
   c = render(kind, kind === 'face' ? { ...o, four: set.four } : o, w); bank.set(key, c); bytes += c.width * c.height * 4;
   while (bytes > maxBytes && bank.size > 1) { const [k, v] = bank.entries().next().value; bank.delete(k); bytes -= v.width * v.height * 4; v.width = 0; }
   return c;
@@ -28,6 +29,89 @@ export function goodPicture(game, g, css) {
   const k = g.kind, name = game[k + 's']?.[g.id]?.name; if (k === 'card') return picture('face', { ...g.card, game: game.id }, css); if (k === 'god') return picture('god', { name, game: game.id, combo: game.gods[g.id].combo, id: g.id }, css);
   if (k === 'joker') return picture('joker', { name, game: game.id, id: g.id, r: game.jokers[g.id]?.rarity || game.jokers[g.id]?.r || 'C' }, css);
   return picture(k, { name, id: g.id, game: game.id }, css);
+}
+
+// Frames are painted individually between interactions. The score and drag
+// handlers only blit existing artwork. Poses share the ordinary LRU budget.
+const jobs = [];
+let scheduled = false, quietUntil = 0;
+export function pausePortraitPainting() { quietUntil = now() + 550; }
+function requestFrameJob(job) {
+  jobs.push(job);
+  if (!scheduled) schedule();
+}
+function schedule() {
+  scheduled = true;
+  const paintOne = () => {
+    scheduled = false;
+    if (set.calm || document.hidden) jobs.length = 0;
+    else if (now() < quietUntil || document.querySelector('.sj.dragging')) {
+      scheduled = true; setTimeout(schedule, Math.max(140, quietUntil - now())); return;
+    } else jobs.shift()?.();
+    if (jobs.length && !scheduled) { scheduled = true; setTimeout(schedule, 40); }
+  };
+  if (window.requestIdleCallback) requestIdleCallback(paintOne, { timeout: 350 });
+  else setTimeout(paintOne, 58);
+}
+
+// Living portraits belong only to the equipped row and the large inspect
+// view. The collection, guide, market listings and results use stills.
+export function livingPortrait(game, id, css, context='table') {
+  const def = game.jokers[id];
+  const art = { name:def.name, game:game.id, id, r:def.r };
+  const card = picture('joker', art, css);
+  card.dataset.actor = id;
+  const w = card.width, ctx = card.getContext('2d');
+  const hash = [...id].reduce((n,c) => (n*31+c.charCodeAt(0))>>>0,0);
+  const shelf = context === 'shelf';
+  let reset, reacting = false;
+  const frame = (pose, cached) => master('joker', { ...art, pose }, w, cached);
+  const warm = pose => requestFrameJob(() => {
+    if (card.isConnected && !card.closest('.out')) frame(pose, false);
+  });
+  function paint(pose, duration) {
+    if (set.calm || !card.isConnected || document.hidden || card.closest('.dragging,.out,.spent,.off')) return;
+    if (shelf && now() < quietUntil) return;
+    const rest = frame('',true), face = frame(pose,true);
+    if (!rest || !face) {
+      if (!rest) warm('');
+      if (!face) warm(pose);
+      return;
+    }
+    clearTimeout(reset);
+    reacting = pose === 'react';
+    card.dataset.pose = pose;
+    ctx.clearRect(0,0,w,card.height);
+    ctx.drawImage(face,0,0);
+    reset = setTimeout(() => {
+      reacting = false;
+      delete card.dataset.pose;
+      if (!card.isConnected) return;
+      if (!rest.width) {
+        requestFrameJob(() => { if (card.isConnected && !card.dataset.pose) {
+          ctx.clearRect(0,0,w,card.height); ctx.drawImage(frame('',false),0,0);
+        }});
+        return;
+      }
+      ctx.clearRect(0,0,w,card.height);
+      ctx.drawImage(rest,0,0);
+    }, duration);
+  }
+  function blink() {
+    if (!card.isConnected) return;
+    if (!reacting && (!shelf || !document.querySelector('.over'))) paint('idle',145 + hash%58);
+    setTimeout(blink, 3550 + hash%2100);
+  }
+  card.respond = () => paint('react', 365);
+  if (!set.calm) {
+    setTimeout(() => {
+      if (!card.isConnected) return;
+      if (!shelf) warm('react');
+      warm('idle');
+    }, shelf ? 1800 + hash%750 : 40);
+    setTimeout(blink, (shelf ? 3050 : 1150) + hash%1300);
+  }
+  return card;
 }
 
 // A playing card on the table

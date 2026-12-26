@@ -1,3 +1,4 @@
+import { arrival } from './arrival.js';
 import { materialTopics, materialPreview, materialDetail } from './materials.js';
 // One searchable reference for the title, pause menu, gatekeepers and in-run combo lists.
 import { h, rich, sfx } from './core.js';
@@ -194,6 +195,11 @@ function article(g, t) {
       sequence(cards, false, g), h('figcaption', text))),
     t.goods ? h('div.kinds', t.goods.map(([kind, name, desc, item]) => {
       const id = item || Object.keys(G[kind + 's'])[0];
+      if (t.id === 'legends') {
+        return h('button.kind.legend-preview', {tap:()=>arrival(G,id), 'aria-label':'Preview ' + name},
+          h('div',{style:{width:'58px'}},goodPicture(G,{kind,id},58)),
+          h('p',h('b',name + '. '),rich(desc),h('small','Preview entrance')));
+      }
       return h('div.kind', h('div', { style: { width: '47px' } }, goodPicture(G, {kind, id}, 47)), h('p', h('b', name + '. '), rich(desc)));
     })) : null,
     t.id === 'marks' ? h('div.marklist', Object.entries(markSet(g)).map(([id, m]) =>

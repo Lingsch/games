@@ -1,3 +1,4 @@
+import { arrival } from './arrival.js';
 import { practice } from './practice.js';
 import { recapButton } from './recap.js';
 // Holds the screens together: menus, runs, saving.
@@ -91,6 +92,10 @@ export class App {
     this.uncheckedSlot = old.status === 'unavailable';
     this.run = beginRun({ game: this.mode, profile: this.profile, ...o, seed: o.seed || newSeed() });
     sfx('start'); this.saveRun(true); this.route();
+    if (o.mode === 'trial') {
+      const G = this.run.game, guest = this.run.s.jokers.find(j => G.jokers[j.id].r === 'L');
+      if (guest) arrival(G, guest.id, 'trial');
+    }
   }
   again() { // the same kind of run once more. A normal run goes through the deck choice, there may be a new one
     const s = this.run?.s; if (!s) return this.show(new Setup(this)); this.setMode(s.game); const t = trialOf(s); if (t) return this.newRun({ mode: 'trial', trial: t.id, deck: t.deck, heart: t.heart, rules: t.rules, gates: t.gates, gold: t.gold }); if (s.mode === 'custom') return this.newRun({ mode: 'custom', deck: s.deck, heart: s.heart, rules: s.rules, gates: s.gates }); this.show(new Setup(this)); }
@@ -148,12 +153,12 @@ export class App {
   clearSlot() {
     if (this.run.s.mode !== 'classic' && this.canWriteSlot() && !store.set(this.slot(), undefined)) this.warnSave('Couldn’t remove the old save. Check browser storage.');
   }
-  saveRun(force, leaving = false) {
+  saveRun(force, leaving = false, delay = 1500) {
     if (force) { clearTimeout(this.sv); this.sv = 0; }
     const s = this.run?.s;
     if (!s || this.isTest || s.mode === 'classic' || s.phase === 'won' || s.phase === 'lost') return true;
     if (!force) {
-      if (!this.sv) this.sv = setTimeout(() => this.saveRun(true), 1500);
+      if (!this.sv) this.sv = setTimeout(() => this.saveRun(true), delay);
       return true;
     }
     try {

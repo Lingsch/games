@@ -289,9 +289,12 @@ function hat(a, style, c, band, has, epic) {
   }
 }
 
-function head(a, s, h, band, has, look) {
+function head(a, s, h, band, has, look, pose) {
   const long=has('waves')||has('braid')||has('bob')||has('curls');
   const wide=has('wide'), sharp=has('stern')||has('narrow'), hairLight=shade(h,.35);
+  const blink=pose==='idle', proud=pose==='react';
+  // Fill the hairline revealed by the raised brim.
+  if(proud)a.p('M-22 -9Q-18 -24 0 -23Q18 -24 22 -9V0H-22Z',h,.95);
   if(long||has('shaggy')){
     if(has('curls')||has('shaggy'))mirror(a,b=>{
       for(let i=0;i<5;i++){
@@ -327,15 +330,25 @@ function head(a, s, h, band, has, look) {
   mirror(a,(b,flip)=>{
     const wink=has('wink')&&flip;
     b.p(long?'M15 -15Q21 -6 19 4L23 -1L25 -17Z':'M17 -13L20 6L24 1L24 -16Z',h,.86);
-    if(wink) b.p('M4 1Q10 -3 16 0L11 1L14 3Z',ink,.6);
+    if(blink){
+      b.p('M4 1Q10 3 16 0Q12 6 4 2Z',ink,.7);
+      if(long)b.p('M14 2L18 0M14 2L17 3',null,.65);
+    }else if(wink) b.p('M4 1Q10 -3 16 0L11 1L14 3Z',ink,.6);
     else {
-      const eye=sharp?'M4 1L16 -3Q15 4 9 4Q6 4 4 1Z':'M4 1Q7 -6 16 -2Q16 4 10 4Q6 4 4 1Z';
+      const eye=proud
+        ? (sharp?'M4 0Q9 -4 16 -3Q16 5 10 4Q6 4 4 0Z':'M4 0Q8 -7 16 -2Q17 5 10 5Q6 5 4 0Z')
+        : sharp?'M4 1L16 -3Q15 4 9 4Q6 4 4 1Z':'M4 1Q7 -6 16 -2Q16 4 10 4Q6 4 4 1Z';
       b.p(eye,cream,.78);
       const x=10+(flip?-look:look);
-      b.clip(new Path2D(eye),d=>d.o(x,.4,3.7,ink,0).o(x-1,-.6,1.07,cream,0));
+      b.clip(new Path2D(eye),d=>{
+        if(proud)d.o(x,0,3.9,ink,0).o(x-1,-.8,1.45,cream,0).o(x+1.4,1.35,.74,gold,0);
+        else d.o(x,.4,3.7,ink,0).o(x-1,-.6,1.07,cream,0);
+      });
       if(long)b.p('M15 -1L18 -4L15 -3',ink,.75);
     }
-    b.p(sharp?'M4 -3L15 -8L18 -6L5 -1Z':flip?'M3 -5Q8 -12 17 -6Q10 -7 4 -3Z':'M4 -5L12 -8L17 -6L6 -3Z',h,.82);
+    if(blink)b.p(sharp?'M4 -3L15 -7L17 -5L5 -1Z':'M4 -4Q11 -9 17 -4Q10 -5 4 -2Z',h,.82);
+    else if(proud)b.p(flip?'M3 -6Q11 -14 18 -7Q10 -9 4 -4Z':'M4 -5L13 -9L17 -7L5 -3Z',h,.82);
+    else b.p(sharp?'M4 -3L15 -8L18 -6L5 -1Z':flip?'M3 -5Q8 -12 17 -6Q10 -7 4 -3Z':'M4 -5L12 -8L17 -6L6 -3Z',h,.82);
     if(long)b.e(14,8,4.2,2,'#b52c305d',0);
     if((h===dye.grey||h===dye.pearl)&&!has('glasses'))b.p('M6 6Q12 8 15 5M16 2L18 3',null,.45,shade(s,-.48));
     if(has('freckles'))b.o(10,7,.82,dye.rust,0).o(13,9,.88,dye.rust,0).o(16,7,.8,dye.rust,0);
@@ -360,7 +373,21 @@ function head(a, s, h, band, has, look) {
       .p('M-17 12L1 18L15 11M-11 20L1 25L8 20',null,1.15,shade(band,.44));
     return;
   }
-  if(has('tooth')||has('grin')){
+  const moustache=has('whiskers')||has('walrus')||has('handlebar')||has('beard');
+  if(proud&&moustache){
+    a.p('M-10 14Q0 16 10 13Q1 28 -10 14Z',cream,.95);
+    if(has('tooth'))a.p('M1 15L5 14L4 18L1 19Z',gold,.48);
+  }else if(proud&&(has('tooth')||has('grin'))){
+    a.p('M-12 12Q0 17 12 10Q9 22 0 22Q-7 22 -12 12Z',ink,.85)
+      .p('M-11 13Q1 17 11 11Q4 21 -8 16Z',cream,0)
+      .p('M-5 20Q-1 17 5 19Q1 23 -5 20Z',dye.rose,0);
+    if(has('tooth'))a.p('M2 14L6 13L5 17L2 18Z',gold,.48);
+  }else if(proud&&long){
+    a.p('M-8 13Q-4 11 0 13Q5 11 10 11Q2 25 -8 13Z',dye.wine,.8)
+      .p('M-5 14Q2 15 7 13Q1 18 -5 14Z',cream,0);
+  }else if(proud){
+    a.p(sharp?'M-7 17Q1 19 10 13Q6 21 -7 17Z':'M-9 15Q0 19 10 13Q1 26 -9 15Z',cream,1);
+  }else if(has('tooth')||has('grin')){
     a.p('M-10 13Q0 17 11 11Q6 23 -3 20Q-7 19 -10 13Z',cream,.95);
     if(has('tooth'))a.p('M2 15L6 14L5 18L2 19Z',gold,.55);
   }else if(long){
@@ -368,11 +395,13 @@ function head(a, s, h, band, has, look) {
       .p('M-3 15L3 15',null,.63,dye.rose);
   }else a.p(sharp?'M-6 19Q0 15 7 18':'M-7 16Q0 21 9 14',null,1.18,has('beard')?cream:ink);
   if(has('straw'))a.p('M7 15L34 12',null,.98).p('M22 13L29 10M26 13L31 15',null,.97,gold);
-  if(has('whiskers')||has('walrus')||has('handlebar')||has('beard'))mirror(a,b=>{
+  if(moustache)mirror(a,b=>{
     const shape=has('handlebar')?'M0 13Q4 6 14 12Q20 17 22 8Q25 25 0 15Z'
       : has('walrus')?'M0 10Q19 7 18 23L11 19L10 21L0 15Z'
       :'M0 11Q6 9 11 12L18 10Q15 22 0 14Z';
-    b.p(shape,h,.98).p('M4 13L11 15',null,.77,hairLight);
+    // The tips lift with the smile.
+    if(proud)b.at(-2.3,.2,1,-11,c=>c.p(shape,h,.98).p('M4 13L11 15',null,.77,hairLight));
+    else b.p(shape,h,.98).p('M4 13L11 15',null,.77,hairLight);
   });
   a.p(long?'M-1 3L-3 8L1 9L3 8':'M0 1L-4 9L2 11L5 8',shade(s,-.08),.83,shade(s,-.59));
 }
@@ -422,11 +451,18 @@ function bust(a, o, pick) {
   const [tone,hair,felt,jacket,scarf,features]=cast[o.id];
   const tags=features.split(' '), has=tag=>tags.includes(tag), epic=o.r==='L';
   const tilt=pick()*10-5, tip=pick()*10-5, look=(pick()*3|0)-1;
-  const tie=dye[scarf];
-  coat(a,dye[jacket],tie,has,epic);
-  a.at(0,0,1,tilt,b=>{
-    head(b,skin[tone],dye[hair],tie,has,look);
-    b.at(0,-17,1,tip,c=>hat(c,tags[0],dye[felt],epic?gold:tie,has,epic));
+  const tie=dye[scarf], blink=o.pose==='idle', proud=o.pose==='react';
+  // Dip into the blink. For the reaction lift the chin and square the shoulders.
+  const nod=blink?1:proud?-2:0, turn=blink?2:proud?-3:0;
+  // Keep the nearer twin’s brim clear of the other twin’s eye.
+  const brim=proud&&o.id==='twins'?4:turn;
+  if(proud){
+    a.p('M-10 17H10V32H-10Z',shade(skin[tone],-.24),1);
+    a.at(0,-2.5,1.045,0,b=>coat(b,dye[jacket],tie,has,epic));
+  }else coat(a,dye[jacket],tie,has,epic);
+  a.at(0,nod,1,tilt+turn,b=>{
+    head(b,skin[tone],dye[hair],tie,has,look,o.pose);
+    b.at(0,-17+nod*.65,1,tip+brim,c=>hat(c,tags[0],dye[felt],epic?gold:tie,has,epic));
   });
   props(a,has,o.id);
 }

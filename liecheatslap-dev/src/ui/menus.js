@@ -1,3 +1,5 @@
+import { castBook } from './castbook.js';
+import { arrival } from './arrival.js';
 import { outlook } from '../core/outlook.js';
 import { practice } from './practice.js';
 import { honorState, awardPin, renderHonors } from './honors.js';
@@ -14,7 +16,7 @@ import { MARKS, markSet } from '../core/marks.js';
 import { badge } from '../art/marks.js';
 // Title, new run, gates, collection, settings, how to play.
 import { h, tap, rich, num, mul, set, save, sfx, canBuzz, music, store, now, clamp, wait, roll, pop, onSetting, safe, zoom, onSize } from './core.js';
-import { picture, goodPicture, CardEl, DPR } from './cards.js';
+import { pausePortraitPainting, livingPortrait, picture, goodPicture, CardEl, DPR } from './cards.js';
 import { overlay, btn, closeButton, detail, ask, toast, bigPortrait, RAR, TELL, cardName, cardText, ruleLine } from './sheets.js';
 import { icon } from './icons.js';
 import { portrait, LOOKS } from '../art/looks.js';
@@ -218,7 +220,7 @@ export class Gate extends Screen {
 export class Shelf {
   constructor(app, run, o = {}) { this.app = app; this.run = run; this.o = o; this.el = h('div.shelf'); this.build(); }
   build() {
-    const { run } = this, G = run.game, s = run.s, nj = Math.max(s.jokers.length + Math.max(0, run.jokerSpace()), 1), ni = Math.max(s.items.length + Math.max(0, run.itemSpace()), 1), jw = Math.floor(Math.min(vh() * .115, 96, ((this.o.w || Math.min(vw(), 820)) - 26 - 14 - 5 * (nj - 1) - 5 * (ni - 1)) / (nj + .78 * ni))), iw = Math.floor(jw * .78); this.jw = jw; const J = h('div.sj'); s.jokers.forEach((j, i) => { const el = h('div.jk.st' + (G.jokers[j.id].use ? '.usable' : ''), { style: { width: jw + 'px', height: jw * 1.4 + 'px' } }, goodPicture(G, { kind: 'joker', id: j.id }, jw)); if (j.finish) el.append(h('i.fin.' + j.finish)); this.drag(el, i, J); J.append(el); });
+    const { run } = this, G = run.game, s = run.s, nj = Math.max(s.jokers.length + Math.max(0, run.jokerSpace()), 1), ni = Math.max(s.items.length + Math.max(0, run.itemSpace()), 1), jw = Math.floor(Math.min(vh() * .115, 96, ((this.o.w || Math.min(vw(), 820)) - 26 - 14 - 5 * (nj - 1) - 5 * (ni - 1)) / (nj + .78 * ni))), iw = Math.floor(jw * .78); this.jw = jw; const J = this.row = h('div.sj'); s.jokers.forEach((j, i) => { const el = h('div.jk.st' + (G.jokers[j.id].use ? '.usable' : ''), { style: { width: jw + 'px', height: jw * 1.4 + 'px' } }, livingPortrait(G, j.id, jw, 'shelf')); if (j.finish) el.append(h('i.fin.' + j.finish)); this.drag(el, j, J); J.append(el); });
     const free = run.jokerSpace ? run.jokerSpace() : 0; for (let k = 0; k < Math.min(free, 8); k++) J.append(h('i.slot', { style: { width: jw + 'px', height: jw * 1.4 + 'px' } })); const I = h('div.si'); s.items.forEach((it, i) => { const el = h('div.it', { style: { width: iw + 'px', height: iw * 1.4 + 'px' } }, goodPicture(G, it, iw)); tap(el, () => this.item(i)); I.append(el); }); const ir = run.itemSpace ? run.itemSpace() : 0; for (let k = 0; k < Math.min(ir, 4); k++) I.append(h('i.slot', { style: { width: iw + 'px', height: iw * 1.4 + 'px' } }));
     this.el.replaceChildren(h('div.lab', h('span', `${G.cast.group} · ${s.jokers.length} of ${run.jokerRoom()}`), h('span', `Items ${s.items.length} of ${run.itemRoom()}`)), h('div.rowz', J, I));
   }
@@ -237,17 +239,124 @@ export class Shelf {
       if (r.ok) this.changed(r.did);
     } };
   }
-  joker(i) { const { run } = this; const acts = []; const n = run.s.jokers.length; if (i > 0) acts.push({ label: 'Move left', cls: 'quiet', fn: () => { run.move(i, i - 1); this.changed(); } }); if (i < n - 1) acts.push({ label: 'Move right', cls: 'quiet', fn: () => { run.move(i, i + 1); this.changed(); } }); acts.push(this.saleAction('joker', i)); detail({ game: run.game, run, kind: 'joker', i, actions: acts }); }
+  joker(i) {
+    const { run } = this, j = run.s.jokers[i], acts = [];
+    const step = (label, direction) => ({ label, cls: 'quiet', fn: () => {
+      const current = run.s.jokers.indexOf(j);
+      if (current >= 0) this.move(current, current + direction);
+    } });
+    if (i > 0) acts.push(step('Move left', -1));
+    if (i + 1 < run.s.jokers.length) acts.push(step('Move right', 1));
+    acts.push(this.saleAction('joker', i));
+    detail({ game: run.game, run, kind: 'joker', i, actions: acts });
+  }
+
+  // Moving changes effect order. Keep the actual card nodes, their canvases,
+  // the market artwork, scroll position and gesture targets in place.
+  move(from, to, dragOffset) {
+    const { run, row } = this, card = row.children[from];
+    if (!card || !this.el.isConnected || this.app.run !== run || from === to) return;
+    pausePortraitPainting();
+    const deals = run.val('deals', 0);
+    if (!run.move(from, to).ok) return;
+    row.insertBefore(card, row.children[to + (to > from ? 1 : 0)] || null);
+    const step = this.jw + 5, dx = (from - to) * step;
+    if (!set.calm) {
+      const slide = (el, x) => {
+        if (!x) return;
+        el.animate([{transform:'translateX(' + x + 'px)'}, {transform:'none'}],
+          {duration:145, easing:'cubic-bezier(.15,.75,.35,1)'});
+      };
+      slide(card, dx + (dragOffset || 0));
+      if (dragOffset == null) slide(row.children[from], -dx);
+    }
+    const limitChanged = deals !== run.val('deals', 0);
+    if (this.o.onMove) this.o.onMove(limitChanged);
+    else if (limitChanged) {
+      const label = this.app.screen.el.querySelector('.table-limit');
+      if (label) label.replaceChildren(icon('cards'), outlook(run).limit + ' deals');
+    }
+    // Batch rapid moves just past the drop. The existing lifecycle flushes
+    // pending writes on backgrounding, leaving the screen or starting play.
+    this.app.saveRun(false, false, 115);
+    sfx('deal');
+  }
   item(i) { const { run } = this, it = run.s.items[i], def = { god: run.game.gods, spell: run.game.spells, curse: run.game.curses }[it.kind][it.id]; const acts = [this.saleAction('item', i)]; detail({ game: run.game, run, kind: it.kind, id: it.id, actions: acts, use: def.table ? null : async () => { let t = []; if (def.targets) { t = await pickCards(run, def, tt => run.canUse(i, tt)); if (!t) return; } const r = run.useItem(i, t); if (r.ok) { sfx('power'); showDid(run, r.did); } else { sfx('no'); toast(cant(it.id, r.why)); } this.changed(r.did); } }); }
   changed(did) { this.app.saveRun(true); (this.o.onChange || (() => this.app.screen.build?.()))(did); }
-  drag(el, i, J) { let sx, x0, on = false, moved = false; el.style.touchAction = 'pan-y'; el.classList.add('tap'); el.addEventListener('pointerdown', e => { if (e.button) return; on = true; moved = false; sx = e.clientX; el.setPointerCapture(e.pointerId); }); el.addEventListener('pointermove', e => { if (!on) return; const d = e.clientX - sx; if (Math.abs(d) > 9) moved = true; if (moved) { el.style.transform = `translate(${d / zoom}px,-8px) rotate(${clamp(d / 14, -7, 7)}deg)`; el.style.zIndex = 5; } }); const end = e => { if (!on) return; on = false; el.style.transform = ''; el.style.zIndex = ''; if (!moved) { sfx('click'); this.joker(i); return; } const w = (this.jw + 6) * zoom, to = clamp(i + Math.round((e.clientX - sx) / w), 0, this.run.s.jokers.length - 1); if (to !== i) { this.run.move(i, to); sfx('deal'); this.changed(); } }; el.addEventListener('pointerup', end); el.addEventListener('pointercancel', () => { on = false; el.style.transform = ''; }); }
+  drag(el, character, row) {
+    el.style.touchAction = 'pan-y';
+    el.classList.add('tap');
+    el.tabIndex = 0;
+    el.dataset.key = character.key;
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', this.run.game.jokers[character.id].name);
+    const index = () => this.run.s.jokers.indexOf(character);
+    const open = () => { if (index() >= 0) { sfx('click'); this.joker(index()); } };
+    el.addEventListener('keydown', e => {
+      if (e.repeat || !['Enter', ' '].includes(e.key)) return;
+      e.preventDefault(); e.stopPropagation(); open();
+    });
+    el.addEventListener('click', e => { if (!e.detail && !e.defaultPrevented) open(); });
+
+    let start, y, from, target, moved, dx;
+    el.addEventListener('pointerdown', e => {
+      if (e.button || e.isPrimary === false || this.pointer != null || index() < 0) return;
+      pausePortraitPainting();
+      this.pointer = e.pointerId;
+      start = e.clientX; y = e.clientY; from = target = index(); dx = 0; moved = false;
+      el.setPointerCapture(e.pointerId);
+    });
+    const steer = e => {
+      dx = (e.clientX - start) / zoom;
+      const pitch = this.jw + 5, n = this.run.s.jokers.length;
+      dx = clamp(dx, -from * pitch - 12, (n - 1 - from) * pitch + 12);
+      el.style.transform = 'translate3d(' + dx + 'px,' + (set.calm ? 0 : -7) + 'px,0)';
+      const next = clamp(from + Math.round(dx / pitch), 0, n - 1);
+      if (next === target) return;
+      target = next;
+      for (let i=0; i<n; i++) {
+        if (i === from) continue;
+        const shift = i > from && i <= target ? -pitch : i < from && i >= target ? pitch : 0;
+        row.children[i].style.transform = shift ? 'translateX(' + shift + 'px)' : '';
+      }
+    };
+    el.addEventListener('pointermove', e => {
+      if (this.pointer !== e.pointerId) return;
+      if (!moved) {
+        if (Math.abs(e.clientX - start) <= 7) return;
+        moved = true;
+        for (const node of row.children) node.getAnimations?.().forEach(a => a.cancel());
+        row.classList.add('dragging'); el.classList.add('lifted');
+      }
+      steer(e);
+    });
+    const finish = (e, cancel) => {
+      if (this.pointer !== e.pointerId) return;
+      this.pointer = null;
+      if (moved) {
+        if (!cancel) steer(e);
+        row.classList.remove('dragging'); el.classList.remove('lifted');
+        for (const node of row.children) node.style.transform = '';
+        if (!cancel && from !== target && index() === from) this.move(from, target, dx);
+      } else if (!cancel && Math.abs(e.clientY - y) < 13) open();
+    };
+    el.addEventListener('pointerup', e => finish(e, false));
+    for (const type of ['pointercancel','lostpointercapture']) el.addEventListener(type, e => finish(e,true));
+  }
 }
 export const WHYNOT = { gold: 'Not enough gold.', room: 'No room for that.', targets: 'Pick the right number of cards.', phase: 'Not now.', sold: 'Already sold.' };
 
 const CANT = { s_names: 'No room for more items.', s_voices: 'No room for more items.', s_purse: 'You have no gold for this.', s_market: 'Recruit someone first.', s_company: 'Your row is full.', s_again: 'There is nothing to repeat yet, or no room for it.', s_shine: 'You need someone in your row without a finish.', s_forgetting: 'Your deck has to keep at least 14 cards.', s_becoming: 'Pick two different cards.', c_thin: 'Choose someone who still uses a slot.', c_jewels: 'Recruit someone first.', c_twin: 'Recruit someone first.', c_guest: 'Your row is full.', c_soul: 'Your row is full.' };
 export const cant = (id, why) => why === 'targets' ? WHYNOT.targets : CANT[id] || WHYNOT[why] || 'That can’t be used now.';
 export function showDid(run, did = []) { // say what a spell or god did
-  const G = run.game, ups = did.filter(d => d.type === 'combo'); if (ups.length > 3) toast(`{${ups.length} ${G.id !== 'slap' ? 'moves' : 'combos'}} went up a level`); for (const d of did) { if (d.type === 'combo' && ups.length > 3) continue; if (d.type === 'combo') toast(`{${G.combos[d.id].name}} is now level ${d.level}`); else if (d.type === 'known') toast(`You can now use {${G.combos[d.id].name}}`); else if (d.type === 'gold' && d.amount) toast((d.amount > 0 ? 'You gain ' : 'You lose ') + `{${Math.abs(d.amount)} gold}`); else if (d.type === 'jokerNew') toast(`{${G.jokers[d.id]?.name || 'A ' + G.cast.one}} joins you`, d.id ? goodPicture(G, { kind: 'joker', id: d.id }, 34) : null); else if (d.type === 'joker' && d.finish) toast(`{${G.jokers[d.id].name}} is now ${G.finishes[d.finish].name}`); else if (d.type === 'jokerGone') toast(`{${G.jokers[d.id]?.name || 'A ' + G.cast.one}} is gone`); else if (d.type === 'item') toast(`You get {${run.name(d.kind, d.id)}}`); else if (d.type === 'gatekeeper') toast(`{${G.gatekeepers[d.id].name}} now stands at this gate`); else if (d.type === 'nothing') toast('Nothing happens this time.'); }
+  const G = run.game;
+  const guest = did.find(d => d.type === 'jokerNew' && G.jokers[d.id]?.r === 'L');
+  if (guest) {
+    // Let a one-pick receipt close first so the new dialog owns focus.
+    queueMicrotask(() => arrival(G, guest.id, 'earned'));
+    did = did.filter(d => d !== guest);
+  }
+  const ups = did.filter(d => d.type === 'combo'); if (ups.length > 3) toast(`{${ups.length} ${G.id !== 'slap' ? 'moves' : 'combos'}} went up a level`); for (const d of did) { if (d.type === 'combo' && ups.length > 3) continue; if (d.type === 'combo') toast(`{${G.combos[d.id].name}} is now level ${d.level}`); else if (d.type === 'known') toast(`You can now use {${G.combos[d.id].name}}`); else if (d.type === 'gold' && d.amount) toast((d.amount > 0 ? 'You gain ' : 'You lose ') + `{${Math.abs(d.amount)} gold}`); else if (d.type === 'jokerNew') toast(`{${G.jokers[d.id]?.name || 'A ' + G.cast.one}} joins you`, d.id ? goodPicture(G, { kind: 'joker', id: d.id }, 34) : null); else if (d.type === 'joker' && d.finish) toast(`{${G.jokers[d.id].name}} is now ${G.finishes[d.finish].name}`); else if (d.type === 'jokerGone') toast(`{${G.jokers[d.id]?.name || 'A ' + G.cast.one}} is gone`); else if (d.type === 'item') toast(`You get {${run.name(d.kind, d.id)}}`); else if (d.type === 'gatekeeper') toast(`{${G.gatekeepers[d.id].name}} now stands at this gate`); else if (d.type === 'nothing') toast('Nothing happens this time.'); }
   const cards = did.filter(d => ['card', 'cardNew', 'cardGone'].includes(d.type)); if (cards.length) { const c = cards.filter(d => d.type === 'card').length, n = cards.filter(d => d.type === 'cardNew').length, g = cards.filter(d => d.type === 'cardGone').length; if (c && c <= 3) for (const d of cards.filter(d => d.type === 'card')) toast(`{${cardName(d.card, run.s.game)}}`, picture('face', { ...d.card, game: run.s.game }, 34)); else if (c) toast(`{${c} cards} changed`); if (n) toast(`{${n === 1 ? '1 card' : n + ' cards'}} added to your deck`, picture('face', { ...cards.find(d => d.type === 'cardNew').card, game: run.s.game }, 34)); if (g) { const G1 = cards.filter(d => d.type === 'cardGone' && d.card); if (g <= 2 && G1.length === g) for (const d of G1) toast(`{${cardName(d.card, run.s.game)}} is gone from your deck`, picture('face', { ...d.card, game: run.s.game }, 34)); else toast(`{${g} cards} gone from your deck`); } }
 }
 
@@ -302,17 +411,38 @@ export function showCombos(run) { const G = run.game, s = run.s, known = new Set
 
 // --- collection ---------------------------------------------------------------------------------
 export class Collection extends Screen {
-  constructor(app) { super(app, 'coll', app.mode); this.tab = 'jokers'; this.build(); }
+  constructor(app) { super(app, 'coll', app.mode); this.tab = 'jokers'; this.offs.push(()=>this.io?.disconnect()); this.build(); }
   resized() { this.fill(); }
   build() { const G = GAMES[this.app.mode]; this.tabs = h('div.tabsrow'); this.body = h('div.body.grid'); this.el.replaceChildren(hallCanvas(this.app.mode, true), h('div.veil'), head(GNAME[this.app.mode] + ' collection', () => this.app.title()), this.tabs, this.body); this.fill(); }
   fill() {
     const { app } = this, g = app.mode, G = GAMES[g], pr = app.profile, T = [['jokers', G.cast.many], ['honors', 'Achievements'], ['record', 'Record'], ['progress', 'Progress'], ['legends', G.cast.legends], ['gods', g==='cheat' ? 'Posters' : g === 'lie' ? 'Tractor Cards' : 'Gods'], ['spells', 'Spells'], ['curses', 'Curses'], ['amulets', 'Amulets'], ['rivals', 'Regulars'], ['gatekeepers', 'Gatekeepers']]; this.tabs.replaceChildren(...T.map(([id, n]) => h('button.tb' + (this.tab === id ? '.on' : ''), { tap: () => { this.tab = id; sfx('click'); this.fill(); this.body.scrollTop = 0; } }, n))); requestAnimationFrame(() => this.tabs.querySelector('.on')?.scrollIntoView({ inline: 'center', block: 'nearest' })); this.io?.disconnect(); const w = clamp((Math.min(vw(), 900) - 30) / Math.max(4, Math.floor(Math.min(vw(), 900) / 92)) - 8, 62, 100);
+    if (this.tab === 'jokers' || this.tab === 'legends') return castBook(this);
     if (this.tab === 'honors') return renderHonors(this);
     if (this.tab === 'progress') return this.progress();
-    if (this.tab === 'record') return this.record(); const kind = { legends: 'joker', jokers: 'joker', gods: 'god', spells: 'spell', curses: 'curse', amulets: 'amulet', rivals: 'rival', gatekeepers: 'gatekeeper' }[this.tab], all = this.tab === 'legends' ? Object.keys(G.jokers).filter(id=>G.jokers[id].r==='L') : Object.keys(G[this.tab]), seen = all.filter(i => pr.found(g, kind, i)); const io = this.io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); e.target._draw(); } }, { root: this.body, rootMargin: '300px' });
-    this.body.className = 'body grid'; this.body.replaceChildren(h('p.tally', `${seen.length} of ${all.length} found`),
-      this.tab==='legends' ? h('div.legendhelp',btn('How to find ' + G.cast.legends,()=>openGuide(g,'legends'),'small quiet')) : null,
-      ...all.map(id => { const f = pr.found(g, kind, id), people = kind === 'rival' || kind === 'gatekeeper', el = h('button.cell' + (f ? '' : '.unk'), { style: { width: w + 'px', height: w * (people ? 1.16 : 1.4) + 'px' }, 'aria-label': f ? G[this.tab==='legends'?'jokers':this.tab][id].name : 'Not found yet' }); el._draw = () => { el.append(f ? people ? bigPortrait(id, w, {}, g) : goodPicture(G, { kind, id }, w) : h('div.mystery', icon(kind === 'joker' && !pr.open(g, 'jokers', id) ? 'lock' : 'help'))); }; io.observe(el); tap(el, () => { sfx('click'); if (f) return people ? detail({ game: G, kind: 'rival', id }) : detail({ game: G, kind, id, lore: 1 }); const goal = kind === 'joker' && !pr.open(g, 'jokers', id) ? pr.goal(g, 'jokers', id) : null; toast(goal ? `Locked. ${goal.text}${goal.need > 1 ? ` (${num(goal.have)} of ${num(goal.need)})` : ''}` : people ? 'You haven’t met yet.' : this.tab==='legends' ? 'Available through {' + G.curses.c_soul.name + '} in a regular run.' : 'Not found yet.'); }); return el; }));
+    if (this.tab === 'record') return this.record();
+    const kind = { gods:'god', spells:'spell', curses:'curse', amulets:'amulet', rivals:'rival', gatekeepers:'gatekeeper' }[this.tab];
+    const all = Object.keys(G[this.tab]), seen = all.filter(i => pr.found(g,kind,i));
+    const people = kind === 'rival' || kind === 'gatekeeper';
+    const io = this.io = new IntersectionObserver(es => {
+      for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); e.target._draw(); }
+    }, {root:this.body,rootMargin:'300px'});
+    this.body.className = 'body grid';
+    this.body.replaceChildren(h('p.tally', seen.length + ' of ' + all.length + ' found'), ...all.map(id => {
+      const found = pr.found(g,kind,id);
+      const el = h('button.cell' + (found ? '' : '.unk'), {
+        style:{width:w+'px',height:w*(people?1.16:1.4)+'px'},
+        'aria-label':found ? G[this.tab][id].name : 'Not found yet'
+      });
+      el._draw = () => el.append(found ? people ? bigPortrait(id,w,{},g) : goodPicture(G,{kind,id},w)
+        : h('div.mystery',icon('help')));
+      io.observe(el);
+      tap(el,()=>{
+        sfx('click');
+        if (found) return people ? detail({game:G,kind:'rival',id}) : detail({game:G,kind,id,lore:1});
+        toast(people ? 'You haven’t met yet.' : 'Not found yet.');
+      });
+      return el;
+    }));
   }
   progress() {
     const {book,pins} = honorState(this.app);

@@ -174,6 +174,35 @@ function chip(a,t) {
 }
 
 const S = { // every sound effect in the game
+  paper: (a,t) => { a.hiss(t,.105,{f:500,fTo:3200,v:.087}); a.hiss(t+.047,.15,{f:2200,fTo:570,v:.094}); },
+  // Short nonmusical arrival sounds. All sources pass through the FX bus.
+  legend(a, t, {mode,index=0}) {
+    const k = 1 + (index - 4.5) * .029;
+    const ring = (f,when,duration,level) => {
+      for (const [partial,scale] of [[1,1],[1.48,.46],[2.63,.24],[3.56,.13]])
+        a.tone(f*k*partial,t+when,duration/Math.sqrt(partial),{v:level*scale,rev:.23});
+    };
+    if (mode === 'lie') {
+      // A barn door latch, fluttering wings and a cowbell.
+      a.tek(t,.32); a.dum(t+.05,.38);
+      for (let i=0;i<4;i++) a.hiss(t+.065+i*.082,.085,{a:.025,f:460+i*75,fTo:1700,v:.105-i*.014});
+      ring(735,.36,.83,.28); ring(713,.46,.41,.11);
+    } else if (mode === 'cheat') {
+      // Two boot heels on timber and a pair of loose spurs.
+      for (const d of [.01,.235]) {
+        a.dum(t+d,.53); a.tek(t+d+.016,.36);
+        a.hiss(t+d+.037,.13,{f:270,fTo:980,v:.18});
+      }
+      ring(1630,.31,.51,.17); ring(1813,.345,.62,.12);
+      a.jingle(t+.43,.15);
+    } else {
+      // Stone doors slide open. A bronze disc rings in the chamber.
+      a.hiss(t,.48,{f:180,fTo:1040,v:.23,a:.12});
+      a.tone(67*k,t,.57,{v:.42,type:'triangle',to:42});
+      a.hiss(t+.32,.24,{f:3200,fTo:380,v:.105});
+      ring(314,.34,1.25,.36); ring(317,.35,1.19,.13);
+    }
+  },
   click: (a, t) => { a.ka(t, .3); a.tone(620, t, .05, { v: .12, type: 'triangle' }); }, no: (a, t) => { a.tone(150, t, .14, { to: 96, v: .34, type: 'triangle', lp: 700 }); a.tone(142, t + .09, .14, { to: 88, v: .28, type: 'triangle', lp: 600 }); },
   switch: (a, t) => { a.pluck(57, t, { v: .45 }); a.pluck(64, t + .06, { v: .4 }); a.tek(t, .2); },
   deal:slide,

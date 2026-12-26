@@ -201,7 +201,8 @@ function collar(a, cloth, accent, rank) {
 }
 
 // En face portraits have their own wig, headdress, inlaid eyes and beard.
-function frontal(a, hair, crown, skin, cloth, accent, has, r) {
+function frontal(a, hair, crown, skin, cloth, accent, has, r, pose) {
+  const idle = pose === 'idle', react = pose === 'react';
   const deep = shade(skin,-.34), gleam = shade(skin,.3);
   const wig = hair === 'wrap' ? '#f8e2b7' : hair === 'nemes' ? cloth : '#251e31';
   const long = ['long','nemes'].includes(hair);
@@ -211,7 +212,10 @@ function frontal(a, hair, crown, skin, cloth, accent, has, r) {
   if(hair === 'scarab') {
     a.at(0,-30,.69,0,b=>P.flame(b));
     a.at(0,-2,.69,0,b=>B.scarab(b,{c:'#18659c',wings:1}));
-    twins(b=>b.e(7,-13,4,2.3,light,.9,null,-18).o(7,-13,1.6,ink,0));
+    twins(b=>{
+      if(idle) b.p('M3-13Q7-10 11-14',null,1.4,gold);
+      else b.e(7,-13,4,react?3.2:2.3,light,.9,null,-18).o(7,-13,1.6,ink,0);
+    });
     return;
   }
 
@@ -241,10 +245,20 @@ function frontal(a, hair, crown, skin, cloth, accent, has, r) {
   const gaze = r()*2-1, tilt = has('grim') ? -1.9 : r()*3 - 1.3;
   const brow = has('onyx') || has('sky') ? gold : ink;
   twins(b=>{
-    b.p('M2 0 Q7-7 14-2L18-4 14 0Q8 6 2 0Z',C.white,.95);
-    b.o(8+gaze,-.4,2.9,ink,0).o(7.1+gaze,-1.5,.85,light,0);
-    b.p('M2 0 Q7-7 14-2L18-4',null,1.6,brow);
-    b.l(`2,${-7-tilt} 10,-9 16,${-7+tilt}`,1.9,brow);
+    if(idle) {
+      b.p('M2 0Q8 4 14 0L18-3',null,1.7,brow);
+      b.l('2,-6 10,-7 16,-6',1.9,brow);
+    } else if(react) {
+      b.p('M2 0Q7-9 14-2L18-5 14 0Q8 7 2 0Z',C.white,.95);
+      b.o(8+gaze*.6,-.8,3.2,ink,0).o(7+gaze*.6,-2,1.1,light,0);
+      b.p('M2 0Q7-9 14-2L18-5',null,1.6,brow);
+      b.l(`2,${-8-tilt} 10,-11 16,${-8+tilt}`,1.9,brow);
+    } else {
+      b.p('M2 0 Q7-7 14-2L18-4 14 0Q8 6 2 0Z',C.white,.95);
+      b.o(8+gaze,-.4,2.9,ink,0).o(7.1+gaze,-1.5,.85,light,0);
+      b.p('M2 0 Q7-7 14-2L18-4',null,1.6,brow);
+      b.l(`2,${-7-tilt} 10,-9 16,${-7+tilt}`,1.9,brow);
+    }
     if(has('old')) {
       b.l('6,5 11,5 14,3',.75,deep).l('7,10 10,14 10,17',.74,deep);
       b.l('2,-11 10,-12',.6,deep);
@@ -257,7 +271,12 @@ function frontal(a, hair, crown, skin, cloth, accent, has, r) {
   a.p('M0 0L-3 8 0 9 3 8',deep,.6,ink);
   a.l('-1,2 -2,7',.8,gleam);
   a.s('-6,14! -2,12 0,13 2,12 6,14! 0,17',has('onyx') ? gold : '#bb4939',.55);
-  a.l(has('grin')?'-7,12 0,15 7,12':'-6,14 0,14.5 6,14',.9);
+  if(react && has('grin')) {
+    a.p('M-7 12Q0 15 7 12Q0 23-7 12Z',ink,.7);
+    a.l('-5,13.5 0,14.5 5,13.5',1.4,C.white);
+  } else if(react && !has('grim')) {
+    a.l(has('scar') || has('old') ? '-6,14 0,14.5 7,11' : '-7,12 0,15 7,12',1.1);
+  } else a.l(has('grin')?'-7,12 0,15 7,12':'-6,14 0,14.5 6,14',.9);
   if(has('false') || has('goat')){
     a.p('M-4 21H4L3 35 0 39-3 35Z',cloth,.9);
     for(let y=24;y<35;y+=3)a.l(`-3,${y} 0,${y+1.5} 3,${y}`,.55,gold);
@@ -297,7 +316,7 @@ function frontal(a, hair, crown, skin, cloth, accent, has, r) {
   if(hair==='bob'){
     for(let i=-3;i<=3;i++)a.p(`M${i*5-2}-16l2 5 2-5Z`,ink,.7);
   }
-  if(has('grin'))a.l('-4,14.5 0,15 4,14.5',1.3,C.lime);
+  if(has('grin') && !react)a.l('-4,14.5 0,15 4,14.5',1.3,C.lime);
   if(crown==='-' || hair==='wrap')a.o(0,-19,4.2,accent,.8).o(0,-19,2,gold,0);
   else a.p('M0-26L5-20 0-12-5-20Z',accent,.9);
   sparkle(a,-1,-20,.48);
@@ -344,6 +363,9 @@ function attribute(a, id, icon, cloth, skin) {
 export function portrait(a, o) {
   const [style, crown, icon, palette, ...traits] = court[o.id].split(' ');
   const has = name => traits.includes(name);
+  const idle = o.pose === 'idle', react = o.pose === 'react';
+  const nod = idle ? 1.25 : react ? -2.25 : 0;
+  const turn = idle ? 3 : react ? -5 : 0;
   const beast = style.startsWith('@') ? style.slice(1) : null;
   const r = rng(o.id);
   const rank = o.r || 'C';
@@ -366,7 +388,7 @@ export function portrait(a, o) {
     collar(b,cloth,accent,rank);
     if(has('front')) {
       const high = ['double','atef','horns','plumes','flame','moon','reeds','feather','star'].includes(crown);
-      b.at(0,high?-7:-11,high ? .9 : 1,0,q=>frontal(q,style,crown,skin,cloth,accent,has,r));
+      b.at(0,(high?-7:-11)+nod,high ? .9 : 1,turn*.7,q=>frontal(q,style,crown,skin,cloth,accent,has,r,o.pose));
     } else {
       const hair = beast ? (beast==='serpent'?'none':'long') : style;
       const headdress = crown==='-' ? undefined : crown;
@@ -384,18 +406,30 @@ export function portrait(a, o) {
         mouth:has('gasp')?'gape':has('grin')?'smile':has('grim')?'grim':'flat',
         eye: has('sleep') ? .12 : .75+r()*.46, brow:has('grim')?1:r()*2-1, look:r()*1.6-.7,
       };
+      // Keep the original random draws above so tilts remain relative to the base portrait.
+      if(idle) {
+        mood.eye = has('sleep') ? .55 : .08;
+        mood.look = -.55;
+        mood.brow *= .3;
+        if(has('gasp')) mood.mouth = 'flat';
+      } else if(react) {
+        mood.eye = 1.26;
+        mood.look = .58;
+        mood.brow = has('grim') ? 1 : has('grin') ? -.85 : .45;
+        mood.mouth = has('grim') ? 'grim' : beast || has('grin') ? 'talk' : 'smile';
+      }
       if(has('twins')) {
-        for(const side of [-1,1]) b.at(side*12,-10,.41,0,q=>head(q,details,mood),side<0);
+        for(const side of [-1,1]) b.at(side*12,-10+nod,.41,turn*side,q=>head(q,details,mood),side<0);
         b.o(0,-38,10,C.red,1).o(0,-38,8,null,1,gold);
       } else {
         const tall = ['reeds','white','red','feather','double','atef','plumes','house','flame','horns'].includes(crown)||beast==='hare';
         const mid = ['moon','key','disc','blue','scales','scorpion','cone'].includes(crown)||['cat','jackal','set','bull'].includes(beast);
         const scale = tall ? .427 : mid ? .48 : beast ? .515 : .59;
-        const y = tall?-3:mid?-7:-14;
+        const y = (tall?-3:mid?-7:-14) + (tall && react ? -1 : nod);
         const x = beast==='crocodile'?-11:beast==='ibis'?-8:beast?-5:-3;
-        b.at(x,y,scale,r()*13-7,q=>{
+        b.at(x,y,scale,r()*13-7+turn,q=>{
           head(q,details,mood);
-          if(has('sleep') && !beast)q.l('-1,-7 11,-3 23,-7',1.55);
+          if(has('sleep') && !beast && !idle && !react)q.l('-1,-7 11,-3 23,-7',1.55);
           if(crown==='hood'){
             q.l('-51,64 -52,17 -46,-16 -28,-38 5,-48',1.35,shade(cloth,.38));
             q.l('-41,64 -38,27 -31,7',.9,shade(cloth,.28));
@@ -411,7 +445,7 @@ export function portrait(a, o) {
           b.p('M-33 21Q-3 33 33 21',null,1.2,ink);
         }
         if(!beast && ['nemes','long','bob'].includes(hair) && !headdress)
-          b.at(x,y,.6,0,q=>q.o(-31,-36,5,gold,.75));
+          b.at(x,y,.6,turn,q=>q.o(-31,-36,5,gold,.75));
       }
     }
     b.at(0,0,1,0,q=>attribute(q,o.id,icon,cloth,skin),o.id==='ferryman');
