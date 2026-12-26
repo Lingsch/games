@@ -1,6 +1,6 @@
 // A run: gates, tables, gold, the shop, items and saves. Knows nothing about slapping or lying: the game it is
 // given supplies decks, jokers, rivals and the table itself (see src/core/slap/game.js for the shape).
-import { currentCurve, targetFactor } from './pressure.js';
+import { currentCurve, targetFactor, endlessFactor } from './pressure.js';
 import { creditGold, enlist, newJournal, recordTable } from './journal.js';
 import { Rng } from './rng.js';
 import { Effects, jokerSources, freshState } from './effects.js';
@@ -49,7 +49,7 @@ export class Run {
     // Lie and Classic always split one deck. An explicit Slap opt-out applies only to this run.
     const shared = game.id !== 'slap' || mode === 'classic' || (o.shared ?? o.rules?.shared ?? true);
     const run = new Run({
-      v: 1, game: game.id, mode, ...(mode === 'run' && o.curve !== 25 ? {curve: [26,261].includes(o.curve) ? o.curve : currentCurve} : {}), seed: String(o.seed), rng: Rng.from(o.seed, 'run').s, deck, heart,
+      v: 1, game: game.id, mode, ...(mode === 'run' && o.curve !== 25 ? {curve: [26,261,280].includes(o.curve) ? o.curve : currentCurve} : {}), seed: String(o.seed), rng: Rng.from(o.seed, 'run').s, deck, heart,
       gate: 1, round: 0, gates: o.gates || 8, endless: false, phase: 'offer',
       gold: o.gold == null ? 4 : o.gold,
       jokers: [], items: [], amulets: [], omens: [], thin: 0, used: null,
@@ -143,7 +143,7 @@ export class Run {
   betAt(gate, round) {
     const list = this.game.bets, over = Math.max(0, gate - list.length);
     let bet = list[Math.min(gate, list.length) - 1] * [1, 1.5, 2][round];
-    if (over) bet *= Math.pow(2.4, over) * Math.pow(1.12, over * over);
+    if (over) bet *= endlessFactor(this.s, over);
     return bet * targetFactor(this.s, gate) * this.game.levelRules(this.s.heart, this.s.rules).bets * (this.game.decks[this.s.deck].bets || 1) * (this.game.tableBet ? this.game.tableBet(this, gate, round) : 1);
   }
 
@@ -446,7 +446,12 @@ export class Run {
     const value = this.val('sellFull',false) ? 3 : 1;
     return x.purchaseTable===this.s.stats.tables ? Math.min(value,x.cost) : value;
   }
-  rerollPrice() { return this.s.shop.free ? 0 : Math.max(0, this.val('reroll', 5) + this.s.shop.rerolls); }
+  rerollPrice() {
+    // The wheel pays for the first two refreshes. Free draws do not run
+    // up the price of the next one or reset discounts from the lineup.
+    const shop = this.s.shop, paid = shop.rerolls - (shop.free ? 2 : 0);
+    return paid < 0 ? 0 : Math.max(0, this.val('reroll', 5) + paid);
+  }
 
   // Destruction is an item or joker effect. There is no repeatable market service.
   canCut(n) { return this.s.cards.length - n >= 14; }
@@ -680,9 +685,31 @@ export class Run {
 
   move(from, to) {
     const list = this.s.jokers;
-    if (!list[from] || to < 0 || to >= list.length) return no('phase');
+    if (!Number.isInteger(from) || !Number.isInteger(to) || !list[from] || to < 0 || to >= list.length) return no('phase');
+    if (from === to) return ok;
+    const t = this.table, s = t?.s, flags = s?.saved || s?.once;
+    const before = flags && t.fx.sources();
     list.splice(to, 0, list.splice(from, 1)[0]);
     this.dirty();
+    // A paid multiplier, a previously played claim and a once-only reward
+    // can all occupy the same flag on a copier. Park it with its own power
+    // while it is copying something else. Keep tap counts on the card.
+    if (flags) {
+      for (const e of t.fx.sources()) {
+        if (e.by !== 'joker' || e.finish) continue;
+        const old = before.find(o => o.key === e.key);
+        if (!old || old.as === e.as || !(old.copy || e.copy)) continue;
+        if (old.copy && flags[e.key] != null) {
+          (s.copyFlags ??= {})[e.key + '/' + old.as] = flags[e.key];
+          delete flags[e.key];
+        }
+        const key = e.key + '/' + e.as;
+        if (e.copy && s.copyFlags?.[key] != null) {
+          flags[e.key] = s.copyFlags[key];
+          delete s.copyFlags[key];
+        }
+      }
+    }
     return ok;
   }
 
@@ -809,7 +836,7 @@ export class Run {
       const x = { run: this, t: this.table, gold: this.table ? this.table.s.gold : this.s.gold };
       let now = logic.now ? logic.now({ st: j.state, i }, x) : null;
       if (logic.copies) {
-        const e = this.fx.sources().find(q => q.by === 'joker' && q.i === i && !q.finish);
+        const e = (this.table || this).fx.sources().find(q => q.by === 'joker' && q.i === i && !q.finish);
         now = e && e.as !== j.id ? `{${this.game.jokers[e.as].name}}` : 'nothing';
       }
       if (now) out += ` (now ${now})`;

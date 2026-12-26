@@ -52,7 +52,7 @@ test('Finale prices and deck clocks stay attached to the original run',()=>{
     ['lie','standard',[151200,268800],[166300,295700],[14,15]],
     ['cheat','standard',[50400,55400],[61500,67600],[9,9]]
   ]){
-    for (const [index,curve] of [261,undefined].entries()){
+    for (const [index,curve] of [261,280].entries()){
       const a=make(game,{deck,curve});
       for(const r of [Run.load(a.save()),restartRun(a)]) {
         const p=outlook(r);

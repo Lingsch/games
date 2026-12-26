@@ -166,7 +166,7 @@ export function pinStrip(app, before) {
       'data-pin':pins[0].mode, 'data-count':n},
     h('span.pin-bunch', pins.slice(0,3).map((a,i)=>h('span.pin-burst',medal(a, i ? 42 : 48)))),
     h('span.pin-caption',h('small',label),h('strong', n<3 ? names.join(' · ') : names[0]+' +'+(n-1))),
-    h('i.pin-foil',{'aria-hidden':'true'}));
+    h('span.pin-sheen',{'aria-hidden':'true'},h('i.pin-foil')));
   // Animate the actual nodes once. Rotating a phone may reattach this strip
   // to a rebuilt results screen. It must not trigger a second celebration.
   if (!set.calm && set.speed < 4 && strip.animate) requestAnimationFrame(()=>{

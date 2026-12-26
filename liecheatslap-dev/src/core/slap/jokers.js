@@ -1,6 +1,7 @@
 // What every Slap joker does. Names and wording are in src/content/slap.js; this follows that wording.
 // See src/core/effects.js for how a joker is put together.
 import { isHigh, rankOf, isCourt, isRed, isBlack, isSuit, worth, SUITS } from '../cards.js';
+import { cappedIncome } from '../effects.js';
 
 // --- small helpers
 const pile = f => ({ on: { pile: (x, me) => f(x.s, x.t, me) } });
@@ -65,7 +66,8 @@ export const JOKER_LOGIC = {
   rowers_drum: {
     init: () => ({ n: 0 }),
     on: {
-      pile: ({ s }, me) => { if (s.grade === 'perfect') me.grow('n', 1); s.mult(n(me)); },
+      taking: ({ grade }, me) => { if (grade === 'perfect') me.grow('n', 1); },
+      pile: ({ s }, me) => { s.mult(n(me)); },
       wrong: (x, me) => { if (n(me) > 0) { me.grow('n', -Math.min(5, n(me))); me.say(plus(n(me), 'mult')); } },
     },
     now: me => plus(n(me), 'mult'),
@@ -87,13 +89,7 @@ export const JOKER_LOGIC = {
   // --- gold
   tax_scribe: { on: { settle: ({ pay }) => pay(4) } },
   tomb_robber: { on: { knockout: ({ t }, me) => { t.addGold(3, 'joker', me); me.say('+3 gold'); } } },
-  beggars_bowl: {
-    init: () => ({ n: 0 }),
-    on: {
-      start: (x, me) => { me.grow('n', -n(me)); },
-      rivalWrong: ({ t }, me) => { if (n(me) < 5) { me.grow('n', 1); t.addGold(1, 'joker', me); me.say('+1 gold'); } },
-    },
-  },
+  beggars_bowl: cappedIncome('rivalWrong', 1, 5),
   salt_trader: pile(s => { if (s.size >= 9) s.gold(3); }),
   pawned_necklace: mods({ debt: v => v + 20 }),
   court_jeweler: { on: { card: ({ t, s, card }) => { if (isCourt(card) && t.odds(1, 5)) s.gold(1); } } },
@@ -157,7 +153,14 @@ export const JOKER_LOGIC = {
   scribes_palette: perCard(rank(6, 10), s => s.chips(12)),
 
   // --- things that grow or fade
-  unfinished_pyramid: { init: () => ({ n: 0 }), on: { pile: ({ s }, me) => { me.grow('n', 2); s.chips(n(me)); } }, now: me => plus(n(me), 'chips') },
+  unfinished_pyramid: {
+    init: () => ({ n: 0 }),
+    on: {
+      taking: (x, me) => { me.grow('n', 2); },
+      pile: ({ s }, me) => { s.chips(n(me)); },
+    },
+    now: me => plus(n(me), 'chips'),
+  },
   rising_nile: { init: () => ({ n: 0 }), on: { settle: ({ won }, me) => { if (won) { me.grow('n', 3); me.say(plus(n(me), 'mult')); } }, pile: ({ s }, me) => { s.mult(n(me)); } }, now: me => plus(n(me), 'mult') },
   shedding_snake: { init: () => ({ n: 0 }), on: { god: (x, me) => { me.grow('n', 0.1); me.say(times(1 + n(me))); }, pile: ({ s }, me) => { s.xmult(x1(n(me))); } }, now: me => times(1 + n(me)) },
   royal_tally: { init: () => ({ n: 0 }), on: { knockout: (x, me) => { me.grow('n', 0.1); me.say(times(1 + n(me))); }, pile: ({ s }, me) => { s.xmult(x1(n(me))); } }, now: me => times(1 + n(me)) },
@@ -274,7 +277,12 @@ export const JOKER_LOGIC = {
   ra: again(() => true),
   thoth: {
     init: () => ({ n: 0 }),
-    on: { pile: ({ s }, me) => { me.grow('n', 1); if (n(me) % 5 === 0) s.xmult(5); } },
+    // Advance each owner once before the left-to-right scoring pass. A
+    // shadow on either side then reads the same completed pile count.
+    on: {
+      taking: (x, me) => { me.grow('n', 1); },
+      pile: ({ s }, me) => { if (n(me) > 0 && n(me) % 5 === 0) s.xmult(5); },
+    },
     now: me => { const left = 5 - (n(me) % 5); return left === 1 ? '{next pile}' : `in {${left} piles}`; },
   },
   nut: {

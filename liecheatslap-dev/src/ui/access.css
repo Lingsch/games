@@ -1,0 +1,76 @@
+/* A bright inner edge against dark wood, and a dark outer edge on paper.
+   Use an inset ring on segmented choices so rounded clipping cannot hide it. */
+#app :focus-visible,html.pad-focus #app :focus:not(.over) {
+  outline:3px solid #fff26e;outline-offset:1px;box-shadow:0 0 0 6px #0f0e18;
+}
+#app .over:focus{outline:none;box-shadow:none}
+#app .seg button:focus-visible,.pad-focus #app .seg button:focus {
+  outline-offset:-5px;box-shadow:inset 0 0 0 6px #060912;
+}
+#app .hc:focus-visible,.pad-focus #app .hc:focus {z-index:500!important}
+#app :is(button,[tabindex="0"],input,select) {scroll-margin:6px}
+#app .sheet :is(button,[tabindex="0"],input,select) {scroll-margin-top:62px}
+.controls .sheet {width:min(100%,410px)}
+.control-row {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(5.6em,auto);align-items:center;gap:.5em;padding:6px 0;border-bottom:1px solid #8e683859}
+.control-row b {text-align:right;line-height:1.15;font-size:.94em;color:var(--a)}
+.controls .sheetbar+.control-row {font-weight:700;color:#493828}
+.controls .sheetbar+.control-row b {color:inherit}
+.controls h3 {color:var(--a)}
+@media(max-width:365px) {.control-row {font-size:.91em;gap:.3em}}
+
+/* High contrast uses the game's existing paper, enamel and wood palette.
+   Keep the illustrations, suit options and all reaction timings intact. */
+html.contrast {
+  --cream:#fff;--plaster:#fff9ec;--ink:#100c08;--goldhi:#ffe174;--gold:#ffd265;
+  --red:#911f13;--green:#004c32;--a:#122f79;
+}
+.contrast [data-game=lie]{--a:#00442d}
+.contrast [data-game=cheat]{--a:#743122}
+.contrast .over{background:#0e0806de}
+.contrast :is(.sheet,.ledger,.seatrow) :is(.sub,.explain,.imprint,.chapter,.ttl,.fin-gilded,.offlineinfo) {color:#352411}
+.contrast :is(.sheet,.ledger,.seatrow) .k-m {color:#8a1511}
+.contrast :is(.sheet,.ledger,.seatrow) .k-g {color:#684000}
+.contrast :is(.sheet,.ledger,.seatrow) .k-c {color:#133c89}
+.contrast :is(.sheet,.ledger,.seatrow) .k-n {color:#00432f}
+.contrast :is(.sheet,.ledger,.seatrow) .k-b {color:#00495d}
+.contrast .sheet .k-x {color:#fff;background:#801713}
+.contrast .sheet .check small,.contrast .market .settled .inspect {opacity:1}
+.contrast .seatrow {background:#fff9ec}
+.contrast .seatrow.next {background:#e6d9bd}
+.contrast .seatrow .ttl {opacity:1}
+.contrast .seatrow .betline .g {color:#553000}
+.contrast .seatrow.done {color:#fff;background:#261c10}
+.contrast .seatrow.done :is(.ttl,.g,.table-limit) {color:#fff1b9}
+.contrast .table .bar {border-color:#cbb68a;background:#30270f}
+.contrast .table .fake.off {background:#211d18;opacity:.82;border-style:dashed}
+.contrast .check i {border-color:currentColor}
+.contrast .check.on i {background:#003d26;border-color:#081b0a}
+.contrast .sheet :is(select,input) {accent-color:#492912}
+.contrast .seg button.on {background:#111827;color:#fff}
+.contrast .tagline {background:#433221;color:#fff}
+.contrast .tagline.r-u {background:#004c48}
+.contrast .tagline.r-r {background:#871d12}
+.contrast .tagline.r-l {background:#603900}
+.contrast .tagline.r-g {background:#142f6c}
+.contrast .tagline.r-s {background:#4c266e}
+.contrast .ledger,.contrast .sheet.receipt {background:#fff9ec;color:#120c04}
+.contrast .market .settled .inspect {color:#413b33}
+.contrast .market .stamp {color:#782411}
+.contrast .market :is(.refresh,.till):disabled {color:#413421;background:#ede6d8;border-color:#756049;border-style:dashed}
+.contrast .market .till:enabled {background:#ffda71;color:#130b00}
+.contrast .btn.quiet {background:#241b15;color:#fff}
+.contrast .title .titlebox .nav,.contrast .mode-hook {color:#fff;background:#160f0ae8;border-radius:6px}
+.contrast .table :is(.ic,.purse,.betbox,.tags span,.nm,.myturn,.what,.waiting,.piletag,.says small,.says>span:not(:empty),.ctHint) {
+  background-color:#0b0907;border-radius:6px;color:white;
+}
+.contrast .table :is(.nm,.myturn,.what,.says small,.says>span:not(:empty)) {box-shadow:0 0 0 2px #0b0907}
+.contrast .table :is(.says.dim>b,.play small,.nums em,.tab span,.waiting,.says small) {opacity:1}
+.contrast .table .play.true {background:#004329}
+.contrast .table .play.lie {background:#511960}
+.contrast .table .tab.mult {background:#931b12}
+.contrast .table .tab.chips {background:#113677}
+.contrast .handbox .hc.sel .in {box-shadow:0 0 0 2px #080807,0 0 0 6px #a0ffda}
+.contrast .ctGrid .ctDealer {text-shadow:0 1px 1px #000,0 0 5px #000}
+.contrast .crooked {--ct-cut:#06110f;--ct-ivory:#fff;--ct-metal:#ffe67f;--ct-edge:#fcd373}
+.contrast .ctGrid .ctMeter strong {color:#fff2a2}
+.contrast .ctGrid .ctActions .btn:disabled {background:#2b3430;color:#f4f4f4;border:2px dashed #b4bdb2;opacity:1}

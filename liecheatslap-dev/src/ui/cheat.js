@@ -1,3 +1,4 @@
+import { TableOrder } from './table-order.js';
 import { decorateScore } from './score-effects.js';
 import { rememberScore } from './recap-data.js';
 import { scoreTap } from './recap.js';
@@ -50,6 +51,7 @@ export class CheatTable {
     const dealer = h('button.ctDealer', { tap: () => this.rules() }, this.face,
       h('div.ctWho', this.dealerName, this.rule), this.deal);
     this.tray = h('div.ctTray', { role: 'group', 'aria-label': this.game.cast.group + ' and items' });
+    this.lineup = new TableOrder(this,this.tray);
     this.houseCards = h('div.ctCards');
     this.playerCards = h('div.ctCards');
     this.houseTotal = h('div.ctTotal');
@@ -129,23 +131,42 @@ export class CheatTable {
     }
   }
   // Inventory, portrait, meters and hands redraw only after a decision.
+  inventoryKey() {
+    const {jokers,items}=this.run.s;
+    return JSON.stringify([jokers.map(j=>[j.key,j.id,j.finish]),items.map(it=>it.id)]);
+  }
   inventory() {
-    const { jokers, items } = this.run.s;
-    const sig = JSON.stringify([jokers.map(j => [j.id, j.finish]), items.map(it => it.id)]);
-    if (this.goodsKey === sig) return;
-    this.goodsKey = sig;
-    const goods = [...jokers.map((j, i) => ({ ...j, i, kind: 'joker' })), ...items.map((it, i) => ({ ...it, i }))];
-    this.tray.style.setProperty('--n', Math.max(1, goods.length));
-    this.tray.replaceChildren(...goods.map(g => h('button.ctGood' + (g.kind !== 'joker' && !g.i ? '.ctItem' : ''), {
-      tap: () => this.showGood(g),
-      'aria-label': this.game[g.kind + 's'][g.id]?.name || g.id
-    }, g.kind === 'joker' ? livingPortrait(this.game, g.id, 66) : goodPicture(this.game, g, 66), g.finish ? h('i.fin.' + g.finish) : null)));
+    const {jokers,items}=this.run.s, sig=this.inventoryKey();
+    if (this.goodsKey===sig) return;
+    this.lineup.cancel();
+    this.goodsKey=sig;
+    const cards=jokers.map(j=>{
+      const el=h('button.ctGood',livingPortrait(this.game,j.id,66),j.finish ? h('i.fin.'+j.finish) : null);
+      this.lineup.bind(el,j);
+      return el;
+    });
+    items.forEach((it,i)=>cards.push(h('button.ctGood'+(!i?'.ctItem':''),{
+      tap:()=>this.showGood({...it,i}),
+      'aria-label':this.game[it.kind+'s'][it.id]?.name || it.id
+    },goodPicture(this.game,it,66),it.finish ? h('i.fin.'+it.finish):null)));
+    this.tray.style.setProperty('--n',Math.max(1,cards.length));
+    this.tray.replaceChildren(...cards);
+  }
+  orderChanged() {
+    this.goodsKey=this.inventoryKey();
+    // Keep the selected sleeve card and refresh the live swap cost. A paid
+    // hand keeps its original receipt, score and contributing portraits.
+    const v=this.v=this.t.view();
+    if (v.phase!=='play') return;
+    this.danger=v.canSwap && v.heat+v.cost>=v.maxHeat;
+    this.meters(v);
+    this.buttons(v);
   }
   buildJokers() { this.inventory(); }
   buildItems() { this.inventory(); }
   showGood(g) {
     if (!this.ready()) return;
-    if (g.kind === 'joker') return detail({ game: this.game, run: this.run, kind: 'joker', i: g.i });
+    if (g.kind === 'joker') return this.lineup.inspect(this.run.s.jokers[g.i]?.key);
     const use = g.kind === 'god' && this.v.phase !== 'over' ? () => {
       const r = this.run.useItem(g.i);
       if (!r.ok) return toast('Save that one for the market.');
@@ -285,6 +306,7 @@ export class CheatTable {
   }
   pump(action) {
     if (this.dead) return;
+    this.lineup.cancel();
     this.stopMotion();
     this.t.drain();
     const prev = this.v, v = this.v = this.t.view();
@@ -496,11 +518,13 @@ export class CheatTable {
   }
   pause() {
     if (!this.ready()) return;
+    this.lineup.cancel();
     this.paused = true;
     this.app.pauseMenu(this);
   }
   resume() { if (!this.dead) { this.paused = false; this.pump(); } }
   destroy() {
+    this.lineup.destroy();
     this.dead = true;
     this.stopMotion();
     this.offSize();

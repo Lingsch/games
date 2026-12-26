@@ -1,3 +1,4 @@
+import { TableOrder } from './table-order.js';
 import { decorateScore } from './score-effects.js';
 import { scoreReceived } from './play-feedback.js';
 import { exact, rememberScore } from './recap-data.js';
@@ -56,6 +57,7 @@ export class TableScreen {
     this.el.append(this.boardAt, this.light, this.field, this.hud, this.tags, this.ruleBox, this.rivalBox, this.tray, this.jokerBox, this.plaque, this.layer, this.items, this.countBox, this.words); this.fx = new Fx(this.el);
     const b = (this.game.id === 'lie' ? 'farm-' : '') + this.app.profile.s[this.game.id].looks.board; this.boardId = b; this.fx.dust((BOARD[b] || BOARD.limestone).mote);
     this.rivals = {}; for (const s of v.seats) if (s.seat) { const r = new Rival(this, s, this.cast(s)); this.rivals[s.seat] = r; this.rivalBox.append(r.el); r.sp = new Spr(r.el, { k: 300, d: 18 }); r.count(s.cards); }
+    this.lineup = new TableOrder(this,this.jokerBox);
     this.buildJokers(v); this.buildItems(v); this.showRule(v.rule); roll(this.score, v.score, 0); if (v.bet) this.setBar(v.score, v.bet); else { this.hud.classList.add('classic'); this.goldN.parentNode.style.display = 'none'; }
   }
   restore(v) { // a saved round opens where it was: who is out, who is racing
@@ -87,13 +89,46 @@ export class TableScreen {
   }
   // --- jokers and items
   buildJokers(v) {
-    this.jokerBox.replaceChildren(); for (const j of this.jk || []) j.sp.gone(); this.jk = v.jokers.map(j => { const el = h('div.jk' + (j.active ? '.act' : '')); el.append(h('div.sh')); const o = { j, el }; o.sp = new Spr(el, { k: 300, d: 16 }); this.jokerBox.append(el); let long; el.addEventListener('pointerdown', () => { clearTimeout(long); long = setTimeout(() => { o.held = true; this.showJoker(o.i); }, 420); }); for (const e of ['pointerup', 'pointercancel', 'pointerleave']) el.addEventListener(e, () => clearTimeout(long)); tap(el, () => { if (o.held) { o.held = false; return; } o.j.active ? this.useJoker(o.i) : this.showJoker(o.i); }); return o; }); this.placeJokers();
+    this.lineup.cancel();
+    this.jokerBox.replaceChildren();
+    for (const j of this.jk || []) j.sp.gone();
+    this.jk=v.jokers.map(j=>{
+      const el=h('div.jk'+(j.active ? '.act' : ''),h('div.sh'));
+      const o={j,el,sp:new Spr(el,{k:300,d:16})};
+      this.jokerBox.append(el);
+      this.lineup.bind(el,j);
+      return o;
+    });
+    this.placeJokers();
+    this.syncJokers(v);
+  }
+  orderChanged(from,to) {
+    this.jk.splice(to,0,this.jk.splice(from,1)[0]);
+    this.placeJokers();
+    for (const o of this.jk) o.sp.jump();
+    const v=this.t.view();
+    if (this.game.id==='lie') this.mode(v);
+    this.draw(v,0);
   }
   placeJokers(redraw) {
     const L = this.L; if (!L || !this.jk) return; const n = this.jk.length, jw = L.jw, step = n ? Math.min(jw + 7, (L.jokers.w - jw) / Math.max(1, n - 1)) : 0, x0 = L.wide ? L.jokers.x + jw / 2 : this.W / 2 - step * (n - 1) / 2;
     this.jk.forEach((o, i) => { o.i = i; const d = this.run.s.jokers[i] || o.j; if (o.w !== jw || redraw) { o.w = jw; o.el.style.width = jw + 'px'; o.el.style.height = jw * 1.4 + 'px'; o.el.style.marginLeft = -jw / 2 + 'px'; o.el.style.marginTop = -jw * .7 + 'px'; o.el.querySelector('.pic')?.remove(); o.el.querySelector('.fin')?.remove(); o.el.querySelector('.useit')?.remove(); o.el.append(livingPortrait(this.game, o.j.id, jw)); if (d.finish) o.el.append(h('i.fin.' + d.finish)); if (o.j.active) o.el.append(h('i.useit', icon('tap'))); } o.sp.to(x0 + i * step, L.jokers.y + jw * .7, ((i * 37) % 5 - 2) * .7, 1); if (!o.set) { o.sp.jump(); o.set = true; } });
   }
-  syncJokers(v) { v.jokers.forEach((j, i) => { const o = this.jk[i]; if (!o) return; o.j = j; o.el.classList.toggle('spent', !!j.active && !j.ready); o.el.classList.toggle('off', !!j.off); }); }
+  syncJokers(v) {
+    v.jokers.forEach((j,i)=>{
+      const o=this.jk[i];
+      if (!o) return;
+      // A copier can turn into a tap power (or back) without rebuilding art.
+      if (j.active!==o.j.active) {
+        o.el.classList.toggle('act',j.active);
+        o.el.querySelector('.useit')?.remove();
+        if (j.active) o.el.append(h('i.useit',icon('tap')));
+      }
+      o.j=j;
+      o.el.classList.toggle('spent',!!j.active && !j.ready);
+      o.el.classList.toggle('off',!!j.off);
+    });
+  }
   jokerPop(i, text, cls = '') {
     const o = this.jk[i];
     if (!o) return;
@@ -102,7 +137,11 @@ export class TableScreen {
     clearTimeout(o.highlight);
     o.highlight = setTimeout(() => o.el.classList.remove('activated'), 420);
     o.sp.kick(4.2, rand(-1, 1) * 160); if (text) this.label(text, o.sp.x, o.sp.y + (this.L.wide ? -o.w * .8 - i % 2 * 19 : o.w * .58 + i % 2 * 17), cls || 'jt'); }
-  useJoker(i) { if (this.busy || this.paused || this.over) return; this.sync(); if (!this.t.use(i)) { sfx('no'); this.jk[i].sp.kick(0, 200); return; } sfx('power'); this.jokerPop(i); this.pump(); }
+  useJoker(i) { if (this.busy || this.paused || this.over) return;
+    const key=this.jk[i]?.j.key;
+    this.sync();
+    if (!key || this.t.s.jokers[i]?.key!==key) { this.pump(); return; }
+    if (!this.t.use(i)) { sfx('no'); this.jk[i].sp.kick(0, 200); return; } sfx('power'); this.jokerPop(i); this.pump(); }
   buildItems(v) { this.items.replaceChildren(); const L = this.L, n = v.items.length, w = L ? Math.floor(clamp(Math.min(L.itemH ? L.itemH / 1.42 : L.dock.h * .5, ((L.itemRoom || 300) - 6 * (n - 1)) / Math.max(1, n)), 36, 74)) : 50; this.items.style.setProperty('--lap', L?.itemRoom ? Math.min(6, (L.itemRoom - w * n) / Math.max(1, n - 1)) + 'px' : '6px'); for (const it of v.items) { const el = h('div.it' + (it.ready ? '' : '.dim'), { style: { width: w + 'px', height: w * 1.4 + 'px' } }, goodPicture(this.game, it, w)); tap(el, () => this.showItem(it.i)); this.items.append(el); } }
   // --- the words that jump out
   label(text, x, y, cls = '', ms = 760) { const el = h('div.lb.' + (cls || 'plain').replace(/ /g, '.'), rich(text)); el.style.top = clamp(y, 30, this.H - 20) + 'px'; el.style.animationDuration = ms + 'ms'; this.layer.append(el); const w = el.offsetWidth / 2 + 6; el.style.left = clamp(x, Math.min(w, this.W / 2), Math.max(this.W - w, this.W / 2)) + 'px'; setTimeout(() => el.remove(), ms); return el; }
@@ -200,14 +239,14 @@ export class TableScreen {
   sync(at) { const n = now(), t = at != null && Math.abs(at - n) < 400 ? at : n; /* some phones' event clocks drift after sleep */ const d = Math.max(0, t - this.lastT) * this.scale; if (d > 0) { this.t.tick(d); this.lastT = t; } }
   frame(dt, t) { const lg = this.score.textContent.length + this.goal.textContent.length > 14; if (lg !== this._lg) this.hud.classList.toggle('long', this._lg = lg); for (const r of Object.values(this.rivals)) r.tick(t); if (this.paused || this.busy || this.over) { this.lastT = t; return; } if (t > this.lastT) this.sync(t); this.pump(); if (!this.busy) this.draw(this.t.view(), dt); }
   pump() { const e = this.t.drain(); if (e.length) this.events.push(...e); this.go(); }
-  async go() { if (this.going) return; this.going = true; try { while (this.events.length && !this.dead) { const e = this.events.shift(), f = this['on_' + e.type]; let r; try { r = f?.call(this, e); } catch (x) { console.error(e.type, x); } if (r?.then) { this.busy++; try { await r; } catch (x) { console.error(e.type, x); } this.busy--; this.lastT = now(); } } } finally { this.going = false; } }
-  pause() { if (this.over) return; this.paused = true; this.app.pauseMenu(this); }
+  async go() { if (this.going) return; this.going = true; try { while (this.events.length && !this.dead) { const e = this.events.shift(), f = this['on_' + e.type]; let r; try { r = f?.call(this, e); } catch (x) { console.error(e.type, x); } if (r?.then) { this.lineup.cancel(); this.busy++; try { await r; } catch (x) { console.error(e.type, x); } this.busy--; this.lastT = now(); } } } finally { this.going = false; } }
+  pause() { if (this.over) return; this.lineup.cancel(); this.paused = true; this.app.pauseMenu(this); }
   resume() { this.paused = false; this.lastT = now(); }
   key() {}
   draw() {}
   // --- details
   hold(p) { const was = this.paused; this.paused = true; p.then(() => { if (!was) this.resume(); }); return p; }
-  showJoker(i) { this.hold(detail({ game: this.game, run: this.run, kind: 'joker', i, table: this })); }
+  showJoker(i) { this.lineup.inspect(this.run.s.jokers[i]?.key); }
   showItem(i) { const v = this.t.view().items[i]; if (!v) return; this.hold(detail({ game: this.game, run: this.run, kind: v.kind, item: i, id: v.id, table: this, use: v.ready || v.kind === 'god' ? () => { const god = v.kind === 'god'; const r = god ? this.run.useItem(i, []) : { ok: this.t.useItem(i) }; if (r.ok) { sfx('power'); if (god) for (const d of r.did || []) if (d.type === 'combo') this.shout(this.game.combos[d.id].name, 'gold', 1100, 'now level ' + d.level); } else sfx('no'); this.buildItems(this.t.view()); this.resume(); this.pump(); } : null })); }
   showRival(r) {
     const guide = this.game.gatekeepers[r.id] ? () => openGuide(this.game.id, 'boss-' + r.id) : null;
@@ -225,11 +264,11 @@ export class TableScreen {
   on_item(e) { this.buildItems(this.t.view()); const el = this.items.lastChild; if (el) pop(el, 1.6, 400); sfx('item'); }
   on_spell() { this.buildItems(this.t.view()); sfx('power'); }
   on_jokerNew() { this.buildJokers(this.t.view()); this.layout(); }
-  on_jokerGone(e) { const o = this.jk[e.i]; if (o) { this.fx.burst(o.sp.x, o.sp.y, { n: 22, c: ['#cdbb8c', '#8f7e5f', '#e9d9b0'] }); o.sp.gone(); o.el.remove(); this.jk.splice(e.i, 1); this.placeJokers(); } sfx('crack'); }
+  on_jokerGone(e) { this.lineup.cancel(); const o = this.jk[e.i]; if (o) { this.fx.burst(o.sp.x, o.sp.y, { n: 22, c: ['#cdbb8c', '#8f7e5f', '#e9d9b0'] }); o.sp.gone(); o.el.remove(); this.jk.splice(e.i, 1); this.placeJokers(); } sfx('crack'); }
   on_saved(e) { this.jokerPop(e.i); this.shout(this.game.jokers[e.id]?.name.split(',')[0] || 'Saved', 'gold', 1500, 'You are still in'); sfx('saved'); this.flash('rgba(120,220,190,.5)', 500); return wait(500); }
   on_race(e) { const r = this.rivals[e.seat]; if (!r) return; r.el.classList.add('racing'); r.race.firstChild.style.transform = `scaleX(${clamp(e.score / e.bet, 0, 1)})`; r.el.classList.toggle('danger', e.score / e.bet > .7); this.label('+' + num(e.gain), r.cx, r.cy + this.L.ph * .5, 'bad', 900); }
   on_freeze(e) { for (const r of e.seat == null ? Object.values(this.rivals) : [this.rivals[e.seat]]) if (r) r.el.classList.add('frozen'); sfx('freeze'); this.flash('rgba(150,210,235,.35)', 300); }
   on_rules() { const v = this.t.view(); if (!this.t.s?.rules?.race) for (const r of Object.values(this.rivals)) r.el.classList.remove('racing', 'danger'); this.setBar(v.score, v.bet); this.goal.textContent = num(v.bet); }
-  destroy() { this.dead = true; clearTimeout(this.slowT); this.glint?.cancel(); cancelAnimationFrame(this.score?._r); this.offs.forEach(f => f()); this.fx.gone(); for (const c of this.cards.values()) c.remove(); for (const r of Object.values(this.rivals)) r.sp.gone(); for (const j of this.jk || []) j.sp.gone(); this.el.remove(); }
+  destroy() { this.lineup.destroy(); this.dead = true; clearTimeout(this.slowT); this.glint?.cancel(); cancelAnimationFrame(this.score?._r); this.offs.forEach(f => f()); this.fx.gone(); for (const c of this.cards.values()) c.remove(); for (const r of Object.values(this.rivals)) r.sp.gone(); for (const j of this.jk || []) j.sp.gone(); this.el.remove(); }
 }
 export { handArt, LOOKS, portrait };

@@ -31,7 +31,8 @@ export function tap(el, fn) {
   // A pointer-generated click has already been handled on pointerup.
   el.addEventListener('click', e => {
     if (e.detail !== 0 || el.disabled || el.classList.contains('off') || e.defaultPrevented) return;
-    if (e.target.closest('.tap') === el) fn(e);
+    // The Lie play button and the Cheat result replace their classes on redraw.
+    if (e.target === el || e.target.closest('.tap') === el) fn(e);
   });
   el.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); e.stopPropagation(); if (!el.disabled && !el.classList.contains('off')) fn(e); } });
   return el;
@@ -50,7 +51,7 @@ export const mul = n => n >= 1e6 ? num(n) : n >= 100 ? Math.round(n).toLocaleStr
 // --- saved things. Every read and write is allowed to fail (private windows, full storage)
 import { createStore } from './save-storage.js';
 export const store = createStore(() => localStorage);
-export const set = Object.assign({ sound: .8, music: .55, speed: 1, playSpeed: 1, hints: true, four: false, shake: true, calm: matchMedia('(prefers-reduced-motion: reduce)').matches, big: false, call: 'Bullshit', confirmSales: true, lefty: false, cast: 'named', tips: true, buzz: true }, store.get('settings', {}));
+export const set = Object.assign({ sound: .8, music: .55, speed: 1, playSpeed: 1, hints: true, four: false, shake: true, calm: matchMedia('(prefers-reduced-motion: reduce)').matches, big: false, contrast: false, call: 'Bullshit', confirmSales: true, lefty: false, cast: 'named', tips: true, buzz: true }, store.get('settings', {}));
 export function save(k, v) { set[k] = v; store.set('settings', set); applySettings(); for (const f of listeners) f(k, v); }
 const listeners = new Set(); export const onSetting = f => { listeners.add(f); return () => listeners.delete(f); };
 // Menus grow on big screens. The table does its own scaling
@@ -64,7 +65,7 @@ export function onSize(fn, first = 140) {
   const rs = () => { ts.forEach(clearTimeout); ts = [first, 600, 1500].map(ms => setTimeout(look, ms)); }, ev = ['resize', 'orientationchange', 'pageshow', 'focus']; ev.forEach(e => addEventListener(e, rs)); document.addEventListener('visibilitychange', rs);
   return () => { ts.forEach(clearTimeout); ev.forEach(e => removeEventListener(e, rs)); document.removeEventListener('visibilitychange', rs); };
 }
-export function applySettings() { const c = document.documentElement.classList; c.toggle('big', !!set.big); c.toggle('calm', !!set.calm); c.toggle('lefty', !!set.lefty); }
+export function applySettings() { const c = document.documentElement.classList; c.toggle('big', !!set.big); c.toggle('contrast', !!set.contrast); c.toggle('calm', !!set.calm); c.toggle('lefty', !!set.lefty); }
 
 // sound is plugged in later by src/audio
 let player = null; export const setPlayer = p => player = p;

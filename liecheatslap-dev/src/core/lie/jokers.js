@@ -1,4 +1,5 @@
 import { isTrue } from './claims.js';
+import { cappedIncome } from '../effects.js';
 import { rankPair } from './reads.js';
 // What every Lie joker does. Names and wording are in src/content/lie.js; this follows that wording.
 // See src/core/effects.js for how a joker is put together.
@@ -87,7 +88,7 @@ export const JOKER_LOGIC = {
   palm_reader: mods({ tellSlips: 0 }),
 
   // --- gold
-  crocodile_tears: { init: () => ({ n: 0 }), on: { start: (x, me) => { me.grow('n', -n(me)); }, caught: ({ t }, me) => { if (n(me) < 2) { me.grow('n', 1); t.addGold(2, 'joker', me); me.say('+2 gold'); } } } },
+  crocodile_tears: cappedIncome('caught', 2, 2),
   fine_collector: { on: { catch: ({ t }, me) => { t.addGold(1, 'joker', me); me.say('+1 gold'); } } },
   night_porter: { on: { settle: ({ pay }) => pay(4) } },
   borrowed_rings: mods({ debt: v => v + 20 }),
@@ -243,6 +244,24 @@ export const JOKER_LOGIC = {
   maat: pile(s => { if (s.truth) s.xmult(3); }),
   set: pile(s => { if (s.lie) s.xmult(3); }),
   anubis: { on: { rivalPlayed: ({ t }, me) => { if (t.learn()) me.say('Weighed'); } } },
-  apep: { init: () => ({ n: 0 }), on: { swallow: ({ cards }, me) => { me.grow('n', 0.02 * cards.length); me.say(times(1 + n(me))); return true; }, pile: ({ s }, me) => { s.xmult(x1(n(me))); } }, now: me => times(1 + n(me)) },
+  apep: {
+    init: () => ({ n: 0 }),
+    on: {
+      // Only one effect can claim the pile. Give each physical Apep its
+      // growth once, even when a copy would have claimed it first.
+      swallow: (x, me) => {
+        if (me.copy) return false;
+        x.t.fx.fire('feedApep', x);
+        return true;
+      },
+      feedApep: ({ cards }, me) => {
+        if (me.copy) return;
+        me.grow('n', 0.02 * cards.length);
+        me.say(times(1 + n(me)));
+      },
+      pile: ({ s }, me) => { s.xmult(x1(n(me))); },
+    },
+    now: me => times(1 + n(me)),
+  },
   medjed: { on: { sealed: ({ t }) => you(t) > 0 && you(t) % 2 === 0 } },               // holding none is not holding an even number
 };

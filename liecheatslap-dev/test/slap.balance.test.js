@@ -34,10 +34,12 @@ test('shared runs tighten dawn across early difficulties, stopping at gate eight
   assert.deepEqual([1, 2, 5, 8, 9].map(gate => dawn(gate)), [180, 168, 148, 143, 143]);
   assert.deepEqual([1,2,5,8,9].map(gate=>dawn(gate,{curve:25})),[180,174,156,138,138]);
   assert.equal(dawn(8, { shared: false }), 180);
-  assert.equal(dawn(8, { heart: 2, rules: { rivals: 1 } }), 143);
-  assert.equal(dawn(8, { heart: 2, rules: { rivalsMin: 2 } }), 143);
+  assert.equal(dawn(8, { heart: 2, curve: 280, rules: { rivals: 1 } }), 143);
+  assert.equal(dawn(8, { heart: 2, rules: { rivals: 1 } }), 153);
+  assert.equal(dawn(8, { heart: 2, rules: { rivalsMin: 2 } }), 153);
   assert.equal(dawn(8, { heart: 2, curve: 25, rules: { rivalsMin: 2 } }), 150);
-  assert.equal(dawn(8, { heart: 4, rules: { rivalsMin: 3 } }), 153);
+  assert.equal(dawn(8, { heart: 4, curve: 280, rules: { rivalsMin: 3 } }), 153);
+  assert.equal(dawn(8, { heart: 4, rules: { rivalsMin: 3 } }), 172);
   assert.equal(dawn(8, { rules: { dawn: 215 } }), 215);
   assert.equal(dawn(8, { mode: 'custom' }), 600);
 });

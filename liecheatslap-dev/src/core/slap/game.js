@@ -1,5 +1,5 @@
 // The Slap game: content from src/content plus the logic in this folder, in the shape the shared run layer expects.
-import { flipLimit, revised, currentCurve } from '../pressure.js';
+import { flipLimit, revised, currentCurve, modern } from '../pressure.js';
 import * as TEXT from '../../content/slap.js';
 import * as SHARED from '../../content/shared.js';
 import { byId, nameOf, textOf } from '../words.js';
@@ -171,7 +171,7 @@ export const SLAP = {
     // A trimmed shared deck must still put a card in every occupied seat.
     // Highly restricted patterns may have only one legal slap per trip
     // through the deck. Leave enough cards per seat to see that pattern.
-    const restricted = s.curve === currentCurve && rules.shared && s.mode === 'run' &&
+    const restricted = modern(s) && rules.shared && s.mode === 'run' &&
       s.rules.rivals == null && s.rules.rivalsMin == null && (DECKS[s.deck].slow || 1) >= 1.5;
     const few = ['solitaire','suits','cursedsuits'].includes(s.deck);
     const max = Math.min(maxRivals(rules, s.cards), restricted ? (few ? 2 : 3) : 6);
@@ -203,10 +203,16 @@ export const SLAP = {
     // extra flips for each rival. Keep old runs and separate stacks intact.
     const rules = { ...s.rules };
     if (s.mode === 'run') rules.killMult = 3;
-    if (s.mode === 'run' && s.curve === currentCurve && rules.shared) {
+    if (s.mode === 'run' && modern(s) && rules.shared) {
       // With five or six rivals the quickest of them nearly always beats a
       // lone player. Only account for extra hands while they are in play.
-      if (s.heart >= 4 && rules.quick == null) rules.crowdDelay = s.heart>=5 ? .105 : .08;
+      if (rules.quick == null && rules.crowdDelay == null) {
+        if (s.curve===currentCurve && s.heart>1) rules.crowdDelay=[0,.08,.107,.123,.137,.15,.163,.184][s.heart-1];
+        else if (s.heart>=4) rules.crowdDelay=s.heart>=5 ? .105 : .08;
+      }
+      if (s.curve===currentCurve && s.heart>=4 && rules.raceCards == null &&
+          ['shifting','longclimb','jacks'].includes(s.deck))
+        rules.raceCards = Math.round(levelRules(s.heart).raceCards * 1.14);
       if (rules.comebackCards == null && DECKS[s.deck].slow)
         rules.comebackCards = Math.round(36 * DECKS[s.deck].slow);
     }

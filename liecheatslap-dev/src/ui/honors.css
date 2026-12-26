@@ -59,6 +59,7 @@
 .pin-caption{display:flex;min-width:0;flex-direction:column;gap:2px;padding:4px 0;overflow-wrap:anywhere}
 .pin-caption small{color:var(--cord);font:700 .79rem/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase}
 .pin-caption strong{font:900 1.22rem/1.08 Lintel,var(--body)}
+.pin-sheen{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .pin-foil{position:absolute;left:0;top:1px;bottom:1px;width:52%;opacity:0;
   background:linear-gradient(114deg,transparent 30%,#fff5c773 44%,#fffaec91 46%,transparent 48%,#ffefa929 53%,transparent 58%)}
 @media(max-width:370px),(max-height:500px){

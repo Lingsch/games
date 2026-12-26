@@ -69,6 +69,25 @@ export class Effects {
 // Fresh memory for something newly owned
 export const freshState = def => (def && def.init ? def.init() : {});
 
+// Every physical card earns its own allowance. Copies share their source's
+// growth, but changing neighbours cannot give them another allowance.
+export function cappedIncome(event, amount, limit) {
+  return { on: {
+    start: ({ t }) => { t.s.income ??= {}; },
+    [event]: ({ t }, me) => {
+      // Older saves kept the count on the source. Carry it across to its
+      // active copies as well when resuming in the middle of a table.
+      const paid = t.s.income ??= Object.fromEntries(t.fx.sources()
+        .filter(e => e.as === me.as).map(e => [e.key, e.st.n || 0]));
+      const key = me.key;
+      if ((paid[key] || 0) >= limit) return;
+      paid[key] = (paid[key] || 0) + 1;
+      t.addGold(amount, 'joker', me);
+      me.say('+' + amount + ' gold');
+    },
+  } };
+}
+
 // Turns a row of owned jokers into sources, with finishes and copying worked out.
 // logic: joker id => logic. off: (joker, i) => is it switched off. x: extra fields for every source
 export function jokerSources(row, logic, off = () => false) {

@@ -1,0 +1,6 @@
+.table .order-card{touch-action:none;cursor:grab;-webkit-touch-callout:none;user-select:none}
+.table .order-card:only-child{cursor:pointer}
+.table .ordering .order-card.moving{
+  cursor:grabbing;z-index:15;outline:2px solid #ffe39a;outline-offset:1px;
+  box-shadow:0 4px 8px #170c0480;
+}

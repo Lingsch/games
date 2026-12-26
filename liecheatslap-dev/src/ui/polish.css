@@ -139,3 +139,8 @@
 
 .table .count .award{left:50%;top:calc(100% + 19px);animation-duration:.6s}
 .table .count.slam .award{display:none}
+/* The farm corner flowers sit behind these two controls on narrow phones. */
+:where(.table[data-game=lie]) .hud :is(.ic,.purse) {
+  background:#142c24;
+  box-shadow:inset 0 0 0 1px #bba36c;
+}

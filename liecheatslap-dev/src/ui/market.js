@@ -133,7 +133,7 @@ export class Market extends Screen {
       if (!s.jokers.some(j => G.jokerLogic[j.id].copies)) return;
       const cost = run.rerollPrice();
       refresh.disabled = !run.canAfford(cost);
-      refresh.setAttribute('aria-label', 'Refresh stock for ' + cost + ' gold');
+      if (!freeDraws) refresh.setAttribute('aria-label', 'Refresh stock for ' + cost + ' gold');
       if (cost !== sh.reroll) {
         sh.reroll = cost;
         refresh.querySelector('.tender').replaceWith(money(cost));
@@ -162,12 +162,13 @@ export class Market extends Screen {
       if (d) row.dataset.service = d.holds;
       return row;
     };
-    const refresh = h('button.refresh', { disabled: !sh.canReroll, 'aria-label': 'Refresh stock for ' + sh.reroll + ' gold', tap: () => {
+    const freeDraws = s.shop.free ? Math.max(0,2-s.shop.rerolls) : 0;
+    const refresh = h('button.refresh', { disabled: !sh.canReroll, 'aria-label': freeDraws ? 'Refresh stock. ' + freeDraws + ' free remaining' : 'Refresh stock for ' + sh.reroll + ' gold', tap: () => {
       const r = run.reroll();
       if (!r.ok) return toast(WHYNOT[r.why]);
       sfx('shuffle'); this.build(); app.saveRun(true);
       if (!set.calm) this.el.querySelector('.inventory')?.animate([{ opacity: .2 }, { opacity: 1 }], 210);
-    } }, icon('reroll'), 'Refresh', money(sh.reroll));
+    } }, icon('reroll'), freeDraws ? 'Refresh · ' + freeDraws + ' free' : 'Refresh', freeDraws ? null : money(sh.reroll));
     const line = (label, right) => h('div.chapter', h('h2', label), h('i'), right);
     const stock = h('section', line('Today’s stock', refresh), h('div.inventory', sh.goods.map(offer)),
       won.length ? [line('Thief', sh.won.some(g => g.free) ? 'Keep one free' : 'Recovered goods'), ...won.map(offer)] : null);

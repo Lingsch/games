@@ -249,7 +249,7 @@ export const DECKS = [
 ];
 
 export const HEARTS = [
-  { id: 1, name: 'Chick', text: 'Two trusting rivals. The first to run out draws up to four cards from the well. No clock.' },
+  { id: 1, name: 'Chick', text: 'Two trusting rivals. The first rival to run out draws up to four cards from the well. No turn timer.' },
   { id: 2, name: 'Duck', text: 'Two rivals. Four seconds to call. When a rival goes out, you have one last turn.' },
   { id: 3, name: 'Rabbit', text: 'Get caught and you draw a card as well, one more each time.' },
   { id: 4, name: 'Sheep', text: 'Rivals race you to the bet. Up to three rivals.' },

@@ -1,4 +1,5 @@
 import { credits } from './presentation.js';
+import { controlHelp } from './access.js';
 import { openJournal, crewNote } from './runbook.js';
 import { castBook } from './castbook.js';
 import { outlook } from '../core/outlook.js';
@@ -541,7 +542,7 @@ export function settings(app, o = {}) {
     h('div.playpace', slide('playSpeed', 'Rival card speed', .5, 3, .25, v => v + '×'),
       h('p.sub', 'Changes the wait before rivals play. Slap timing and bluff calls stay the same.')),
     flip('confirmSales', 'Confirm sales', 'Ask before selling a character or item.'),
-    choice('speed', 'Counting speed', [[1, 'Normal'], [2, 'Fast'], [4, 'Instant']]), choice('call', 'What you shout', [['Bullshit', 'Bullshit'], ['Cheat', 'Cheat'], ['Liar', 'Liar']]), choice('cast', 'Rivals', [['named', 'Named regulars'], ['bosses', 'Only gatekeepers'], ['none', 'Strangers']]), app.mode === 'slap' ? flip('hints', 'Show combos I missed', 'On Feather and Reed') : null, flip('tips', 'Tips for new players'), flip('four', 'Four-color suits'), flip('big', 'Bigger text'), flip('shake', 'Screen shake'), canBuzz ? flip('buzz', 'Vibration') : null, flip('calm', 'Less motion'), flip('lefty', 'Left-handed layout'), h('div.acts', btn('Credits', () => credits(app.mode), 'quiet'), btn('Done', () => close(), 'gold')), h('p.sub', 'Version ' + (typeof VERSION === 'string' ? VERSION : 'dev'))));
+    choice('speed', 'Counting speed', [[1, 'Normal'], [2, 'Fast'], [4, 'Instant']]), choice('call', 'What you shout', [['Bullshit', 'Bullshit'], ['Cheat', 'Cheat'], ['Liar', 'Liar']]), choice('cast', 'Rivals', [['named', 'Named regulars'], ['bosses', 'Only gatekeepers'], ['none', 'Strangers']]), app.mode === 'slap' ? flip('hints', 'Show combos I missed', 'On Feather and Reed') : null, flip('tips', 'Tips for new players'), flip('four', 'Four-color suits'), flip('big', 'Bigger text'), flip('contrast', 'High contrast', 'Darker print, clearer controls and brighter table labels.'), flip('shake', 'Screen shake'), canBuzz ? flip('buzz', 'Vibration') : null, flip('calm', 'Less motion'), flip('lefty', 'Left-handed layout'), btn('Keyboard and controller', () => controlHelp(app.mode), 'quiet small wide'), h('div.acts', btn('Credits', () => credits(app.mode), 'quiet'), btn('Done', () => close(), 'gold')), h('p.sub', 'Version ' + (typeof VERSION === 'string' ? VERSION : 'dev'))));
 }
 
 // --- custom run: everything is a dial ------------------------------------------------------------------

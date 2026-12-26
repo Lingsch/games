@@ -1,8 +1,9 @@
 // Regular runs keep the curve they were dealt. A missing version means that
 // the run predates 2.6, so resuming it must not change a later gate.
 import {levelRules as lieRules} from './lie/levels.js';
-export const currentCurve = 280;
-export const revised = s => s.mode === 'run' && (s.curve === 26 || s.curve === 261 || s.curve === currentCurve);
+export const currentCurve = 340;
+export const modern = s => s.curve === 280 || s.curve === currentCurve;
+export const revised = s => s.mode === 'run' && (s.curve === 26 || s.curve === 261 || modern(s));
 const at = (a, gate) => a[Math.min(8, gate) - 1];
 const shortShoe = s => s.deck === 'colt' || s.deck === 'hardscrabble';
 
@@ -44,12 +45,51 @@ function priorFactor(s, gate) {
   return 1 + climb * weight * (relief[s.deck] ?? 1);
 }
 
+// In endless play grow by a predictable amount each gate. Past Gate 12
+// the rate stops accelerating. Bound only the far end to keep bets finite
+// and JSON-safe, including after boss and deck multipliers.
+export function endlessFactor(s, over) {
+  if (s.mode !== 'run' || s.curve !== currentCurve)
+    return Math.pow(2.4, over) * Math.pow(1.12, over * over);
+  const steps = [1,2.28,2.28*2.4,2.28*2.4*2.55];
+  return steps[over] ?? Math.min(1e280, steps[3] * Math.pow(2.7, over-3));
+}
+
 // Gate 8 should still stretch a scoring engine after an expensive Gate 7.
 // A short shoe changes the number of deals. A shorter Lie hand changes the
 // risk of an early exit. Do not scale a target with what the player owns.
+// Keep completed gates, forecast prices and retries on the same curve.
 export function targetFactor(s, gate) {
+  const base = factor280(s, gate);
+  if (s.mode !== 'run' || s.curve !== currentCurve) return base;
+  const h = s.heart, d = s.deck;
+  const ramp = Math.min(1, (gate-1)/3);
+  if (s.game === 'slap') {
+    const stakes=[0,-.045,-.025,-.035,-.073,-.101,-.135,-.157][h-1];
+    const deck = {solitaire:-.055,longclimb:-.065,nofaces:.08,pairs:.11,low:.07,double:-.04,blackout:-.04}[d] || 0;
+    // Short shoes sweep quickly. All-Jack challenges give just one
+    // reply and use up the 50-pile budget particularly quickly.
+    const special = h===1 ? 0 : ({
+      jacks:h===8 ? -.22 : h===2 ? -.055 : -.12, longclimb:-.06, shifting:-.05,
+      low:.1, red:.11, black:.09, cursed:.07
+    }[d] || 0);
+    return base * (1 + ramp*(stakes+deck+special));
+  }
+  if (s.game === 'lie') {
+    const stakes=[0,.06,.145,.25,.33,.43,.465,.45][h-1];
+    const short=['suits','cursed_suits','high','colors','lantern_walk','shifting','wild','double','faces','low'].includes(d);
+    const deck = {free:.10,singles:.12,scarecrow:.13,switchback:.12,market_day:.055,thief:-.08,silence:-.09,silent_blackout:-.09,shifting:-.04}[d] || 0;
+    const special=h<4 ? 0 : ({wild:-.08,lantern_walk:-.07,pairs:.075,barbed_wire:.06}[d] || 0);
+    return base * (1 + ramp*(stakes * (short && h>=4 ? .44 : 1) + deck + special));
+  }
+  const stakes=[0,.084,.196,.097,.126,.161,.203,.128][h-1];
+  const deck={penny:.11,backdoor:.06,patrol:.045,number:-.07,redrock:-.06,high:h>=4 ? .05 : 0,faro:h>=4 ? -.055 : 0}[d] || 0;
+  return base * (1 + ramp*(stakes+deck));
+}
+
+function factor280(s, gate) {
   const prior = priorFactor(s, gate);
-  if (s.mode !== 'run' || s.curve !== currentCurve) return prior;
+  if (s.mode !== 'run' || !modern(s)) return prior;
   const h = s.heart, d = s.deck, ramp = Math.min(1,(gate-1)/3);
   if (s.game === 'slap') {
     const scale = at([1,1,1,1,1,1,1,1.10],gate);
@@ -78,11 +118,13 @@ export function flipLimit(s, gate, base) {
   if (!revised(s) || !s.rules.shared) return base;
   const allowance = Math.min(base, at([180,163,148,134,124,120,117,115],gate));
   if (s.curve === 261 && s.deck === 'cursedsuits') return Math.round(allowance * 1.16);
-  if (s.curve === currentCurve) {
+  if (modern(s)) {
     const limited = ['queens','kings','aces','low','high','red','black','nofaces','faces','magic','wild','twincrowns','floodplain'].includes(s.deck);
     const more = at(limited ? [0,0,0,0,1,2,3,4] : [0,5,12,20,24,26,28,28],gate);
-    if (s.deck === 'jacks') return allowance + at([0,0,0,4,8,11,14,15],gate);
-    return allowance + more;
+    const extra = s.deck === 'jacks' ? at([0,0,0,4,8,11,14,15],gate) : more;
+    const room = s.curve===currentCurve ? [0,10,15,19,23,27,30,34][s.heart-1] : 0;
+    const replies = room && s.deck==='jacks' ? (s.heart===2 ? 4 : 9) : 0;
+    return allowance + extra + Math.round((room+replies) * Math.min(1,(gate-1)/5));
   }
   // A Jack challenge only needs one answer, so it turns over more piles.
   return s.deck==='jacks' ? allowance - at([0,0,0,5,10,15,18,20],gate) : allowance;
@@ -91,7 +133,7 @@ export function flipLimit(s, gate, base) {
 export function lapRules(s, gate) {
   if (!revised(s) || s.rules.dawn != null) return {};
   const dawn = Math.min(s.heart===1?18:17, at([18,16,15,15,14,14,14,14],gate));
-  if (s.curve === currentCurve) {
+  if (modern(s)) {
     const extra = {};
     if (s.heart >= 4 && s.rules.raceCards == null && s.rules.race !== false) {
       const bonus = ['double','blindfold','blind_stuck','wild','faces'].includes(s.deck) ? .45 :

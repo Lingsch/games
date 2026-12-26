@@ -15,6 +15,51 @@ function rays(a, ink) {
   for (let n = 0; n < 15; n++) a.at(0, 0, 1, 24 * n, b => b.s('0,0! -8,-90! 8,-90!', ink, 0));
 }
 
+// Shared by both sizes of service and their inspection sheets. Use simple
+// faces rather than a specific recruit, since the choices are still hidden.
+function recruit(a, game) {
+  if (game === 'cheat') {
+    // Wide rolled brim, brass concho and a knotted neckerchief.
+    a.p('M-10 -5H10V5Q9 11 0 14Q-9 11 -10 5Z', C.pale, 1.35);
+    for (const f of [-1, 1]) a.e(f*4.3, 2.2, 1.45, 2, C.ink, 0);
+    a.p('M7 8Q14 5 17 10L11 11L13 15Q8 15 7 8Z', C.carnelian, 1.15);
+    a.p('M-10 5Q0 9 10 5L8 11L0 18L-9 11Z', '#d73825', 1.35);
+    a.l('-5,10 0,12 4,10', 1, C.rust);
+    a.p('M-12 -3L-9 -13Q-8 -17 -3 -15Q0 -13 4 -15Q9 -17 10 -11L12 -3Z', '#9b5028', 1.35);
+    a.l('-7,-10 -5,-13 -1,-12', 1, C.goldhi);
+    a.p('M-11 -8Q0 -5 11 -8L12 -3H-12Z', C.night, .85);
+    a.p('M-19 -7Q0 0 19 -7Q16 2 0 0Q-17 2 -19 -7Z', '#d88735', 1.35);
+    a.p('M0 -9L3 -6L0 -3L-3 -6Z', C.goldhi, .85);
+  } else if (game === 'lie') {
+    // A piebald calf. Its ears and muzzle stay readable on a small seal.
+    for (const f of [-1, 1]) a.at(0, 0, 1, 0, b => {
+      b.p('M5 -10L12 -15Q14 -9 9 -6Z', C.goldhi, 1.15);
+      b.p('M8 -8Q13 -11 19 -6Q17 1 9 -1Z', C.black, 1.15);
+      b.p('M10 -6Q14 -8 17 -5Q14 -2 10 -3Z', '#f58e82', 0);
+    }, f < 0);
+    a.p('M-11 6V-4Q-11 -14 0 -14Q11 -14 11 -4V6Z', C.white, 1.4);
+    a.p('M2 -14Q11 -13 11 -4Q7 3 3 -1Q0 -3 2 -7Z', C.black, 0);
+    a.o(5.5, -2.5, 2.95, C.white, 0);
+    for (const f of [-1, 1]) a.o(5.5*f, -2.5, 1.85, C.ink, 0);
+    a.e(0, 8.5, 12.5, 7.5, '#f69784', 1.35);
+    for (const f of [-1, 1]) a.e(5.5*f, 8, 1.65, 2.4, C.ink, 0, null, -25*f);
+    a.p('M-3 12Q0 14 3 12', null, 1);
+  } else {
+    // Striped nemes, sun jewel and ceremonial beard.
+    a.p('M-11 3L-17 -5Q-15 -16 0 -17Q15 -16 17 -5L11 3L15 12L6 15L0 9L-6 15L-15 12Z', C.lapis, 1.35);
+    for (const f of [-1, 1]) a.at(0, 0, 1, 0, b => {
+      b.p('M9 -10L13 -11L9 -8L15 -7L14 -5L9 -6M8 -3L13 -2L12 0L8 -1M7 4L11 3L12 5L7 6M7 9L13 7L14 10L7 12', C.gold, 0);
+    }, f < 0);
+    a.p('M-8 -7H8V2Q7 8 0 11Q-7 8 -8 2Z', '#f4bc58', 1.15);
+    a.p('M-8 -2L-1 -1Q-5 3 -8 -2M8 -2L1 -1Q5 3 8 -2', C.ink, .6);
+    a.p('M-3 5H3L0 7Z', C.brick, .55);
+    a.p('M-3 9H3L2 18H-2Z', C.turq, 1.2);
+    a.l('-2,13 2,13', .8);
+    a.r(-10, -11, 20, 4, C.gold, 1, null, 1.6);
+    a.o(0, -10, 3.5, C.red, 1).o(-.7, -11, 1.15, C.goldhi, 0);
+  }
+}
+
 // A large, recognisable silhouette is more useful than writing at shop size.
 function seal(a, kind, game, large, ink) {
   a.e(1, 2, 25, 25, '#482411', 0);
@@ -25,10 +70,7 @@ function seal(a, kind, game, large, ink) {
   } else if (kind === 'mark') {
     drawMark(a.c, game === 'lie' ? 'cow' : game === 'cheat' ? 'badge' : 'eye', 0, 0, 50);
   } else if (kind === 'joker') {
-    a.p('M-10 7 Q-10 -5 -16 -4 C-12 -14 -3 -7 0 1 C3 -7 12 -14 16 -4 Q10 -5 10 7Z', C.red);
-    a.p('M-5 7 Q-7 -6 0 -15 Q7 -6 5 7Z', C.lapis);
-    a.p('M-11 6 Q0 3 11 6 V11 Q0 8 -11 11Z', C.gold);
-    for (const [x, y] of [[0, -14], [-15, -3], [15, -3]]) a.o(x, y, 3, C.gold, .8);
+    recruit(a, game);
   } else if (kind === 'god' && game === 'lie') {
     a.r(-11,-12,11,13,'#9edbe1',.85).r(-13,-14,15,3,C.red,.8,null,1);
     a.r(8,-10,2,10,C.ink,.7).r(-14,-3,30,11,'#e34a2a',1,null,2);

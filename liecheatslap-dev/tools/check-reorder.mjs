@@ -71,6 +71,8 @@ async function check(market) {
     await send('touchMove', await center(3));
     await page.waitForSelector('.sj.dragging .lifted');
     await send(cancel ? 'touchCancel' : 'touchEnd');
+    // The touch command can return before the browser delivers pointercancel.
+    await page.waitForSelector('.sj.dragging',{state:'detached'});
     if (cancel) await verify();
     else await verify(1, 3);
   }

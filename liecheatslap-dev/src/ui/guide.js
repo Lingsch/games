@@ -36,9 +36,11 @@ function shared(g) {
       paragraphs: ['The {rank} is the letter or number in the corner. The {suit} is the symbol next to it. Hearts and diamonds are red. Clubs and spades are black. Four-color suits in Settings change their appearance only.',
         'A is an ace. J, Q and K stand for Jack, Queen and King. Those last three are the {face cards}.'],
       examples: [{ cards: ['8♥','8♠','K♠'], text: 'The first two cards share a rank. The last two share a suit.' }] },
-    { id:'cast', section:'run', title:G.cast.group, terms:'jokers characters row active recruit ' + G.cast.many + ' ' + G.cast.legends,
+    { id:'cast', section:'run', title:G.cast.group, terms:'jokers characters row active recruit drag swap move order reorder ' + G.cast.many + ' ' + G.cast.legends,
       paragraphs:[`Recruit {${G.cast.many}} at the market. They stay in {${G.cast.group}} for this run. Your row starts with room for five. Tap a portrait to see its effect, rarity and current bonus.`,
-        'The order matters. Effects resolve from left to right. At the gate or market, drag a portrait to move it. If your row is full, tap {Swap} to trade someone in.',
+        'Effects resolve from left to right. Drag portraits into place at the gate, in the market or between plays at the table. The new order applies to future scores.',
+        'You can also open a portrait and tap {Move left} or {Move right}. At the table, hold a portrait with an active power to inspect it. A quick tap uses the power when ready.',
+        (west ? 'Finish the deal animation before moving anyone.' : slap ? 'Wait until the flip and any slap are settled before moving anyone.' : 'Wait until the claim and any call are settled before moving anyone.') + ' Dragging keeps the clock running.',
         `The rarest recruits are the {${G.cast.legends}}. ` + (slap ? 'They stay in your row. {God cards} are separate items that level up a combo once.' : 'Look under {Collection} to check their unlock goals.') ] },
     { id:'count-cards', section:'run', title:'Counting cards', terms:'joker count census bean counter faces aces catch',
       paragraphs:slap ? ['Recruit {Min the Registrar} to count live aces, Jacks, Queens and Kings in the pile. Each adds 2 mult when you win the pile, up to 6. Burned cards do not count.'] :

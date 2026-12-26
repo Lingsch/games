@@ -1,6 +1,34 @@
 # Lie, Cheat and Slap handoff
 
-25 December 2026, version 3.3.0.
+25 December 2026, version 3.4.0.
+
+## 3.4.0 Balance and table controls
+
+Drag a Critter, Cowboy or Pharaoh to move it, or open the portrait and choose Move left or Move right. Hold a portrait with a tap power to inspect it. The new order affects future scoring. The table clock keeps running during a drag. A flip, claim, deal or score in progress can cancel a move. Live changes reuse the painted portraits and save the lineup. Keyboard Enter or gamepad A on a character opens its details. Settings includes High contrast and a Keyboard and controller reference.
+
+The two recruitment services now show a calf, cowboy or pharaoh. The wheel gives the next market two free refreshes, then normal prices resume. The market shows how many remain. Copied effects no longer transfer an earned activation to another power. Fifth-pile and growth effects update once per owner. Gold limits apply per physical card.
+
+New regular runs use curve 340. Resuming or restarting an older run retains its original curve. Timing thresholds, Slap’s triple sweep and Lie’s double going-out bonus are unchanged. Higher Slap levels allow more flips, especially for all-Jack challenges, with some relief from crowded tables. Short decks that sweep easily face higher bets. Lie’s middle and upper levels generally ask for more points. Cheat charges more for later gates, including additional adjustments for Scout and High Stakes. Endless gate growth starts at 2.28 times the previous gate’s base, then 2.4, 2.55 and 2.7 from Gate 12 on. All modes keep the existing victory and scoring animations.
+
+### Balance checks
+
+Run the commands below from the developer folder with new output filenames. Use this version’s deck-scan tool with its dependencies from commit a5829879cffab4de327c8556ddb6533c6b840f9b for the first line. Run the others with 3.4. Seeds are matched across difficulties within each deck. After tuning, affected rows were replayed on their original seeds. Check the 12 paired seeds separately from the expanded sample.
+
+```sh
+PER_DECK=1 node tools/deck-scan.mjs baseline.jsonl 12 7 1,2,3,4,5,6,7,8 regular all FINAL34/
+PER_DECK=1 node tools/deck-scan.mjs current.jsonl 24 7 1,2,3,4,5,6,7,8 regular all FINAL34/
+node tools/deck-scan.mjs starters.jsonl 100 6 1 fresh,regular,expert start START34/
+PER_DECK=1 node tools/deck-scan.mjs gifts.jsonl 48 6 1 control,rare,legend,pair start BOONS34/
+PER_DECK=1 node tools/deck-scan.mjs jacks.jsonl 100 6 1,2,4,6,8 regular slap:jacks JACKS34/
+PER_DECK=1 node tools/deck-scan.mjs jacks2.jsonl 200 6 1,2 regular slap:jacks JACKS34/ 100
+PER_DECK=1 node tools/deck-scan.mjs first6.jsonl 6 6 1 regular all FINAL34/
+node tools/check-endless.mjs first6.jsonl > endless.jsonl
+node tools/joker-audit.mjs characters.jsonl 32 32 6 '' BUILD34/ 32
+```
+
+The main sample covers 960 combinations and 23,040 runs. Across all decks the simulated win percentages from difficulty 1 to 8 were 51.3, 42.1, 32.4, 27.0, 21.0, 16.3, 9.7 and 6.3. This is an automated comparison. A single deck’s 24 seeds can diverge considerably from larger samples. Use separate player sessions before drawing conclusions about human difficulty. The character audit was used in development to test combinations. Its original values predate the final adjustments.
+
+Run `npm test` and `node tools/check-resume.mjs`. Run `node tools/build.mjs --qa` before the browser tests. New checks include `node tools/check-table-order.mjs` and `node tools/check-access.mjs`. The latter simulates a standard controller. Physical controllers, mobile Safari and independent first-time players still need hands-on testing. For a new player session, ask the player to start each mode, find its main scoring action, inspect and move a character, then explain a lost table from Run review without prompting.
 
 ## 3.3.0 Animated scores and results
 

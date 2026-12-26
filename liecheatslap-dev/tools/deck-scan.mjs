@@ -1,4 +1,5 @@
 // Standalone matrix. Example: node tools/deck-scan.mjs sweep.jsonl 12 7
+// PER_DECK=1 gives each mode and deck its own seed sequence. Set LCS_CURVE to replay a saved curve.
 // Output columns: game, deck, difficulty, policy, seed, win, gate, round, end,
 // highest tier played through Gate 3, first such joker, bonus, final tier, final lineup.
 import fs from 'node:fs';
@@ -46,7 +47,8 @@ if(isMainThread){
     if(!/^(regular|expert|fresh|freshExpert|rare|legend|pair|bestRare|bestLegend|control)$/.test(policy))throw Error(policy);
     const rows=[];
     for(let k=start;k<start+num;k++){
-      const seed=prefix+k,profile=policy.startsWith('fresh')?Profile.load():null;
+      const seed=process.env.PER_DECK ? prefix+game+'/'+deck+'/'+k : prefix+k;
+      const profile=policy.startsWith('fresh')?Profile.load():null;
       let first='',tier='',gift='',last='';
       const observe=r=>{
         // Gifts are a controlled test, never part of the shipped game.
@@ -75,7 +77,7 @@ if(isMainThread){
           return sit.call(this);
         };
       };
-      const {s}=simulate({game,deck,heart,seed,profile,start:observe,regular:!['expert','freshExpert'].includes(policy)});
+      const {s}=simulate({game,deck,heart,seed,profile,curve:Number(process.env.LCS_CURVE)||undefined,start:observe,regular:!['expert','freshExpert'].includes(policy)});
       if(!['lost','won'].includes(s.phase))throw Error('Incomplete '+JSON.stringify({game,deck,heart,seed,policy}));
       rows.push([game,deck,heart,policy,seed,+(s.phase==='won'),s.gate,s.round,s.result.why,tier,first,gift,last,s.jokers.map(x=>x.id)]);
     }

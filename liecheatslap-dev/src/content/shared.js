@@ -100,7 +100,7 @@ export const OMENS = [
   { id: 'o_school', name: 'Omen of the School', text: { slap: 'Raises a random combo you know by {3 levels}', lie: 'Raises a random move by {3 levels}' } },
   { id: 'o_shine', name: 'Omen of the Bright Face', text: 'The next joker you buy comes with a {finish}' },
   { id: 'o_door', name: 'Omen of the Other Door', text: 'A {different gatekeeper} stands at this gate' },
-  { id: 'o_wheel', name: 'Omen of the Turning Wheel', text: 'Refresh stock for {free} at the next market' },
+  { id: 'o_wheel', name: 'Omen of the Turning Wheel', text: 'Get {2 free refreshes} at the next market' },
   { id: 'o_grave', name: 'Omen of the Grave', text: { slap: 'Choose a {curse} for free now', lie: 'Choose a {curse} for free now' } },
 ];
 
