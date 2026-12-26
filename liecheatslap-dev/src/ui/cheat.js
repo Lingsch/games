@@ -1,3 +1,5 @@
+import { canApplyLive } from '../core/live-cards.js';
+import { useUpgrade } from './live-upgrade.js';
 import { TableOrder } from './table-order.js';
 import { decorateScore } from './score-effects.js';
 import { rememberScore } from './recap-data.js';
@@ -147,7 +149,7 @@ export class CheatTable {
     });
     items.forEach((it,i)=>cards.push(h('button.ctGood'+(!i?'.ctItem':''),{
       tap:()=>this.showGood({...it,i}),
-      'aria-label':this.game[it.kind+'s'][it.id]?.name || it.id
+      'aria-label':this.run.name(it.kind,it.id) || it.id
     },goodPicture(this.game,it,66),it.finish ? h('i.fin.'+it.finish):null)));
     this.tray.style.setProperty('--n',Math.max(1,cards.length));
     releaseCanvases(this.tray);
@@ -168,6 +170,7 @@ export class CheatTable {
   showGood(g) {
     if (!this.ready()) return;
     if (g.kind === 'joker') return this.lineup.inspect(this.run.s.jokers[g.i]?.key);
+    if (canApplyLive(this.run,g.kind,g.id)) return useUpgrade(this,g.i);
     const use = g.kind === 'god' && this.v.phase !== 'over' ? () => {
       const r = this.run.useItem(g.i);
       if (!r.ok) return toast('Save that one for the market.');

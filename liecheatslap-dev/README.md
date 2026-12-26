@@ -1,6 +1,13 @@
 # Lie, Cheat and Slap handoff
 
-25 December 2026, version 3.5.0.
+26 December 2026, version 3.5.1.
+
+## 3.5.1 Market and card upgrades
+
+- The first market visited includes Recruit for the current mode, even after skips. Pay the usual 4 gold and choose one of two. Refreshing stock keeps the service. Previously generated shops stay intact.
+- Recruit offers now check actual deck composition and rules in all three modes. For example, No Faces excludes challenge specialists when a challenge is impossible. Adding a usable Jack gives them a small chance to appear again.
+- Use Keep for match when choosing a mark or card bonus from a service. This takes one Items slot. At the table open the item, tap Use, select cards and confirm. Cancel keeps the item. Lie shows your visible hand, Crooked 21 shows your active hand and sleeve, and Slap shows your eligible deck sorted by suit, without the draw order. The table pauses during selection. Changes affect the match and carry through the run.
+- Run the build and check commands below. The upgrades check uses touch input, cancels and applies upgrades, reloads and continues runs in all modes. The market tests cover all 960 deck and difficulty pairs. The release candidate comparisons below describe 3.5.0. New offers can change seeded outcomes in 3.5.1.
 
 ## 3.5.0 Release candidate
 
@@ -26,7 +33,7 @@ node tools/build.mjs --portable
 node tools/build.mjs
 npm test
 node tools/check-resume.mjs
-for check in access cast file-reload journal performance pins polish practice recovery reference reorder results table-order transfer
+for check in access cast file-reload journal performance pins polish practice recovery reference reorder results table-order transfer upgrades
 do
   node "tools/check-$check.mjs" || exit 1
 done

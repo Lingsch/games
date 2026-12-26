@@ -290,7 +290,7 @@ export class Shelf {
     this.app.saveRun(false, false, 115);
     sfx('deal');
   }
-  item(i) { const { run } = this, it = run.s.items[i], def = { god: run.game.gods, spell: run.game.spells, curse: run.game.curses }[it.kind][it.id]; const acts = [this.saleAction('item', i)]; detail({ game: run.game, run, kind: it.kind, id: it.id, actions: acts, use: def.table ? null : async () => { let t = []; if (def.targets) { t = await pickCards(run, def, tt => run.canUse(i, tt)); if (!t) return; } const r = run.useItem(i, t); if (r.ok) { sfx('power'); showDid(run, r.did); } else { sfx('no'); toast(cant(it.id, r.why)); } this.changed(r.did); } }); }
+  item(i) { const { run } = this, it = run.s.items[i], def = run.definition(it.kind,it.id); const acts = [this.saleAction('item', i)]; detail({ game: run.game, run, kind: it.kind, id: it.id, actions: acts, use: def.table ? null : async () => { let t = []; if (def.targets) { t = await pickCards(run, def, tt => run.canUse(i, tt)); if (!t) return; } const r = run.useItem(i, t); if (r.ok) { sfx('power'); showDid(run, r.did); } else { sfx('no'); toast(cant(it.id, r.why)); } this.changed(r.did); } }); }
   changed(did) { this.app.saveRun(true); (this.o.onChange || (() => this.app.screen.build?.()))(did); }
   drag(el, character, row) {
     el.style.touchAction = 'pan-y';

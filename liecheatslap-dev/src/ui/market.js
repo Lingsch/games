@@ -8,6 +8,7 @@ import { h, tap, rich, num, set, sfx, music, wait, clamp, roll, pop, safe, zoom 
 import { picture, goodPicture, DPR } from './cards.js';
 import { overlay, btn, detail, toast, ask, sheetHeading, closeButton, characterTag, cardName, cardText } from './sheets.js';
 import { icon } from './icons.js';
+import { isUpgrade } from '../core/live-cards.js';
 import { MARKS } from '../core/marks.js';
 import { badge } from '../art/marks.js';
 import { Screen, trialOf, comingUp, unlockName, thumb, head, Shelf, WHYNOT, cant, showDid, pickCards, showDeck, showCombos, deckFan, skin } from './menus.js';
@@ -217,15 +218,17 @@ export function openJar(app) {
       const yes = await ask('Finish choosing?', `You’ll lose {${left}}.` + kept, 'Finish', 'Keep choosing');
       if (yes && app.run === run && run.s.phase === 'jar' && run.s.jar === jar) { run.skip(); close(); }
     };
-    const take = async (i, c, def) => {
+    const take = async (i, c, def, carry = false) => {
+      const order = run.s.jar;
       let t = [];
-      if (def?.targets && !def.table) {
+      if (!carry && def?.targets && !def.table) {
         t = await pickCards(run, def, ids => def.inscribe
           ? ids.length === 1 && run.s.cards.some(k => k.id === ids[0] && !k.mark)
           : run.check(c.kind, c.id, ids));
         if (!t || app.run !== run) return;
       }
-      const r = fullRow(run, c) ? await tradePicker(run, c, i) : run.take(i, t);
+      if (!order || order!==run.s.jar || app.run!==run || order.cards[i]?.id!==c.id) return;
+      const r = fullRow(run, c) ? await tradePicker(run, c, i) : run.take(i, t, {carry});
       if (!r) return;
       if (!r.ok) {
         sfx('no');
@@ -234,7 +237,8 @@ export function openJar(app) {
         return;
       }
       app.saveRun(true); sfx('power');
-      if (c.kind === 'mark') toast(`${cardName(run.chosen(t)[0], G.id)} now has {${c.name}}`, badge(c.id, 36));
+      if (carry) toast(c.name + ' saved in Items. Tap it at the table.');
+      else if (c.kind === 'mark') toast(`${cardName(run.chosen(t)[0], G.id)} now has {${c.name}}`, badge(c.id, 36));
       else if (c.card) toast(`{${cardName(c.card, G.id)}} joins your deck`, picture('face', { ...c.card, game: G.id }, 36));
       else showDid(run, (r.did || []).filter(d => !['jokerNew', 'item'].includes(d.type) || c.kind === 'spell' || c.kind === 'curse'));
       draw(false);
@@ -247,17 +251,22 @@ export function openJar(app) {
         const def = c.kind === 'mark' ? { ...MARKS[c.id], id: c.id, inscribe: true, targets: { min: 1, max: 1 } }
           : c.id ? { god: G.gods, spell: G.spells, curse: G.curses, joker: G.jokers }[c.kind]?.[c.id] : null;
         const swap = fullRow(run, c), label = swap ? 'Swap' : c.kind === 'mark' ? 'Apply' : c.card ? 'Add' : 'Take';
-        // Most spells are cast immediately. Only those used at the table need a slot.
+        const carry = isUpgrade(G,c.kind,c.id);
         const blocked = def?.table && itemsFull(run, c);
         const inspect = () => detail({ game: G, run, kind: c.kind, id: c.id, card: c.card, finish: c.finish,
-          actions: [{ label: blocked ? 'Item slots full' : swap ? 'Compare and swap' : label, cls: blocked ? 'off' : 'gold', fn: () => take(i, c, def) }] });
+          actions: [{ label: blocked ? 'Item slots full' : swap ? 'Compare and swap' : carry ? 'Apply now' : label,
+            cls: blocked ? 'off' : 'gold', fn: () => take(i, c, def) },
+            ...(carry ? [{label: run.itemSpace()>0 ? 'Keep for match' : 'Item slots full',
+              cls:run.itemSpace()>0?'a':'off', fn:()=>take(i,c,def,true)}] : [])] });
         const row = entry(G, c, caption(G, c), description(G, c), inspect,
-          h('button.till', { tap: () => take(i, c, def), disabled: blocked }, blocked ? 'Full' : label), c.taken && 'Taken');
+          h('button.till', { tap: carry ? inspect : () => take(i, c, def), disabled: blocked },
+            blocked ? 'Full' : carry ? 'Choose' : label), c.taken && 'Taken');
         if (first && !set.calm) row.animate([{ transform: 'translateX(-8px)', opacity: 0 }, { transform: 'none', opacity: 1 }],
           { duration: 180, delay: i * 40, fill: 'backwards' });
         return row;
       };
-      const note = kind === 'mark' ? 'Choose a mark and an unmarked card.'
+      const note = j.cards.some(c=>!c.taken && isUpgrade(G,c.kind,c.id))
+        ? 'Apply a card bonus now or keep it in Items for a match.'
         : kind === 'card' ? 'Add your choices to this run’s deck.' : 'Tap a name to inspect it.';
       box.replaceChildren(sheetHeading(serviceName(G, service), leave), h('p.sub', h('b', j.picks + (j.picks === 1 ? ' pick left. ' : ' picks left. ')), note),
         h('div.orderlist', j.cards.map(choice)),

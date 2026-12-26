@@ -6,7 +6,7 @@ import * as FARM from '../../content/farm.js';
 import { byId, nameOf, textOf } from '../words.js';
 import { worth, isCourt, rankOf } from '../cards.js';
 import { READS } from './reads.js';
-import { EASY } from './claims.js';
+import { EASY, MODES, orderOf, isTrue } from './claims.js';
 import { DECKS, deckCards } from './decks.js';
 import { HEARTS, levelRules } from './levels.js';
 import { RIVALS, GATEKEEPERS, chairs } from './rivals.js';
@@ -30,13 +30,44 @@ const possible = (run, id) => {
   if (id === 'whole') return max >= 3 && (run.s.deck !== 'pairs' || run.s.cards.length > 30);
   return true;
 };
+// A Two by Two deck can gain a third matching card on any purchase.
+// The table also accepts Wild Mustard, adjacent ranks and grouped faces.
+// These checks only affect recruitment, not move levels or Tractor cards.
+function matchingTruths(run, count, bend) {
+  const { cards, deck } = run.s, mode = DECKS[deck].claim || 'rank';
+  if (mode === 'shifting') return true; // claim type changes each table
+  const kind = MODES[mode].kind;
+  const extra = run.fx.sources().filter(e => e.as === 'card_up_the_sleeve').length;
+  for (const value of orderOf(kind, cards)) {
+    const claim = { kind, value };
+    let n = extra;
+    for (const card of cards) if (isTrue(card, claim, bend) && ++n >= count) return true;
+  }
+  return false;
+}
+
+function readFits(run, id) {
+  if (!['twin_sisters','whole_loaf','sealed_ledger','bold_painter','fish_story'].includes(id)) return null;
+  const bend = run.val('bend', {}), deck = DECKS[run.s.deck];
+  const max = run.val('maxCards', deck.max || EASY[deck.claim]?.max || 4);
+  // Chicken Math converts only the named reads. A pair still satisfies
+  // bonuses based on the number of cards played, such as Ox Team.
+  if (id === 'sealed_ledger') return matchingTruths(run,3,bend);
+  if (id === 'twin_sisters') return max >= 2 && !bend.loose && matchingTruths(run,2,bend);
+  if (id === 'bold_painter') return max >= 2 && !bend.loose;
+  const n = bend.loose ? 2 : 3;
+  return max >= n && (id === 'fish_story' || matchingTruths(run,n,bend));
+}
 const NEEDS = {
   calf_yoke: { read: 'cuckoo' },
   fine_print: { read: 'half' }, river_delta: { read: 'twin' },
   heart_scarab: { suit: 'H' }, bright_faience: { suit: 'D' }, digging_stick: { suit: 'S' }, lotus_pond: { suit: 'C' },
-  plain_speaker: { read: 'truth' }, twin_sisters: { read: 'twin' }, whole_loaf: { read: 'whole' }, watered_beer: { read: 'half' }, white_linen: { read: 'white' }, bold_painter: { read: 'bold' }, fish_story: { read: 'whopper' },
-  name_dropper: { court: true }, choir_of_frogs: { court: true }, bald_faced: { court: true }, small_talk: { low: true }, pair_of_oxen: { read: 'twin' }, one_voice: { read: 'twin' }, loose_count: { read: 'twin' }, sealed_ledger: { read: 'proof' },
+  plain_speaker: { read: 'truth' }, watered_beer: { read: 'half' }, white_linen: { read: 'white' },
+  name_dropper: { court: true }, choir_of_frogs: { court: true }, bald_faced: { court: true }, small_talk: { low: true }, pair_of_oxen: { read: 'twin' }, one_voice: { read: 'twin' }, loose_count: { read: 'twin' },
 };
+// Lie's suit scoring uses the printed suit only, even on Malachite.
+const support = need => need?.suit ? c => c.up !== 'basalt' && c.suit === need.suit :
+  need?.court ? isCourt : need?.low ? c => rankOf(c) >= 1 && rankOf(c) <= 5 : null;
 const RANKED = ['court_gossip', 'close_enough', 'careful_count'];                    // no use when suits or colors are claimed
 const CROWD = ['loud_relative', 'false_friend', 'street_argument'];                 // no use with a single rival
 const COUNTING = [undefined, 'skips'];                                              // decks where the count goes from rank to rank
@@ -85,7 +116,9 @@ export const LIE = {
   godUseful(run, god) { return possible(run, god.combo); },
   combosToLearn: () => [],
   jokerFits(run, id) {
-    const need = NEEDS[id], { cards, deck } = run.s, has = f => cards.some(f), claim = DECKS[deck].claim;
+    const read = readFits(run,id);
+    if (read !== null) return read;
+    const need = NEEDS[id], { cards, deck } = run.s, claim = DECKS[deck].claim;
     if (id === 'blue_ox' && new Set(cards.filter(c => c.suit && c.up !== 'basalt').map(c => c.suit)).size < 3) return false;
     if (id === 'river_delta' && new Set(cards.filter(c => c.suit && c.up !== 'basalt').map(c => c.suit)).size < 2) return false;
     if (RANKED.includes(id) && ['suit', 'color', 'parity'].includes(claim)) return false;
@@ -94,10 +127,15 @@ export const LIE = {
     if (CROWD.includes(id) && LIE.levelRules(run.s.heart, run.s.rules).rivals < 2) return false;
     if (!need) return true;
     if (need.read && !possible(run, need.read)) return false;
-    if (need.suit && !has(c => c.suit === need.suit)) return false;
-    if (need.court && !has(isCourt)) return false;
-    if (need.low && !has(c => c.rank >= 1 && c.rank <= 5)) return false;
-    return true;
+    const match = support(need);
+    return !match || cards.some(match);
+  },
+  jokerWeight(run, id) {
+    const match = support(NEEDS[id]), cards = run.s.cards;
+    if (!match) return 1;
+    const n = cards.filter(match).length;
+    if (n <= 1 || n / cards.length < .025) return .06;
+    return n / cards.length < .045 ? .35 : 1;
   },
 
   // Gatekeepers and amulets that would do nothing on this deck stay away from it

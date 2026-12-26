@@ -1,7 +1,7 @@
 // All gameplay, art and fonts are in one page. A refresh must never replace
 // that copy with a login screen, truncated page or a different deployment.
 const HOME = self.registration.scope;
-const V = 'lcs-2b3776eb3cbd', STORE = V + ':' + HOME;
+const V = 'lcs-577ad48b8e38', STORE = V + ':' + HOME;
 const EXTRA = ['manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png']
   .map(file => new URL(file, HOME).href);
 const helper = '../sync.js';

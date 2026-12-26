@@ -468,3 +468,28 @@ button.combo.down,.bosshelp.down{background:#f6e8b2}
   .restore-preview .save-list>div{padding:2px 0}
   .restore-preview p,.backups p{margin:5px 0}
 }
+
+/* In-match upgrades keep the cards scrollable and the action in reach. */
+.live-upgrade .match-picker{width:min(100%,540px);display:flex;flex-direction:column;overflow:hidden;max-height:100%;min-height:0}
+.live-upgrade .sheetbar{position:relative;top:auto;flex:none}
+.live-upgrade .bonus-summary,.live-upgrade .target-readout{margin:0 0 8px;line-height:1.2;text-align:center}
+.live-upgrade .target-area{overflow:auto;overscroll-behavior:contain;min-height:0;padding:0 4px 8px;touch-action:pan-y}
+.live-upgrade .target-area h3{font-size:18px;margin:5px 0 2px;color:var(--a)}
+.live-upgrade .target-area .sub{margin:0 0 8px}
+.live-upgrade .target-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:7px 5px;margin:0 auto;padding:5px 3px;max-width:calc(var(--cols) * 94px)}
+.live-upgrade .target-card{display:block;position:relative;padding:0;min-width:0;touch-action:pan-y;background:none;border:0;border-radius:6px;box-shadow:0 2px 3px #34261744}
+.live-upgrade .target-card canvas{width:100%;height:auto;display:block}
+.live-upgrade .target-card[aria-pressed=true]{outline:3px solid #09634f;outline-offset:0;transform:translateY(-3px)}
+.live-upgrade .target-card[aria-pressed=true]::after{position:absolute;right:-2px;top:-2px;border-radius:50%;background:#09634f;color:white;content:'✓';font:bold 14px/20px sans-serif;width:20px;text-align:center;box-shadow:0 0 0 1px #ffedc3}
+.live-upgrade .sleeve-tag{position:absolute;bottom:2px;left:0;right:0;background:#4c2b16ed;color:#ffe4a8;font:900 13px/1.45 Lintel,serif}
+.live-upgrade .target-foot{flex:none;padding:9px 0 0;border-top:1px solid #83653788}
+.live-upgrade .target-foot .acts{margin:0 auto}
+.live-upgrade .target-foot .target-readout{font-size:15px;max-height:3.6em;overflow:auto}
+.live-upgrade .target-foot .btn:disabled{opacity:.56}
+@media(max-height:500px) and (min-width:560px){
+  .live-upgrade .match-picker{display:grid;grid-template-columns:39% minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:16px;width:min(100%,760px);height:100%}
+  .live-upgrade .target-area{grid-area:1/2/4/3}
+  .live-upgrade .bonus-summary{overflow:auto;font-size:16px}
+  .live-upgrade .target-foot .btn{padding-inline:5px;font-size:16px}
+  .live-upgrade .target-area h3{margin-top:0}
+}

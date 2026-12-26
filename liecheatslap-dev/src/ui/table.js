@@ -1,3 +1,5 @@
+import { canApplyLive } from '../core/live-cards.js';
+import { useUpgrade } from './live-upgrade.js';
 import { TableOrder } from './table-order.js';
 import { decorateScore } from './score-effects.js';
 import { scoreReceived } from './play-feedback.js';
@@ -152,7 +154,7 @@ export class TableScreen {
     this.sync();
     if (!key || this.t.s.jokers[i]?.key!==key) { this.pump(); return; }
     if (!this.t.use(i)) { sfx('no'); this.jk[i].sp.kick(0, 200); return; } sfx('power'); this.jokerPop(i); this.pump(); }
-  buildItems(v) { this.items.replaceChildren(); const L = this.L, n = v.items.length, w = L ? Math.floor(clamp(Math.min(L.itemH ? L.itemH / 1.42 : L.dock.h * .5, ((L.itemRoom || 300) - 6 * (n - 1)) / Math.max(1, n)), 36, 74)) : 50; this.items.style.setProperty('--lap', L?.itemRoom ? Math.min(6, (L.itemRoom - w * n) / Math.max(1, n - 1)) + 'px' : '6px'); for (const it of v.items) { const el = h('div.it' + (it.ready ? '' : '.dim'), { style: { width: w + 'px', height: w * 1.4 + 'px' } }, goodPicture(this.game, it, w)); tap(el, () => this.showItem(it.i)); this.items.append(el); } }
+  buildItems(v) { this.items.replaceChildren(); const L = this.L, n = v.items.length, w = L ? Math.floor(clamp(Math.min(L.itemH ? L.itemH / 1.42 : L.dock.h * .5, ((L.itemRoom || 300) - 6 * (n - 1)) / Math.max(1, n)), 36, 74)) : 50; this.items.style.setProperty('--lap', L?.itemRoom ? Math.min(6, (L.itemRoom - w * n) / Math.max(1, n - 1)) + 'px' : '6px'); for (const it of v.items) { const el = h('div.it' + (it.ready || it.kind==='god' || canApplyLive(this.run,it.kind,it.id) ? '' : '.dim'), { 'aria-label':this.run.name(it.kind,it.id), style: { width: w + 'px', height: w * 1.4 + 'px' } }, goodPicture(this.game, it, w)); tap(el, () => this.showItem(it.i)); this.items.append(el); } }
   // --- the words that jump out
   label(text, x, y, cls = '', ms = 760) { const el = h('div.lb.' + (cls || 'plain').replace(/ /g, '.'), rich(text)); el.style.top = clamp(y, 30, this.H - 20) + 'px'; el.style.animationDuration = ms + 'ms'; this.layer.append(el); const w = el.offsetWidth / 2 + 6; el.style.left = clamp(x, Math.min(w, this.W / 2), Math.max(this.W - w, this.W / 2)) + 'px'; setTimeout(() => el.remove(), ms); return el; }
   shout(text, cls = '', ms = 900, sub) { const el = h('div.shout.' + (cls || 'gold'), { style: { animationDuration: ms + 'ms' } }, h('span', text), sub ? h('small', rich(sub)) : null); this.words.replaceChildren(el); setTimeout(() => el.remove(), ms); return el; }
@@ -270,7 +272,14 @@ export class TableScreen {
   // --- details
   hold(p) { const was = this.paused; this.paused = true; p.then(() => { if (!was) this.resume(); }); return p; }
   showJoker(i) { this.lineup.inspect(this.run.s.jokers[i]?.key); }
-  showItem(i) { const v = this.t.view().items[i]; if (!v) return; this.hold(detail({ game: this.game, run: this.run, kind: v.kind, item: i, id: v.id, table: this, use: v.ready || v.kind === 'god' ? () => { const god = v.kind === 'god'; const r = god ? this.run.useItem(i, []) : { ok: this.t.useItem(i) }; if (r.ok) { sfx('power'); if (god) for (const d of r.did || []) if (d.type === 'combo') this.shout(this.game.combos[d.id].name, 'gold', 1100, 'now level ' + d.level); } else sfx('no'); this.buildItems(this.t.view()); this.resume(); this.pump(); } : null })); }
+  showItem(i) {
+    const v = this.t.view().items[i];
+    if (!v) return;
+    if (canApplyLive(this.run,v.kind,v.id)) {
+      if (this.busy) return toast('Wait for the cards to settle.');
+      return useUpgrade(this,i);
+    }
+    this.hold(detail({ game: this.game, run: this.run, kind: v.kind, item: i, id: v.id, table: this, use: v.ready || v.kind === 'god' ? () => { const god = v.kind === 'god'; const r = god ? this.run.useItem(i, []) : { ok: this.t.useItem(i) }; if (r.ok) { sfx('power'); if (god) for (const d of r.did || []) if (d.type === 'combo') this.shout(this.game.combos[d.id].name, 'gold', 1100, 'now level ' + d.level); } else sfx('no'); this.buildItems(this.t.view()); this.resume(); this.pump(); } : null })); }
   showRival(r) {
     const guide = this.game.gatekeepers[r.id] ? () => openGuide(this.game.id, 'boss-' + r.id) : null;
     this.hold(detail({ game: this.game, run: this.run, kind: 'rival', id: r.id, plain: r.plain, table: this, guide }));

@@ -3,7 +3,7 @@ import { flipLimit, revised, currentCurve, modern } from '../pressure.js';
 import * as TEXT from '../../content/slap.js';
 import * as SHARED from '../../content/shared.js';
 import { byId, nameOf, textOf } from '../words.js';
-import { worth, isCourt, isRed, isBlack, countOf } from '../cards.js';
+import { worth, isCourt, isRed, isBlack, isHigh, isSuit, rankOf, SUITS, countOf } from '../cards.js';
 import { COMBOS, START_COMBOS, EXTRA_COMBOS } from './combos.js';
 import { DECKS, deckCards } from './decks.js';
 import { HEARTS, levelRules } from './levels.js';
@@ -27,6 +27,25 @@ const NEEDS = {
   small_drum: { low: [2, 5] }, river_stones: { low: [1, 5] }, scribes_palette: { low: [6, 10] },
   black_land: { color: 'black' }, red_land: { color: 'red' }, balanced_scales: { color: 'both' }, four_corners: { suits: 4 },
 };
+
+// A new permanent card should not turn an almost impossible effect into
+// ordinary stock. Look at the current deck, including any rival packs.
+const supply = s => s.shared ? s.cards : s.cards.concat(deckCards(s.deck));
+function shortens(s, c) {
+  if (!isHigh(c)) return false;
+  if (DECKS[s.deck].rule?.includes('flipped')) return c.rank !== 1;
+  return levelRules(s.heart,s.rules).chances[c.rank] > 1;
+}
+function makesTen(cards, crooked, onlyBent) {
+  const ranks = new Set();
+  for (const c of cards) {
+    const r = rankOf(c);
+    if (!(r>=1 && r<=9)) continue;
+    if ((!onlyBent && ranks.has(10-r)) || (crooked && (ranks.has(9-r) || ranks.has(11-r)))) return true;
+    ranks.add(r);
+  }
+  return false;
+}
 
 const KEEPS_DECK = ['embalmer', 'grave_digger', 'isis'];              // all they do is change your deck
 
@@ -129,9 +148,30 @@ export const SLAP = {
   },
   // A shared table deals the run's deck, so the market can change it too.
   ownDeck: run => run.s.mode !== 'classic',
+  jokerWeight(run,id) {
+    const need = NEEDS[id], s = run.s;
+    if (!need?.high && !need?.rank && !need?.court && !need?.suit && id!=='royal_census') return 1;
+    const cards = supply(s), n = cards.length;
+    if (need?.high) {
+      // A challenge needs a starter and generally a non-challenge answer.
+      // End-of-stack wins can still occur in an all-high game.
+      const high = cards.filter(isHigh).length;
+      const starts = need.chances ? cards.filter(c=>shortens(s,c)).length : high;
+      const thin = Math.min(starts, n-high);
+      if (thin<=1 || thin/n<.045) return .025;
+      if (thin/n<.08) return .12;
+      return thin/n<.12 ? .45 : 1;
+    }
+    const supports = need?.rank ? c=>rankOf(c)===need.rank :
+      need?.suit ? c=>isSuit(c,need.suit,s.jokers.some(j=>j.id==='smudged_ink')) :
+      need?.court ? isCourt : isHigh;
+    const count = cards.filter(supports).length;
+    if (count===1 || count/n<.025) return .06;
+    return count/n<.045 ? .35 : 1;
+  },
   jokerFits(run, id) {
-    const need = NEEDS[id], { deck, cards } = run.s;
-    if (id === 'royal_census' && run.s.shared && !cards.some(c => c.up !== 'basalt' && (c.rank===1 || c.rank>=11))) return false;
+    const need = NEEDS[id], { deck } = run.s, cards = run.s.cards;
+    if (id === 'royal_census') return supply(run.s).some(isHigh);
     if (KEEPS_DECK.includes(id) && !SLAP.ownDeck(run)) return false;
     if (id === 'second_heart') return levelRules(run.s.heart, run.s.rules).comebacks >= 0;
     if (id === 'empty_chairs') {
@@ -141,25 +181,31 @@ export const SLAP = {
       return !rules.sweep || maxRivals(rules, cards) >= 2;
     }
     if (!need) return true;
-    const base = baseOf(deck), free = base === 'combos' || base === 'any', has = f => cards.some(f);
+    const available = supply(run.s), has = f => available.some(f);
+    const base = baseOf(deck), free = base === 'combos' || base === 'any';
     if (need.free && !free) return false;
-    if (need.combo && !(free || (need.combo === 'run' && base === 'climb') || (need.combo === 'ten' && base === 'magic' && false))) return false;
+    if (need.combo && !(free || (need.combo === 'run' && base === 'climb'))) return false;
     if (need.combo === 'marriage') return canMarry(run.s, id === 'palace_gossip');
-    if (need.combo === 'sixnine' && !(has(c => c.rank === 6) && has(c => c.rank === 9))) return false;
-    if (need.combo === 'ten' && !has(c => c.rank >= 1 && c.rank <= 9)) return false;
+    if (need.combo === 'sixnine' && !(has(c => rankOf(c) === 6) && has(c => rankOf(c) === 9))) return false;
+    if (need.combo === 'ten') {
+      const bent = id==='crooked_sum';
+      return makesTen(available,bent || run.s.jokers.some(j=>j.id==='crooked_sum'),bent);
+    }
     if (need.learn && need.learn.every(x => run.s.known.includes(x))) return false;
-    if (need.suit && !has(c => c.suit === need.suit)) return false;
-    if (need.rank && !has(c => c.rank === need.rank)) return false;
-    if (need.high && !has(c => c.rank === 1 || c.rank > 10)) return false;
-    if (need.chances && deck === 'jacks') return false;                          // a Jack's one chance can't get any smaller
+    const smudged = run.s.jokers.some(j=>j.id==='smudged_ink');
+    if (need.suit && !has(c => isSuit(c,need.suit,smudged))) return false;
+    if (need.rank && !has(c => rankOf(c) === need.rank)) return false;
+    if (need.high && !has(isHigh)) return false;
+    if (need.high && !has(c=>!isHigh(c)) && !['spear_bearer','war_chariot'].includes(id)) return false;
+    if (need.chances && !has(c => shortens(run.s,c))) return false;
     if (need.court && !has(isCourt)) return false;
     if (need.faces && !someFaces(run)) return false;
-    if (need.low && !has(c => c.rank >= need.low[0] && c.rank <= need.low[1])) return false;
-    const red = has(c => c.suit === 'H' || c.suit === 'D'), black = has(c => c.suit === 'S' || c.suit === 'C');
+    if (need.low && !has(c => rankOf(c) >= need.low[0] && rankOf(c) <= need.low[1])) return false;
+    const red = has(isRed), black = has(isBlack);
     if (need.color === 'red' && !red) return false;
     if (need.color === 'black' && !black) return false;
     if (need.color === 'both' && !(red && black)) return false;
-    if (need.suits && new Set(cards.map(c => c.suit).filter(Boolean)).size < need.suits) return false;
+    if (need.suits && SUITS.filter(suit=>has(c=>isSuit(c,suit,smudged))).length < need.suits) return false;
     return true;
   },
 
