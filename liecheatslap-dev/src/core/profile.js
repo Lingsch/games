@@ -9,6 +9,7 @@
 //   { winDeck: 'jacks' } { winDecks: [] } won with these decks
 //   { winHeart: 4 }                       won on this heart or a harder one
 //   { found: 40 }                         different jokers owned
+import { priorRecords, updateRecords } from './journal.js';
 import { castWords } from './cast.js';
 import { GAME_LIST } from './run.js';
 import { BOARDS, BACKS } from '../content/shared.js';
@@ -140,6 +141,7 @@ export class Profile {
       const base = fresh(), have = s[id] || {};
       s[id] = { ...base, ...have, open: { ...base.open, ...(have.open || {}) } };
       const g = s[id];
+      g.records ??= priorRecords(g);
       // Earlier curses could award a Legendary before its goal. Keep those finds playable.
       for (const idFound of Object.keys(g.found.joker || {})) {
         if (g.found.joker[idFound] && GAME_LIST[id].jokers[idFound]?.r === 'L') g.open.jokers[idFound] = true;
@@ -261,7 +263,8 @@ export class Profile {
       if (jokerMilestones28[r.game][id] && !r.locked?.includes(id)) g.open.jokers[id] = true;
     }
     r.banked = { stats: Object.fromEntries(Object.entries(now).filter(([, v]) => typeof v === 'number')), combos: { ...now.combos }, ended: was.ended || false };
-    if (over && !r.banked.ended) {
+    const finished = over && !r.banked.ended;
+    if (finished) {
       r.banked.ended = true;
       const won = !!(r.result && r.result.won);
       g.runs++; if (won) g.wins++; else g.losses++;
@@ -271,9 +274,8 @@ export class Profile {
         for (const j of r.jokers) g.jokerMarks[j.id] = Math.max(g.jokerMarks[j.id] || 0, r.heart);
         g.stats.decksWon = Object.keys(g.marks).length;
       }
-      g.history.unshift({ deck: r.deck, heart: r.heart, won, why: r.result && r.result.why, gate: r.gate, round: r.round, seed: r.seed, jokers: r.jokers.map(j => j.id), best: now.best[GAME_LIST[r.game].bestScore] || 0 });
-      g.history.length = Math.min(g.history.length, 20);
     }
+    updateRecords(g, run, finished);
     return this.unlock(r.game);
   }
 

@@ -1,6 +1,7 @@
 // A run: gates, tables, gold, the shop, items and saves. Knows nothing about slapping or lying: the game it is
 // given supplies decks, jokers, rivals and the table itself (see src/core/slap/game.js for the shape).
 import { currentCurve, targetFactor } from './pressure.js';
+import { creditGold, enlist, newJournal, recordTable } from './journal.js';
 import { Rng } from './rng.js';
 import { Effects, jokerSources, freshState } from './effects.js';
 import { SPELL_LOGIC, CURSE_LOGIC, AMULET_MODS, OMEN_LOGIC, worksOnDeck } from './items.js';
@@ -57,7 +58,7 @@ export class Run {
       locked: o.profile ? o.profile.locked(game.id) : [], touched: false,
       keepers: {}, offer: null, shop: null, jar: null, after: null, amulet: null, found: {}, wonCards: [], nextKey: 1, nextCard: 1,
       stats: { rounds: 0, tables: 0, skipped: 0, godsUsed: 0, spellsUsed: 0, cursesUsed: 0, jokersBought: 0, spent: 0, mostGold: 0, keepers: 0, combos: {}, best: {} },
-      result: null,
+      result: null, journal: newJournal(),
     }, game);
     if (mode === 'classic') { run.s.rules = { ...game.classicRules(o), ...run.s.rules }; run.s.gates = 1; }
     if (game.id === 'slap') run.s.rules.shared = shared;
@@ -74,6 +75,10 @@ export class Run {
   static load(obj) {
     const state = copy(obj), saved = state.table;
     delete state.table;
+    if (!state.journal) {
+      state.journal = newJournal(true);
+      for (const j of state.jokers) enlist(state.journal,j);
+    }
     const run = new Run(state);
     if (!run.game.decks[state.deck]) throw new Error('This deck has been retired.');
     if (state.game === 'lie' && ['offer', 'table'].includes(state.phase) &&
@@ -93,6 +98,7 @@ export class Run {
   }
 
   link() {
+    this.table.journal = this.s.journal;
     this.table.stock = (kind, id) => this.make(kind, id);
     this.table.onCast = id => {
       this.own('spell', id);
@@ -225,13 +231,17 @@ export class Run {
     for (const id of r.broken) { const c = s.cards.find(x => x.id === id); if (c) this.removeCard(c); }
     for (const c of r.added) this.addCard(c);
     this.tally(r);
+    recordTable(s, r, t.s);
 
     if (won) {
       s.stats.rounds++;
       pay('round', s.offer.pay);
       if ((r.why === 'sweep' || r.why === 'empty') && s.mode !== 'classic') pay('sweep', this.game.sweepPay(this));
       this.game.sealsAtEnd(this, r, pay);
-      const rate = this.val('interestRate', 1), units = Math.min(Math.floor(Math.max(0, s.gold) / 5), this.val('interestMax', 5));
+      const units = Math.min(Math.floor(Math.max(0, s.gold) / 5), this.val('interestMax', 5));
+      const rate = this.fx.val('interestRate', 1, { run: this }, (e, before, after) => {
+        if (s.mode !== 'classic') creditGold(s.journal, e, units * (after - before));
+      });
       if (s.mode !== 'classic') pay('interest', rate * units);
       if (s.offer.gatekeeper) {
         s.stats.keepers++;
@@ -240,7 +250,11 @@ export class Run {
       }
     }
     for (const e of [...this.fx.sources()]) {
-      this.fx.run(e, 'settle', { run: this, t: r, won, pay: n => { if (won) pay('joker', n, { i: e.i, id: e.id }); } });
+      this.fx.run(e, 'settle', { run: this, t: r, won, pay: n => {
+        if (!won) return;
+        pay('joker', n, { i: e.i, id: e.id });
+        creditGold(s.journal, e, n);
+      } });
     }
     let total = 0;
     for (const l of lines) total += l.amount;
@@ -297,7 +311,7 @@ export class Run {
   key(letter) { return letter + this.s.nextKey++; }
   // Something is yours now: remember it for the collection
   own(kind, id) { const f = this.s.found, l = f[kind] || (f[kind] = []); if (!l.includes(id)) l.push(id); }
-  pushJoker(j) { this.s.jokers.push(j); this.own('joker', j.id); this.dirty(); this.did({ type: 'jokerNew', key: j.key, id: j.id }); return j; }
+  pushJoker(j) { this.s.jokers.push(j); enlist(this.s.journal, j); this.own('joker', j.id); this.dirty(); this.did({ type: 'jokerNew', key: j.key, id: j.id }); return j; }
   jokerRoom() { return this.val('jokerRoom', 5); }
   itemRoom() { return this.val('itemRoom', 2); }
   jokerSpace() { return this.jokerRoom() - this.s.jokers.filter(j => j.finish !== 'ka').length; }
@@ -356,7 +370,7 @@ export class Run {
     this.dirty();
     this.did({ type: 'jokerGone', key, id: j.id, i });
   }
-  setFinish(j, finish) { if (!j) return; j.finish = finish; this.dirty(); this.did({ type: 'joker', key: j.key, id: j.id, finish }); }
+  setFinish(j, finish) { if (!j) return; j.finish = finish; enlist(this.s.journal, j); this.dirty(); this.did({ type: 'joker', key: j.key, id: j.id, finish }); }
   addItem(kind, id = null, not = []) {
     if (this.itemSpace() <= 0) return null;
     const it = this.make(kind, id, { not });

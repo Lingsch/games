@@ -30,7 +30,16 @@ export class Tally {
   xchips(n) { return n !== 1 ? this.step({ ...this.who, xchips: n }) : this; }
   gold(n) { return n ? this.step({ ...this.who, gold: n }) : this; }
   note(text) { return this.step({ ...this.who, text }); }
-  again(n = 1) { this.repeats += n; return this; }    // only inside the 'again' moment
+  rememberReplay(source, n) {
+    if (!this.t?.journal || source?.by !== 'joker' || n <= 0) return;
+    const by = this.replaysBy ??= new Map();
+    by.set(source.i, (by.get(source.i) || 0) + n);
+  }
+  again(n = 1) {
+    this.repeats += n;
+    this.rememberReplay(this.who, n);
+    return this;
+  }
 
   has(id) { return this.combos.some(x => x.id === id); }
   get total() { return Math.floor(Math.max(0, this.c) * Math.max(0, this.m) + 1e-6); }

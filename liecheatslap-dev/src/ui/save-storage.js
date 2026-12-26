@@ -1,12 +1,35 @@
 // Access localStorage lazily. Even reading window.localStorage may throw.
 export function createStore(storage) {
+  function raw(key) {
+    try { return storage().getItem('lcs.' + key); }
+    catch { return undefined; }
+  }
   function read(key) {
-    let raw;
-    try { raw = storage().getItem('lcs.' + key); }
-    catch { return { status: 'unavailable' }; }
-    if (raw == null) return { status: 'empty' };
-    try { return { status: 'ok', value: JSON.parse(raw) }; }
+    const value = raw(key);
+    if (value === undefined) return { status: 'unavailable' };
+    if (value === null) return { status: 'empty' };
+    try { return { status: 'ok', value: JSON.parse(value) }; }
     catch { return { status: 'invalid' }; }
+  }
+  function write(key, value, watched) {
+    try {
+      const db = storage(), name = 'lcs.' + key;
+      const next = value === undefined ? null : JSON.stringify(value);
+      if (watched) {
+        const current = db.getItem(name);
+        // A background tab can receive pagehide long after another tab has
+        // advanced (or reset) the run. Never replace a different checkpoint.
+        // If read access was denied on entry, only an empty slot is safe.
+        watched.changed = current !== (watched.expected ?? null) && current !== next;
+        if (watched.changed) return false;
+      }
+      if (next === null) db.removeItem(name);
+      else db.setItem(name, next);
+      // Some storage providers silently discard writes.
+      if (db.getItem(name) !== next) return false;
+      if (watched) watched.expected = next;
+      return true;
+    } catch { return false; }
   }
   return {
     read,
@@ -14,15 +37,15 @@ export function createStore(storage) {
       const result = read(key);
       return result.status === 'ok' ? result.value : fallback;
     },
-    set(key, value) {
-      try {
-        const db = storage(), name = 'lcs.' + key;
-        const raw = value === undefined ? null : JSON.stringify(value);
-        if (raw === null) db.removeItem(name);
-        else db.setItem(name, raw);
-        // Some storage providers silently discard writes.
-        return db.getItem(name) === raw;
-      } catch { return false; }
+    set: (key, value) => write(key, value),
+    watch(key) {
+      const slot = { key, expected: raw(key), changed: false, set: value => write(key, value, slot) };
+      slot.current = () => {
+        const value = raw(key);
+        slot.changed = value !== undefined && value !== (slot.expected ?? null);
+        return value !== undefined && !slot.changed;
+      };
+      return slot;
     },
   };
 }
@@ -32,9 +55,18 @@ export const saveKey = ({ game, mode }) => 'run.' + game + (mode && mode !== 'ru
 export function readRun(store, key) {
   const result = store.read(key);
   if (result.status !== 'ok') return result;
-  const d = result.value?.d;
-  // A missing table must never cause a fresh deal over the original save.
-  if (!d?.deck || saveKey(d) !== key || !['table', 'offer', 'shop', 'jar'].includes(d.phase) ||
+  const d = result.value?.d, pending = result.value?.pending;
+  if (!d?.deck || saveKey(d) !== key) return { status: 'invalid' };
+  if (pending) {
+    // Only a pending result can restore a finished run. Older saves
+    // never set this field, and retain their original validation rules.
+    if (typeof pending.id !== 'string' || !pending.id || !Array.isArray(pending.res?.lines) ||
+        typeof pending.res.won !== 'boolean' || !['shop','won','lost'].includes(d.phase) ||
+        (d.phase === 'shop' ? !d.shop : d.result?.won !== (d.phase === 'won')) ||
+        pending.res.won !== (d.phase !== 'lost')) return { status: 'invalid' };
+    return result;
+  }
+  if (!['table', 'offer', 'shop', 'jar'].includes(d.phase) ||
       !d[d.phase] || typeof d[d.phase] !== 'object') return { status: 'invalid' };
   return result;
 }

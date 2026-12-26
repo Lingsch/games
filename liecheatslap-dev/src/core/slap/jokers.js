@@ -86,12 +86,12 @@ export const JOKER_LOGIC = {
 
   // --- gold
   tax_scribe: { on: { settle: ({ pay }) => pay(4) } },
-  tomb_robber: { on: { knockout: ({ t }, me) => { t.addGold(3, 'joker'); me.say('+3 gold'); } } },
+  tomb_robber: { on: { knockout: ({ t }, me) => { t.addGold(3, 'joker', me); me.say('+3 gold'); } } },
   beggars_bowl: {
     init: () => ({ n: 0 }),
     on: {
       start: (x, me) => { me.grow('n', -n(me)); },
-      rivalWrong: ({ t }, me) => { if (n(me) < 5) { me.grow('n', 1); t.addGold(1, 'joker'); me.say('+1 gold'); } },
+      rivalWrong: ({ t }, me) => { if (n(me) < 5) { me.grow('n', 1); t.addGold(1, 'joker', me); me.say('+1 gold'); } },
     },
   },
   salt_trader: pile(s => { if (s.size >= 9) s.gold(3); }),
@@ -213,7 +213,7 @@ export const JOKER_LOGIC = {
   river_heron: pile((s, t) => { if (t.s.lastWin?.seat > 0) s.chips(110); }),
   raised_palm: {
     mods: { fool: (v, { t }) => t.s.bluff.used ? v : Math.min(1, v + 0.45) },
-    on: { fooled: ({ t }, me) => { if (t.s.stats.fooled === 1) { t.addGold(4, 'joker'); me.say('+4 gold'); } } },
+    on: { fooled: ({ t }, me) => { if (t.s.stats.fooled === 1) { t.addGold(4, 'joker', me); me.say('+4 gold'); } } },
   },
   glyph_cutter: perCard(c => c.mark, s => s.chips(45)),
   ink_rubbing: again(c => c.mark),
@@ -229,7 +229,7 @@ export const JOKER_LOGIC = {
     now: me => n(me) === 1 ? '{1 round left}' : '{' + n(me) + ' rounds left}',
   },
   ferryman: {
-    ...use(1, ({ t }, me) => { t.addGold(-3, 'joker'); t.s.saved[me.key] = true; me.say('Next slap x3'); }, ({ t }) => t.s.gold >= 3),
+    ...use(1, ({ t }, me) => { t.addGold(-3, 'joker', me); t.s.saved[me.key] = true; me.say('Next slap x3'); }, ({ t }) => t.s.gold >= 3),
     ...pile((s, t, me) => {
       if (s.how === 'slap' && t.s.saved[me.key]) { s.xmult(3); delete t.s.saved[me.key]; }
     }),

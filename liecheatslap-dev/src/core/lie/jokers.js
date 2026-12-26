@@ -75,7 +75,7 @@ export const JOKER_LOGIC = {
   scapegoat: mods({ scapegoat: true }),
   sworn_witness: { on: { shield: ({ t }, me) => { if (t.s.once[me.key]) return false; t.s.once[me.key] = true; me.say('Sworn'); return true; } } },
   loose_floor_stone: { on: { swallow: ({ t }, me) => { if (t.s.once[me.key]) return false; t.s.once[me.key] = true; me.say('Gone'); return true; } } },
-  bribe_purse: use(1, ({ t }) => { t.addGold(-2, 'bribe'); t.takeBack(2); }, ({ t }) => t.s.phase === 'called' && t.s.call.seat === 0 && t.s.gold >= 2),
+  bribe_purse: use(1, ({ t }, me) => { t.addGold(-2, 'bribe', me); t.takeBack(2); }, ({ t }) => t.s.phase === 'called' && t.s.call.seat === 0 && t.s.gold >= 2),
   swift_sandals: use(2, ({ t }) => t.skipTurn(0), ({ t }) => t.s.phase === 'turn' && t.s.turn === 0),
   loud_relative: mods({ mayCall: (v, { t, p }) => (t.inPlay.length > 1 && t.fullest() === p ? false : v) }),
 
@@ -87,8 +87,8 @@ export const JOKER_LOGIC = {
   palm_reader: mods({ tellSlips: 0 }),
 
   // --- gold
-  crocodile_tears: { init: () => ({ n: 0 }), on: { start: (x, me) => { me.grow('n', -n(me)); }, caught: ({ t }, me) => { if (n(me) < 2) { me.grow('n', 1); t.addGold(2, 'joker'); me.say('+2 gold'); } } } },
-  fine_collector: { on: { catch: ({ t }, me) => { t.addGold(1, 'joker'); me.say('+1 gold'); } } },
+  crocodile_tears: { init: () => ({ n: 0 }), on: { start: (x, me) => { me.grow('n', -n(me)); }, caught: ({ t }, me) => { if (n(me) < 2) { me.grow('n', 1); t.addGold(2, 'joker', me); me.say('+2 gold'); } } } },
+  fine_collector: { on: { catch: ({ t }, me) => { t.addGold(1, 'joker', me); me.say('+1 gold'); } } },
   night_porter: { on: { settle: ({ pay }) => pay(4) } },
   borrowed_rings: mods({ debt: v => v + 20 }),
   honest_merchant: pile((s, t) => { if (s.truth && t.s.stats.truthsPassed + t.s.stats.baits <= 3) s.gold(1); }),

@@ -3,6 +3,7 @@ import { Rng } from '../rng.js';
 import { jokerSources } from '../effects.js';
 import { scoreMark, markSet } from '../marks.js';
 import { BaseTable, copy, bare } from '../table.js';
+import { creditPlay } from '../journal.js';
 import { Tally } from '../tally.js';
 import { chipsOf, isCourt, isJoker } from '../cards.js';
 import { MODES, SHIFTS, EASY, orderOf, isTrue, spoken, shown } from './claims.js';
@@ -805,6 +806,7 @@ export class Table extends BaseTable {
     if (this.weight() !== 1) x.step({ by: 'hand', xmult: this.weight() });
     if (x.grade) x.step({ by: 'grade', grade: x.grade, xchips: x.grade === 'snap' ? 1.2 : 1.1 });
 
+    creditPlay(this, x);
     s.score += x.total;
     if (x.gold$) { s.gold += x.gold$; s.earned += x.gold$; }
     s.stats.best.playScore = Math.max(s.stats.best.playScore, x.total);

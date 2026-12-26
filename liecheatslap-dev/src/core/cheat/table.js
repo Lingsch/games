@@ -1,6 +1,7 @@
 // Crooked 21. All actions resolve synchronously. No cards leave the shared shoe
 // until drawn; a swap moves the outgoing card to the sleeve for the next deal.
 import { Rng } from '../rng.js';
+import { creditPlay } from '../journal.js';
 import { Tally } from '../tally.js';
 import { SUITS, chipsOf, isSuit } from '../cards.js';
 import { scoreMark, markSet } from '../marks.js';
@@ -184,6 +185,7 @@ export class Table {
       if(s.rescue) s.stats.bustSaves++;
     }
     const x=win&&!s.classic?this.scoreHand({natural,count,heat,value:p,other}):null;
+    if (x) creditPlay(this, x);
     const points=x?.total||0;
     s.score+=points;
     s.stats.best.handScore=Math.max(s.stats.best.handScore,points);
@@ -246,7 +248,7 @@ export class Table {
       if(c.xp>=6){c.level++;c.xp-=6;}
     }
     for(const c of cards) {
-      const plays=this.val('replays',1)+(c.seal==='red'?1:0)+(markSet('cheat')[c.mark]?.score?.again?1:0);
+      const plays=this.fx.val('replays',1,{t:this},(e,before,after)=>x.rememberReplay(e,after-before))+(c.seal==='red'?1:0)+(markSet('cheat')[c.mark]?.score?.again?1:0);
       for(let k=0;k<plays;k++){
         x.step({by:'card',card:c.id,chips:chipsOf(c)});
         const bonus=b=>x.step({by:'card',card:c.id,...b});

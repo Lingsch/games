@@ -85,6 +85,46 @@ async function test(mode,width,height) {
   await step(0);
   await next();
   await step(1);
+  // Optional lessons can be started from a paused game, replayed, or left
+  // midway through without progressing the table, the profile or the RNG.
+  const profile = await p.evaluate(()=>JSON.stringify(game.profile.save()));
+  await tap('.lesson-switch button:last-child');
+  await step(0);
+  assert.equal(await p.locator('.lesson-switch button:last-child').getAttribute('aria-pressed'),'true');
+  if(mode==='slap'){
+    const names=()=>p.locator('.practice-pile .lesson-card').evaluateAll(cards=>cards.map(c=>c.getAttribute('aria-label')));
+    const orig=await names();
+    assert.deepEqual(orig,['Face down','Seven of Hearts','Seven of Clubs','Two of Diamonds','Four of Spades']);
+    await tap('.practice-pile button');
+    await step(1);
+    assert.deepEqual(await names(),[orig[0],...orig.slice(1).reverse()]);
+    await wrong('.lesson-choices .quiet');
+    await tap('.practice-pile button');
+    await step(2);
+  }else if(mode==='lie'){
+    await tap('.lesson-barn button');
+    await step(1);
+    assert.equal(await p.locator('.lesson-numbers b').first().innerText(),'403');
+    await wrong('.lesson-choices button:first-child');
+    await tap('.lesson-choices button:last-child');
+    await step(2);
+    await next();
+    await step(3);
+    assert.equal(await p.locator('.lesson-numbers b').first().innerText(),'405');
+  }else{
+    for(const [i,answer] of ['+1','+1','0'].entries()){
+      assert.equal(await p.locator('.lesson-card[aria-label="Face down"]').count(),i<2?1:0);
+      await wrong('.lesson-choices button:first-child');
+      await tap('.lesson-choices button:text-is("'+answer+'")');
+      await step(i+1);
+    }
+    assert.equal(await p.locator('.practice-meter b').innerText(),'0');
+  }
+  await tap('.lesson.complete .quiet');
+  await step(0);
+  await tap('.lesson-switch button:first-child');
+  assert.equal(await p.locator('.lesson').getAttribute('data-lesson'),'basics');
+  assert.equal(await p.evaluate(()=>JSON.stringify(game.profile.save())),profile);
   await tap('.lesson .closex');
   await p.locator('.practice').waitFor({state:'detached'});
   assert.deepEqual(await state(),before);

@@ -153,3 +153,8 @@
 .route-rule{padding-left:10px;border-left:3px solid var(--trim);font-size:.95em}
 .forecast .sub{text-align:center;font-size:.86em}
 @media(max-width:360px){.next-bet{padding:6px 8px;gap:6px}.next-bet span:last-of-type{padding-left:6px}.next-bet .icon{width:17px}}
+
+/* A separate verb on each till makes the price's immediate action visible. */
+.market .till {flex-direction:column;gap:1px;min-height:46px;border-radius:12px;line-height:1}
+.market .till small {font-size:.82rem;letter-spacing:.025em}
+.market .till .tender {font-size:1.06rem}

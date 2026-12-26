@@ -31,11 +31,15 @@ export class Effects {
   }
 
   // The value of a rule after everything in play has had its say
-  val(name, base, x = {}) {
+  val(name, base, x = {}, observe) {
     let v = base;
     for (const e of this.sources()) {
       const mod = !e.off && e.def.mods && e.def.mods[name];
-      if (mod !== undefined && mod !== false && mod !== null) v = typeof mod === 'function' ? mod(v, x, e) : mod;
+      if (mod !== undefined && mod !== false && mod !== null) {
+        const before = v;
+        v = typeof mod === 'function' ? mod(v, x, e) : mod;
+        if (observe) observe(e, before, v);
+      }
     }
     return v;
   }

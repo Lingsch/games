@@ -1,5 +1,6 @@
 // What the tables of both games have in common: time, events, effects, gold, tap-to-use jokers and table spells.
 // A game's table extends this and supplies sources(), soonest(), happen(event) and logic = { spells }.
+import { creditGold } from './journal.js';
 import { Rng } from './rng.js';
 import { Effects } from './effects.js';
 
@@ -79,9 +80,10 @@ export class BaseTable {
 
   // ---------------------------------------------------------------- gold, jokers, items
 
-  addGold(n, why) {
+  addGold(n, why, source) {
     if (!n) return;
     this.s.gold += n; this.s.earned += n;
+    creditGold(this.journal, source, n);
     this.emit('gold', { amount: n, why, total: this.s.gold });
   }
 

@@ -1,3 +1,4 @@
+import { openJournal, crewNote } from './runbook.js';
 import { castBook } from './castbook.js';
 import { arrival } from './arrival.js';
 import { outlook } from '../core/outlook.js';
@@ -96,6 +97,7 @@ export class Title extends Screen {
     ];
     const nav = [
       ['book', 'Collection', () => app.show(new Collection(app))],
+      ['journal', 'Journal', () => openJournal(app, setUpEntry(app))],
       ['help', 'Guide', () => openGuide(app.mode)],
       ['board', 'Tables', () => app.show(new Looks(app))],
       ['gear', 'Settings', () => settings(app)],
@@ -121,12 +123,18 @@ export class Title extends Screen {
 }
 
 // --- choosing a deck and a heart ------------------------------------------------------------
+// A journal link pre-fills setup. Starting still goes through the ordinary
+// deck and save checks, and the seed uses the current rules and unlocks.
+const setUpEntry = app => (mode, row) => {
+  if (app.mode !== mode) { app.setMode(mode); music('menu', {mode}); }
+  app.show(new Setup(app, row.deck, row));
+};
 const SAMPLE = { eggbasket: '2H 2S *b', scarecrow: '5C *b 5D', fox: '4S 9D 4C', stampede: '8D 8C 8H', standard: 'AS KH 7D', jacks: 'JS JH JD', queens: 'QS QH QC', kings: 'KS KH KD', aces: 'AS AH AD', pairs: '7S 7H 4C', red: 'KH 9D 3H', black: 'QS 8C 5S', low: '2S 5H 3D', high: 'KS 9H JD', double: '8S 8S 8H', nofaces: '10S 6H 4D', faces: 'KC QH JS', wild: '* 9H *', thief: 'KH *b 5S', oracle: '*b *b AH', glass: '9S~alabaster QH~alabaster 4D~alabaster', blackout: '*b *b *b', opposites: '7H 7S 4C', ascending: '5S 6H 7D', descending: '9C 8H 7S', suits: 'KH 9H 4H', odds: '9S 9H 3D', evens: '8C 8H 4S', magic: '9S 4H 6D', shifting: 'AS *b 7D', cursed: '6S 6H 6C', patience: '3S 7H KD', flipped: 'JC AH QS', hidden: '*b 5H *b', updown: '6S 7H 5D', stuck: '4S 4H 4D', free: 'QS 3H 9D', colors: 'KH 5S 8D', oddeven: '3S 8H 5D', singles: '*b *b 2H', loud: '9S 9H *b', skips: '2S 5H 8D', blindfold: 'KS *b *b', silence: 'QC 6S 2D', confession: '*b AS *b' };
 export function deckFan(app, id, w, locked) { const s = (GAMES[app.mode].decks[id]?.sample || (app.mode==='cheat' && ({standard:'AS KH *b',derby:'8S AC 10C',bootleg:'KS KS 2D',sunset:'AD 8H QH',penny:'2S 5H 8C',colt:'2H 3S 6C',aces:'AH AC AS'})[id]) || SAMPLE[id] || SAMPLE[id.replace(/_.*/, '')] || 'AS *b 7D').split(' '), box = h('div.fan', { style: { width: w * 1.9 + 'px', height: w * 1.62 + 'px' } }); s.forEach((t, i) => { let pic; if (locked || t.endsWith('b')) pic = picture('back', { id: skin(app.mode, app.profile.s[app.mode].looks.back) }, w); else if (t === '*') pic = picture('face', { game: app.mode, rank: 0 }, w); else { const [k, up] = t.split('~'), r = k.slice(0, -1), n = { A: 1, J: 11, Q: 12, K: 13 }[r] || +r; pic = picture('face', { game: app.mode, rank: n, suit: k.slice(-1), up }, w); } const d = h('div.f' + i, { style: { width: w + 'px', left: '50%', marginLeft: -w / 2 + 'px', transform: `translate(${(i - 1) * w * .42}px,${Math.abs(i - 1) * w * .07}px) rotate(${(i - 1) * 9}deg)` } }, pic); box.append(d); }); if (locked) box.append(h('i.lock', icon('lock'))); return box; }
 export function heartJar(w, n, state) { const c = canvas(w * DPR, w * 1.12 * DPR), x = c.getContext('2d'); x.scale(w * DPR / 100, w * DPR / 100); const col = ['#e9dcb8', '#8fae4a', '#b5623a', '#8f8a86', '#b9762c', '#5d6470', '#e3b04b', '#7a1f2e'][n - 1], a = new Brush(x, 3); a.at(50, 58, .98, 0, b => P.heartjar(b, { c: state === 'locked' ? '#4c453c' : col })); c.style.width = w + 'px'; c.style.height = w * 1.12 + 'px'; return c; }
 
 export class Setup extends Screen {
-  constructor(app, selected) { super(app, 'setup', app.mode); this.G = GAMES[app.mode]; this.ids = Object.keys(this.G.decks); this.deck = selected || store.get('deck.' + app.mode, 'standard'); if (!this.G.decks[this.deck] || !app.profile.open(app.mode, 'decks', this.deck)) this.deck = 'standard'; this.heart = app.profile.topHeart(app.mode, this.deck); this.shared = true; this.seed = ''; this.build(); const key = e => { if (document.querySelector('.over') || e.target.tagName === 'INPUT') return; const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); this.pick(this.ids[clamp(this.ids.indexOf(this.deck) + d, 0, this.ids.length - 1)]); } else if (e.key === 'Escape') app.title(); }; addEventListener('keydown', key); this.offs.push(() => removeEventListener('keydown', key)); }
+  constructor(app, selected, entry) { super(app, 'setup', app.mode); this.G = GAMES[app.mode]; this.ids = Object.keys(this.G.decks); this.deck = selected || store.get('deck.' + app.mode, 'standard'); if (!this.G.decks[this.deck] || !app.profile.open(app.mode, 'decks', this.deck)) this.deck = 'standard'; this.heart = entry?.heart ?? app.profile.topHeart(app.mode, this.deck); this.shared = entry?.shared ?? true; this.seed = entry?.seed ?? ''; this.build(); const key = e => { if (document.querySelector('.over') || e.target.tagName === 'INPUT') return; const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); this.pick(this.ids[clamp(this.ids.indexOf(this.deck) + d, 0, this.ids.length - 1)]); } else if (e.key === 'Escape') app.title(); }; addEventListener('keydown', key); this.offs.push(() => removeEventListener('keydown', key)); }
   shown() { this.center(true); }
   center(instant) {
     const el = this.list.querySelector('.on');
@@ -248,7 +256,7 @@ export class Shelf {
     if (i > 0) acts.push(step('Move left', -1));
     if (i + 1 < run.s.jokers.length) acts.push(step('Move right', 1));
     acts.push(this.saleAction('joker', i));
-    detail({ game: run.game, run, kind: 'joker', i, actions: acts });
+    detail({ game: run.game, run, kind: 'joker', i, actions: acts, contribution: crewNote(run, j) });
   }
 
   // Moving changes effect order. Keep the actual card nodes, their canvases,
@@ -490,7 +498,7 @@ export class Collection extends Screen {
         h('i' + (p.beaten(g, id, i + 1) ? '.checked' : open && p.topHeart(g, id) === i + 1 ? '.next' : ''), { title: x.name },
           p.beaten(g, id, i + 1) ? icon('check') : i + 1))), h('b', count + '/8'));
     });
-    this.body.replaceChildren(h('div.sheet.plain', row('Runs played', num(s.runs || 0)), row('Runs won', num(s.wins || 0)), row('Rounds won', num(st.rounds || 0)), row('Best single score', num(s.best?.score || 0)), g==='cheat' ? [row('Sleeve swaps',num(st.swaps||0)),row('Blackjacks',num(st.naturals||0)),row('Bust saves',num(st.bustSaves||0))] : g === 'lie' ? row('Lies caught', num(st.catches || 0)) : row('Rivals knocked out', num(st.knockouts || 0)), row('Gatekeepers beaten', num(st.keepers || 0)), best ? row(g !== 'slap' ? 'Favorite move' : 'Favorite combo', G.combos[best[0]]?.name || best[0]) : null), h('div.recordhead', h('h3.lite', label + ' · ' + total + '/' + ids.length * 8),
+    this.body.replaceChildren(h('div.sheet.plain', btn([icon('journal'), 'Run journal'], () => openJournal(this.app, setUpEntry(this.app)), 'quiet wide'), row('Runs played', num(s.runs || 0)), row('Runs won', num(s.wins || 0)), row('Rounds won', num(st.rounds || 0)), row('Best single score', num(s.best?.score || 0)), g==='cheat' ? [row('Sleeve swaps',num(st.swaps||0)),row('Blackjacks',num(st.naturals||0)),row('Bust saves',num(st.bustSaves||0))] : g === 'lie' ? row('Lies caught', num(st.catches || 0)) : row('Rivals knocked out', num(st.knockouts || 0)), row('Gatekeepers beaten', num(st.keepers || 0)), best ? row(g !== 'slap' ? 'Favorite move' : 'Favorite combo', G.combos[best[0]]?.name || best[0]) : null), h('div.recordhead', h('h3.lite', label + ' · ' + total + '/' + ids.length * 8),
       h('b', complete + '/' + ids.length + ' decks mastered')),
       h('p.recordnote', 'Choose a deck to play its next difficulty. Tap a lock to see the goal.'),
       h('div.deckrecord', medals)); }

@@ -3,6 +3,7 @@ import { Rng } from '../rng.js';
 import { jokerSources } from '../effects.js';
 import { scoreMark, markSet } from '../marks.js';
 import { BaseTable, copy, bare } from '../table.js';
+import { creditPlay } from '../journal.js';
 import { Tally } from '../tally.js';
 import { chipsOf, isHigh, isSuit } from '../cards.js';
 import { COMBOS, START_COMBOS, findCombos, whyWrong, valueOf, comboName, levelKey } from './combos.js';
@@ -577,6 +578,7 @@ export class Table extends BaseTable {
       if (how === 'challenge') s.stats.challenges++;
       this.fx.fire('taking', { t: this, how, ...info });               // before it scores: the Devourer bites here
       const x = this.count(how, info);
+      creditPlay(this, x);
       s.score += x.total;
       if (x.gold$) { s.gold += x.gold$; s.earned += x.gold$; }
       s.stats.best.pileScore = Math.max(s.stats.best.pileScore, x.total);

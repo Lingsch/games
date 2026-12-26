@@ -1,6 +1,20 @@
 # Lie, Cheat and Slap handoff
 
-25 December 2026, version 3.1.0.
+25 December 2026, version 3.2.0.
+
+## 3.2.0 Run Journal and result recovery
+
+Open Journal on the title screen or Collection → Record → Run journal. Each game keeps the 20 most recent completed regular runs. Filter by result or open Personal records. A run review shows the score, the target, a breakdown by character including former members, and the played tables. Set up this seed fills in deck selection. Starting uses current rules and unlocks and respects the existing save prompt. Previous builds did not retain the choice of separate decks for completed Slap runs, so those older journal links use the normal shared deck setting.
+
+Open Pause → This run for the current snapshot. The results screen also offers Run review. Classic, trials and custom games stay out of the regular history. A win followed by endless play stays a win. The table list covers up to 24 played tables. Existing history keeps the data it recorded. Active 3.1 saves get a partial journal when resumed. Zero-time queued slaps do not set reaction records. A bluff is measured by the number of cards in an accepted false claim.
+
+Direct chip, mult, gold and card replay effects are tracked by ownership key. Repeated factors are listed with their activation counts. Bonus totals are independent of final points and do not estimate indirect benefits. Resolved actions update the run, and only settled regular tables update the profile. These views are read-only.
+
+The market names the action above its price. Tapping a name inspects the offer, while Buy and Order still pay immediately. Practice includes optional untimed examples of Khepri’s turnover, the final Lie bet and counting through a sleeve swap and dealer reveal.
+
+A pending result in the normal run slot protects against interruptions while saving the profile and trial wins. A receipt prevents duplicate credit. Use Retry save or Continue on a saved pending result. When storage blocks every write, retry before closing the game. The prior checkpoint remains available if it was already saved. A changed checkpoint in another tab blocks stale writes. No browser storage change can survive deletion of all its data.
+
+For regression checks, run npm test and node tools/check-resume.mjs. Build with node tools/build.mjs --qa, then use Playwright with tools/check-journal.mjs, tools/check-recovery.mjs, tools/check-practice.mjs, tools/check-polish.mjs, tools/check-reorder.mjs and tools/check-cast.mjs. To compare 3.1 and 3.2 gameplay, run node tools/deck-scan.mjs results.jsonl 1 7 1,2,3,4,5,6,7,8 regular all LCS32/ under each version and compare sorted rows. One seed per setup checks for a behavior change. Measuring win rates takes a larger sample.
 
 ## 3.1.0 character books, reactions and responsive dragging
 

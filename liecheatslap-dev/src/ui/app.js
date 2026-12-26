@@ -1,3 +1,5 @@
+import { reviewRun } from './runbook.js';
+import { checkpoint, prepareResult, commitResult } from './recovery.js';
 import { arrival } from './arrival.js';
 import { practice } from './practice.js';
 import { recapButton } from './recap.js';
@@ -21,6 +23,7 @@ const newSeed = () => Array.from({ length: 7 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ2
 export class App {
   constructor(root) {
     this.root = root; this.screen = null; this.coach = coach(this);
+    this.profileSlot = store.watch('profile');
     const mode = store.get('mode', 'slap'), profile = store.read('profile');
     this.mode = Object.keys(GAMES).includes(mode) ? mode : 'slap';
     try {
@@ -35,21 +38,26 @@ export class App {
   }
   show(s) { const old = this.screen; this.screen = s; document.querySelectorAll('.toast').forEach(t => t.remove()); this.root.classList.toggle('attable', !!s.t); document.body.classList.toggle('attitle', s instanceof Title); old?.destroy?.(); this.root.querySelectorAll(':scope>.screen').forEach(e => e.remove()); this.root.prepend(s.el); if (s.layout) s.layout(true); s.shown?.(); return s; }
   async title() {
-    if (this.leaving) return;
+    if (this.leaving || this.savingResult) return;
     if (!this.saveRun(true, true)) {
       const run = this.run, screen = this.screen;
       this.leaving = true;
-      const leave = await ask('Run not saved', 'Leaving now will lose any progress since the last save. Check browser storage and try again.', 'Leave anyway', 'Stay');
+      const choice = await overlay('retryRun', close => h('div.sheet.narrow', h('h2', 'Run not saved'),
+        h('p', this.runSlot?.changed ? 'Another session changed this run. Reload to use the latest save.' :
+          'Check browser storage, then retry. Leaving now will lose your changes since the last save.'),
+        h('div.stackb', this.runSlot?.changed ? null : btn('Retry save', () => close('retry'), 'gold'),
+          btn('Stay', () => close('stay'), 'quiet'), btn('Leave anyway', () => close('leave'), 'red'))));
       this.leaving = false;
       if (this.run !== run || this.screen !== screen) return;
-      if (!leave) {
+      if (choice === 'retry') return this.title();
+      if (choice !== 'leave') {
         if (screen?.t && screen.paused) this.pauseMenu(screen);
         return;
       }
     }
     clearTimeout(this.sv); this.sv = 0;
     document.querySelectorAll('.over').forEach(e => { e.closeNow?.(); e.remove(); });
-    this.run = null; this.isTest = this.panel = false;
+    this.runSlot = null; this.run = null; this.isTest = this.panel = false;
     this.show(new Title(this));
   }
   setMode(m) { this.mode = m; store.set('mode', m); }
@@ -61,13 +69,20 @@ export class App {
     return saved.status === 'ok' ? saved.value.t || 'Saved run' : null;
   }
   resume(slot = 'run.' + this.mode) {
-    const saved = readRun(store, slot);
+    const watched = store.watch(slot), saved = readRun(store, slot);
     if (saved.status === 'ok') {
       try {
         this.run = Run.load(saved.value.d, this.profile);
         // Resolve a service now, before its deferred picker can fail off the title screen.
         if (this.run.s.phase === 'jar') this.run.jar();
-        this.uncheckedSlot = false;
+        this.runSlot = watched;
+        if (saved.value.pending) {
+          const { res, lastSeats } = saved.value.pending;
+          this.res = res;
+          this.lastSeats = lastSeats || [];
+          this.finishResult(saved.value.pending);
+          return;
+        }
         this.route();
         return;
       } catch (e) { console.warn('Could not resume run', e); }
@@ -86,10 +101,15 @@ export class App {
         toast('Choose an open difficulty for this deck.'); return;
       }
     }
-    const old = readRun(store, saveKey({ game: this.mode, mode: o.mode }));
+    const slot = saveKey({ game: this.mode, mode: o.mode });
+    const watched = store.watch(slot), old = readRun(store, slot);
+    if (old.status === 'ok' && old.value.pending) {
+      if (await ask('Unfinished save', 'Recover the previous result before starting another run.', 'Recover', 'Back')) this.resume(slot);
+      return;
+    }
     if (old.status === 'invalid' && !(await ask('Replace unreadable run?', 'Starting over will erase the saved copy.', 'Replace it', 'Keep it'))) return;
     if (old.status === 'ok' && !(await ask('Give up the old run?', `Your ${o.mode === 'custom' ? 'custom run' : o.mode === 'trial' ? 'trial' : 'run'} at {${old.value.t || 'this table'}} will be gone.`, 'Give it up', 'Keep it'))) return;
-    this.uncheckedSlot = old.status === 'unavailable';
+    this.runSlot = watched;
     this.run = beginRun({ game: this.mode, profile: this.profile, ...o, seed: o.seed || newSeed() });
     sfx('start'); this.saveRun(true); this.route();
     if (o.mode === 'trial') {
@@ -115,21 +135,61 @@ export class App {
     this.res = run.settle();
     if (run.s.game === 'cheat' && view.last) this.res.finalDeal = { number:view.deal, text:view.last.text };
     this.res.earned = earned;
-    this.news = !this.isTest && (run.s.mode === 'run' || !run.s.mode) ? this.profile.record(run) || [] : [];
-    this.saveProfile();
-    const p = run.s.phase;
-    if (p === 'won' && run.s.trial) {
-      const all = store.get('trials', {});
-      (all[run.s.game] ||= {})[run.s.trial] = 1;
-      if (!store.set('trials', all)) this.warnSave();
+    return this.finishResult();
+  }
+  async finishResult(pending) {
+    const run = this.run, s = run.s;
+    clearTimeout(this.sv);
+    this.sv = 0;
+    this.news = [];
+    if (!this.isTest && s.mode !== 'classic') {
+      const tx = prepareResult(run, this.profile, this.res, this.lastSeats, pending);
+      this.savingResult = true;
+      while (!commitResult(tx, store, this.runSlot, this.profileSlot, this.profileBlocked)) {
+        const conflict = this.runSlot.changed || (tx.next && this.profileSlot.changed);
+        const canContinue = !tx.saved && !conflict && !tx.final;
+        const reload = conflict || (tx.saved && tx.next && this.profileBlocked);
+        const choice = await overlay('retryResult', close => h('div.sheet.narrow',
+          h('h2', conflict ? 'Save changed' : tx.credited ? 'Finish saving' : 'Save interrupted'),
+          h('p', conflict ? 'Another session changed this save. Reload to use the latest version.' :
+            reload ? 'Your result is set aside. Allow storage and reload. Choose Continue to finish saving.' :
+            tx.credited ? 'Progress saved. Retry to finish updating the run.' :
+            tx.saved ? 'Your result is set aside. Retry now or choose Continue from the title later to finish saving.' :
+            'Your latest table is still here. Free some space or allow browser storage, then retry before leaving.'),
+          h('div.stackb',
+            reload ? btn('Reload', () => close('reload'), 'gold') : btn('Retry save', () => close('retry'), 'gold'),
+            canContinue ? btn('Continue unsaved', () => close('continue'), 'quiet') : null,
+            btn(tx.saved || conflict ? 'Return to title' : 'Leave anyway', () => close('leave'), 'quiet'))));
+        if (choice === 'reload') { location.reload(); return; }
+        if (choice === 'retry') continue;
+        if (choice === 'continue') {
+          // With storage entirely denied, keep the run playable. The next
+          // successful table includes this one's unbanked stats as well.
+          s.banked = tx.staged.pending.prior;
+          this.savingResult = false;
+          this.warnSave('Playing unsaved. Your progress is still in memory.');
+          break;
+        }
+        if (!tx.saved && !conflict && !await ask('Leave without saving?', 'This table’s result will be lost. Your previous save will stay in place.', 'Leave', 'Stay')) continue;
+        if (tx.credited && tx.next) this.profile = tx.next;
+        this.savingResult = false;
+        this.run = null;
+        return this.title();
+      }
+      if (tx.credited) {
+        if (tx.next) {
+          this.profile = tx.next;
+          this.profileDirty = false;
+        }
+        this.news = tx.news;
+        this.savingResult = this.saveWarning = false;
+      }
     }
-    if (p === 'won' || p === 'lost') {
-      if (!this.isTest) this.clearSlot();
-      if (p === 'won' && run.s.mode !== 'classic') await cashOut(this, this.res).catch(() => 0);
+    if (s.phase === 'won' || s.phase === 'lost') {
+      if (s.phase === 'won' && s.mode !== 'classic') await cashOut(this, this.res).catch(() => 0);
       if (this.run === run) this.show(new End(this, this.res, this.news));
       return;
     }
-    this.saveRun(true);
     await cashOut(this, this.res);
     if (this.run !== run) return;
     this.route();
@@ -142,44 +202,40 @@ export class App {
     requestAnimationFrame(() => { if (this.saveWarning && !this.leaving) toast(message, null, 5000); });
   }
   saveProfile() {
-    this.profileDirty = this.profileBlocked || !store.set('profile', this.profile.save());
+    this.profileDirty = this.profileBlocked || !this.profileSlot.set(this.profile.save());
     if (this.profileDirty) this.warnSave();
   }
-  canWriteSlot() {
-    // A run started with storage denied must never replace a previously hidden save.
-    if (this.uncheckedSlot && store.read(this.slot()).status === 'empty') this.uncheckedSlot = false;
-    return !this.uncheckedSlot;
-  }
   clearSlot() {
-    if (this.run.s.mode !== 'classic' && this.canWriteSlot() && !store.set(this.slot(), undefined)) this.warnSave('Couldn’t remove the old save. Check browser storage.');
+    if (this.run.s.mode !== 'classic' && !this.runSlot?.set(undefined)) this.warnSave('Couldn’t remove the old save. Check browser storage.');
   }
   saveRun(force, leaving = false, delay = 1500) {
     if (force) { clearTimeout(this.sv); this.sv = 0; }
     const s = this.run?.s;
-    if (!s || this.isTest || s.mode === 'classic' || s.phase === 'won' || s.phase === 'lost') return true;
+    if (!s || this.savingResult || this.isTest || s.mode === 'classic' || s.phase === 'won' || s.phase === 'lost') return true;
     if (!force) {
       if (!this.sv) this.sv = setTimeout(() => this.saveRun(true), delay);
       return true;
     }
     try {
-      const t = `Gate ${s.gate}, ${['first table', 'second table', 'gatekeeper'][s.round] || 'table'}`;
-      if (this.canWriteSlot() && store.set(this.slot(), { t, d: this.run.save() })) {
+      if (this.runSlot?.set(checkpoint(this.run))) {
         if (leaving && this.profileDirty && !this.profileBlocked) this.saveProfile();
         if (!this.profileBlocked && !this.profileDirty) this.saveWarning = false;
         return true;
       }
     } catch (e) { console.warn('Could not save run', e); }
-    if (!leaving) this.warnSave();
+    if (!leaving) this.warnSave(this.runSlot?.changed ? 'Another session changed your save. Reload for the latest version.' : undefined);
     return false;
   }
   reset(scope) {
     if (this.run) return;
     if (this.profileBlocked && scope !== 'all') return toast('Couldn’t read your progress. Check browser storage and reload.');
+    if (scope !== 'all' && !this.profileSlot.current()) return toast('Reload the latest progress before resetting this game.');
     const next = resetProgress(store, this.profile, scope);
     if (!next) return toast('Could not reset this save. Check your browser storage.');
     clearTimeout(this.sv);
     this.sv = 0;
     this.profile = next;
+    this.profileSlot = store.watch('profile');
     this.profileBlocked = this.profileDirty = this.saveWarning = false;
     if (scope === 'all') this.mode = 'slap';
     this.coach = coach(this);
@@ -215,12 +271,17 @@ export class App {
         h('div.stackb',
           btn(scr ? 'Back to the table' : 'Back', () => close('r'), 'gold'),
           recapButton(run, 'a'),
+          classic ? null : btn('This run', () => reviewRun(this.run), 'quiet'),
           classic ? null : btn(s.game !== 'slap' ? 'Moves' : 'Combos', () => showCombos(run), 'a'),
           classic ? null : btn('Your deck', () => showDeck(run), 'a'),
           btn('Practice', () => practice(s.game), 'quiet'),
           btn('Game guide', () => openGuide(s.game), 'quiet'),
           btn('Settings', () => settings(this, { inRun: 1 }), 'quiet'),
           __DEV__ ? btn('Test panel', () => { this.panel = true; close('t'); }, 'quiet') : null,
+          this.saveWarning && !classic && !this.isTest ? btn('Retry save', () => {
+            if (this.saveRun(true, true)) toast('Run saved.');
+            else toast(this.runSlot?.changed ? 'Another session changed this run. Reload for the latest save.' : 'Couldn’t save. Check browser storage and retry.');
+          }, 'gold') : null,
           btn(classic ? 'Leave' : 'Save and leave', () => close('x'), 'quiet'),
           this.isTest ? null : btn(classic ? 'Restart deal' : 'Restart from gate 1', restart, 'quiet'),
           classic ? null : btn('Give up this run', async () => {

@@ -24,7 +24,7 @@ const T = {
   },
   any: {
     gate: 'The {bet} is your score target. The third table has a {gatekeeper} with a special rule.',
-    market: 'Tap an offer to inspect it. {Refresh} only changes today’s stock.',
+    market: 'Tap a name to inspect. {Buy} and {Order} spend gold immediately. {Refresh} changes only today’s stock.',
     items: 'Tap an {item} to see how to use it.'
   }
 };
