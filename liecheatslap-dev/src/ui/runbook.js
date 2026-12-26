@@ -7,7 +7,7 @@ import { journalEntry } from '../core/journal.js';
 import { modeArt } from '../art/hall.js';
 import { goodPicture } from './cards.js';
 import { icon } from './icons.js';
-import { emblem } from './arrival.js';
+import { emblem } from './bookplates.js';
 import { exact, tableName } from './recap-data.js';
 import { tableResult } from './recap.js';
 import { credits, finishReason, observation, recordsFor } from './journal-view.js';

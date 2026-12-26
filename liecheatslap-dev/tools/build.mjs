@@ -6,7 +6,7 @@ const font = f => read('tools/font/' + f).toString('base64'); const version = JS
 const qa = process.argv.includes('--qa'), dev = qa || process.argv.includes('--dev');
 if (site && dev) throw new Error('Developer tools are restricted to local builds.');
 const js = await esbuild.build({ entryPoints: [path.join(root, 'src/ui/main.js')], bundle: true, write: false, format: 'iife', minify: !process.argv.includes('--dev'), target: ['safari15', 'chrome100'], logLevel: 'error', define: { VERSION: JSON.stringify(version), __DEV__: String(dev) } });
-const css = await esbuild.transform(['style','cheat','market','honors','title','recap','polish','practice','cast','runbook'].map(name => read('src/ui/'+name+'.css').toString()).join('\n'), { loader: 'css', minify: true, target: ['safari15'] });
+const css = await esbuild.transform(['style','cheat','market','honors','title','recap','polish','practice','cast','runbook','results','score-effects','presentation'].map(name => read('src/ui/'+name+'.css').toString()).join('\n'), { loader: 'css', minify: true, target: ['safari15'] });
 const faces = `@font-face{font-family:Lintel;src:url(data:font/woff2;base64,${font('Lintel.woff2')}) format("woff2")}@font-face{font-family:Lintel;font-weight:900;src:url(data:font/woff2;base64,${font('Lintel-Heavy.woff2')}) format("woff2")}`;
 const code = js.outputFiles[0].text.replace(/<\/script/g, '<\\/script'), put = (s, k, v) => s.replace(k, () => v);
 let html = read('src/index.html').toString(); html = put(html, '<!--HEAD-->', `<style>${faces}${css.code}</style>`); html = put(html, '<!--BODY-->', `<script>${code}</script>`);

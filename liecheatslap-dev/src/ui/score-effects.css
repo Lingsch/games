@@ -1,0 +1,47 @@
+/* Inlaid ornaments live inside existing score surfaces, so neither their
+   arrival nor their removal can move a label or alter an input target. */
+.table .layer .total.score-medal {
+  font-size:min(56px,var(--max-score));color:#fff0b2;text-shadow:0 3px 0 #653516,0 0 12px #ffd27da6;
+}
+.table .layer .total.big.score-medal {font-size:min(75px,var(--max-score))}
+.roomy.table .layer .total.score-medal {font-size:min(calc(78px*var(--k,1)),var(--max-score))}
+.roomy.table .layer .total.big.score-medal {font-size:min(calc(103px*var(--k,1)),var(--max-score))}
+.table .layer .total.score-link {color:#fffde1;text-shadow:0 3px 0 #754013,0 0 17px #ffb840}
+.score-medal .score-wing {
+  position:absolute;display:block;top:50%;width:1.04em;height:auto;pointer-events:none;
+  transform-origin:center;animation:score-unfold var(--score-life) var(--score-delay) both;
+  transform:translateY(-50%);--flip:1;
+}
+.score-wing.port {right:calc(100% + 3px)}
+.score-wing.starboard {left:calc(100% + 3px);--flip:-1}
+@keyframes score-unfold {
+  from {opacity:0;transform:translateY(-28%) scaleX(calc(.48 * var(--flip))) scaleY(.65)}
+  47% {opacity:1;transform:translateY(-55%) scaleX(var(--flip)) scaleY(1.04)}
+  to {opacity:1;transform:translateY(-50%) scaleX(var(--flip))}
+}
+.ctHint.score-medal {position:relative}
+.ctHint.score-medal .score-wing {
+  width:clamp(18px,min(7vw,3.8vh),35px);transform-origin:center;animation-name:score-badge;
+}
+.ctHint .score-wing.starboard {left:auto;right:0}
+.ctHint .score-wing.port {right:auto;left:0}
+.ctResolved .ctHint.score-link {box-shadow:inset 0 0 0 2px #7542158f,0 0 0 1px #ffc761,0 0 8px #ffbe596b}
+@keyframes score-badge {
+  from {opacity:0;transform:translateY(-50%) rotate(calc(-48deg * var(--flip))) scale(.5)}
+  42% {opacity:1;transform:translateY(-50%) rotate(calc(8deg * var(--flip))) scale(1.12)}
+  to {opacity:1;transform:translateY(-50%)}
+}
+.score-edge {
+  position:absolute;inset:-1px;pointer-events:none;border-radius:9% / 6%;
+  border:2px solid #ffed98;box-shadow:inset 0 0 0 1px #a85318,0 0 7px #f6ac3d;
+  animation:score-edge var(--score-life) var(--score-delay) both;
+}
+@keyframes score-edge {from{opacity:0} 24%,55%{opacity:1} to{opacity:0}}
+.calm .score-edge,.calm .score-wing{display:none}
+
+@media(max-aspect-ratio:23/20) {
+  .ctHint.ctWin.score-medal b {font-size:min(var(--ct-big),5.3vw)}
+}
+@media(min-aspect-ratio:23/20) {
+  .ctHint.ctWin.score-medal b {font-size:min(var(--ct-mid),3.05vw)}
+}

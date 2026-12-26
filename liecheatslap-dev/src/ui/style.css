@@ -34,7 +34,7 @@ canvas{display:block}
 @keyframes rise{from{transform:translateY(16px) scale(.97)}}
 .sheet h2{font-size:25px;line-height:1.05;margin-bottom:8px}.sheet h3{font-size:17px;margin:16px 0 6px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.acts .btn{flex:1 1 auto}
-.sub{color:#5d4f39;margin-top:9px;font-size:.95em}.sub.line{font-style:italic}
+.sub{color:#5d4f39;margin-top:9px;font-size:.95em}
 .sheet.card{max-width:min(600px,100%)}.cardbody{display:flex;gap:18px;align-items:center}
 .sheet.card .words{flex:1;min-width:0;position:static}.bigpic{position:relative;flex:none;aspect-ratio:5/7;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}.bigpic .bigface{border-radius:10px;border:3px solid var(--ink)}
 .sheet.card p{font-size:1.1em}
@@ -393,7 +393,7 @@ button.combo.down,.bosshelp.down{background:#f6e8b2}
 .withresult .bigpic{grid-column:1;grid-row:1/4;justify-self:center;max-width:100%}
 .withresult .effectlayout>.acts{margin:0 0 4px;gap:8px}
 .withresult .effectlayout>.acts .btn{padding-inline:12px}
-.withresult .words .sub.line:empty{display:none}
+
 .effectnote{--pen:#24477c;min-width:0;line-height:1.28;padding:11px 12px;background:#fff3d9;border:1px solid #b79457;border-radius:9px;box-shadow:inset 0 1px 0 #fff9eb;text-align:left;color:#302317}
 .effectnote[data-mode=lie]{--pen:#185b42}
 .effectnote[data-mode=cheat]{--pen:#843b25}

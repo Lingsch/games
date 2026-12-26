@@ -1,6 +1,6 @@
 import { reviewRun } from './runbook.js';
 import { checkpoint, prepareResult, commitResult } from './recovery.js';
-import { arrival } from './arrival.js';
+import { earnedPins, pinStrip } from './honors.js';
 import { practice } from './practice.js';
 import { recapButton } from './recap.js';
 // Holds the screens together: menus, runs, saving.
@@ -112,10 +112,7 @@ export class App {
     this.runSlot = watched;
     this.run = beginRun({ game: this.mode, profile: this.profile, ...o, seed: o.seed || newSeed() });
     sfx('start'); this.saveRun(true); this.route();
-    if (o.mode === 'trial') {
-      const G = this.run.game, guest = this.run.s.jokers.find(j => G.jokers[j.id].r === 'L');
-      if (guest) arrival(G, guest.id, 'trial');
-    }
+
   }
   again() { // the same kind of run once more. A normal run goes through the deck choice, there may be a new one
     const s = this.run?.s; if (!s) return this.show(new Setup(this)); this.setMode(s.game); const t = trialOf(s); if (t) return this.newRun({ mode: 'trial', trial: t.id, deck: t.deck, heart: t.heart, rules: t.rules, gates: t.gates, gold: t.gold }); if (s.mode === 'custom') return this.newRun({ mode: 'custom', deck: s.deck, heart: s.heart, rules: s.rules, gates: s.gates }); this.show(new Setup(this)); }
@@ -143,6 +140,7 @@ export class App {
     this.sv = 0;
     this.news = [];
     if (!this.isTest && s.mode !== 'classic') {
+      const before = earnedPins(this);
       const tx = prepareResult(run, this.profile, this.res, this.lastSeats, pending);
       this.savingResult = true;
       while (!commitResult(tx, store, this.runSlot, this.profileSlot, this.profileBlocked)) {
@@ -182,6 +180,7 @@ export class App {
           this.profileDirty = false;
         }
         this.news = tx.news;
+        this.res.pinStrip = pinStrip(this, before);
         this.savingResult = this.saveWarning = false;
       }
     }

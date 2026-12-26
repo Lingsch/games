@@ -5,7 +5,7 @@ import { goodPicture } from './cards.js';
 import { RAR, detail, toast, btn } from './sheets.js';
 import { icon } from './icons.js';
 import { openGuide } from './guide.js';
-import { arrival, emblem } from './arrival.js';
+import { emblem } from './bookplates.js';
 
 const normalize = text => text.toLowerCase().replace(/[{}.'’,-]/g,'');
 const volumes = {lie:'Blue Ribbon Album',cheat:'Frontier Register',slap:'Royal Archives'};
@@ -19,7 +19,7 @@ export function castBook(screen) {
     const found = pr.found(mode, 'joker', j.id);
     const locked = !found && !pr.open(mode, 'jokers', j.id);
     const number = String(i+1).padStart(3,'0');
-    const terms = found ? [j.name,j.legacyName,G.text('joker',j.id),j.line,RAR[j.r]] : [];
+    const terms = found ? [j.name,j.legacyName,G.text('joker',j.id),RAR[j.r]] : [];
     return {j,found,locked,number,words:normalize([number,...terms].join(' '))};
   });
   const total = entries.filter(x=>x.found).length;
@@ -52,8 +52,7 @@ export function castBook(screen) {
   body.replaceChildren(book,hint);
   function inspect({j,found,locked,number}) {
     sfx('click');
-    if (found) return detail({game:G, kind:'joker',id:j.id,lore:1,
-      actions:j.r==='L'?[{label:'Replay entrance',cls:'gold',fn:()=>arrival(G,j.id)}]:[]});
+    if (found) return detail({game:G,kind:'joker',id:j.id});
     const goal = locked && pr.goal(mode,'jokers',j.id);
     if (goal) return toast('Locked. ' + goal.text + (goal.need>1 ? ' ('+goal.have+' of '+goal.need+')' : ''),null,4200);
     toast(j.r==='L' ? 'Look for {'+G.curses.c_soul.name+'} in a regular run.' :

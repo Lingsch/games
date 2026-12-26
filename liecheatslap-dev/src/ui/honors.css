@@ -33,3 +33,37 @@
 .pin-detail b{font:900 18px/1.1 Lintel;color:var(--a)}
 .pin-detail p{margin:4px auto}
 @media(max-width:359px){.pin-row{gap:6px;padding-right:8px}.pin-row .honor-pin{max-width:48px;height:auto!important}.pin-info b{font-size:16px}}
+
+/* Enamel awards settle in the existing cash-out and end screens. */
+.pin-strip{
+  --felt:#173b6a;--cord:#7ed5d2;
+  position:relative;display:flex;align-items:center;overflow:hidden;isolation:isolate;
+  width:100%;max-width:440px;min-width:0;gap:10px;margin:12px auto;
+  padding:5px 13px 5px 9px;border-radius:9px;border:1px solid #281a15;
+  box-shadow:inset 0 0 0 1.5px #dab063,inset 0 0 0 4px #1b100e4d,0 2px 3px #1c0c0638;
+  background:radial-gradient(circle at 34px 48%,#f7cd674a,transparent 44px),
+    linear-gradient(162deg,#ffebbe18,transparent 30%,#120c113b),var(--felt);
+  color:#fff3d6;text-align:left;text-shadow:0 1px 1px #1e120ecc;pointer-events:none
+}
+.pin-strip[data-pin=lie]{--felt:#1e5642;--cord:#c6edac}
+.pin-strip[data-pin=cheat]{--felt:#783829;--cord:#ffd28c}
+.pin-strip[data-pin=all]{--felt:#622f65;--cord:#ffb0c9}
+.pin-strip:before{
+  content:'';position:absolute;inset:5px;border-radius:5px;z-index:-1;
+  border:1px dashed #ffdf8d5e
+}
+.pin-bunch,.pin-burst{display:flex;position:relative;align-items:center;flex:none}
+.pin-bunch{flex-direction:row-reverse;padding-left:1px}
+.pin-burst+.pin-burst{margin-right:-21px;z-index:-1}
+.pin-burst:nth-child(3){z-index:-2}
+.pin-caption{display:flex;min-width:0;flex-direction:column;gap:2px;padding:4px 0;overflow-wrap:anywhere}
+.pin-caption small{color:var(--cord);font:700 .79rem/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase}
+.pin-caption strong{font:900 1.22rem/1.08 Lintel,var(--body)}
+.pin-foil{position:absolute;left:0;top:1px;bottom:1px;width:52%;opacity:0;
+  background:linear-gradient(114deg,transparent 30%,#fff5c773 44%,#fffaec91 46%,transparent 48%,#ffefa929 53%,transparent 58%)}
+@media(max-width:370px),(max-height:500px){
+  .pin-strip{gap:7px;margin:8px auto}
+  .pin-strip .honor-pin{max-width:40px;height:auto!important}
+  .pin-caption strong{font-size:1.08rem}
+  .pin-burst+.pin-burst{margin-right:-23px}
+}

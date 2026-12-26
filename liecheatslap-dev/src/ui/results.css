@@ -1,0 +1,40 @@
+/* The score, actions and close control are live from the first frame. */
+.end .veil{background:linear-gradient(#100a15a0,#140d10c9 44%,#08060ae0)}
+.end .endb{top:calc(var(--st) + 54px);bottom:calc(var(--sb) + 78px);padding-top:4px}
+.end .endb>.result-scene{max-width:450px;text-align:center}
+.end .endb>.sheet.plain{max-width:460px}
+.end .result-art{width:calc(100% - 12px);height:auto;max-width:min(425px,52vh);border-radius:12px;
+  margin:0 auto 13px;box-shadow:0 0 0 2px #29190b,0 0 0 4px #e4b854,0 5px 0 2px #322018,0 8px 9px #09060791}
+.end[data-result=lost] .result-art{box-shadow:0 0 0 2px #20151d,0 0 0 4px #a8835a,0 5px 0 2px #372219,0 8px 9px #0c090a85}
+.end .result-scene .endt{font-size:clamp(36px,11.3vw,53px);line-height:1.04;-webkit-text-stroke-width:6px;margin:0}
+.end[data-result=lost] .endt{color:#fac19d}
+.end .endp{line-height:1.3;padding:6px 0 12px;color:#fff1d9}
+.end .last-deal{margin:-7px auto 12px;line-height:1.3;color:#f4d8a1}
+.end .endj{margin:12px auto 16px!important;gap:6px}
+.end .rrow b{overflow-wrap:anywhere}
+.end .endb>.finalTally{margin:2px auto 8px}
+.end .endb.classic{display:grid;place-content:center}
+@media(max-height:680px) {
+  .end .result-scene .endt{font-size:34px}
+  .end .endp{font-size:1em}
+  .end .endb>.finalTally{padding:10px}
+  .end .review-actions{margin-bottom:13px;gap:7px}
+  .end .review-actions .btn{padding:6px 7px;font-size:15px;gap:4px}
+}
+@media(min-width:690px) and (orientation:landscape) {
+  .end .endb:not(.classic){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;
+    max-width:950px;margin-inline:auto;column-gap:24px;padding-top:6px;align-content:start;grid-template-rows:max-content max-content;grid-auto-rows:max-content}
+  .end .endb>.result-scene{grid-column:1;grid-row:1/3;width:100%}
+  .end .endb>.finalTally{grid-column:2;grid-row:1;width:100%;align-self:end}
+  .end .review-actions{grid-column:2;grid-row:2;align-self:start}
+  .end .endb>.sheet.plain,.end .endb>.endj,.end .endb>.pin-strip{grid-column:1/-1;width:100%;max-width:610px}
+  .end .endb>.sheet.plain{margin-top:10px}
+  .end .result-art{max-width:min(430px,66vh)}
+}
+@media(max-height:445px) and (min-width:690px) {
+  .end .endb{top:calc(var(--st) + 10px);bottom:calc(var(--sb) + 64px);padding-inline:55px}
+  .end .result-art{max-width:54vh;margin-bottom:9px}
+  .end .result-scene .endt{font-size:30px}
+  .end .endp{font-size:.93em;padding-block:4px 10px}
+  .end .last-deal{font-size:.88em}
+}

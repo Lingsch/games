@@ -2,21 +2,19 @@ import { reviewRun } from './runbook.js';
 import { marketOutlook } from './outlook.js';
 import { recapButton, tableResult } from './recap.js';
 import { tableName } from './recap-data.js';
-import { farmVictory } from '../art/farm.js';
+import { resultArt } from './results.js';
 // Between tables: getting paid, the market, jars, and the end of a run.
 import { h, tap, rich, num, set, sfx, music, wait, clamp, roll, pop, safe, zoom } from './core.js';
 import { picture, goodPicture, DPR } from './cards.js';
-import { overlay, btn, detail, toast, ask, sheetHeading, closeButton, bigPortrait, characterTag, cardName, cardText } from './sheets.js';
+import { overlay, btn, detail, toast, ask, sheetHeading, closeButton, characterTag, cardName, cardText } from './sheets.js';
 import { icon } from './icons.js';
 import { MARKS } from '../core/marks.js';
 import { badge } from '../art/marks.js';
 import { Screen, trialOf, comingUp, unlockName, thumb, head, Shelf, WHYNOT, cant, showDid, pickCards, showDeck, showCombos, deckFan, skin } from './menus.js';
 import { drawHall } from '../art/hall.js';
-import { Brush, canvas } from '../art/kit.js';
-import { P } from '../art/props.js';
 
 
-const vw = () => { const s = safe(); return (innerWidth - s.l - s.r) / zoom; }, vh = () => innerHeight / zoom;
+const vw = () => { const s = safe(); return (innerWidth - s.l - s.r) / zoom; };
 import { keeperScene } from '../art/keepers.js';
 
 // A service is the same saved offer as in earlier runs. The receipt and
@@ -66,7 +64,7 @@ function storefront(G, s, wide) {
 const LINE = { table: 'Won at the table', round: 'Table won', sweep: 'Clean sweep', empty: 'Out first', interest: 'Interest, 1 for every 5', cartouche: 'Gold cartouches', omen: 'Omen' };
 
 export function cashOut(app, res) { // the lines come up one at a time
-  const run = app.run, G = run.game; return overlay('cash', close => { const list = h('div.lines', (res.did||[]).filter(d=>d.type==='expired').map(d=>h('p.sub', G.jokers[d.id].name+' rental ended.'))), tot = h('b', '0'), go = btn(run.s.phase === 'won' ? 'Go on' : 'To the market', () => close(), 'gold wide'); (async () => { await wait(260); let t = 0; for (const l of [...(res.earned ? [{ why: 'table', amount: res.earned }] : []), ...res.lines]) { const amt = l.amount, row = h('div.ln', h('span', l.why === 'joker' ? G.jokers[l.id]?.name || G.cast.one : l.why === 'sweep' && G.id === 'lie' ? LINE.empty : l.why === 'cartouche' && G.id === 'cheat' ? 'Gold brands' : l.why === 'cartouche' && G.id === 'lie' ? 'Gold ribbons' : LINE[l.why] || l.why), h('b', (amt < 0 ? '−' : '+') + Math.abs(amt), icon('ring'))); list.append(row); t += amt; roll(tot, t, 160); sfx('coin'); await wait(set.speed >= 4 ? 40 : 230 / set.speed); } showDid(run, (res.did || []).filter(d => d.type !== 'gold')); })(); return h('div.sheet', h('h2', { bet: 'Bet met', sweep: 'Clean sweep', empty: 'Out first' }[res.why] || 'Table won'), h('p.sub', (res.killMult ? num(res.score/res.killMult)+' × '+res.killMult+' = ' : '') + `${num(res.score)} scored against a bet of ${num(res.bet)}.`), list, h('div.ln.sum', h('span', 'Gold now'), h('b', num(res.gold), icon('ring'))), h('div.acts', recapButton(run), go)); }, { stay: true });
+  const run = app.run, G = run.game; return overlay('cash', close => { const list = h('div.lines', (res.did||[]).filter(d=>d.type==='expired').map(d=>h('p.sub', G.jokers[d.id].name+' rental ended.'))), tot = h('b', '0'), go = btn(run.s.phase === 'won' ? 'Go on' : 'To the market', () => close(), 'gold wide'); (async () => { await wait(260); let t = 0; for (const l of [...(res.earned ? [{ why: 'table', amount: res.earned }] : []), ...res.lines]) { const amt = l.amount, row = h('div.ln', h('span', l.why === 'joker' ? G.jokers[l.id]?.name || G.cast.one : l.why === 'sweep' && G.id === 'lie' ? LINE.empty : l.why === 'cartouche' && G.id === 'cheat' ? 'Gold brands' : l.why === 'cartouche' && G.id === 'lie' ? 'Gold ribbons' : LINE[l.why] || l.why), h('b', (amt < 0 ? '−' : '+') + Math.abs(amt), icon('ring'))); list.append(row); t += amt; roll(tot, t, 160); sfx('coin'); await wait(set.speed >= 4 ? 40 : 230 / set.speed); } showDid(run, (res.did || []).filter(d => d.type !== 'gold')); })(); return h('div.sheet', h('h2', { bet: 'Bet met', sweep: 'Clean sweep', empty: 'Out first' }[res.why] || 'Table won'), h('p.sub', (res.killMult ? num(res.score/res.killMult)+' × '+res.killMult+' = ' : '') + `${num(res.score)} scored against a bet of ${num(res.bet)}.`), res.pinStrip || null, list, h('div.ln.sum', h('span', 'Gold now'), h('b', num(res.gold), icon('ring'))), h('div.acts', recapButton(run), go)); }, { stay: true });
 }
 
 const fullRow = (run, g) => g.kind === 'joker' && g.finish !== 'ka' && run.jokerSpace() === 0;
@@ -198,7 +196,7 @@ export class Market extends Screen {
     }
     const label = swap ? 'Compare and swap' : !g.price ? 'Take it' : 'Buy for ' + g.price + ' gold';
     const buy = { label: hint || label, cls: !swap && (!g.can || hint) ? 'off' : 'gold', fn: () => this.buy(g) };
-    detail({ game: G, run, kind: g.kind, id: g.id, card: g.card, finish: g.finish, tablesLeft:g.tablesLeft, actions: [buy], lore: 1 });
+    detail({ game: G, run, kind: g.kind, id: g.id, card: g.card, finish: g.finish, tablesLeft:g.tablesLeft, actions: [buy] });
   }
   async buy(g) { const { app } = this, run = app.run, r = fullRow(run,g) ? await tradePicker(run, g, g.key) : run.buy(g.key); if (!r) return; if (!r.ok) { sfx('no'); toast(r.why === 'room' ? (g.kind === 'joker' ? 'Your row is full. Sell someone first.' : 'No room. Use or sell an item first.') : WHYNOT[r.why] || 'Not now.'); return; } sfx('buy'); app.saveRun(true); if (run.s.phase === 'jar') { roll(this.goldEl, run.s.gold, 200); this.jar(); return; } showDid(run, (r.did || []).filter(d => !['gold', 'jokerNew', 'item', 'cardNew', 'jar'].includes(d.type))); if (g.kind === 'card') toast(`{${cardName(g.card, run.s.game)}} joins your deck`, picture('face', { ...g.card, game: run.s.game }, 34)); this.build(); pop(this.goldEl, 1.3); }
   async jar() { const run=this.app.run; await openJar(this.app); if (!run || this.dead || this.app.run!==run || this.app.screen!==this) return; this.app.saveRun(true); if (this.app.run.s.phase === 'jar') return; if (this.app.run.s.phase !== 'shop') this.app.route(); else this.build(); }
@@ -269,18 +267,28 @@ export function openJar(app) {
   }, { stay: true });
 }
 
-function weighing(w) { const c = canvas(w * DPR, w * .86 * DPR), x = c.getContext('2d'); x.scale(w * DPR / 100, w * DPR / 100); const a = new Brush(x, 1.5); a.at(50, 46, .84, 0, b => P.scales(b, { l: q => P.heartjar(q), r: q => P.feather(q) })); c.style.width = w + 'px'; c.style.height = w * .86 + 'px'; return c; }
 export class End extends Screen {
-  constructor(app, res, news) { super(app, 'end', app.run.s.game); this.res = res; this.news = news || []; this.build(); music(res.won ? 'win' : 'lost', { mode: app.run.s.game }); }
+  constructor(app, res, news) { super(app, 'end', app.run.s.game); this.res = res; this.news = news || []; this.build(true); music(res.won ? 'win' : 'lost', { mode: app.run.s.game }); }
   resized() { this.build(); }
-  build() {
-    const { app, res } = this, run = app.run, s = run.s, G = run.game, st = s.stats || {}, W = vw(), H = vh(), won = s.phase === 'won'; const c = canvas(innerWidth * 1.5, innerHeight * 1.5); c.getContext('2d').drawImage(drawHall(innerWidth, innerHeight, 1.5, s.game, { noTable: 1 }), 0, 0); c.className = 'hall' + (won ? '' : ' dim');
-    const killer = !won && (this.by ||= (app.lastSeats || []).filter(x => !x.out || s.game === 'lie').sort((a, b) => b.score - a.score || (s.game === 'lie' ? (a.cards ?? 99) - (b.cards ?? 99) : b.cards - a.cards))[0]?.id); const favorite = Object.entries(st.combos || {}).sort((a, b) => b[1] - a[1])[0], best = Object.entries(st.best || {}).sort((a, b) => b[1] - a[1])[0]; const row = (a, b) => b == null ? null : h('div.rrow', h('span', a), h('b', b)); const classic = s.mode === 'classic', WHY = { cards: 'You ran out of cards.', race: 'A rival reached the bet first.', slaps: 'You ran out of slaps.', piles: 'The table closed before you met the bet.', time: 'The night ran out.', out: 'A rival emptied their hand first.', rival: 'A rival emptied their hand first.' };
-    const west = G.id==='cheat', farm = G.id === 'lie', progress = won && s.mode === 'run' && !s.touched && !app.isTest;
-    const count = app.profile.cleared(s.game, s.deck), next = app.profile.topHeart(s.game, s.deck);
-    const victory = progress ? (count === 8 ? `${G.decks[s.deck].name} mastered! All 8 difficulties beaten.`
-      : `${G.decks[s.deck].name} · ${count} of 8 beaten. Next up, ${G.hearts[next - 1].name}.`)
-      : west ? 'You beat the last dealer on the river.' : farm ? 'The last table is yours. Take a bow at the county fair.' : 'You walk out past the eighth gate, and nobody at the table can say how.';
+  build(animate=false) {
+    const { app,res }=this, run=app.run, s=run.s, G=run.game;
+    const st=s.stats || {}, W=vw(), won=s.phase==='won', classic=s.mode==='classic';
+    const west=G.id==='cheat', farm=G.id==='lie', progress=won && s.mode==='run' && !s.touched && !app.isTest;
+    const c=drawHall(innerWidth,innerHeight,1.5,s.game,{noTable:1});
+    c.className='hall';
+    const favorite=Object.entries(st.combos || {}).sort((a,b)=>b[1]-a[1])[0];
+    const best=st.best?.[G.bestScore];
+    const row=(a,b)=>b==null?null:h('div.rrow',h('span',a),h('b',b));
+    const why={
+      cards:'Out of cards', race:'A rival reached the bet first', slaps:'Out of slaps',
+      piles:'Pile limit reached', time:farm?'Lap limit reached':'Flip limit reached',
+      out:'A rival went out first', rival:'A rival went out first', deals:'Out of deals',
+      short:(farm?'Going out':'A clean sweep')+' fell short of the bet'
+    };
+    const count=app.profile.cleared(s.game,s.deck), next=app.profile.topHeart(s.game,s.deck);
+    const victory=progress ? (count===8 ? G.decks[s.deck].name+' mastered · 8 of 8 difficulties'
+      : G.decks[s.deck].name+' · '+count+' of 8 beaten. Next up, '+G.hearts[next-1].name+'.')
+      : trialOf(s) ? trialOf(s).name+' completed' : 'Gate '+s.gate+' cleared';
     const replay = !won && (s.mode || 'run') === 'run' && !app.isTest && !s.touched &&
       app.profile.open(s.game, 'decks', s.deck) && app.profile.topHeart(s.game, s.deck) >= s.heart;
     const again = () => {
@@ -288,14 +296,19 @@ export class End extends Screen {
       app.setMode(s.game);
       app.newRun({ deck:s.deck, heart:s.heart, shared:s.shared });
     };
-    const reason = res.why === 'short'
-      ? (farm ? 'You went out first' : 'You swept the table') + ' but the finish bonus fell short.'
-      : west && res.finalDeal?.text ? (classic ? '' : 'Deal ' + res.finalDeal.number + ' · ') + res.finalDeal.text
-      : west ? (classic ? 'The dealer won this hand.' : 'You ran out of deals.') : WHY[res.why] || 'The table beat you.';
-    const outcome = classic ? reason : tableName(s.gate, s.round) + ' · ' + reason;
-    this.el.replaceChildren(c, h('div.veil'), closeButton(() => app.title(), 'Close results'), h('div.body.endb', h('h1.endt', won ? (classic ? 'You win' : west ? 'King of the river' : farm ? 'Best in show' : 'The scales balance') : classic ? 'You lose' : west ? 'Out of deals' : farm ? 'Back to the barn' : 'Your heart is too heavy'), h('p.endp', won ? (classic ? (west ? 'You beat the dealer.' : farm ? 'You won the table.' : 'Every card is yours.') : trialOf(s) ? `${trialOf(s).name} is beaten.` : victory) : outcome), classic ? null : tableResult(res), classic ? null : h('div.review-actions',
-      btn([icon('journal'), 'Run review'], () => reviewRun(run), 'gold small'), recapButton(run)), killer ? h('div.killer', bigPortrait(killer, clamp(Math.min(W * .36, H * .2), 96, 190), { mouth: 'smile', eye: .8 }, G.id)) : won && !classic ? h('div.killer', west ? bigPortrait(s.offer.rivals[0].id,136,{},'cheat') : (farm ? farmVictory : weighing)(clamp(Math.min(W * .56, H * .26), 130, 260))) : null,
-      classic ? null : h('div.sheet.plain', row('Deck', G.decks[s.deck].name), row(west ? 'Badge' : farm ? 'Ribbon' : 'Heart', G.hearts[s.heart - 1].name), row('Rounds won', num(st.rounds || 0)), best ? row('Best score', num(best[1])) : null, favorite ? row(s.game !== 'slap' ? 'Favorite move' : 'Favorite combo', G.combos[favorite[0]]?.name) : null, row('Seed', s.seed)), s.jokers.length ? h('div.endj', s.jokers.map(j => { const w = clamp(W * .14, 48, 80), el = h('div.jk.st', { style: { width: w + 'px', height: w * 1.4 + 'px' } }, goodPicture(G, { kind: 'joker', id: j.id }, w), j.finish ? h('i.fin.' + j.finish) : null); tap(el, () => detail({ game: G, kind: 'joker', id: j.id, finish: j.finish })); return el; })) : null,
+    const headline=classic?(won?'You win':'You lose'):won?(trialOf(s)?'Trial won':'Victory'):'Defeat';
+    const reason=classic ? (west ? res.finalDeal?.text : won ? (farm?'You won the table':'You took every card') : why[res.why])
+      : won ? victory : tableName(s.gate,s.round)+' · '+(why[res.why] || 'Bet missed');
+    const scene=h('div.result-scene',resultArt(this,G.id,won,animate),h('h1.endt',headline),
+      reason ? h('p.endp',reason) : null,
+      west && !won && !classic && res.finalDeal?.text ? h('p.last-deal','Deal '+res.finalDeal.number+' · '+res.finalDeal.text) : null);
+    this.el.dataset.result=won?'won':'lost';
+    this.el.replaceChildren(c,h('div.veil'),closeButton(()=>app.title(),'Close results'),
+      h('div.body.endb'+(classic?'.classic':''),scene,
+        classic ? null : tableResult(res), classic ? null : h('div.review-actions',
+          btn([icon('journal'),'Run review'],()=>reviewRun(run),'gold small'),recapButton(run)),
+        !won && res.pinStrip ? res.pinStrip : null,
+      classic ? null : h('div.sheet.plain', row('Deck', G.decks[s.deck].name), row(west ? 'Badge' : farm ? 'Ribbon' : 'Heart', G.hearts[s.heart - 1].name), row('Rounds won', num(st.rounds || 0)), best ? row('Best play', num(best)) : null, favorite ? row(s.game !== 'slap' ? 'Favorite move' : 'Favorite combo', G.combos[favorite[0]]?.name) : null, row('Seed', s.seed)), s.jokers.length ? h('div.endj', s.jokers.map(j => { const w = clamp(W * .14, 48, 80), el = h('div.jk.st', { style: { width: w + 'px', height: w * 1.4 + 'px' } }, goodPicture(G, { kind: 'joker', id: j.id }, w), j.finish ? h('i.fin.' + j.finish) : null); tap(el, () => detail({ game: G, kind: 'joker', id: j.id, finish: j.finish })); return el; })) : null,
       this.news.length ? h('div.sheet.plain.news', h('h2', 'Unlocked'), h('div.nw', this.news.map(n => h('div', n.kind === 'decks' ? deckFan(app, n.id, 40) : n.kind === 'jokers' ? h('div', { style: { width: '54px' } }, goodPicture(G, { kind: 'joker', id: n.id }, 54)) : n.kind === 'backs' ? h('div', { style: { width: '54px' } }, picture('back', { id: skin(G.id, n.id) }, 54)) : n.kind === 'boards' ? h('div', { style: { width: '84px' } }, thumb(skin(G.id, n.id), 84)) : h('div', icon('star')), h('span', unlockName(n)))))) : null, (s.mode || 'run') === 'run' ? (() => { const u = comingUp(app, s.game); return u.length ? h('div.sheet.plain.news', h('h2', 'Coming up'), ...u) : null; })() : null),
       h('footer.duo', won && !classic ? btn('Keep going', () => { run.endless(); app.saveRun(true); app.route(); }, 'a') : null, btn('Title', () => app.title(), 'quiet'),
         replay ? btn('Change deck', () => app.again(), 'a') : null,

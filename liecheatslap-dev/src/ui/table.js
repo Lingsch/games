@@ -1,3 +1,4 @@
+import { decorateScore } from './score-effects.js';
 import { scoreReceived } from './play-feedback.js';
 import { exact, rememberScore } from './recap-data.js';
 import { scoreTap } from './recap.js';
@@ -189,7 +190,8 @@ export class TableScreen {
     if (this.skipCount) return this.receive(ev, true);
     this.countBox.classList.add('slam');
     if (big) this.shake(12);
-    const bx = this.L.cx, by = this.L.field.y + 44, tot = h('div.total' + (big ? '.big' : ''), num(ev.total)); tot.style.left = bx + 'px'; tot.style.top = by + 'px'; this.layer.append(tot); this.fx.burst(bx, by, { n: big ? 44 : 16, c: [ '#f7dc8c', '#e3b04b', '#fff3cf' ], v: big ? 520 : 300, k: 'star' }); if (big) { this.fx.ring(bx, by, { R: 260 }); this.mBox.classList.remove('hot'); }
+    const bx = this.L.cx, by = this.L.field.y + 44, tot = h('div.total' + (big ? '.big' : ''), num(ev.total)); tot.style.left = bx + 'px'; tot.style.top = by + 'px'; decorateScore(this, tot, ev, set);
+    this.layer.append(tot); this.fx.burst(bx, by, { n: tot.classList.contains('score-medal') ? (big ? 24 : 10) : big ? 44 : 16, c: [ '#f7dc8c', '#e3b04b', '#fff3cf' ], v: big ? 520 : 300, k: 'star' }); if (big) { this.fx.ring(bx, by, { R: 260 }); this.mBox.classList.remove('hot'); }
     await beatIt(big ? 520 : 330); const r = this.score.getBoundingClientRect(), e = this.el.getBoundingClientRect(); if (!this.skipCount && !set.calm) await tot.animate([{ transform: 'translate(-50%,-50%) scale(1)' }, { transform: `translate(calc(-50% + ${r.x + r.width / 2 - e.x - bx}px), calc(-50% + ${r.y + r.height / 2 - e.y - by}px)) scale(.3)`, opacity: .7 }], { duration: 230 * q, easing: 'cubic-bezier(.6,0,.9,.5)' }).finished.catch(() => 0); tot.remove();
     this.receive(ev, false);
   }

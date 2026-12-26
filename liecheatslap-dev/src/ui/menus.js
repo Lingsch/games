@@ -1,6 +1,6 @@
+import { credits } from './presentation.js';
 import { openJournal, crewNote } from './runbook.js';
 import { castBook } from './castbook.js';
-import { arrival } from './arrival.js';
 import { outlook } from '../core/outlook.js';
 import { practice } from './practice.js';
 import { honorState, awardPin, renderHonors } from './honors.js';
@@ -358,12 +358,6 @@ const CANT = { s_names: 'No room for more items.', s_voices: 'No room for more i
 export const cant = (id, why) => why === 'targets' ? WHYNOT.targets : CANT[id] || WHYNOT[why] || 'That can’t be used now.';
 export function showDid(run, did = []) { // say what a spell or god did
   const G = run.game;
-  const guest = did.find(d => d.type === 'jokerNew' && G.jokers[d.id]?.r === 'L');
-  if (guest) {
-    // Let a one-pick receipt close first so the new dialog owns focus.
-    queueMicrotask(() => arrival(G, guest.id, 'earned'));
-    did = did.filter(d => d !== guest);
-  }
   const ups = did.filter(d => d.type === 'combo'); if (ups.length > 3) toast(`{${ups.length} ${G.id !== 'slap' ? 'moves' : 'combos'}} went up a level`); for (const d of did) { if (d.type === 'combo' && ups.length > 3) continue; if (d.type === 'combo') toast(`{${G.combos[d.id].name}} is now level ${d.level}`); else if (d.type === 'known') toast(`You can now use {${G.combos[d.id].name}}`); else if (d.type === 'gold' && d.amount) toast((d.amount > 0 ? 'You gain ' : 'You lose ') + `{${Math.abs(d.amount)} gold}`); else if (d.type === 'jokerNew') toast(`{${G.jokers[d.id]?.name || 'A ' + G.cast.one}} joins you`, d.id ? goodPicture(G, { kind: 'joker', id: d.id }, 34) : null); else if (d.type === 'joker' && d.finish) toast(`{${G.jokers[d.id].name}} is now ${G.finishes[d.finish].name}`); else if (d.type === 'jokerGone') toast(`{${G.jokers[d.id]?.name || 'A ' + G.cast.one}} is gone`); else if (d.type === 'item') toast(`You get {${run.name(d.kind, d.id)}}`); else if (d.type === 'gatekeeper') toast(`{${G.gatekeepers[d.id].name}} now stands at this gate`); else if (d.type === 'nothing') toast('Nothing happens this time.'); }
   const cards = did.filter(d => ['card', 'cardNew', 'cardGone'].includes(d.type)); if (cards.length) { const c = cards.filter(d => d.type === 'card').length, n = cards.filter(d => d.type === 'cardNew').length, g = cards.filter(d => d.type === 'cardGone').length; if (c && c <= 3) for (const d of cards.filter(d => d.type === 'card')) toast(`{${cardName(d.card, run.s.game)}}`, picture('face', { ...d.card, game: run.s.game }, 34)); else if (c) toast(`{${c} cards} changed`); if (n) toast(`{${n === 1 ? '1 card' : n + ' cards'}} added to your deck`, picture('face', { ...cards.find(d => d.type === 'cardNew').card, game: run.s.game }, 34)); if (g) { const G1 = cards.filter(d => d.type === 'cardGone' && d.card); if (g <= 2 && G1.length === g) for (const d of G1) toast(`{${cardName(d.card, run.s.game)}} is gone from your deck`, picture('face', { ...d.card, game: run.s.game }, 34)); else toast(`{${g} cards} gone from your deck`); } }
 }
@@ -446,7 +440,7 @@ export class Collection extends Screen {
       io.observe(el);
       tap(el,()=>{
         sfx('click');
-        if (found) return people ? detail({game:G,kind:'rival',id}) : detail({game:G,kind,id,lore:1});
+        if (found) return people ? detail({game:G,kind:'rival',id}) : detail({game:G,kind,id});
         toast(people ? 'You haven’t met yet.' : 'Not found yet.');
       });
       return el;
@@ -547,7 +541,7 @@ export function settings(app, o = {}) {
     h('div.playpace', slide('playSpeed', 'Rival card speed', .5, 3, .25, v => v + '×'),
       h('p.sub', 'Changes the wait before rivals play. Slap timing and bluff calls stay the same.')),
     flip('confirmSales', 'Confirm sales', 'Ask before selling a character or item.'),
-    choice('speed', 'Counting speed', [[1, 'Normal'], [2, 'Fast'], [4, 'Instant']]), choice('call', 'What you shout', [['Bullshit', 'Bullshit'], ['Cheat', 'Cheat'], ['Liar', 'Liar']]), choice('cast', 'Rivals', [['named', 'Named regulars'], ['bosses', 'Only gatekeepers'], ['none', 'Strangers']]), app.mode === 'slap' ? flip('hints', 'Show combos I missed', 'On Feather and Reed') : null, flip('tips', 'Tips for new players'), flip('four', 'Four-color suits'), flip('big', 'Bigger text'), flip('shake', 'Screen shake'), canBuzz ? flip('buzz', 'Vibration') : null, flip('calm', 'Less motion'), flip('lefty', 'Left-handed layout'), h('div.acts', btn('Done', () => close(), 'gold')), h('p.sub', 'Version ' + (typeof VERSION === 'string' ? VERSION : 'dev'))));
+    choice('speed', 'Counting speed', [[1, 'Normal'], [2, 'Fast'], [4, 'Instant']]), choice('call', 'What you shout', [['Bullshit', 'Bullshit'], ['Cheat', 'Cheat'], ['Liar', 'Liar']]), choice('cast', 'Rivals', [['named', 'Named regulars'], ['bosses', 'Only gatekeepers'], ['none', 'Strangers']]), app.mode === 'slap' ? flip('hints', 'Show combos I missed', 'On Feather and Reed') : null, flip('tips', 'Tips for new players'), flip('four', 'Four-color suits'), flip('big', 'Bigger text'), flip('shake', 'Screen shake'), canBuzz ? flip('buzz', 'Vibration') : null, flip('calm', 'Less motion'), flip('lefty', 'Left-handed layout'), h('div.acts', btn('Credits', () => credits(app.mode), 'quiet'), btn('Done', () => close(), 'gold')), h('p.sub', 'Version ' + (typeof VERSION === 'string' ? VERSION : 'dev'))));
 }
 
 // --- custom run: everything is a dial ------------------------------------------------------------------

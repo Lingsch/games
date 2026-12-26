@@ -1,8 +1,7 @@
-import { arrival } from './arrival.js';
 import { materialTopics, materialPreview, materialDetail } from './materials.js';
 // One searchable reference for the title, pause menu, gatekeepers and in-run combo lists.
 import { h, rich, sfx } from './core.js';
-import { overlay, sheetHeading, btn, bigPortrait, cardName } from './sheets.js';
+import { overlay, sheetHeading, btn, bigPortrait, cardName, detail } from './sheets.js';
 import { icon } from './icons.js';
 import { picture, goodPicture } from './cards.js';
 import { GAMES } from '../core/index.js';
@@ -196,9 +195,9 @@ function article(g, t) {
     t.goods ? h('div.kinds', t.goods.map(([kind, name, desc, item]) => {
       const id = item || Object.keys(G[kind + 's'])[0];
       if (t.id === 'legends') {
-        return h('button.kind.legend-preview', {tap:()=>arrival(G,id), 'aria-label':'Preview ' + name},
+        return h('button.kind.legend-preview', {tap:()=>detail({game:G,kind,id}), 'aria-label':'Inspect ' + name},
           h('div',{style:{width:'58px'}},goodPicture(G,{kind,id},58)),
-          h('p',h('b',name + '. '),rich(desc),h('small','Preview entrance')));
+          h('p',h('b',name + '. '),rich(desc)));
       }
       return h('div.kind', h('div', { style: { width: '47px' } }, goodPicture(G, {kind, id}, 47)), h('p', h('b', name + '. '), rich(desc)));
     })) : null,

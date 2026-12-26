@@ -4,13 +4,10 @@ import { names as cowboys } from '../content/cowboys.js';
 import { names as critters } from '../content/critters.js';
 import { names as pharaohs } from '../content/pharaohs.js';
 
-import { lines as cowboysLines } from '../content/cowboys-lines.js';
-import { lines as crittersLines } from '../content/critters-lines.js';
-import { lines as pharaohsLines } from '../content/pharaohs-lines.js';
 export const cast = {
-  lie: { names: critters, lines: crittersLines, one: 'Critter', many: 'Critters', group: 'The Barnyard', legend: 'Farmyard Legend', legends: 'Farmyard Legends' },
-  cheat: { names: cowboys, lines: cowboysLines, one: 'Cowboy', many: 'Cowboys', group: 'The Posse', legend: 'Outlaw', legends: 'Outlaws' },
-  slap: { names: pharaohs, lines: pharaohsLines, one: 'Pharaoh', many: 'Pharaohs', group: 'The Court', legend: 'Egyptian God', legends: 'Egyptian Gods' }
+  lie: { names: critters, one: 'Critter', many: 'Critters', group: 'The Barnyard', legend: 'Farmyard Legend', legends: 'Farmyard Legends' },
+  cheat: { names: cowboys, one: 'Cowboy', many: 'Cowboys', group: 'The Posse', legend: 'Outlaw', legends: 'Outlaws' },
+  slap: { names: pharaohs, one: 'Pharaoh', many: 'Pharaohs', group: 'The Court', legend: 'Egyptian God', legends: 'Egyptian Gods' }
 };
 
 // Only call this on inventory copy. Rank zero in the Wild deck is still a Joker.
@@ -33,7 +30,6 @@ export function themeCast(G) {
       if (kind === 'jokers') {
         entry.legacyName = def.name;
         entry.name = castInfo.names[id];
-        entry.line = castInfo.lines[id];
       }
       if (kind === 'jars') {
         entry.name = words(def.name);

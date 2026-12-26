@@ -1,6 +1,14 @@
 # Lie, Cheat and Slap handoff
 
-25 December 2026, version 3.2.0.
+25 December 2026, version 3.3.0.
+
+## 3.3.0 Animated scores and results
+
+Lie, Cheat and Slap each have a victory and defeat animation. Tap to finish the scene immediately. Review and navigation work throughout. Newly earned achievement pins appear alongside the results. Large final multipliers get a themed flourish and combinations of contributing rare characters briefly highlight their cards. Fast shortens the effects. Less motion and Instant show a static result. None of these effects extend a reaction window or block input. Settings includes optional Credits.
+
+Character panels show their abilities and relevant run values. There are no character quotations, dialogue screens or introductions. Tapping a Legendary in the guide opens the same details. A trial or a Legendary reward goes directly to play. The title controls are active as soon as the menu appears.
+
+Run `npm test` and `node tools/check-resume.mjs`. Build with `node tools/build.mjs --qa` and run `node tools/check-results.mjs`, `node tools/check-pins.mjs` and `node tools/check-cast.mjs` with Playwright, along with the 3.2 checks below. To compare recorded outcomes, run `node tools/deck-scan.mjs results.jsonl 1 5 1,2,3,4,5,6,7,8 regular all LCS33/` in 3.2 and 3.3 and compare sorted rows. One shared seed for each of 960 setups checks for regressions. It cannot estimate win rates.
 
 ## 3.2.0 Run Journal and result recovery
 
@@ -18,13 +26,13 @@ For regression checks, run npm test and node tools/check-resume.mjs. Build with 
 
 ## 3.1.0 character books, reactions and responsive dragging
 
-Each mode has its own illustrated album under Collection. Find discovered characters by their former name, current name or effect. Tap a locked slot for its goal. The guide and the Legendary book offer entrance previews. Previewing a recruit does not change progress. New trial loans and actual Legendary recruits get separate titles.
+Each mode has its own illustrated album under Collection. Find discovered characters by their former name, current name or effect. Tap a locked slot for its goal. The guide and the Legendary book open ability details without changing progress.
 
-Every character has an individual line, a blink and an ability pose. Alternate frames warm between interactions under the same bounded image cache as the original faces. The portrait effects honor Less motion, and the short arrival noises use the effects volume. The table clock and all scoring, shop rolls, save IDs, deck definitions and unlock conditions are unchanged.
+Every character has a blink and an ability pose. Alternate frames warm between interactions under the same bounded image cache as the original faces. The portrait effects honor Less motion. The table clock and all scoring, shop rolls, save IDs, deck definitions and unlock conditions are unchanged.
 
 Dragging a card or using Move left and Move right now moves the existing element. A move keeps the rest of the market and all portraits in place. Updated effects still drive deal limits, borrowing and refresh prices. Save after a short batch of moves, or flush immediately when leaving.
 
-For regression testing, run npm test, build the QA version and run tools/check-reorder.mjs and tools/check-cast.mjs with Playwright. The first checks live node identity, copy effects, touch and mouse movement, cancellation, both detail actions and saved order. The second covers old names, previews, Legendary rewards, trial loans, reactions and Less motion.
+For regression testing, run npm test, build the QA version and run tools/check-reorder.mjs and tools/check-cast.mjs with Playwright. The first checks live node identity, copy effects, touch and mouse movement, cancellation, both detail actions and saved order. The second covers old names, inspection, Legendary rewards, trial loans, reactions and Less motion.
 
 ## 3.0.0 character portraits
 

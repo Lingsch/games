@@ -1,4 +1,4 @@
-import { h, store, sfx } from './core.js';
+import { h, store, sfx, set } from './core.js';
 import { overlay, btn, toast } from './sheets.js';
 import { icon } from './icons.js';
 import { Brush, canvas } from '../art/kit.js';
@@ -132,6 +132,61 @@ function medal(a, size) {
   return c;
 }
 
+// Compare two banked states around a successful save. Unseen pins from a
+// loaded profile are not rewards for this table. A retried result that
+// already has a receipt also has the same earned pins on both sides.
+const recentPins = new WeakMap();
+function bankedPins(app) {
+  const trials = store.read('trials');
+  if (trials.status !== 'ok' && trials.status !== 'empty') return null;
+  const book = honors(app.profile, trials.value || {});
+  return [...book[app.run.s.game], ...book.all].filter(a => a.earned);
+}
+export function earnedPins(app) {
+  const s=app.run.s;
+  if ((s.mode!=='run' || s.touched) && !(s.trial && s.phase==='won')) return null;
+  const pins = bankedPins(app);
+  return pins && new Set(pins.map(a=>a.id));
+}
+
+// One compact ribbon under the score regardless of how many pins just
+// unlocked. It does not overlay anything, play audio, or change a timer.
+export function pinStrip(app, before) {
+  if (!before) return null;
+  const pins = bankedPins(app)?.filter(a=>!before.has(a.id));
+  if (!pins?.length) return null;
+  const recent = recentPins.get(app) || new Set();
+  for (const pin of pins) recent.add(pin.id);
+  recentPins.set(app, recent);
+  // Show the highest milestone first, including cross-game achievements.
+  pins.reverse();
+  const n = pins.length, names = pins.map(a=>a.name);
+  const label = n === 1 ? 'Pin earned' : n+' pins earned';
+  const strip = h('div.pin-strip', {role:'status','aria-label':label+', '+names.join(', '),
+      'data-pin':pins[0].mode, 'data-count':n},
+    h('span.pin-bunch', pins.slice(0,3).map((a,i)=>h('span.pin-burst',medal(a, i ? 42 : 48)))),
+    h('span.pin-caption',h('small',label),h('strong', n<3 ? names.join(' · ') : names[0]+' +'+(n-1))),
+    h('i.pin-foil',{'aria-hidden':'true'}));
+  // Animate the actual nodes once. Rotating a phone may reattach this strip
+  // to a rebuilt results screen. It must not trigger a second celebration.
+  if (!set.calm && set.speed < 4 && strip.animate) requestAnimationFrame(()=>{
+    if (!strip.isConnected || set.calm || set.speed >= 4 || document.hidden) return;
+    const duration = set.speed >= 2 ? 320 : 650;
+    strip.querySelectorAll('.pin-burst').forEach((el,i)=>el.animate([
+      {transform:'scale(.65) rotate(-19deg)',offset:0},
+      {transform:'scale(1.1) rotate(5deg)',offset:.48},
+      {transform:'scale(.96) rotate(-1deg)',offset:.74},
+      {transform:'scale(1) rotate(0deg)'}
+    ], {duration:duration*.77,delay:duration*(.05+i*.1),easing:'ease-out',fill:'backwards'}));
+    strip.querySelector('.pin-foil').animate([
+      {transform:'translateX(-110%)',opacity:0},
+      {opacity:1,offset:.45},
+      {transform:'translateX(310%)',opacity:0}
+    ],{duration,delay:duration*.22,easing:'ease-out'});
+  });
+  return strip;
+}
+
 // Pins are display preferences on this device. Always check them against
 // the active record so that resets and older saves cannot keep stale pins.
 export function honorState(app) {
@@ -145,6 +200,7 @@ export function honorState(app) {
   const count = list => list.filter(a=>a.earned).length;
   for (const group of [...Object.keys(modes),'all']) {
     const n = count(book[group]);
+    for (const a of book[group]) if (!a.earned) recentPins.get(app)?.delete(a.id);
     if (prefs[group+'Seen'] > n) { prefs[group+'Seen'] = n; changed = true; }
     fresh[group] = n > (prefs[group+'Seen'] || 0);
   }
@@ -190,11 +246,11 @@ export function renderHonors(page) {
     });
   }
   function row(a) {
-    const pinned = pins[g]===a;
+    const pinned = pins[g]===a, isNew = a.earned && recentPins.get(app)?.delete(a.id);
     return h('button.pin-row'+(pinned?'.pinned':a.earned?'.earned':'.locked'),{tap:()=>inspect(a)},
       medal(a,57),
       h('span.pin-info',h('b',a.name),h('span',a.goal)),
-      h('small',a.earned ? [icon('check'),pinned?'Pinned':'Earned'] : a.have+' / '+a.need),
+      h('small',a.earned ? [icon('check'),pinned?'Pinned':isNew?'New':'Earned'] : a.have+' / '+a.need),
       a.earned?null:h('i',{style:{width:(100*a.have/a.need)+'%'}}));
   }
   const section = (name,list) => h('section.pin-section',

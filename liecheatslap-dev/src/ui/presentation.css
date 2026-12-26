@@ -1,0 +1,37 @@
+/* No extra screen between startup and play. The boot title only covers the
+   time needed to load the game and read an optional synced profile. */
+.boot{transition:opacity .18s ease-out;background:radial-gradient(ellipse at 50% 46%,#39261b,#130f0e 70%);color:#ffdf95}
+.boot>span{text-shadow:0 .038em #814b27,0 .064em #100b09}
+.boot small{color:#ffeac0}
+.boot:before,.boot:after{content:'';width:min(55vw,35vh);height:5px;border-block:1px solid #d8a557;margin:min(6vw,3vh) auto;opacity:.78}
+.calm .boot{transition:none}
+.credits .credit-page{width:min(100%,433px);padding:14px 15px 17px}
+.credits .sheetbar{top:-14px;margin:-9px -8px 8px;padding-left:9px}
+.credits .credit-print{
+  background:radial-gradient(ellipse at center bottom,var(--cloth),var(--darkcloth));
+  color:var(--leaf);position:relative;border-radius:9px;box-shadow:inset 0 0 0 2px #27190f,inset 0 0 0 3px var(--foil),inset 0 0 0 6px var(--darkcloth),inset 0 0 0 7px #ffdb954c;
+  text-align:center;padding:18px 14px 20px;overflow:hidden}
+.credits .credit-print h3{font-size:clamp(22px,6.5vw,32px);margin:2px 0 6px;line-height:1.1;letter-spacing:.012em;text-shadow:0 2px 2px #14070991}
+.credit-ornament{display:flex;align-items:center;gap:9px;color:var(--foil);margin:0 auto 17px;max-width:75%;font:900 1.04em/1 Lintel}
+.credit-ornament i{flex:1;border-block:1px solid;height:4px}
+.credit-set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.credit-mode{color:#fff4d9}
+.credit-mode canvas{display:block;width:90%;height:auto;border-radius:6px;border:1px solid var(--foil);box-shadow:0 3px 2px #0007;margin:0 auto 7px}
+.credit-mode:first-child canvas{transform:translateY(3px) rotate(-6deg)}
+.credit-mode:last-child canvas{transform:translateY(3px) rotate(6deg)}
+.credit-mode b{font:900 1.14em/1 Lintel}
+.credit-mode small{font-size:.86em;line-height:1.1;display:block;margin-top:4px}
+.credit-list{padding:9px 5px 0}
+.credit-row{display:flex;align-items:baseline;justify-content:space-between;gap:9px;border-bottom:1px dashed #75553773;padding:8px 0;font-size:.94em}
+.credit-row span{color:#57402a}
+.credit-row b{text-align:right;color:var(--binding)}
+.credit-version{display:block;text-align:center;margin:12px auto 1px;color:#685237;font-weight:600}
+@media(max-width:342px){.credit-mode small{font-size:12px}.credit-row{font-size:.9em}}
+@media(max-height:510px) and (orientation:landscape){
+ .credits .credit-page{display:grid;grid-template-columns:1fr 1fr;gap:0 6px;align-items:center;width:min(100%,700px);max-width:100%}
+ .credits .sheetbar,.credit-version{grid-column:1 / -1}
+ .credit-row{font-size:.88em;padding:6px 0}
+ .credits .credit-print{padding:13px}
+ .credits .credit-print h3{font-size:21px}
+ .credit-ornament{margin-bottom:9px}
+}

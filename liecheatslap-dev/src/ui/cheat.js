@@ -1,3 +1,4 @@
+import { decorateScore } from './score-effects.js';
 import { rememberScore } from './recap-data.js';
 import { scoreTap } from './recap.js';
 // Turn-based table. All player decisions wait for input. Only the public
@@ -86,6 +87,7 @@ export class CheatTable {
     for (const a of this.motion) a.cancel();
     this.motion.clear();
     this.el.querySelector('.ctTurning')?.remove();
+    if (this.hint.classList.contains('score-link')) this.tray.querySelectorAll('.score-edge').forEach(el=>el.remove());
   }
   dealCard(pic, order, rate) {
     this.animate(pic, [
@@ -313,6 +315,7 @@ export class CheatTable {
         if (!this.classic) this.animate(this.stamp, [{transform:'scale(1.12) rotate(-3deg)'}, {transform:'none'}], 195/tempo, reveal);
       }
       if (v.last?.points) {
+        decorateScore(this, this.hint, v.last, set, reveal);
         const used = new Set(v.last.steps.filter(s => s.by === 'joker').map(s => s.i));
         let delay = 0;
         for (const i of used) {

@@ -30,38 +30,49 @@ try {
       await p.fill('.album input',q);
       await p.tap('.album-card[aria-label="'+card.name+'"]');
       const text = await p.locator('.detail .words').innerText();
-      assert(text.includes(card.line) && text.includes(card.legacyName));
+      const expected = G.text('joker',id).replace(/[{}]/g,'').replace(/(^|[^a-z])x(?=\d)/g,'$1×');
+      assert.equal(await p.locator('.detail .words p').first().textContent(),expected);
+      assert(!card.line && !text.includes('Formerly'));
+      assert.equal(await p.locator('.detail .line,.arrival').count(),0);
       await p.tap('.detail .closex');
       await p.waitForSelector('.detail',{state:'detached'});
     }
     await p.tap('.tabsrow button:has-text("'+G.cast.legends+'")');
     await p.tap('.album-card:not(.unk)');
-    await p.tap('button:text-is("Replay entrance")');
-    await p.waitForSelector('.arrival [data-reason="preview"]');
-    await p.tap('.arrival .closex');
+    await p.waitForSelector('.detail [data-actor]');
+    assert.equal(await p.getByText('Replay entrance').count(),0);
+    const dismiss = async which => {
+      await p.tap(which+' .closex');
+      await p.waitForSelector(which,{state:'detached'});
+    };
+    await dismiss('.detail');
     await p.tap('.legendhelp button');
     assert.equal(await p.locator('.legend-preview').count(),10);
     await p.tap('.legend-preview');
-    await p.waitForSelector('.arrival [data-actor][data-pose=react]');
-    await p.tap('.arrival .closex');
-    await p.tap('.guide .closex');
+    const legend = await p.locator('.detail [data-actor]').getAttribute('data-actor');
+    assert.equal(G.jokers[legend].r,'L');
+    assert.equal(await p.locator('.detail .line,.arrival').count(),0);
+    await dismiss('.detail');
+    await dismiss('.guide');
     assert.equal(await snapshot(),before);
     await p.evaluate(t=>window.game.newRun({mode:'trial',trial:t}),trial);
-    await p.waitForSelector('.arrival [data-reason=trial]');
-    await p.tap('.arrival .closex');
-    // Use the same curse code as a regular run. Only the setup is synthetic.
+    await p.waitForSelector('.gate');
+    const roster=()=>p.evaluate(()=>window.game.run.s.jokers);
+    const loan=await roster();
+    assert(loan.some(j=>G.jokers[j.id].r==='L'));
+    assert.equal(await p.locator('.over:not(.out),.arrival').count(),0);
     await p.evaluate(()=>{
       const app=window.game, r=app.run;
       r.addItem('curse','c_soul'); r.collect(); app.route();
     });
     await p.tap('.shelf .it');
     await p.tap('.detail button:text-is("Use")');
-    await p.waitForSelector('.arrival [data-reason=earned]');
-    const portrait = await p.locator('.arrival:not(.out) [data-actor]').getAttribute('data-actor');
-    assert.equal(G.jokers[portrait].r,'L');
-    assert(await p.evaluate(id=>window.game.run.s.jokers.some(j=>j.id===id),portrait));
+    await p.waitForSelector('.detail',{state:'detached'});
+    const gift=(await roster()).find(j=>!loan.some(old=>old.key===j.key));
+    assert.equal(G.jokers[gift.id].r,'L');
+    assert.equal(await p.locator('.over:not(.out),.arrival').count(),0);
     await p.close();
-    console.log(mode,'album, previews, loan and earned reveal passed');
+    console.log(mode,'album, inspection, direct trial and Legendary reward passed');
   }
 
   for (const calm of [true,false]) {
