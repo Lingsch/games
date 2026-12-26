@@ -3,6 +3,13 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.11",
+    "A quieter title screen",
+    [
+      "On a slow computer, the view of the Vale can hold still so the menu is easier to use. The title redraws when you resize the window. Character creation and the game keep moving."
+    ]
+  ],
+  [
     "Build 18.10",
     "Who signs the paper?",
     [

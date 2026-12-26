@@ -137,14 +137,26 @@ const playing = () => !!G.player && !G.creator && !G.titleCam && !G.player.dead;
 
 // Don't let an idle title queue several full landscape frames ahead of a
 // click on a busy GPU. Poll once without waiting. Never gate play or creation.
-let refreshBackdrop = false, titleFence = null;
+let refreshBackdrop = false, titleFence = null, titleStarted = null, slowDraws = 0;
 function drawingTitle() {
-  if (!titleFence) return false;
-  const gl = G.renderer.getContext();
-  if (G.titleCam && !refreshBackdrop && gl.clientWaitSync(titleFence, 0, 0) === gl.TIMEOUT_EXPIRED) return true;
-  gl.deleteSync(titleFence);
-  titleFence = null;
-  return false;
+  const title = G.titleCam;
+  if (!title) slowDraws = 0;
+  if (titleFence) {
+    const gl = G.renderer.getContext();
+    if (title && !refreshBackdrop && gl.clientWaitSync(titleFence, 0, 0) === gl.TIMEOUT_EXPIRED) return true;
+    gl.deleteSync(titleFence);
+    titleFence = null;
+  }
+  // A slow GPU can have a clear queue and still spend seconds on every
+  // frame. Include the wait for the fence, not just the render() call.
+  if (title && up && !refreshBackdrop && !document.hidden && titleStarted !== null && slowDraws < 2) {
+    const ms = performance.now() - titleStarted;
+    slowDraws = ms >= 1500 ? 2 : ms >= 180 ? slowDraws + 1 : 0;
+  }
+  titleStarted = null;
+  // Hold only the painted landscape. DOM input and audio continue. Resizing
+  // or restoring the context redraws once. Leaving the title resets the count.
+  return title && up && slowDraws >= 2 && !refreshBackdrop && !G.snap;
 }
 function resize() { Gm.resize(); refreshBackdrop = true; }
 function frame(now) {
@@ -158,13 +170,16 @@ function frame(now) {
       return;
     }
     refreshBackdrop = false;
-    if (G.titleCam) Gm.titleFrame(dt);
+    if (G.titleCam) {
+      if (up) titleStarted = performance.now();
+      Gm.titleFrame(dt);
+    }
     else if (G.creator) Gm.creatorFrame(dt);
     else if (G.player && !G.paused) { poll(); Gm.update(dt); X.questTick?.(dt); fpsN++; fpsT += real; if (fpsT >= 4) { if (fpsN / fpsT < 25 && G.quality > 0 && S.opts && S.opts.q == null) { G.quality--; Gm.resize(); X.toast?.('Drawing a little softer to keep things smooth.'); } else if (fpsN / fpsT < 22 && G.quality === 0 && S.opts && S.opts.shadows == null && !X.shadeLow) { X.shadeLow = true; X.toast?.('Shadows are off, to keep things smooth. The switch is under System.'); } fpsN = 0; fpsT = 0; } }
     else if (G.player) { X.hud?.(dt); Gm.pausedFrame(dt); }
     if (G.titleCam || G.cell?.outdoor || G.cell?.far) X.meadow?.inView();
     Gm.render();
-    if (G.titleCam && up) {
+    if (G.titleCam) {
       const gl = G.renderer.getContext();
       titleFence = gl.fenceSync?.(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
     }

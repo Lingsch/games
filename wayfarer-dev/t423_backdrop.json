@@ -1,0 +1,15 @@
+{
+  "url": "wayfarer/index.html",
+  "viewport": [
+    920,
+    610
+  ],
+  "ready": "!!window.wf && !!document.querySelector(\"#title button\") && document.getElementById(\"fade\").classList.contains(\"out\")",
+  "timeout": 180,
+  "steps": [
+    {
+      "js": "(async()=>{\n const {G}=wf, r=G.renderer, gl=r.getContext();\n const draw=()=>r.info.render.frame;\n const raf=()=>new Promise(done=>requestAnimationFrame(done));\n const next=async check=>{\n   const end=performance.now()+18000;\n   while(!check()&&performance.now()<end) await raf();\n   if(!check())throw Error('Expected '+check);\n };\n const button=(root,id)=>document.querySelector('#'+root+' [data-a=\"'+id+'\"]');\n const result=window.stillTest={};\n // Keep the real fence, but withhold its signal a little longer so this\n // exercise also works on hardware that can draw the title at full speed.\n const wait=gl.clientWaitSync;\n let changed=performance.now(),last=draw();\n gl.clientWaitSync=function(...args){\n   if(draw()!==last){last=draw();changed=performance.now()}\n   if(performance.now()-changed<230)return gl.TIMEOUT_EXPIRED;\n   return wait.apply(this,args)\n };\n try{\n   const begin=performance.now();\n   let frame=draw(),since=begin;\n   do{\n     await raf();\n     if(draw()!==frame){since=performance.now();frame=draw()}\n   }while(performance.now()-since<800&&performance.now()-begin<18000);\n   if(performance.now()-since<800)throw Error('no idle frame');\n }finally{gl.clientWaitSync=wait}\n const idle=draw(),until=performance.now()+360;\n while(performance.now()<until)await raf();\n result.held=draw()===idle;\n button('title','news').click();\n result.open=G.menu==='news'&&!!button('modal','earlier');\n button('modal','close').click();\n result.back=G.titleCam&&!G.menu;\n window.dispatchEvent(new Event('resize'));\n await next(()=>draw()>idle);\n result.resized=draw()>idle;\n button('title','neu').click();\n const now=draw();\n await next(()=>!G.titleCam && !!G.creator && draw()>now+1);\n result.creator=true;\n return result;\n})()\n",
+      "expect": "['held','open','back','resized','creator'].every(k=>window.stillTest[k]) && !(window.wfErrors||[]).length"
+    }
+  ]
+}
