@@ -173,11 +173,11 @@ on('enter', () => { const c = G.cell, p = G.player; if (!c?.dv) return; if (c.ca
 function fitFloorEnemies() {
   const c = G.cell;
   if (!c?.dv) return;
-  for (const e of G.ents) { if (!e.dkey || !e.dkey.startsWith(c.id + '_m')) continue; const i = +e.dkey.slice((c.id + '_m').length), m = c.mobs[i]; if (!m || e.dvDone) continue; e.dvDone = 1; const k = Math.max(1, 1 + ((S.lvl || 1) - (e.lvl || e.def?.lvl || 1)) * .08) * (m.mini ? 2.6 : 1); e.hpMax = Math.round(e.hpMax * k); e.hp = e.hpMax; if (m.mini) { e.name = m.mini; e.mini = 1; } }
+  for (const e of G.ents) { if (!e.dkey || !e.dkey.startsWith(c.id + '_m')) continue; const i = +e.dkey.slice((c.id + '_m').length), m = c.mobs[i]; if (!m || e.dvDone) continue; e.dvDone = 1; const k = Math.max(1, 1 + ((S.lvl || 1) - (e.lvl || e.def?.lvl || 1)) * .08) * (m.mini ? (c.dvOf === 'toll' ? 1.75 : 2.6) : 1); e.hpMax = Math.round(e.hpMax * k); e.hp = e.hpMax; if (m.mini) { e.name = m.mini; e.mini = 1; } }
 }
 on('enter', fitFloorEnemies);
 on('time', fitFloorEnemies);
-{ const d0 = X.doorBlock; X.doorBlock = o => { if (d0?.(o)) return true; if (o.to && /_d\d$/.test(o.to) && o.at?.up) { const t = G.cells[o.to]; if (t) t.cameUp = true; else X._dvUp = o.to; } if (o.delve && o.deep) { const c = G.cell, boss = G.ents.find(e => e.mini && !e.dead); if (boss) { X.toast?.(`${boss.name} stands between you and the stair.`, 'warn'); X.sfx?.('deny'); return true; } if (o.tut) { X.tutDone?.(); return false; } (S.world.delved = S.world.delved || {})[o.delve] = 1; X.toast?.('From now on, the door outside will bring you straight here.', 'quest'); } return false; }; }
+{ const d0 = X.doorBlock; X.doorBlock = o => { if (d0?.(o)) return true; if (o.to && /_d\d$/.test(o.to) && o.at?.up) { const t = G.cells[o.to]; if (t) t.cameUp = true; else X._dvUp = o.to; } if (o.delve && o.deep) { const c = G.cell, boss = G.ents.find(e => e.mini && !e.dead && !e.yielded); if (boss) { X.toast?.(`${boss.name} stands between you and the stair.`, 'warn'); X.sfx?.('deny'); return true; } if (o.tut) { X.tutDone?.(); return false; } (S.world.delved = S.world.delved || {})[o.delve] = 1; X.toast?.('From now on, the door outside will bring you straight here.', 'quest'); } return false; }; }
 on('enter', () => { const c = G.cell; if (c?.dv && X._dvUp === c.id) { X._dvUp = null; const p = G.player; if (c.spots.down) { p.x = c.spots.down.x; p.z = c.spots.down.z; p.yaw = 0; } } });
 // ---------- the moving parts ----------
 function tick(dt) { const c = G.cell, T = c?.dv, p = G.player; if (!T || !p || p.dead) return; const st = dv(c.dvId), t = G.time, lv = S.lvl || 1;

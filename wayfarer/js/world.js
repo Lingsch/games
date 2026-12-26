@@ -298,6 +298,33 @@ export class CGrid {
     return hit;
   }
   // is the straight line between two points blocked by a wall-sized thing (for sight and the camera)
+  // A short sweep can cross a thin wall between the sight test's samples.
+  // Test the segment against each nearby solid in its own coordinate system.
+  blocksBlow(a, b) {
+    const dx = (b.x - a.x) * .5, dz = (b.z - a.z) * .5;
+    const x = a.x + dx, z = a.z + dz, y = Math.min(a.y || 0, b.y || 0) + .8;
+    const x0 = Math.floor(Math.min(a.x, b.x) / this.cs), x1 = Math.floor(Math.max(a.x, b.x) / this.cs);
+    const z0 = Math.floor(Math.min(a.z, b.z) / this.cs), z1 = Math.floor(Math.max(a.z, b.z) / this.cs);
+    for (let i = x0; i <= x1; ++i) for (let j = z0; j <= z1; ++j) {
+      const list = this.m.get((i + 512) * 2048 + j + 512);
+      if (!list) continue;
+      for (const c of list) {
+        if (c.off || c.low || c.top < y) continue;
+        const u = x - c.x, v = z - c.z;
+        if (c.hw === undefined) {
+          if (!(c.r > 1.2)) continue;
+          const t = clamp(-(u * dx + v * dz) / (dx * dx + dz * dz || 1), -1, 1);
+          if ((u + dx * t) ** 2 + (v + dz * t) ** 2 < c.r * c.r) return true;
+        } else {
+          const ax = u * c.c - v * c.s, az = u * c.s + v * c.c;
+          const hx = dx * c.c - dz * c.s, hz = dx * c.s + dz * c.c;
+          if (Math.abs(ax) >= c.hw + Math.abs(hx) || Math.abs(az) >= c.hd + Math.abs(hz)) continue;
+          if (Math.abs(az * hx - ax * hz) <= c.hw * Math.abs(hz) + c.hd * Math.abs(hx)) return true;
+        }
+      }
+    }
+    return false;
+  }
   blocked(x0, z0, x1, z1) { const L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.ceil(L / 1.2)), p = { x: 0, z: 0 };
     for (let i = 1; i < n; i++) { p.x = x0 + (x1 - x0) * i / n; p.z = z0 + (z1 - z0) * i / n; const cs = this.cs, list = this.m.get((Math.floor(p.x / cs) + 512) * 2048 + Math.floor(p.z / cs) + 512); if (!list) continue;
       for (const c of list) { if (c.off || c.low) continue; if (c.hw === undefined) { if (c.r > 1.2 && Math.hypot(p.x - c.x, p.z - c.z) < c.r * .8) return true; } else { const dx = p.x - c.x, dz = p.z - c.z; if (Math.abs(dx * c.c - dz * c.s) < c.hw && Math.abs(dx * c.s + dz * c.c) < c.hd) return true; } } }

@@ -27,14 +27,29 @@ const room = d => Math.min(.40, .70 / Math.max(1, d));
 X.fightSide = t => { const p = G.player; if (S.opts?.fightCam === false || !p || !armed(p) || busy(p) || p.aim > 0) return 0; const b = Math.atan2(t.x - p.x, t.z - p.z) + Math.PI, d = dist(t, p); return d > 9 ? 0 : room(d) * (angDiff(b, G.camYaw) < -.06 ? -1 : 1) * clamp((9 - d) / 3, 0, 1); };
 function drift(t, dt) { const moved = Math.abs((G.lookT || 0) - lookWas) > 1e-4; lookWas = G.lookT || 0; idle = moved ? 0 : idle + dt; if (!t || G.lockOn || k < .15 || idle < .7) return; const p = G.player, cur = angDiff(Math.atan2(t.x - p.x, t.z - p.z) + Math.PI, G.camYaw), want = X.fightSide(t); if (!want || Math.abs(cur) >= Math.abs(want)) return; G.camYaw += (want - cur) * (1 - Math.exp(-dt * 2.4)) * k; }
 X.fightPitch = () => pit;
+// The radius closes on contact. Width changes convey the timing without relying on colour.
+function cue(e) {
+  if (!e || e.dead || e.gone || e.yielded) return 'none';
+  if (e.stun > 0) return 'open';
+  const a = e.act;
+  if (!a || a.tgt !== G.player || a.done || a.shot || !a.dmg) return 'normal';
+  if (a.dur * a.hitU - a.t <= .15) return 'imminent';
+  return a.heavy ? 'heavy' : 'windup';
+}
 function drawRing(p, dt) { const on = who && S.opts?.aimRing !== false && G.cell; show = damp(show, on ? 1 : 0, 12, dt); if (show < .02) { if (ring) ring.visible = false; return; }
   if (!ring) { const g = new THREE.BufferGeometry(), ix = []; g.setAttribute('position', new THREE.BufferAttribute(new Float32Array((N + 1) * 6), 3).setUsage(THREE.DynamicDrawUsage)); for (let i = 0; i < N; i++) { const a = i * 2; ix.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } g.setIndex(ix); ring = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xffe9b0, transparent: true, depthWrite: false, opacity: .5, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); ring.frustumCulled = false; ring.renderOrder = 3; }
-  if (ring.parent !== G.cell.group) G.cell.group.add(ring); if (who) ring.userData.e = who; const e = ring.userData.e; if (!e) return; tick += dt; const r = (e.r || .4) * 1.15 + .22 + (1 - show) * .5, w = .05 + Math.sin(tick * 5) * .006, P = ring.geometry.attributes.position.array, c = G.cell, base = e.y || 0;
+  if (ring.parent !== G.cell.group) G.cell.group.add(ring); if (who) ring.userData.e = who; const e = ring.userData.e; if (!e) return; tick += dt;
+  const state = cue(e), swing = state === 'windup' || state === 'heavy' || state === 'imminent';
+  const closing = swing ? clamp(1 - e.act.t / (e.act.dur * e.act.hitU), 0, 1) : 0;
+  const r = (e.r || .4) * 1.15 + .22 + (1 - show) * .5 + closing * .46;
+  const w = state === 'open' ? .055 + .07 * clamp(e.stun, 0, 1) : swing ? .08 + .075 * (1 - closing) : .05 + Math.sin(tick * 5) * .006;
+  const P = ring.geometry.attributes.position.array, c = G.cell, base = e.y || 0;
   for (let i = 0; i <= N; i++) { const a = i / N * Math.PI * 2, s = Math.sin(a), o = Math.cos(a); for (let j = 0; j < 2; j++) { const q = r + j * w, x = e.x + s * q, z = e.z + o * q, y = c.outdoor ? Math.max(c.hgt(x, z), base - .5) : base, n = (i * 2 + j) * 3; P[n] = x; P[n + 1] = Math.min(y, base + .7) + .045; P[n + 2] = z; } }
-  ring.geometry.attributes.position.needsUpdate = true; ring.visible = true; ring.material.opacity = .62 * show; const L = G.lockOn === e; ring.material.color.setHex(L ? 0xffc04a : 0xfff0c8); }
+  ring.geometry.attributes.position.needsUpdate = true; ring.visible = true; ring.material.opacity = (swing || state === 'open' ? .94 : .62) * show;
+  ring.material.color.setHex(state === 'open' ? 0x64ffce : state === 'imminent' ? 0xffffff : state === 'heavy' ? 0xff4935 : state === 'windup' ? 0xff973a : G.lockOn === e ? 0xffc04a : 0xfff0c8); }
 // while the attack button is being pulled: an arrow on the ground, the way the blow will go
 let arrow = null; const AR = [[-.05, .72], [.05, .72], [-.05, 1.42], [.05, 1.42], [-.19, 1.38], [.19, 1.38], [0, 1.86]];
 function drawArrow(p) { const on = p && G.input.aim != null && !G.lockOn && !X.pullsView() && !busy(p) && S.opts?.aimRing !== false && G.cell; if (!on) { if (arrow) arrow.visible = false; return; }
   if (!arrow) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(AR.length * 3), 3).setUsage(THREE.DynamicDrawUsage)); g.setIndex([0, 2, 1, 1, 2, 3, 4, 6, 5]); arrow = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xfff0c8, transparent: true, depthWrite: false, opacity: .66, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); arrow.frustumCulled = false; arrow.renderOrder = 3; }
   if (arrow.parent !== G.cell.group) G.cell.group.add(arrow); const a = C.aimYaw(p), s = Math.sin(a), o = Math.cos(a), P = arrow.geometry.attributes.position.array, c = G.cell; AR.forEach(([x, z], i) => { const X0 = p.x + s * z + o * x, Z0 = p.z + o * z - s * x; P[i * 3] = X0; P[i * 3 + 1] = (c.outdoor ? Math.min(c.hgt(X0, Z0), p.y + .7) : p.y) + .05; P[i * 3 + 2] = Z0; }); arrow.geometry.attributes.position.needsUpdate = true; arrow.visible = true; }
-X.meleeTest = { state: () => ({ k, fx, fz, pit, who: who?.name || who?.mk || null, ring: !!ring?.visible, arrow: !!arrow?.visible }) };
+X.meleeTest = { state: () => ({ k, fx, fz, pit, cue: cue(who), who: who?.name || who?.mk || null, ring: !!ring?.visible, arrow: !!arrow?.visible }) };

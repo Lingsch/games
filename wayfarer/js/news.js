@@ -2,6 +2,16 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  [
+    "Build 18.4",
+    "A moment to strike",
+    [
+      "Watch the ring at your opponent’s feet. It narrows as a blow comes in. Red warns of a heavy attack. When the ring turns white, raise your guard or dodge. Green means you have an opening.",
+      "A parry keeps poison off you. Rolling clear of a charging boar no longer leaves you stunned. A heavy blow costs less stamina if you started it by holding down an ordinary swing.",
+      "Archers back away at a walk. Enemies have to commit to a heavy swing, and you can step aside and catch them recovering. Solid walls stop melee attacks from either side.",
+      "The Gaoler takes fewer hits to beat. If he gives himself up, you can walk past him and take the stairs."
+    ]
+  ],
   ['Build 18.3', 'From the toll-house to the last evening', [
     'If you wake up in the temple after a bad fight under the toll-house, the journal sends you to Warden Ilse. She knows how you got there.',
     'You can wait among the graves and catch Ansel digging. On the Salt Coast, the orders tell you where to report and how long you have to wait.',
