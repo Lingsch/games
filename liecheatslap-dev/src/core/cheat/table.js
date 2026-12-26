@@ -1,3 +1,4 @@
+import { moveValue, practiceXP } from '../scoring.js';
 // Crooked 21. All actions resolve synchronously. No cards leave the shared shoe
 // until drawn; a swap moves the outgoing card to the sleeve for the next deal.
 import { Rng } from '../rng.js';
@@ -241,10 +242,10 @@ export class Table {
     for(const id of ids){
       const move=combos[id], c=s.combos[id]||={level:1,uses:0,xp:0};
       x.combos.push({id,name:move.name,level:c.level});
-      x.step({by:'combo',id,chips:move.chips+move.up[0]*(c.level-1),mult:move.mult+move.up[1]*(c.level-1)});
+      x.step({by:'combo',id,...moveValue(s,move,c.level)});
       s.stats.combos[id]=(s.stats.combos[id]||0)+1;
       c.uses++;
-      c.xp+=chalk?2:1;
+      c.xp+=practiceXP(s,id)+(chalk?1:0);
       if(c.xp>=6){c.level++;c.xp-=6;}
     }
     for(const c of cards) {

@@ -308,8 +308,14 @@ test('Cheat ACE104 tutorial seed saves 24 by swapping the eight',()=>{
   assert.equal(t.view().total,21);
   assert.equal(t.view().sleeve.rank,8);
   t.stand();
-  assert.equal(t.s.won,true);
-  assert.equal(t.s.last.points,637);
+  assert.equal(t.s.last.outcome,'win');
+  assert.equal(t.s.last.points,174);
+  assert.equal(t.s.won,false);
+  assert.equal(t.s.phase,'result');
+  const prior=start('ACE104',{curve:340}).sit();
+  prior.hit(); prior.swap(2); prior.stand();
+  assert.equal(prior.s.won,true);
+  assert.equal(prior.s.last.points,637);
 });
 
 test('Cheat all 16 frontier marks pay on a winning player card, never on a hidden dealer card',async()=>{

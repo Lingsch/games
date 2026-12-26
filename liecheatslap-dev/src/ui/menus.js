@@ -1,3 +1,5 @@
+import { earned, moveValue, practiceLimit } from '../core/scoring.js';
+import { practiceNeeded } from '../core/table.js';
 import { credits } from './presentation.js';
 import { controlHelp } from './access.js';
 import { openJournal, crewNote } from './runbook.js';
@@ -217,7 +219,7 @@ export class Gate extends Screen {
     const coming = i => run.targetAt(o.gate, i);
     for (let i = 0; i < 3; i++) { const cur = i === o.round, done = i < o.round, bossId = i === 2 ? (cur ? o.gatekeeper : run.keeperAt(o.gate)) : null, keeper = bossId && G.gatekeepers[bossId]; const bet = cur ? o.bet : done ? 0 : coming(i), pay = cur ? o.pay : 3 + i;
       const tall = cur && this.big > 0; let faces = h('div.faces'); const ids = cur ? o.rivals.map(r => r.id) : keeper ? [bossId] : []; if (tall) { faces = this.lineup(o, G); if (keeper && o.rivals.length===1) faces.querySelector('.fc b')?.remove(); } else if (ids.length) { const n = ids.length, w = n > 2 ? pw * .8 : pw, step = n > 1 ? Math.max(20, Math.min(w * (n > 2 ? .72 : .88), (vw() * .4 - w) / (n - 1))) : 0; ids.forEach((id, k) => { const f = face(set.cast === 'none' && !G.gatekeepers[id] ? 'shades' : id, w, G.id); f.style.marginLeft = k ? step - w + 'px' : 0; faces.append(f); }); } else faces.append(h('div.noface', { style: { width: pw + 'px', height: pw * 1.16 + 'px' } }, done ? icon('check') : h('b', i === 2 ? '?' : String(i + 1))));
-      rows.push(h('section.seatrow' + (tall ? '.tall' : '') + (cur ? '.cur' : done ? '.done' : '.next') + (i === 2 ? '.boss' : ''), faces, h('div.about', h('h2', keeper ? keeper.name : ['First table', 'Second table', 'Gatekeeper'][i]), keeper ? h('small.ttl', keeper.title) : cur && !tall ? h('small.ttl', o.rivals.map(r => set.cast === 'none' ? 'A stranger' : r.name).join(', ')) : null, keeper ? h('button.power.bosshelp', { tap: () => openGuide(s.game, 'boss-' + bossId) }, rich(run.text('gatekeeper', bossId)), icon('help')) : null, bet && !done ? h('div.betline', h('span', 'Bet ', h('b', num(bet))), cur && s.mode==='run' && s.game!=='cheat' ? h('span',s.game==='slap'?'Sweep ×3 ':'Out ×2 ',h('b',num(Math.ceil(bet/(s.game==='slap'?3:2))))) : null, h('span', 'Pays ', h('b.g', icon('ring'), String(pay)))) : null, cur && forecast ? h('div.table-limit', icon('cards'), forecast.limit + ' ' + forecast.unit + 's' + (s.game==='cheat'?'':' till dawn')) : null, cur && ruleLine(o.rule, true) ? h('p.rl', ruleLine(o.rule, true)) : null)));
+      rows.push(h('section.seatrow' + (tall ? '.tall' : '') + (cur ? '.cur' : done ? '.done' : '.next') + (i === 2 ? '.boss' : ''), faces, h('div.about', h('h2', keeper ? keeper.name : ['First table', 'Second table', 'Gatekeeper'][i]), keeper ? h('small.ttl', keeper.title) : cur && !tall ? h('small.ttl', o.rivals.map(r => set.cast === 'none' ? 'A stranger' : r.name).join(', ')) : null, keeper ? h('button.power.bosshelp', { tap: () => openGuide(s.game, 'boss-' + bossId, s) }, rich(run.text('gatekeeper', bossId)), icon('help')) : null, bet && !done ? h('div.betline', h('span', 'Bet ', h('b', num(bet))), cur && s.mode==='run' && s.game!=='cheat' ? h('span',s.game==='slap'?'Sweep ×3 ':'Out ×2 ',h('b',num(Math.ceil(bet/(s.game==='slap'?3:2))))) : null, h('span', 'Pays ', h('b.g', icon('ring'), String(pay)))) : null, cur && forecast ? h('div.table-limit', icon('cards'), forecast.limit + ' ' + forecast.unit + 's' + (s.game==='cheat'?'':' till dawn')) : null, cur && ruleLine(o.rule, true) ? h('p.rl', ruleLine(o.rule, true)) : null)));
     }
     const flat = vw() > vh() * 1.3 && vh() < 460; this.el.classList.toggle('flat', flat); /* a phone held sideways: tables on the left, the omen and your jokers on the right */ const om = o.omen && G.omens[o.omen]; const skip = o.kind !== 'gatekeeper' && om ? h('div.omen', h('div', h('b', om.name), h('p', rich(run.text('omen', o.omen)))), btn('Skip this table', () => this.skip(), 'quiet small')) : null;
     this.el.replaceChildren(hallCanvas(s.game, true), h('div.veil'), head(o.gate > 8 ? `Gate ${o.gate}, past the end` : `Gate ${o.gate} of ${s.gates || 8}`, () => app.pauseMenu(null), h('div.purse', icon('ring'), h('b', num(s.gold))), () => app.title()), flat ? h('div.body', h('div.rows', ...rows), h('div.side', skip, new Shelf(app, run, { w: (vw() - 38) / 2.25 + 26 }).el)) : h('div.body', h('div.rows', ...rows), skip, new Shelf(app, run).el), h('footer.duo', btn('Deck', () => showDeck(run), 'quiet'), btn(s.game !== 'slap' ? 'Moves' : 'Combos', () => showCombos(run), 'quiet'), btn('Sit down', () => app.sit(), 'gold')));
@@ -383,7 +385,7 @@ export function markGuide(game) {
 
 export function showDeck(run) {
   const s = run.s, marked = s.cards.filter(c => c.mark), canMark = run.ownDeck() && s.mode !== 'classic';
-  const inspect = c => detail({ game: run.game, run, kind: 'card', card: c, guide: c.up ? () => openGuide(s.game, 'material-' + c.up) : null });
+  const inspect = c => detail({ game: run.game, run, kind: 'card', card: c, guide: c.up ? () => openGuide(s.game, 'material-' + c.up, s) : null });
   return overlay('deckview', close => {
     const shared = s.game !== 'slap' || s.rules.shared;
     const note = shared ? 'Everyone draws from this deck.' : 'Only you draw from this deck.';
@@ -401,7 +403,7 @@ export function showDeck(run) {
     }, 'small markedonly') : h('b', '0 marked');
     return h('div.sheet.big', h('h2', `Your deck, ${s.cards.length} cards`),
       h('p.sub', note + (canMark && !marked.length ? ' Look for Add a card or Mark a card under Services at the market.' : '')),
-      canMark ? h('div.markhead', toggle, btn('All 16 marks', () => markGuide(s.game), 'small quiet'), btn('Materials', () => openGuide(s.game, 'materials'), 'small quiet')) : null,
+      canMark ? h('div.markhead', toggle, btn('All 16 marks', () => markGuide(s.game), 'small quiet'), btn('Materials', () => openGuide(s.game, 'materials', s), 'small quiet')) : null,
       body, h('div.acts', btn('Close', () => close(), 'quiet')));
   });
 }
@@ -409,8 +411,33 @@ export function pickCards(run, def, ok) { const max = Math.min(def.targets.max, 
 
 const EX = { pyramid: '2S 7H 5D', double: '7S 7H', ten: '6D 4C', sandwich: '7S 2H 7D', topbottom: '9C … 9H', marriage: 'KH QS', sixnine: '6S 9D', run: '4S 5H 6D 7C', triple: '8S 8H 8D', four: '5S 5H 5D 5C', flush: '3H 9H KH', mirror: '4S 7H 7C 4D', fifteen: '8S 7H', twentyone: '9S 7H 5D', joker: '*', climb: '5S 6H', fall: '9C 8H', magic: '9S 4H', challenge: 'KS' };
 export function exampleCards(str, w = 34, game = 'slap') { return h('span.exs', str.split(' ').map(t => t === '…' ? h('i', '…') : h('span', { style: { width: w + 'px' } }, t === '*' ? picture('face', { game, rank: 0 }, w) : t.endsWith('b') && t[0] === '*' ? picture('back', { id: 'lotus' }, w) : picture('face', { rank: { A: 1, J: 11, Q: 12, K: 13 }[t.slice(0, -1)] || +t.slice(0, -1), suit: t.slice(-1) }, w)))); }
-export function comboRow(G, id, st, known) { const c = G.combos[id], lv = st?.level || 1, up = c.up || [10, 1], ch = c.chips + up[0] * (lv - 1), mu = c.mult + up[1] * (lv - 1); return h('button.combo' + (known ? '' : '.unk'), { tap: () => openGuide(G.id, id) }, h('div.cname', h('b', c.name, icon('help')), h('p', c.text)), EX[id] && G.id === 'slap' ? exampleCards(EX[id], 30, G.id) : null, h('div.cval', h('small', `Level ${lv}`), h('span.vc', num(ch)), h('i', '×'), h('span.vm', mul(mu)))); }
-export function showCombos(run) { const G = run.game, s = run.s, known = new Set(G.id === 'lie' ? Object.keys(G.combos) : s.known || G.startCombos || Object.keys(G.combos)); const ids = Object.keys(G.combos).filter(i => known.has(i) || i === 'challenge' || !G.combos[i].hidden); const K = ids.filter(i => known.has(i) || i === 'challenge'), U = ids.filter(i => !K.includes(i) && !['climb', 'fall', 'magic', 'joker'].includes(i)); return overlay('combos', close => h('div.sheet.big', h('h2', G.id !== 'slap' ? 'Moves' : 'Combos'), h('p.sub', 'Tap a name for the rule and an example. These are your current chips and mult. Use ' + (G.id==='cheat' ? 'Wanted Posters' : G.id === 'lie' ? 'Tractor Cards' : 'god cards') + ' to level up faster.'), ...K.map(i => comboRow(G, i, s.combos[i], true)), U.length ? h('h3', 'Not learned yet. The market sells them') : null, ...U.map(i => comboRow(G, i, null, false)), h('div.acts', btn('Close', () => close(), 'quiet')))); }
+export function comboRow(G, id, st, known, state) {
+  const c = G.combos[id], level=st?.level || 1;
+  const {chips,mult}=moveValue(state,c,level);
+  const xp=G.id==='cheat' ? 6 : practiceNeeded(level);
+  return h('button.combo' + (known ? '' : '.unk'), {tap:()=>openGuide(G.id,id,state)},
+    h('div.cname',h('b',c.name,icon('help')),h('p',c.text)),
+    EX[id] && G.id==='slap' ? exampleCards(EX[id],30,G.id) : null,
+    h('div.cval',h('small','Level '+level),
+      mult ? [h('span.vc',num(chips)),h('i','×'),h('span.vm',mul(mult))] :
+        h('span.vc',{style:{gridColumn:'1/4'}},'+'+num(chips)+' chips'),
+      known && earned(state) ? h('small',(st?.xp || 0)+' / '+xp+' XP') : null));
+}
+export function showCombos(run) {
+  const G=run.game, s=run.s, known=new Set(G.id==='lie'?Object.keys(G.combos):s.known || G.startCombos || Object.keys(G.combos));
+  const ids=Object.keys(G.combos).filter(i=>known.has(i)||i==='challenge'||!G.combos[i].hidden);
+  const K=ids.filter(i=>known.has(i)||i==='challenge');
+  const U=ids.filter(i=>!K.includes(i)&&!['climb','fall','magic','joker'].includes(i));
+  const card=G.id==='cheat'?'Wanted Posters':G.id==='lie'?'Tractor Cards':'God cards';
+  const what=G.id==='slap'?'combo':'move';
+  const limit=practiceLimit(s);
+  const hint=earned(s) ? 'At Gate '+s.gate+', each '+what+' can earn '+limit+' practice XP per table. '+card+' raise levels immediately.' :
+    'Tap a name for the rule and an example. Use '+card+' to level up faster.';
+  return overlay('combos',close=>h('div.sheet.big',h('h2',G.id!=='slap'?'Moves':'Combos'),h('p.sub',hint),
+    ...K.map(i=>comboRow(G,i,s.combos[G.combos[i].level || i],true,s)),
+    U.length?h('h3','Not learned yet. The market sells them'):null,
+    ...U.map(i=>comboRow(G,i,null,false,s)),h('div.acts',btn('Close',()=>close(),'quiet'))));
+}
 
 // --- collection ---------------------------------------------------------------------------------
 export class Collection extends Screen {

@@ -305,7 +305,7 @@ export class App {
           classic ? null : btn(s.game !== 'slap' ? 'Moves' : 'Combos', () => showCombos(run), 'a'),
           classic ? null : btn('Your deck', () => showDeck(run), 'a'),
           btn('Practice', () => practice(s.game), 'quiet'),
-          btn('Game guide', () => openGuide(s.game), 'quiet'),
+          btn('Game guide', () => openGuide(s.game, '', s), 'quiet'),
           btn('Settings', () => settings(this, { inRun: 1 }), 'quiet'),
           __DEV__ ? btn('Test panel', () => { this.panel = true; close('t'); }, 'quiet') : null,
           this.saveWarning && !classic && !this.isTest ? btn('Retry save', () => {

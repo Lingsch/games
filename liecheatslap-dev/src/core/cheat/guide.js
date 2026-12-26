@@ -31,7 +31,7 @@ export const CHEAT_BASICS=[
   topic('cheat-score','Scoring and Wanted Posters','pot chips mult scoring moves levels poster service broker',[
     'A win always scores Payday with either Straight Arrow or Crooked Hand. Add the chips and mult of each matching move, then count the cards in your hand. Aces give 11 chips even when they count as 1 toward 21.',
     'Apply card bonuses and Cowboys, then multiply total chips by total mult. A loss or tie pays zero points.',
-    'Each move earns 1 XP when it scores. Every 6 XP raises it one level. A {Wanted Poster} raises its matching move immediately. At The Brass Spur, buy a poster from {Today’s stock} or order {Raise a move} from the Broker.',
+    'A move gains one level for every 6 XP. A {Wanted Poster} raises its matching move immediately. At The Brass Spur, buy a poster from {Today’s stock} or order {Raise a move} from the Broker.',
   ]),
 ];
 const samples={

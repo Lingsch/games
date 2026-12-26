@@ -1,5 +1,6 @@
+import { earned, moveValue } from '../scoring.js';
 // Everything that scores in Lie. chips x mult at level 1, up: what a level adds, more: what each card past `size` adds.
-// An extra lands on top of another read: chips add, mults multiply.
+// In new runs, extra reads add both values. Older scores use the original base values below.
 import { rankOf } from '../cards.js';
 
 export const rankPair = cards => cards.length === 2 && rankOf(cards[0]) > 0 && rankOf(cards[0]) === rankOf(cards[1]);
@@ -23,8 +24,9 @@ export const READS = {
 };
 for (const id in READS) READS[id].id = id;
 
-export function valueOf(read, level = 1) {
+export function valueOf(read, level = 1, s = null) {
   const d = READS[read.id], extra = d.more ? Math.max(0, (read.n || d.size) - d.size) : 0;
+  if (earned(s)) return moveValue(s,d,level,d,read.n);
   return {
     chips: d.chips + (d.more ? d.more[0] * extra : 0) + d.up[0] * (level - 1),
     mult: d.mult + (d.more ? d.more[1] * extra : 0) + d.up[1] * (level - 1),

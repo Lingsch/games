@@ -1,3 +1,4 @@
+import { earned } from '../scoring.js';
 // One round of Slap: a time-driven table. Nothing in here knows about screens or clocks; the caller moves time on.
 import { Rng } from '../rng.js';
 import { jokerSources } from '../effects.js';
@@ -674,8 +675,8 @@ export class Table extends BaseTable {
 
     const base = how === 'slap' ? x.combos : [{ id: 'challenge', rank: info.rank || null, n: 1 }];
     base.forEach((c, i) => {
-      const level = this.levelOf(c.id), v = this.fx.val('value', valueOf(c, level), { t: this, s: x, combo: c });
-      x.step({ by: 'combo', id: c.id, name: comboName(c), ...(c.rank ? { rank: c.rank } : null), n: c.n, level, chips: v.chips, [i ? 'xmult' : 'mult']: v.mult });
+      const level = this.levelOf(c.id), v = this.fx.val('value', valueOf(c, level, s), { t: this, s: x, combo: c });
+      x.step({ by: 'combo', id: c.id, name: comboName(c), ...(c.rank ? { rank: c.rank } : null), n: c.n, level, chips: v.chips, [i && !earned(s) ? 'xmult' : 'mult']: v.mult });
     });
 
     for (let i = 0; i < live.length; i++) {

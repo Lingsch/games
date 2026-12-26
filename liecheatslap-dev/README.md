@@ -1,6 +1,39 @@
 # Lie, Cheat and Slap handoff
 
-26 December 2026, version 3.5.1.
+26 December 2026, version 3.6.0.
+
+## 3.6.0 Opening scores and practice
+
+Fresh regular runs use scoring curve 360. A continued or restarted run uses the rules it began with. Classic, trial and custom rules are unchanged.
+
+- Slap halves the starting multiplier of each combo, rounded up. Simultaneous combos add both chips and mult. Two fives score 70 before timing or upgrades. Timing windows and grade rewards are unchanged.
+- Lie starts with smaller move values. Extra reads add their values to the main play. The preview, score receipt and practice example use the same math. Heat, nerve, quick calls and the reward for going out are unchanged.
+- In Crooked 21 a win with an unsuited ten and queen against 17 can be worth just 35. Straight Arrow and Crooked Hand start as chip bonuses. A level adds mult. Naturals, rescues and special wins still pay more.
+- At Gate 1 each move or combo earns up to 1 practice XP per table. The limit rises by one each gate. Repeated uses still pay in full and count toward stats. Purchased levels and bonus XP bypass this limit. Open Moves or Combos to see progress.
+- Card ranks, materials, character effects, purchased level increments and finishing bonuses keep their values. Targets are set by the mode, gate, deck, difficulty and encounter. They do not respond to the player's purchases or performance.
+
+### Checks for 3.6
+
+With 40 matched seeds per deck, the average points per scoring play on table one went from 239 to 108 for Slap, 258.4 to 115.5 for Lie and 444.7 to 139.4 for Cheat. In Cheat the share of opening tables cleared by a single scoring win fell from 68.6% to 10.1%. There may have been ties or losses before that win.
+
+In the separate matched full-run sample, regular bots won 739 of 1,440 on 3.5.1 and 595 of 1,440 on 3.6. Expert bots won 903 and 799 respectively. All use the full unlocked recruit pool. The independent 19,200-run check gives the following regular bot win percentages, with 20 seeds per deck per difficulty. Treat them as comparisons, not player predictions or proof that any specific deck is unwinnable.
+
+| Mode | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Lie | 41.9 | 30.2 | 22.2 | 19.0 | 14.0 | 10.1 | 7.1 | 3.5 |
+| Cheat | 43.4 | 34.5 | 27.0 | 25.8 | 19.4 | 13.1 | 10.2 | 5.5 |
+| Slap | 43.8 | 40.9 | 27.4 | 22.5 | 14.8 | 11.8 | 6.2 | 4.0 |
+| All | 43.0 | 35.2 | 25.5 | 22.4 | 16.0 | 11.7 | 7.9 | 4.3 |
+
+Run the candidate checks below and the scoring checks here. Compare against 3.5.1 with the same seeds. To reproduce the opening check on 3.5.1, use this version's diagnostic and export regularDeal in tools/advanced.mjs.
+
+```sh
+node tools/check-opening.mjs 40 --json
+PER_DECK=1 node tools/deck-scan.mjs matched.jsonl 12 6 1 regular,expert all CLEAN36/
+PER_DECK=1 node tools/deck-scan.mjs matrix.jsonl 20 6 1,2,3,4,5,6,7,8 regular all MATRIX36/
+node tools/build.mjs --qa
+node tools/check-score.mjs
+```
 
 ## 3.5.1 Market and card upgrades
 

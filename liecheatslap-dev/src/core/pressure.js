@@ -1,8 +1,9 @@
 // Regular runs keep the curve they were dealt. A missing version means that
 // the run predates 2.6, so resuming it must not change a later gate.
 import {levelRules as lieRules} from './lie/levels.js';
-export const currentCurve = 340;
-export const modern = s => s.curve === 280 || s.curve === currentCurve;
+export const currentCurve = 360;
+export const from340 = s => s.curve === 340 || s.curve === currentCurve;
+export const modern = s => s.curve === 280 || from340(s);
 export const revised = s => s.mode === 'run' && (s.curve === 26 || s.curve === 261 || modern(s));
 const at = (a, gate) => a[Math.min(8, gate) - 1];
 const shortShoe = s => s.deck === 'colt' || s.deck === 'hardscrabble';
@@ -49,7 +50,7 @@ function priorFactor(s, gate) {
 // the rate stops accelerating. Bound only the far end to keep bets finite
 // and JSON-safe, including after boss and deck multipliers.
 export function endlessFactor(s, over) {
-  if (s.mode !== 'run' || s.curve !== currentCurve)
+  if (s.mode !== 'run' || !from340(s))
     return Math.pow(2.4, over) * Math.pow(1.12, over * over);
   const steps = [1,2.28,2.28*2.4,2.28*2.4*2.55];
   return steps[over] ?? Math.min(1e280, steps[3] * Math.pow(2.7, over-3));
@@ -60,8 +61,8 @@ export function endlessFactor(s, over) {
 // risk of an early exit. Do not scale a target with what the player owns.
 // Keep completed gates, forecast prices and retries on the same curve.
 export function targetFactor(s, gate) {
-  const base = factor280(s, gate);
-  if (s.mode !== 'run' || s.curve !== currentCurve) return base;
+  const base = factor280(s, gate) * growth(s,gate);
+  if (s.mode !== 'run' || !from340(s)) return base;
   const h = s.heart, d = s.deck;
   const ramp = Math.min(1, (gate-1)/3);
   if (s.game === 'slap') {
@@ -122,7 +123,7 @@ export function flipLimit(s, gate, base) {
     const limited = ['queens','kings','aces','low','high','red','black','nofaces','faces','magic','wild','twincrowns','floodplain'].includes(s.deck);
     const more = at(limited ? [0,0,0,0,1,2,3,4] : [0,5,12,20,24,26,28,28],gate);
     const extra = s.deck === 'jacks' ? at([0,0,0,4,8,11,14,15],gate) : more;
-    const room = s.curve===currentCurve ? [0,10,15,19,23,27,30,34][s.heart-1] : 0;
+    const room = from340(s) ? [0,10,15,19,23,27,30,34][s.heart-1] : 0;
     const replies = room && s.deck==='jacks' ? (s.heart===2 ? 4 : 9) : 0;
     return allowance + extra + Math.round((room+replies) * Math.min(1,(gate-1)/5));
   }
@@ -150,4 +151,27 @@ export function lapRules(s, gate) {
 export function dealRules(s, rules) {
   if (!revised(s) || !shortShoe(s) || s.rules.deals != null) return s.rules;
   return {...s.rules, deals:rules.deals - 3};
+}
+
+// Level one pays less. Keep the first table a test of the cards dealt,
+// then calibrate the later gates against a developed roster. These prices
+// are fixed by the run, never by its score, level or purchases.
+function growth(s, gate) {
+  if (s.mode!=='run' || s.curve!==currentCurve) return 1;
+  const d=s.deck, h=s.heart;
+  if (s.game==='slap') {
+    const early = {faces:.78,high:.9,nofaces:.9,solitaire:.75,cursedsuits:.75,longclimb:.85}[d] || 1;
+    const scale = at([early,(1+early)/2,1,.98,.96,.93,.90,.89],gate);
+    const adjust = {patience:.91,high:.94,solitaire:.87,longclimb:.86,blindfaith:.95,jacks:.94,cursed:1.06}[d] || 1;
+    return scale * adjust;
+  }
+  if (s.game==='lie') {
+    const early = {pairs:.63,blindfold:.56,blind_stuck:.54,stuck:.85,orchard:.85,lantern_walk:.84,double:1.16}[d] || .96;
+    const pace = [1,.96,.87,.87,.86,.83,.81,.78][h-1];
+    const adjust = gate===1 ? 1 : ({blind_stuck:.66,blindfold:.68,low:.94,cursed:.94,loud_colors:1.09,oddeven:1.14,faces:1.08}[d] || 1);
+    return at([early,.77,.73,.72,.72,.72,.72,.72],gate)*pace*adjust;
+  }
+  const pace = [1,1,1,.94,.94,.94,.92,.9][h-1];
+  const adjust = {lastcall:.91,royals:.97}[d] || 1;
+  return at([1,.8,.79,.78,.78,.78,.78,.78],gate)*pace*adjust;
 }

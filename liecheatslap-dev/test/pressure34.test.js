@@ -29,8 +29,8 @@ for (const game of Object.keys(GAMES)) {
     assert.equal(b.rerollPrice(),6);
     assert.equal(Run.load(b.save()).rerollPrice(),6);
   });
-  test(game+' keeps 3.3 table prices on resume and restart and applies 3.4 only to new regular runs',()=>{
-    const a=start({curve:280,heart:6}), b=start({heart:6});
+  test(game+' keeps 3.3 table prices on resume and restart and preserves 3.4 on its original runs',()=>{
+    const a=start({curve:280,heart:6}), b=start({heart:6,curve:340});
     assert.equal(b.s.curve,340);
     assert.equal(a.offer().bet,b.offer().bet);
     for (const r of [a,Run.load(a.save()),restartRun(a)]) {

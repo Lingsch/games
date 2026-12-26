@@ -20,7 +20,7 @@ test('Pyramid can be learned and upgraded. Gaps, wildcards and Basalt do not fil
   }
   const s = score({ t:lay(t,'2S 7H 5D') });
   const step = s.e.steps.find(x=>x.id==='pyramid');
-  assert.deepEqual([step.level,step.chips,step.mult], [2,50,7]);
+  assert.deepEqual([step.level,step.chips,step.mult], [2,50,5]);
   assert.equal(r.s.combos.pyramid.uses, 1);
 });
 test('Floodplain starts with Pyramid and Twin Crowns doubles each royal pair', () => {

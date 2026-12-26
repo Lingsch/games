@@ -281,7 +281,7 @@ export class TableScreen {
     }
     this.hold(detail({ game: this.game, run: this.run, kind: v.kind, item: i, id: v.id, table: this, use: v.ready || v.kind === 'god' ? () => { const god = v.kind === 'god'; const r = god ? this.run.useItem(i, []) : { ok: this.t.useItem(i) }; if (r.ok) { sfx('power'); if (god) for (const d of r.did || []) if (d.type === 'combo') this.shout(this.game.combos[d.id].name, 'gold', 1100, 'now level ' + d.level); } else sfx('no'); this.buildItems(this.t.view()); this.resume(); this.pump(); } : null })); }
   showRival(r) {
-    const guide = this.game.gatekeepers[r.id] ? () => openGuide(this.game.id, 'boss-' + r.id) : null;
+    const guide = this.game.gatekeepers[r.id] ? () => openGuide(this.game.id, 'boss-' + r.id, this.run.s) : null;
     this.hold(detail({ game: this.game, run: this.run, kind: 'rival', id: r.id, plain: r.plain, table: this, guide }));
   }
   on_tell(e) { const r = this.rivals[e.seat]; if (r) this.act(r, e.tell, e.ms); }

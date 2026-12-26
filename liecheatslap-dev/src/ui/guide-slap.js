@@ -64,10 +64,10 @@ export const slapTopics = [
     paragraphs: [
       'Add the combo’s chips to the chips from every live card in the pile. Multiply by {mult} for your score. Number cards give their number in chips, face cards give 10 and aces give 11.',
       'A slap within 0.42 seconds normally earns {Perfect} for ×1.25. Within 0.70 seconds earns {Great} for ×1.1. A slower winning slap still scores.',
-      'If you hit two combos at once, their multipliers multiply. Repeating a combo levels it up. You can also use a god card to raise its level.',
+      'When two combos land together, add their chips and add their mult. A {× mult} bonus can then multiply the result. Use a god card to raise a combo immediately.',
     ],
     examples: [
-      { cards: ['5♣', '5♦'], text: 'Double and Ten both count. At level 1, the combos give 10 and 15 chips, plus 5 from each card. That’s 35 × 2 × 2 = 140 points before bonuses.' },
+      { cards: ['5♣', '5♦'], text: 'Double and Ten both count. At level 1, the combos give 10 and 15 chips, plus 5 from each card. Each combo adds 1 mult. That’s 35 × 2 = 70 points before bonuses.' },
     ],
   },
   {

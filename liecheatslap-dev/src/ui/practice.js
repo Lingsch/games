@@ -41,10 +41,10 @@ const extra = {
     ['Double sevens!', 'You caught the double. The burned card stayed underneath. Only face-up cards count.']
   ],
   lie: [
-    ['Your last card', 'You have 20 points. The bet is 810. Play your seven and see if going out wins the table.'],
-    ['Enough to win?', 'Nobody called. Your seven earned 383. Double your new total. Did you meet the bet?'],
+    ['Your last card', 'You have 188 points. The bet is 810. Play your seven and see if going out wins the table.'],
+    ['Enough to win?', 'Nobody called. Your seven earned 215. Double your new total. Did you meet the bet?'],
     ['Four points short', '403 × 2 gives 806. That ends the run. Try the same play with two more points earned earlier.'],
-    ['Right on the bet!', 'This time, 22 + 383 gives 405. Going out doubles it to 810. You win the table.']
+    ['Right on the bet!', 'This time, 190 + 215 gives 405. Going out doubles it to 810. You win the table.']
   ],
   cheat: [
     ['Read the shoe', 'Start at zero. Count every visible card once, including your sleeve. What’s the running count?'],
@@ -171,18 +171,18 @@ export function practice(game) {
         choose('Slap',action));
     }
     // Example from Farmstead. The unchallenged seven earns Plain Truth,
-    // Last Word, crowd and hand bonuses. Floor(57 × 3 × 1.4 × 1.6) = 383.
+    // Last Word, crowd and hand bonuses. Floor(32 × 3 × 1.4 × 1.6) = 215.
     function finish(){
       const scored=index%2, second=index>=2, done=index===last;
-      const score=20+(second?2:0)+(scored?383:0);
+      const score=188+(second?2:0)+(scored?215:0);
       const play=next('claim');
       stage.append(h('div.lesson-numbers',
         h('span','Score', h('b',score)),h('span','Go out ×2', h('b',405)),h('span','Bet',h('b',810))),
         h('div.lesson-barn',
           cards(['7H'],{action:scored?null:play,label:'Play the seven'}),
           h('div',h('span',scored?'Plain Truth + Last Word':'Your last card'),
-            h('strong',scored?'+383':'One seven'))),
-        h('div.lesson-legend',done?'405 × 2 = 810':scored?'403 × 2 = ?':second?'Try again · 22 points':'Claim · Sevens'));
+            h('strong',scored?'+215':'One seven'))),
+        h('div.lesson-legend',done?'405 × 2 = 810':scored?'403 × 2 = ?':second?'Try again · 190 points':'Claim · Sevens'));
       if(!scored) controls.append(choose('Say “one seven”',play));
       else if(!done) controls.append(
         choose('Yes',retry('You need 405 before doubling. You have 403.'),'quiet'),

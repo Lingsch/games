@@ -28,7 +28,7 @@ const slapShopper = {
 
 // Never stand on 12 against a low dealer in a shoe with no high cards.
 // Use the same public swap rule as the regular bot for the other decisions.
-function regularDeal(t,deck) {
+export function regularDeal(t,deck) {
   if (t.s.phase === 'play' && ['colt','penny','hardscrabble'].includes(deck)) {
     const v=t.view();
     if (v.canHit && v.total < 18 && !(v.canSwap && v.heat + v.cost < v.maxHeat && v.preview.some(n=>n>=19&&n<=21))) return t.hit();

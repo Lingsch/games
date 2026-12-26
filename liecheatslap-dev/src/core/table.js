@@ -1,3 +1,4 @@
+import { practiceXP } from './scoring.js';
 // What the tables of both games have in common: time, events, effects, gold, tap-to-use jokers and table spells.
 // A game's table extends this and supplies sources(), soonest(), happen(event) and logic = { spells }.
 import { creditGold } from './journal.js';
@@ -135,7 +136,7 @@ export class BaseTable {
   // Combos (or reads) also get better by being used
   practice(key, name = key) {
     const s = this.s, c = s.combos[key] || (s.combos[key] = { level: 1, uses: 0, xp: 0 });
-    c.uses = (c.uses || 0) + 1; c.xp = (c.xp || 0) + 1;
+    c.uses = (c.uses || 0) + 1; c.xp = (c.xp || 0) + practiceXP(s,key);
     s.stats.combos[name] = (s.stats.combos[name] || 0) + 1;
     if (c.xp >= practiceNeeded(c.level)) { c.xp = 0; c.level++; this.emit('level', { id: key, level: c.level, why: 'use' }); }
   }

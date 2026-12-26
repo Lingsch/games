@@ -1,3 +1,5 @@
+import { currentCurve } from '../core/pressure.js';
+import { earned, moveValue } from '../core/scoring.js';
 import { materialTopics, materialPreview, materialDetail } from './materials.js';
 // One searchable reference for the title, pause menu, gatekeepers and in-run combo lists.
 import { h, rich, sfx } from './core.js';
@@ -178,7 +180,19 @@ const tips = {
   fortytwo: 'All six hens grow wary together. On Chick, play continues when one leaves. Watch the smallest remaining hand.',
 };
 
-function topicsFor(g) {
+function topicsFor(g, state) {
+  const practice = 'Each '+(g==='slap'?'combo':'move')+' earns 1 practice XP each time it scores, up to the gate number per table. At Gate 1, only the first use counts toward a level. At Gate 2, the first two count. Later uses still score in full.';
+  function scoringRules(t) {
+    if (earned(state)) {
+      if (t.id==='points' || t.id==='cheat-score' || t.id==='score') return {...t, paragraphs:[...t.paragraphs,practice]};
+      return t;
+    }
+    if (g==='slap' && t.id==='score') return {...t,
+      paragraphs:[...t.paragraphs.slice(0,2),'In this game, overlapping combos multiply their mult. Each use earns practice XP.'],
+      examples:[{cards:['5♣','5♦'],text:'Double and Ten give 25 chips together. Add 10 for the cards. At level 1, that’s 35 × 2 × 2 = 140 points before bonuses.'}]};
+    if (t.id==='cheat-score') return {...t, paragraphs:[...t.paragraphs,'Each move earns 1 XP every time it scores.']};
+    return t;
+  }
   const G = GAMES[g], slap = g === 'slap';
   const base = (g==='cheat' ? [...CHEAT_BASICS,...CHEAT_MOVES] : slap ? slapTopics : lieTopics).map(t => {
     const group = t.group || (!slap && G.combos[t.id] ? (G.combos[t.id].extra ? 'Bonus moves' : 'Moves') : '');
@@ -189,7 +203,7 @@ function topicsFor(g) {
     terms: 'boss gatekeeper ' + k.title, paragraphs: [k.text.replace(/\.?$/, '.'), ...(k.id === 'khepri' ? base.find(t => t.id === 'turnover').paragraphs.slice(1) : [g==='cheat'?CHEAT_TIPS[k.id]:tips[k.id]].filter(Boolean))],
     examples: k.id === 'khepri' ? base.find(t => t.id === 'turnover').examples : undefined,
   }));
-  return [...base, ...shared(g).filter(t=>g!=='cheat'||t.id!=='count-cards'), ...materialTopics(G), ...keepers].map(t => {
+  return [...base, ...shared(g).filter(t=>g!=='cheat'||t.id!=='count-cards'), ...materialTopics(G), ...keepers].map(scoringRules).map(t => {
     const group = t.group || (t.section === 'run' ? 'The run' : 'Getting started');
     return { ...t, section: t.section || 'basics', group,
       search: plain([t.title, t.terms, group, ...t.paragraphs, ...(t.examples || []).map(e => e.text),
@@ -197,11 +211,12 @@ function topicsFor(g) {
   });
 }
 
-function article(g, t) {
+function article(g, t, state) {
   const G = GAMES[g], c = G.combos[t.id], k = G.gatekeepers[t.keeper];
+  const base=c && moveValue(state,c);
   return h('article.gtopic', h('div.eyebrow', t.group),
     h('h2', t.title), k ? h('div.keeperpic', bigPortrait(k.id, 96, {}, g), h('b', k.title)) : null,
-    c ? h('div.gscore', h('span', 'Level 1 base'), h('b.vc', c.chips + ' chips'), '×', h('b.vm', c.mult + ' mult')) : null,
+    c ? h('div.gscore', h('span', 'Level 1 base'), h('b.vc', base.chips + ' chips'), base.mult ? ['×', h('b.vm', base.mult + ' mult')] : null) : null,
     t.paragraphs.map(p => h('p', rich(p))),
     t.section === 'materials' ? materialDetail(G, t) : null,
     t.examples?.map(({ cards, text }, i) => h('figure.gexample',
@@ -225,13 +240,14 @@ function article(g, t) {
 }
 
 // Switch games in the book without changing the player's saved mode or run.
-export function openGuide(game, initial = '') {
+export function openGuide(game, initial = '', runState = null) {
   return overlay('guide', close => {
     const box = h('div.sheet.big.guidebook'), body = h('div.gbody');
-    let g = game, all, section, query = '', scroll = 0, last = null;
+    let g = game, state, all, section, query = '', scroll = 0, last = null;
     function setup(id) {
       g = id;
-      all = topicsFor(g);
+      state = runState?.game===g ? runState : {game:g,curve:currentCurve};
+      all = topicsFor(g,state);
       section = 'basics';
       query = ''; scroll = 0; last = null;
       box.dataset.game = g;
@@ -244,7 +260,7 @@ export function openGuide(game, initial = '') {
       const title = h('div.gtitle', back, h('b', names[g]));
       const peers = all.filter(t => t.section === topic.section), next = peers[peers.indexOf(topic) + 1];
       box.replaceChildren(sheetHeading(title, close), body);
-      body.replaceChildren(article(g, topic), h('div.acts',
+      body.replaceChildren(article(g, topic,state), h('div.acts',
         btn('Back to index', index, 'small quiet'),
         next ? btn('Next · ' + next.title, () => show(next.id), 'small') : null));
       body.scrollTop = 0; back.focus({preventScroll:true});

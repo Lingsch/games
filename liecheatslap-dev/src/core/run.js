@@ -50,7 +50,7 @@ export class Run {
     // Lie and Classic always split one deck. An explicit Slap opt-out applies only to this run.
     const shared = game.id !== 'slap' || mode === 'classic' || (o.shared ?? o.rules?.shared ?? true);
     const run = new Run({
-      v: 1, game: game.id, mode, ...(mode === 'run' && o.curve !== 25 ? {curve: [26,261,280].includes(o.curve) ? o.curve : currentCurve} : {}), seed: String(o.seed), rng: Rng.from(o.seed, 'run').s, deck, heart,
+      v: 1, game: game.id, mode, ...(mode === 'run' && o.curve !== 25 ? {curve: [26,261,280,340].includes(o.curve) ? o.curve : currentCurve} : {}), seed: String(o.seed), rng: Rng.from(o.seed, 'run').s, deck, heart,
       gate: 1, round: 0, gates: o.gates || 8, endless: false, phase: 'offer',
       gold: o.gold == null ? 4 : o.gold,
       jokers: [], items: [], amulets: [], omens: [], thin: 0, used: null,
@@ -100,6 +100,7 @@ export class Run {
 
   link() {
     this.table.journal = this.s.journal;
+    if (this.s.curve === currentCurve) this.table.s.curve = this.s.curve;
     this.table.stock = (kind, id) => this.make(kind, id);
     this.table.onCast = id => {
       this.own('spell', id);

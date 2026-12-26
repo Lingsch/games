@@ -1,3 +1,4 @@
+import { earned } from '../scoring.js';
 // One round of Lie. Turns, claims, calls and suspicion. Time only matters for the clocks and for how long rivals think.
 import { Rng } from '../rng.js';
 import { jokerSources } from '../effects.js';
@@ -495,8 +496,8 @@ export class Table extends BaseTable {
     const words = spoken(say, n), heat = this.heatOf(this.s.pile.length);
     if (cards.some(c => this.s.blind.includes(c.id))) return { ok: !why, why, reads: [], chips: 0, mult: 0, lie: null, words, heat };
     const good = cards.filter(c => this.trueFor(0, c, say)).length, lie = good < n;
-    const reads = this.readsFor({ trues: good, falses: n - good, lie }, this.you.hand.length === n, this.s.streak.lies + 1, cards).map(r => ({ ...r, name: READS[r.id].name, level: this.levelOf(r.id), ...valueOf(r, this.levelOf(r.id)) }));
-    return { ok: !why && !(this.openPlay() && lie), why: why || (this.openPlay() && lie ? 'open' : null), lie, words, reads, chips: reads.reduce((a, r) => a + r.chips, 0), mult: reads.reduce((a, r) => a * r.mult, 1), heat };
+    const reads = this.readsFor({ trues: good, falses: n - good, lie }, this.you.hand.length === n, this.s.streak.lies + 1, cards).map(r => ({ ...r, name: READS[r.id].name, level: this.levelOf(r.id), ...valueOf(r, this.levelOf(r.id), this.s) }));
+    return { ok: !why && !(this.openPlay() && lie), why: why || (this.openPlay() && lie ? 'open' : null), lie, words, reads, chips: reads.reduce((a, r) => a + r.chips, 0), mult: earned(this.s) ? reads.reduce((a,r)=>a+r.mult,0) : reads.reduce((a, r) => a * r.mult, 1), heat };
   }
 
   // ---------------------------------------------------------------- calling
@@ -782,8 +783,8 @@ export class Table extends BaseTable {
     x.falses = played.filter(c => !this.trueFor(0, c, play.claim));
 
     reads.forEach((r, i) => {
-      const level = this.levelOf(r.id), v = this.fx.val('value', valueOf(r, level), { t: this, s: x, combo: r });
-      x.step({ by: 'combo', id: r.id, name: READS[r.id].name, level, n: r.n, chips: v.chips, [i ? 'xmult' : 'mult']: v.mult });
+      const level = this.levelOf(r.id), v = this.fx.val('value', valueOf(r, level, s), { t: this, s: x, combo: r });
+      x.step({ by: 'combo', id: r.id, name: READS[r.id].name, level, n: r.n, chips: v.chips, [i && !earned(s) ? 'xmult' : 'mult']: v.mult });
     });
     cards.forEach((card, i) => {
       const at = { t: this, s: x, card, i }, nothing = this.fx.val('cardVoid', null, at);

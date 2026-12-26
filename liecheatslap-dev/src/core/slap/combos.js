@@ -1,3 +1,4 @@
+import { moveValue } from '../scoring.js';
 // Everything you can slap, and how to find it.
 import { countOf, rankOf, isCourt, isSuit, isRed, isBlack, isJoker, SUITS } from '../cards.js';
 
@@ -41,14 +42,14 @@ export const levelKey = id => COMBOS[id].level || id;
 export const CHALLENGE_RANK = { 11: [0, 2], 12: [5, 3], 13: [10, 4], 1: [15, 6] };
 
 // Chips and mult of one combo
-export function valueOf(combo, level = 1) {
+export function valueOf(combo, level = 1, s = null) {
   const d = COMBOS[combo.id], n = combo.n || d.size, extra = Math.max(0, n - d.size);
   let chips = d.chips, mult = d.mult;
   if (d.long) { const l = LONG[Math.min(LONG.length, n - 1) - 1] || LONG[0]; chips = l[0] + 80 * Math.max(0, n - 6); mult = l[1] + 50 * Math.max(0, n - 6); }
   else if (d.more) { chips += d.more[0] * extra; mult += d.more[1] * extra; }
   if (combo.exact) { chips += 60; mult += 10; }                    // a Mirror by rank
   if (combo.id === 'challenge') { const r = CHALLENGE_RANK[combo.rank] || [0, 2]; chips += r[0]; mult = r[1]; }
-  return { chips: chips + d.up[0] * (level - 1), mult: mult + d.up[1] * (level - 1) };
+  return moveValue(s,d,level,{chips,mult});
 }
 
 export function comboName(combo) {

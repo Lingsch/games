@@ -1,3 +1,4 @@
+import { earned } from '../src/core/scoring.js';
 // A player for tests and balance runs. It sees what a person sees and is about as quick and as careful.
 import { COMBOS, valueOf } from '../src/core/slap/combos.js';
 import { chipsOf } from '../src/core/cards.js';
@@ -18,7 +19,7 @@ export function playSlap(t, { person = PEOPLE.average, seed = 1, watch = null, l
   // Roughly what this pile would pay before jokers
   const rough = found => {
     let chips = 0, mult = 1;
-    found.forEach((c, i) => { const v = valueOf(c, t.levelOf(c.id)); chips += v.chips; mult = i ? mult * v.mult : v.mult; });
+    found.forEach((c, i) => { const v = valueOf(c, t.levelOf(c.id), t.s); chips += v.chips; mult = i ? (earned(t.s) ? mult + v.mult : mult * v.mult) : v.mult; });
     return (chips + t.live().reduce((n, c) => n + chipsOf(c), 0)) * mult;
   };
   // On a pile that goes dark the older cards have to be remembered: the last one is easy, the first one most people keep in mind

@@ -60,7 +60,7 @@ test('Turnabout requires an immediate clean comeback and levels with its Wanted 
   assert.equal(deal(t,'8H 9C','9C 9D').outcome,'loss');
   const next=Run.load(r.save()).table;
   const step=deal(next).steps.find(x=>x.id==='turnabout');
-  assert.deepEqual([step.chips,step.mult],[14,2]);
+  assert.deepEqual([step.chips,step.mult],[10,1]);
   assert.equal(deal(next,'10S 8C','10H 8D').outcome,'push');
   assert.ok(!deal(next).steps.some(x=>x.id==='turnabout'));
   assert.equal(deal(next,'10C 7H 9D').outcome,'bust');
