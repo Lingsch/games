@@ -142,14 +142,27 @@ topic('tahla', 'The god\'s name', () => st('south8') === 10, ['"The Green That C
 // the Sunken Throne
 X.throneDoor = () => { if (st('south9') < 10) { X.toast?.('It is a head, cut out of stone, and it is as big as a hill. The jungle has come up as far as its eyes. Its mouth is open, and there is a door in it. Something inside is humming.'); return true; } if (st('south9') === 10) { set('south9', 100); set('south10', 10); } return enterDungeon('thronedeep', { x: spot('throne').x, z: spot('throne').z, yaw: 0 }); };
 let ixBoss = null, gfather = null;
-X.ixmelAltar = () => { if (st('south10') === 10) { const k = say('High Priestess Ixmel', ['She is standing in the middle of it, with her arms up, and her Sisters are round her, singing. The roots are moving in the walls. They are keeping time.', '"I knew that it would be you," she says. "Come and stand here. It will not hurt us. When it wakes there will have to be somebody to hold its hand, and tell it where to stop. I have done that for a whole city since I was eleven. You could help me. I have never asked anybody before."'], '<button data-a="fight">Stop her</button><button data-a="join">Stand with her</button>');
-    bind(k, { fight: () => { close(); ixBoss = Gm.spawnMob('ixmelboss', G.player.x, G.player.z - 6, {}); ixBoss.hostilePC = true; ixBoss.ai.tgt = G.player; SW().ixmel = 'fought'; },
+const inThrone = e => e && !e.gone && !e.dead && G.ents.includes(e);
+// The altar backs onto the north wall. Use the two open bays of the central aisle.
+function throneBoss(mk) {
+  const z = Math.hypot(G.player.x, G.player.z + 4) < 4 ? 4 : -4;
+  const e = Gm.spawnMob(mk, 0, z, {});
+  e.hostilePC = true; e.ai.tgt = G.player; return e;
+}
+X.ixmelAltar = () => { if (st('south10') === 10) {
+    if (inThrone(ixBoss)) { X.toast?.('Ixmel is still singing.'); return true; }
+    const k = say('High Priestess Ixmel', ['She is standing in the middle of it, with her arms up, and her Sisters are round her, singing. The roots are moving in the walls. They are keeping time.', '"I knew that it would be you," she says. "Come and stand here. It will not hurt us. When it wakes there will have to be somebody to hold its hand, and tell it where to stop. I have done that for a whole city since I was eleven. You could help me. I have never asked anybody before."'], '<button data-a="fight">Stop her</button><button data-a="join">Stand with her</button>');
+    bind(k, { fight: () => { close(); ixBoss = throneBoss('ixmelboss'); SW().ixmel = 'fought'; },
       join: () => { close(); SW().ixmel = 'joined'; setFlag('southDark'); set('south10', 100); set('south11', 10); X.toast?.('You take her hand. It is very hot. The singing goes up, and up, and then, somewhere underneath you, something opens its eyes.', 'warn'); spawnFather(); } }); open(k, { name: 'ixmel' }); return true; }
-  if (st('south11') === 10 && (!gfather || gfather.dead)) { spawnFather(); return true; }
+  if (st('south11') === 10) { spawnFather(); return true; }
   if (st('south11') === 20) { const dark = flag('southDark'), k = say('The Heart of the Green', ['There is a ball of green light, under the roots, with rings of dark metal turning round it. It is ticking. All over the jungle, things are growing in time with it. You can feel it counting you.'], `<button data-a="sleep">Sing it back to sleep (the Moon\'s song)</button><button data-a="break">Break its heart</button>${dark ? '<button data-a="rule">Take the god for yourself</button>' : ''}`);
     bind(k, { sleep: () => { close(); endSouth('sleep'); }, break: () => { close(); endSouth('break'); }, rule: () => { close(); endSouth('rule'); } }); open(k, { name: 'greenheart' }); return true; }
   return true; };
-function spawnFather() { gfather = Gm.spawnMob('greenfather', G.player.x, G.player.z - 8, {}); gfather.hostilePC = true; gfather.ai.tgt = G.player; Gm.bark(gfather, 'GROW. GROW. COUNT.'); }
+function spawnFather() {
+  // Ixmel's death may call this after a cell change, a reload or another altar interaction.
+  if (G.cell?.id !== 'thronedeep' || st('south11') !== 10 || inThrone(gfather)) return;
+  gfather = throneBoss('greenfather'); Gm.bark(gfather, 'GROW. GROW. COUNT.');
+}
 on('kill', e => {
   if (e.mk === 'ixmelboss' && st('south10') === 10) { set('south10', 100); set('south11', 10); X.toast?.('Ixmel falls. She goes on singing until the very end, and then the others have to stop, one after another. But the song goes on by itself.', 'warn'); setTimeout(() => spawnFather(), 10); }
   if (e.mk === 'greenfather' && st('south11') === 10) { set('south11', 20); X.toast?.('The Green Father comes to pieces, and there is nothing left of it but roots and stones. Something is still beating, underneath.', 'quest'); }

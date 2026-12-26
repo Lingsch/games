@@ -1,0 +1,14 @@
+{
+  "url": "wayfarer/index.html",
+  "viewport": [
+    960,
+    640
+  ],
+  "ready": "!!window.wf && !!document.querySelector('#title button')",
+  "timeout": 260,
+  "steps": [
+    {
+      "js": "(async()=>{\n  const {S,G,Gm,R,step,C}=wf, {Q}=await import('./js/quests.js');\n  const {showHud}=await import('./js/ui.js');\n  const out=[], check=(ok,k)=>{if(!ok)throw Error(k+' at '+G.cell.id+' menu '+G.menu);out.push(k)};\n  const live=mk=>G.ents.filter(e=>e.mk===mk&&!e.dead&&!e.gone);\n  const hit=e=>C.damage(G.player,e,9000,{el:'holy',unblock:1});\n  const press=a=>document.querySelector('#modal button[data-a=\"'+a+'\"]').click();\n  const tap=()=>{const o=G.cell.objs.find(b=>b.id==='greenaltar');\n    Object.assign(G.player,{x:o.x,y:0,z:o.z+1.5,vx:0,vy:0,vz:0,yaw:Math.PI});G.camYaw=0;\n    step(5,.05);if(G.focus?.ob!==o)throw Error('Throne altar missing');Gm.interact()};\n  const aisle=e=>e&&Math.abs(e.x)<2&&e.z>-10&&e.z<6;\n  const render=G.renderer.render;G.renderer.render=()=>{};\n  try{\n    R.newGame({name:'Throne test',people:'human',calling:'sellsword',look:{female:true}});\n    document.getElementById('title').classList.add('hide');G.titleCam=false;Gm.startGame();showHud(true);\n    S.opts.hints=false;S.world.flags.tutDone=1;S.quests.first={st:100};\n    // Begin at the altar just after the last generated floor.\n    Q.set('south10',10);Gm.enterCell('thronedeep');tap();\n    check(G.menu==='ixmel','Ixmel offers a choice');press('fight');\n    const ix=live('ixmelboss')[0];check(aisle(ix),'Ixmel stands in the central aisle');\n    tap();check(!G.menu&&live('ixmelboss').length===1,'Revisiting the altar cannot duplicate Ixmel');\n    hit(ix);tap();\n    await new Promise(r=>setTimeout(r,60));\n    const f=live('greenfather')[0];check(aisle(f)&&live('greenfather').length===1,'The delayed second phase spawns one reachable Father');\n    Gm.enterCell('vale');check(f.gone&&!f.dead,'Leaving unloads the living boss');\n    Gm.enterCell('thronedeep');tap();tap();\n    const next=live('greenfather')[0];\n    check(next!==f&&aisle(next)&&live('greenfather').length===1,'The altar resumes the second phase once');\n    hit(next);tap();check(G.menu==='greenheart','The heart offers an ending');\n    press('sleep');check(Q.st('south11')===100&&Q.st('south12')===10&&S.world.south.end==='sleep','Tahla can receive the result');\n    return out;\n  }finally{G.renderer.render=render}\n})()\n"
+    }
+  ]
+}

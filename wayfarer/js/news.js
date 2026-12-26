@@ -3,6 +3,15 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.9",
+    "The roads out of the Vale",
+    [
+      "In the Red Reach, the War Shaft now leads through both Undercity floors. Defeating the Foreman leaves Crane’s choice open. Walk back to the Counting Engine to resume an interrupted battle.",
+      "In the east, an opening blow can no longer end Harron’s duel before he sends you through. If you already gave up your ember, return to the circle. Look for the stairs at Rock-Mouth and the way back through the tower.",
+      "At the Sunken Throne, use the altar to resume an unfinished battle. Ixmel appears once and the Green Father can be reached inside the chamber."
+    ]
+  ],
+  [
     "Build 18.8",
     "Back to the Vale",
     [
