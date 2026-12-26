@@ -509,6 +509,8 @@ export class Looks extends Screen {
 const thumbs = {}; export function thumb(id, w) { const k = id + w; if (!thumbs[k]) thumbs[k] = id.startsWith('west-') ? saloonBoard(canvas(300,210),id.slice(5),200,140) : drawBoard(id, 300, 210, Math.min(1.5, w * DPR / 300)); const s = thumbs[k], c = canvas(s.width, s.height); c.getContext('2d').drawImage(s, 0, 0); c.className = 'bthumb'; return c; }
 
 // --- settings --------------------------------------------------------------------------------------
+import { backupMenu } from './backup-menu.js';
+
 function resetOptions(app) {
   const mode = app.mode, game = GNAME[mode];
   return overlay('resetmenu', close => {
@@ -536,6 +538,7 @@ export function settings(app, o = {}) {
   const flip = (k, name, sub) => { const b = h('button.check' + (set[k] ? '.on' : ''), { role: 'switch', 'aria-checked': String(!!set[k]), tap: () => { save(k, !set[k]); b.classList.toggle('on', set[k]); b.setAttribute('aria-checked', !!set[k]); sfx('click'); } }, h('i', icon('check')), h('span', name, sub ? h('small', sub) : null)); return b; };
   const choice = (k, name, opts) => { const box = h('div.seg'); const draw = () => box.replaceChildren(...opts.map(([v, n]) => h('button' + (set[k] === v ? '.on' : ''), { tap: () => { save(k, v); sfx('click'); draw(); } }, n))); draw(); return h('div.srow.col', h('span', name), box); };
   return overlay('settings', close => h('div.sheet', h('h2', 'Settings'), h('p.offlineinfo', { role: 'status' }, offlineStatus()),
+    o.inRun ? null : btn([icon('journal'),'Save backups'], () => backupMenu(app), 'quiet small wide backupgo'),
     o.inRun ? null : btn([icon('reroll'),'Reset from beginning'], () => resetOptions(app), 'quiet small wide resetgo'),
     window.SITE_BUILD && !navigator.standalone && /iPhone|iPad|iPod/.test(navigator.userAgent)
       ? h('p.sub', 'In Safari, tap Share, Add to Home Screen, then Add. Leave Open as Web App on if shown. Launch the icon once online and check for Ready offline here.') : null, slide('sound', 'Sound', 0, 1, .05, v => Math.round(v * 100) + '%'), slide('music', 'Music', 0, 1, .05, v => Math.round(v * 100) + '%'),

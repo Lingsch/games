@@ -45,6 +45,10 @@ const others = (run, keep) => { for (const j of [...run.s.jokers]) if (j !== kee
 const ON_DECK = new Set(['c_oneface', 'c_onesuit', 'c_grave', 'c_royal']);
 export const worksOnDeck = def => !!def.targets || ON_DECK.has(def.id);
 
+// Base price decides which recruit leaves. A tie goes to the leftmost one.
+// Use the same read-only choice in the inspection sheet and when casting.
+export const curseTradeIn = run => [...run.s.jokers].sort((a, b) => run.game.jokers[a.id].price - run.game.jokers[b.id].price)[0];
+
 export const CURSE_LOGIC = {
   c_thin: { can: run => run.s.jokers.some(j => j.finish !== 'ka'), run: run => { run.setFinish(run.rng.pick(run.s.jokers.filter(j => j.finish !== 'ka')), 'ka'); run.s.thin++; } },
   c_jewels: { can: run => run.s.jokers.length > 0, run: run => { const j = run.rng.pick(run.s.jokers); others(run, j); run.setFinish(j, 'jeweled'); } },
@@ -62,7 +66,7 @@ export const CURSE_LOGIC = {
   c_soul: {
     can: run => run.jokerSpace() > 0 || run.s.jokers.length > 0,
     run: run => {
-      const cheap = [...run.s.jokers].sort((a, b) => run.game.jokers[a.id].price - run.game.jokers[b.id].price)[0];
+      const cheap = curseTradeIn(run);
       // Pick the reward before charging for it. If the row is full and the
       // sacrifice uses no slot, its replacement must use no slot either.
       const gift = run.make('joker', null, { rarity: 'L' });

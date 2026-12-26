@@ -33,7 +33,21 @@ export class App {
     catch { profile.status = 'invalid'; this.profile = Profile.load(null); }
     this.profileBlocked = profile.status === 'invalid' || profile.status === 'unavailable';
     if (this.profileBlocked) this.warnSave('Couldn’t read your progress. Check browser storage and reload before playing.');
-    const flush = () => { if (this.run && !this.run.over) this.saveRun(true); }; addEventListener('pagehide', flush); document.addEventListener('visibilitychange', () => { if (document.hidden) { flush(); const s = this.screen; if (s?.t && !s.paused && !s.over && !document.querySelector('.over')) s.pause(); music('hush'); } else music('wake'); });
+    // A phone can freeze a page without dispatching visibilitychange first.
+    // On return, never let time spent away count against a slap or a call.
+    const suspend = () => {
+      const s = this.screen;
+      if (s?.t && !s.over && !s.paused && !this.savingResult &&
+          !document.querySelector('.over:not(.out)')) s.pause();
+      if (this.run && !this.run.over) this.saveRun(true);
+      music('hush');
+    };
+    const wake = () => { if (!document.hidden) music('wake'); };
+    addEventListener('pagehide', suspend);
+    addEventListener('pageshow', e => { if (e.persisted) wake(); });
+    document.addEventListener('freeze', suspend);
+    document.addEventListener('resume', wake);
+    document.addEventListener('visibilitychange', () => document.hidden ? suspend() : wake());
     const q = new URLSearchParams(location.search); if (__DEV__ && q.has('inset')) ['--st', '--sr', '--sb', '--sl'].forEach((k, i) => document.documentElement.style.setProperty(k, (q.get('inset').split(',')[i] || 0) + 'px')); if (__DEV__ && q.has('table')) { this.mode = q.get('game') || 'slap'; this.run = Run.start({ game: this.mode, deck: q.get('deck') || 'standard', heart: +(q.get('heart') || 1), seed: q.get('seed') || 'TEST', profile: this.profile }); for (const j of (q.get('jokers') || '').split(',').filter(Boolean)) this.run.cheat({ joker: j }); if (q.get('gate')) this.run.cheat({ gate: +q.get('gate'), round: +(q.get('round') || 0), ...(q.get('keeper') ? { gatekeeper: q.get('keeper') } : {}) }); this.isTest = true; this.run.s.touched = true; this.sit(); } else this.title();
   }
   show(s) { const old = this.screen; this.screen = s; document.querySelectorAll('.toast').forEach(t => t.remove()); this.root.classList.toggle('attable', !!s.t); document.body.classList.toggle('attitle', s instanceof Title); old?.destroy?.(); this.root.querySelectorAll(':scope>.screen').forEach(e => e.remove()); this.root.prepend(s.el); if (s.layout) s.layout(true); s.shown?.(); return s; }
@@ -75,6 +89,7 @@ export class App {
         this.run = Run.load(saved.value.d, this.profile);
         // Resolve a service now, before its deferred picker can fail off the title screen.
         if (this.run.s.phase === 'jar') this.run.jar();
+        this.undoBackup = null;
         this.runSlot = watched;
         if (saved.value.pending) {
           const { res, lastSeats } = saved.value.pending;
@@ -109,6 +124,7 @@ export class App {
     }
     if (old.status === 'invalid' && !(await ask('Replace unreadable run?', 'Starting over will erase the saved copy.', 'Replace it', 'Keep it'))) return;
     if (old.status === 'ok' && !(await ask('Give up the old run?', `Your ${o.mode === 'custom' ? 'custom run' : o.mode === 'trial' ? 'trial' : 'run'} at {${old.value.t || 'this table'}} will be gone.`, 'Give it up', 'Keep it'))) return;
+    this.undoBackup = null;
     this.runSlot = watched;
     this.run = beginRun({ game: this.mode, profile: this.profile, ...o, seed: o.seed || newSeed() });
     sfx('start'); this.saveRun(true); this.route();
@@ -225,15 +241,30 @@ export class App {
     if (!leaving) this.warnSave(this.runSlot?.changed ? 'Another session changed your save. Reload for the latest version.' : undefined);
     return false;
   }
+  applyBackup(commit) {
+    if (this.run || this.savingResult || this.leaving) return;
+    if (this.profileDirty || !this.profileSlot.current()) throw Error('Reload your latest progress before restoring.');
+    const undoing = commit === this.undoBackup;
+    const undo = commit();
+    this.undoBackup = undoing ? null : undo;
+    this.profile = Profile.load(store.get('profile',null));
+    this.profileSlot = store.watch('profile');
+    this.profileBlocked = this.profileDirty = this.saveWarning = false;
+    this.coach = coach(this);
+    this.news = this.res = this.lastSeats = null;
+    this.title();
+    toast(undoing ? 'Previous progress restored.' : 'Restored. Undo in Save backups before playing.', null, 4500);
+  }
   reset(scope) {
     if (this.run) return;
     if (this.profileBlocked && scope !== 'all') return toast('Couldn’t read your progress. Check browser storage and reload.');
-    if (scope !== 'all' && !this.profileSlot.current()) return toast('Reload the latest progress before resetting this game.');
+    if (!this.profileBlocked && !this.profileSlot.current()) return toast('Reload the latest progress before resetting this game.');
     const next = resetProgress(store, this.profile, scope);
     if (!next) return toast('Could not reset this save. Check your browser storage.');
     clearTimeout(this.sv);
     this.sv = 0;
     this.profile = next;
+    this.undoBackup = null;
     this.profileSlot = store.watch('profile');
     this.profileBlocked = this.profileDirty = this.saveWarning = false;
     if (scope === 'all') this.mode = 'slap';

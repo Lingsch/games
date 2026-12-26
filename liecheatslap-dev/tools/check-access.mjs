@@ -9,8 +9,11 @@ async function check(mode,width,height) {
   p.setDefaultTimeout(16000);
   p.on('pageerror',e=>errors.push(e.message));
   await p.addInitScript(mode=>{
-    if (!localStorage.getItem('lcs.settings')) localStorage.setItem('lcs.settings', JSON.stringify({sound:0,music:0,calm:true,tips:false,big:true}));
-    localStorage.setItem('lcs.mode',JSON.stringify(mode));
+    // Seed only the initial page, never overwrite preferences on reload.
+    if (performance.getEntriesByType('navigation')[0]?.type!=='reload') {
+      localStorage.setItem('lcs.settings', JSON.stringify({sound:0,music:0,calm:true,tips:false,big:true}));
+      localStorage.setItem('lcs.mode',JSON.stringify(mode));
+    }
     const pad={index:1,mapping:'standard',connected:true,axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false}))};
     Object.defineProperty(navigator,'getGamepads',{value:()=>[null,pad]});
     window.press=async i=>{

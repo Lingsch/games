@@ -70,3 +70,29 @@ export function readRun(store, key) {
       !d[d.phase] || typeof d[d.phase] !== 'object') return { status: 'invalid' };
   return result;
 }
+
+// Some browsers occasionally expose an empty local store on a file://
+// reload, even though the previous page read its saves successfully.
+// Remember presence only, never a second (possibly stale) copy of a save.
+// Retry once before starting the game. Never interrupt a running table.
+export function fileReloadCheck(keys) {
+  if (location.protocol !== 'file:') return 'normal';
+  try {
+    const flag = 'lcs.hadData.'+location.pathname;
+    const had = sessionStorage.getItem(flag);
+    const present = () => keys.some(k=>localStorage.getItem('lcs.'+k)!==null);
+    const missing = had && performance.getEntriesByType('navigation')[0]?.type==='reload' && !present();
+    if (missing && had==='yes') {
+      sessionStorage.setItem(flag,'retry');
+      return 'retry';
+    }
+    sessionStorage.removeItem(flag);
+    addEventListener('pagehide',()=>{
+      try {
+        if (present()) sessionStorage.setItem(flag,'yes');
+        else sessionStorage.removeItem(flag);
+      } catch { /* A browser may revoke storage access during play. */ }
+    });
+    return missing ? 'missing' : 'normal';
+  } catch { return 'normal'; }
+}

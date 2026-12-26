@@ -44,15 +44,15 @@ export class SlapTable extends TableScreen {
     if (full) {
       for (const c of Object.values(this.hands)) c.width = c.height = 0;
       this.hands = {};
-      const old = this.pile; this.pile = old.map(c => { const n = this.make(c.card, c.up, c.dead); c.remove(); return n; }); } this.settle(true); this.showFirst(true); if (full) warmFaces(this.run.s.cards, L.cw);
+      const old = this.pile; this.pile = old.map(c => { const n = this.make(c.card, c.up, c.dead); c.remove(); return n; }); } this.settle(true); this.showFirst(true); if (full) this.cancelWarm = warmFaces(this.run.s.cards, L.cw);
   }
   make(card, up, dead = false) { const c = new CardEl(card, this.L?.cw || 130, { up, dead, back: card.owner ? this.backOf(card.owner) : this.back, k: 420, d: 30 }); c.sp.rr = rand(-4.5, 4.5); c.sp.yy = rand(-4, 4); this.field.insertBefore(c.el, this.zone || null); this.cards.set(card.id, c); return c; }
   backOf(seat) { const B = ['reeds', 'sun', 'cobra', 'waves', 'pyramids', 'ankh']; return B[(seat - 1) % 6]; }
   seatAt(s) { return s ? { x: this.rivals[s].cx, y: this.rivals[s].cy + this.L.ph * .2 } : { x: this.L.mx, y: this.L.my }; }
-  slot(j) { const L = this.L, n = Math.min(this.pile.filter(c => !c.dead).length, 5), shift = (n - 1) * L.dx / 2, k = Math.min(j, 4); return { x: L.px + shift - k * L.dx, y: L.py }; }
+  slot(j, count = this.pile.filter(c => !c.dead).length) { const L = this.L, n = Math.min(count, 5), shift = (n - 1) * L.dx / 2, k = Math.min(j, 4); return { x: L.px + shift - k * L.dx, y: L.py }; }
   settle(jump) { // top card on the right, the ones before it peeking out to the left
-    const live = this.pile.filter(c => !c.dead); let z = 1; for (const c of this.pile) { c.z(z++); } live.slice().reverse().forEach((c, j) => { const p = this.slot(j); c.sp.to(p.x, p.y + c.sp.yy, c.sp.rr, 1); if (jump) c.sp.jump(); c.el.style.display = j > 7 ? 'none' : ''; });
-    const bottom = this.slot(Math.min(live.length, 4));
+    const live = this.pile.filter(c => !c.dead); let z = 1; for (const c of this.pile) { c.z(z++); } live.slice().reverse().forEach((c, j) => { const p = this.slot(j, live.length); c.sp.to(p.x, p.y + c.sp.yy, c.sp.rr, 1); if (jump) c.sp.jump(); c.el.style.display = j > 7 ? 'none' : ''; });
+    const bottom = this.slot(Math.min(live.length, 4), live.length);
     this.pile.filter(c => c.dead).forEach((c, i) => {
       c.showBurn(i < 3);
       c.sp.to(bottom.x - this.L.dx * .3 + (i % 3) * 5, bottom.y + 12, c.sp.rr * 2 - 6, .96);
@@ -82,7 +82,7 @@ export class SlapTable extends TableScreen {
   on_play(e) {
     const from = this.seatAt(e.seat), c = this.make(e.card, false); c.sp.jump(from.x, from.y, e.seat ? rand(-20, 20) : 0, e.seat ? .5 : this.L.mw / this.L.cw); this.air = c; this.pile.push(c); c.z(this.pile.length); const p = this.slot(0); c.sp.toss(p.x, p.y + c.sp.yy, c.sp.rr, 1, e.ms || 130, 26); this.settleOthers(); const r = this.rivals[e.seat]; if (r) { r.count(Math.max(0, r.n - 1)); r.nudge(5); } sfx('deal'); setTimeout(() => { if (this.air === c) c.face(true, 60); }, Math.max(0, (e.ms || 130) - 55) / this.scale);
   }
-  settleOthers() { const live = this.pile.filter(c => !c.dead), n = live.length; live.forEach((c, i) => { const j = n - 1 - i; if (j) { const p = this.slot(j); c.sp.to(p.x, p.y + c.sp.yy, c.sp.rr, 1); c.el.style.display = j > 7 ? 'none' : ''; } }); }
+  settleOthers() { const live = this.pile.filter(c => !c.dead), n = live.length; live.forEach((c, i) => { const j = n - 1 - i; if (j) { const p = this.slot(j, live.length); c.sp.to(p.x, p.y + c.sp.yy, c.sp.rr, 1); c.el.style.display = j > 7 ? 'none' : ''; } }); }
   on_land(e) {
     let c = this.cards.get(e.card.id); if (!c || !this.pile.includes(c)) { c = this.make(e.card, true); this.pile.push(c); this.settle(true); } this.air = null; if (!c.up) c.face(true); if (this.had?.length && set.hints && this.run.s.heart <= 2) this.label('Missed: {' + this.had.map(x => x.name).join(', ') + '}', this.L.px, this.L.py + this.L.cw * .62, 'miss', 900); this.had = e.combos; sfx('land', { face: e.card.rank > 10 || e.card.rank === 1 }); beat({ n: e.pile }); this.showFirst(); if (e.card.rank > 10 || e.card.rank === 1) c.sp.kick(2.2);
   }
@@ -131,10 +131,12 @@ export class SlapTable extends TableScreen {
   async on_end(e) { this.over = true; this.clearPlaque(); this.myTurn.classList.remove('on'); music_end(e.won); const W = { short: 'Short of the bet', bet: 'Bet met', sweep: 'Clean sweep', cards: 'Out of cards', race: 'Beaten to the bet', slaps: 'Out of slaps', piles: 'Out of piles', time: 'Out of time', dawn: 'Dawn' }; this.shout(W[e.why] || (e.won ? 'Won' : 'Lost'), e.won ? 'gold' : 'red', 1900, e.killMult ? num(e.score/e.killMult) + ' × ' + e.killMult + ' = ' + num(e.score) + ' of ' + num(e.bet) : e.won ? (e.why === 'sweep' ? 'Every card at the table is yours' : num(e.score) + ' of ' + num(e.bet)) : 'The run ends here'); if (e.won) { this.fx.burst(this.W / 2, this.H * .45, { n: 90, c: ['#e3b04b', '#f7dc8c', '#3ba99c', '#c94f2c'], v: 640, up: 160 }); this.shake(12); } else { this.el.classList.add('lost'); for (const r of Object.values(this.rivals)) if (!r.out) r.set({ mouth: 'smile' }); } await wait(1700); if (!this.dead) this.app.settle(); }
   // --- every frame
   draw(v) {
-    if (!v.bet) this.classicBar(v); this.syncJokers(v); if (this._n !== v.seats[0].cards && !this.going) { this._n = v.seats[0].cards; this.mineN.textContent = num(this._n); } this.mine.el.classList.toggle('empty', v.seats[0].cards === 0); this.mine.el.dataset.d = Math.min(2, v.seats[0].cards / 14 | 0);
+    if (!v.bet) this.classicBar(v); this.syncJokers(v); if (this._n !== v.seats[0].cards && !this.going) { this._n = v.seats[0].cards; this.mineN.textContent = num(this._n); } this.mine.el.classList.toggle('empty', v.seats[0].cards === 0); const depth = String(Math.min(2, v.seats[0].cards / 14 | 0));
+    if (this.mine.el.dataset.d !== depth) this.mine.el.dataset.d = depth;
     for (const s of v.seats) if (s.seat) { const r = this.rivals[s.seat]; if (!r) continue; r.el.classList.toggle('frozen', s.frozen > 0 || s.barred); r.still = s.frozen > 0; }
     const pn = this.going ? this._pn : v.pile.length; if (pn !== this._pn) { this._pn = pn; this.pileC.textContent = pn > 2 && this.L.wide && !this.L.short ? pn + ' cards' : ''; }
-    if (this.dialMs) { this.mineRing.style.setProperty('--p', v.due != null && this.turn === 0 ? clamp(v.due / this.dialMs, 0, 1) : 0); this.mineRing.classList.add('on'); } else this.mineRing.classList.remove('on');
+    if (this.dialMs) { this.mineRing.style.setProperty('--p', v.due != null && this.turn === 0 ? clamp(v.due / this.dialMs, 0, 1) : 0); }
+    this.mineRing.classList.toggle('on', !!this.dialMs);
     for (let i = 0; i < v.pile.length && i < this.pile.length; i++) { const p = v.pile[i], c = this.pile[i]; if (p.dark && c.up && c !== this.air && c.card.id === p.card.id) { c.up = false; c.el.classList.add('dark'); } }
     const T = [];
     const mult = this.t.s.rules.killMult;

@@ -664,6 +664,7 @@ export class Run {
     list.splice(i, 1);
     if (kind === 'joker') s.stats.sold = (s.stats.sold || 0) + 1;
     s.gold += price;
+    s.stats.mostGold = Math.max(s.stats.mostGold, s.gold);
     this.dirty();
     this.fx.fire('sell', { run: this, kind, x });
     return { ok: true, price, did: this.collect() };

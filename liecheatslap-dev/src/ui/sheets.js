@@ -1,10 +1,10 @@
-import { effectInfo } from './effect-info.js';
+import { cardText, effectInfo } from './effect-info.js';
 import { effectView } from './effect-view.js';
 import { farmPortrait } from '../art/farm-portraits.js';
 import { MARKS } from '../core/marks.js';
 // Things that open over the game: the big card view, panels, questions, short notices.
 import { h, tap, rich, sfx, set, num, zoom } from './core.js';
-import { livingPortrait, goodPicture, picture, DPR } from './cards.js';
+import { releaseCanvases, livingPortrait, goodPicture, picture, DPR } from './cards.js';
 import { portrait, LOOKS } from '../art/looks.js';
 import { icon } from './icons.js';
 
@@ -30,7 +30,10 @@ export function overlay(cls, build, o = {}) {
       const parents = document.querySelectorAll('.over:not(.out)'), active = parents[parents.length - 1];
       if (previous?.isConnected && !previous.closest('.out') && (!active || active.contains(previous))) previous.focus?.({ preventScroll:true });
       else if (active) (active.querySelector('button:not(:disabled)') || active).focus({ preventScroll:true });
-      setTimeout(() => root.remove(), set.calm ? 0 : 150);
+      setTimeout(() => {
+        if (root.classList.contains('detail')) releaseCanvases(root);
+        root.remove();
+      }, set.calm ? 0 : 150);
       done(v);
     };
     const key = e => {
@@ -105,7 +108,7 @@ export function detail(o) {
 const RN = ['Joker', 'Ace', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Jack', 'Queen', 'King'], SN = { S: 'Spades', H: 'Hearts', D: 'Diamonds', C: 'Clubs' };
 export const cardName = (c, game) => c.up === 'basalt' ? (game==='cheat' ? 'Lead' : game === 'lie' ? 'Fieldstone' : 'Basalt block') : c.rank ? `${RN[c.rank]} of ${SN[c.suit]}` : 'Joker';
 export const RANKWORD = RN;
-export const cardText = (game, c) => [c.up && game.text('material', c.up), c.seal && game.text('cartouche', c.seal), MARKS[c.mark]?.text].filter(Boolean).join('. ') || `{+${c.rank === 1 ? 11 : c.rank > 10 ? 10 : c.rank} chips} when it scores`;
+export { cardText };
 export function ask(title, text, yes = 'Yes', no = 'No') { return overlay('ask', close => h('div.sheet', h('h2', title), h('p', rich(text)), h('div.acts', btn(yes, () => close(true), 'red'), btn(no, () => close(false), 'quiet')))); }
 export function toast(text, pic, ms = 2600) { let box = document.querySelector('.toasts'); if (!box) document.querySelector('#app').append(box = h('div.toasts')); const el = h('div.toast', pic || null, h('span', rich(text))); box.append(el); setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 260); }, ms); }
 

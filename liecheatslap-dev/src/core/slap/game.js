@@ -66,7 +66,7 @@ function canBuildPyramid(run) {
 const baseOf = deck => { const r = DECKS[deck].rule || []; return r.includes('shifting') || r.includes('hidden') ? 'any' : r.includes('climb') || r.includes('fall') || r.includes('steps') ? 'climb' : r.includes('suits') ? 'suits' : r.includes('magic') ? 'magic' : 'combos'; };
 
 export const SLAP = {
-  id: 'slap', name: 'Slap',
+  id: 'slap',
   hearts: HEARTS, decks: DECKS, combos: COMBOS, startCombos: START_COMBOS, extraCombos: EXTRA_COMBOS,
   rivals: RIVALS, gatekeepers: GATEKEEPERS,
   jokers: byId(TEXT.JOKERS.map(j => ({ ...j, ...(JOKER_GOALS[j.id] || null) }))), gods: byId(TEXT.GODS),

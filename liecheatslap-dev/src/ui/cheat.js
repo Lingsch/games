@@ -5,7 +5,7 @@ import { scoreTap } from './recap.js';
 // Turn-based table. All player decisions wait for input. Only the public
 // snapshot is drawn, so even a suspended hand keeps the hole card secret.
 import { h, num, mul, rich, tap, onSize, set, sfx, clamp, buzz, roll } from './core.js';
-import { livingPortrait, picture, goodPicture } from './cards.js';
+import { releaseCanvases, livingPortrait, picture, goodPicture } from './cards.js';
 import { ask, btn, cardName, detail, overlay, toast } from './sheets.js';
 import { icon } from './icons.js';
 import { MARKS } from '../core/marks.js';
@@ -150,6 +150,7 @@ export class CheatTable {
       'aria-label':this.game[it.kind+'s'][it.id]?.name || it.id
     },goodPicture(this.game,it,66),it.finish ? h('i.fin.'+it.finish):null)));
     this.tray.style.setProperty('--n',Math.max(1,cards.length));
+    releaseCanvases(this.tray);
     this.tray.replaceChildren(...cards);
   }
   orderChanged() {
@@ -531,7 +532,7 @@ export class CheatTable {
     removeEventListener('keydown', this.onKey);
     cancelAnimationFrame(this.score._r);
     cancelAnimationFrame(this.money._r);
-    this.board.width = this.board.height = 0;
+    releaseCanvases(this.el);
     this.el.remove();
   }
 }

@@ -8,7 +8,7 @@ import { openGuide } from './guide.js';
 import { MARKS } from '../core/marks.js';
 // What both games' tables have in common: header, rivals, your jokers and items, the count, pop-up words.
 import { h, tap, rich, num, mul, set, sfx, wait, now, clamp, rand, roll, pop, loop, Spr, pick, lerp, safe, onSize, onSetting, tallK } from './core.js';
-import { livingPortrait, CardEl, picture, goodPicture, DPR } from './cards.js';
+import { releaseCanvases, livingPortrait, CardEl, picture, goodPicture, DPR } from './cards.js';
 import { Fx } from './fx.js';
 import { portrait, handArt, LOOKS } from '../art/looks.js';
 import { drawBoard, BOARD } from '../art/boards.js';
@@ -16,7 +16,7 @@ import { icon } from './icons.js';
 import { detail, ruleLine, toast } from './sheets.js';
 
 let boardCache = {};
-export function boardCanvas(id, W, H) { const k = [id, W, H].join(); if (boardCache.k !== k) boardCache = { k, c: drawBoard(id, W, H, Math.min(2, DPR)) }; const c = document.createElement('canvas'); c.width = boardCache.c.width; c.height = boardCache.c.height; c.getContext('2d').drawImage(boardCache.c, 0, 0); c.className = 'board'; return c; }
+export function boardCanvas(id, W, H) { const k = [id, W, H].join(); if (boardCache.k !== k) { if (boardCache.c) boardCache.c.width = 0; boardCache = { k, c: drawBoard(id, W, H, Math.min(2, DPR)) }; } const c = document.createElement('canvas'); c.width = boardCache.c.width; c.height = boardCache.c.height; c.getContext('2d').drawImage(boardCache.c, 0, 0); c.className = 'board'; return c; }
 
 export class Rival {
   constructor(scr, s, cast) {
@@ -27,7 +27,7 @@ export class Rival {
   size(w, hgt) { this.w = w; this.hh = hgt; this.el.style.width = w + 'px'; this.el.style.height = hgt + 'px'; this.cv.width = Math.round(w * DPR); this.cv.height = Math.round(hgt * DPR); this.draw(); const n = this.nm, out = o => n.style.left = n.style.right = -o + 'px', most = this.oh ?? 12; n.classList.remove('long'); out(most); if (n.scrollWidth > n.clientWidth + 1) { n.classList.add('long'); out(Math.min(6, most)); } /* a long name goes on two small lines, and never off the screen */ }
   draw() { if (!this.w) return; const x = this.cv.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, this.cv.width, this.cv.height); (this.scr.game.id === 'lie' ? farmPortrait : portrait)(x, this.cv.width, this.cv.height, this.plain ? 'shades' : this.id, this.plain ? {} : this.mood, { name: this.name, flip: this.flip, lw: this.w < 74 ? 2.3 : 1.9 }); }
   set(m, ms) { this.mood = { ...m }; this.draw(); clearTimeout(this.tm); if (ms) this.tm = setTimeout(() => { if (this.el.isConnected) { this.mood = this.rest || {}; this.draw(); } }, ms); }
-  tick(t) { if (t > this.blinkAt && !this.still && !this.out) { this.blinkAt = t + rand(1800, 6000); const m = this.mood; if (!Object.keys(m).length || m === this.rest) { this.mood = { ...m, eye: .08 }; this.draw(); setTimeout(() => { if (this.el.isConnected && this.mood.eye === .08) { this.mood = m; this.draw(); } }, 110); } } }
+  tick(t) { if (t > this.blinkAt && !this.still && !this.out) { this.blinkAt = t + rand(1800, 6000); const m = this.mood; if (!Object.keys(m).length || m === this.rest) { this.mood = { ...m, eye: .08 }; this.draw(); this.blinkTimer = setTimeout(() => { if (this.el.isConnected && this.mood.eye === .08) { this.mood = m; this.draw(); } }, 110); } } }
   count(n) { if (this.n === n) return; this.n = n; this.cnt.textContent = num(n); this.cnt.classList.toggle('low', n <= 3); }
   at() { return { x: this.cx, y: this.cy }; }
   nudge(dy = 8, r = 0) { this.sp.kick(0, r * 30, dy * 24); }
@@ -36,12 +36,12 @@ export class Rival {
 
 export class TableScreen {
   constructor(app, run, t) {
-    this.app = app; this.run = run; this.t = t; this.game = run.game; this.busy = 0; this.events = []; this.lastT = now(); this.scale = 1; this.paused = false; this.over = false; this.cards = new Map(); this.offs = []; this.back = (this.game.id === 'lie' ? 'farm-' : '') + app.profile.s[this.game.id].looks.back;
+    this.app = app; this.run = run; this.t = t; this.game = run.game; this.busy = 0; this.events = []; this.lastT = now(); this.scale = 1; this.over = false; this.cards = new Map(); this.offs = []; this.back = (this.game.id === 'lie' ? 'farm-' : '') + app.profile.s[this.game.id].looks.back;
     // A device preference, separate from the test panel's whole-table time scale.
     t.setPlaySpeed(set.playSpeed);
     this.offs.push(onSetting((key, value) => { if (key === 'playSpeed') t.setPlaySpeed(value); }));
     this.el = h('div.screen.table', { 'data-game': this.game.id }); this.build(); this.layout(true); const v = t.view(); if (v.at > 0) this.restore(v);
-    this.offs.push(loop.add((dt, time) => this.frame(dt, time)));
+    this.paused = false;
     this.offs.push(onSize(() => this.layout(true), 120));
     const key = e => this.key(e); addEventListener('keydown', key); this.offs.push(() => removeEventListener('keydown', key));
   }
@@ -78,18 +78,28 @@ export class TableScreen {
     L.cx = wide && H < 460 ? L.field.x + L.field.w - 92 : L.field.x + L.field.w / 2; return this.L = L;
   }
   layout(full) {
-    const L = this.areas(), W = this.W, H = this.H; if (full) { this.boardAt.replaceChildren(boardCanvas(this.boardId, W + this.S.l + this.S.r, H)); this.fx.size(); } this.el.classList.toggle('wide', L.wide); this.el.classList.toggle('short', L.wide && H < 460); this.el.classList.toggle('roomy', L.roomy);
+    const L = this.areas(), W = this.W, H = this.H; if (full) {
+      const width = W + this.S.l + this.S.r;
+      const key = [this.boardId, width, H].join();
+      if (key !== this.boardKey) {
+        releaseCanvases(this.boardAt);
+        this.boardAt.replaceChildren(boardCanvas(this.boardId, width, H));
+        this.boardKey = key;
+      }
+      this.fx.size();
+    } this.el.classList.toggle('wide', L.wide); this.el.classList.toggle('short', L.wide && H < 460); this.el.classList.toggle('roomy', L.roomy);
     this.hud.style.top = L.head.y + 'px'; this.hud.style.height = L.head.h + 'px'; if (L.wide !== (this.tags.parentNode === this.hud)) L.wide ? this.hud.insertBefore(this.tags, this.goldN.parentNode) : this.el.append(this.tags); this.tags.style.top = L.wide ? '' : L.dock.y - (L.roomy ? 34 * L.k : 26) + 'px'; this.el.style.setProperty('--coach', L.field.y + (L.wide ? 4 : 60) + 'px');
     const R = Object.values(this.rivals); R.forEach((r, i) => { let x, y; if (!L.wide) { const step = L.pw + Math.min(16, (W - 14 - R.length * L.pw) / R.length); x = W / 2 + (i - (R.length - 1) / 2) * step; y = L.rivals.y + L.ph / 2; } else { const left = Math.ceil(R.length / 2), k = i < left ? left - 1 - i : i - left, m = i < left ? left : R.length - left, gap = L.rivals.h / m; x = i < left ? L.colW / 2 + 4 : W - L.colW / 2 - 4; y = L.rivals.y + gap * (k + .5) - 6; r.flip = i >= left; }
       r.cx = x; r.cy = y; r.oh = Math.max(0, Math.min(12, Math.min(x, W - x) - L.pw / 2 - 2)); r.el.style.left = -L.pw / 2 + 'px'; r.el.style.top = -L.ph / 2 + 'px'; r.sp.jump(x, y, 0, 1); if (r.w !== L.pw || full) r.size(L.pw, L.ph); });
     const nj = this.run.s.jokers.length, T = this.tray; T.classList.toggle('on', nj > 0); T.classList.toggle('full', L.wide || nj > 3); T.style.left = L.jokers.x - 4 + 'px'; T.style.top = L.jokers.y - 5 + 'px'; T.style.width = (L.wide ? Math.min(L.jokers.w, nj * (L.jw + 7)) + 6 : L.jokers.w + 8) + 'px'; T.style.height = L.jw * 1.4 + 10 + 'px';
-    this.placeJokers(true); this.items.style.right = (W - L.items.x) + 'px'; this.items.style.top = L.items.y + 'px'; this.items.style.height = L.dock.h + 'px';
+    this.placeJokers(); this.items.style.right = (W - L.items.x) + 'px'; this.items.style.top = L.items.y + 'px'; this.items.style.height = L.dock.h + 'px';
     this.countBox.style.left = L.cx + 'px'; this.countBox.style.top = L.field.y + (L.wide ? 0 : 4) + 'px'; this.plaque.style.left = (L.wide && H < 460 ? L.field.x + 2 : L.field.x + L.field.w / 2) + 'px'; this.plaque.style.top = L.field.y + 6 + 'px'; this.words.style.left = L.field.x + L.field.w / 2 + 'px'; this.words.style.top = L.field.y + L.field.h * .5 + 'px'; this.ruleBox.style.top = L.dock.y - (L.wide ? 30 : L.roomy ? 74 * L.k : 56) + 'px'; this.ruleBox.style.left = L.field.x + 'px'; this.ruleBox.style.width = L.field.w + 'px';
     this.arrange?.(full); if (this.itemKey !== (this.itemKey = [L.dock.h, L.itemH, L.itemRoom, W].join())) this.buildItems(this.t.view());
   }
   // --- jokers and items
   buildJokers(v) {
     this.lineup.cancel();
+    releaseCanvases(this.jokerBox);
     this.jokerBox.replaceChildren();
     for (const j of this.jk || []) j.sp.gone();
     this.jk=v.jokers.map(j=>{
@@ -110,9 +120,9 @@ export class TableScreen {
     if (this.game.id==='lie') this.mode(v);
     this.draw(v,0);
   }
-  placeJokers(redraw) {
+  placeJokers() {
     const L = this.L; if (!L || !this.jk) return; const n = this.jk.length, jw = L.jw, step = n ? Math.min(jw + 7, (L.jokers.w - jw) / Math.max(1, n - 1)) : 0, x0 = L.wide ? L.jokers.x + jw / 2 : this.W / 2 - step * (n - 1) / 2;
-    this.jk.forEach((o, i) => { o.i = i; const d = this.run.s.jokers[i] || o.j; if (o.w !== jw || redraw) { o.w = jw; o.el.style.width = jw + 'px'; o.el.style.height = jw * 1.4 + 'px'; o.el.style.marginLeft = -jw / 2 + 'px'; o.el.style.marginTop = -jw * .7 + 'px'; o.el.querySelector('.pic')?.remove(); o.el.querySelector('.fin')?.remove(); o.el.querySelector('.useit')?.remove(); o.el.append(livingPortrait(this.game, o.j.id, jw)); if (d.finish) o.el.append(h('i.fin.' + d.finish)); if (o.j.active) o.el.append(h('i.useit', icon('tap'))); } o.sp.to(x0 + i * step, L.jokers.y + jw * .7, ((i * 37) % 5 - 2) * .7, 1); if (!o.set) { o.sp.jump(); o.set = true; } });
+    this.jk.forEach((o, i) => { o.i = i; const d = this.run.s.jokers[i] || o.j; if (o.w !== jw) { releaseCanvases(o.el); o.w = jw; o.el.style.width = jw + 'px'; o.el.style.height = jw * 1.4 + 'px'; o.el.style.marginLeft = -jw / 2 + 'px'; o.el.style.marginTop = -jw * .7 + 'px'; o.el.querySelector('.pic')?.remove(); o.el.querySelector('.fin')?.remove(); o.el.querySelector('.useit')?.remove(); o.el.append(livingPortrait(this.game, o.j.id, jw)); if (d.finish) o.el.append(h('i.fin.' + d.finish)); if (o.j.active) o.el.append(h('i.useit', icon('tap'))); } o.sp.to(x0 + i * step, L.jokers.y + jw * .7, ((i * 37) % 5 - 2) * .7, 1); if (!o.set) { o.sp.jump(); o.set = true; } });
   }
   syncJokers(v) {
     v.jokers.forEach((j,i)=>{
@@ -237,7 +247,20 @@ export class TableScreen {
   comboName(s) { return s.name || this.game.combos[s.id]?.name || s.id; }
   // --- time
   sync(at) { const n = now(), t = at != null && Math.abs(at - n) < 400 ? at : n; /* some phones' event clocks drift after sleep */ const d = Math.max(0, t - this.lastT) * this.scale; if (d > 0) { this.t.tick(d); this.lastT = t; } }
-  frame(dt, t) { const lg = this.score.textContent.length + this.goal.textContent.length > 14; if (lg !== this._lg) this.hud.classList.toggle('long', this._lg = lg); for (const r of Object.values(this.rivals)) r.tick(t); if (this.paused || this.busy || this.over) { this.lastT = t; return; } if (t > this.lastT) this.sync(t); this.pump(); if (!this.busy) this.draw(this.t.view(), dt); }
+  get paused() { return this._paused; }
+  set paused(value) {
+    this._paused = value;
+    if (value) {
+      this.stopFrame?.();
+      this.stopFrame = null;
+    } else if (!this.dead && !this.stopFrame) {
+      this.stopFrame = loop.add((dt, t) => this.frame(dt, t));
+    }
+  }
+  frame(dt, t) {
+    if (this.dead || this.paused || document.hidden) return;
+    this.fx.step(dt);
+    const lg = this.score.textContent.length + this.goal.textContent.length > 14; if (lg !== this._lg) this.hud.classList.toggle('long', this._lg = lg); for (const r of Object.values(this.rivals)) r.tick(t); if (this.busy || this.over) { this.lastT = t; return; } if (t > this.lastT) this.sync(t); this.pump(); if (!this.busy) this.draw(this.t.view(), dt); }
   pump() { const e = this.t.drain(); if (e.length) this.events.push(...e); this.go(); }
   async go() { if (this.going) return; this.going = true; try { while (this.events.length && !this.dead) { const e = this.events.shift(), f = this['on_' + e.type]; let r; try { r = f?.call(this, e); } catch (x) { console.error(e.type, x); } if (r?.then) { this.lineup.cancel(); this.busy++; try { await r; } catch (x) { console.error(e.type, x); } this.busy--; this.lastT = now(); } } } finally { this.going = false; } }
   pause() { if (this.over) return; this.lineup.cancel(); this.paused = true; this.app.pauseMenu(this); }
@@ -264,11 +287,32 @@ export class TableScreen {
   on_item(e) { this.buildItems(this.t.view()); const el = this.items.lastChild; if (el) pop(el, 1.6, 400); sfx('item'); }
   on_spell() { this.buildItems(this.t.view()); sfx('power'); }
   on_jokerNew() { this.buildJokers(this.t.view()); this.layout(); }
-  on_jokerGone(e) { this.lineup.cancel(); const o = this.jk[e.i]; if (o) { this.fx.burst(o.sp.x, o.sp.y, { n: 22, c: ['#cdbb8c', '#8f7e5f', '#e9d9b0'] }); o.sp.gone(); o.el.remove(); this.jk.splice(e.i, 1); this.placeJokers(); } sfx('crack'); }
+  on_jokerGone(e) { this.lineup.cancel(); const o = this.jk[e.i]; if (o) { this.fx.burst(o.sp.x, o.sp.y, { n: 22, c: ['#cdbb8c', '#8f7e5f', '#e9d9b0'] }); o.sp.gone(); releaseCanvases(o.el); o.el.remove(); this.jk.splice(e.i, 1); this.placeJokers(); } sfx('crack'); }
   on_saved(e) { this.jokerPop(e.i); this.shout(this.game.jokers[e.id]?.name.split(',')[0] || 'Saved', 'gold', 1500, 'You are still in'); sfx('saved'); this.flash('rgba(120,220,190,.5)', 500); return wait(500); }
   on_race(e) { const r = this.rivals[e.seat]; if (!r) return; r.el.classList.add('racing'); r.race.firstChild.style.transform = `scaleX(${clamp(e.score / e.bet, 0, 1)})`; r.el.classList.toggle('danger', e.score / e.bet > .7); this.label('+' + num(e.gain), r.cx, r.cy + this.L.ph * .5, 'bad', 900); }
   on_freeze(e) { for (const r of e.seat == null ? Object.values(this.rivals) : [this.rivals[e.seat]]) if (r) r.el.classList.add('frozen'); sfx('freeze'); this.flash('rgba(150,210,235,.35)', 300); }
   on_rules() { const v = this.t.view(); if (!this.t.s?.rules?.race) for (const r of Object.values(this.rivals)) r.el.classList.remove('racing', 'danger'); this.setBar(v.score, v.bet); this.goal.textContent = num(v.bet); }
-  destroy() { this.lineup.destroy(); this.dead = true; clearTimeout(this.slowT); this.glint?.cancel(); cancelAnimationFrame(this.score?._r); this.offs.forEach(f => f()); this.fx.gone(); for (const c of this.cards.values()) c.remove(); for (const r of Object.values(this.rivals)) r.sp.gone(); for (const j of this.jk || []) j.sp.gone(); this.el.remove(); }
+  destroy() {
+    this.lineup.destroy();
+    this.dead = true;
+    this.stopFrame?.();
+    this.cancelWarm?.();
+    clearTimeout(this.slowT);
+    this.glint?.cancel();
+    cancelAnimationFrame(this.score?._r);
+    cancelAnimationFrame(this.goldN?._r);
+    this.offs.forEach(f => f());
+    this.fx.gone();
+    for (const c of this.cards.values()) c.remove();
+    for (const r of Object.values(this.rivals)) {
+      clearTimeout(r.tm);
+      clearTimeout(r.st);
+      clearTimeout(r.blinkTimer);
+      r.sp.gone();
+    }
+    for (const j of this.jk || []) j.sp.gone();
+    releaseCanvases(this.el);
+    this.el.remove();
+  }
 }
 export { handArt, LOOKS, portrait };

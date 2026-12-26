@@ -196,17 +196,19 @@ export class Profile {
   // How far along a need is, against one game's numbers or both together
   progress(need, games) {
     const list = games.map(g => this.s[g]);
-    const wonDecks = g => Object.keys(g.marks).filter(d => g.marks[d] > 0);
+    // Ignore retired IDs when computing new goals, just as Collection does.
+    // Previously unlocked rewards remain open.
+    const wonDecks = id => Object.keys(GAME_LIST[id].decks).filter(d => this.s[id].marks[d] > 0);
+    if (need.decks || need.stat === 'decksWon') return { have: sum(games, id => wonDecks(id).length), need: need.decks || need.n };
     if (need.stat) return { have: sum(list, g => g.stats[need.stat] || 0), need: need.n };
     if (need.combo) return { have: sum(list, g => sum([].concat(need.combo), c => g.combos[c] || 0)), need: need.n };
     if (need.best) return { have: most(list, g => g.best[need.best] || 0), need: need.n };
     if (need.runBest) return { have: most(list, g => g.runBest[need.runBest] || 0), need: need.n };
     if (need.wins) return { have: sum(list, g => g.wins), need: need.wins };
-    if (need.decks) return { have: sum(list, g => wonDecks(g).length), need: need.decks };
-    if (need.found) return { have: sum(list, g => Object.keys((g.found && g.found.joker) || {}).length), need: need.found };
+    if (need.found) return { have: sum(games, id => Object.keys(GAME_LIST[id].jokers).filter(k => this.found(id, 'joker', k)).length), need: need.found };
     if (need.winDeck) return { have: list.some(g => g.marks[need.winDeck]) ? 1 : 0, need: 1 };
     if (need.winDecks) return { have: need.winDecks.filter(d => list.some(g => g.marks[d])).length, need: need.winDecks.length };
-    if (need.winHeart) return { have: list.some(g => Object.values(g.marks).some(h => h >= need.winHeart)) ? 1 : 0, need: 1 };
+    if (need.winHeart) return { have: games.some(id => wonDecks(id).some(d => this.s[id].marks[d] >= need.winHeart)) ? 1 : 0, need: 1 };
     return { have: 0, need: 1 };
   }
 
@@ -221,7 +223,7 @@ export class Profile {
     if (open) return {text,have:p.need,need:p.need,done:true};
     if (floor>tables) {
       const earned=p.have>=p.need;
-      const detail=earned?'Goal met.':text+(p.need>1?' ('+p.have+'/'+p.need+')':'')+'.';
+      const detail=text+(earned?' (done)':p.need>1?' ('+p.have+'/'+p.need+')':'')+'.';
       return {text:detail+' Win '+floor+' tables in total.',have:tables,need:floor,done:false};
     }
     return {text, have:Math.min(p.have,p.need),need:p.need,done:p.have>=p.need};
@@ -272,7 +274,7 @@ export class Profile {
         credit(g, r.deck, r.heart);
         g.marks[r.deck] = Math.max(g.marks[r.deck] || 0, r.heart);
         for (const j of r.jokers) g.jokerMarks[j.id] = Math.max(g.jokerMarks[j.id] || 0, r.heart);
-        g.stats.decksWon = Object.keys(g.marks).length;
+        g.stats.decksWon = Object.keys(GAME_LIST[r.game].decks).filter(d => g.marks[d] > 0).length;
       }
     }
     updateRecords(g, run, finished);

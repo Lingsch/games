@@ -74,21 +74,66 @@ export const music = (id, o) => { try { player?.music(id, o); } catch {} };
 export const canBuzz = 'vibrate' in navigator && matchMedia('(pointer:coarse)').matches; export const buzz = p => { try { if (set.buzz && canBuzz) navigator.vibrate(p); } catch {} };
 export const beat = (o) => { try { player?.beat?.(o); } catch {} };
 
-// --- one loop for the whole game
-const fns = new Set(); let last = 0;
-export const loop = { add(f) { fns.add(f); return () => fns.delete(f); } };
-function frame(t) { const dt = Math.min(64, t - last || 16); last = t; for (const f of [...fns]) { try { f(dt, t); } catch (e) { console.error(e); } } requestAnimationFrame(frame); }
-requestAnimationFrame(t => { last = t; frame(t); });
+// One clock for live tables, input and moving springs. An idle menu or a
+// paused table does not need a frame. Discard wall time spent off screen.
+const live = new Set();
+let listenersForFrame = [], last = null, request = null, away = false;
+function scheduleFrame() {
+  if (!away && !document.hidden && (live.size || listenersForFrame.length)) {
+    if (request == null) request = requestAnimationFrame(frame);
+  } else {
+    if (request != null) cancelAnimationFrame(request);
+    request = last = null;
+  }
+}
+export const loop = {
+  add(f) {
+    // Copy only on a subscription change, so a frame can run through its
+    // original list even when a callback opens a menu or changes tables.
+    if (!listenersForFrame.includes(f)) listenersForFrame = [...listenersForFrame, f];
+    scheduleFrame();
+    return () => {
+      listenersForFrame = listenersForFrame.filter(fn => fn !== f);
+      scheduleFrame();
+    };
+  }
+};
+function frame(t) {
+  request = null;
+  if (document.hidden || away) { last = null; return; }
+  const dt = Math.min(64, t - (last ?? t) || 16);
+  last = t;
+  for (const s of live) {
+    try { s.step(dt); } catch (e) { console.error(e); }
+    if (s.sleep) live.delete(s);
+  }
+  for (const f of listenersForFrame) {
+    try { f(dt, t); } catch (e) { console.error(e); }
+  }
+  scheduleFrame();
+}
+document.addEventListener('visibilitychange', scheduleFrame);
+function stopFrames() { away = true; scheduleFrame(); }
+function startFrames() { away = false; scheduleFrame(); }
+addEventListener('pagehide', stopFrames);
+addEventListener('pageshow', startFrames);
+document.addEventListener('freeze', stopFrames);
+document.addEventListener('resume', startFrames);
 
 // --- springs: anything that sits on the table
-const live = new Set();
 export class Spr {
-  constructor(el, o = {}) { this.el = el; this.x = o.x || 0; this.y = o.y || 0; this.r = o.r || 0; this.s = o.s ?? 1; this.tx = this.x; this.ty = this.y; this.tr = this.r; this.ts = this.s; this.vx = this.vy = this.vr = this.vs = 0; this.k = o.k || 260; this.d = o.d || 24; this.z = o.z || 0; this.fly = null; this.ox = this.oy = 0; live.add(this); this.draw(); }
-  to(x, y, r, s) { if (x != null) this.tx = x; if (y != null) this.ty = y; if (r != null) this.tr = r; if (s != null) this.ts = s; this.sleep = false; return this; }
+  constructor(el, o = {}) { this.el = el; this.x = o.x || 0; this.y = o.y || 0; this.r = o.r || 0; this.s = o.s ?? 1; this.tx = this.x; this.ty = this.y; this.tr = this.r; this.ts = this.s; this.vx = this.vy = this.vr = this.vs = 0; this.k = o.k || 260; this.d = o.d || 24; this.z = o.z || 0; this.fly = null; this.ox = this.oy = 0; this.sleep = true; this.draw(); }
+  wake() {
+    if (this.removed || !this.sleep) return;
+    this.sleep = false;
+    live.add(this);
+    scheduleFrame();
+  }
+  to(x, y, r, s) { if (x != null) this.tx = x; if (y != null) this.ty = y; if (r != null) this.tr = r; if (s != null) this.ts = s; this.wake(); return this; }
   jump(x, y, r, s) { this.to(x, y, r, s); this.x = this.tx; this.y = this.ty; this.r = this.tr; this.s = this.ts; this.vx = this.vy = this.vr = this.vs = 0; this.draw(); return this; }
-  kick(vs = 3, vr = 0, vy = 0, vx = 0) { if (set.calm) return this; this.vs += vs; this.vr += vr; this.vy += vy; this.vx += vx; this.sleep = false; return this; }
+  kick(vs = 3, vr = 0, vy = 0, vx = 0) { if (set.calm) return this; this.vs += vs; this.vr += vr; this.vy += vy; this.vx += vx; this.wake(); return this; }
   // travel in exactly ms, for things that must land on time
-  toss(x, y, r, s, ms, lift = 0) { this.tx = x; this.ty = y; this.tr = r; this.ts = s; this.sleep = false; return new Promise(done => { this.fly?.done?.(); this.fly = { x0: this.x, y0: this.y, r0: this.r, s0: this.s, t: 0, ms: Math.max(1, ms), lift, done }; }); }
+  toss(x, y, r, s, ms, lift = 0) { this.tx = x; this.ty = y; this.tr = r; this.ts = s; if (this.removed) return Promise.resolve(); this.wake(); return new Promise(done => { this.fly?.done?.(); this.fly = { x0: this.x, y0: this.y, r0: this.r, s0: this.s, t: 0, ms: Math.max(1, ms), lift, done }; }); }
   step(dt) {
     if (set.calm && (this.fly || !this.sleep)) {
       // Keep the exact landing time even without the arc.
@@ -107,9 +152,8 @@ export class Spr {
     if (m < .06) { this.x = this.tx; this.y = this.ty; this.r = this.tr; this.s = this.ts; this.sleep = true; } this.draw();
   }
   draw() { this.el.style.transform = `translate3d(${this.x.toFixed(2)}px,${this.y.toFixed(2)}px,0) rotate(${this.r.toFixed(2)}deg) scale(${this.s.toFixed(4)})`; }
-  gone() { live.delete(this); this.fly?.done?.(); this.fly = null; }
+  gone() { this.removed = true; live.delete(this); this.fly?.done?.(); this.fly = null; }
 }
-loop.add(dt => { for (const s of [...live]) s.step(dt); });
 
 // numbers that roll to their new value
 export function roll(el, to, ms = 320, fmt = num) { const from = el._v ?? to; el._v = to; cancelAnimationFrame(el._r); if (set.calm || from === to || ms <= 0) { el.textContent = fmt(to); return; } const t0 = now(); const f = t => { const p = clamp((t - t0) / ms, 0, 1), e = 1 - (1 - p) ** 3; el.textContent = fmt(p < 1 ? lerp(from, to, e) : to); if (p < 1) el._r = requestAnimationFrame(f); }; el._r = requestAnimationFrame(f); }

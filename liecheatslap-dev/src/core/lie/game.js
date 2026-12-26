@@ -42,7 +42,7 @@ const CROWD = ['loud_relative', 'false_friend', 'street_argument'];             
 const COUNTING = [undefined, 'skips'];                                              // decks where the count goes from rank to rank
 
 export const LIE = {
-  id: 'lie', name: 'Lie',
+  id: 'lie',
   hearts: HEARTS, decks: DECKS, combos: READS, startCombos: [], extraCombos: [],
   rivals: RIVALS, gatekeepers: GATEKEEPERS,
   jokers: byId(TEXT.JOKERS.map(j => ({ ...j, ...(JOKER_GOALS[j.id] || null) }))), gods: byId(TEXT.GODS),

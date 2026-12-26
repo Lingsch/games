@@ -47,7 +47,11 @@ function shared(g) {
       ['Recruit {Abacus the Barn Owl} to compare your visible hand with the original deck. If the display reads sevens 3/4, three of the four sevens are in your hand. A rival claiming two sevens looks suspicious. Wild cards and special rules can help them.','A correct call gives 2 extra mult per matching card you hold, up to 6. The counter never looks at rival hands or hidden cards. The Common Critter {Tally the Sheep} instead shows how many matching cards are still unaccounted for when a rival makes a claim.'] },
     { id:'rentals', section:'run', title:'Renting a ' + G.cast.one, terms:'market shop temporary bargains discounted price rental',
       paragraphs:[`From difficulty 3 and gate 2, a market may offer an Uncommon or Rare ${G.cast.one} at about one third of its price. Look for {3-table rental} beside the name. It takes a slot in your row, has no resale value and leaves after three tables you play. Skipping a table keeps the remaining uses.`] },
-    { id: 'controls', title: 'Card speed and controls', terms: 'NPC rival fast slow slider counting keyboard shortcut pause time settings',
+    west ? { id: 'controls', title: 'Card speed and controls', terms: 'deal animation dealer hit stand sleeve swap keyboard shortcut pause speed settings',
+      paragraphs: ['Tap {Hit} or {Stand}. To swap, tap a card in your hand to preview the new total and heat, then tap {Swap}. Tap {Count} for the running count or {Heat} for the inspection limit.',
+        'In {Settings}, {Rival card speed} changes deal and reveal animations. {Counting speed} changes the score animation. Neither changes the cards or the number of deals.'],
+      keys: [['Hit', 'H'], ['Stand', 'S'], ['Select a card', '1 to 9'], ['Swap', 'X'], ['Running count', 'C'], ['Next deal', 'Enter'], ['Pause or close a menu', 'Esc']] }
+    : { id: 'controls', title: 'Card speed and controls', terms: 'NPC rival fast slow slider counting keyboard shortcut pause time settings',
       paragraphs: ['Open {Settings} from the title or pause menu. {Rival card speed} changes how long other players wait to play a card. At 2× they take half as long. {Counting speed} changes how fast the score appears.',
         slap ? 'When you can slap, the normal wait stays in place. Your rivals react at the same speed. Your own turns and the time to score a Perfect or Great slap stay the same.' :
           'The speed setting leaves your own turn and the time to challenge a claim unchanged.',
@@ -56,8 +60,9 @@ function shared(g) {
     { id: 'progress', section: 'run', title: 'Mastering a deck', terms: 'hearts ribbons difficulty record decks levels wins unlock ladder complete',
       paragraphs: [`Each deck has eight ${west ? 'badges' : slap ? 'hearts' : 'ribbons'}. Start with {${west ? 'Greenhorn' : slap ? 'Feather' : 'Chick'}} and win a full run to open {${west ? 'Drifter' : slap ? 'Reed' : 'Duck'}} for that deck. Win each difficulty in order to master it.`,
         'Some rewards also require a total number of tables won in this game. Both goals count from the start. If you meet one first, it stays earned. Skips add no wins.',
+        `Newly unlocked ${G.cast.many} can appear from your next run. The current run keeps the selection it started with.`,
         'A check means you already won. Replay any open difficulty or try the next one. Wins on one deck never skip a level on another.',
-        'See every deck in {Collection} under {Record}. Tap a deck to play or tap its lock to see how to earn it. Only normal runs count. Classic, Trials, Custom and runs helped by the test panel earn no checks.'] },
+        'See every deck in {Collection} under {Record}. Tap a deck to play or tap its lock to see how to earn it. Only normal runs count. Classic, Trials and Custom earn no checks.'] },
     { id: 'achievements', section: 'run', title: 'Achievements and pins', terms: 'collection medal enamel reward badge completion grandmaster',
       paragraphs: ['In {Collection}, open {Achievements} to see the 12 pins for this game and four shared pins. Your existing records count. Tap a pin to see its goal and your progress.',
         'Tap an earned pin to wear it on the title screen and in Progress. Each game remembers one pin on this device. You can wear a shared pin in all three games.',
@@ -90,18 +95,24 @@ function shared(g) {
     }] : [{id:'gods',section:'run',title:'God cards',terms:'slap combo upgrades levels',
       paragraphs:['A God card raises one combo for the rest of this run. Order {Raise a combo} to apply your pick immediately. God cards bought from {Today’s stock} stay in your items until you use them. Some combos must be learned at the market before their cards appear.'],
       goods:Object.values(G.gods).map(d=>['god',d.name,G.text('god',d.id),d.id])}]),
-    ...['spell','amulet'].map(kind=>{
-      const defs = Object.values(G[kind+'s']);
-      return {id:kind+'s',section:'run',title:kind==='spell'?'Spells':'Amulets',
-        terms:defs.map(d=>d.name).join(' '),
-        paragraphs:[kind==='spell'?'Use each spell once. Some work at the table, others change the cards in your deck between tables.':
-          'One amulet is offered per gate. Its effect lasts for the rest of the run. Some amulets appear only after you buy their first level.'],
-        goods:defs.map(d=>[kind,d.name,G.text(kind,d.id),d.id])};
-    }),
+    ...[
+      ['spell','Spells','Use each spell once. Some work at the table, others change your deck between tables. Tap a spell to inspect its effect.'],
+      ['amulet','Amulets','One amulet is offered per gate. Its effect lasts for the rest of the run. Some amulets appear only after you buy their first level.'],
+      ['curse','Curses','Order {Take a curse} in the market. Check each choice before you take it. The effect and its cost both apply immediately.'],
+    ].map(([kind,title,description])=>({
+      id:kind+'s', section:'run', title, paragraphs:[description],
+      goods:Object.values(G[kind+'s']).map(d=>[kind,d.name,G.text(kind,d.id),d.id]),
+    })),
+    {id:'omens',section:'run',title:'Omens',terms:'skip table reward',
+      paragraphs:['Skip a regular table to take its omen. You get no payout or market visit for the skipped table.'],
+      entries:Object.values(G.omens).map(d=>[d.name,G.text('omen',d.id)])},
+    {id:'finishes',section:'run',title:'Finishes',terms:'slot space row',
+      paragraphs:[`A ${G.cast.one} can have one finish. Look for {${G.spells.s_shine.name}} to try adding a finish or {${G.omens.o_shine.name}} to guarantee one on your next purchase of a ${G.cast.one}.`],
+      entries:Object.values(G.finishes).map(d=>[d.name,G.text('finish',d.id)])},
     { id: 'legends', section: 'run', title: G.cast.legends, terms: 'legendaries rarity rare ' + legends.map(j => j.name).join(' '),
       paragraphs: [
         'Order {Take a curse} and look for {' + G.curses.c_soul.name + '}. The {' + G.omens.o_grave.name + '} omen also offers a choice of curses for free. Refreshing stock never turns up a Legendary.',
-        `There are {10 ${G.cast.legends}} in ${G.cast.group}. These are the Legendary cards in this game. Some have unlock goals. Tap a lock in {Collection} to see the goal. Each of the final three {Trials} lends you one to try. Trial cards stay in the trial.`,
+        `There are {${legends.length} ${G.cast.legends}} in ${G.cast.group}. These are the Legendary cards in this game. Some have unlock goals. Tap a lock in {Collection} to see the goal. Each of the final three {Trials} lends you one to try. Trial cards stay in the trial.`,
         `Trade your cheapest ${G.cast.one} for a random {Legendary}. If your row is empty, you still get one. A full row is fine. If your cheapest ${G.cast.one} takes up no space, its replacement can fit there too.`,
       ],
       goods: legends.map(j => ['joker', j.name, G.text('joker', j.id), j.id]),
@@ -176,10 +187,11 @@ function topicsFor(g) {
     terms: 'boss gatekeeper ' + k.title, paragraphs: [k.text.replace(/\.?$/, '.'), ...(k.id === 'khepri' ? base.find(t => t.id === 'turnover').paragraphs.slice(1) : [g==='cheat'?CHEAT_TIPS[k.id]:tips[k.id]].filter(Boolean))],
     examples: k.id === 'khepri' ? base.find(t => t.id === 'turnover').examples : undefined,
   }));
-  return [...base, ...shared(g).filter(t=>g!=='cheat'||!['count-cards','controls'].includes(t.id)), ...materialTopics(G), ...keepers].map(t => {
+  return [...base, ...shared(g).filter(t=>g!=='cheat'||t.id!=='count-cards'), ...materialTopics(G), ...keepers].map(t => {
     const group = t.group || (t.section === 'run' ? 'The run' : 'Getting started');
     return { ...t, section: t.section || 'basics', group,
-      search: plain([t.title, t.terms, group, ...t.paragraphs, ...(t.examples || []).map(e => e.text)].join(' ')) };
+      search: plain([t.title, t.terms, group, ...t.paragraphs, ...(t.examples || []).map(e => e.text),
+        ...(t.goods || []).map(([,name,desc])=>name+' '+desc), ...(t.entries || []).flat()].join(' ')) };
   });
 }
 
@@ -194,9 +206,11 @@ function article(g, t) {
       g === 'slap' && t.id !== 'vocab' && cards.length > 1
         ? h('div.orderline', (t.id === 'turnover' || t.keeper === 'khepri') ? h('strong', i ? 'After' : 'Before') : null, 'Bottom → Top') : null,
       sequence(cards, false, g), h('figcaption', text))),
+    t.entries ? h('div.marklist', t.entries.map(([name,desc]) =>
+      h('div.markrow', h('div', h('h3', name), rich(desc))))) : null,
     t.goods ? h('div.kinds', t.goods.map(([kind, name, desc, item]) => {
       const id = item || Object.keys(G[kind + 's'])[0];
-      if (t.id === 'legends') {
+      if (item) {
         return h('button.kind.legend-preview', {tap:()=>detail({game:G,kind,id}), 'aria-label':'Inspect ' + name},
           h('div',{style:{width:'58px'}},goodPicture(G,{kind,id},58)),
           h('p',h('b',name + '. '),rich(desc)));
@@ -232,6 +246,14 @@ export function openGuide(game, initial = '') {
         btn('Back to index', index, 'small quiet'),
         next ? btn('Next · ' + next.title, () => show(next.id), 'small') : null));
       body.scrollTop = 0; back.focus({preventScroll:true});
+      // Bring the matching item into view on long reference pages.
+      const q = plain(query);
+      if (q && !plain(topic.title).includes(q)) {
+        const rows = [...body.querySelectorAll('.kind,.markrow')];
+        const match = rows.find(row=>plain(row.querySelector('b,h3')?.textContent || '').includes(q))
+          || rows.find(row=>plain(row.textContent).includes(q));
+        match?.scrollIntoView({block:'center'});
+      }
     }
     function index() {
       const modes = h('div.gmodes', Object.keys(names).map(id => h('button', {

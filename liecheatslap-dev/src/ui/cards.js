@@ -22,7 +22,43 @@ export function picture(kind, o, css, big = true) { // a fresh canvas showing th
 export const warm = (kind, o, css) => master(kind, o, Math.round(css * DPR / 4) * 4);
 
 // Paint faces ahead of time, a few per frame, so nothing hitches when it first turns over
-let warming = 0; export function warmFaces(cards, css, game) { const id = ++warming, list = []; for (const s of 'SHDC') for (let r = 1; r < 14; r++) list.push({ rank: r, suit: s }); for (const c of cards || []) if (c.up || c.seal || c.mark || !c.rank) list.push(c); const go = () => { if (id !== warming) return; const t = performance.now(); while (list.length && performance.now() - t < 7) warm('face', { ...list.shift(), game }, css); if (list.length) setTimeout(go, 34); }; setTimeout(go, 260); }
+let warming;
+export function warmFaces(cards, css, game) {
+  warming?.cancel();
+  const list = [];
+  for (const suit of 'SHDC') for (let rank = 1; rank < 14; rank++) list.push({ rank, suit });
+  for (const c of cards || []) if (c.up || c.seal || c.mark || !c.rank) list.push(c);
+  const job = warming = {
+    cancel() {
+      clearTimeout(job.timer);
+      document.removeEventListener('visibilitychange', resume);
+      if (warming === job) warming = null;
+    }
+  };
+  function resume() {
+    if (document.hidden) return;
+    document.removeEventListener('visibilitychange', resume);
+    job.timer = setTimeout(go, 260);
+  }
+  function go() {
+    if (document.hidden) return document.addEventListener('visibilitychange', resume);
+    const t = now();
+    while (list.length && now() - t < 7) warm('face', { ...list.shift(), game }, css);
+    if (list.length) job.timer = setTimeout(go, 34);
+    else job.cancel();
+  }
+  job.timer = setTimeout(go, 260);
+  return job.cancel;
+}
+
+// These are display copies, never the LRU masters. Dropping the backing
+// stores explicitly avoids waiting for a phone to collect detached screens.
+export function releaseCanvases(root) {
+  for (const canvas of root.querySelectorAll('canvas')) {
+    canvas.stopPortrait?.();
+    canvas.width = canvas.height = 0;
+  }
+}
 
 // A thing in the shop, a jar or your row: joker, god, spell, curse, amulet, jar, card
 export function goodPicture(game, g, css) {
@@ -64,7 +100,12 @@ export function livingPortrait(game, id, css, context='table') {
   const w = card.width, ctx = card.getContext('2d');
   const hash = [...id].reduce((n,c) => (n*31+c.charCodeAt(0))>>>0,0);
   const shelf = context === 'shelf';
-  let reset, reacting = false;
+  let reset, start, nextBlink, reacting = false;
+  card.stopPortrait = () => {
+    clearTimeout(start);
+    clearTimeout(reset);
+    clearTimeout(nextBlink);
+  };
   const frame = (pose, cached) => master('joker', { ...art, pose }, w, cached);
   const warm = pose => requestFrameJob(() => {
     if (card.isConnected && !card.closest('.out')) frame(pose, false);
@@ -99,17 +140,17 @@ export function livingPortrait(game, id, css, context='table') {
   }
   function blink() {
     if (!card.isConnected) return;
-    if (!reacting && (!shelf || !document.querySelector('.over'))) paint('idle',145 + hash%58);
-    setTimeout(blink, 3550 + hash%2100);
+    if (!reacting && !document.hidden && (!card.closest('.table') || !document.querySelector('.over:not(.out)')) && (!shelf || !document.querySelector('.over'))) paint('idle',145 + hash%58);
+    nextBlink = setTimeout(blink, 3550 + hash%2100);
   }
   card.respond = () => paint('react', 365);
   if (!set.calm) {
-    setTimeout(() => {
+    start = setTimeout(() => {
       if (!card.isConnected) return;
       if (!shelf) warm('react');
       warm('idle');
     }, shelf ? 1800 + hash%750 : 40);
-    setTimeout(blink, (shelf ? 3050 : 1150) + hash%1300);
+    nextBlink = setTimeout(blink, (shelf ? 3050 : 1150) + hash%1300);
   }
   return card;
 }

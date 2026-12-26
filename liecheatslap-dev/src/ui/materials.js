@@ -18,7 +18,7 @@ const examples = {
     lie: 'Hold this card and 10 mult becomes 12 mult. Playing it gives up the bonus until you get it back.',
   },
   malachite: {
-    cheat:'An Opal heart and a spade can make a Flush. The card keeps its number.',
+    cheat:'An Opal heart and a spade can score Same Suit. The heart keeps its number.',
     slap: 'For a Flush, this seven of hearts can join two spades. Its rank is still seven.',
     lie: 'This seven can be a truthful six, seven or eight. On a deck that asks for suits it still counts only as a heart.',
   },
@@ -46,7 +46,7 @@ export function materialTopics(G) {
     return {
       id: 'material-' + m.id, section: 'materials', group, title: m.name, material: m.id,
       terms: 'materials card spell bonus ' + spell.name, effect, spell,
-      paragraphs: [effect + '.', examples[m.id][G.id] || examples[m.id]],
+      paragraphs: [effect.replace(/\.?$/, '.'), examples[m.id][G.id] || examples[m.id]],
     };
   });
   return [overview, ...list, {

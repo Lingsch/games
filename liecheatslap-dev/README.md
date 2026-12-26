@@ -1,6 +1,54 @@
 # Lie, Cheat and Slap handoff
 
-25 December 2026, version 3.4.0.
+25 December 2026, version 3.5.0.
+
+## 3.5.0 Release candidate
+
+The release candidate keeps curve 340, all three themed casts, the in-game lineup controls and the animated score and victory sequences. It adds no dialogue or introductions.
+
+### What players can check
+
+- From the title, choose Settings and Save backups. Save a copy downloads one JSON file. Choose a backup shows the date, version, wins and save counts before replacing progress in all three modes. Undo last restore is available before starting or resuming a run or reloading. Restoring replaces the profile, nine run slots, seen tips and trial results. Preferences, device settings, credentials and other games stay out of the file. Regular site sync still applies to restored progress. Classic is unsaved.
+- A restore stages both sides locally before it touches a slot. A failed write rolls back. On launch the game attempts to recover interrupted transfers before starting sync. Preview and undo check for concurrent changes. SHA-256 catches accidental edits. Only import your own files.
+- A standalone file reload that sees unexpectedly empty storage retries once before opening. It retains only a presence flag for that tab. An unsuccessful retry gives a warning. Keep an exported backup before moving the file or clearing browser data.
+- On a phone, open the installed game once online. Check Settings for Ready offline. The worker verifies the installed page, keeps the last complete install after a broken update, and limits cache cleanup to this scope. Updated code starts on the next launch. The optional sync helper can time out without blocking play.
+- Active tables pause during page hide, visibility loss and freeze. Closing a pause menu returns to play without charging the time away. Idle menus and paused tables stop game frame work. Muting music or suspending audio stops its scheduling timer. A connected controller can still require input polling.
+- The guide adds searchable curses, omens and finishes, playable card examples and detailed item inspections. Wild cards show their actual chip values. Copy and trade-in previews explain what changes. Gold earned from selling counts toward a record even when spent immediately. Retired IDs no longer earn new unlocks. Existing rewards stay open.
+
+### Reproduce the candidate
+
+Run from this directory with the project's dependencies and Playwright available. Use CHROME to specify a local Chromium executable if necessary. Use developer builds only for local checks.
+
+```sh
+node tools/build.mjs --qa
+node tools/build.mjs --site
+node tools/build.mjs --portable
+node tools/build.mjs
+npm test
+node tools/check-resume.mjs
+for check in access cast file-reload journal performance pins polish practice recovery reference reorder results table-order transfer
+do
+  node "tools/check-$check.mjs" || exit 1
+done
+node tools/check-offline.mjs
+python3 tools/release.py
+```
+
+For an upgrade test, pass the previous dist/site directory to check-offline.mjs. For migration testing, pass one or more older developer folders as arguments to check-migration.mjs. The candidate test used 2.8.0 and 3.0.0 through 3.4.0. Each supplied 960 synthetic active saves covering every deck and difficulty. All 5,760 passed the checkpoint checks. These tests do not use real player data.
+
+For a balance regression, run the following on each engine with a fresh output file. Compare sorted lines. Both engines produced the same 1,920 rows. This checks for changes to outcomes and recorded run data. It does not measure human win rates.
+
+```sh
+PER_DECK=1 node tools/deck-scan.mjs candidate.jsonl 2 4 1,2,3,4,5,6,7,8 regular all RC35/
+```
+
+Use dist/site on Jon’s Games. Keep the existing shared sync helper at its current path. The independently hosted version in dist/portable has the same installable layout with local saves and no helper request. Use a separate origin for independent installations because browser storage is shared between paths on a single origin. The offline HTML and ZIP under dist/release are verified copies from the player builds. The ZIP contains only the standalone game, the six installable files, instructions and checksums. Keep scripts and QA output off player paths.
+
+### Asset record and remaining checks
+
+The project’s tools/font/make.py draws Lintel and Lintel Heavy. The shipped web fonts match all 85 glyph outlines and metrics per weight in the corresponding project TrueType files. The installation artwork has a drawing source in tools/icon.js. Game illustrations use the drawing code in src/art and src/ui. Audio is synthesized in src/audio. The player uses the two bundled web fonts and system fallbacks. The packaging check excludes external asset links, developer controls and sync dependencies from independent copies. This is a source inventory. Formal commercial clearance is separate.
+
+Before storefront distribution, check a real iPhone through an incoming call, lock, long session, offline cold launch and a transfer using Files. Listen on speakers and headphones. Check two authorized devices with the same private sync account, test a physical controller and have new players try each mode. Automated checks cover simulated input, motion preferences, audio state transitions and synthetic storage failures. They cannot measure physical power draw or player enjoyment.
 
 ## 3.4.0 Balance and table controls
 

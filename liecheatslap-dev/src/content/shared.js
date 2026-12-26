@@ -6,7 +6,7 @@ export const MATERIALS = [
   { id: 'carnelian', name: 'Carnelian', text: '{+4 mult} when it scores' },
   { id: 'alabaster', name: 'Alabaster', text: '{x1.5 mult} when it scores. {1 in 6} chance to shatter' },
   { id: 'basalt', name: 'Basalt', text: { slap: '{+60 chips} when it scores. No rank and no suit', lie: '{+60 chips} when it scores. No rank, so it is never the truth' } },
-  { id: 'gold', name: 'Gold Leaf', text: '{1 in 3} chance to pay {1 gold} when it scores' },
+  { id: 'gold', name: 'Gold Leaf', text: '{1 in 3} chance to earn {1 gold} when it scores' },
   { id: 'iron', name: 'Sky Iron', text: { slap: '{x1.1 mult} while it is in your stack', lie: '{x1.2 mult} while it is in your hand' } },
   { id: 'malachite', name: 'Malachite', text: { slap: 'Counts as {every suit}', lie: 'Also the truth for the rank {above and below}' } },
   { id: 'natron', name: 'Natron', text: { slap: 'When a rival takes it, it {comes straight back} to your stack', lie: 'If you would pick it up with the pile, it {leaves the round} instead' } },
@@ -51,7 +51,7 @@ export const SPELLS = [
   S('s_market', 'Spell for the Market', 'Pays what {all your jokers} would sell for, up to 50. You keep them'),
   S('s_company', 'Spell for Company', 'Gives you a {random joker}, if there is room'),
   S('s_again', 'Spell for Saying It Again', 'Gives you a copy of {the last spell or god card} you used'),
-  S('s_shine', 'Spell for a Bright Face', '{1 in 3} chance to give a random joker a {finish}'),
+  S('s_shine', 'Spell for a Bright Face', '{1 in 3} chance to give a {finish} to a random joker without one'),
 ];
 
 export const CURSES = [
@@ -62,7 +62,7 @@ export const CURSES = [
   S('c_onesuit', 'Curse of One Suit', 'All your cards become {the same suit}, chosen by chance. Lose half your gold'),
   S('c_grave', 'Curse of the Hungry Grave', 'Destroys {5 random cards}. Pays {20 gold}'),
   S('c_ennead', 'Curse of the Nine', { slap: 'Raises {every combo} by one level. Lose all your gold', lie: 'Raises {every move} by one level. Lose all your gold' }, { rare: true }),
-  S('c_soul', 'Curse of the Open Mouth', 'Gives you a {legendary joker}. Your cheapest joker is destroyed', { rare: true }),
+  S('c_soul', 'Curse of the Open Mouth', 'Recruit {one legendary joker}. Lose your cheapest joker if you have one', { rare: true }),
   S('c_guest', 'Curse of the Costly Guest', 'Gives you a {rare joker}. Lose all your gold'),
   S('c_crypt', 'Curse of the Crypt', 'Choose a card and get {2 copies} of it. Destroys 1 random card', { targets: { min: 1, max: 1 } }),
   S('c_ink', 'Curse of Fresh Ink', 'Stamps up to {2 cards} with a random cartouche, which does something extra. Lose 5 gold', { targets: { min: 1, max: 2 } }),

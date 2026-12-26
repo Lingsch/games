@@ -1,61 +1,103 @@
-// The whole game, including art and fonts, lives in one HTML file.
-// A missing icon or optional sync helper shouldn't prevent offline play.
-const V = 'lcs-1c0accd1f673', HOME = new URL('./', self.registration.scope).href;
-const EXTRA = ['manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', '../sync.js']
+// All gameplay, art and fonts are in one page. A refresh must never replace
+// that copy with a login screen, truncated page or a different deployment.
+const HOME = self.registration.scope;
+const V = 'lcs-2b3776eb3cbd', STORE = V + ':' + HOME;
+const EXTRA = ['manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png']
   .map(file => new URL(file, HOME).href);
-const SYNC = EXTRA[EXTRA.length - 1];
+const helper = '../sync.js';
+const SYNC = helper && new URL(helper, HOME).href;
+if (SYNC) EXTRA.push(SYNC);
 
+async function valid(response, url) {
+  if (response?.status !== 200 || response.redirected) return false;
+  const mime = response.headers.get('content-type')?.split(';')[0].trim().toLowerCase();
+  if (url === HOME) {
+    if (mime !== 'text/html') return false;
+    const bytes = await response.clone().arrayBuffer();
+    const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+    return V === 'lcs-' + Array.from(hash.slice(0, 6), b => b.toString(16).padStart(2, '0')).join('');
+  }
+  if (url === SYNC) return /^(text|application)\/(java|ecma)script$/.test(mime);
+  if (url.endsWith('.png')) return mime === 'image/png';
+  return !!(await response.clone().json()).start_url;
+}
+
+// Bound the download through the body read, including on a half-open connection.
+async function download(url, timeout) {
+  const ctrl = new AbortController(), limit = setTimeout(() => ctrl.abort(), timeout);
+  try {
+    const r = await fetch(url, { cache: 'no-cache', signal: ctrl.signal });
+    if (!await valid(r, url)) return null;
+    if (url !== HOME) await r.clone().arrayBuffer();
+    return r;
+  } catch { return null; }
+  finally { clearTimeout(limit); }
+}
 async function install() {
-  const cache = await caches.open(V);
-  const page = await fetch(HOME, { cache: 'reload' });
-  if (!page.ok) throw new Error('Could not download the game.');
+  const page = await download(HOME, 20000);
+  if (!page) throw new Error('Incomplete or mismatched game download.');
+  const cache = await caches.open(STORE);
   await cache.put(HOME, page);
   await Promise.allSettled(EXTRA.map(async url => {
-    const ctrl = new AbortController(), limit = setTimeout(() => ctrl.abort(), 5000);
-    try {
-      const response = await fetch(url, { cache: 'reload', signal: ctrl.signal });
-      if (response.ok) await cache.put(url, response);
-    } finally { clearTimeout(limit); }
+    const r = await download(url, 1800);
+    if (r) await cache.put(url, r);
   }));
   await self.skipWaiting();
 }
 self.addEventListener('install', e => e.waitUntil(install()));
+
+async function retire(key) {
+  if (key === STORE) return;
+  if (/^lcs-[0-9a-f]{12}:/.test(key) && key.slice(17) === HOME) return caches.delete(key);
+  // Before 3.5, caches lacked a scope suffix. Retire only those belonging
+  // entirely to this game. Other games and side-by-side installs share an origin.
+  if (!/^lcs-[0-9a-f]{12}$/.test(key)) return;
+  const urls = (await (await caches.open(key)).keys()).map(q => q.url);
+  if (urls.includes(HOME) && urls.every(url => url === HOME || EXTRA.includes(url))) await caches.delete(key);
+}
 self.addEventListener('activate', e => e.waitUntil((async () => {
-  for (const key of await caches.keys()) if (key.startsWith('lcs-') && key !== V) await caches.delete(key);
   await self.clients.claim();
+  await Promise.allSettled((await caches.keys()).map(retire));
 })()));
 
+async function saved(url) {
+  try {
+    const r = await caches.match(url, { cacheName: STORE });
+    return await valid(r, url) ? r : null;
+  } catch { return null; }
+}
+self.addEventListener('message', e => {
+  if (e.data === 'offline-check' && e.ports[0]) {
+    e.waitUntil(saved(HOME).then(r => e.ports[0].postMessage(!!r)));
+  }
+});
+
 self.addEventListener('fetch', e => {
-  const q = e.request;
-  if (q.method !== 'GET') return;
-  const url = new URL(q.url);
+  if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
   url.search = ''; url.hash = '';
-  const page = q.mode === 'navigate' && (url.href === HOME || url.href === HOME + 'index.html');
+  const page = e.request.mode === 'navigate' && (url.href === HOME || url.href === HOME + 'index.html');
   if (!page && !EXTRA.includes(url.href)) return;
   const key = page ? HOME : url.href;
-  // Keep network requests out of the way on an offline launch. When online
-  // the newest page wins, with a short fallback on unreliable connections.
-  const cache = caches.open(V).catch(() => null);
-  const local = cache.then(c => c?.match(key)).catch(() => null);
+  const local = saved(key);
+  // The browser checks sw.js on navigation. Only a fully installed worker
+  // can switch the game version. Never block a saved launch on the network.
   const network = (async () => {
-    if (self.navigator.onLine === false && await local) return null;
-    try {
-      const r = await fetch(q, page ? { cache: 'no-cache' } : undefined);
-      return r.ok ? r : null;
-    } catch { return null; }
+    if (self.navigator.onLine === false || (page && await local)) return null;
+    return download(key, page ? 20000 : 1200);
   })();
-  const fresh = network.then(r => {
-    if (!r) return null;
+  e.waitUntil(network.then(async r => {
+    if (!r) return;
     const copy = r.clone();
-    return cache.then(c => c?.put(key, copy)).catch(() => null);
-  });
-  e.waitUntil(fresh);
+    await (await caches.open(STORE)).put(key, copy);
+  }).catch(() => {}));
   e.respondWith((async () => {
-    const saved = await local;
-    const result = saved ? await Promise.race([network,
-      new Promise(resolve => setTimeout(() => resolve(null), page ? 2400 : 1200))]) : await network;
-    if (result || saved) return result || saved;
-    if (url.href === SYNC) return new Response('', { headers: { 'Content-Type': 'application/javascript' } });
+    const r = await network || await local;
+    if (r) return r;
+    if (key === SYNC) return new Response('', { headers: { 'Content-Type': 'application/javascript' } });
+    // Cache storage can be evicted independently of the service worker.
+    // Let an uncached online navigation fetch the current deployment.
+    if (page && self.navigator.onLine !== false) return fetch(e.request);
     return Response.error();
   })());
 });

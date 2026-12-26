@@ -10,7 +10,7 @@ export class Audio {
     const wake = () => {
       if (document.hidden) return;
       this.start();
-      if (this.ctx && this.ctx.state !== 'running') this.music('wake');
+      if (this.ctx && (this.hidden || this.ctx.state !== 'running')) this.music('wake');
     };
     for (const e of ['pointerdown', 'keydown', 'touchend']) addEventListener(e, wake, { passive:true, capture:true });
     addEventListener('pagehide', () => this.music('hush'));
@@ -19,13 +19,14 @@ export class Audio {
       if (k !== 'sound' && k !== 'music') return;
       this.levels();
       if (k === 'sound') this.play('sample');
+      else this.clock();
     });
   }
   start(given) {
     if (this.on && this.ctx.state !== 'closed') return;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC && !given) return;
-    clearInterval(this.tm);
+    this.stopClock();
     this.on = false;
     this.key = null;
     this.str = null;
@@ -39,9 +40,9 @@ export class Audio {
       c.onstatechange = () => {
         if (this.ctx !== c) return;
         if (c.state === 'closed') {
-          clearInterval(this.tm);
           this.on = false;
         } else if (c.state === 'running' && this.hidden) contextAction(c, 'suspend');
+        this.clock();
       };
     } catch {
       this.on = false;
@@ -132,9 +133,26 @@ export class Audio {
     if (f && allowEffect(this.last, id, performance.now())) f(this, this.ctx.currentTime + .001, o);
   }
   // --- music
+  // A suspended context cannot consume scheduled notes. Stop polling it
+  // until statechange (including phone interruptions) or a volume change.
+  stopClock() {
+    clearInterval(this.tm);
+    this.tm = null;
+  }
+  clock() {
+    if (!this.on || this.hidden || !level(set.music) || !this.song || this.ctx.state !== 'running') {
+      this.stopClock();
+    } else if (this.tm == null) {
+      // Muting doesn't stop the audio hardware. Leave a small lead on
+      // unmute, and never replay notes missed while the clock was off.
+      this.next = Math.max(this.next, this.ctx.currentTime + .1);
+      this.tm = setInterval(() => this.pump(), 40);
+    }
+  }
   music(id, o = {}) {
     if (id === 'hush') {
       this.hidden = true;
+      this.stopClock();
       if (this.ctx?.state === 'running') contextAction(this.ctx, 'suspend');
       return;
     }
@@ -142,12 +160,13 @@ export class Audio {
       const hidden = this.hidden;
       this.hidden = false;
       if (this.on && (hidden || this.ctx.state !== 'running')) contextAction(this.ctx, 'resume');
+      this.clock();
       return;
     }
     this.want = [id, o];
     this.gate = o.gate || 1;
     if (!this.on) return;
-    const key = [id, o.mode, !!o.boss].join(); if (this.key === key) return; this.key = key; this.song = TUNES[id === 'table' ? (o.boss ? 'boss' : 'table') : id in TUNES ? id : 'menu']; this.mode = o.mode || 'slap'; this.step = 0; this.next = this.ctx.currentTime + .12; this.heat = 0; this.root = this.mode === 'lie' ? 47 : 50; clearInterval(this.tm); if (this.song) this.tm = setInterval(() => this.pump(), 40);
+    const key = [id, o.mode, !!o.boss].join(); if (this.key === key) return; this.key = key; this.song = TUNES[id === 'table' ? (o.boss ? 'boss' : 'table') : id in TUNES ? id : 'menu']; this.mode = o.mode || 'slap'; this.step = 0; this.next = this.ctx.currentTime + .12; this.heat = 0; this.root = this.mode === 'lie' ? 47 : 50; this.stopClock(); this.clock();
   }
   pump() { const c = this.ctx; if (this.hidden || c.state !== 'running' || !level(set.music)) { this.next = Math.max(this.next, c.currentTime + .1); return; } if (this.next < c.currentTime - .4) this.next = c.currentTime + .06; while (this.next < c.currentTime + .14) { const s = this.song, bpm = Math.min(200, s.bpm + (s.climb || 0) * (this.gate - 1)), d = 60 / bpm / 4; try { s.play(this, this.next + (this.step % 2 ? d * (s.swing || 0) : 0), this.step, d); } catch (e) { console.error(e); } this.next += d; this.step++; } this.heat *= .9995; }
   beat(o) { if (o.n) this.heat = Math.min(1, o.n / 14); }

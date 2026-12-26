@@ -452,3 +452,19 @@ button.combo.down,.bosshelp.down{background:#f6e8b2}
   .withresult .effectnote{padding:8px 10px}
   .withresult .effectlayout>.acts .btn{min-height:42px}
 }
+
+/* Progress transfer */
+.settings .backupgo{margin:4px 0 3px}
+.save-list{border-block:1px solid #70512466;margin:10px 0;padding:6px 0}
+.save-list>div{display:flex;align-items:baseline;justify-content:space-between;gap:4px;flex-wrap:wrap;padding:5px 0;font-variant-numeric:tabular-nums}
+.save-list b{color:var(--a)}
+.backups .backup-status:not(:empty){margin:12px 0 0}
+.backups input[type=file][hidden]{display:none}
+@media(max-height:480px) and (min-width:560px){
+  .restore-preview .sheet.narrow,.backups .sheet.narrow{width:min(530px,100%);padding:14px 18px}
+  .restore-preview .stackb,.backups .stackb{flex-direction:row;flex-wrap:wrap;gap:7px;margin:9px 0 0}
+  .restore-preview .stackb button,.backups .stackb button{flex:1 0 40%}
+  .restore-preview .save-list{margin:6px 0;padding:4px 0}
+  .restore-preview .save-list>div{padding:2px 0}
+  .restore-preview p,.backups p{margin:5px 0}
+}
