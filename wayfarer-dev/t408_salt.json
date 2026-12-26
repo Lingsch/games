@@ -1,0 +1,44 @@
+{
+  "url": "wayfarer/index.html",
+  "viewport": [960, 640],
+  "ready": "!!window.wf && !!document.querySelector('#title button')",
+  "timeout": 180,
+  "steps": [
+    {
+      "js": "(async()=>{const {G,S,X,Gm,R}=wf;R.newGame({name:'Coast test',people:'human',calling:'sellsword',look:{seed:'coast'}});document.getElementById('title').classList.add('hide');G.titleCam=false;Gm.startGame();S.world.flags.tutDone=1;S.clock=720;const {Q}=await import('./js/quests.js'),{NPCS,whereIs}=await import('./js/people.js'),{BUILDINGS}=await import('./js/places.js');window.coast={Q,rose:()=>X.topics('rose').map(t=>t.q).filter(t=>/came over the pass|Dapple sent me|fishing boat/.test(t)),stroud:()=>whereIs(NPCS.admiral,12),door:id=>{const a=X.markOf(id),b=BUILDINGS.sadmiralty.door;return a && a.x===b.x&&a.z===b.z}};Q.setFlag('northOpen');Q.set('salt2',10);return coast.rose()})()",
+      "expect": "coast.rose().length===1 && coast.rose()[0].includes('over the pass')"
+    },
+    {
+      "js": "coast.Q.set('salt1',100);coast.rose()",
+      "expect": "coast.rose().length===1 && coast.rose()[0]==='Dapple sent me'"
+    },
+    {
+      "js": "wf.S.plus={start:'north'};coast.rose()",
+      "expect": "coast.rose().length===1 && coast.rose()[0].includes('fishing boat')"
+    },
+    {
+      "js": "wf.X.topics('rose').find(t=>t.q.includes('fishing boat')).then();coast.Q.set('salt5',100);coast.Q.set('salt8',100);wf.step(2);coast.Q.st('salt10')",
+      "expect": "coast.Q.st('salt3')===10 && !coast.Q.st('salt10')"
+    },
+    {
+      "js": "coast.Q.set('salt9',100);wf.step(2);wf.X.markOf('salt10')",
+      "expect": "coast.Q.st('salt10')===10 && coast.door('salt10') && wf.X.topics('admiral').some(t=>t.q==='You had an order for me')"
+    },
+    {
+      "js": "wf.X.topics('admiral').find(t=>t.q==='You had an order for me').opts[1].then();wf.step(2);wf.X.markOf('salt11')",
+      "expect": "coast.Q.st('salt10')===100 && coast.Q.st('salt11')===10 && wf.X.markOf('salt11').z===wf.G.cells.vale.spots.saltquay.z"
+    },
+    {
+      "js": "coast.Q.set('salt11',50);wf.X.markOf('salt11')",
+      "expect": "coast.door('salt11')"
+    },
+    {
+      "js": "coast.Q.set('salt11',100);coast.Q.set('salt13',100);wf.S.world.adm.final='ally';coast.stroud()",
+      "expect": "coast.stroud().cell==='in_sadmiralty'"
+    },
+    {
+      "js": "wf.S.world.adm.final='villain';coast.Q.set('dark1',20);wf.step(3);coast.stroud()",
+      "expect": "coast.stroud().gone && coast.Q.st('dark1')===30 && wf.R.itemCount('w_stroud')===1 && !(window.wfErrors||[]).length"
+    }
+  ]
+}

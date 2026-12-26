@@ -29,6 +29,9 @@ const spot = k => G.cells.vale?.spots[k];
 const ADM = () => S.world.adm || (S.world.adm = { path: null, rep: 0 });
 const night = () => { const h = hourOf(); return h >= 20 || h < 4.5; };
 const title = () => S.world.saltTitle;
+// Prentice saw Stroud stay aboard. Keep her off the duty roster, including on older saves.
+const flagshipLost = () => S.world?.adm?.final === 'villain' && st('salt13') === 100;
+{ const where = X.whereOver; X.whereOver = (n, h) => n.id === 'admiral' && flagshipLost() ? { gone: true } : where?.(n, h); }
 
 QD.salt12 = { name: "The Admiral's Bargain", mark: s => s === 10 ? { x: 0, z: -1030 } : null, stages: {
   10: 'There has been a message from Mourne. The Admiral wants to talk to me about it.',
@@ -87,7 +90,7 @@ X.mourneKeep = () => {
 on('kill', e => { if (e.mk !== 'gravelord' || e.warLord) return; setFlag('gravelordDead'); if (st('salt15') === 10) { set('salt15', 100); set('salt16', 10); } X.toast?.('The Gravelord comes to pieces, like wet paper. A long way out to sea every one of the drowned lies down.', 'quest'); R.journal('I have put an end to Orvane, the Gravelord, in his own keep. He was very old. At the very end he looked surprised.'); if (!has('x_bonecrown')) give('x_bonecrown'); });
 // ---------- 16: after the tide ----------
 const EPI = () => { const f = ADM().final; return f === 'you' ? ['prentice', 'You did it, Admiral. I had a report all ready, for whichever way it went. I have torn it up. I would only like to say that Saltmarrow is still here, and it is yours, and I have put the kettle on.'] : f === 'villain' ? ['prentice', 'Her ships came back, and she was not in any of them. They say that she stayed on the flagship. She sent everybody else off, in the boats, one after another. She had them say their names. I was at the quay. I kept counting them.'] : ['admiral', 'It is over. I have never said that before. I went out on the balcony this morning, and said it, to see. There is a house by the harbour, if you would like to have it, and there is a title, if you do not mind that sort of thing. And you have my word. I have not given it to anybody since I was seventeen.']; };
-for (const k of ['admiral', 'prentice']) topic(k, 'It is over', () => st('salt16') === 10 && EPI()[0] === k, () => [EPI()[1]], () => { set('salt16', 100); const f = ADM().final; S.world.saltTitle = S.world.saltTitle || (f === 'you' ? 'Admiral of the Salt' : 'the Salt-Warden'); pay(800); setFlag('ownSaltHouse'); S.world.unlocked.d_shome = 1; give('w_tidebreaker'); X.toast?.(`Title: ${S.world.saltTitle}`, 'skill'); R.journal(`Saltmarrow has given me a house by the harbour. They have given me a name as well. It is ${S.world.saltTitle}.`); if (f === 'villain' && !has('w_stroud')) give('w_stroud'); });
+for (const k of ['admiral', 'prentice']) topic(k, 'It is over', () => st('salt16') === 10 && EPI()[0] === k, () => [EPI()[1]], () => { set('salt16', 100); const f = ADM().final; S.world.saltTitle = S.world.saltTitle || (f === 'you' ? 'Admiral of the Salt' : 'the Salt-Warden'); pay(800); setFlag('ownSaltHouse'); S.world.unlocked.d_shome = 1; give('w_tidebreaker'); X.toast?.(`Title: ${S.world.saltTitle}`, 'skill'); R.journal(`Saltmarrow has given me a house by the harbour. They have given me a name as well. It is ${S.world.saltTitle}.`); if (f === 'villain' && !flag('stroudRecovered') && !has('w_stroud')) give('w_stroud'); });
 // ---------- the dark path ----------
 X.darkMode = () => st('dark1') === 10 || st('dark1') === 30;
 let voice = null;
@@ -113,6 +116,15 @@ let necroT = 0;
 function necroTick(dt) { if ((necroT -= dt) > 0) return; necroT = 2; if (!S.world.fallOn && !flag('necropolis') && S.world.westDay && dayOf() - S.world.westDay > 30 && !flag('gravelordDead')) { setFlag('necropolis'); X.toast?.('There is news from the north. Saltmarrow has fallen. They call it the Necropolis of Salt now.', 'warn'); }
   necroSync(); const p = G.player; if (!flag('necropolis') || S.world.darkEnd === 'heir' || G.cell?.id !== 'vale' || Math.hypot(p.x - SALT.x, p.z - SALT.z) > 70) return;
   if (G.ents.filter(e => e.t === 'mob' && !e.dead && (e.mk === 'drowned' || e.mk === 'ghostcrew') && Math.hypot(e.x - SALT.x, e.z - SALT.z) < 70).length < 6) { const a = Math.random() * Math.PI * 2, q = Gm.safeSpot(SALT.x + Math.sin(a) * 30, SALT.z + Math.cos(a) * 30), m = Gm.spawnMob(Math.random() < .5 ? 'drowned' : 'ghostcrew', q.x, q.z, {}); m.hostilePC = true; } }
-function tick(dt) { if (!S.world || !G.player) return; duelTick(dt); battleTick(dt); placeVoice(); voiceSync(); necroTick(dt); }
+// The sword may already be yours after a duel. If the flagship went down, its survivors can return it.
+function checkSword() {
+  if (st('dark1') !== 20) return;
+  if (flagshipLost() && !has('w_stroud') && !flag('stroudRecovered')) {
+    give('w_stroud'); setFlag('stroudRecovered');
+    R.journal('One of the crew of the flagship brought me Stroud’s cutlass. He said she gave it to him to cut a boat loose.');
+  }
+  if (has('w_stroud')) set('dark1', 30);
+}
+function tick(dt) { if (!S.world || !G.player) return; duelTick(dt); battleTick(dt); checkSword(); placeVoice(); voiceSync(); necroTick(dt); }
 const t0 = X.questTick; X.questTick = dt => { t0?.(dt); tick(dt); };
 X.endTest = { battle: () => battle, offer, necroSync };

@@ -13,26 +13,29 @@ const { topic, st, flag, setFlag, set, pay, has, disp, QD } = Q;
 const jailed = k => (S.npc[k]?.jail || 0) > dayOf(), about = k => npcAlive(k) && !jailed(k);
 const dispOf = k => R.dispOf(NPCS[k]);
 
+// Failed or retired quest stage 99 is not a completed quest.
+const reached = (id, n) => !S.world.vfall?.fall && st(id) !== 99 && st(id) >= n;
+
 // ---------- Brother Ansel: the hymn ----------
-topic('ansel', 'The hymn that closes it', () => st('graves') >= 20 && !flag('hymnKnown'),
+topic('ansel', 'The hymn that closes it', () => reached('graves', 20) && !flag('hymnKnown'),
   () => [st('graves') >= 50 ? "He’d do it every time he went away, even if he was only going as far as the hut. I’d sit with my back against the other side of the door and move my mouth along with him till I could do it too." : "If you’d been up here a bit earlier you might have heard the other one. I came with the idea I’d try it on my own. I got down as far as the door and I could hear him clearing his throat on the other side."], null, () => [
     { t: `Teach it to me. (Speech ${R.sk('speech')})`, then: () => { if (R.sk('speech') >= 20 || dispOf('ansel') >= 60 || st('graves') >= 50 || flag('anselBro') === 'truth') { setFlag('hymnKnown'); R.gain('speech', 5); R.journal('Brother Ansel taught me the hymn that closes the crypt. It is eight lines, and it is sung with the door shut.'); return { lines: ["Eight lines to it. Take a good breath after the fourth. Where you’d go up in the one they do out here you go down in this one. Have the door shut before you start or we could be here all night."] }; }
       R.gain('speech', 1.5); return { lines: ["When he’s away I’ll do it. Please don’t ask me again while he’s downstairs. He was showing us last night how much he could hear through the stone and I’d been talking to a man about going home."] }; } },
     { t: 'Not now.', then: () => null }]);
 
 // ---------- Brother Ansel: his brother ----------
-topic('ansel', 'Your brother', () => st('graves') >= 50 && !flag('anselBro'),
+topic('ansel', 'Your brother', () => reached('graves', 50) && !flag('anselBro'),
   ["Edric. He’s a little taller than me now. There’s a place in his left eyebrow where the hair won’t grow. He fell when he was nine and we got told off for putting butter on it. Was he down there?"], null, () => [
     { t: 'He was there. I put him down.', then: () => { setFlag('anselBro', 'truth'); if (dispOf('ansel') >= 40) { setFlag('anselOut', dayOf()); disp('ansel', 10); R.journal('I told Brother Ansel that his brother Edric was among the dead in the crypt, and that I put him down. He has taken off the grey.'); return { lines: ["I used to think about what he’d want for his supper when I got him home. Lately I’ve been thinking if I could just find him a place to lie down. I’m glad you told me. Will you give me a hand getting this thing over my head?"] }; }
       disp('ansel', -15); R.journal('I told Brother Ansel that I put his brother down in the crypt. He did not thank me for it.'); return { lines: ["Is that all you’ve got to say about him? I’ve told you where he fell when he was nine and what we put on the cut and you come back and tell me you put him down. You can go now."] }; } },
     { t: 'He was not there.', then: () => { setFlag('anselBro', 'lie'); R.journal('I told Brother Ansel that his brother was not in the crypt. That was not true.'); return { lines: ["Well, that’s all right, then. There’s places on that map they haven’t been to yet. If you’d said he was there I don’t think I could have gone down for a look. Will you stay a bit?"] }; } },
     { t: 'I did not look at their faces.', then: () => { setFlag('anselBro', 'none'); return { lines: ["I asked you because I thought you might have had to get close. It’s funny, you can have somebody come right up to you in that dark and it’s their feet you find yourself looking at."] }; } }]);
-topic('ansel', 'The others in grey', () => !!flag('anselOut') && !flag('anselLeads') && st('bones') >= 30 && dispOf('ansel') >= 70,
+topic('ansel', 'The others in grey', () => !!flag('anselOut') && !flag('anselLeads') && reached('bones', 30) && dispOf('ansel') >= 70,
   ["There’s about thirty between here and the pass. I know who nearly every one of them’s been looking for. If I start with that I think they’ll stay long enough to hear where the money comes from. Give me a chance to go on my own."],
   () => { setFlag('anselLeads', dayOf()); R.journal('Brother Ansel has gone to the rest of the Pale Choir in the Vale, to tell them what he saw and ask them to stop.'); });
 
 // ---------- closing the crypt, once the Deacon is dead ----------
-const cryptOpen = () => st('graves') >= 50 && !flag('cryptShut');
+const cryptOpen = () => reached('graves', 50) && !flag('cryptShut');
 topic('ansel', 'Sing the crypt shut', () => cryptOpen() && (!!flag('anselOut') || dispOf('ansel') >= 65),
   ["Come round here a moment. I’ve only ever done it facing out and I’d feel a good deal better with somebody between me and those steps.", "Oh, I’d forgotten you get that little bit back at the end. As a boy I’d go down a step at a time singing the same word to see where I sounded best."],
   () => { setFlag('cryptShut', 'ansel'); R.journal('Brother Ansel sang the crypt under the graveyard shut.'); });
@@ -44,7 +47,7 @@ topic('maren', 'The crypt is still open', cryptOpen,
   () => { setFlag('cryptShut', 'maren'); R.journal('Sister Maren said the rite of closing over the crypt under the graveyard.'); });
 
 // ---------- the Choir's map: two more hands for it ----------
-const hasMap = () => st('graves') >= 50 && st('graves') < 100 && has('x_map_choir');
+const hasMap = () => reached('graves', 50) && st('graves') < 100 && has('x_map_choir');
 topic('wick', "The Choir's map", hasMap,
   ["I’ll have that under the next coffin before anybody comes up for the service. Here’s sixty of my own for letting me see to it. I’d rather not have somebody coming up here with a list of names for me to dig round."],
   () => { R.removeItem('x_map_choir'); pay(60); disp('wick', 15); setFlag('gravesEnd', 'wick'); set('graves', 100); R.journal('I gave the Choir\'s map to Wick Tallow, to bury under the next coffin. Someone called the Gravelord is buying the war dead.'); });

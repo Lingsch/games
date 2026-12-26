@@ -2,6 +2,11 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 18.3', 'From the toll-house to the last evening', [
+    'If you wake up in the temple after a bad fight under the toll-house, the journal sends you to Warden Ilse. She knows how you got there.',
+    'You can wait among the graves and catch Ansel digging. On the Salt Coast, the orders tell you where to report and how long you have to wait.',
+    'The camp keeps its guards when you go indoors or wait. If a witness has died or gone to jail, the survivors can find someone else to speak.',
+    'When a ruler loses a capital, the journal and compass point to a town where you can still meet. Your ending is saved as soon as you finish, and you can take a spell you made yourself into your next journey.']],
   ['Build 18.2', 'Under the water', ['You can dive to the floor now, in the lake, in the sea and in the waters of the Far Lands. The light changes as you go down, the sound goes dull, and the weed leans over with the current. Sneak takes you under. Hold jump to rise, let go to sink, and press sneak again to come up for good.',
     'Kelp and grass and coral grow there, each in the water that suits it. There are oysters to be opened, and conches, sponges, starfish and dulse, and here and there something that somebody has dropped. When three days have gone by there is something new.',
     'There are sixteen kinds of fish. They go off when you come at them, and if you hold still they come back to see who you are. Some of them can be caught with your hands. There is a shark as well.',

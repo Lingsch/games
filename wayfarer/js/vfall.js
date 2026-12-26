@@ -226,12 +226,14 @@ function fall() { const v = VF(), line = doomed(), ex = exitLine(), exit = LINES
 
 // ---------- sending you out ----------
 function leave(exit) { const p = G.player; if (!p) return;
+  // enterCell saves the arrival immediately, including the objective.
+  S.track = { north: 'salt2', west: 'west1', east: 'east2', south: 'south1' }[exit];
   if (exit === 'north') { setFlag('northOpen'); if (st('salt1') > 0 && st('salt1') < 100) set('salt1', 100); if (!st('salt2')) set('salt2', 10); const q = spot('saltquay') || { x: 6, z: -1050 };
     Gm.passTime?.(30, false, true); Gm.enterCell('vale', { x: q.x + 3, z: q.z + 8, yaw: Math.PI }); X.toast?.('Two days over the pass, and the sea below you.', 'quest'); }
   else if (exit === 'west') { setFlag('shaftOk'); if (!st('west1')) set('west1', 10); const h = spot('follyhatch'); if (h) enterDungeon('warshaft', { x: h.x, z: h.z, yaw: 0 }); }
   else if (exit === 'east') { if (st('east1') < 100) set('east1', 100); if (!st('east2')) set('east2', 10); const f = flat('ashcircle'); if (f) Gm.enterCell('vale', { x: f.x, z: f.z + 2, yaw: 0 }); X.toast?.('Light, a falling feeling, and then heat.', 'warn'); }
   else if (exit === 'south') { if (!S.look?.female && !has('c_veil')) give('c_veil'); X.riverDown?.(); }
-  S.track = { north: 'salt2', west: 'west1', east: 'east2', south: 'south1' }[exit]; }      // Build 15.6: the new land's first quest is the one you follow
+}
 
 // ---------- the ruined Vale (first pass: the full ruin is the next build) ----------
 let spawnT = 0;

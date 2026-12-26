@@ -54,12 +54,28 @@ let force = 0;
 X.cellDoor = done => { const n = R.itemCount('lockpick'), c = card({ title: 'The Cell Door', cls: 'sm', body: `<p class="say">Iron bars, an old lock, and hinges that have been wet for forty years.</p><p class="dim">Every lock in the world gives you the same choice: pick it quietly, or break it loudly. Chests and house doors too: hit them with whatever you are holding.</p>`, foot: `<button data-a="force">Put your shoulder to it${force ? ' again' : ''}</button><button class="pri" data-a="pick"${n ? '' : ' disabled'}>Pick the lock (${n} pick${n === 1 ? '' : 's'})</button>` });
   bind(c, { pick: () => { close(); X.lockpick?.({ name: 'The Cell Door' }, { lvl: 1, id: 'tollcell' }, ok => { if (ok) { R.gain('lock', 6); done(); } }); },
     force: () => { close(); force++; G.shake = .5; X.sfx?.('anvil'); const p = G.player; if (p) p.st = Math.max(0, p.st - 20); if (force >= 3) { R.gain('athletics', 6); done(); } else X.toast?.(force === 1 ? 'The frame shifts. That was loud. Again.' : 'A hinge goes. Once more.', 'warn'); } }); open(c, { name: 'celldoor' }); };
-function startCellar() { setFlag('tutOn', 1); force = 0; stash(); if (!R.itemCount('x_flint')) R.addItem('x_flint', 1); if (R.itemCount('lockpick') < 3) R.addItem('lockpick', 3 - R.itemCount('lockpick')); (S.world.dvIn = S.world.dvIn || {}).toll = { cell: 'vale', back: { x: 2, z: 74, yaw: Math.PI } }; Gm.enterCell('toll_d1'); R.journal('Gilt raiders took me on the Kingsroad, a mile short of Halwick. I am in a cell under the old toll-house. They have my sword and my purse. They missed the picks in my boot.'); S.hints = S.hints || {}; X.guideStart?.(10); }
+function startCellar() { setFlag('tutOn', 1); force = 0; stash(); if (!R.itemCount('x_flint')) R.addItem('x_flint', 1); if (R.itemCount('lockpick') < 3) R.addItem('lockpick', 3 - R.itemCount('lockpick')); (S.world.dvIn = S.world.dvIn || {}).toll = { cell: 'vale', back: { x: 2, z: 74, yaw: Math.PI } }; R.journal('Gilt raiders took me on the Kingsroad, a mile short of Halwick. I am in a cell under the old toll-house. They have my sword and my purse. They missed the picks in my boot.'); S.hints = S.hints || {}; X.guideStart?.(10); Gm.enterCell('toll_d1'); }
 X.tutDone = () => { X.tutKit?.(true); setFlag('tutDone', 1); setFlag('tutOn', 0); R.journal('I broke out of the cells under the toll-house. The Gaoler will not be keeping anybody else. Halwick is just up the road, and its Warden will want to hear about this.'); X.toast?.('Daylight, and nobody behind you. Halwick is up the road.', 'quest'); R.gain('athletics', 10); pendIntro = true; X.guideStart?.(20); };
 let pendIntro = false, intro0 = null;
 { intro0 = X.intro; X.intro = () => { if (flag('tutDone') || S.opts?.skipTut) return intro0?.();
     const c = card({ title: 'The Kingsroad, after dark', cls: 'sm', noX: true, body: `<p class="say">A mile short of Halwick, with the town lights in sight, six people step out of the hedge. They are polite about it. They have done this before.</p><p class="say">You wake on straw, behind bars, under the old toll-house. Somebody upstairs is arguing about what a traveller with thirty coin and a decent sword is worth to anybody.</p><p class="dim">Breaking out takes about ten minutes and teaches everything the game asks of you.</p>`, foot: '<button data-a="skip">Skip it: I know how this goes</button><button class="pri" data-a="go">Wake up</button>' });
     bind(c, { go: () => { close(); startCellar(); }, skip: () => { close(); setFlag('tutDone', 1); intro0?.(); X.guideStart?.(20, true); } }); open(c, { name: 'tut' }); }; }
+// enterCell saves after these handlers. Repair interrupted 18.2 starts and temple rescues once.
+on('enter', () => {
+  if (!S.world?.flags?.tutOn || flag('tutDone')) return;
+  const current = Q.st('first');
+  if (G.cell?.dvOf === 'toll') {
+    if (!current) X.guideStart?.(10);
+    return;
+  }
+  setFlag('tutOn', 0);
+  setFlag('tutDone', 1);
+  if (current > 10 || S.world.vfall?.fall) return;
+  setFlag('tutRescued', 1);
+  R.journal('I woke in the temple. I need to tell Warden Ilse about the prisoners under the toll-house.');
+  Q.set('first', 20);
+  if (!S.track || S.track === 'first') S.track = 'first';
+});
 on('enter', () => { if (S.world?.tutStash && G.cell?.dvOf !== 'toll') X.tutKit?.(true); if (pendIntro && G.cell?.id === 'vale') { pendIntro = false; hint('world', 'Where to go', 'The line under the compass is what you are doing now, how far it is, and which way. A gold pillar of light stands on the spot. Tap the line to change which task you follow. Boards, innkeepers and anyone with a name have more.'); } });
 // ---------- first times ----------
 let tT = 0, lastRoom = -1;

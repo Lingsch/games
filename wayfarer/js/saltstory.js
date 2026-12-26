@@ -41,9 +41,13 @@ X.northGate = () => { if (flag('northOpen')) return X.toast?.('The North Gate is
 { const w0 = X.whereOver; X.whereOver = (n, h) => { if (n.id === 'corvin' && st('salt1') >= 10) return { gone: true }; if (n.id === 'terrothy') return { gone: true }; return w0?.(n, h) ?? null; }; }
 // ---------- 2: Rose ----------
 const meetRose = () => { set('salt2', 100); set('salt3', 10); disp('rose', 10); };
-topic('rose', 'I came over the pass, from the Vale.', () => st('salt2') === 10 && !st('salt1'),
+const byBoat = () => S.plus?.start === 'north';
+{ const greet = X.greet; X.greet = k => greet?.(k) || (k === 'rose' && byBoat() ? NPCS.rose.greet[0] : null); }
+topic('rose', 'I came in on a fishing boat. Did you get my name?', () => st('salt2') === 10 && byBoat(),
+  ['I got a wet thumbprint. Give me your name again, will you? Oh, and if a man from the Vale offers you a bone coin for your trouble, send him back to Brina at the Salt Cellar. She’s had a week’s worth of them off him already.'], meetRose);
+topic('rose', 'I came over the pass, from the Vale.', () => st('salt2') === 10 && !byBoat() && !st('salt1'),
   ['There was a man from the Vale, yes. He has been having his meals at the Salt Cellar. You had better ask Brina.'], meetRose);
-topic('rose', 'Dapple sent me', () => st('salt2') === 10 && !!st('salt1'), ["Oh, thank God. How did you leave everybody? Did you come straight through? I had a whole list of things I was going to ask if I ever got an answer. I think I’ve got it here under the blotter.", "He’s been eating at the Salt Cellar. Brina’ll know what he’s up to. She has to bring him a clean spoon every time he changes from his soup to his pudding and he likes to have a word with her while she’s there."],
+topic('rose', 'Dapple sent me', () => st('salt2') === 10 && !byBoat() && !!st('salt1'), ["Oh, thank God. How did you leave everybody? Did you come straight through? I had a whole list of things I was going to ask if I ever got an answer. I think I’ve got it here under the blotter.", "He’s been eating at the Salt Cellar. Brina’ll know what he’s up to. She has to bring him a clean spoon every time he changes from his soup to his pudding and he likes to have a word with her while she’s there."],
   meetRose);
 // ---------- 3: Terrothy ----------
 topic('brina', 'A man from the Vale', () => st('salt3') === 10, ["Has she remembered where she put my spoon? Oh. Her gentleman. Grey in the beard, very particular about his food, paid for the whole week in advance. If you’re a friend of his you’re welcome to what’s left of his board.", "West yesterday. Took the Salt Road to Gullsend. He wanted to know when the tide turned there in the night and I told him. You’d best get down to that beach after dark if you’re hoping to catch him."],

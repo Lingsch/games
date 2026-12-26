@@ -34,11 +34,12 @@ QD.salt8 = { name: 'A Ship of Your Own', mark: s => s === 10 || s === 20 ? { x: 
   10: 'Master Wright could build me a warship, at the Shipwrights\' Hall. He would want fifteen hundred coin for it, or else the wood and the cloth and the iron.',
   20: () => `Master Wright's people are building her. She will be ready on day ${S.world.shipDay}.`, 100: () => `I have a ship. She is the ${S.world.shipName || 'unnamed'}, and she is lying at the quay in Saltmarrow.` } };
 QD.salt9 = { name: 'The Iron Company', mark: s => s === 10 ? { x: 38, z: -1040 } : null, stages: { 10: 'Captain Rook and the Iron Company might stand on the walls at Saltmarrow. They would do it for money, or for one of their own.', 100: 'The Iron Company is going to stand with Saltmarrow.' } };
-QD.salt10 = { name: "The Admiral's Order", mark: s => s === 10 ? { x: 0, z: -1030 } : null, stages: { 10: 'The Admiral has an order for me. It is about Gullsend.',
+const admiralDoor = () => BUILDINGS.sadmiralty?.door || { x: 0, z: -1030 };
+QD.salt10 = { name: "The Admiral's Order", mark: s => s === 10 ? admiralDoor() : null, stages: { 10: 'The Admiral has an order for me. It is about Gullsend.',
   100: () => ({ loyal: 'I did what the Admiral had asked. Gullsend burned. The people from there are in Saltmarrow now, and they do not look at me.', uneasy: 'I got everybody out of Gullsend, and I did not burn it. They are in Saltmarrow. The Admiral did not thank me.', defy: 'I told the Admiral that I would not do it. Gullsend is still there. Lieutenant Prentice was standing at the door, and he heard me.' })[ADM().path] || 'Gullsend.' } };
-QD.salt11 = { name: 'The Siege of Saltmarrow', mark: s => s === 10 ? spot('saltquay') : null, stages: {
-  10: 'The dead are coming to Saltmarrow. The Admiral thinks that it will be at night, and that they will come up out of the harbour. I ought to be on the quay when it gets dark.',
-  50: () => flag('terrothy') === 'spared' ? 'Saltmarrow has held. Terrothy gave himself up, on the quay, and the marines have got him. He told me how to get through the sea gate at Mourne.' : 'Saltmarrow has held. Terrothy is dead. He had the key to the sea gate at Mourne on him.',
+QD.salt11 = { name: 'The Siege of Saltmarrow', mark: s => s === 10 ? spot('saltquay') : s === 50 ? admiralDoor() : null, stages: {
+  10: () => `The dead are coming up through the harbour. I need to be on the quay ${dayOf() < S.world.siegeDay ? 'tomorrow night' : 'after dark'}.`,
+  50: () => flag('terrothy') === 'spared' ? 'Saltmarrow has held. Terrothy gave himself up, on the quay, and the marines have got him. He told me how to get through the sea gate at Mourne. I should report to Admiral Stroud at the Admiralty.' : 'Saltmarrow has held. Terrothy is dead. He had the key to the sea gate at Mourne on him. I should report to Admiral Stroud at the Admiralty.',
   100: 'Saltmarrow held.' } };
 
 // ---------- the Kestrel: passage to the islands ----------
@@ -83,7 +84,9 @@ topic('rook', 'Saltmarrow needs swords', () => st('salt9') === 10, () => [(S.fac
 { const w0 = X.whereOver; X.whereOver = (n, h) => { if ((n.id === 'rook' || n.id === 'sable') && flag('northOpen') && !(S.followers || []).includes(n.id)) { if (n.id === 'rook') return h >= 8 && h < 22 ? { cell: 'in_scompany', spot: 'bar' } : { cell: 'in_ssaltcellar', spot: 'seat', act: 'sit' }; return { cell: 'in_squiet', x: 0, z: 0, yaw: Math.PI }; } return w0?.(n, h) ?? null; }; }
 // ---------- 10: the Admiral's order ----------
 const gullFolk = ['tolly', 'ness', 'pruitt'];
-topic('admiral', 'You had an order for me', () => st('salt10') === 0 && st('salt5') === 100 && [st('salt6'), st('salt7'), st('salt8'), st('salt9')].filter(v => v === 100).length >= 2, ['It is Gullsend. The drowned come ashore there every night. Every night they take something. It was a dog, and then a boat, and then it was a man. And whatever they take is his, the next night, and it comes up the beach with the others.', 'I want it burned. I want the houses gone, and the boats, and the nets. If there is nothing there then they will have nothing to come for. The people can sleep in Saltmarrow, if there is time to get them out. I have written "if there is time". I have looked at that for an hour, and I have not been able to cross it out.'], null,
+const orderReady = () => st('salt5') === 100 && !st('salt11') && !flag('necropolis') && npcAlive('admiral') &&
+  [st('salt6'), st('salt7'), st('salt8'), st('salt9')].filter(v => v === 100).length >= 2;
+topic('admiral', 'You had an order for me', () => (st('salt10') === 0 || st('salt10') === 10) && orderReady(), ['It is Gullsend. The drowned come ashore there every night. Every night they take something. It was a dog, and then a boat, and then it was a man. And whatever they take is his, the next night, and it comes up the beach with the others.', 'I want it burned. I want the houses gone, and the boats, and the nets. If there is nothing there then they will have nothing to come for. The people can sleep in Saltmarrow, if there is time to get them out. I have written "if there is time". I have looked at that for an hour, and I have not been able to cross it out.'], null,
   () => [{ t: 'I will see it done.', then: () => { ADM().path = 'loyal'; ADM().rep += 20; setFlag('gullBurned'); setFlag('gullMoved'); set('salt10', 100); set('salt11', 10); S.world.siegeDay = dayOf() + 1; disp('rose', -15); disp('prentice', -10); G.cells.vale?.sync?.(); return { lines: ['Very well. Then go now, while I am still able to say it.'] }; } },
     { t: 'I will get them out. I will not burn it.', then: () => { ADM().path = 'uneasy'; ADM().rep -= 5; setFlag('gullMoved'); set('salt10', 100); set('salt11', 10); S.world.siegeDay = dayOf() + 1; return { lines: ['That is half of an order. They will still have the boats. ...But there will be nobody in them. Go on, then. Go quickly.'] }; } },
     { t: 'No. Gullsend stays, and I will hold it.', then: () => { ADM().path = 'defy'; ADM().rep -= 20; setFlag('gullHeld'); set('salt10', 100); set('salt11', 10); S.world.siegeDay = dayOf() + 1; return { lines: ['Then you will have to hold it. I cannot send you anybody. I want you to know that I would, if I had them. And I want you to know that I did ask.'] }; } }]);
@@ -137,6 +140,7 @@ let caveOb = null;
 function placeCave() { const c = G.cells.vale; if (!c || caveOb) return; const y = c.hgt(SEACAVE.x, SEACAVE.z); standing(c.group, SEACAVE.x + 4.7, -.55, SEACAVE.z, -Math.PI / 2, g => { g.torus(2.4, .8, 7, 12, { s: [1, 1.1, .6], col: [0x4a5a62, 0x7a8a92] }); g.box(3, 3.4, .2, { p: [0, 1.6, 0], col: 0x060a10 }); }, 'k_cave', null, 'coast');
   caveOb = { kind: 'touch', id: 'seacave', x: SEACAVE.x + 2.6, y: 0, z: SEACAVE.z, r: 2.8, name: 'A Sea Cave', verb: 'Go in', act: () => enterDungeon('seacave', { x: SEACAVE.x + 3, z: SEACAVE.z + 3, yaw: 0 }) }; c.objs.push(caveOb); c.spots.seacave = { x: SEACAVE.x, z: SEACAVE.z }; }
 
-function tick(dt) { if (!S.world || !G.player) return; placeSignals(); placeCave(); burnSync(); siegeTick(dt); }
+function tick(dt) { if (!S.world || !G.player) return; placeSignals(); placeCave(); burnSync(); siegeTick(dt);
+  if (!st('salt10') && orderReady()) set('salt10', 10); }
 const t0 = X.questTick; X.questTick = dt => { t0?.(dt); tick(dt); };
 X.warTest = { allies, siege: () => siege, landAt };

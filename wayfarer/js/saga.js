@@ -7,7 +7,7 @@
 //   end. It is put together from what happened to each of them.
 //   Stages: 10 the first face, 20 the list, 30 the reading, 40 the hearing, 45 a name that worries them, 50 the wrong road, 60 what it was,
 //   70 back in the Vale, 75 who will stand with you, 80 the closing, 90 where they live now, 100 done. The words are in sagawords.js.
-import { G, S, X, TAU, on, dayOf, hourOf, esc } from './core.js';
+import { G, S, X, TAU, on, dayOf, hourOf, esc, lapsed } from './core.js';
 import * as Gm from './game.js';
 import * as R from './rules.js';
 import { ITEMS, MOBS } from './data.js';
@@ -41,13 +41,16 @@ const PREF = {
   accuser: () => ['nell', 'barrow', 'bram', 'mott', 'pike', 'odda', 'ysolde', 'fenna', 'corvin', 'jory', 'colm', 'tobin', 'nan', 'bryn'],
   culprit: () => ({ choir: ['ansel', 'sable', 'thorne'], folly: ['thorne', 'plumb', 'tally'], harron: ['corwin', 'thorne', 'edda'], river: ['thorne', 'aldous', 'harrow'] })[F().line] };
 const cast = r => V().cast[r];
-function choose(r) { const v = V(), taken = new Set(Object.entries(v.cast).filter(([k]) => k !== r && k !== 'culprit').map(([, k]) => k)), ok = k => npcAlive(k) && NPCS[k] && !v.out[k] && !taken.has(k) && folk().includes(k), all = folk().filter(k => ok(k) && !YOUNG.has(k) && !(GHOST.has(k) && r !== 'witness')), home = F().exit;
+// A living person may have left their post. Do not send players to an absent witness.
+const available = (k, r) => NPCS[k] && npcAlive(k) && !(S.npc[k]?.jail > dayOf())
+  && (r === 'lost' || !X.whereOver?.(NPCS[k], hourOf())?.gone);
+function choose(r) { const v = V(), living = folk(), taken = new Set(Object.entries(v.cast).filter(([k]) => k !== r && k !== 'culprit').map(([, k]) => k)), ok = k => !v.out[k] && !taken.has(k) && living.includes(k) && available(k, r), all = living.filter(k => ok(k) && !YOUNG.has(k) && !(GHOST.has(k) && r !== 'witness')), home = F().exit;
   if (r === 'keeper') return PREF.keeper().filter(ok).find(k => landOfNpc(k) === home && !(F().wrong || []).includes(k)) || PREF.keeper().find(ok) || all[0] || null;
   if (r === 'lost') { const w = (F().wrong || []).filter(k => ok(k) && !GHOST.has(k) && !(S.followers || []).includes(k)); return w.find(k => !YOUNG.has(k) && landOfNpc(k) !== home) || w[0] || null; }
   if (r === 'taken') { const n = {}, D = (F().dead || []).filter(k => NPCS[k] && !npcAlive(k)); for (const k in v.asks) if (D.includes(v.asks[k])) n[v.asks[k]] = (n[v.asks[k]] || 0) + 1; return D.filter(k => !YOUNG.has(k) && !GHOST.has(k)).sort((a, b) => (n[b] || 0) - (n[a] || 0) || hash(a) - hash(b))[0] || null; }
   return (PREF[r]?.() || []).filter(k => !YOUNG.has(k)).find(ok) || all.sort((a, b) => hash(a + r) - hash(b + r))[0] || null; }
 // whoever has the part now; if they are gone, the next one takes it up and says so
-export function role(r) { const v = V(), k = v.cast[r]; if (r === 'taken') return k || (v.cast.taken = choose(r)); if (k && npcAlive(k) && !v.out[k]) return k; const n = choose(r); if (n !== k) { if (k) (v.was = v.was || {})[r] = k; v.cast[r] = n; if (n && r !== 'lost' && st(SQ) > 10) gather(n); } return n; }
+export function role(r) { const v = V(), k = v.cast[r]; if (r === 'taken') return k || (v.cast.taken = choose(r)); if (k && available(k, r) && !v.out[k]) return k; const n = choose(r); if (n !== k) { if (k) (v.was = v.was || {})[r] = k; v.cast[r] = n; if (n && r !== 'lost' && st(SQ) > 10) gather(n); } return n; }
 const gather = k => { const h = role('keeper'), to = h && landOfNpc(h) || F().exit; if (k && !(S.followers || []).includes(k)) { (S.world.moved = S.world.moved || {})[k] = { to, day: dayOf() }; going.add(k); } }, going = new Set();
 function leave(p) { if (!going.size || G.cell?.id !== 'vale') return; for (const k of going) { const e = G.ents.find(q => q.key === k && !q.dead), w = e && X.whereOver?.(NPCS[k], hourOf()); if (!e || !w || e.sagaHelp || w.cell === 'vale' && hypot(e.x - w.x, e.z - w.z) < 40) { going.delete(k); continue; } if (hypot(e.x - p.x, e.z - p.z) > 34 && !e.talking) { Gm.removeEnt(e); going.delete(k); } } }
 const inPlace = r => { const w = V().was?.[r]; if (!w) return []; delete V().was[r]; return [`${short(w)} should have been here for this. You will have to make do with me.`]; };
@@ -63,7 +66,7 @@ QD[SQ] = { name: 'What Is Left of the Vale', mark: s => { if (!F()) return null;
   stages: { 10: () => say1(`People got out of the Vale, and some of them are on ${LAND[landOfNpc(role('keeper')) || F().exit][1]}. {K} is with them. Somebody there will know who else is alive.`),
     20: () => say1(`{K} keeps a list of everybody who got out, and has given it to me to fill. There are ${named()} names on it that I wrote down myself. I should find at least ${need()}, wherever they went.`),
     30: () => say1('I have names enough for the list. {K} is waiting for it.'), 40: () => say1('{A} has been asking what was known before the Vale fell, and who knew it. My name is in it. I should go and hear it.'),
-    45: () => say1('I have answered {A}. {K} looks as though there is something else.'), 50: () => { const k = role('lost'), D = W.LOST[landOfNpc(k)] || W.LOST.north; return say1(`{X} took the wrong road out of the Vale and has not been heard from properly since. The last word came from ${LAND[landOfNpc(k)]?.[1] || 'a long way off'}. I am looking for ${D.look}.`, { X: short(k) }); },
+    45: () => say1('I have answered {A}. {K} looks as though there is something else.'), 50: () => { const k = cast('lost'), D = W.LOST[landOfNpc(k)] || W.LOST.north; return say1(`{X} took the wrong road out of the Vale and has not been heard from properly since. The last word came from ${LAND[landOfNpc(k)]?.[1] || 'a long way off'}. I am looking for ${D.look}.`, { X: short(k) }); },
     60: () => say1('{W} knows what it was that took the Vale, and has not slept since. I should go and listen.'), 70: () => say1(`{W} says that it can be ended, and that it needs ${W.KNOW[F().line].need}. That is still in the Vale, ${{ choir: 'at the old graves', folly: 'up at the Folly', harron: 'at the crag where the tower was', river: 'at the old dock' }[F().line]}.`),
     75: () => say1(`I have ${W.KNOW[F().line].need}. {W} knows what to do with it.`), 80: () => say1('{W} and the others have gone ahead, back into the Vale. They will not begin without me.'), 90: () => say1('It is finished. {K} wants to talk about what happens to everybody now.'),
     100: () => (V().endText || ['The Vale has been seen to.']).join(' ') } };
@@ -123,8 +126,17 @@ function campDown() { if (!camp) return; const { c, m, cols } = camp; c.group.re
 const freeLost = () => { const v = V(); v.lostFree = 1; if (camp) camp.c.objs = camp.c.objs.filter(o => o.id !== 'saga_chief'); X.sfx?.('quest'); X.toast?.(`${short(cast('lost'))} is free to go.`, 'quest'); };
 function chiefTalk() { const D = camp?.D, v = V(), n = round((60 + S.lvl * 15) / 5) * 5; if (!D || v.lostFree) return; const rows = [['pay', W.LOST.pay.replace('{n}', n), S.gold < n ? 'You do not have that much.' : ''], ['talk', W.LOST.talk, v.lostTried ? 'You have tried that.' : ''], ['fight', W.LOST.fight, ''], ['x', W.LOST.leave, '']], show = (lines, R1) => { const k = card({ title: D.who, sub: `${D.look}`, cls: 'sm', body: lines.map(t => `<p>${esc(t)}</p>`).join('') + `<div class="rows" style="margin-top:8px">${R1.map(([a, t, s]) => `<div class="row" data-a="${a}"><span class="n">${esc(t)}${s ? `<small>${esc(s)}</small>` : ''}</span></div>`).join('')}</div>` }); bind(k, acts); open(k, { name: 'saga' }); X.sfx?.('ui'); };
   const acts = { x: () => close(), pay: () => { if (S.gold < n) return X.toast?.('I do not have that much with me.', 'warn'); S.gold -= n; X.sfx?.('coin'); close(); freeLost(); }, fight: () => { close(); for (const e of camp.men) if (!e.dead) { e.team = 'beast'; e.hostilePC = true; if (e.ai) e.ai.tgt = G.player; } camp.fight = 1; X.sfx?.('alarm'); }, talk: () => { if (v.lostTried) return; v.lostTried = 1; R.gain?.('speech', 3); const ok = Math.random() * 100 < 22 + R.sk('speech') * .9 + S.lvl; if (ok) { freeLost(); show(W.LOST.yes, [['x', 'Good.', '']]); } else show(W.LOST.no, rows.filter(r => r[0] !== 'talk')); } }; show(D.say, rows); }
-function campTick(c, p) { const s = st(SQ), at = s === 50 || camp ? campAt() : null; if (!at) return; const d = hypot(p.x - at.x, p.z - at.z); if (s === 50 && !camp && d < 85 && role('lost')) campUp(c); if (camp && (d > 120 || s > 50 && d > 60)) campDown(); if (!camp) return; if (camp.men && !camp.fight && camp.men.some(e => e.hostilePC || e.dead)) { camp.fight = 1; for (const e of camp.men) if (!e.dead) { e.team = 'beast'; e.hostilePC = true; if (e.ai) e.ai.tgt = p; } }
-  if (camp.men && !V().lostFree && camp.men.every(e => e.dead)) freeLost(); const k = cast('lost'); if (s === 50 && k && !npcAlive(k)) { V().lostEnd = 'dead'; trust(-3); go(60); } }
+// A doorway or Wait removes actors, but the Vale cell keeps its meshes and objects.
+on('enter', () => { if (camp) campDown(); });
+function campTick(c, p) {
+  const s = st(SQ), lost = cast('lost');
+  if (s === 50 && (!lost || !npcAlive(lost))) {
+    if (lost) { V().lostEnd = 'dead'; trust(-3); }
+    campDown(); go(60); return;
+  }
+  if (camp && lapsed(camp.men)) campDown();
+  const at = s === 50 || camp ? campAt() : null; if (!at) return; const d = hypot(p.x - at.x, p.z - at.z); if (s === 50 && !camp && d < 85 && role('lost')) campUp(c); if (camp && (d > 120 || s > 50 && d > 60)) campDown(); if (!camp) return; if (camp.men && !camp.fight && camp.men.some(e => e.hostilePC || e.dead)) { camp.fight = 1; for (const e of camp.men) if (!e.dead) { e.team = 'beast'; e.hostilePC = true; if (e.ai) e.ai.tgt = p; } }
+  if (camp.men && !V().lostFree && camp.men.every(e => e.dead)) freeLost(); }
 
 // ---------- back in the Vale ----------
 const SKIN = { choir: 0xb8c4b8, folly: 0x9a9488, harron: 0x6a4a40, river: 0x8aa8a8 }, KIN = () => { const v = V(), x = role('taken'); return Object.keys(v.asks).find(k => v.asks[k] === x && npcAlive(k) && v.names[k]) || null; };
@@ -189,7 +201,7 @@ for (const k in SITE) ITEMS['q_vale_' + k] ||= { id: 'q_vale_' + k, name: cap(W.
 export function start() { if (F()?.line === 'you') return false; const v = V(); if (st(SQ) || !F()) return false; if (!folk().length) return false; role('keeper'); role('lost'); v.start = dayOf(); set(SQ, 10); return true; }
 let t = 0, seen = null; function tick(dt) { const f = F(), c = G.cell, p = G.player; if (!f || !p || !c) return; if (rite) riteTick(dt, p); if ((t -= dt) > 0) return; t = .4; const s = st(SQ);
   if (!s) { if (!G.menu && dayOf() > f.day && !(c.id === 'vale' && X.playerLand?.() === 'vale')) start(); return; }
-  if (c.id !== 'vale') { if (camp) { camp = null; chief = null; } if (town && town.c !== c) town = town.c === G.cells.vale ? town : null; }
+  if (c.id !== 'vale') { if (camp) campDown(); if (town && town.c !== c) town = town.c === G.cells.vale ? town : null; }
   if (c.id === 'vale') leave(p);
   if (s === 50 || camp) { if (c.id === 'vale') campTick(c, p); }
   if (c.id === 'vale' && (s === 70 || s === 80)) { const q = site(), d = hypot(p.x - q.x, p.z - q.z); if (s === 70 && d < 75 && !G.ents.some(e => e.taken && !e.dead)) { c.objs = c.objs.filter(o => o.id !== 'saga_taken'); if (role('taken')) takenUp(c); else { c.objs.push({ kind: 'touch', id: 'saga_taken', saga: 1, x: q.x - 4, y: c.hgt(q.x - 4, q.z + 3), z: q.z + 3, r: 2.6, name: cap(W.KNOW[f.line].need.replace(/^the /, '')), verb: 'Take', act: () => takenDone('none', null) }); } } if (s === 80 && !rite && d < 60) ready(c); }

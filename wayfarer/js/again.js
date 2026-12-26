@@ -30,27 +30,51 @@ const BYEND = { names: 'lister', broken: 'breaker', count: 'minder', alone: 'und
 
 // ---------- keeping who you were ----------
 const worth = d => (d.val || 0) + (d.unique ? 400 : 0) + (d.ench ? 200 : 0), keepable = id => { const d = ITEMS[id]; return !!d && !d.quest && (d.type === 'weapon' || d.type === 'armor' || d.type === 'shield' || !!d.wear); };
-export function keep() { const e = S.world?.fin; if (!e || !S.stats?.lastDone) return; const p = plus(), worn = new Set(Object.values(S.eq || {})); const gear = S.inv.filter(i => keepable(i.id)).map(i => ({ id: i.id, n: ITEMS[i.id].name, v: worth(ITEMS[i.id]) + (worn.has(i.id) ? 5000 : 0), e: S.ench?.items?.[i.id], r: S.runed?.[i.id] })).sort((a, b) => b.v - a.v).slice(0, 24);
+export function keep(finished = false) { const e = S.world?.fin; if (!e?.end || !S.stats?.lastDone) return; const p = plus(), worn = new Set(Object.values(S.eq || {})); const gear = S.inv.filter(i => keepable(i.id)).map(i => ({ id: i.id, n: ITEMS[i.id].name, v: worth(ITEMS[i.id]) + (worn.has(i.id) ? 5000 : 0), e: S.ench?.items?.[i.id], r: S.runed?.[i.id] })).sort((a, b) => b.v - a.v).slice(0, 24);
   const friends = [...new Set([...(S.followers || []), S.world.spouse?.k, ...Object.keys(S.world.approve || {}).filter(k => S.world.approve[k] >= 15)])].filter(k => k && COMP[k] && NPCS[k] && npcAlive(k)).map(k => ({ k, n: NPCS[k].name })); const y = S.world.realms?.R?.Y;
-  p.hero = { name: S.name, lvl: S.lvl, day: dayOf(), end: e.end === 'alone' && e.signed === 'them' ? 'other' : e.end, gear, skills: Object.fromEntries(Object.entries(S.skills).filter(([, v]) => v.v >= 20).map(([k, v]) => [k, v.v])), spells: S.spells.filter(k => SPELLS[k]), friends, realm: y ? y.name : '' }; write(p); }
+  const calling = e.end === 'alone' && e.signed === 'them' ? null : BYEND[e.end];
+  p.n = Math.max(1, (Number(p.n) || 0) + (finished ? 1 : 0));
+  p.ends = [...new Set([...(p.ends || []), e.end])];
+  const unlocked = calling && !(p.calls || []).includes(calling);
+  if (unlocked) p.calls = [...(p.calls || []), calling];
+  p.hero = { name: S.name, lvl: S.lvl, day: dayOf(), end: e.end === 'alone' && e.signed === 'them' ? 'other' : e.end, gear, skills: Object.fromEntries(Object.entries(S.skills).filter(([, v]) => v.v >= 20).map(([k, v]) => [k, v.v])), spells: S.spells.filter(k => SPELLS[k]), friends, realm: y ? y.name : '' };
+  // A spell made by the player is defined by this save, not by the game's spellbook.
+  p.hero.custom = Object.fromEntries(p.hero.spells.filter(k => /^cs_\d+$/.test(k) && S.custom?.sp?.[k]).map(k => [k, S.custom.sp[k]]));
+  if (!write(p)) { if (finished) X.toast?.('The next journey could not be saved. Check available browser storage.', 'warn'); return false; }
+  if (unlocked) { have(calling); X.toast?.(say1(W.FOUND, { n: W.CALL[calling].n }), 'quest'); X.sfx?.('quest'); }
+  return true;
+}
 X.plusKeep = keep;
 
 // ---------- before a new journey ----------
 const lands = (seed, size) => { const n = F.SIZES[size] || 16, w = v => ((v % n) + n + (n >> 1)) % n - (n >> 1), L = []; for (let x = -3; x <= 3; x++) for (let y = -3; y <= 3; y++) { const d = max(abs(x), abs(y)); if (!d) continue; const l = F.landAt(seed, ((x % n) + n) % n, ((y % n) + n) % n, size); if (l.makers) continue; L.push({ l, d, x: w(l.gx), y: w(l.gy) }); } return L.sort((a, b) => a.l.level - b.l.level); };
 const DIR = { lich: 'north', gold: 'west', green: 'south', titan: 'east' };
 const townFor = (pk, start) => { const A = pk.lands.filter(q => DIR[start] ? q.l.dir === DIR[start] : q.d <= 2); return A[pk.turn % min(8, A.length)] || pk.lands[0]; };
+const carriedSpell = (h, k) => /^cs_\d+$/.test(k) ? h.custom?.[k] : SPELLS[k];
 export const plusOpen = () => !!plus().n && !!plus().hero;
 X.plusAsk = (cr, go, back) => { if (!plusOpen()) return go(); const H = plus().hero; if (!String(cr.seed || '').trim()) cr.seed = String(100000 + ((Math.random() * 899999) | 0));
   const size = F.SIZES[cr.wsize] ? cr.wsize : 'medium', pk = cr.plus = cr.plus || { start: 'vale', gear: [], skills: [], spells: [], friend: '', turn: 0 }; pk.lands = lands(seedFrom(cr.seed), size);
   const T = W.ASK, o = { H: H.name }, chips = (a, list, on) => `<div class="chips">${list.map(([id, t]) => `<button data-a="${a}" data-id="${esc(id)}" class="${on.includes(id) ? 'on' : ''}">${esc(t)}</button>`).join('')}</div>`, toggle = (L, id, n) => { const i = L.indexOf(id); if (i >= 0) L.splice(i, 1); else if (L.length < n) L.push(id); };
   const draw = keepTop => { const old = document.querySelector('#modal .body'), top = keepTop && old ? old.scrollTop : 0; const starts = Object.entries(W.START).map(([k, [n, d]]) => { const t = /\{T\}/.test(n) ? townFor(pk, k) : null, nm = t ? say1(n, { T: t.l.town }) : n; return `<div class="pick ${pk.start === k ? 'sel' : ''}" data-a="start" data-id="${k}"><h3>${esc(nm)}</h3><p>${esc(d)}</p>${t && pk.start === k ? `<p><button data-a="other" style="font-size:12.5px;padding:3px 10px;min-height:0">${esc(T.more)}</button></p>` : ''}</div>`; }).join('');
-    const c = card({ title: T.title, noX: true, cls: 'sm', body: `${[...T.top, T.end[H.end] || '', T.not].filter(Boolean).map(t => `<p>${esc(say1(t, o))}</p>`).join('')}<h4 style="margin-top:12px">${esc(T.where)}</h4><div style="display:grid;gap:7px">${starts}</div>${H.gear.length ? `<h4 style="margin-top:14px">${esc(T.gear)}</h4>${chips('gear', H.gear.map(g => [g.id, g.n]), pk.gear)}` : ''}${Object.keys(H.skills).length ? `<h4 style="margin-top:14px">${esc(T.hands)}</h4>${chips('skill', Object.entries(H.skills).filter(([k]) => SKILLS[k]).sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, `${SKILLS[k].n} ${v}`]), pk.skills)}` : ''}${H.spells.length ? `<h4 style="margin-top:14px">${esc(T.words)}</h4>${chips('spell', H.spells.filter(k => SPELLS[k]).map(k => [k, SPELLS[k].n]), pk.spells)}` : ''}${H.friends.length ? `<h4 style="margin-top:14px">${esc(T.friend)}</h4>${chips('friend', [...H.friends.map(q => [q.k, q.n]), ['', T.none]], [pk.friend])}` : ''}`, foot: `<button data-a="back">${esc(T.back)}</button><button class="pri" data-a="go">${esc(T.go)}</button>` });
+    const c = card({ title: T.title, noX: true, cls: 'sm', body: `${[...T.top, T.end[H.end] || '', T.not].filter(Boolean).map(t => `<p>${esc(say1(t, o))}</p>`).join('')}<h4 style="margin-top:12px">${esc(T.where)}</h4><div style="display:grid;gap:7px">${starts}</div>${H.gear.length ? `<h4 style="margin-top:14px">${esc(T.gear)}</h4>${chips('gear', H.gear.map(g => [g.id, g.n]), pk.gear)}` : ''}${Object.keys(H.skills).length ? `<h4 style="margin-top:14px">${esc(T.hands)}</h4>${chips('skill', Object.entries(H.skills).filter(([k]) => SKILLS[k]).sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, `${SKILLS[k].n} ${v}`]), pk.skills)}` : ''}${H.spells.length ? `<h4 style="margin-top:14px">${esc(T.words)}</h4>${chips('spell', H.spells.filter(k => carriedSpell(H, k)).map(k => [k, carriedSpell(H, k).n]), pk.spells)}` : ''}${H.friends.length ? `<h4 style="margin-top:14px">${esc(T.friend)}</h4>${chips('friend', [...H.friends.map(q => [q.k, q.n]), ['', T.none]], [pk.friend])}` : ''}`, foot: `<button data-a="back">${esc(T.back)}</button><button class="pri" data-a="go">${esc(T.go)}</button>` });
     bind(c, { start: d => { pk.start = d.id; draw(1); }, other: () => { pk.turn++; draw(1); }, gear: d => { toggle(pk.gear, d.id, 3); draw(1); }, skill: d => { toggle(pk.skills, d.id, 3); draw(1); }, spell: d => { toggle(pk.spells, d.id, 3); draw(1); }, friend: d => { pk.friend = d.id || ''; draw(1); }, back: () => { close(); back(); }, go: () => { close(); go(); } });
     open(c, { name: 'create', low: true }); const m = document.getElementById('modal'); m.style.placeItems = innerWidth > 760 ? 'center end' : 'end center'; c.style.maxHeight = innerWidth > 760 ? '100%' : '64%'; const b = c.querySelector('.body'); if (b) b.scrollTop = top; }; draw(); };
 { const a0 = X.newWorldApply; X.newWorldApply = cr => { const r = a0?.(cr), c = W.CALL[cr.calling]; if (c?.gold) S.gold = c.gold; if (cr.plus && plusOpen()) apply(cr.plus); return r; }; }
 function apply(pk) { const P0 = plus(), H = P0.hero, t = /^(far|lich|gold|green|titan)$/.test(pk.start) ? townFor(pk, pk.start) : null; S.plus = { n: P0.n, from: H.name, end: H.end, start: pk.start, friend: pk.friend || '', at: t ? [t.l.gx, t.l.gy] : null };
   for (const id of pk.gear) { const g = H.gear.find(q => q.id === id); if (!g) continue; if (g.e) { S.ench = S.ench || { n: 0, items: {} }; S.ench.items[id] = g.e; S.ench.n = max(S.ench.n || 0, +(String(id).split('~')[1] || 0)); X.enchScan?.(); } if (!ITEMS[id]) X.gradeVariant?.(id); if (!ITEMS[id]) continue; R.addItem(id, 1); if (g.r) (S.runed = S.runed || {})[id] = g.r; }
-  for (const k of pk.skills) if (S.skills[k]) S.skills[k].v = max(S.skills[k].v, min(100, H.skills[k] || 0)); for (const k of pk.spells) if (SPELLS[k] && !S.spells.includes(k)) S.spells.push(k); if (!S.spell && S.spells[0]) S.spell = S.spells[0];
+  for (const k of pk.skills) if (S.skills[k]) S.skills[k].v = max(S.skills[k].v, min(100, H.skills[k] || 0)); 
+  for (const k of pk.spells) {
+    const sp = carriedSpell(H, k);
+    if (!sp || !H.spells.includes(k) || S.spells.includes(k)) continue;
+    if (/^cs_\d+$/.test(k)) {
+      const book = S.custom || (S.custom = {n: 0, sp: {}});
+      book.n = max(book.n, Number(k.slice(3)));
+      book.sp[k] = sp;
+      SPELLS[k] = sp;
+    }
+    S.spells.push(k);
+  }
+  if (!S.spell && S.spells[0]) S.spell = S.spells[0];
   if (pk.friend) { (S.world.approve = S.world.approve || {})[pk.friend] = 30; const n = S.npc[pk.friend] = S.npc[pk.friend] || {}; n.disp = max(n.disp || 0, 35); }
   // somebody who begins out there has already lived a little: level ten, and the picks of the last level to make
   if (t) { const up = 9; S.lvl = 10; S.base.hp += up * 10; S.base.mp += up * 5; S.base.st += up * 5; for (const k in S.attr) S.attr[k] = min(100, S.attr[k] + 14); S.lvlPts = 10; S.lvlReady = true; S.gold = max(S.gold, 180); } }
@@ -81,5 +105,5 @@ X.clerkTeach = () => X.reckOpen?.() ? { q: W.TEACH.q, fn: () => teach() } : null
 function teach(msg) { const L = school().filter(k => !S.spells.includes(k)), first = !S.world.flags.reckMet; S.world.flags.reckMet = 1; const T = W.TEACH, body = msg || (!L.length ? T.none : first ? T.first : T.more), acts = { x: () => close() }, rows = L.map(k => { const sp = SPELLS[k], can = R.sk('reck') >= NEEDS[sp.tier]; acts['s_' + k] = () => { if (!can) return teach([T.need]); S.spells.push(k); if (!S.spell) S.spell = k; X.sfx?.('quest'); X.toast?.(`Spell: ${sp.n}`, 'skill'); teach(T.ok); }; return `<div class="row" data-a="s_${k}" style="${can ? '' : 'opacity:.6'}"><span class="n">${esc(sp.n)}<small>${esc(sp.d)}${can ? '' : ` Needs ${NEEDS[sp.tier]} in Reckoning.`}</small></span></div>`; }).join(''); const c = card({ title: 'The Clerk', sub: 'Teaches Reckoning', cls: 'sm', body: `${body.map(t => `<p>${esc(t)}</p>`).join('')}<div class="rows" style="margin-top:8px">${rows}<div class="row" data-a="x"><span class="n">${esc(T.bye)}</span></div></div>` }); bind(c, acts); open(c, { name: 'makerclerk' }); }
 
 // ---------- now and then ----------
-let tK = 20; { const t0 = X.questTick; X.questTick = dt => { t0?.(dt); if ((tK -= dt) > 0 || !S.world || !G.player || G.titleCam) return; tK = 30; const e = S.world.fin, w = S.world.realms; if (S.stats?.lastDone && e?.end) { keep(); if (!(e.end === 'alone' && e.signed === 'them')) find(BYEND[e.end]); } if (w) { if (w.R.Y) find('founder'); if (Object.values(w.R).some(q => (q.rank || 0) >= 3 && !q.mine)) find('rider'); } }; }
+let tK = 20; { const t0 = X.questTick; X.questTick = dt => { t0?.(dt); if ((tK -= dt) > 0 || !S.world || !G.player || G.titleCam) return; tK = 30; const e = S.world.fin, w = S.world.realms; if (S.stats?.lastDone && e?.end) keep(); if (w) { if (w.R.Y) find('founder'); if (Object.values(w.R).some(q => (q.rank || 0) >= 3 && !q.mine)) find('rider'); } }; }
 X.plusTest = { plus, write, keep, find, apply, there, held, townFor, lands, teach, plusOpen, school, spot, npcSpot }; void round; void cap;
