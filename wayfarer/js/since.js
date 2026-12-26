@@ -43,8 +43,24 @@ export const SINCE = {
   choir_fell: ['How it ended', ['They say it is finished. I do not see that it made any difference. The lamps are out on half the road and people do not go out after dark. If that is finished, I would not like to see what unfinished looks like.']],
 };
 // add a thing that happened to someone's life
-export function add(k, id, a) { if (!NPCS[k] || !SINCE[id] || !npcAlive(k)) return false; const l = W()[k] = W()[k] || []; if (l.some(m => m.id === id && m.a === (a || null))) return false; l.push({ id, a: a || null, day: dayOf(), seen: 0 }); if (l.length > 8) l.shift(); return true; }
-const fill = (s, m, k) => s.replace(/\{a\}/g, nm(m.a)).replace(/\{land\}/g, LANDS[S.world.moved?.[k]?.to]?.[1] || 'another land');
+export function add(k, id, a) {
+  if (!NPCS[k] || !SINCE[id] || !npcAlive(k)) return false;
+  const l = W()[k] = W()[k] || [];
+  if (l.some(m => m && m.id === id && m.a === (a || null))) return false;
+  const memory = { id, a: a || null, day: dayOf(), seen: 0 };
+  if (id === 'moved' || id.startsWith('fall_')) {
+    const to = S.world.moved?.[k]?.to;
+    if (LANDS[to]) memory.to = to;
+  }
+  l.push(memory);
+  if (l.length > 8) l.shift();
+  return true;
+}
+// An older save can recover the original destination from the night of the
+// fall, even after the survivor has moved home or travelled somewhere else.
+const destination = (m, k) => m.to || (m.id.startsWith('fall_') && S.world.vfall?.fall?.moved?.[k]) || S.world.moved?.[k]?.to;
+const fill = (s, m, k) => s.replace(/\{a\}/g, nm(m.a)).replace(/\{land\}/g, LANDS[destination(m, k)]?.[1] || 'another land');
+const memories = k => (W()[k] || []).filter(m => m && typeof m.id === 'string' && Array.isArray(SINCE[m.id]?.[1]));
 const lineOf = (k, m) => { const v = SINCE[m.id][1]; return fill(v[hashS(k + m.id + (m.a || '')) % v.length], m, k); };
 const surname = k => { const p = nm(k).split(' '); return p.length > 1 ? p[p.length - 1] : ''; };
 const townies = n => Object.keys(NPCS).filter(k => k !== n.id && NPCS[k] && npcAlive(k) && townOf(NPCS[k]) === townOf(n));
@@ -65,10 +81,22 @@ function daily() { if (!S.world || day0 === dayOf()) return; day0 = dayOf(); con
 { const t0 = X.questTick; X.questTick = dt => { t0?.(dt); daily(); }; }
 
 // ---------- telling ----------
-const pending = k => (W()[k] || []).filter(m => !m.seen);
-const tellNext = (e, want) => { const k = e.key, l = W()[k] || []; const m = want || pending(k).slice(-1)[0] || l[l.length - 1]; if (!m) return null; m.seen = 1; return { lines: [lineOf(k, m)] }; };
-X.sinceSay = (e, text) => { const k = e.key, l = W()[k]; if (!l?.length) return null; for (const m of l) if (m.a && NPCS[m.a]) { const first = nm(m.a).toLowerCase().split(' ').filter(w => w.length > 3); if (first.some(w => text.includes(w))) return tellNext(e, m); }
-  if (/\b(what happened since|what has happened|whats happened|anything new|whats new|any news|lately|recently|since i|whats changed|what changed|since we last|since last)\b/.test(text)) return tellNext(e); return null; };
+const pending = k => memories(k).filter(m => !m.seen);
+const tellNext = (e, want) => { const k = e.key, l = memories(k); const m = want || pending(k).slice(-1)[0] || l[l.length - 1]; if (!m) return null; m.seen = 1; return { lines: [lineOf(k, m)] }; };
+// The flight can be asked about even after newer memories have filled the
+// eight places in the list. Only displaced survivors have a road to recall.
+const flight = k => {
+  const fall = S.world.vfall?.fall;
+  const land = LANDS[fall?.moved?.[k]]?.[1];
+  if (!land || !npcAlive(k)) return null;
+  return { lines: [fall.wrong?.includes(k)
+    ? `I followed the wrong cart and ended up in ${land}. I meant to turn back the next morning.`
+    : `I went to ${land}.`] };
+};
+X.sinceSay = (e, text) => {
+  if (/^where did you go (?:when the vale fell|after the fall)\??$/.test(text)) return flight(e.key);
+  const k = e.key, l = memories(k); if (!l.length) return null; for (const m of l) if (m.a && NPCS[m.a]) { const first = nm(m.a).toLowerCase().split(' ').filter(w => w.length > 3); if (first.some(w => text.includes(w))) return tellNext(e, m); }
+  if (/\b(what happened since|what has happened|whats happened|what is new|anything new|whats new|any news|lately|recently|since i|whats changed|what changed|since we last|since last)\b/.test(text)) return tellNext(e); return null; };
 
 // ---------- moving between lands ----------
 export function move(k, to) { if (!NPCS[k] || !LANDS[to] || !npcAlive(k)) return false; (S.world.moved = S.world.moved || {})[k] = { to, day: dayOf() }; add(k, 'moved'); return true; }
@@ -87,6 +115,19 @@ function come(e) { const n = e.npc, k = e.key, T = R.dispOf(n), roles = rolesOf(
   if (T >= 72 || Math.random() * 100 < 20 + R.sk('speech') * .7 + (T - 58) * 2) { Gm.hire(e); R.gain?.('speech', 3); return { lines: ['All right. I will come with you. Give me a moment to shut the door properly, because I do not know when I will be back to open it.', 'I have never been further than the next town. Lead on, and tell me if I am doing it wrong.'] }; }
   (S.npc[k] = S.npc[k] || {}).askDay = dayOf(); R.gain?.('speech', 1); return { lines: ['I like you well enough, but that is a great deal to ask. Everything I have is here. I do not think I can leave it for the road.'] }; }
 { const c0 = X.lifeExtraChips, s0 = X.lifeExtraSay;
-  X.lifeExtraChips = e => { const out = [...(c0?.(e) || [])]; if (pending(e.key).length) out.unshift({ t: 'What has happened since', say: 'x:since' }); else for (const m of (W()[e.key] || []).slice(-1)) out.push({ t: SINCE[m.id][0], say: 'x:since' }); if (canAsk(e)) out.push({ t: 'Travel with me', say: 'x:come' }); return out; };
-  X.lifeExtraSay = (e, s) => s === 'x:since' ? tellNext(e) : s === 'x:come' ? come(e) : s0?.(e, s) ?? null; }
+  X.lifeExtraChips = e => {
+    const out = [...(c0?.(e) || [])];
+    if (pending(e.key).length) out.unshift({ t: 'What has happened since', say: 'x:since' });
+    else for (const m of memories(e.key).slice(-1)) out.push({ t: SINCE[m.id][0], say: 'x:since' });
+    if (flight(e.key)) out.push({ t: 'Where did you go when the Vale fell?', say: 'x:flight' });
+    if (canAsk(e)) out.push({ t: 'Travel with me', say: 'x:come' });
+    return out;
+  };
+  X.lifeExtraSay = (e, s) => {
+    if (s === 'x:flight') return flight(e.key);
+    if (s === 'x:since') return tellNext(e);
+    if (s === 'x:come') return come(e);
+    return s0?.(e, s) ?? null;
+  };
+}
 X.sinceTest = { W, add, move, movedTo, SINCE, daily: () => { day0 = 0; daily(); }, come, canAsk, pending, lineOf };

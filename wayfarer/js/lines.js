@@ -362,3 +362,50 @@ topic('thorne', 'A dyke on Dunmere', () => st('flood') === 20, ['A dyke? It woul
   { t: 'Build it.', then: () => { pay(80); setFlag('floodEnd', 'thorne'); set('flood', 100); R.removeItem?.('x_floodmark', 1); return { lines: ['Very good. Nobody is going to get their feet wet. I shall have a gate put in it, at each end. There will only be the one key.'] }; } }, { t: 'Not yet.', then: () => null }]);
 
 X.linesTest = { LINE, LS, run: k => run(k), finish: k => finish(k), brokeN, gradeOf, HOLD, trouble, count: () => Object.fromEntries(LINES3.map(k => [k, LINE[k].holds.length])) };
+
+// A reunion belongs to the person the player actually dealt with. The disaster
+// that drove them out may have come from a different story altogether.
+const reunions = [
+  ['bones', 'watch', 'ilse', 'Why did you break the coin die yourself?',
+    "I nearly gave the hammer to one of the lads. Then I thought, come the inquiry, whose name goes in the book? Mine, for once. I was very glad you stood there and watched me do it."],
+  ['bones', 'temple', 'maren', 'Where did you bury the coin die?',
+    "Under the lamp, where I told you. I went down on my knees to put the last stone back. Do you know what I found in the crack by my thumb? A farthing. I left it there."],
+  ['bones', 'gilded', 'thorne', 'Would you have paid more for the coin die?',
+    "Oh, considerably. You took the nine hundred and I still had a second bag under the chair. The Hand can strike more whenever we please."],
+  ['shore', 'watch', 'ilse', 'Did anyone believe we went down there for rats?',
+    "One woman did. Brought me a sack with a terrier in it. Try explaining to a woman who’s lent you her best dog why it takes forty people to catch a rat."],
+  ['shore', 'osric', 'odd', 'How did you manage in the dark under Halwick?',
+    "I put my hand on the back of Osric’s coat. Every time he bent down I let go, and every time he stood up he waited till I got hold again. I never asked him to."],
+  ['shore', 'osric', 'plumb', 'How did Odd do with the props?',
+    "I had a wedge halfway in when he said, ‘You’ve got it upside down.’ I told him I’d been doing this thirty years. Then I turned it round."],
+  ['shore', 'thorne', 'thorne', 'Did you charge rent on my timber?',
+    "Your timber? You took a hundred for it. I can see why you’d rather have had a share of the rent, but we did settle on a hundred."],
+  ['door', 'edda', 'edda', 'What did you ask Harron about the ward?',
+    "I asked him who kept the door shut while he slept. He had to sit down. Forty years he’d had that book, and it never occurred to him I might want a night off."],
+  ['door', 'you', 'corwin', 'Did you miss keeping the ward?',
+    "The first evening after you took over I got all the way downstairs with my candle before I remembered. I sat on the bottom step and read a bit. I’d brought a book, you see. I always did."],
+  ['door', 'harron', 'corwin', 'Why did you take the ward-book back?',
+    "Because you put it on my table and I was ashamed of how badly I wanted you to pick it up again. I might have said so. Would it have made a difference?"],
+  ['door', 'thorne', 'thorne', 'Did you read the ward-book I sold you?',
+    "Only the first page. I paid you two hundred for it. If I’d wanted to spend my own evenings trying to make out Harron’s handwriting I’d have offered you ten."],
+  ['flood', 'bell', 'maren', 'Why ring the flood bell three times, then three more?',
+    "The first three get you out of bed. The next three are for the people who sit there in the dark wondering if they dreamt the first three. I’m one of those."],
+  ['flood', 'boat', 'aldous', 'Why put the lantern in the bow of the Patience?',
+    "If I hang it by me you’ll see my face plain enough, and step into the lake trying to get aboard. You want the light where you put your foot. My father taught me that."],
+  ['flood', 'thorne', 'thorne', 'You put a toll on the dyke?',
+    "I told you there’d be a gate. What did you suppose the fellow at the gate was going to do all day?"]
+];
+const remembers = ([quest, choice, who]) => !!S.world.vfall?.fall && st(quest) === 100 &&
+  flag(quest + 'End') === choice && npcAlive(who);
+for (const row of reunions) topic(row[2], row[3], () => remembers(row), [row[4]]);
+
+// Let a typed question reach the same answer before general childhood,
+// directions or trading keywords. Do not answer for another witness.
+const plainQuestion = q => q.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+X.valeRecall = (e, text) => {
+  if (!S.world.vfall?.fall) return null;
+  const q = plainQuestion(text);
+  const row = reunions.find(r => e.key === r[2] && remembers(r) &&
+    (q === plainQuestion(r[3]) || (r[0] === 'bones' && /^(what happened to|what became of|what did you do with) (?:the )?coin die$/.test(q))));
+  return row ? { lines: [row[4]] } : null;
+};

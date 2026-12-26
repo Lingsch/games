@@ -3,6 +3,14 @@ import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.7",
+    "After the Vale",
+    [
+      "Find the person you trusted with the coin die and ask about it. There are fourteen new conversations across the four Vale stories. Odd and Osric each remember the same job a little differently.",
+      "Type “What happened since we last met?” to hear a survivor’s news. People who return to Halwick remember which road they took when they fled."
+    ]
+  ],
+  [
     "Build 18.6",
     "Who still needs word?",
     [

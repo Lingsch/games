@@ -322,6 +322,16 @@ const CLICK = [[/\b(trade|buy|sell|wares|shop|goods|stock|barter)\b/, /Trade/], 
 export function say(e, raw, labels = []) { const n = e.npc, text = String(raw || '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9 ?]/g, ' ').replace(/\s+/g, ' ').trim(); if (!n || !text) return null;
   const L = lifeOf(e.key), st = stOf(e.key), T = trustOf(n), K = known()[e.key] || {}, has = id => L.ids.includes(id), o = L.outlook, tw = TOWNS[L.town];
   if (/^(bye|goodbye|farewell|good day|nothing|never mind|that is all|thats all)\b/.test(text)) return { close: 1 };
+  // A direct question about recent events takes precedence over general
+  // gossip, childhood memories and partial matches on other Talk buttons.
+  if (!n.hailed && e.t !== 'mob') {
+    const answer = X.valeRecall?.(e, text);
+    if (answer) return answer;
+    if (/^(?:what (?:has )?happened since|whats happened since|what(?:s| is) new|anything new|where did you go (?:when the vale fell|after the fall)|whats? changed since)\b/.test(text)) {
+      const recent = X.sinceSay?.(e, text);
+      if (recent) return recent;
+    }
+  }
   for (const [re, btn] of CLICK) if (re.test(text) && labels.some(l => btn.test(l))) return { click: btn };
   // a quest topic or one of their own topics, by its words
   { const words = text.split(' ').filter(w => w.length > 3); let best = null, bs = 0; for (const l of labels) { const lw = l.toLowerCase().replace(/[^a-z ]/g, ' ').split(' ').filter(w => w.length > 3); if (!lw.length || /Goodbye|Flatter|Slip them|Back/.test(l)) continue; const sc = lw.filter(w => words.includes(w)).length / lw.length; if (sc > bs) { bs = sc; best = l; } } if (best && bs >= .5) return { click: new RegExp('^' + best.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$') }; }
