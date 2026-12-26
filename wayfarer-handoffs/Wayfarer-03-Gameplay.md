@@ -1,5 +1,30 @@
 # Wayfarer | 03 • Gameplay & Engineering
 
+## Build 18.11 • December 25, 2026 CT
+
+**Published on main and gh-pages at [c61d5ad](https://github.com/Lingsch/games/commit/c61d5ad45aed55a75cd2c35f6ba75b55e7130423).** Verified both heads and all 42 changed file hashes. Pages deployed 18.8, 18.10 and 18.11. The public game title and Game Hub both showed 18.11. Full-art startup was slow in the cloud browser. Once loaded, What’s New opened, Show earlier builds included the entire cycle from 18.3 and Close returned to the title.
+
+[Combat, interactions, survivors, writing and performance](https://github.com/Lingsch/games/blob/9378840740cc273ee3d942f59e92f35d42559af5/wayfarer-dev/cycle-18.4-18.8.md) · [Regional tests and script changes](https://github.com/Lingsch/games/blob/9378840740cc273ee3d942f59e92f35d42559af5/wayfarer-dev/cycle-18.9-18.10.md)
+
+| Build | Player-facing changes | Tests |
+| --- | --- | --- |
+| 18.4 [7f20fc9](https://github.com/Lingsch/games/commit/7f20fc9018eefdc7af1a307a76eb503afa0ab95b) | Combat cues and recovery, walls, archers, stamina, parries and the Gaoler stairs | t380, t410, 12 normal-damage duels per revision |
+| 18.5 [ec49703](https://github.com/Lingsch/games/commit/ec49703284b7b974c08371f523162d17fa8db180) | Press N or tap Nearby to choose a person or goods at a crowded counter. Windows and plants at Salter House | t415 and 13 touch-emulation checks |
+| 18.6 [d739d77](https://github.com/Lingsch/games/commit/d739d77c329cacb6c4b161d03fad793a5902143d) | Names on survivor reports, corrections, volunteers, memorial and journal | t416 and two recovery replays |
+| 18.7 [d2d5d46](https://github.com/Lingsch/games/commit/d2d5d4605a376b59078aa4013f7383ba029cc882) | Fourteen Vale reunions, typed questions and saved evacuation roads | t417 and both 18.3 coin die saves |
+| 18.8 [ff6203b](https://github.com/Lingsch/games/commit/ff6203bbb2990fe77255f3d479b56693c32e5725) | Title responsiveness, change archive, water and grass visibility | t418 render, UI and quality |
+| 18.9 [917d89c](https://github.com/Lingsch/games/commit/917d89c11c3b9f823b5cf9103faf20da900448dc) | West, east and south campaign repairs and interrupted boss encounters | t419, t420 and t421 |
+| 18.10 [9378840](https://github.com/Lingsch/games/commit/9378840740cc273ee3d942f59e92f35d42559af5) | The personal deed covers displayed stock, names read correctly in the signing scene and the dialogue matches the 70% rule | t422, both signatures, repeat t407, t408, t409, t415 and alternate western endings |
+| 18.11 [c61d5ad](https://github.com/Lingsch/games/commit/c61d5ad45aed55a75cd2c35f6ba75b55e7130423) | Hold the title scene when individual frames repeatedly take over 180 ms or a single frame takes 1.5 seconds. The title still redraws after a resize | t423 slow render, title, archive button, resize and transition to creation. Reran t418 UI and quality |
+
+**Campaign evidence.** The 18.3 north run is below. A separate branch of Rowan’s save followed the river bell, evacuation, Moon Temple, Sunken Throne and Moon-Sworn ending. The southern portal led to the Far Lands. The council, three machines and three waves led to the broken ending on day 78. Reload on day 79 kept the four river and twelve southern quests complete. Survivor return was replayed separately. The western 13, eastern 11 and southern 12 quests reached their regional resolutions. Three outcomes per region were exercised. The northern council checkpoint reached the List, machine seat and both signatures. All five finale results were covered across the runs.
+
+**World pacing.** On the first 155 simulations, 153 hit the threshold by day 600. Extending the two slower small maps, seed 100013 with no fronts and 100040 with north only, gave days 657 and 813. No guest shortfall. Twelve additional simulations started all four fronts on day 42 using seeds 100042, 100013 and 100040 at each world size. All triggered. Massive seed 100013 with no living rulers advanced to stage 40 with an empty council on day 618.
+
+**Limits.** Isolated local saves and a partial art checkout. Accelerated travel, time, some equipment and high test damage outside the combat lane. The earlier cloud browser showed 18.10 but timed out on title input with the full landscape. No PC hardware frame times, physical controller session or full normal-speed pacing verdict. Scanner logs unchanged from 18.3. Regenerated the local script and preserved the focused tagged changes in the linked notes. The 18.11 follow-up added only two extracted news tags, news·845791 and news·fa5677. No review batches approved. Revert newest first if needed, retaining unrelated hub updates. Reverting game code does not rewind saves.
+
+**Suggested next builds.** Gameplay and Art to check 18.12 full-art PC controls and frame times, 18.13 normal-damage group combat, 18.14 old saves and changed dungeon settings. Writing can review the tagged changes. These are recommendations for the next cycle.
+
 ## Build 18.3 • December 25, 2026 CT
 
 **Campaign playtest and repairs, 1 of 6 in the proposed 18.3 to 18.8 cycle.** Published [907b13d](https://github.com/Lingsch/games/commit/907b13d6ae93d560491d74770fd3c10ab9d5c800) to main and gh-pages. Both branch heads matched, and all 20 files in the release matched the tested Git objects. GitHub Pages deployment succeeded. The public game title and Game Hub both showed 18.3. The cloud browser timed out while opening What’s New. Check menu responsiveness on PC during the performance pass.
@@ -71,7 +96,7 @@ The Ossuary guardian is still the named 208-HP wraith after Wait, blocks descent
 
 ## Current status
 
-**December 25, 2026 CT.** Build 18.3 at [907b13d](https://github.com/Lingsch/games/commit/907b13d6ae93d560491d74770fd3c10ab9d5c800) is the latest release. See the campaign playtest at the top. Earlier entries below record previous cycles.
+**December 25, 2026 CT.** Build 18.11 at [c61d5ad](https://github.com/Lingsch/games/commit/c61d5ad45aed55a75cd2c35f6ba75b55e7130423) is the latest Wayfarer release on main and gh-pages. All six builds from 18.3 through 18.8 are complete. Two campaign repair builds and a title-screen fix followed. Earlier entries below record previous cycles.
 
 **December 17, 2026 CT. All three builds in this cycle are live.** [16.25 at 3af2ed1](https://github.com/Lingsch/games/commit/3af2ed16c6489dbcc0a3df4f3e304d6f9f380fb5), [16.26 at 1ca2e05](https://github.com/Lingsch/games/commit/1ca2e0503e737fd184dcce9e76ba0fc638ab613a), [16.27 at afdf364](https://github.com/Lingsch/games/commit/afdf3647307e7d7566b6afc45447f48f9c5b0bf1). Gameplay published each to main and gh-pages after its playtest. All three Pages deployments and their changed public files were verified.
 
@@ -269,5 +294,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-17 | 16.23 live at 6c37f89. All three route and save checks complete, Vale and regional clocks corrected, Pages run 317 verified. | Gameplay owns the next approved integration and physical-device checks. |
 | 2026-12-18 | Director recorded Rod’s approved roadmap on wayfarer-handoffs at the 16.27 baseline. Planning only. | Complete pending integration, test a campaign route and prioritize combat. |
 | 2026-12-25 | 18.3 at [907b13d](https://github.com/Lingsch/games/commit/907b13d6ae93d560491d74770fd3c10ab9d5c800) on main and gh-pages. Two accelerated finishes on the north and List route. [Campaign notes and script changes](https://github.com/Lingsch/games/blob/907b13d6ae93d560491d74770fd3c10ab9d5c800/wayfarer-dev/campaign-18.3.md) | Gameplay and Art take 18.4 combat. Writing has the route and changed lines. |
+| 2026-12-25 | 18.4 through 18.11 live at [c61d5ad](https://github.com/Lingsch/games/commit/c61d5ad45aed55a75cd2c35f6ba75b55e7130423). Four regional storylines and all final choices checked across accelerated runs. [Regional tests and script changes](https://github.com/Lingsch/games/blob/9378840740cc273ee3d942f59e92f35d42559af5/wayfarer-dev/cycle-18.9-18.10.md) | Gameplay and Art own the next PC check. Writing has the changed lines. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
