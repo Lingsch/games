@@ -23,13 +23,13 @@ X.throwVarr = () => {
   if (p.swim || p.ride || p.barrel || p.boat) { X.toast?.('Not from there.'); return false; }
   const t = G.lockOn && !G.lockOn.dead ? G.lockOn : null; let dx = Math.sin(p.yaw), dz = Math.cos(p.yaw), max = 20;
   if (t) { const L = Math.hypot(t.x - p.x, t.z - p.z) || 1; dx = (t.x - p.x) / L; dz = (t.z - p.z) / L; max = Math.min(22, L + 1.5); }
-  R.removeItem('x_throwstick', 1); if (!mesh) { mesh = propMesh('g_stick', M.char) || stickGeo(new GB()).mesh(M.char); mesh.scale.setScalar(1.5); } c.group.add(mesh);
-  st = { x: p.x + dx * .6, y: p.y + 1.25, z: p.z + dz * .6, dx, dz, out: true, d: 0, max, hit: new Set(), carry: [], spin: 0, t: 0 };
+  const origins = R.takeItem('x_throwstick'); if (!mesh) { mesh = propMesh('g_stick', M.char) || stickGeo(new GB()).mesh(M.char); mesh.scale.setScalar(1.5); } c.group.add(mesh);
+  st = { x: p.x + dx * .6, y: p.y + 1.25, z: p.z + dz * .6, dx, dz, out: true, d: 0, max, hit: new Set(), origins, carry: [], spin: 0, t: 0 };
   X.sfx?.('swing'); S.stats.throws = (S.stats.throws || 0) + 1; return true;
 };
-function take(o) { o.gone = true; if (o.mesh) o.mesh.visible = false; if (o.drop) { const i = S.world.drops.indexOf(o.drop); if (i >= 0) S.world.drops.splice(i, 1); } else S.world.taken[o.id] = 1; st.carry.push([o.item, o.n || 1]); }
+function take(o) { o.gone = true; if (o.mesh) o.mesh.visible = false; if (o.drop) { const i = S.world.drops.indexOf(o.drop); if (i >= 0) S.world.drops.splice(i, 1); } else S.world.taken[o.id] = 1; st.carry.push([o.item, o.n || 1, o.drop?.origins]); }
 function catchIt(caught) {
-  mesh?.parent?.remove(mesh); R.addItem('x_throwstick', 1); for (const [id, n] of st.carry) R.addItem(id, n);
+  mesh?.parent?.remove(mesh); R.addItem('x_throwstick', 1, st.origins); for (const [id, n, marks] of st.carry) R.addItem(id, n, marks);
   const names = st.carry.map(([id, n]) => id === 'gold' ? `${n} coin` : ITEMS[id]?.name || id); st = null;
   if (names.length) X.toast?.(`It brings back ${names.join(', ')}.`, 'loot'); else if (caught) X.sfx?.('pick');
 }

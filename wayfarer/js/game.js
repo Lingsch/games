@@ -160,7 +160,7 @@ export function enterCell(id, at = {}, first) {
   populate(c); if (c.outdoor) updateChunks(c, p.x, p.z, true); c.trespass = !!at.trespass; c.tresT = 0; S.cell = id; emit('enter', id); if (!first) { X.toast?.(c.outdoor ? (X.landName?.(p.x, p.z) || c.name) : c.name, 'place', 'cell'); R.save(); }
 }
 function addDropOb(c, d) { const o = { kind: 'item', item: d.item, n: d.n, x: d.x, y: d.y, z: d.z, r: 1.6, id: d.id, drop: d }; o.mesh = itemMesh(d.item); o.mesh.position.set(d.x, d.y, d.z); o.mesh.rotation.y = (strSeed(d.id) % 628) / 100; c.group.add(o.mesh); c.objs.push(o); c.dropObs.push(o); return o; }
-export function dropItem(id, n, x, z, quiet) { const c = G.cell, p = G.player, a = Math.random() * TAU; x = x ?? p.x + Math.sin(p.yaw + rnd(-.5, .5)) * .9; z = z ?? p.z + Math.cos(p.yaw + rnd(-.5, .5)) * .9; const d = { cell: c.id, item: id, n, x, y: c.hgt(x, z) + .02, z, id: 'd' + (S.world.dropN = (S.world.dropN || 0) + 1) }; S.world.drops.push(d); if (S.world.drops.length > 120) S.world.drops.shift(); addDropOb(c, d); if (!quiet) X.sfx?.('equip'); }
+export function dropItem(id, n, x, z, quiet, origins) { const c = G.cell, p = G.player, a = Math.random() * TAU; x = x ?? p.x + Math.sin(p.yaw + rnd(-.5, .5)) * .9; z = z ?? p.z + Math.cos(p.yaw + rnd(-.5, .5)) * .9; const d = { cell: c.id, item: id, n, x, y: c.hgt(x, z) + .02, z, id: 'd' + (S.world.dropN = (S.world.dropN || 0) + 1) }; if (origins?.length) d.origins = origins; S.world.drops.push(d); if (S.world.drops.length > 120) S.world.drops.shift(); addDropOb(c, d); if (!quiet) X.sfx?.('equip'); }
 
 // ---------- you ----------
 function updatePlayer(dt) {
@@ -274,7 +274,7 @@ X.movedGoods = o => {
   bark(e,'Put that back!');
 };
 export function commit(type, val = 0, victim, except, goods) {
-  if (type === 'theft' && goods?.item) X.stolen?.(goods, val);      // shops.js: somebody will miss it
+  // Inventory acquisition records each missing item. Witnesses judge the whole action once.
   const p = G.player, W = []; for (const e of G.ents) if (e.t === 'npc' && !e.dead && e.law && !e.asleep && !e.sagaHelp && e !== except && (e === victim || C.perceives(e, p))) W.push(e);
   // Record only first-hand recognition. Other witnesses still use normal law.
   if (type==='theft' && goods?.item && goods.owner) {
@@ -289,7 +289,15 @@ export function commit(type, val = 0, victim, except, goods) {
   for (const w of W) { w.alarm = 8; const st = S.npc[w.key] = S.npc[w.key] || {}; st.disp = (st.disp || 0) - (type === 'murder' ? 40 : 8); } bark(W[0], pick(SHOUT[type] || ['Guards!'])); emit('crime', type, amt, victim?.key); return true;
 }
 export function clearCrime() { S.bounty = 0; delete S.world.flags.resist; for (const k in S.npc) if (NPCS[k] && LAWFUL[NPCS[k].faction]) delete S.npc[k].hostile; for (const e of G.ents) if (e.law) { e.hostilePC = false; e.ai.tgt = null; e.alarm = 0; } }
-function confiscate() { const ev = S.world.cont.evidence = S.world.cont.evidence || []; let n = 0; for (const e of S.inv.slice()) if (e.s > 0) { const k = Math.min(e.s, e.n); ev.push([e.id, k]); n += k; e.s = 0; R.removeItem(e.id, k); } return n; }
+export function confiscate() {
+  const evidence = S.world.cont.evidence ||= [];
+  let n = 0;
+  for (const e of S.inv.slice()) if (e.s > 0) {
+    const k = Math.min(e.s, e.n), origins = R.takeItem(e.id, k, true);
+    if (origins) { R.putRow(evidence, e.id, k, origins); n += k; }
+  }
+  return n;
+}
 export function payFine(frac = 1, keep = false) { const cost = Math.round(S.bounty * frac); if (S.gold < cost) return false; S.gold -= cost; const n = keep ? 0 : confiscate(); clearCrime(); X.toast?.(`You have paid ${cost}.${n ? ` They have taken back ${n} stolen thing${n > 1 ? 's' : ''}.` : ''}`); X.sfx?.('coin'); return true; }
 export function goToJail() {
   if (X.jailFree?.()) { const n = confiscate(), b = Math.round(S.bounty / 2); clearCrime(); S.bounty = b; S.stats.jailed++; passTime(26 - hourOf() > 0 ? 26 - hourOf() : 4, false, true); enterCell('vale', { x: 8.2, z: -20, yaw: -Math.PI / 2 }); X.toast?.(`Somebody came by at two in the morning, and had a key.${n ? ' What you stole is still in the evidence chest.' : ''} They are looking for you (${b}).`, 'quest'); return { days: 0, lost: [] }; }      // a friend with a key (order.js)
@@ -452,10 +460,10 @@ export function interact() {
   }
   if (o.kind === 'container') { if (lk) return tryLock(o, lk, picked => { if (picked && owned(o)) commit('lockpick', 0); openStorage(o); }); X.sfx?.('open'); return openStorage(o); }
   if (o.kind === 'celldoor') { const pass = () => { X.sfx?.('door'); p.z = p.z < o.z ? o.z + 1.1 : o.z - 1.1; p.x = o.x; camT.set(p.x, p.y + 1.5, p.z); emit('pass', o.lockId || o.cid); }; if (lk) return tryLock(o, lk, picked => { if (picked) commit('lockpick', 0); pass(); }); return pass(); }
-  if (o.kind === 'item') { const sale = owned(o) && X.forSale?.(o, o.item, o.n); if (sale && !X.buyShelf(sale, o.item, o.n, o.id)) return; if (o.movable && S.world.displayPositions) delete S.world.displayPositions[o.id]; const own = owned(o) && !sale, it = ITEMS[o.item]; R.addItem(o.item, o.n, own); o.gone = true; if (o.mesh) o.mesh.visible = false; if (o.drop) { const i = S.world.drops.indexOf(o.drop); if (i >= 0) S.world.drops.splice(i, 1); } else S.world.taken[o.id] = 1;
+  if (o.kind === 'item') { const sale = owned(o) && X.forSale?.(o, o.item, o.n); if (sale && !X.buyShelf(sale, o.item, o.n, o.id)) return; if (o.movable && S.world.displayPositions) delete S.world.displayPositions[o.id]; const own = owned(o) && !sale, it = ITEMS[o.item]; R.addItem(o.item, o.n, o.drop?.origins || (own && o)); o.gone = true; if (o.mesh) o.mesh.visible = false; if (o.drop) { const i = S.world.drops.indexOf(o.drop); if (i >= 0) S.world.drops.splice(i, 1); } else S.world.taken[o.id] = 1;
     p.act = { name: 'pickup', t: 0, dur: .32, hitU: 2 }; X.sfx?.(o.item === 'gold' ? 'coin' : 'pick'); X.toast?.(`${it.name}${o.n > 1 ? ' ×' + o.n : ''}`, 'loot'); if (own) commit('theft', it.val * o.n,undefined,undefined,o); emit('take', o.item); return; }
   if (o.kind === 'plant') { const pl = PLANTS[o.plant.kind]; if (pl.tool && !S.inv.some(e => ITEMS[e.id].tool === pl.tool)) { X.toast?.('You need a pickaxe.', 'warn'); return; }
-    let n = pl.n2 ? pl.n2[0] + Math.floor(Math.random() * (pl.n2[1] - pl.n2[0] + 1)) : 1; if (R.hasPerk('forage', 4) || (R.hasPerk('forage', 1) && Math.random() < .35)) n *= 2; const own = owned(o); R.addItem(pl.give, n, own); S.world.picked[o.id] = dayOf(); if (o.plant.mesh) o.plant.mesh.visible = false;
+    let n = pl.n2 ? pl.n2[0] + Math.floor(Math.random() * (pl.n2[1] - pl.n2[0] + 1)) : 1; if (R.hasPerk('forage', 4) || (R.hasPerk('forage', 1) && Math.random() < .35)) n *= 2; const own = owned(o); R.addItem(pl.give, n, own && o); S.world.picked[o.id] = dayOf(); if (o.plant.mesh) o.plant.mesh.visible = false;
     p.act = { name: pl.tool ? 'chop' : 'pickup', t: 0, dur: pl.tool ? .6 : .34, hitU: 2 }; X.sfx?.(pl.tool ? 'anvil' : 'pick'); X.toast?.(`${ITEMS[pl.give].name}${n > 1 ? ' ×' + n : ''}`, 'loot'); R.gain('forage', pl.tool ? 4 : 3); if (own) commit('theft', ITEMS[pl.give].val * n + 2); emit('take', pl.give); return; }
   if (o.kind === 'bed') { if (G.combatT > 0) { X.toast?.('Not while something is trying to kill you.', 'warn'); return; } if (o.rent && !(S.world.flags.rent > S.clock) && !S.world.flags.innRoom) { if (X.payBed) X.payBed(o); else X.toast?.('You have to pay for the bed first.', 'warn'); return; } return X.sleep?.(o); }
   if (o.kind === 'station') return X.craft?.(o.st, o);

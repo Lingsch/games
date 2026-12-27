@@ -3,7 +3,7 @@
 // "Owners remember possessions and where they last saw them. NPCs can search for missing property, recover it and report losses." And Marta's week: "If
 // the inn is stripped, Marta raises prices across her offerings to finance replacement purchases. Target a week for restocking. If the player sells her
 // replacement plates, money changes hands."
-//   S.world.missing: [{item, owner, day, where, told}] what has been taken from whom. S.world.biz[who] = {loss, tight (since when), shut, mine, mgr, paid, how}.
+//   S.world.missing: [{item, owner, day, where, told, uid?, replaced?}] what has been taken from whom. S.world.biz[who] = {loss, tight (since when), shut, mine, mgr, paid, how}.
 import { G, S, X, on, dayOf, hourOf, esc, openAir } from './core.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
@@ -34,27 +34,104 @@ const whyOf = (k, L) => { if (!L && LOST[k] && fallen(LOST[k][0])) return LOST[k
 X.stockUp = (n, st) => { const b = BZ()[n.id], L = String(n.id).startsWith('cshop_') ? here() : null, thin = b?.tight && dayOf() - b.tight < 7 ? .45 : 1; if (b?.shut) { st.stock = []; st.gold = 0; return; } for (const a of st.stock) { const s = short(KIND(ITEMS[a[0]]), L); a[1] = s >= .6 ? floor(a[1] * .3) : max(1, round(a[1] * thin * (1 - s * .5))); } if (thin < 1) st.gold = round(st.gold * .5); };
 { const p0 = X.priceK; X.priceK = (n, d) => { let k = p0?.(n, d) || 0; if (!n) return k; const b = BZ()[n.id]; if (b?.tight && dayOf() - b.tight < 7) k -= .28; if (d && !n.fence && !n.sea) { const s = short(KIND(d), String(n.id).startsWith('cshop_') ? here() : null); if (s) k -= s * .8; } return k; }; }
 // what somebody who has not got a thing will give you for it
-X.wantK = (n, d) => { if (!n || !d || n.fence || n.sea) return 1; const miss = MISS().some(m => m.owner === n.id && m.item === d.id && dayOf() - m.day < 30); return (miss ? 1.7 : 1) * (1 + short(KIND(d), String(n.id).startsWith('cshop_') ? here() : null) * .9); };
-X.soldTo = (n, id, k) => { const M0 = MISS(); for (let i = 0; i < k; i++) { const j = M0.findIndex(m => m.owner === n.id && m.item === id); if (j < 0) break; M0.splice(j, 1); S.stats.soldBack = (S.stats.soldBack || 0) + 1; } };
+const wants = (m, n, id) => m.owner === n.id && m.item === id && !m.replaced && dayOf() - m.day < 30;
+X.wantK = (n, d, offset = 0) => {
+  if (!n || !d || n.fence || n.sea) return 1;
+  const miss = MISS().filter(m => wants(m, n, d.id)).length > offset;
+  return (miss ? 1.7 : 1) * (1 + short(KIND(d), String(n.id).startsWith('cshop_') ? here() : null) * .9);
+};
+function resolve(m) {
+  const i = MISS().indexOf(m);
+  if (i < 0) return;
+  MISS().splice(i, 1);
+  const b = BZ()[m.owner];
+  if (b) b.loss = max(0, (b.loss || 0) - (m.v || ITEMS[m.item]?.val || 0));
+}
+// A clean replacement satisfies demand once. Only the original settles a tracked loss.
+// Other people's property keeps its mark even on the shelf of a fence.
+X.soldTo = (n, id, k, origins = []) => {
+  const stillHot = [];
+  for (const origin of origins) {
+    if (origin?.owner !== n.id) { stillHot.push(origin); continue; }
+    const m = MISS().find(q => q.uid === origin.uid && q.owner === n.id);
+    if (m) resolve(m);
+  }
+  if (!n.fence) for (let i = 0; i < k - origins.length; i++) {
+    const m = MISS().find(q => wants(q, n, id));
+    if (!m) break;
+    if (m.uid) m.replaced = 1; else resolve(m);
+    S.stats.soldBack = (S.stats.soldBack || 0) + 1;
+  }
+  return stillHot;
+};
 X.shopLine = n => { if (n.sea) return ''; const b = BZ()[n.id], L = String(n.id).startsWith('cshop_') ? here() : null, A = shortNow(L), out = []; if (b?.tight && dayOf() - b.tight < 7) out.push('Somebody has robbed this shop. Until it has been made good, everything costs more.'); for (const [k, v] of A.slice(0, 2)) if ((n.sells || []).some(a => KIND(ITEMS[a[0]]) === k) || v >= .6) out.push(`There is ${v >= .6 ? 'hardly any' : 'not much'} ${WORD[k]} to be had here this week. Whoever brings some will be paid well for it.`); return out.join(' '); };
 
 // ---------- things that have gone ----------
 const place = c => { const b = c?.b; return b?.name ? `in ${/^(the|a) /i.test(b.name) ? b.name.replace(/^The /, 'the ') : b.name}` : c?.city ? `in ${c.city.land?.town || 'the town'}` : openAir(c) ? 'outside' : 'on the shelf'; };
-X.stolen = (g, val) => { if (!g?.item || !g.owner || g.owner === 'nobody') return; const L = MISS(); L.push({ item: g.item, owner: g.owner, day: dayOf(), where: place(G.cell), v: ITEMS[g.item]?.val || val || 1 }); if (L.length > 60) L.shift(); const k = g.owner; if (!trader(k)) return; const b = BZ()[k] = BZ()[k] || { loss: 0 }; b.loss = (b.loss || 0) + (ITEMS[g.item]?.val || 1); b.last = dayOf(); };
+X.stolen = (g, val) => { if (!g?.item || !g.owner || g.owner === 'nobody') return; const L = MISS(); L.push({ item: g.item, owner: g.owner, uid: g.uid, day: dayOf(), where: place(G.cell), v: ITEMS[g.item]?.val || val || 1 }); if (L.length > 60) L.shift(); const k = g.owner; if (!trader(k)) return; const b = BZ()[k] = BZ()[k] || { loss: 0 }; b.loss = (b.loss || 0) + (ITEMS[g.item]?.val || 1); b.last = dayOf(); };
 const TIGHT = n => max(60, (n.gold || 100) * .45), RUIN = n => max(500, (n.gold || 100) * 4);
 function days() { const day = dayOf(); if (S.world.bizDay === day) return; S.world.bizDay = day; for (const k in BZ()) { const b = BZ()[k], n = NPCS[k]; if (!n || !npcAlive(k)) continue; if (b.shut || b.mine) continue; if (b.loss >= RUIN(n)) { b.shut = day; b.tight = 0; const st = S.npc[k] = S.npc[k] || {}; st.stock = []; st.gold = 0; X.toast?.(`${n.name} has shut up the shop. There is a board across the window.`, 'warn'); S.stats.shopsRuined = (S.stats.shopsRuined || 0) + 1; } else if (b.loss >= TIGHT(n) && !(b.tight && day - b.tight < 7) && day - (b.last ?? 0) <= 2) { b.tight = day; (S.npc[k] = S.npc[k] || {}).stockDay = -99; } if (!b.tight || day - b.tight >= 7) { if (day - (b.last ?? 0) > 9) b.loss = max(0, (b.loss || 0) - TIGHT(n) * .25); } } S.world.missing = MISS().filter(m => day - m.day < 40); }
 on('time', () => S.world && days());
 const GONE = [['Somebody has had my {i}. It was {w}. I keep on looking at the place. I looked there four times this morning, as if it would have come back by itself.'], ['You have not seen a {i}, have you? It was {w}. It is not worth anything. It is only that I put my hand out for it, and my hand does not know yet.'], ['There is something missing. It is my {i}, that was {w}. I have asked everybody who came in. They were all very kind, and one of them was lying, and I do not know which.'], ['I have been robbed. I have never said that before. It sounds like something that has happened to somebody else. It was a {i}, and it was {w}.']];
 const BACK = { q: 'Is something the matter?', give: 'Here it is. I found it on the road.', own: 'I took it. I am sorry. Here.', no: 'I have not seen it.', x: 'I will keep my eyes open.',
   yes: ['You found it? On the road? ...Well. There are still people. Take this. No, take it, I had already spent it in my head on a new one.'], hm: ['On the road.', 'It has been wiped. I never wiped it. ...Thank you for bringing it back. I am going to say thank you, and I am going to look at you while I say it.'], sorry: ['...', 'I had thought of all the things that I would say, if I ever knew who it was. And here you are, and you have gone red. Put it down there. We will not talk about it again. I would like you to come back, some time, and buy something.'], sure: ['No. Of course you have not. Why should you have?'], worn: ['That is odd. It is just like the one that you have got there. It has got the same mark on it, where the boy dropped it.', 'I am not going to shout. I only want you to know that I can see it.'] };
-const lost = k => MISS().find(m => m.owner === k && !m.told && m.day < dayOf());
-for (const k in NPCS) if (k && NPCS[k].name) topic(k, BACK.q, () => !!lost(k), () => { const m = lost(k); return GONE[hash(k, m.item) % GONE.length].map(t => say1(t, { i: (ITEMS[m.item]?.name || 'thing').toLowerCase(), w: m.where })); }, null, () => { const m = lost(k), n = S.npc[k] = S.npc[k] || {}, have = R.itemCount(m.item) > 0, out = [], done = () => { const i = MISS().indexOf(m); if (i >= 0) MISS().splice(i, 1); const b = BZ()[k]; if (b) b.loss = max(0, (b.loss || 0) - (ITEMS[m.item]?.val || 0)); }; if (have) { out.push({ t: BACK.give, then: () => { R.removeItem(m.item, 1); done(); const ok = !n.sawTheft && random() * 100 < 46 + R.sk('speech') * .5 - (S.stats.soldBack || 0) * 4; R.gain('speech', 4); if (ok) { const c = max(2, round((ITEMS[m.item]?.val || 5) * .3)); pay(c); n.disp = (n.disp || 0) + 10; S.stats.broughtBack = (S.stats.broughtBack || 0) + 1; return { lines: BACK.yes }; } n.disp = (n.disp || 0) - 12; return { lines: BACK.hm }; } }); out.push({ t: BACK.own, then: () => { R.removeItem(m.item, 1); done(); n.disp = (n.disp || 0) - 4; delete n.sawTheft; S.stats.owned = (S.stats.owned || 0) + 1; return { lines: BACK.sorry }; } }); } out.push({ t: BACK.no, then: () => { m.told = 1; if (Object.values(S.eq || {}).includes(m.item)) { n.disp = (n.disp || 0) - 18; return { lines: BACK.worn }; } return { lines: BACK.sure }; } }); out.push({ t: BACK.x, then: () => { m.told = 1; return null; } }); return out; });
+// Marks survive reforging or enchantment. For old unmarked reports only a clean
+// substitute is safe. Never surrender an unrelated stolen copy by type.
+function held(m) {
+  return S.inv.find(e => m.uid ? e.origins?.some(o => o?.uid === m.uid && o.owner === m.owner)
+    : e.id === m.item && e.n > (e.s || 0));
+}
+const lost = k => {
+  const open = MISS().filter(m => m.owner === k && m.day < dayOf());
+  return open.find(m => m.uid && held(m)) || open.find(m => !m.told && !m.replaced);
+};
+for (const k in NPCS) if (k && NPCS[k].name) topic(k, BACK.q, () => !!lost(k), () => {
+  const m = lost(k);
+  return GONE[hash(k, m.item) % GONE.length].map(t => say1(t, { i: (ITEMS[m.item]?.name || 'thing').toLowerCase(), w: m.where }));
+}, null, () => {
+  const m = lost(k), n = S.npc[k] ||= {}, have = held(m), out = [];
+  const giveBack = () => {
+    const e = held(m);
+    if (!MISS().includes(m) || !e || !R.takeItem(e.id, 1, m.uid)) return false;
+    resolve(m);
+    return true;
+  };
+  if (have) {
+    out.push({ t: BACK.give, then: () => {
+      if (!giveBack()) return null;
+      const ok = !m.replaced && !n.sawTheft && random() * 100 < 46 + R.sk('speech') * .5 - (S.stats.soldBack || 0) * 4;
+      R.gain('speech', 4);
+      if (ok) {
+        const c = max(2, round((ITEMS[m.item]?.val || 5) * .3));
+        pay(c); n.disp = (n.disp || 0) + 10; S.stats.broughtBack = (S.stats.broughtBack || 0) + 1;
+        return { lines: BACK.yes };
+      }
+      n.disp = (n.disp || 0) - 12; return { lines: BACK.hm };
+    } });
+    out.push({ t: BACK.own, then: () => {
+      if (!giveBack()) return null;
+      n.disp = (n.disp || 0) - 4;
+      if (n.sawTheft?.item === m.item && n.sawTheft.day === m.day) delete n.sawTheft;
+      S.stats.owned = (S.stats.owned || 0) + 1;
+      return { lines: BACK.sorry };
+    } });
+  }
+  out.push({ t: BACK.no, then: () => {
+    m.told = 1;
+    if (have && have.n === 1 && R.isEquipped(have.id)) {
+      n.disp = (n.disp || 0) - 18; return { lines: BACK.worn };
+    }
+    return { lines: BACK.sure };
+  } });
+  out.push({ t: BACK.x, then: () => { m.told = 1; return null; } });
+  return out;
+});
 
 // ---------- the Watch would like to look in your bag ----------
 const BAG = { say: ['Stop there for a moment, would you? There have been some things missing. I am asking everybody. ...No, I am not asking everybody. I am asking you.', 'May I look in the bag?'], yes: 'Look, then.', no: 'It is my own business what is in it.', talk: 'Do I look like somebody who steals {i}?', clean: ['Bread. Rope. ...What is this for? No, do not tell me. I am sorry. Somebody has got to be asked, and you were the one with the bag.'], found: ['Ah.', 'I had hoped that I would be wrong. I nearly always hope that. This goes back, all of it, and I shall have to write down what it came to.'], swayed: ['No. No, you do not. ...I do not know what somebody like that does look like, now that I come to think of it. Go on.'], not: ['I have been told that four times this week, and one of them had a goose under his coat.'], bad: ['Then I shall have to write down that you said so.'] };
 let tW = 8; function bagStop() { const p = G.player, c = G.cell; if (!c?.outdoor || c.far || G.menu || p.dead || G.combatT > 0 || S.bounty > 0 || hypot(p.x, p.z) > 95 || hourOf() < 7 || hourOf() > 20) return; if (dayOf() - (S.world.bagDay ?? -9) < 3) return; const hot = MISS().filter(m => dayOf() - m.day <= 6), mine = S.inv.filter(i => i.s > 0); if (hot.length < 3 || !mine.length) return; const g = G.ents.find(e => e.t === 'npc' && e.npc?.guard && !e.dead && !e.asleep && hypot(e.x - p.x, e.z - p.z) < 9); if (!g) return; S.world.bagDay = dayOf(); g.yaw = Math.atan2(p.x - g.x, p.z - g.z); const nm = (ITEMS[hot[hot.length - 1].item]?.name || 'things').toLowerCase();
   const say = (lines, rows) => { const acts = {}, k = card({ title: esc(g.npc.name), sub: 'of the Watch', cls: 'sm', noX: true, body: `${lines.map(t => `<p>${esc(t)}</p>`).join('')}<div class="rows" style="margin-top:8px">${rows.map(([a, t, fn]) => { acts[a] = fn; return `<div class="row" data-a="${a}"><span class="n">${esc(t)}</span></div>`; }).join('')}</div>` }); bind(k, acts); open(k, { name: 'bag' }); X.sfx?.('ui'); }, bye = [['x', 'Go.', () => close()]];
-  const look = () => { const L = S.inv.filter(i => i.s > 0); if (!L.length) { X.repGain?.(1); return say(BAG.clean, bye); } let v = 0; for (const i of L.slice()) { const n = min(i.s, i.n); v += n * (ITEMS[i.id]?.val || 1); const ev = S.world.cont.evidence = S.world.cont.evidence || []; ev.push([i.id, n]); i.s = 0; R.removeItem(i.id, n); for (let q = 0; q < n; q++) { const j = MISS().findIndex(m => m.item === i.id); if (j >= 0) MISS().splice(j, 1); } } S.bounty += max(10, round(v * .8)); X.toast?.(`They have taken it back. ${S.bounty} coin is what you owe.`, 'warn'); X.sfx?.('alarm'); say(BAG.found, bye); };
+  const look = () => { const L = S.inv.filter(i => i.s > 0); if (!L.length) { X.repGain?.(1); return say(BAG.clean, bye); } const v = L.reduce((sum, i) => sum + min(i.s, i.n) * (ITEMS[i.id]?.val || 1), 0); Gm.confiscate(); S.bounty += max(10, round(v * .8)); X.toast?.(`They have taken it back. ${S.bounty} coin is what you owe.`, 'warn'); X.sfx?.('alarm'); say(BAG.found, bye); };
   say(BAG.say, [['y', BAG.yes, look], ['t', say1(BAG.talk, { i: /s$/.test(nm) ? nm : 'a ' + nm }), () => { R.gain('speech', 4); random() * 100 < 24 + R.sk('speech') * .7 ? say(BAG.swayed, bye) : say(BAG.not, [['y', BAG.yes, look], ['n', BAG.no, no]]); }], ['n', BAG.no, no]]); function no() { S.bounty += 40; say(BAG.bad, bye); } }
 
 // ---------- a shop of your own ----------

@@ -461,7 +461,7 @@ export function transferDisplay(o, merchant, stolen = false) {
   S.world.taken[o.id] = 1;
   o.mesh.visible = false;
   G.focus = null;
-  R.addItem(o.item, 1, stolen);
+  R.addItem(o.item, 1, stolen && o);
   if (!stolen && !free) R.gain('merc', .3 + R.buyPrice(d, merchant.npc) / 60);
   X.sfx?.(stolen || free ? 'pick' : 'coin');
   X.toast?.(d.name, 'loot');

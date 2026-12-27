@@ -70,7 +70,7 @@ Object.assign(JOBS, {
 const enchanted = () => S.inv.find(e => e.id.includes('~') && !R.isEquipped(e.id));
 X.jobCount = j => j.t === 'fence' ? Math.min(stolenVal(), j.n) : j.t === 'lift' ? Math.min(j.got || 0, j.n) : j.t === 'mark' ? (j.got ? 1 : 0) : j.t === 'ench' ? (enchanted() ? 1 : 0) : 0;
 X.jobFinish = j => {
-  if (j.t === 'fence') { for (const e of S.inv.slice()) if (e.s > 0) { const k = Math.min(e.s, e.n); e.s = 0; R.removeItem(e.id, k); } }
+  if (j.t === 'fence') { for (const e of S.inv.slice()) if (e.s > 0) { const k = Math.min(e.s, e.n); R.takeItem(e.id, k, true); } }
   if (j.t === 'ench') { const e = enchanted(); if (e) R.removeItem(e.id, 1); }
   if (j.t === 'mark' && j.quiet) pay(Math.round(j.pay * .5));
   if (j.t === 'mark') { const e = G.ents.find(q => q.markOf === j.k); if (e && !e.dead) Gm.removeEnt(e); }

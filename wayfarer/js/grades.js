@@ -31,8 +31,8 @@ export function improveCost(id, st) {
 }
 export function improve(id, st) {
   const c = improveCost(id, st); if (!c || R.sk(c.sk) < c.need || R.itemCount(c.mat) < c.n || R.itemCount(id) < 1) return false;
-  const slot = Object.keys(S.eq).find(k => S.eq[k] === id), inv = S.inv.find(i => i.id === id), stolen = (inv?.s || 0) > 0;
-  R.removeItem(c.mat, c.n); R.removeItem(id, 1); variant(c.to); R.addItem(c.to, 1, stolen); R.moveRunes(id, c.to);
+  const slot = Object.keys(S.eq).find(k => S.eq[k] === id);
+  R.removeItem(c.mat, c.n); const origins = R.takeItem(id); variant(c.to); R.addItem(c.to, 1, origins); R.moveRunes(id, c.to);
   if (slot && !R.itemCount(id)) { S.eq[slot] = c.to; X.regear?.(); } R.gain(c.sk, 10 + c.n * 4); X.sfx?.(c.sk === 'smith' ? 'anvil' : 'craft'); return c.to;
 }
 X.improveRows = (st, row, icon) => { const ids = [...new Set(S.inv.map(i => i.id))].filter(id => improveCost(id, st)); if (!ids.length) return '';

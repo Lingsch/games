@@ -3,6 +3,14 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.16",
+    "Whose goods are these?",
+    [
+      "Take two identical goods from different people and each owner can recognize their own. The mark follows the item through a chest, a dropped bundle, a sale, a buyback or the Watch taking it.",
+      "Returning the original settles that loss. A replacement covers the need once. Older saves keep their stolen goods without guessing an owner."
+    ]
+  ],
+  [
     "Build 18.15",
     "A longer reach",
     [

@@ -73,11 +73,77 @@ export function levelUp(spend = {}) { S.lvl++; S.lvlPts -= 10; S.lvlReady = S.lv
 
 // ---------- the pack ----------
 export const itemCount = id => id === 'gold' ? S.gold : (S.inv.find(i => i.id === id)?.n || 0);
-export function addItem(id, n = 1, stolen = false) { if (!ITEMS[id] || n <= 0) return; if (id === 'gold') { S.gold += n; emit('item', id, n); return; } let e = S.inv.find(i => i.id === id); if (!e) S.inv.push(e = { id, n: 0, s: 0 }); e.n += n; if (stolen) { e.s = (e.s || 0) + n; S.stats.stolen += n; } emit('item', id, n); }
+// Each stolen unit travels with the mark of its theft. Ordinary units remain a count.
+// Old saves know only the stolen count, so their unknown owners stay unknown.
+function marks(e) {
+  const s = Math.min(e.n, e.s || 0), a = (e.origins || []).slice(0, s);
+  while (a.length < s) a.push(null);
+  return a;
+}
+function marked(e, a) {
+  e.s = a.length;
+  if (e.s) e.origins = a; else delete e.origins;
+}
+function stolenUnits(id, n, source) {
+  if (!source || !n || id === 'gold') return [];
+  S.stats.stolen = (S.stats.stolen || 0) + n;
+  if (!source.owner || source.owner === 'nobody') return Array(n).fill(null);
+  return Array.from({ length: n }, () => {
+    const uid = 'p' + (S.world.propertyN = (S.world.propertyN || 0) + 1);
+    const unit = { uid, item: id, owner: source.owner, source: source.id || source.cid || null, cell: G.cell?.id || S.cell, day: dayOf() };
+    X.stolen?.(unit, ITEMS[id].val);
+    return unit;
+  });
+}
+// A source object is a new theft. An array is an existing transfer, with no new crime or stat.
+export function addItem(id, n = 1, source = false) {
+  if (!ITEMS[id] || n <= 0) return;
+  if (id === 'gold') { S.gold += n; emit('item', id, n); return; }
+  let e = S.inv.find(i => i.id === id);
+  if (!e) S.inv.push(e = { id, n: 0, s: 0 });
+  const incoming = Array.isArray(source) ? source.slice(0, n) : stolenUnits(id, n, source);
+  if (incoming.length) marked(e, marks(e).concat(incoming));
+  e.n += n;
+  emit('item', id, n);
+}
+// Containers, pockets, merchant stock and evidence all use [item, count, optional marks].
+export function putRow(list, id, n, origins = []) {
+  let row = list.find(q => q[0] === id);
+  if (!row) list.push(row = [id, 0]);
+  row[1] += n;
+  if (origins.length) row[2] = (row[2] || []).concat(origins);
+}
+export function takeRow(row, n, source = false, hotFirst = false) {
+  if (!row || n < 1 || row[1] < n) return false;
+  const [id, count, a = []] = row;
+  const hot = hotFirst ? Math.min(n, a.length) : Math.max(0, n - (count - a.length));
+  const origins = a.splice(0, hot);
+  row[1] -= n;
+  if (!a.length && row.length > 2) row.length = 2;
+  addItem(id, n, origins.concat(stolenUnits(id, n - hot, source)));
+  return true;
+}
 // whoever asks for fish does not mind which kind
 export const FISHES = ['f_fish', 'f_mack', 'f_cod', 'f_bream', 'f_carp', 'f_reef'], fishCount = () => FISHES.reduce((a, k) => a + itemCount(k), 0), takeFish = n => { for (const k of FISHES) { const m = Math.min(n, itemCount(k)); if (m > 0) { removeItem(k, m); n -= m; } } };
-export function removeItem(id, n = 1) { if (id === 'gold') { if (S.gold < n) return false; S.gold -= n; return true; } const e = S.inv.find(i => i.id === id); if (!e || e.n < n) return false; e.n -= n; e.s = Math.min(e.s || 0, e.n);
-  if (e.n <= 0) { S.inv.splice(S.inv.indexOf(e), 1); let ch = false; for (const k in S.eq) if (S.eq[k] === id) { delete S.eq[k]; ch = true; } if (ch) X.regear?.(); } return true; }
+// Return the marks travelling with this quantity, or null on failure.
+// Everyday use spends clean stock first. Fences take stolen stock first.
+// An owner can instead request the exact unit by its mark.
+export function takeItem(id, n = 1, prefer = false) {
+  if (n <= 0) return null;
+  if (id === 'gold') { if (S.gold < n) return null; S.gold -= n; return []; }
+  const e = S.inv.find(i => i.id === id);
+  if (!e || e.n < n) return null;
+  const a = marks(e), exact = typeof prefer === 'string';
+  const start = exact ? a.findIndex(m => m?.uid === prefer) : 0;
+  if (start < 0 || (exact && n !== 1)) return null;
+  const hot = prefer ? Math.min(n, a.length) : Math.max(0, n - (e.n - a.length));
+  const moved = a.splice(start, hot);
+  e.n -= n;
+  marked(e, a);
+  if (e.n <= 0) { S.inv.splice(S.inv.indexOf(e), 1); let ch = false; for (const k in S.eq) if (S.eq[k] === id) { delete S.eq[k]; ch = true; } if (ch) X.regear?.(); }
+  return moved;
+}
+export function removeItem(id, n = 1) { return !!takeItem(id, n); }
 export const isEquipped = id => { for (const k in S.eq) if (S.eq[k] === id) return true; return false; };
 export function equip(id, quiet) {
   const d = ITEMS[id]; if (!d) return; let slot = null;

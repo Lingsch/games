@@ -16,7 +16,7 @@ import { tagMark, books } from './inscriptions.js';
 import { BUILDINGS } from './places.js';
 import { landPic } from './mappaint.js';
 
-const VERSION = 'Build 18.15';
+const VERSION = 'Build 18.16';
 const SCH = { blast: 'Blasting', touch: 'Touch', shaping: 'Shaping', druid: 'Druidry', necro: 'Necromancy', lamp: 'Lamplight', illusion: 'Illusion', binding: 'Binding', alter: 'Alteration', conj: 'Conjuration', myst: 'Mysticism', reck: 'Reckoning' }, SCH_IC = { blast: 'flame', touch: 'hand', shaping: 'rune', druid: 'paw', necro: 'skull', lamp: 'sun', illusion: 'eye', binding: 'knot', alter: 'alter', conj: 'conj', myst: 'myst', reck: 'reck' };
 const keepScroll = (c, fn) => { const b = c.querySelector('.body'), t = b ? b.scrollTop : 0; fn(); const nb = $('modal').querySelector('.body'); if (nb) nb.scrollTop = t; };
 const row = (ic, name, right, o = {}) => `<div class="row ${o.sel ? 'sel' : ''} ${o.off ? 'off' : ''}" data-a="${o.a || 'sel'}" data-id="${o.id ?? ''}" data-k="${o.k ?? ''}">${icon(ic, o.col ? `color:${o.col}` : '')}<span class="n">${esc(name)}${o.tags || ''}${o.sub ? `<small>${o.sub}</small>` : ''}</span><span class="v">${right || ''}</span></div>`;
@@ -76,6 +76,15 @@ let mTab = 'items', mSel = null, mCat = 'all', mapImg = null;
 const TABS = [['items', 'Pack', 'bag'], ['magic', 'Magic', 'spark'], ['skills', 'Skills', 'star'], ['journal', 'Journal', 'book'], ['map', 'Map', 'map'], ['system', 'System', 'gear']];
 const CATS = [['all', 'All'], ['weapon', 'Weapons'], ['armor', 'Apparel'], ['potion', 'Potions'], ['food', 'Food'], ['ingr', 'Ingredients'], ['book', 'Books'], ['misc', 'Other']];
 const catOf = d => d.type === 'shield' ? 'armor' : d.type === 'ammo' ? 'weapon' : d.type;
+function stolenLabel(e) {
+  const owners = new Map();
+  for (const o of e.origins || []) if (o?.owner) {
+    const who = NPCS[o.owner]?.name || FACTIONS[o.owner] || o.owner;
+    owners.set(who, (owners.get(who) || 0) + 1);
+  }
+  const from = [...owners].map(([name, n]) => esc(name) + (n > 1 ? ' ×' + n : '')).join(', ');
+  return e.s + ' stolen' + (from ? ' · ' + from : '');
+}
 function itemDetail(id) {
   const d = ITEMS[id], e = S.inv.find(i => i.id === id); if (!d || !e) return ''; let st = '';
   if (d.type === 'weapon') st = `Harm ${d.dmg} · ${d.spd >= 1.2 ? 'fast' : d.spd <= .75 ? 'slow' : 'steady'} · reach ${d.reach}${d.twoH ? ' · two hands' : ''} · ${SKILLS[d.sk].n}${d.silver ? ' · bites the dead' : ''}`;
@@ -83,7 +92,7 @@ function itemDetail(id) {
   else if (d.type === 'potion' || d.type === 'food') st = fxText(d.fx); else if (d.type === 'ingr') st = R.knownFx(id).map(f => f ? EFFECTS[f].n : '?').join(' · '); else if (d.type === 'ammo') st = `Harm ${d.dmg}`; else if (d.type === 'book') st = d.skill ? (S.books[id] ? 'Read' : `Teaches ${SKILLS[d.skill].n}`) : S.books[id] ? 'Read' : 'Unread';
   if (d.fx && !Array.isArray(d.fx)) st += ' · ' + Object.entries(d.fx).map(([k, v]) => `${EFFECTS[k].n} ${v}`).join(', '); const rn = R.runesOn(id); if (rn.length) st += ` · ${rn.length > 1 ? 'Runes' : 'Rune'} of ${rn.map(r => R.RUNE_FX[r].n).join(' and ')}`; if (d.hit) st += ` · enchanted: ${d.hit[0].replace('rune', '').toLowerCase()} ${d.hit[1]}`; if (d.wear) st += (st ? ' · ' : '') + (d.wear === 'ring' ? 'A ring' : 'An amulet'); { const cd = X.condOf?.(id); if (cd != null && cd < .995) st += ` · <span class="${cd <= .25 ? 'red' : ''}">${cd <= 0 ? 'Ruined' : 'Condition ' + Math.round(cd * 100) + '%'}</span>`; } if (d.type === 'misc' && !d.wear && !d.use) st += (st ? ' · ' : '') + (d.quest || /^[xk]_/.test(id) && !d.val ? 'Something to keep. Not gear.' : /^k_/.test(id) ? 'A key' : /^(m_|o_|g_|gem_|r_)/.test(id) ? 'For crafting or selling. Not gear.' : 'To sell, give or keep. Not gear.');
   const eq = R.isEquipped(id), verb = d.type === 'weapon' || d.type === 'armor' || d.type === 'shield' || d.type === 'ammo' || d.use === 'torch' || d.wear ? (eq ? 'Put away' : (d.wear ? 'Wear' : 'Equip')) : d.type === 'potion' ? (d.poison ? 'Coat blade' : 'Drink') : d.type === 'food' ? 'Eat' : d.type === 'ingr' ? 'Taste' : d.type === 'book' ? 'Read' : d.type === 'scroll' ? 'Read aloud' : d.use === 'bedroll' ? 'Lay out and sleep' : d.use === 'whistle' ? 'Whistle' : d.use === 'picto' ? 'Take a picture' : USEVERB[d.use] || null, hi = S.hot.findIndex(h => h && h.t === 'item' && h.id === id);
-  return `<div class="pick sel" style="margin-bottom:8px;cursor:default"><h3>${itemIcon(id)[0] === '@' ? icon(itemIcon(id)) : ''}${esc(d.name)}${e.n > 1 ? ` ×${e.n}` : ''}</h3><p>${st}</p>${d.d ? `<p>${esc(d.d)}</p>` : ''}<p>${d.wt} weight · worth ${d.val}${e.s ? ` · <span class="red">${e.s} stolen</span>` : ''}</p>
+  return `<div class="pick sel" style="margin-bottom:8px;cursor:default"><h3>${itemIcon(id)[0] === '@' ? icon(itemIcon(id)) : ''}${esc(d.name)}${e.n > 1 ? ` ×${e.n}` : ''}</h3><p>${st}</p>${d.d ? `<p>${esc(d.d)}</p>` : ''}<p>${d.wt} weight · worth ${d.val}${e.s ? ` · <span class="red">${stolenLabel(e)}</span>` : ''}</p>
     <div class="chips" style="margin:8px 0 0">${verb ? `<button class="pri" data-a="use" data-id="${id}">${verb}</button>` : ''}${d.type === 'potion' || d.type === 'food' || USEVERB[d.use] ? `<button data-a="hot" data-id="${id}">${hi >= 0 ? 'Off quick slot ' + (hi + 1) : 'Quick slot'}</button>` : ''}${d.type === 'weapon' && d.wtype !== 'bow' && eq ? `<button data-a="throw" data-id="${id}">Throw it</button>` : ''}${d.quest ? '' : `<button data-a="drop" data-id="${id}">Drop</button>`}</div></div>`;
 }
 function spellDetail(id) { const sp = SPELLS[id], need = TIER_NEED[sp.tier], ok = R.sk(sp.sch) >= need, hi = S.hot.findIndex(h => h && h.t === 'spell' && h.id === id);
@@ -137,7 +146,7 @@ function menu(tab) {
     <p class="dim" style="margin-top:10px">${G.touch ? 'Your left thumb moves you. Drag anywhere else to look round. Red is your weapon: hold it for a heavy blow, and with a bow hold it and let go. The shield blocks. Blue casts the spell that is ready. Push the stick all the way to run. In the water, the arrow takes you under.' : 'WASD move · mouse look (click the view) · left button strike, hold for a heavy blow · right button block · Q cast · E use · Space jump · C sneak, and dive when you swim · Shift sprint · F lock on · R roll · G people\'s gift · T wait · Tab pack · M map · L journal · 1 to 6 quick slots · F5 save'}</p><p class="dim">Wayfarer ${VERSION}. Everything that you see and hear in it was made for it.</p>`; }
   const c = card({ title: esc(S.name), sub: `Level ${S.lvl} ${PEOPLES[S.people].n}${CALLINGS[S.calling] ? ' ' + CALLINGS[S.calling].n : ''}`, cls: 'wide', body: b, tabs: `<div class="tabs">${TABS.map(([k, n, ic]) => `<button class="${mTab === k ? 'on' : ''}" data-a="tab" data-id="${k}">${icon(ic)}${n}</button>`).join('')}</div>` });
   const re = () => keepScroll(c, () => menu());
-  bind(c, { ...(X.packActs?.(re) || {}), cheats: () => X.cheatMenu?.(), farpeek: () => X.farPeek?.(), farmap: () => X.farMap?.(), tab: d => menu(d.id), delpic: d => { (S.pics || []).splice(+d.id, 1); re(); }, follow: d => { X.follow?.(d.id); re(); }, qalso: d => { close(); X.questAlso?.(d.id); }, showmap: d => { if (X.tracked?.()?.id !== d.id) X.follow?.(d.id); menu('map'); }, cat: d => { mCat = d.id; mSel = null; X.packCat?.(); re(); }, sel: d => { mSel = mSel === d.id ? null : d.id; re(); }, use: d => { if (WORLDUSE.has(ITEMS[d.id].use)) { close(); R.useItem(d.id); markHot(); return; } const own = ITEMS[d.id].type === 'book' || ITEMS[d.id].use === 'bedroll' || ITEMS[d.id].use === 'whistle' || ITEMS[d.id].use === 'picto' || ITEMS[d.id].use === 'busk' || ITEMS[d.id].use === 'crowseed' || ITEMS[d.id].use === 'stone' || ITEMS[d.id].use === 'pocketstone'; R.useItem(d.id); markHot(); if (!own) re(); }, throw: () => { close(); X.throwWeapon?.(); markHot(); }, drop: d => { const n = Math.min(R.itemCount(d.id), ITEMS[d.id].type === 'ammo' ? 10 : 1); if (R.removeItem(d.id, n)) Gm.dropItem(d.id, n); re(); },
+  bind(c, { ...(X.packActs?.(re) || {}), cheats: () => X.cheatMenu?.(), farpeek: () => X.farPeek?.(), farmap: () => X.farMap?.(), tab: d => menu(d.id), delpic: d => { (S.pics || []).splice(+d.id, 1); re(); }, follow: d => { X.follow?.(d.id); re(); }, qalso: d => { close(); X.questAlso?.(d.id); }, showmap: d => { if (X.tracked?.()?.id !== d.id) X.follow?.(d.id); menu('map'); }, cat: d => { mCat = d.id; mSel = null; X.packCat?.(); re(); }, sel: d => { mSel = mSel === d.id ? null : d.id; re(); }, use: d => { if (WORLDUSE.has(ITEMS[d.id].use)) { close(); R.useItem(d.id); markHot(); return; } const own = ITEMS[d.id].type === 'book' || ITEMS[d.id].use === 'bedroll' || ITEMS[d.id].use === 'whistle' || ITEMS[d.id].use === 'picto' || ITEMS[d.id].use === 'busk' || ITEMS[d.id].use === 'crowseed' || ITEMS[d.id].use === 'stone' || ITEMS[d.id].use === 'pocketstone'; R.useItem(d.id); markHot(); if (!own) re(); }, throw: () => { close(); X.throwWeapon?.(); markHot(); }, drop: d => { const n = Math.min(R.itemCount(d.id), ITEMS[d.id].type === 'ammo' ? 10 : 1); const origins = R.takeItem(d.id, n); if (origins) Gm.dropItem(d.id, n, undefined, undefined, false, origins); re(); },
     rise: () => { close(); levelUI(); }, legend: d => { X.makeLegend?.(d.id); re(); }, news: () => X.news?.(), perk: d => { X.takePerk?.(d.id); re(); }, hot: d => { toggleHot('item', d.id); re(); }, hotsp: d => { toggleHot('spell', d.id); re(); }, ready: d => { S.spell = d.id; markHot(); re(); }, power: () => { close(); Gm.usePower(); }, save: () => { R.save(); X.toast('Saved.'); }, wait: () => { close(); waitUI(); },
     looks: () => { close(); if (!changeLooks()) X.toast?.('Not just now.'); },
     ownclothes: () => { S.opts.ownClothes = !S.opts.ownClothes; R.keepOpts?.(); X.regear?.(); re(); },
@@ -214,16 +223,42 @@ function barter(e) {
     const price = R.buyPrice(ITEMS[id], n), count = display.filter(o => o.item === id).length;
     return row(itemIcon(id), ITEMS[id].name, price + 'c', { a:'display', id, off:S.gold < price, sub:'Counter · ×' + count });
   }).join('');
-  const theirs = shelf + st.stock.filter(a => a[1] > 0).map(([id, c]) => { const d = ITEMS[id], pr = R.buyPrice(d, n); return row(itemIcon(id), d.name, `${pr}c`, { a: 'buy', id, off: S.gold < pr, sub: `×${c}${d.type === 'weapon' ? ` · harm ${d.dmg}` : d.ar ? ` · armor ${d.ar}` : d.fx && Array.isArray(d.fx) && d.type !== 'ingr' ? ' · ' + fxText(d.fx) : ''}${X.cmpShort?.(id) || ''}` }); }).join('');
-  const mine = S.inv.filter(i => !R.isEquipped(i.id)).map(i => { const d = ITEMS[i.id], ok = willBuy(n, d) && (n.fence || i.n - (i.s || 0) > 0 || (R.hasPerk('merc', 2) && R.dispOf(n) >= 70)), pr = Math.round(R.sellPrice(d, n) * (X.wantK?.(n, d) || 1)); return row(itemIcon(i.id), d.name, ok ? `${pr}c` : '', { a: 'sell', id: i.id, off: !ok || st.gold < pr, sub: `×${i.n}`, tags: i.s ? '<span class="tag red">stolen</span>' : '' }); }).join('');
+  const acceptsHot = n.fence || (R.hasPerk('merc', 2) && R.dispOf(n) >= 70);
+  const salePrice = (i, offset) => {
+    const d = ITEMS[i.id], clean = i.n - (i.s || 0);
+    return Math.round(R.sellPrice(d, n) * (X.wantK?.(n, d, offset < clean ? offset : Infinity) || 1));
+  };
+  const theirs = shelf + st.stock.filter(a => a[1] > 0).map(([id, c, marks]) => { const d = ITEMS[id], pr = R.buyPrice(d, n); return row(itemIcon(id), d.name, `${pr}c`, { a: 'buy', id, off: S.gold < pr, sub: `×${c}${marks?.length ? ' · ' + marks.length + ' stolen' : ''}${d.type === 'weapon' ? ` · harm ${d.dmg}` : d.ar ? ` · armor ${d.ar}` : d.fx && Array.isArray(d.fx) && d.type !== 'ingr' ? ' · ' + fxText(d.fx) : ''}${X.cmpShort?.(id) || ''}` }); }).join('');
+  const mine = S.inv.filter(i => !R.isEquipped(i.id)).map(i => {
+    const d = ITEMS[i.id], ok = willBuy(n, d) && (acceptsHot || i.n > (i.s || 0)), pr = salePrice(i, 0);
+    return row(itemIcon(i.id), d.name, ok ? `${pr}c` : '', { a: 'sell', id: i.id, off: !ok || st.gold < pr,
+      sub: `×${i.n}`, tags: i.s ? '<span class="tag red">' + stolenLabel(i) + '</span>' : '' });
+  }).join('');
   const c = card({ title: esc(n.name), sub: `has ${st.gold} coin${n.fence ? ' · asks no questions' : ''}`, cls: 'wide', body: `${X.shopLine?.(n) ? `<p style="margin-bottom:8px">${esc(X.shopLine(n))}</p>` : ''}<div class="chips"><span class="dim" style="align-self:center">You have ${S.gold} coin · at a time:</span>${[1, 5, 50].map(q => `<button class="${qty === q ? 'on' : ''}" data-a="qty" data-id="${q}">${q}</button>`).join('')}</div>${sides('shop', 'Buy', 'Sell')}<div class="${half('shop')}"><div><p class="dim">Theirs</p><div class="rows">${theirs || '<p class="dim">Sold out.</p>'}</div></div><div><p class="dim">Yours</p><div class="rows">${mine || '<p class="dim">Nothing they want.</p>'}</div></div></div>`, foot: '<button data-a="back">Back</button>' });
   const re = () => keepScroll(c, () => barter(e));
   bind(c, { display: d => {
     const available = stockOnDisplay(e).filter(o => o.item === d.id);
     for (const o of available.slice(-qty).reverse()) if (!transferDisplay(o,e)) break;
     re();
-  }, qty: d => { qty = +d.id; re(); }, back: () => e.farBack ? e.farBack() : talk(e), buy: d => { const a = st.stock.find(q => q[0] === d.id), pr = R.buyPrice(ITEMS[d.id], n); let k = take(a[1]); k = Math.min(k, Math.floor(S.gold / pr)); if (k <= 0) return; S.gold -= pr * k; st.gold += pr * k; a[1] -= k; R.addItem(d.id, k); R.gain('merc', .3 + pr * k / 60); X.sfx?.('coin'); markHot(); re(); },
-    sell: d => { const i = S.inv.find(q => q.id === d.id), pr = Math.round(R.sellPrice(ITEMS[d.id], n) * (X.wantK?.(n, ITEMS[d.id]) || 1)); if (!i) return; let k = take(n.fence ? i.n : Math.max(i.n - (i.s || 0), R.hasPerk('merc', 2) ? i.n : 0)); k = Math.min(k, pr ? Math.floor(st.gold / pr) : k); if (k <= 0) return; if (n.fence && i.s) i.s = Math.max(0, i.s - k); R.removeItem(d.id, k); X.soldTo?.(n, d.id, k); S.gold += pr * k; st.gold -= pr * k; const a = st.stock.find(q => q[0] === d.id); if (a) a[1] += k; else st.stock.push([d.id, k]); R.gain('merc', .3 + pr * k / 60); X.sfx?.('coin'); markHot(); re(); } });
+  }, qty: d => { qty = +d.id; re(); }, back: () => e.farBack ? e.farBack() : talk(e), buy: d => { const a = st.stock.find(q => q[0] === d.id), pr = R.buyPrice(ITEMS[d.id], n); let k = take(a[1]); k = Math.min(k, Math.floor(S.gold / pr)); if (k <= 0) return; S.gold -= pr * k; st.gold += pr * k; R.takeRow(a, k, false, !!n.fence); R.gain('merc', .3 + pr * k / 60); X.sfx?.('coin'); markHot(); re(); },
+    sell: d => {
+      const i = S.inv.find(q => q.id === d.id);
+      if (!i || R.isEquipped(i.id) || !willBuy(n, ITEMS[d.id])) return;
+      const limit = take(acceptsHot ? i.n : i.n - (i.s || 0));
+      let k = 0, total = 0;
+      while (k < limit) {
+        const price = salePrice(i, k);
+        if (total + price > st.gold) break;
+        total += price; k++;
+      }
+      if (!k) return;
+      const origins = R.takeItem(d.id, k, !!n.fence);
+      if (!origins) return;
+      const marks = X.soldTo?.(n, d.id, k, origins) ?? origins;
+      S.gold += total; st.gold -= total;
+      R.putRow(st.stock, d.id, k, marks);
+      R.gain('merc', .3 + total / 60); X.sfx?.('coin'); markHot(); re();
+    } });
   open(c, { name: 'barter', onClose: () => { e.talking = false; } });
 }
 function train(e) {
@@ -239,34 +274,37 @@ function spellShop(e) {
 }
 
 // ---------- chests, bodies, pockets ----------
-function transferLoot(a,all,own,owner) {
-  const n = all ? a[1] : (a[0] === 'gold' || ITEMS[a[0]].type === 'ammo' ? a[1] : 1); a[1] -= n; R.addItem(a[0], n, !!own && a[0] !== 'gold'); if (own) Gm.commit('theft', ITEMS[a[0]].val * n,undefined,undefined,{owner,item:a[0]}); emit('take', a[0]);
+function transferLoot(a, all, own, owner, cid) {
+  const n = all || a[0] === 'gold' || ITEMS[a[0]].type === 'ammo' ? a[1] : 1;
+  if (!R.takeRow(a, n, own && { owner, cid })) return;
+  if (own) Gm.commit('theft', ITEMS[a[0]].val * n, undefined, undefined, { owner, item: a[0] });
+  emit('take', a[0]);
 }
 X.takeVisible = (ob,row) => {
   const list=R.contOf(ob);
   if (!list.includes(row) || row[1]<=0) return;
-  transferLoot(row,false,Gm.owned(ob),ob.owner);
+  transferLoot(row,false,Gm.owned(ob),ob.owner,ob.cid);
   if (!row[1]) list.splice(list.indexOf(row),1);
   X.sfx?.(row[0]==='gold'?'coin':'pick'); markHot();
 };
 function lootUI(titleText, list, o = {}) {
   if (G.menu !== 'loot') SIDE.box = 0;
-  const live = list.filter(a => a[1] > 0), rows = live.map(([id, n]) => row(itemIcon(id), ITEMS[id].name, `${ITEMS[id].val}c`, { a: 'take', id, sub: n > 1 ? `×${n}` : '', col: o.own ? 'var(--red)' : '' })).join('');
+  const live = list.filter(a => a[1] > 0), rows = live.map(([id, n, origins]) => row(itemIcon(id), ITEMS[id].name, `${ITEMS[id].val}c`, { a: 'take', id, sub: origins?.length ? `×${n} · ${origins.length} stolen` : n > 1 ? `×${n}` : '', col: o.own ? 'var(--red)' : '' })).join('');
   const mine = o.store ? S.inv.filter(i => !R.isEquipped(i.id) && !ITEMS[i.id].quest).map(i => row(itemIcon(i.id), ITEMS[i.id].name, '', { a: 'put', id: i.id, sub: `×${i.n}` })).join('') : '';
   const c = card({ title: esc(titleText), sub: o.own ? '<span class="red">not yours</span>' : '', cls: o.store ? 'wide' : 'sm', body: o.store ? `${sides('box', 'Inside', 'Your pack')}<div class="${half('box')}"><div><p class="dim">Inside</p><div class="rows">${rows || '<p class="dim">Empty.</p>'}</div></div><div><p class="dim">Your pack (tap to put in)</p><div class="rows">${mine}</div></div></div>` : `<div class="rows">${rows || '<p class="dim">Nothing.</p>'}</div>`, foot: `${live.length ? `<button class="${o.own ? 'warn' : 'pri'}" data-a="all">${o.own ? 'Steal all' : G.touch ? 'Take all' : 'Take all (E)'}</button>` : ''}<button data-a="close">Done</button>` });
-  const takeOne = (a, all) => transferLoot(a,all,o.own,o.owner);
+  const takeOne = (a, all) => transferLoot(a,all,o.own,o.owner,o.cid);
   bind(c, { take: d => { const a = list.find(q => q[0] === d.id && q[1] > 0); if (a) { takeOne(a); X.sfx?.(d.id === 'gold' ? 'coin' : 'pick'); } markHot(); keepScroll(c, () => lootUI(titleText, list, o)); }, all: () => { for (const a of live) takeOne(a, true); X.sfx?.('pick'); markHot(); close(); },
-    put: d => { const i = S.inv.find(q => q.id === d.id); if (!i) return; const st = i.s > 0 && i.s >= i.n; R.removeItem(d.id, 1); const a = list.find(q => q[0] === d.id); if (a) a[1]++; else list.push([d.id, 1]); keepScroll(c, () => lootUI(titleText, list, o)); } });
+    put: d => { const i = S.inv.find(q => q.id === d.id); if (!i) return; R.putRow(list, d.id, 1, R.takeItem(d.id)); keepScroll(c, () => lootUI(titleText, list, o)); } });
   open(c, { name: 'loot', onClose: () => { for (let i = list.length - 1; i >= 0; i--) if (list[i][1] <= 0) list.splice(i, 1); o.done?.(); } });
 }
-X.container = ob => { const own = Gm.owned(ob); lootUI(ob.name, R.contOf(ob), { own, owner:ob.owner, store: !own && !ob.cid.startsWith('grave'), done:()=>X.refreshChest?.(ob) }); };
+X.container = ob => { const own = Gm.owned(ob); lootUI(ob.name, R.contOf(ob), { own, owner:ob.owner, cid:ob.cid, store: !own && !ob.cid.startsWith('grave'), done:()=>X.refreshChest?.(ob) }); };
 X.loot = (e, rob) => { e.loot = e.loot || []; if (rob && !e.robbed) { e.robbed = true; for (const [id, ch, mx] of e.def?.loot || []) if (id === 'gold' || Math.random() < ch * .6) e.loot.push([id, mx ? 1 + Math.floor(Math.random() * mx) : 1]); R.gain('speech', 3); } lootUI(rob ? `${e.name} turns out their pockets` : e.name, e.loot, { own: false }); };
 X.pickpocket = e => {
   const n = e.npc, st = npcSt(e); if (!st.pocket) { st.pocket = (n.pocket || []).map(a => a.slice()); st.pocket.push(['gold', Math.round((n.gold || 20) * .12 + 4)]); for (const [id] of (n.sells || []).slice(0, 2)) if (ITEMS[id].wt < 2) st.pocket.push([id, 1]); }
   const chance = id => { const d = ITEMS[id]; if ((id === 'gold' || d.key) && R.hasPerk('pick', 1)) return 99; return Math.round(clamp(34 + R.luck() + R.sk('pick') * .85 + R.sk('sneak') * .15 - d.val * .22 - d.wt * 5 + (e.asleep ? 22 : 0), 4, 95)); };
   const live = st.pocket.filter(a => a[1] > 0), c = card({ title: `${esc(n.name)}'s pockets`, sub: e.asleep ? 'asleep' : 'not looking', cls: 'sm', body: `<div class="rows">${live.map(([id, k]) => row(itemIcon(id), ITEMS[id].name, `${chance(id)}%`, { a: 'take', id, sub: k > 1 ? `×${k}` : '', col: 'var(--red)' })).join('') || '<p class="dim">Lint.</p>'}</div>${X.wearRows ? X.wearRows(e, row, itemIcon) : ''}${X.plantRows ? X.plantRows(e, row, itemIcon) : ''}`, foot: '<button data-a="close">Leave it</button>' });
   const caught = val => { close(); e.asleep = false; e.pose = e.pose ? { ...e.pose, sleep: false } : null; R.gain('pick', 1.5); st.disp = (st.disp || 0) - 20; if (!Gm.commit('pickpocket', val, e)) { Gm.bark(e, 'If you try that again then I will break your hand.'); if (!e.law && e.npc.fight) e.hostilePC = true; } };
-  bind(c, { plant: d => X.plant?.(e, d.id), strip: d => X.strip?.(e, d.id, caught), take: d => { const a = st.pocket.find(q => q[0] === d.id && q[1] > 0); if (!a) return; if (Math.random() * 100 < chance(d.id)) { const k = a[1]; a[1] = 0; R.addItem(d.id, k, d.id !== 'gold'); R.gain('pick', 5 + ITEMS[d.id].val * k * .08); Gm.commit('pickpocket', ITEMS[d.id].val * k, null, e); X.sfx?.('pick'); X.toast(`${ITEMS[d.id].name}${k > 1 ? ' ×' + k : ''}`, 'loot'); emit('take', d.id); X.pickpocket(e); }
+  bind(c, { plant: d => X.plant?.(e, d.id), strip: d => X.strip?.(e, d.id, caught), take: d => { const a = st.pocket.find(q => q[0] === d.id && q[1] > 0); if (!a) return; if (Math.random() * 100 < chance(d.id)) { const k = a[1], planted = a[2]?.length || 0; R.takeRow(a, k, { owner: e.key, id: 'pocket' }); if (planted) st.hot = Math.max(0, (st.hot || 0) - planted); R.gain('pick', 5 + ITEMS[d.id].val * k * .08); Gm.commit('pickpocket', ITEMS[d.id].val * k, null, e); X.sfx?.('pick'); X.toast(`${ITEMS[d.id].name}${k > 1 ? ' ×' + k : ''}`, 'loot'); emit('take', d.id); X.pickpocket(e); }
     else { close(); e.asleep = false; e.pose = e.pose ? { ...e.pose, sleep: false } : null; R.gain('pick', 1.5); st.disp = (st.disp || 0) - 20; if (!Gm.commit('pickpocket', ITEMS[d.id].val, e)) { Gm.bark(e, 'If you try that again then I will break your hand.'); if (!e.law && e.npc.fight) { e.hostilePC = true; } } } } });
   open(c, { name: 'pocket' });
 };

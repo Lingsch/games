@@ -261,7 +261,7 @@ export function playerCombat(dt) {
   p.bashT = Math.max(0, (p.bashT || 0) - dt); if (p.blocking && I.atkDown && !(p.bashT > 0) && p.st > 12) { bash(p); p.buf = 0; }
   if (bow) { const ammo = S.eq.ammo && R.itemCount(S.eq.ammo) ? S.eq.ammo : R.itemCount('arrow_iron') ? 'arrow_iron' : R.itemCount('arrow_crow') ? 'arrow_crow' : R.itemCount('arrow_silver') ? 'arrow_silver' : null;
     if (I.atk && free) { if (S.sheathed && I.atkDown) X.sheath?.(true); if (!ammo) { if (I.atkDown) X.toast?.('No arrows.', 'warn'); } else { p.aim = Math.min(1, (p.aim || 0) + dt * 1.15 * w.spd * (R.hasPerk('archery', 1) ? 1.2 : 1) * (X.drawK?.() ?? 1)); p.yaw += angDiff(p.yaw, G.lockOn ? Math.atan2(G.lockOn.x - p.x, G.lockOn.z - p.z) : G.camYaw + Math.PI) * Math.min(1, dt * 18); X.bowTick?.(p, dt, I, true); } }
-    else { if (p.aim > 0) { const rel = X.bowRelease?.(p) || {}; if (p.aim > .2 && ammo) { R.removeItem(ammo, 1); shoot(p, p.aim, ammo, null, rel); X.afterShot?.(p, ammo, rel); const full = p.aim > .95; p.act = { name: 'loose', t: 0, dur: .3, hitU: 2, clip: full ? 'bow.loose' : 'bow.snap' }; p.follow = { c: p.act.clip, t: 0, dur: full ? 1.05 : .6 }; } p.aim = 0; } else X.bowTick?.(p, dt, I, false); } }
+    else { if (p.aim > 0) { const rel = X.bowRelease?.(p) || {}; if (p.aim > .2 && ammo) { const origins = R.takeItem(ammo); shoot(p, p.aim, ammo, null, rel, origins); X.afterShot?.(p, ammo, rel); const full = p.aim > .95; p.act = { name: 'loose', t: 0, dur: .3, hitU: 2, clip: full ? 'bow.loose' : 'bow.snap' }; p.follow = { c: p.act.clip, t: 0, dur: full ? 1.05 : .6 }; } p.aim = 0; } else X.bowTick?.(p, dt, I, false); } }
   else if (!p.act?.bash) { p.aim = 0; if (I.atkDown && free && !p.swim && X.staffStrike?.(p)) { /* a staff with charges casts its spell (arcana.js) */ }
     // a press during a blow is kept for a third of a second and answered as soon as the blow has landed, so a string of taps is a string of blows
     else if ((I.atkDown || p.buf > 0) && (free || (p.act?.swing && p.act.done && !p.act.hits?.length && p.act.t / p.act.dur > (p.act.mv?.fin ? .80 : .64))) && !p.swim && !(p.stun > 0) && !p.blocking) { p.act = null; startSwing(p, false); }
@@ -310,10 +310,10 @@ function perfectDodge(p, dir = 'fwd') {
 X.throwWeapon = () => { const p = P(), id = S.eq.weapon, w = ITEMS[id]; if (!w || p.act || p.bound || w.wtype === 'bow' || p.swim || p.ride) { if (!w) X.toast?.('You have nothing in your hand to throw.', 'warn'); return false; }
   const t = faceFoe(p, 16) || (G.lockOn && !G.lockOn.dead && !G.lockOn.yielded && dist(G.lockOn, p) < 18 && openBlow(p, G.lockOn) ? G.lockOn : null), sv = R.sk(w.sk), dx = Math.sin(p.yaw), dz = Math.cos(p.yaw);
   if (!t && G.cell.col.blocksBlow(p, { x: p.x + dx * 9, y: p.y, z: p.z + dz * 9 })) { X.toast?.('There is no room for the throw.', 'warn'); return false; }
-  p.act = { name: 'chop', t: 0, dur: .5, hitU: 2 }; X.sfx?.('swing'); R.removeItem(id, 1); if (!R.itemCount(id)) delete S.eq.weapon; X.regear?.();
+  p.act = { name: 'chop', t: 0, dur: .5, hitU: 2 }; X.sfx?.('swing'); const origins = R.takeItem(id); if (!R.itemCount(id)) delete S.eq.weapon; X.regear?.();
   const tx = t ? t.x : p.x + dx * 9, tz = t ? t.z : p.z + dz * 9; for (let i = 1; i < 6; i++) V.magic?.(p.x + (tx - p.x) * i / 6, p.y + 1.3, p.z + (tz - p.z) * i / 6, [.9, .9, .8], 2, .3);
   if (t) { const un = t.ai && !t.ai.tgt && !perceives(t, p); damage(p, t, w.dmg * (.55 + sv * .009) * 2.2 * (un ? 2 : 1) * (X.wearK?.(id) ?? 1), { el: 'phys', ranged: true, kb: .9, stagger: .6, silver: w.silver }); R.gain(w.sk, 3); }
-  Gm.dropItem(id, 1, tx + (Math.random() - .5), tz + (Math.random() - .5), true); X.wearUse?.('thrown', 6, id); return true; };
+  Gm.dropItem(id, 1, tx + (Math.random() - .5), tz + (Math.random() - .5), true, origins); X.wearUse?.('thrown', 6, id); return true; };
 
 // ---------- arrows and bolts ----------
 export const shots = []; let arrowGeo = null;
@@ -334,7 +334,7 @@ function aimDir(e, tgt, spd, from) {
 }
 function autoTarget(p, maxD = 38, cone = .32) { if (G.lockOn && !G.lockOn.dead && !G.lockOn.gone && !G.lockOn.yielded) return G.lockOn; if (!G.touch) return null; let best = null, bs = 1e9; const yaw = G.camYaw + Math.PI;
   for (const e of G.ents) { if (e === p || e.dead || e.gone || e.yielded || !(e.hostilePC || hostile(e, p))) continue; const d = dist(e, p), a = Math.abs(angDiff(yaw, Math.atan2(e.x - p.x, e.z - p.z))); if (d < maxD && a < cone && d + a * 30 < bs && !G.cell.col.blocksBlow(p, e)) { bs = d + a * 30; best = e; } } return best; }
-export function shoot(e, power, ammoId, tgt, rel = {}) {
+export function shoot(e, power, ammoId, tgt, rel = {}, origins) {
   // Build 11.6: your own arrows fly to what is under the crosshair, fast and nearly flat, and scatter by how steady you were
   const me = e === P(), w = me ? curWeapon() : null, am = ITEMS[ammoId] || { dmg: 5 }, from = launchPoint(e, .5, .72), spd = me ? 34 + power * 40 : 30 + power * 22;
   if (me) tgt = autoTarget(e); let dir;
@@ -344,7 +344,7 @@ export function shoot(e, power, ammoId, tgt, rel = {}) {
   if (me && rel.perfect) X.sfx?.('bowfull');
   if (!arrowGeo) { arrowGeo = new THREE.CylinderGeometry(.014, .014, .8, 4).rotateX(Math.PI / 2); const n = arrowGeo.attributes.position.count, c = new Float32Array(n * 3); for (let i = 0; i < n; i++) { c[i * 3] = .82; c[i * 3 + 1] = .7; c[i * 3 + 2] = .5; } arrowGeo.setAttribute('color', new THREE.BufferAttribute(c, 3)); }
   const mesh = new THREE.Mesh(arrowGeo, M.char); mesh.position.copy(from); G.cell.group.add(mesh);
-  shots.push({ x: from.x, y: from.y, z: from.z, vx: dir.x * spd, vy: dir.y * spd, vz: dir.z * spd, grav: me ? (am.flat ? 3.2 : 4.5) : am.flat ? 5.2 : 7, owner: e, dmg, el: 'phys', ranged: true, silver: am.silver, mesh, life: 3, ammo: ammoId, power, sneak: me && !G.detected, arrow: true, fx: me ? X.coatHit?.('arrow') || undefined : undefined }); X.sfx?.('bow');
+  shots.push({ x: from.x, y: from.y, z: from.z, vx: dir.x * spd, vy: dir.y * spd, vz: dir.z * spd, grav: me ? (am.flat ? 3.2 : 4.5) : am.flat ? 5.2 : 7, owner: e, dmg, el: 'phys', ranged: true, silver: am.silver, mesh, life: 3, ammo: ammoId, origins, power, sneak: me && !G.detected, arrow: true, fx: me ? X.coatHit?.('arrow') || undefined : undefined }); X.sfx?.('bow');
 }
 export function bolt(e, sp, tgt, mul = 1) {
   const me = e === P(), from = launchPoint(e, .6, .68); if (me) tgt = autoTarget(e);
@@ -441,8 +441,8 @@ export function updateShots(dt) {
         if (hit) {
           const k = shotMargin / (Math.hypot(s.vx, s.vy, s.vz) || 1);
           X.arrowStick?.({ ...s, x: s.x + s.vx * k, y: s.y + s.vy * k, z: s.z + s.vz * k }, hit);
-          if (s.owner === p && s.ammo && Math.random() < .3) (hit.loot = hit.loot || []).push([s.ammo, 1]);
-        } else if (s.owner === p && s.ammo && Math.random() < (R.hasPerk('archery', 2) ? .75 : .45)) Gm.dropItem(s.ammo, 1, s.x, s.z, true);
+          if (s.owner === p && s.ammo && Math.random() < .3) R.putRow(hit.loot ||= [], s.ammo, 1, s.origins);
+        } else if (s.owner === p && s.ammo && Math.random() < (R.hasPerk('archery', 2) ? .75 : .45)) Gm.dropItem(s.ammo, 1, s.x, s.z, true, s.origins);
         else if (s.arrow) X.arrowStick?.(s, null);
         X.sfx?.('arrow');
       }
