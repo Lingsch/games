@@ -13,56 +13,56 @@ In the order it sits in the code, file by file.
 - `farwords·ed6190` god: the Sun in his Boat
 - `farwords·9e473c`: the Weigher of Hearts
 - `farwords·f5a084`: the Crocodile who Waits
-- `farwords·e054c0` greet: Wipe your feet. The dust in here is four thousand years old and we are attached to it.
-- `farwords·f3fa3b`: May your name be written. Somewhere durable.
+- `farwords·86958c` greet: You may leave your sandals there. Go softly. My people have swept this floor for four thousand years, and there is still sand on it.
+- `farwords·b76ca5`: May your name be written. I say it to everybody. It is the best thing that we have to give.
 - `farwords·f2c884` oath: By the scales
 - `farwords·bbf9b2` food: flatbread and onions
 
 ### farwords4.js (30 lines)
-- `farwords4·9c7cc1`: The flood is due today. The whole town is on its roofs with picnics.
-- `farwords4·07d428`: It is an hour late and the priests have stopped smiling.
-- `farwords4·cec73a`: The examination results are being read out in the square.
-- `farwords4·c8afdc`: Three families are about to be made and forty are about to be very quiet.
-- `farwords4·bebf8e`: The tax barge is in, and the Assessor is working through the street house by house.
-- `farwords4·ff2c7e`: He is four doors from somebody who has asked you to stand in theirs.
-- `farwords4·b3525e`: A royal procession is passing through: elephants, drums, and a ruler nobody may look at.
-- `farwords4·d96442`: A child has looked. The procession has stopped.
-- `farwords4·39fc7b`: The dragon boats race today, and one crew has turned up with a boat nobody saw them build.
-- `farwords4·0fe79a`: It is very fast. It is also wet on the inside before it launches.
+- `farwords4·ef2aa7`: The flood is to come today. The whole town is up on the roofs, with baskets of food.
+- `farwords4·fac601`: It is an hour late. The children have been singing to it. The priests have stopped smiling.
+- `farwords4·0f6e07`: They are reading out the names of the ones who have passed the examination. There are three.
+- `farwords4·f21f06`: There were forty who sat it. A boy near you is still looking at the paper, after everybody else has gone.
+- `farwords4·d1cc67`: The barge has come for the taxes. The Assessor is going down the street, from house to house.
+- `farwords4·863360`: There are four more doors, and then it will be hers. She has asked if you would stand in it.
+- `farwords4·735ea4`: The ruler is going by. There are elephants, and drums, and nobody is allowed to look.
+- `farwords4·aa2009`: A child has looked. The drums have stopped.
+- `farwords4·0c5654`: They are racing the dragon boats today, and one of the crews has come with a boat that nobody saw them build.
+- `farwords4·be9fbf`: It has not been in the water yet, and it is wet inside. The crew do not talk to anybody.
 - `farwords4·32e51f`: The Missing Seal
-- `farwords4·ea07b9`: My master's seal is gone, and the tax is due tomorrow, and without the seal the tax is not paid, and without the tax we are not people.
-- `farwords4·49753d`: A monkey took it. I saw it. Nobody believes me.
-- `farwords4·f32994`: In its nest, with forty spoons. I am keeping one of the spoons. Evidence.
-- `farwords4·603c51`: A monkey has stolen a clerk's seal and taken it to {W}.
+- `farwords4·0625f5`: I am a clerk. My master's seal has gone, and the tax is to be paid tomorrow, and if there is no seal then it has not been paid.
+- `farwords4·532a0c`: A monkey took it. I saw it do it. I have told them, and they wrote it down, and I saw how they wrote it. They are going to beat me. I would sooner that they beat me for something that I had done.
+- `farwords4·004b3c`: It was in the nest? With forty spoons? Then I was not lying! ...Would you come and tell them? Would you bring the spoons?
+- `farwords4·2cae46`: A monkey has stolen a clerk's seal, and has taken it to {W}.
 - `farwords4·2ab041`: Ferry Dispute
-- `farwords4·274c9e`: He says the river is his from the east bank. I say it is mine from the west.
-- `farwords4·667a5b`: We have not carried a passenger in a month. There is a queue on both sides. They have started a town.
-- `farwords4·4a19b7`: Half each, change in the middle? We could have thought of that. We were busy.
-- `farwords4·445d35`: Two ferrymen will not cross each other's half of the river.
+- `farwords4·98196b`: I have the river from the west bank, and he has it from the east. We used to do it together. Then there was something about a rope.
+- `farwords4·263623`: We have not taken anybody over for a month. There are people on both sides. A woman has had her baby there, under a tree. I heard it crying, and I still did not go. I do not like to think about that.
+- `farwords4·d2f81b`: Each of us does half, and they step across in the middle? He would have to hold the boats together, while I... He would have to hold out his hand. Yes. All right. Tell him yes.
+- `farwords4·ffd1de`: There are two ferrymen, and neither of them will cross the other one's half of the river.
 - `farwords4·578212`: The Scribe's Error
-- `farwords4·4c6438`: I wrote one character wrong on a decree. Instead of "pardon" it says "execute".
-- `farwords4·f8c17b`: It has been sealed. It is on its way. The rider left an hour ago.
-- `farwords4·344920`: Caught at the ford, and he let you change it? He cannot read either? We are a great civilisation.
-- `farwords4·1f1488`: A decree with one wrong word is on the road to {V}.
+- `farwords4·c812a7`: I copy out the decrees. I made a mistake, on one of them. It ought to say that he is to be let go.
+- `farwords4·f3b3f5`: It says that he is to be killed. They have sealed it. The rider went an hour ago. I am the only one who knows, and I have been sitting here looking at my hand.
+- `farwords4·f79672`: You caught him? And he let you change it? ...There is a man, in {V}, who is eating his breakfast, and he will never know. I am going to be so careful. I am going to be careful for the rest of my life.
+- `farwords4·42a8ca`: There is a decree on the road to {V}, and one of the words in it is wrong.
 - `farwords4·26adf9`: Lotus for the Dead
-- `farwords4·407b86`: My mother asked for white lotus on her boat. There is none this side of the lake.
-- `farwords4·b42b65`: The boat goes at sunset whether there are flowers or not.
-- `farwords4·8ef81f`: White, and still wet. She would have said they were the wrong white. She would have been pleased.
-- `farwords4·9c72c6`: {N} needs white lotus from {W} before sunset.
+- `farwords4·d7586d`: My mother asked if she could have white lotus on her boat. There is none on this side of the lake.
+- `farwords4·acff63`: They are going to let it go when the sun goes down. She never asked us for anything. She said it quite suddenly, on the last morning, as though she had been wondering whether she could.
+- `farwords4·5bd23e`: They are still wet. Would you put them in? You do it. No, put that one by her hand. ...There. Now she can go.
+- `farwords4·0da3b1`: {N} needs some white lotus, from {W}, before the sun goes down.
 
 ### farwords6.js (6 lines)
-- `farwords6·b0e0a7`: The examiners are in town and every inn is full of young men muttering poetry.
-- `farwords6·fde23b`: One of them will pay well for a quiet room. Another will pay better to keep him awake.
-- `farwords6·69ebeb`: The flood markers were moved up a foot in the night by somebody with good handwriting.
-- `farwords6·39a875`: Either a prank or a warning. The dyke warden would like to know which by dusk.
-- `farwords6·ae8496`: A barge of the governor's tax rice has run aground exactly where the hungry village is.
-- `farwords6·9636bb`: The village is helping to lighten it. The governor's men are an hour off.
+- `farwords6·a85c39`: The examiners have come, and all of the inns are full of young men who are saying poetry to themselves.
+- `farwords6·9c68b4`: There is one who has been awake for four days. He has asked if you would sit with him, and only hit him if he shuts his eyes. His whole village paid for him to come.
+- `farwords6·dc068d`: Somebody has moved the marks for the flood. They did it in the night, and they are a foot higher.
+- `farwords6·d3902e`: Whoever did it has very neat writing. The warden of the dyke says that it looks like his father's, and his father is dead.
+- `farwords6·fe0e86`: There is a barge with the governor's rice on it, and it has run aground, just where the hungry village is.
+- `farwords6·c6a604`: They are carrying it off, as fast as they can. The governor's men are an hour away. A woman has asked you if you can carry two sacks.
 
 ### farwords7.js (4 lines)
-- `farwords7·d46159`: The river mist was so thick this morning that two ferries passed through each other, according to both crews.
-- `farwords7·699401`: The harbourmaster wants statements. Neither crew will give one sober.
-- `farwords7·ba1f84`: The Bureau of Rainfall has announced that yesterday's rain was not authorised.
-- `farwords7·3ca20e`: A clerk is going door to door collecting it back. Lend him a bucket and watch.
+- `farwords7·c41419`: The mist was so thick on the river this morning that two of the ferries went through each other. Both of the crews say so.
+- `farwords7·5d741f`: Nobody was hurt. One of the ferrymen has come back with somebody else's ring on, and somebody else's name for his wife.
+- `farwords7·204fe2`: A clerk has been to every house. The rain that fell yesterday was meant for {V}, and it has got to be given back.
+- `farwords7·232239`: He knows that it is foolish. He says that in {V} the wells are dry, and this was the only form that there was. People have begun to bring him their buckets.
 
 ### farzones.js (82 lines)
 - `farzones·2ad342` name: the River Empires
@@ -88,7 +88,7 @@ In the order it sits in the code, file by file.
 - `farzones·7f463c`: rebel bannermen
 - `farzones·db232e`: turned soldiers
 - `farzones·6e7e93`: saying heaven has withdrawn its favour, and the omens agree
-- `farzones·6fd223`: The omens are being manufactured. Very well. By the Minister of Rivers.
+- `farzones·2cb53b`: Somebody has been making the omens. They are very good ones. It is the Minister of Rivers.
 - `farzones·9f6a1b`: The Examination
 - `farzones·6bc445`: the Great Examination
 - `farzones·20aa7f`: the Chief Examiner
@@ -99,7 +99,7 @@ In the order it sits in the code, file by file.
 - `farzones·6fb669`: jackal priests
 - `farzones·f5f7a7`: the found-wanting
 - `farzones·00fe31`: weighing the living, early
-- `farzones·233247`: The scales have been tampered with.
+- `farzones·b498cb`: Somebody has had a thumb on the scales for years.
 - `farzones·56f42c`: The Dragon under the River
 - `farzones·3929d0`: the Dragon's Mood
 - `farzones·f07259`: the Dragon under the River
@@ -111,7 +111,7 @@ In the order it sits in the code, file by file.
 - `farzones·b000bc`: the Assessment
 - `farzones·6a4358`: the Assessor
 - `farzones·fbb270`: tax soldiers
-- `farzones·6c931e`: taking {L} apart by paperwork, one farm at a time
+- `farzones·90651d`: taking {L} apart with papers, one farm at a time
 - `farzones·b79dce`: The Assessor is paying off a debt to a fallen land.
 - `farzones·291cc9`: The Grain Lord
 - `farzones·4fc8a0`: the Thin Year
@@ -145,5 +145,5 @@ In the order it sits in the code, file by file.
 - `farzones·32a366`: the Hall of Scales
 - `farzones·c78861`: every room weighs you
 - `farzones·537b5e`: the Ministry
-- `farzones·99e7a8`: no monsters; forms
+- `farzones·9ce110`: there is nothing alive in it, only shelves
 - `farzones·e9d98e`: a university city

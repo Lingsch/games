@@ -10,49 +10,59 @@ In the order it sits in the code, file by file.
 ### farbeasts.js (1 lines)
 - `farbeasts·9d2147`: Bone Crawler
 
+### fardeep.js (8 lines)
+- `fardeep·275238` dead: halls spiral cells
+- `fardeep·b98444` hum: bridge ring twin
+- `fardeep·6b51ae` crystal: cave spiral ring
+- `fardeep·9868d3` cellar: halls maze cells
+- `fardeep·98cafb` temple: nave hub halls
+- `fardeep·4a9b54` stone: halls maze bridge
+- `fardeep·bf8b38` ossuary: maze spiral nave
+- `fardeep·ece492` nest: cave spiral mine
+
 ### farwords4.js (28 lines)
-- `farwords4·880c3e`: It is the Day of Visits: the dead come home for supper, by appointment.
-- `farwords4·190f30`: One family has a guest they did not invite.
-- `farwords4·1ffa3e`: A funeral is passing, and the mourners are being paid to cry by someone nobody has seen.
-- `farwords4·e59f24`: The coffin is very light.
-- `farwords4·f28378`: The gravedigger has gone on strike.
-- `farwords4·66cb08`: The dead are sympathetic. That is the problem.
-- `farwords4·d72e29`: Somebody has been leaving flowers on every grave in the yard, every night.
-- `farwords4·99e51e`: Ten thousand graves. It is one person.
-- `farwords4·7ea3b2`: A dead man has come to the magistrate to report his own murder.
-- `farwords4·8e938a`: He would like it dealt with before he forgets.
+- `farwords4·86198e`: It is the Day of Visits. The dead come home, for their supper, and they are all expected.
+- `farwords4·26ff21`: There is somebody at one of the tables whom nobody asked. He has not eaten anything. He is only looking at the children.
+- `farwords4·76a7de`: There is a funeral going past. Everybody in it is crying. They have been paid to, and none of them knows who by.
+- `farwords4·3b5fee`: The coffin is very light. The ones who are carrying it have begun to notice.
+- `farwords4·a4f3cf`: The gravedigger has put down his spade. He says that he will not do any more.
+- `farwords4·f76d65`: The dead have come up to ask him what is the matter. They have been very kind about it, and he is weeping.
+- `farwords4·76f5d4`: Somebody puts flowers on all the graves. It is done every night, on every single one.
+- `farwords4·e0c3bd`: There are ten thousand graves. I sat up. It is one old man, and he runs.
+- `farwords4·222c9e`: A dead man has come to see the magistrate. He would like to report that he has been murdered.
+- `farwords4·a5b58b`: He says that he has started to forget it. He would like somebody to write it down, while he still knows who it was.
 - `farwords4·a47950`: Unfinished Letter
-- `farwords4·be405e`: My husband died in the middle of a sentence. He is in the parlour, trying to finish it.
-- `farwords4·e8d1d4`: He cannot hold a pen. Sit with him. Write what he says.
-- `farwords4·085adf`: "...and the key is under the blue pot." Thirty years married, and that was the sentence.
-- `farwords4·2c979c`: A dead man in {T} needs someone to take dictation.
+- `farwords4·aac664`: My husband died in the middle of a sentence. He is in the parlour. He is still trying to finish it.
+- `farwords4·8d17c5`: He cannot hold the pen. I have sat with him, and I start to cry, and then he stops, to see what is the matter. Would you do it?
+- `farwords4·e71002`: "...and the key is under the blue pot, and I ought to have told you every day." ...It was the second half that he could not get out. He never could. Thirty years. I have got it in writing now.
+- `farwords4·d81d1c`: There is a dead man in {T}, and somebody has to write down what he says.
 - `farwords4·095496`: The Wrong Grave
-- `farwords4·6148b7`: They have buried my mother next to the woman she hated most in the world.
-- `farwords4·e92bc1`: I can hear them. Everybody can hear them.
-- `farwords4·0809df`: Moved, both of them, to opposite corners? Listen. Peace. First time since nineteen-ought-six.
-- `farwords4·8d1620`: Two enemies have been buried side by side in {T}.
-- `farwords4·feff67`: It is a wake and the guest of honour keeps sitting up.
-- `farwords4·e28207`: He wants to hear what people say about him. They keep stopping.
-- `farwords4·8ebae1`: You told him the truth? All of it? And he lay down satisfied? Brave of you. I would have lied.
-- `farwords4·67e73e`: A corpse at a wake in {T} keeps sitting up to listen.
-- `farwords4·6cd327`: There must be a candle lit in the charnel house at all times. I have done it forty years.
-- `farwords4·9bdbef`: I need to sleep. One night. If it goes out, do not be in there when it does.
-- `farwords4·f3ef97`: Lit till dawn. Did they talk to you? They do that. Do not think about what they said.
-- `farwords4·00f90f`: A candle in the charnel house at {W} must not go out tonight.
+- `farwords4·5d6234`: They have buried my mother next to Ada Crewe. They hated each other. It was about my father.
+- `farwords4·a49806`: You can hear them, at night. We can all hear them. It is not even about him any more. It is about a hat.
+- `farwords4·c88dd3`: You have moved them? They are in opposite corners? ...Listen. No. That is my mother. She is calling out to ask if Ada is all right over there.
+- `farwords4·fc8c7b`: There are two women who were enemies, and they have been buried side by side, in {T}.
+- `farwords4·6acbe0`: We are sitting up with my uncle, and he keeps on sitting up, too.
+- `farwords4·e5b7ca`: He wants to hear what people have to say about him. They go quiet, and then he lies down again, and he looks so disappointed.
+- `farwords4·0ba2c3`: You told him all of it? You told him about the money, and about my aunt? And he said, "Yes, that is right"? ...He has gone. Look. He has got such a quiet face. We had all been telling him how good he was.
+- `farwords4·242a94`: There is a dead man in {T} who keeps on sitting up, to listen.
+- `farwords4·e8eefd`: There has to be a candle burning in the bone house, all the time. I have done it for forty years. I have slept for an hour here, and an hour there.
+- `farwords4·6465b5`: I would like to sleep. It would only be for one night. If it goes out, then you must not be in there.
+- `farwords4·a1e933`: It is still alight. I slept until nine! ...Did they talk to you? They do. They ask you what day it is. You must not mind it. They only like to know.
+- `farwords4·a753cf`: There is a candle in the bone house, at {W}, and it must not go out tonight.
 
 ### farwords6.js (6 lines)
-- `farwords6·70e46f`: The cemetery gate was found open, which is common, and the graves all tidy, which is not.
-- `farwords6·2786a7`: Somebody is looking after them at night. The sexton wants to know who to thank, or stop.
-- `farwords6·ef8a91`: The dead man's will has been read and he has turned up to contest it.
-- `farwords6·65e0a7`: Both lawyers want a witness with no family in the county.
-- `farwords6·bf17fb`: Nobody died this month. The undertaker is being looked at.
-- `farwords6·c3988c`: He says he has done nothing. That is what worries people.
+- `farwords6·84bacd`: The gate of the graveyard was open. That is nothing new. But all of the graves have been weeded.
+- `farwords6·991084`: Somebody is looking after them, at night. The sexton is seventy-four, and he had been lying awake about it, because he cannot do it any more.
+- `farwords6·d080ed`: They have read a dead man's will, and he has come in to say that it is wrong.
+- `farwords6·37c733`: He says that they have left somebody out. He has asked if you would write down her name. The family have all gone very quiet.
+- `farwords6·b151d0`: Nobody has died, this month. They have begun to look at the undertaker.
+- `farwords6·54760f`: He says that he has not done anything. He has four children, and nobody is paying him. There is a very ill old woman who has been asking when it will be her turn.
 
 ### farwords7.js (4 lines)
-- `farwords7·ec9160`: The mist came up out of the graveyard instead of off the river, and it was warm.
-- `farwords7·700e8b`: The sexton wants the gate held shut till it thins. He will not say against what.
-- `farwords7·a32d63`: It rained on the battlefield last night and the old helmets have filled, and the birds are drinking from them.
-- `farwords7·44d9c8`: The priest wants the helmets emptied and turned over. Respectfully. There are four hundred.
+- `farwords7·118297`: The mist came up out of the graveyard this morning. It was not cold.
+- `farwords7·c763bf`: The sexton is holding the gate shut. He has asked if anybody would help. He says that they only want to come home, and that it would not be good for them.
+- `farwords7·024a7a`: It rained on the battlefield, and all of the old helmets have filled up. The birds are drinking out of them.
+- `farwords7·295988`: The priest was going to have them turned over. She has been standing there for an hour, and she has not told anybody to start.
 
 ### farzones.js (81 lines)
 - `farzones·86f0d9` name: the Dead Marches
@@ -80,7 +90,7 @@ In the order it sits in the code, file by file.
 - `farzones·74c168`: pale footmen
 - `farzones·5d7ee4`: inviting the best people of {T} to dinner, one at a time
 - `farzones·02cc0b`: She is choosing a regent for when she finally dies.
-- `farzones·82e35d`: The Polite Dead Vote
+- `farzones·856288`: The Dead Would Like to Vote
 - `farzones·abe92a`: the Franchise
 - `farzones·b0c5f5`: the Speaker for the Interred
 - `farzones·d3d6e9`: coffin lawyers
@@ -102,7 +112,7 @@ In the order it sits in the code, file by file.
 - `farzones·fd4825`: This time he will win, and when he wins it ends.
 - `farzones·4dd121`: The Dead Fleet Inland
 - `farzones·30efc5`: marching inland in step, recruiting
-- `farzones·ab6996`: It will take volunteers. Living ones. It pays.
+- `farzones·c6fa07`: It will take living people, too, if they ask. Some of them have asked.
 - `farzones·f52b79`: the Resurrection Men
 - `farzones·eea0bb`: grave robbers
 - `farzones·8fdde6`: bought sextons

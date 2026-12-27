@@ -11,49 +11,49 @@ In the order it sits in the code, file by file.
 - `farbeasts·6441d3`: Grass Runner
 
 ### farwords4.js (29 lines)
-- `farwords4·4a2156`: The horse fair is on: nine clans, one field, forty old grudges.
-- `farwords4·ba2d2b`: Buy a horse, judge a race, or stand between two uncles.
-- `farwords4·cb9d9d`: The grass is on fire to the west and the wind has just turned.
-- `farwords4·a3ff1c`: Cut a break or move the camp. There is time for one.
-- `farwords4·525051`: A white foal was born last night, and four shamans have arrived to say what it means. They disagree.
-- `farwords4·d25228`: They would like a fifth opinion, to outvote.
-- `farwords4·3d6359`: The khan is choosing a new standard-bearer by wrestling.
-- `farwords4·0cdc01`: Strangers may enter. Strangers have never won. That is why they may enter.
-- `farwords4·ae57d3`: The herd stopped walking at noon and will not go on, and every animal is facing the same way.
-- `farwords4·e99a7d`: It is the way you came from.
+- `farwords4·1c6942`: It is the horse fair. There are nine clans in one field, and they have all been told to leave their knives at the gate.
+- `farwords4·7f86d2`: There are two old men by the fence. They are brothers, and they have not spoken for forty years, and they both want the same grey mare.
+- `farwords4·a2c56e`: The grass is on fire, to the west, and the wind has just turned.
+- `farwords4·ec9bbd`: You could cut a break, or you could help them to move the tents. There is time to do one of those.
+- `farwords4·e4d1a5`: A white foal was born last night. Four of the shamans have come, to say what it means, and they do not agree.
+- `farwords4·947aaa`: The foal is trying to stand up. Nobody is looking at it.
+- `farwords4·834df0`: The khan is going to choose somebody to carry the standard. They have to wrestle for it.
+- `farwords4·7f3845`: A stranger may do it. None has ever won. The last one who carried it was the khan's son.
+- `farwords4·f573f5`: The herd stopped walking at noon, and it will not go on. All of them are looking the same way.
+- `farwords4·06bd36`: It is the way that you came.
 - `farwords4·c722b7`: The Lost Colt
-- `farwords4·b2afb0`: My daughter's colt is out on the plain with the wild herd.
-- `farwords4·41bf1e`: She is eight. She has not eaten since. Neither have I; her mother will not cook till it is found.
-- `farwords4·5848d9`: The colt, and a wild mare following it? Then we are richer by a horse and a meal.
-- `farwords4·ff0c2c`: A colt has run off with the wild herd near {W}.
-- `farwords4·4ddeab`: I am short one horse for the bride price. One.
-- `farwords4·d3bfca`: Her father has a hundred and he is counting.
-- `farwords4·beb381`: One horse. One wife. The best trade I will ever make, and I owe it to a foreigner.
-- `farwords4·227eea`: {N} needs one more horse before sundown.
+- `farwords4·f46957`: My daughter's colt has gone off, with the wild ones.
+- `farwords4·8d2472`: She is eight. She has not eaten anything. She has not cried, either. She only stands at the rope, and holds the halter.
+- `farwords4·c3e134`: You found him? And there is a mare who has come with him? ...Look at her. She has not even seen you. Go on, she wants to put her arms round your neck, she only does not know how to begin.
+- `farwords4·3220ee`: A colt has run away with the wild horses, near {W}. It belongs to a little girl.
+- `farwords4·985f51`: I need one more horse. I have got all the others. Her father wants forty, and I have thirty-nine. It has taken me six years.
+- `farwords4·d2d3a0`: He is going to count them when the sun goes down. There is another man, who has got a hundred. She is standing outside her tent, and she is not looking at me.
+- `farwords4·9cd41c`: That is forty. He counted them twice. And then he gave me back the old grey one, and he said that he had only wanted to see. ...I am going to be married!
+- `farwords4·91dff7`: {N} needs one more horse, before the sun goes down.
 - `farwords4·cb77ac`: Wolf at the Fold
-- `farwords4·b0865f`: A wolf comes every night and takes nothing. Sits. Watches the lambs.
-- `farwords4·445945`: I cannot shoot a thing that has done nothing. I cannot sleep either.
-- `farwords4·3964ef`: Guarding them? From what? ...Show me the tracks. Oh. Oh, no.
-- `farwords4·89d480`: A wolf sits and watches {N}'s fold every night.
+- `farwords4·cb19f9`: There is a wolf that comes every night, and does not take anything. It sits there, and it looks at the lambs.
+- `farwords4·5fec30`: I have had the bow in my hand. It has not done anything. I cannot shoot a thing that has not done anything. I cannot go to sleep, either.
+- `farwords4·c8ff62`: It was guarding them? From what? ...Show me the tracks. Oh. They come right up to the fence. I have been cursing it, every night. I am going to go and put some meat out there.
+- `farwords4·f4d8c0`: There is a wolf that sits and watches {N}'s lambs, every night.
 - `farwords4·8acdd5`: The Race Fix
-- `farwords4·d6ea86`: Somebody has paid my rider to lose. I can see it in how he sits.
-- `farwords4·3d9443`: I do not want him beaten. I want to know who is paying, and with what.
-- `farwords4·340f28`: With his brother's life? Then he will ride, and lose, and I will say nothing. Find the brother.
-- `farwords4·f8d99f`: Somebody is fixing the race at {T}.
+- `farwords4·b79a98`: Somebody has told my rider to lose. I can see it, in the way that he sits. I taught him to ride. He cannot look at me.
+- `farwords4·593fca`: I do not want him to be hurt. I want to know who it was, and what they said to him.
+- `farwords4·de9d22`: They have got his brother? He is eleven, his brother. ...Then he shall lose, and I will clap. Would you find the boy, while everybody is looking the other way?
+- `farwords4·4d1cd6`: Somebody has told one of the riders to lose the race, at {T}.
 
 ### farwords6.js (6 lines)
-- `farwords6·961740`: The herd came in at a walk this morning, in a line, with nobody driving it.
-- `farwords6·139606`: Something asked them nicely. Ride out along the line and meet it.
-- `farwords6·fa21d6`: Two clans are racing for a bride, and the bride has entered on a faster horse.
-- `farwords6·024898`: She needs somebody to hold the finishing rope and not let go.
-- `farwords6·fcd580`: The grass is on fire to the east and the wind is making up its mind.
-- `farwords6·28dee3`: Cut a break with the others, or bet on the wind. People are doing both.
+- `farwords6·a024ab`: The herd came in this morning, walking, all in a line. There was nobody with them.
+- `farwords6·3577e6`: The last of them is an old mare. She keeps on stopping, and looking behind her.
+- `farwords6·303632`: Two of the clans are racing for a bride. The bride is in it, too, and she has got the best horse.
+- `farwords6·bbacdd`: She has asked if you would hold the rope at the end. She says that it has to be somebody who will say what they saw.
+- `farwords6·ab43c3`: The grass is on fire, to the east, and the wind keeps on changing.
+- `farwords6·805fea`: They are cutting a break. There are not enough of them. There is a scythe there that nobody is using.
 
 ### farwords7.js (4 lines)
-- `farwords7·253069`: A rain cloud has been following one herd for three days and the other herds have complained.
-- `farwords7·4761b9`: Ride out and see who the herd belongs to. Rain that loyal has been paid for.
-- `farwords7·a7fff8`: The grass fire season was declared this morning by a man with a wet finger.
-- `farwords7·d1476d`: He wants the firebreak cut before the wind turns. He has spare scythes and no spare patience.
+- `farwords7·397ff4`: There is a rain cloud that has been following one of the herds. It has been three days, and nobody else has had a drop.
+- `farwords7·e7ab92`: The herd belongs to a little girl. Her father left it to her in the winter. She says that it is him, and nobody has argued with her.
+- `farwords7·87a72e`: An old man put up a wet finger this morning, and he said that the fires would come this year from the south.
+- `farwords7·124d50`: He has never been wrong. They want to cut the grass before the wind turns, and there are more scythes than there are people.
 
 ### farzones.js (76 lines)
 - `farzones·655849` name: the Horse Plains
@@ -95,7 +95,7 @@ In the order it sits in the code, file by file.
 - `farzones·b52c9d`: the Dry Thunder
 - `farzones·df3af0`: the Sky Shaman
 - `farzones·7f4f50`: storm horses
-- `farzones·a8bc28`: The shaman is a fraud; something real is answering him.
+- `farzones·78e3ae`: The shaman made it all up. Something real has begun to answer him.
 - `farzones·8116a0`: The Iron Road
 - `farzones·03de11`: the Surveyor
 - `farzones·c352ef`: It is coming from a fallen land, to carry the front faster.

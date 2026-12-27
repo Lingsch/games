@@ -11,49 +11,49 @@ In the order it sits in the code, file by file.
 - `farbeasts·12f48e`: Squall Jelly
 
 ### farwords4.js (29 lines)
-- `farwords4·e731fd`: A wreck came ashore at dawn and the whole town is on the beach with sacks.
-- `farwords4·715583`: Help yourself, or look for survivors first.
-- `farwords4·7b0790`: The lifeboat went out an hour ago into a sea like that, and has not come back.
-- `farwords4·a8d3c3`: There is a second boat. Nobody will crew it.
-- `farwords4·d606e2`: The catch came in full of fish nobody has a name for.
-- `farwords4·454f47`: The oldest fisherman has a name for them and will not say it.
-- `farwords4·e3e0ec`: A bottle washed up with a message in it, addressed to {N}, dated next year.
-- `farwords4·a5d9a9`: {N} would like it explained.
-- `farwords4·8298c6`: The lighthouse keeper has rowed in for the first time in ten years to say one thing: "It is back."
-- `farwords4·bd5c21`: He rowed out again before anyone asked what.
-- `farwords4·0c8bab`: Something bit through my nets. Clean. A circle the size of a cartwheel.
-- `farwords4·db0e8c`: I want to know what has a mouth like that, and I want it from a distance.
-- `farwords4·bcacea`: That big? Then I am a farmer now. I have always liked turnips.
-- `farwords4·e73509`: Something bit a cartwheel-sized hole in {N}'s nets.
+- `farwords4·c5e432`: A ship was wrecked in the night, and the whole town is down on the beach with sacks.
+- `farwords4·0c6818`: There is somebody in the water. You are the only one who is looking that way.
+- `farwords4·df19f1`: The lifeboat went out an hour ago. The sea is as high as the houses, and it has not come back.
+- `farwords4·eb1cb5`: There is a second boat. They are all standing round it, and nobody is saying anything.
+- `farwords4·a0796f`: The nets have come in full, and nobody has a name for these fish.
+- `farwords4·a26b60`: The oldest of the fishermen has a name for them. He looked into the basket, and then he went home, and shut the door.
+- `farwords4·4148d7`: A bottle has been washed up, with a letter in it. It is for {N}. It is dated next year.
+- `farwords4·cafc7a`: {N} has read it, and would like somebody else to read it, too.
+- `farwords4·000cd0`: The lighthouse keeper has rowed in, for the first time in ten years. He said, "It is back."
+- `farwords4·55aaa5`: Then he rowed out again. Nobody had thought to ask him what.
+- `farwords4·73fb80`: Something has bitten through my nets. It is quite a clean hole. You could put a cartwheel through it.
+- `farwords4·d4c0a8`: I have been going out there since I was nine, and I have never seen a mouth like that. I would like to know what it was. I would like you to look at it from a good way off.
+- `farwords4·3c6d6b`: It is as big as that? And I have been sitting over it, all this time, with my dinner on my knee? I am going to grow turnips.
+- `farwords4·097899`: Something has bitten a hole in {N}'s nets, and it is as big as a cartwheel.
 - `farwords4·5f5c41`: The Figurehead
-- `farwords4·abe9c2`: The figurehead off the old Kestrel washed up. She is in my shed. She is talking.
-- `farwords4·ed2a19`: She wants taking back to the wreck. I am not rowing out there with a talking woman made of oak.
-- `farwords4·4f7041`: Back on her prow? And she said thank you? My mother never said thank you.
-- `farwords4·633744`: A talking figurehead wants returning to her wreck at {W}.
+- `farwords4·5351c3`: The figurehead from an old ship has been washed up. She is made of oak. She is in my shed, and she is talking.
+- `farwords4·9d7140`: She does not complain. She only asks if the others are all right. She would like to go back to them. I have not been able to tell her that it was a hundred years ago.
+- `farwords4·45d375`: You put her back on the bow? And she said thank you? ...She used to say good night to me. The shed is so quiet.
+- `farwords4·627797`: There is a figurehead which can talk, and it would like to go back to its ship, at {W}.
 - `farwords4·8eb65f`: Salvage Rights
-- `farwords4·dce5d3`: Finders keepers is the law. I found it. {N2} says he found it first.
-- `farwords4·59bbaf`: It is a chest. It is locked. It is knocking.
-- `farwords4·55dbc8`: You opened it? And it was... and it just left? Well. He can have the chest.
-- `farwords4·464f21`: {N} and {N2} both claim a chest that is knocking.
+- `farwords4·5c3f3b`: If you find a thing on the beach then it is yours. I found it. {N2} says that he found it first. We have both got hold of a handle.
+- `farwords4·4edb69`: It is a chest, and it is locked. Something is knocking, from inside. Neither of us has liked to mention it.
+- `farwords4·c5b8e9`: You let it out? It was a child? And it just ran down into the sea? ...He can have the chest. No. We will burn it. We will do it together.
+- `farwords4·46fa76`: {N} and {N2} have both found a chest, and there is something knocking inside it.
 - `farwords4·dd7753`: Light the Beacon
-- `farwords4·41a204`: The cliff beacon is out and there are forty boats still at sea.
-- `farwords4·fcd0dd`: I am seventy. That is four hundred steps. You do the sums.
-- `farwords4·3242a9`: Lit. I can see them turning for home. Forty. I counted twice.
-- `farwords4·6a5002`: The cliff beacon at {W} needs lighting before dark.
+- `farwords4·483325`: The beacon on the cliff is out, and there are forty boats that have not come in.
+- `farwords4·d5bf7a`: I am seventy. It is four hundred steps. I got as far as the hundredth, and I have had to come down again. Would you go up?
+- `farwords4·9f605d`: It is alight. Look, they are turning. ...Thirty-eight. Thirty-nine. There. That one is my boy, he is always the last.
+- `farwords4·aeaff9`: Somebody has to light the beacon on the cliff, at {W}, before it gets dark.
 
 ### farwords6.js (6 lines)
-- `farwords6·a69e0d`: The fleet came home a day early with full nets and nobody talking.
-- `farwords6·c4d19d`: Buy a round. It takes about three before anyone says what they saw.
-- `farwords6·2bcabd`: The lighthouse has been lit in daylight since dawn.
-- `farwords6·6d2403`: The keeper says it is not for ships. Ask what it is for from outside the door.
-- `farwords6·2cf162`: Wreckage is coming in on the tide, all from one ship, all of it brand new.
-- `farwords6·e740a6`: The ship is still in the harbour. Somebody should tell the captain, gently.
+- `farwords6·d2a9f2`: The boats came home a day early. The nets are full, and nobody is talking.
+- `farwords6·38a962`: One of them has not gone home. He is sitting on the wall, and he has still got the rope in his hands.
+- `farwords6·85ddc7`: The lighthouse has been burning since it got light.
+- `farwords6·28cbc2`: The keeper says that it is not for the ships. She will not say what it is for, and she has not opened the door.
+- `farwords6·6ac283`: There are pieces of a ship coming in, on the tide. They have her name on. The paint is still new.
+- `farwords6·7aeff3`: She is in the harbour, that ship. She has not sailed yet. They are waiting for somebody to go and tell the captain.
 
 ### farwords7.js (4 lines)
-- `farwords7·c0283d`: The barometer in the harbour office has gone below the bottom of its dial, and the clerk has drawn more dial on the wall.
-- `farwords7·bbb53a`: Help carry the boats up the street. There is a drink in it, served indoors.
-- `farwords7·ede005`: A squall came through and left every weathercock in town pointing at the same house.
-- `farwords7·c51718`: The owner is charging a penny to look. Pay it, or ask the weathercocks.
+- `farwords7·93d44f`: The needle on the harbour-master's glass has gone below the bottom. He has tapped it, and it will not come up.
+- `farwords7·29bb98`: They are carrying the boats up the street. There is a widow with a boat, and nobody has thought of her yet.
+- `farwords7·9bd9a4`: There was a squall, and it left all the weathercocks in the town pointing at the same house.
+- `farwords7·49e3e3`: People have come to look. The woman who lives there has drawn her curtains. She had not told anybody that he was coming home.
 
 ### farzones.js (77 lines)
 - `farzones·259c5d` name: the Storm Coasts

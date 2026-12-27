@@ -8,48 +8,48 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 In the order it sits in the code, file by file.
 
 ### farwords4.js (28 lines)
-- `farwords4·86a24c`: The pass opened this morning, and the first caravan through is carrying a coffin they will not put down.
-- `farwords4·04cd41`: They want a blacksmith, a priest and no questions.
-- `farwords4·0bf29a`: The monastery's great bell has been rung for the first time in a century.
-- `farwords4·38f5e8`: It means "send help", and nobody remembers who to.
-- `farwords4·b04aea`: An avalanche took the lower road and uncovered a door.
-- `farwords4·2c9f94`: It is a very well-made door.
-- `farwords4·e62c1c`: The goats came down off the high pasture by themselves, a month early.
-- `farwords4·f3a8c1`: The goatherd has not come down.
-- `farwords4·0ab8fc`: It is the kite festival, and one kite has not come down for three days.
+- `farwords4·2ae1db`: The pass was opened this morning. The first people to come through it are carrying a coffin, and they will not put it down.
+- `farwords4·ff768c`: They have asked for a blacksmith, and for a priest, and they have asked us not to stand so near.
+- `farwords4·20af03`: They have rung the great bell at the monastery. It has not been rung for a hundred years.
+- `farwords4·ddae24`: It means that they need help. We have all been trying to remember who it was that used to come.
+- `farwords4·a6e537`: There was an avalanche, and it took away the lower road. There is a door where the road was.
+- `farwords4·6e27ea`: It is a good door. Somebody has been oiling the hinges.
+- `farwords4·da9db1`: The goats have come down off the high pasture by themselves. It is a month too early.
+- `farwords4·775bad`: Their bells woke up his mother. She went out to meet him, and she counted the goats.
+- `farwords4·27124d`: It is the day when they fly the kites. There is one that has been up there for three days.
 - `farwords4·2c5c44`: It is pulling.
 - `farwords4·f851b8`: Prayer Flags
-- `farwords4·fa0f59`: The flags on the high pass are down. Without them the wind has nothing to read.
-- `farwords4·594b61`: I am too old to climb. The wind is getting bored, and you know what a bored wind does.
-- `farwords4·5445d0`: All forty, up and flapping. Hear that? That is the wind, reading. It will be quiet for a year.
-- `farwords4·bb4ff4`: The prayer flags on the pass at {W} have come down.
-- `farwords4·095332`: My yak is on a ledge. I do not know how. He does not know how.
-- `farwords4·3fc8e0`: He weighs what a house weighs. I love him.
-- `farwords4·0698b0`: Down? With ropes? And he bit you? That means he likes you.
-- `farwords4·7b9036`: {N}'s yak is stuck on a ledge at {W}.
-- `farwords4·f91b00`: My son shouted into the gorge last week. It has not shouted back. It always shouts back.
-- `farwords4·f296d4`: He will not speak now. He is waiting for his voice.
-- `farwords4·cbbdbe`: In a jar? Something collects them? He is talking again. He will not stop. Thank you, I think.
-- `farwords4·145204`: The gorge at {W} has kept a boy's echo.
+- `farwords4·b58cdd`: The flags on the high pass have come down. The wind reads them. It is what they are for.
+- `farwords4·a19fda`: I used to go up there every spring. I got as far as the first turn, this year, and I had to sit on a stone. If it has got nothing to read then it comes down here to look for something.
+- `farwords4·44f425`: They are all up? The whole of the forty? Listen to it. It has gone quiet. That is it, reading. ...I put my wife's name on one of them. It always stops for a moment, when it gets to that one.
+- `farwords4·b4156c`: The prayer flags, on the pass at {W}, have come down.
+- `farwords4·5db1a5`: My yak is on a ledge. I do not know how he got there, and nor does he.
+- `farwords4·f14a46`: He is as big as a house. I carried him down to the valley in my coat, when he was born. I cannot leave him up there. I have been calling to him, so that he will know that I am here.
+- `farwords4·c07bb4`: He is down! Did he bite you? He bites when he has been frightened. He has never bitten anybody whom he did not like. Come here. Come here, you great fool.
+- `farwords4·210337`: {N}'s yak is stuck on a ledge, at {W}.
+- `farwords4·7e2b41`: My son shouted into the gorge, last week, and it did not shout back. It always shouts back.
+- `farwords4·3a582b`: He has not said anything since then. He is five. He holds his hand over his mouth. I think that he believes that it was the only one he had.
+- `farwords4·fb747f`: It was in a jar? There is something down there that keeps them? ...He is talking! He is telling the cat about it. Thank you. Thank you. What did it want with it? Was it lonely?
+- `farwords4·4deceb`: The gorge at {W} has kept a little boy's echo.
 - `farwords4·105811`: Avalanche Dog
-- `farwords4·ec55c7`: My dog is digging at the same snowbank every day. There was no slide there.
-- `farwords4·d0428b`: She found my father in sixty-one. I trust her nose over my eyes.
-- `farwords4·fa2679`: A traveller. From forty years ago. Still holding a letter. I will see it delivered.
-- `farwords4·518617`: {N}'s rescue dog keeps digging at {W}.
+- `farwords4·0f6213`: My dog goes and digs, every day, in the same place in the snow. There was never any slide there. I have looked it up.
+- `farwords4·d3186f`: She found my father. I was sitting here, saying that it was no use, and she would not stop. So I would like somebody to go with her.
+- `farwords4·56a49c`: It was somebody walking home? From forty years ago? And there was a letter in his hand? ...I will take it there myself. There might still be somebody.
+- `farwords4·1f59a9`: {N}'s dog keeps on digging, at {W}.
 
 ### farwords6.js (6 lines)
-- `farwords6·0933c0`: The pass has opened three weeks early and nobody has come through it.
-- `farwords6·59cc26`: That is the part they do not like. Walk up to the first cairn and look.
-- `farwords6·d2773f`: The monastery bell rang thirteen at noon.
-- `farwords6·a9620b`: The monks say it was the wind. The monks do not usually come down to say things.
-- `farwords6·a96442`: A goat has got onto the roof of the shrine and will not be argued with.
-- `farwords6·7f161c`: It is funny until you see what it is staring at up the valley.
+- `farwords6·c512ab`: The pass has opened. It is three weeks early, and nobody has come through it.
+- `farwords6·cf8262`: There ought to have been somebody by now. You can see as far as the first cairn from here. There is something hanging on it.
+- `farwords6·39f3c7`: The bell at the monastery struck thirteen, at noon.
+- `farwords6·835938`: Three of the monks have come down to say that it was only the wind. They never come down. They would like to know if they could sleep here tonight.
+- `farwords6·ce6e4b`: There is a goat on the roof of the shrine, and it will not come down.
+- `farwords6·60df96`: People were laughing about it. And then somebody went and stood beneath it, and looked where it was looking.
 
 ### farwords7.js (4 lines)
-- `farwords7·7ea730`: The pass closed overnight, and the town has forty travellers it did not order.
-- `farwords7·bbab3e`: The innkeeper needs hands, the travellers need news, and everyone needs the pass. Pick one.
-- `farwords7·13d150`: The cloud has come down into the streets, and the bell is being rung every minute so people can find the square.
-- `farwords7·625752`: Take a turn on the rope. An hour of it is worth a supper.
+- `farwords7·b2702a`: The pass shut in the night. There are forty people here who only meant to stay for their dinner.
+- `farwords7·33a5fe`: One of them was going to her son's wedding. She has sat down by the window with the present on her knee.
+- `farwords7·5ddf36`: The cloud has come right down into the streets. They ring the bell every minute, so that people can find the square.
+- `farwords7·4545df`: There is a boy on the rope, and his arms are shaking. He will not let anybody else do it. His mother went out for bread.
 
 ### farzones.js (76 lines)
 - `farzones·f1b2b6` name: the High Peaks
@@ -72,7 +72,7 @@ In the order it sits in the code, file by file.
 - `farzones·6aa816`: The Giant's Stair
 - `farzones·0385eb`: the Giant King
 - `farzones·8a5617`: the giant's dogs
-- `farzones·b3fcd1`: He is blind, and nobody has thought to tell him the villages are there.
+- `farzones·2f6417`: He is blind, and nobody has thought of telling him that there are villages there.
 - `farzones·24f3f4`: The Silent Monastery
 - `farzones·c96f3d`: silent monks
 - `farzones·a58b2b`: bell guardians
@@ -112,7 +112,7 @@ In the order it sits in the code, file by file.
 - `farzones·90cc61`: the Dwarf Hold
 - `farzones·b07b12`: built for people four feet tall, with doors to match
 - `farzones·378564`: the Wyrm's Hoard
-- `farzones·482de3`: you wade through coin, loudly
+- `farzones·9cc896`: you have to wade through the coins, and it can hear you
 - `farzones·fdc69f`: the Silent Monastery
 - `farzones·70f428`: the Ice Bridge Chasm
 - `farzones·346558`: the bridges are melting

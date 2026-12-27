@@ -12,48 +12,48 @@ In the order it sits in the code, file by file.
 - `farbeasts·562480`: Scrap Crawler
 
 ### farwords4.js (28 lines)
-- `farwords4·8ec3bd`: The great whistle blew at the wrong hour and the whole town went to work in its sleep.
-- `farwords4·f11d27`: They are still working. Nobody is awake.
-- `farwords4·de9979`: Winding Day: every spring in town is wound by hand, by everyone, at noon.
-- `farwords4·5a295a`: One key is missing, and it is the big one.
-- `farwords4·be1fa5`: A machine walked in from the wastes, sat down in the square and began to count the people.
-- `farwords4·7f00da`: It is on its third count. The number keeps going down.
-- `farwords4·78a167`: The clock tower struck thirteen.
-- `farwords4·71be40`: The tenders are very calm about it, which is how you know.
-- `farwords4·75c94e`: A tinker is selling "parts from the makers".
-- `farwords4·3f757b`: One of them is real. He does not know which.
-- `farwords4·b93e24`: I found a screw on my floor. I do not own anything with screws.
-- `farwords4·1bd0b6`: Something in this house is one short. I would like to know what, before it matters.
-- `farwords4·716d17`: The house? The house is a... and it has been walking? At night? That explains the view.
-- `farwords4·e3f8cd`: {N} found a screw that belongs to nothing they own.
-- `farwords4·6ddf86`: The big wheel squeals. It has squealed for a week. The whole town is not sleeping.
-- `farwords4·a42f36`: The oil is at {W}. The oiler quit. The oiler said the wheel asked him to.
-- `farwords4·8a257f`: Quiet. And it said thank you? In what voice? No. Do not do the voice.
-- `farwords4·7d0bb1`: The great wheel of {T} needs oil from {W}.
+- `farwords4·0884f7`: The great whistle went off at the wrong time, and the whole town got up, and went to work.
+- `farwords4·420d44`: They are still working. Their eyes are shut.
+- `farwords4·06dbf0`: It is Winding Day. Everybody in the town winds something, by hand, at noon.
+- `farwords4·10fbfe`: There is a key missing. It is the big one. They have looked everywhere, and it is ten minutes to twelve.
+- `farwords4·7ff9b4`: A machine has walked in from the wastes. It sat down in the square, and it began to count the people.
+- `farwords4·24eed0`: It is on its third count. Every time, there are fewer.
+- `farwords4·00e7a3`: The clock struck thirteen.
+- `farwords4·82488a`: The ones who look after it are being very calm. One of them has sent her daughter to her aunt's.
+- `farwords4·65e5bc`: There is a tinker here, who says that he has some parts that belonged to the makers.
+- `farwords4·0094dd`: One of them is real. It turned over, in the tray, when he put his hand near it. He has not seen.
+- `farwords4·1402bc`: I found a screw on my floor. There is nothing in this house that has any screws in it.
+- `farwords4·00685e`: So something here has got one missing. I have been round, and I have looked at everything, and I have been very careful how I sat down.
+- `farwords4·60f517`: It is the house? The house has been getting up? At night? ...I used to dream that I was at the sea. I used to wake up, and there was sand on the step.
+- `farwords4·f3b976`: {N} has found a screw, and does not know what it came out of.
+- `farwords4·4e9caa`: The big wheel squeals. It has done it for a week, and nobody in the town can sleep.
+- `farwords4·9620f3`: The oil is at {W}. The man who used to do it has gone. He said that it had spoken to him. He said that it had asked him, very nicely, to let it stop.
+- `farwords4·b43695`: It is quiet. And it said thank you? ...I have lived here all of my life, and I never thought to ask if it minded.
+- `farwords4·5f1e38`: The great wheel in {T} needs some oil, from {W}.
 - `farwords4·235b52`: The Apprentice
-- `farwords4·699e98`: My apprentice built something and it will not stop following her.
-- `farwords4·7885a6`: It carries her bag. It is very sweet. It also took the door off the bakery.
-- `farwords4·0bcfee`: It only wants a name? "Door"? She called it Door? Fine. Door can stay.
-- `farwords4·86672e`: An apprentice's machine is following her round {T}.
+- `farwords4·99d5ad`: My apprentice has made something. She is twelve. It follows her everywhere.
+- `farwords4·a3e81f`: It carries her bag for her. Yesterday the baker shouted at her, and it took his door off. It did it very gently. It put it down against the wall. They say that I must have it broken up.
+- `farwords4·e66d2c`: It only wants to have a name? Then she can... She has called it Edwin? That was her brother's name. ...No. Nobody is going to break it up. I will go and speak to the baker.
+- `farwords4·6a6934`: An apprentice in {T} has made something, and it follows her everywhere.
 - `farwords4·4f762e`: Count Me Out
-- `farwords4·661d58`: The listeners count us every dawn. This morning they counted me twice.
-- `farwords4·063c85`: I would like to know who the other one of me is.
-- `farwords4·20057f`: A mirror? In the wastes? Walking? Leave it out there. I only want to be counted once.
-- `farwords4·031553`: The listeners counted {N} twice this morning.
+- `farwords4·b2fa32`: The listeners count us, every morning, when it gets light. This morning they counted me twice.
+- `farwords4·0c1259`: I live by myself. I looked under the bed. I would like to know where the other one of me is.
+- `farwords4·b1bd0c`: It is a mirror? It walks about, out there, in the wastes? And I was in it? What was I doing? ...I was waving. I see. I think that I shall leave the curtain open tonight.
+- `farwords4·1ecd75`: The listeners counted {N} twice, this morning.
 
 ### farwords6.js (6 lines)
-- `farwords6·463796`: The town clock struck and every machine within a mile turned to face it.
-- `farwords6·777897`: They are still facing it. Go up the tower and see what it said.
-- `farwords6·4065b4`: A counting-machine has turned up at the school and is sitting at a desk.
-- `farwords6·b3c3bd`: The teacher says its sums are good and its questions are not.
-- `farwords6·625c8c`: The scrap men brought in something that was still ticking, and now it is not, and nobody stopped it.
-- `farwords6·f3d01e`: It ran down, or it finished. Open it up and see which.
+- `farwords6·e2e706`: The clock struck, and every machine for a mile round turned to look at it.
+- `farwords6·39c6b7`: They are still looking. The one that sweeps the street is holding its broom against its chest.
+- `farwords6·2a1621`: A counting-machine has come to the school. It is sitting at a desk, at the back, and it is much too big for it.
+- `farwords6·5662d8`: The teacher says that it is good at sums. It has asked her what happens to people. She said that she would think about it, and tell it tomorrow.
+- `farwords6·926d37`: The scrap men brought in something that was still ticking. It has stopped now. They were eating their dinner, and nobody noticed when.
+- `farwords6·9532d2`: One of them has been trying to wind it up again. He is about sixteen. He says that he had told it that it would be all right.
 
 ### farwords7.js (4 lines)
-- `farwords7·793f8e`: Yellow rain since breakfast. The laundry lines are a write-off, and the laundress wants someone to blame.
-- `farwords7·651a18`: The chimney on the hill is the usual suspect. Walk up and see if anyone is home.
-- `farwords7·86776c`: The vents blew steam at the wrong hour, and every clock in town is now wrong by the same amount.
-- `farwords7·f4e3ff`: Either the vents are early or the clocks were. The clockmaker pays for the walk to find out.
+- `farwords7·4bedc1`: There has been yellow rain since the morning. It has gone through all the washing.
+- `farwords7·63432b`: The children's eyes are sore. It is coming from the chimney on the hill. That works has been shut for eleven years.
+- `farwords7·c84ded`: The vents blew at the wrong time, and now all of the clocks in the town are wrong. They are all wrong by the same.
+- `farwords7·d9534b`: The clockmaker thinks that it is the clocks which were wrong before. He has been ringing them in to work, for thirty years, an hour too soon.
 
 ### farzones.js (76 lines)
 - `farzones·e2236d` name: the Machine Wastes
@@ -112,7 +112,7 @@ In the order it sits in the code, file by file.
 - `farzones·4377d6`: Lightning Rod
 - `farzones·4d4f43`: spark wraiths
 - `farzones·407e4e`: wire spiders
-- `farzones·bbe9db`: The tower is charging something.
+- `farzones·b6b8d5`: It is filling something up, a little at a time.
 - `farzones·f284e1`: the Hall of Gears
 - `farzones·fbb1b6`: the Counting Floor
 - `farzones·ca4551`: ten thousand beads on wires; do not disturb the sum

@@ -7,7 +7,7 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 ## Everything written here
 In the order it sits in the code, file by file.
 
-### data.js (702 lines)
+### data.js (717 lines)
 - `data·4e3bb1` d: Swords and knives.
 - `data·1a079c` perks: Third strike in a chain hits harder
 - `data·6468a1`: Power attacks can disarm
@@ -18,7 +18,7 @@ In the order it sits in the code, file by file.
 - `data·3e1350`: Hits open a wound that bleeds
 - `data·2c959c`: Trees fall twice as fast, and any hit splits a raised shield
 - `data·046b4c`: Staggered foes take half again
-- `data·8206c0` d: Maces, hammers and mauls. Armour is a suggestion.
+- `data·df1e0a` d: Maces, hammers and mauls. They break guards, and the plate behind them.
 - `data·680914` perks: Power attacks stagger
 - `data·ff3741`: Hits ignore a quarter of armor
 - `data·f4e56e`: Power attacks knock foes flat
@@ -67,28 +67,31 @@ In the order it sits in the code, file by file.
 - `data·d8cff6` d: Bound blades, held spirits, marks and returns.
 - `data·be7016`: Bound weapons never fade in a fight
 - `data·b15ee4` d: Forge, temper and mend metal.
-- `data·d20e8e`: Temper twice as well
-- `data·bf290e`: Work kilnsteel and silver
+- `data·e81835` perks: Steel takes a bar less to work, and comes out finer
+- `data·949de0`: Improving a piece takes half the metal, and you can do it sooner
+- `data·e89b4b`: Silver and kilnsteel take a bar less, and come out finer
 - `data·38d27f`: Work lampwrought
 - `data·ee625a` d: Tan hides and stitch them into something useful.
 - `data·32b7fb` perks: Studded and hardened work
 - `data·d30a9f`: Twice the leather from a hide
-- `data·e78c7b`: Work ironbark
+- `data·9ead40`: Ironbark takes two hides less, and comes out finer
 - `data·2711d0`: Master fittings: light armor a quarter stronger
-- `data·00e316` d: What plants and worse things do when ground together.
+- `data·be8da9` d: Potions and poisons, from plants, and from what the beasts leave.
 - `data·b1ef00` perks: Know two effects of anything you taste
 - `data·f9189a`: Brew with three ingredients
 - `data·0d1f1e`: Know three effects; potions a quarter stronger
 - `data·5ee996`: Know all four effects; a chance to brew two
-- `data·2ae7bd` d: Food that does more than fill a hole.
+- `data·1a2950` d: Food that goes on helping you after you have eaten it.
+- `data·29ea2e` perks: A pot of stew fills two bowls
 - `data·b365f5`: Meals last twice as long
+- `data·1f203b`: Pies, cakes, hams and feasts come out double
 - `data·c38c1b`: A second, random blessing on every meal
 - `data·1d7a07` d: The old runes, Flame, Wind, Stone, Blood and Star, cut into gear. Older than the Law.
 - `data·4da0bb` perks: Runes hold a quarter more
 - `data·70ba5d`: Two runes on one piece
-- `data·7f817e`: Lamps hold stronger spirits
-- `data·9981bc`: Recut a rune without destroying it
-- `data·a7d812` d: Not being seen, and what you do then.
+- `data·f70691`: Spirits in your lamps are a third stronger
+- `data·3e03d5`: Recut a rune, and keep the old one
+- `data·b30114` d: Moving without being seen or heard, and striking from where they are not looking.
 - `data·df94f0` perks: Sneak attacks strike three-fold
 - `data·a8b5bc`: Silent in any boots
 - `data·6b77c0`: Running does not give you away
@@ -98,9 +101,9 @@ In the order it sits in the code, file by file.
 - `data·8325dc`: Hear the pin: a wider sweet spot
 - `data·29dabf`: Disarm any trap
 - `data·727314`: Picks never break
-- `data·cdcf79` d: Other people's pockets.
+- `data·81b3b1` d: Taking things out of people's pockets, and putting things in.
 - `data·232f2c` perks: Take keys and coin without fail
-- `data·e3d03e`: Plant things on people
+- `data·c2fa4d`: Slip things into pockets with much less risk
 - `data·a2f493`: Take what they are wearing
 - `data·da6675`: Take the weapon out of their hand
 - `data·b0bc58` d: Persuade, haggle, bribe and lie.
@@ -110,19 +113,19 @@ In the order it sits in the code, file by file.
 - `data·6e2935`: Merchants have half again the coin
 - `data·f34439` d: Running, swimming, and carrying it all.
 - `data·36ea65` perks: Sprinting costs less
-- `data·8b6265`: Swim at a run
+- `data·a6b0a6`: Swim a third faster
 - `data·183b33`: Carry a quarter more
 - `data·454bbf`: Stamina returns even while sprinting
 - `data·6eece5` d: Jumping, falling and rolling out of the way.
 - `data·4d62fa`: Half harm from falls
-- `data·6233fa`: Attack while in the air
+- `data·495fb6`: Blows from the air hit half again as hard, and stagger
 - `data·c00da8`: A roll slips any blow
 - `data·cf897a` d: Herbs, hides, ore and fish.
 - `data·62b2a7` perks: A chance at twice the harvest
 - `data·7a44dc`: Clean kills: better hides
 - `data·1184a9`: See what is worth picking, from far off
 - `data·b3a594`: Always twice the harvest
-- `data·5b223b` d: The people of the Vale and the eight kingdoms. Stubborn, curious, and very good at getting back up.
+- `data·435563` d: The people of the Vale and of the eight kingdoms. They do not live long, and they do not give up easily.
 - `data·f007f4` d: Once a day: shake off every slow and heal a fifth of your health.
 - `data·d002b3` d: Horned beast-folk, bred by the druids for war and left behind when it was over. They remember the leash and do not forgive it.
 - `data·8bc505` d: Once a day: a fifth more harm from your blows for twelve seconds.
@@ -131,14 +134,14 @@ In the order it sits in the code, file by file.
 - `data·6fb21e` d: Once the necromancers' thralls. When their masters died they woke up, and have been trying to remember who they were ever since. Outlawed, in most places.
 - `data·6eab73` n: Borrowed Breath
 - `data·7448ca` d: Once a day: draw the breath out of a foe, harming it and healing a quarter of your health.
-- `data·03699b` d: Paid to stand in front.
-- `data·07441d` d: An archer who was taught to wait.
-- `data·951a21` d: Carries a light and a mace, and uses both.
+- `data·28cfc7` d: You were paid to stand in the front of the line. You are still alive, and most of the others are not.
+- `data·897dde` d: An archer. You were taught to wait, and to shoot only once.
+- `data·62bd28` d: You carry a light for other people, and a mace, in case the light is not enough.
 - `data·3816c6` d: One of the three old arts, kept legal by keeping it small.
 - `data·52c019` d: Knows what grows where, and what answers when called.
-- `data·afdb44` d: In and out. Preferably unnoticed.
-- `data·362c8f` d: Raises what the Law says stays down. Do not get caught.
-- `data·ed2878` d: A little of every trade, and a hammer for arguments.
+- `data·0db8f1` d: You have never taken anything from somebody who could not spare it. That is what you tell yourself.
+- `data·e34656` d: You can call the dead back. The Law forbids it. If you are caught then they will burn you.
+- `data·79d0ca` d: You can mend nearly anything, and there is a hammer in your bag.
 - `data·56a07c` n: Restore Health
 - `data·d7f4f1` n: Restore Mana
 - `data·5f14e3` n: Restore Stamina
@@ -154,7 +157,7 @@ In the order it sits in the code, file by file.
 - `data·0e9e8b` name: Harron's Walking Stick
 - `data·c89d5a` name: Silver Arrow
 - `data·d4114e` name: Crow-Fletched Arrow
-- `data·03fc47` d: Black-fletched. They fly truer than they have any right to.
+- `data·0f9d67` d: They have black feathers. They fly straighter than any others that you have used.
 - `data·394002`: Leather Jerkin
 - `data·37b2db`: Leather Breeches
 - `data·d1937c`: Leather Boots
@@ -219,9 +222,18 @@ In the order it sits in the code, file by file.
 - `data·3a4188`: Dunmere Perch
 - `data·a6da58`: Grilled Perch
 - `data·0c5631`: Sister Maren's Jam
+- `data·2906ea` d: You cut the top off, and you eat what is orange.
+- `data·03d3f0` d: It is as long as a child, and there is no scale on it that is out of place.
+- `data·20f384` d: It has got more colours on it than a church window.
+- `data·6fd689` d: There is a man in Saltmarrow who knows how to cook it. Everybody else who tried is dead.
 - `data·9f1f11`: Enchanted Straw
 - `data·4b2488`: Crow Feather
 - `data·6e5e25`: Cold Air (jarred)
+- `data·16c1c4` d: It is alive. It would sooner be in the water.
+- `data·9fcc49` d: It is as long as your hand, and pink on the inside.
+- `data·c0a53a` d: It is full of sand. You have to rinse it, and squeeze it, and rinse it again.
+- `data·6af037`: Branch of Coral
+- `data·ba089c` d: It is red all the way through. Jewellers make beads out of it.
 - `data·980ba6` d: Stamped with a skull. The Pale Choir pays in these.
 - `data·72ac40` d: Sleep anywhere under the sky, if nothing is hunting you.
 - `data·993147`: Hand Lantern
@@ -240,59 +252,60 @@ In the order it sits in the code, file by file.
 - `data·4ff0c1`: Duskcap Soup
 - `data·f668ee`: A Proper Feast
 - `data·2f269f` name: Pip's Wooden Sword
-- `data·d22b40` d: Chewed. It has been in a battle now.
+- `data·cfcff0` d: It has teeth marks in it. It has been in a battle now.
 - `data·430aa4` name: Ned's Good Spade
-- `data·eb16f2` d: Forty years of other people.
+- `data·e0fd7a` d: It has gone soft at the corners. People have been sitting over these cards for forty years.
 - `data·241e04`: Cellar Gate Key
 - `data·5189a8`: Mags's Tally Sticks
 - `data·50eb80` d: A bundle of notched sticks. Every notch is something sold, and every stick is somebody in Halwick.
-- `data·5040ce` d: Jaws, a spring and a chain. Not a Varr thing.
+- `data·cb5afd` d: Iron jaws, and a spring, and a chain. The Varr do not use such things.
 - `data·a2b6e7`: The Web-Mother's Venom Sac
-- `data·a956af` d: Warm. Do not squeeze it.
+- `data·856792` d: It is warm. If you squeeze it then it will burst.
 - `data·29e388`: Kettle With No Bottom
-- `data·2fb6c6` d: Ambrose Pellow sold these as strainers. It strains nothing, and holds less.
+- `data·bad780` d: A kettle without a bottom. Ambrose Pellow used to sell them as strainers. People knew, and they bought them.
 - `data·986ab4`: Old Bone-Charm
 - `data·56bff7` d: A story, carved very small. Something about a bear.
 - `data·7355b2`: Brin's Best Bone-Charm
-- `data·694ec7` d: A hero, a bear, and a wedding. The carving is very small and very sure of itself.
+- `data·bfa275` d: The story of a man who carried his brother home over a mountain. The carving is so small that you have to turn it to the light.
 - `data·2b9e36`: Stinger Venom
-- `data·87c888` d: A bed sheet, four sticks and nerve. Jump off something high, then jump again in the air to open it (or use it from the hotbar); again to let go. It costs breath, and goes better with the wind behind you.
+- `data·b9b428` d: It is made out of a bed sheet and four sticks. Jump off something high, then jump again in the air to open it (or use it from the hotbar), and once more to let go. It takes your breath, and it goes further with the wind behind you.
 - `data·321fc6` d: Black, and a little oily. Granny Wenlow pays for these, and will not say what for.
 - `data·fd3553`: One of Pip's Marbles
 - `data·c50584` d: Glass, with a twist of colour in it. Somebody small loved it very much, and named it.
 - `data·317044` d: A pinch of seed in a twist of paper. Put it on your head out of doors, in daylight, and stand still. Granny Wenlow says the crows know what it means. She will not say what it means.
 - `data·68fc79` d: Plain silver, worn thin on one side. The Watch wrote STOLEN? on the tag, with the question mark.
-- `data·181b0b` d: A crow. He is called Tuppence. He has bitten you twice and is planning a third.
+- `data·83a05b` d: A crow. He is called Tuppence. He rides on your shoulder, and he puts his beak into your ear when he wants something.
 - `data·abc0f3`: Admiralty Token
-- `data·017de6` d: A brass disc with the Saltmarrow anchor on it. Marines step aside for it. Mostly.
+- `data·e8b796` d: A brass disc with the Saltmarrow anchor on it. The marines will let you by when they see it.
 - `data·bcda5e`: The Drowned Captain's Log
 - `data·c7ae27` d: Waterlogged. A list of ships taken off the coast this year, every one of them flying a Free Captain's colours. Bess Redd would want to see it.
 - `data·6cf725`: The Sea Gate Key
 - `data·3001a7` d: Black iron, cold as a coin from the bottom of the sea. It opens the sea gate at Mourne. Terrothy carried it like it was burning him.
 - `data·b22f71`: The Pearl of the Tide
 - `data·6aa8cc` d: A pearl the size of a fist, warm, and humming very quietly the same note the sea hums.
-- `data·996329` d: The Admiral of Saltmarrow's own blade. Gorm made it, and will tell you so.
+- `data·909b88` d: The Admiral of Saltmarrow's own blade. Gorm made it for her, the winter that they lost the fleet.
 - `data·dc4020` d: Saltmarrow's thanks, forged from the Gravelord's sea gate. It does not like the dead.
 - `data·0216e6`: The Bone Crown
 - `data·e9876e` d: Orvane's crown. Cold, light, and very quiet, as if it is listening.
 - `data·1ad9cf`: Pocket Waystone
-- `data·8ce8d5` d: A waystone small enough to carry, and cross about it. Once a day it will take you to any stone that knows you; or set it down, and it becomes one.
+- `data·c2974f` d: A waystone, small enough to carry. Once a day it will take you to any stone that knows you. If you set it down then it becomes one.
 - `data·7b03ee`: Throwing Stones
 - `data·b5c9ed` d: Good round ones. Throw one where you are looking and whoever is near it looks that way instead of at you.
 - `data·d3484c`: A Wooden Muddle
-- `data·539d9b` d: A dog, or a loaf. Brin says dog. Brin carved it, so Brin is right.
+- `data·bb9db6` d: A dog, with very large feet. Brin carved it. She gave it to you because it was her best one.
 - `data·eeb0f6`: A Vale Fiddle
-- `data·af7729` d: Spruce and maple, more or less, and four strings that mostly agree. Play it where people are and some of them pay. Some of them pay you to stop.
+- `data·44d4cc` d: It is made of spruce and maple, and somebody has mended the neck. If you play it where there are people about, then some of them will give you a coin.
 - `data·39fd92`: Saltmarrow Squib
-- `data·cce2a4` d: A paper rocket on a stick. Out of doors, after dark, light the end and stand back. Further than that.
+- `data·7b3dab` d: A paper rocket on a stick. Take it outside after dark, and light the end of it, and stand well back.
 - `data·345e83`: A Saltmarrow Rod
-- `data·86f20f` d: Whalebone and silk. Carry it and the fish bite sooner, and better ones.
+- `data·280648` d: It is made of whalebone and silk. The fish take it sooner, and better ones do, and the line will stand more. Use it wherever there is water in front of you.
+- `data·ee25ef` d: A rod, a line and a hook. Use it wherever there is water in front of you, or from a boat.
 - `data·701ef1`: Saltmarrow Spyglass
 - `data·f67f94` d: Brass, dented, and it was a ship's. Use it out of doors and it finds the nearest place you have not been, and puts it on your map.
 - `data·dc8301`: Saltmarrow Sailcloth
 - `data·a017c1` d: A new sail, good coast cloth. It is wasted on anything but the Patience. Aldous would rig it.
 - `data·8157ae`: The Dunmere Bell
-- `data·b7c3b1` d: Bronze gone green, with the chapel's name round the rim. A fish lived in it for sixty years and was not consulted.
+- `data·17a431` d: The bronze has gone green. You can still read the name of the chapel, round the rim. It has been at the bottom of the lake for sixty years.
 - `data·1a1ce1` d: A Sallow reed pipe, cut on the slant. Look the way you want the wind to go, and blow. It stays turned until somebody blows again.
 - `data·a300f6`: Varr Throwing-Stick
 - `data·225cd4` d: Varr hunters take birds with it. Throw it level and it comes back to where you are, not where you were.
@@ -301,24 +314,24 @@ In the order it sits in the code, file by file.
 - `data·33579c`: An Empty Barrel
 - `data·5def6e` d: Somebody's apple barrel, empty, and big enough to get into. Nobody looks twice at a barrel.
 - `data·748602`: A Good Stick
-- `data·39304f` d: Muddle chose it. It is the best stick. Use it to throw it.
-- `data·06ee73` d: Halwick Fair. Pig, caught. Mostly.
+- `data·3ecfb6` d: Muddle found this, and brought it to you. Use it, and you throw it for him.
+- `data·4b201e` d: A blue ribbon from the Halwick Fair. Gilly Barrow pinned it on you herself.
 - `data·b02406`: Candied Apple
-- `data·af789a` d: Warm, and heavier than it looks. It hums if you hold it to your ear, which you should not.
+- `data·76a646` d: It is warm, and heavier than it looks. If you hold it to your ear then you can hear it humming.
 - `data·599e43`: The Golden Carp
 - `data·29ca1b` d: Gold, the size of a boot, and still looking at you. The pearlers swore it was real.
 - `data·a7808e` d: A box with a lens in the front. Point it at something and it keeps a small picture. Six at most; throw one away in the Journal to make room.
-- `data·ad9cee` d: Two notes. Thursday knows them. Whether he comes is up to him, and to who is paying.
+- `data·52e0f2` d: It has two notes. If you blow it then Thursday will come to you, from wherever he is.
 - `data·a1fb99`: Gold Dog Collar
-- `data·47a443` d: It says GILT. It is, a little.
+- `data·3d30d6` d: It has the word GILT on it. The Gilt gang wear them, so that they will know each other in the dark.
 - `data·709a86` d: Dented. Somebody small has been wearing it.
 - `data·762ee8` name: The Second-Best Knife
-- `data·546dd3` d: Dapple's spare. It still smells of pony, and you are a little quicker in it.
+- `data·d2b065` d: It was Dapple's father's cap. You go a little quicker when you wear it.
 - `data·42a2b0`: Gilly's Old Runners
-- `data·36eee2` d: Mostly holes, but they are fast holes.
+- `data·f8cb61` d: Gilly's old running shoes. They are worn right through. You are quicker in them all the same.
 - `data·23d1aa`: Mere-Walker Boots
 - `data·eff75a` d: Oiled sealskin, and a pair. In water you do not tire.
-- `data·26c436` d: Left foot. Nobody has come looking for it.
+- `data·75bb66` d: It is a left boot. Somebody lost it in the water, a long time ago.
 - `data·e8d5b2`: Dunmere Pearl
 - `data·0f31b5` d: A sliver of something that fell. Warm, and it should not be.
 - `data·a80124`: Rune of Flame
@@ -336,12 +349,12 @@ In the order it sits in the code, file by file.
 - `data·86b7f5`: Silver Goblet
 - `data·ec220b`: Silver Necklace
 - `data·2e7d56`: A Right Sock
-- `data·3a5d77` d: There is never a left one.
+- `data·7dd7db` d: It has been knitted for a right foot. She never got as far as the other one.
 - `data·489bf4`: Plans for a Tower
-- `data·32dac3` d: Forty courses drawn in a careful hand. Somebody has written 'ON WHAT?' across the footings.
+- `data·868128` d: Forty courses of stone, drawn in a careful hand. At the bottom, where the footings are, somebody else has written: "What is it standing on?"
 - `data·98247e`: A Watch Writ
-- `data·df7f77` d: Sealed by the Warden. Very dull, by all accounts.
-- `data·11cc2d` d: Bread money, counted and blessed.
+- `data·f5ba99` d: The Warden has sealed it. She said that there was nothing in it that you needed to know about.
+- `data·9470fc` d: It is for bread. Somebody has counted it, twice, and has tied the bag with a bit of blue wool.
 - `data·deeeff`: A Sealed Purse
 - `data·c44d04` d: The Hand's wax. Weighed, counted, and not yours.
 - `data·cb1f03`: The Choir's Grave Map
@@ -353,15 +366,15 @@ In the order it sits in the code, file by file.
 - `data·440965`: Harron's Notes on Stone
 - `data·dd0e67`: Watch-House Key
 - `data·2fead1`: A Striped Piglet
-- `data·b31bc9` d: Old Mother Bristle's last farrow. Bites.
+- `data·79a98a` d: The last of Old Mother Bristle's young. It shakes when you hold it, and it will bite.
 - `data·4d63f0`: The Coin Die
 - `data·9fd382` d: A steel die cut with a crowned skull. It strikes bone into coin.
 - `data·8b5eef`: Mabel's Rules for Bread
-- `data·107d11`: Mabel Thatch. Not for showing. /  / One. The dough knows when you are in a hurry. Do not be in a hurry. /  / Two. Salt. More than that. /  / Three. A hot oven forgives nothing. A cool oven forgives everything, and makes it worse. /  / Four. Marta's crust is too thick. I have told her. She knows. She does it anyway. /  / Five. Ma Pruett's toffee is not a dish. /  / Six. If it is not right, eat it yourself and make another. Nobody needs to know. /  / Seven. Bread is the only thing in the Vale that is better for being knocked down.
+- `data·c63f7f`: These are my rules for making bread. Mabel Thatch. /  / One. The dough knows if you are in a hurry. Sit down first, and drink something, and then begin. /  / Two. It wants salt. When you think that you have put in enough, put in the same again. /  / Three. If the oven is too hot then you will burn it, and if it is too cool then it will be heavy, and nobody will say anything, and you will see it on the side of their plates. Put your hand in and count. You ought to be able to get as far as eight. /  / Four. Marta makes her crust too thick. I have told her. Her mother made it like that, and I think now that I ought not to have said it. /  / Five. If it does not come out right, then eat it yourself, and make another one. /  / Six. My grandmother always made one more loaf than she needed, and she put it on the step. It was always gone in the morning. She never asked, and she never looked out to see who it was. I do the same. /  / Seven. Knock it down, and leave it alone, and it will get up again. I have been doing this for thirty-one years, and that is the only one of them that I am quite sure about.
 - `data·39308a`: Brin's Book of Beasts
-- `data·457fb3`: BRIN'S BOOK OF BEASTS. By Brin Quickhand, age eleven and three-quarters. Pictures by somebody else. /  / WOLVES. Four legs. Teeth. They come in twos, or in more than twos, which is worse. /  / TUSKERS. Old Tusk says they are clever. He also says the river is clever. Do not trust Tusk on clever. /  / CELLAR SPIDERS. Eight legs. I counted. Then I went outside. /  / STINGERS. They make honey and they make you sorry. Nettle wants the sacs for something. I did not ask. /  / DEER. They run off. Rabbits also run off. Everything runs off except wolves, which run on. /  / THE WAR-DEAD. They were people once, a long time ago. Be polite. Then hit them. /  / DUCKS. A fish that gave up, Tusk says. /  / THE THING IN THE LAKE. I have not seen it. Everybody has seen it but me. This page is for when I do. /  / More soon. Or later. Tusk says a book is never finished, only put down.
-- `data·cae244`: A Map of the Kilnlands, Mostly Wrong
-- `data·726ccd`: South of the shut pass the road goes down through red rock for two days, and then there is smoke, and then there are the Kilnlands. /  / The forges are on the left. Everything is on the left, because the right is the Slag, which is a river of stone that has not finished cooling and has opinions about boots. /  / The Slag-Mothers keep the forges. Slag-Mother Varga keeps the biggest, and a list. Do not get on the list. /  / They do not sell to the Vale while the passes are shut. They do not, if we are honest, much sell to the Vale when they are open. /  / The map-maker has drawn a dragon in the bottom corner. Somebody else has written under it: NOT A DRAGON. JUST A VERY LARGE GOAT.
+- `data·2dd8cc`: BRIN'S BOOK OF BEASTS. By Brin Quickhand, who is eleven and three quarters. My friend did the pictures. /  / WOLVES. They come in twos, or there are more of them. If you see one then there is another one, and it has seen you. /  / TUSKERS. Old Tusk says that they are clever. One of them looked at me once, for a long time, and then it moved over so that I could get past. /  / CELLAR SPIDERS. They have eight legs. I counted them. I was very frightened, and it helped, counting. /  / STINGERS. They make honey. If you take it then they will come after you, and they will follow you right into the water. Nettle needs the stings for medicine. /  / DEER. You have to come from where the wind is going. I got so close, once, that I could hear it chewing. /  / THE WAR-DEAD. They were people. Old Tusk says that you should say good evening to them, and then run. He says that both of those are important. /  / THE THING IN THE LAKE. I have not seen it. My cousin saw it, and he does not swim any more, and he will not tell me why. I have left this page empty. /  / It is not finished.
+- `data·e01121`: A Map of the Kilnlands
+- `data·f1c983`: The road goes south from the shut pass, down through red rock. It takes two days. You will see the smoke on the second morning, and by the evening you will taste it. /  / The forges are all on the left. On the right there is the Slag. It is a river, and it is made of stone, and it has not got cold yet. Do not walk on it, even where it is black. I have put a cross where my brother did. /  / The Slag-Mothers look after the forges. The biggest belongs to Varga. She does not say much. When I came in she looked at my boots, and she went away, and she came back with another pair. She would not take anything for them. /  / They will not sell to the Vale while the passes are shut. When they are open they do not much like to, either. They say that we do not look after things. /  / In the corner there is something with horns that I saw on a hill, in the evening, against the light. I have drawn it as well as I could. I thought that it was a dragon. Somebody at the inn has told me that it was a goat. I would like to go back and see.
 - `data·ac3e02`: A Letter from Mrs Fennick
 - `data·1f2698`: To whoever found Pip's marbles, /  / He has told everybody in Halwick. He has told the cat. He has lost two of them again already, but he says that is different, because those two are hiding. /  / The pie is turnip. It is what we have. /  / Agnes Fennick
 - `data·3c18f4`: A Letter from Widow Harrow
@@ -383,101 +396,103 @@ In the order it sits in the code, file by file.
 - `data·273e57`: The Summoner Wars: A Short Account
 - `data·262668`: Three arts, three courts, and hordes past counting: six hundred a side was a skirmish. Necromancers raised the fallen faster than anyone could bury them. Druids bred beasts that thought. Elementalists woke the stone. /  / It ended a hundred years ago because there was almost nobody left to fight it. What the hordes left behind is still out there, under the grass.
 - `data·7d03a8`: Of the Made Peoples
-- `data·a700c5`: The Varr were the druids' war-beasts and are nobody's beasts now. Do not mention leashes. /  / The Grael are what the war golems became when nobody told them to stop. They are patient. Do not mistake it for slow. /  / The Sallow were thralls of the necromancers. When their masters died they woke up. The Law has no clause for them, and witchfinders count them as dead.
+- `data·c2de96`: The druids made the Varr, to fight for them. They took wolves, and they took people. The Varr do not belong to anybody now. You should not touch their collars, if they still wear one. Some of them do, and they have their reasons. /  / The Grael were made out of stone, for the same war. When it was over nobody remembered to tell them to stop. A few of them were still standing guard thirty years afterwards, over nothing at all. They think for a long time before they say anything. It is not because they are slow. /  / The Sallow belonged to the necromancers. They had died, and they had been made to get up again. When their masters were killed they woke up, all of them, on the same morning. The Law says nothing about them. The witchfinders say that they are dead, and act accordingly.
 - `data·7258fe`: A Warning to Debtors
-- `data·18a0e6`: Long before the Law there was a clan of merchant-mages called Luckluster who could undo a death, for a fee. A quarter of everything you carried if you died. Three quarters if you ran. /  / They are gone. Their ledgers are not. If you find one with your family name in it, burn it.
+- `data·1f0b58`: Long before there was any Law there was a clan of merchants who could undo a death. They were called Luckluster, and they did it for money. It was a quarter of everything that you were carrying, if you died. If you ran away first then it was three quarters. /  / They have gone. The books that they kept have not gone. If you find one, and it has your family's name in it, then burn it, and do not read what is on the line underneath.
 - `data·9db160`: The Lantern Compact
-- `data·4d4e7f`: Some dark does not end at dawn. The Lantern-bearers keep the lamps on the Kingsroad for a reason older than the Watch: things that will not cross a lit road. /  / When the lamps go out, relight them. Then find out who put them out.
+- `data·647ff9`: There is a dark that does not end when it gets light. The Lantern-bearers look after the lamps on the Kingsroad, and they have done it since before there was a Watch. There are things that will not cross a road with a light on it. /  / If the lamps go out then light them again. Do that first. After that you can go and find out who put them out.
 - `data·2f9bd7`: Hymnal of the Pale Choir
-- `data·f36b1b`: They sing while they dig. The verses are about sleep, and waking, and somebody called the Mother who is owed every voice that ever stopped. /  / The last page is a list of graves.
+- `data·f2d43b`: They sing while they are digging. It is about going to sleep, and waking up, and somebody whom they call the Mother. She is owed every voice that has ever stopped. /  / There is a list of graves on the last page. Some of them have been crossed off. The last few have dates next to them, and the dates have not come yet.
 - `data·fc9432`: Inventory of a Tower
-- `data·fa2dff`: Item: forty socks, all right. / Item: one jar of jam, annual. / Item: one war, declined to discuss. /  / (In another hand:) Stop reading my lists. C.A.
+- `data·337911`: Socks: forty, and all of them are for the right foot. / Jam: one jar. The girl brings me one every year. I tell her that it is adequate. / Books: a great many. I have read them. / Letters from the College: ten. / Letters from my wife: two hundred and six. I have read those, too. /  / There is a door in the cellar. I am not going to put it in the list.
 - `data·22ed50`: Beasts of the Vale
-- `data·200c07`: Boars in the Tuskwood, and their mother, who is worse. Wolves in the south wood behind an old grey one nobody has caught. A scarecrow that walks, which the Watch would like to stop hearing about. /  / After dark, near old graves: the risen. They walk home. Do not be in the way. /  / Stingers, in the east meadows and south of the Varr camp: wasps the size of a goose, with a nest to match. The honey is worth it. The venom is worth more, to the right herb-wife. /  / Saplings that walk, in the deep Tuskwood. They do not like being tapped. They do not like anything. /  / A bear with one red eye, in the hills by the wizard's tower. A wolf called Grimtooth, who steals from children. /  / Hens. Leave the hens alone. /  / In Dunmere: something. The netmenders will not say what. It has not yet eaten anyone who stayed on the dock.
+- `data·a13641`: There are boars in the Tuskwood, and there is a sow who is their mother, and you should keep well away from her. There are wolves in the south wood. An old grey one leads them, and nobody has ever caught him. Something walks about in the fields that used to be a scarecrow. /  / When it is dark, near the old graves, there are the risen. They are walking home. Stand to one side, if you can. /  / In the east meadows, and south of the Varr camp, there are stingers. They are wasps, as big as geese. People go after the honey. The stings are worth more, if you can find a herb-wife who will buy them. /  / Deep in the Tuskwood there are some young trees that walk. Do not cut them. /  / There is a bear in the hills near the wizard's tower, and it has only one eye, and the eye is red. There is a wolf called Grimtooth, who has taken two children. /  / Do not hurt the hens. I mean this. I have seen what they do. /  / There is something in Dunmere. The people who mend the nets will not tell you what it is. It has never touched anybody who stayed on the dock.
 - `data·60ab8e`: What Brin Says
-- `data·597e9a`: Written down by somebody patient. /  / THE BONE-KING had a crown of ribs and a horse of ribs. He rode out of the north and nobody could kill him, because he already was. /  / THE HERO WHO WRESTLED A BEAR won. THE HERO WHO MARRIED A BEAR also won, Brin says, but it took longer. /  / THE BEAST-GODS sleep under the Tuskwood and dream us. If they wake, we stop. This is why the Varr are quiet in the woods. /  / THE OAK whispers. It says "go away." This is still whispering.
+- `data·f49a05`: Brin Quickhand tells these at the fire, in the Varr camp. I have written them down as nearly as I could. /  / THE BONE-KING. He had a crown made of ribs, and his horse was made of ribs, too. He rode down out of the north, and nobody could kill him, because he was dead already. He was looking for somebody. He never found out that she had gone to look for him. /  / THE MAN WHO MARRIED A BEAR. He got lost in the snow, and she let him in. In the spring they came to fetch him, and he did not want to go. They made him. She stood at the edge of the wood until the leaves came. You can still see where she stood. /  / THE BEAST-GODS. They are asleep, under the Tuskwood, and they are dreaming about us. If they wake up then we will stop. That is why the Varr are quiet when they go in among the trees. /  / THE OAK. If you put your ear to it then it says, "Go away." It says it very softly. Brin thinks that it is not cross. She thinks that it is trying to warn us about something.
 - `data·6a707f`: A Letter from Rose
 - `data·5d15db`: To Dapple at the Vale post. Pay the bearer for the crossing please, dear. Put it down with the other things I owe you. /  / Dear heart, the blue parcel came! I did exactly as Aunt said, cold water and all, and lost half the sleeves in the wash. Fits the girl who scrubs our steps a treat. She’s made holes for her thumbs already. /  / Do you know anybody at the Watch who’d listen to you? Boats keep coming in empty. Dinner on the table still giving off steam. When the fog gets in at night we’ve drowned men walking about the town. I knew one of the two I saw. He used to borrow money off me. /  / Brina’s got one of ours staying with her. I could pick that voice out anywhere. He tipped a purse of bone coins on the table for us all to admire. See who’s away from home would you? Let me hear from you either way. Love, Rose. /  / He got into my office while I was down seeing a boat in. I had the key on a string round my neck. Ask your Warden who she knows could do that. I didn’t say anything to him. He was sitting in my chair.
 - `data·7988c2`: The Gullwatch Keeper's Log
-- `data·756ff8`: Spring. Fog every night now. It does not come in so much as arrive. /  / Third week. A boat with nobody in it came in on the tide and tied itself up. /  / Fourth week. The lamp keeps it off this shore. I can see it on the water, waiting at the edge of the light, like a dog at a door. /  / Last entry. Someone is knocking at the bottom of the stair, and there is no bottom door. I am going down to see. If the lamp is out when you read this, light it, whoever you are. Light it first. /  / Bennet Hale, keeper
+- `data·a4e76c`: Spring. There is fog every night now. It does not blow in. I look up, and it is there. /  / The third week. A boat came in on the tide, with nobody in it, and it tied itself up. /  / The fourth week. The lamp keeps it away from this shore. I can see it, out on the water, where the light stops. It waits there, like a dog at a door. /  / Somebody is knocking, at the bottom of the stair. There is no door at the bottom of the stair. I am going down to see. If the lamp is out when you read this then light it, whoever you are. Do that first. /  / Bennet Hale, keeper
 - `data·bdab0d`: A Letter for Hetta Coalhand
-- `data·a8e177`: Coalhand. /  / The kilnsteel order is refused. The Kilnlands do not sell to the Vale while the passes are shut, and we do not sell to you in particular since the anvil. /  / You know the anvil. /  / Slag-Mother Varga
+- `data·7c30c6`: Coalhand. /  / You have asked us again if you could come here to learn. The answer is no. The Kilnlands will not sell any kilnsteel to the Vale, either, while the passes are shut. /  / We have not taken anybody from outside since the anvil. I do not say it to hurt you. You were nineteen, and nobody had told you how old it was. But the ones who had worked at it were still alive, and they had to go and stand somewhere else. /  / It has been mended. It does not sound the same. /  / Slag-Mother Varga
 - `data·1c29b6`: A Letter for Mayor Pell
-- `data·b093fb`: To the Mayor of Little Hollin. /  / Your village is assessed at eleven persons, one of them deceased and milling. The Crown notes that the deceased continues to produce flour. /  / Tax is therefore due on all eleven. /  / The Assessor, by a clerk
+- `data·9a031c`: To the Mayor of Little Hollin. /  / We have your village down as eleven households. One of them is a mill, and the man who has it is dead. We are told that there is still flour coming out of it. /  / The hearth tax is therefore due from all eleven. /  / For the Assessor, a clerk /  / (Below this, in small writing: I am sorry. I asked them about this one, and they told me to send it.)
 - `data·220468`: A Letter for Granny Wenlow
-- `data·e59acb`: Wen. /  / The marsh lamps are shedding early. Quiet Tam says it means a hard winter. Quiet Tam says a great deal for a quiet man. /  / Boil the bogbean twice. You never boil it twice. That is why your tonic tastes of pond. /  / Your sister
+- `data·28bb64`: Wen. /  / I am well. The boy got married in the spring, and she is a nice girl, and she eats. The lamps in the marsh are dropping their leaves early. Quiet Tam says that it is going to be a hard winter. He does not often say anything, so I have got the wood in. /  / I had some of your tonic, from the carter. You have not boiled the bogbean twice. Mother always boiled it twice. It tastes of pond water, Wen. It always has. I have been meaning to say so for forty years, and I am seventy-nine, so I thought that I had better. /  / Will you come? I would come to you, but I cannot do the stile. /  / Your sister
 - `data·d74981`: A Letter for Harron Ashlar
-- `data·3eccd0`: Master Harron. /  / The Faculty has read your paper, 'On the Disappearance of Left Socks, Considered as a Minor Translocation.' This is the eleventh submission. /  / It is declined. Please stop enclosing socks. /  / The Registrar of the Collegium
+- `data·2a6372`: Master Harron. /  / The Faculty has read your paper. This is the eleventh time that you have sent it to us. You say that whatever is under your tower is not a spell, but a door, and that it is being held shut by one old man, and that he is tired. /  / We are not able to publish it. The Faculty does not believe that there is a door. /  / I ought not to write this. I have read all of the eleven. I think that they are the same paper, and I think that each of them is more frightened than the last. Is there nobody there who could help you? /  / The Registrar of the Collegium
 - `data·c29ff6`: A Letter for the Warden
-- `data·104bcf`: Warden. /  / The garrison you asked for is not coming. There is no garrison. There has not been one since before you were posted. /  / Hold the Vale with what you have. Keep the passes shut. Do not write again: the rider costs more than your news is worth. /  / For the Crown, a secretary
+- `data·35be1f`: Warden. /  / The garrison that you have asked for is not coming. There is no garrison. There has not been one since before you were sent there. /  / You must hold the Vale with what you have. Keep the passes shut. Please do not write to us again. It costs more to send the rider than we have to spend. /  / For the Crown, a secretary
 - `data·d276b9`: The Deputy's Handbook
-- `data·89f43b`: Abridged, by a deputy. /  / One. If nobody saw it, it did not happen. The Watch works on witnesses, not on principle. /  / Two. A fine is cheaper than a cell. A cell is cheaper than resisting. Resisting is cheaper than nothing, briefly. /  / Three. What you stole is taken back when you pay. It is not taken if a guard is persuaded not to look. This is not in the long handbook. /  / Four. The Warden pays for wolves, raiders and the walking dead. Three jobs make a Sergeant. Six make something worse. /  / Five. Do not mention the cat.
+- `data·9f7c02`: This is for whoever is deputy next. I have only put down the things that they do not tell you. /  / If nobody saw it then we cannot do anything about it. We need a witness. People will come to you, and tell you what was done to them, and you will know that it is true, and you will have to say that. /  / A fine is better for them than the cell is. The cell is better than running. If they draw a sword on you then nobody can help them, and you will think about it afterwards. /  / When they pay, what they stole is taken back. Some of us have been known to look the other way, for money. I did it once. It was a loaf, and I would do it again, but I would not take the money. /  / The Warden pays for wolves, and for raiders, and for the dead who walk. If you have done three of her jobs then she will make you a sergeant. She will not say anything nice to you when she does it. She will have been awake since four, getting the tabard to fit. /  / You will be cold. Put some straw in your boots.
 - `data·1fcd33`: Ambrose's Sure Thing
-- `data·2f7b53`: A map, drawn by a man in a hurry on the back of a receipt for one kettle. /  / The river. The bridge. South of the bridge, where the river bends, on the Halwick bank: three stones, one on another. /  / Under them, twice, underlined: "SURE THING." /  / And smaller: "Bring a shovel this time."
-- `data·a2cf3c`: Dunmere, drawn badly, on the back of a bill of sale for turnip seed. /  / There is a cross a little east of the rock, about as far out again as the rock is wide. /  / Under it: "The heavy one. Could not lift it alone. Wants a boat sat still right over it, and a strong back. I have the boat."
-- `data·0a2094`: Scratched on bark with a fish hook. /  / First day. Rowed out. Two pearls and a perch. It is a good rock. /  / Second day. One pearl. One boot, not mine. /  / Third day. Something under the rock took the line, and then the rod, and then had a look at me. It has a lot of eye. /  / Fourth day. It can have the chest. I am going into turnips.
+- `data·8d9919`: There is a map. It has been drawn on the back of a bill for one kettle, by somebody who could not wait to get to the end of it. /  / There is the river, and there is the bridge. South of the bridge the river bends, and on the Halwick side there are three stones, one on top of another. /  / He has written under them: "SURE THING." He has underlined it twice. /  / Below that, in smaller writing, it says, "Take a shovel, this time. And take Gant. He never gets asked."
+- `data·963034`: This is Dunmere. It has been drawn on the back of a bill for turnip seed, and it is not to scale. /  / There is a cross in the water, a little to the east of the rock. It is about as far beyond the rock as the rock is wide. /  / Under it somebody has written: "It is very heavy. I could not lift it by myself. It wants a boat, and somebody to keep the boat still, just over it, and a strong back. I have got the boat. I have nobody to ask."
+- `data·9c629c`: This has been scratched on a piece of bark, with a fish hook. /  / The first day. I rowed out. There were two pearls, and a perch. It is a good rock. /  / The second day. There was one pearl. There was a boot, too, and it was not mine. I have put it in the chest. Somebody might come for it. /  / The third day. There is something under the rock. It took the line, and then it took the rod, and then it came up to see what was on the other end. It only has the one eye. I think that it was as surprised as I was. /  / The fourth day. I am not going back for the chest. I am going to grow turnips. My wife has been asking me to for years, and I would like to see her face.
 - `data·d8bf45`: How to Lose at Dice
-- `data·f7be1d`: By B. Holloway. /  / Chapter one. Sit down. /  / Chapter two. The house rolls second, so that the house can see what it has to beat. This helps the house less than you would think. /  / Chapter three. A pair of dice may be persuaded. Three dice, with the worst one set aside, are very persuasive indeed. I keep mine on the table where I can see them. /  / Chapter four. Stop when you have lost what you came with. I never have. Stopped, I mean.
+- `data·774c7c`: by B. Holloway /  / Sit down. That is the first mistake, and I have never found a way to do it without that one. /  / The house throws second, so that it can see what it has to beat. You would think that it made a great deal of difference. It does not make as much as you would think. It only feels as though it does, when you are waiting. /  / A pair of dice can be talked round. If there are three of them, and you may put the worst one on one side, then you will win for quite a time. If you see a man with three dice then you should ask him where he got the third one. /  / Stop when you have lost what you came with. Everybody will tell you that. My father told me, and he had told himself, too, every night, on the way there. I can still hear him saying it, on the stairs.
 - `data·105708`: Notes on the Tuskwood
-- `data·5e0edf`: Set down by a Varr hunter and translated by somebody who was not. /  / The boars are not angry. They are busy. Do not be what they are busy with. /  / The great sow walks the same wallow every evening and calls. She is calling a name. Bring her what answers to it and she will go home. Bring her a spear and you had better mean it. /  / The big oak is hollow and webbed shut. Webs do not cut. Webs burn. /  / Mushrooms that glow are safe. Mushrooms that hum are not mushrooms.
-- `data·16f971`: By O. Plumb, Master Builder. /  / A tower wants three things: a bottom, a middle and a top, in that order. Clients want the top first. /  / Stone goes down faster than it goes up. If a tower sinks a hand in a season, look under it. If it sinks a hand in a week, leave. /  / Never build on a hill somebody else chose. /  / Scaffolding will hold a careful climber. It will not hold a clumsy one, and it knows the difference at about the third rung.
+- `data·21cf8b`: A Varr hunter told me this, and I have put it into our language. He was not sure that he wanted me to. /  / The boars are not angry with you. They are looking for something to eat, and you are standing on it. Go round. /  / There is a great sow. Every evening she walks to the same place, and she calls. It is a name. If you can bring her the one that she is calling then she will go home. If you bring a spear then you must be ready to finish it, and you will hear her calling for a long time afterwards. /  / The big oak is hollow, and it has been closed up with web. You cannot cut it. It will burn. /  / There are mushrooms that shine, and you can eat those. If you find one that hums then it is not a mushroom. Walk backward, and keep looking at it. /  / When you have killed something then say thank you. He said that if I only wrote down one of these then it should be that one.
+- `data·ac4430`: by O. Plumb, Master Builder /  / A tower needs a bottom, and a middle, and a top, and you have to build them in that order. The people who pay for it always want to talk about the top. /  / Stone comes down a good deal faster than it goes up. If a tower goes down by the width of a hand in a year, then you must look underneath it. If it goes down by the width of a hand in a week, then you must get everybody out, and after that you may think about whose fault it was. /  / Do not build on a hill that somebody else has chosen for you. Ask them why they want that one. If they will not tell you then go home. /  / I have built eleven towers. Ten of them are standing. The stone was bad in the other one, and there was nobody inside it when it came down. If you think that the stone is bad then you must stop, and say so, even if you are late. Say it loudly. Nobody is going to thank you for it.
 - `data·fc56e4`: Granny Wenlow's Rules for Tasting
-- `data·4ef50c`: Taste everything once. Small. The first thing it does to you, you will remember. /  / Two things that do the same to you will do it together in a bottle. Three is showing off. /  / Sunwort for the wind. Tuskroot for the arm. Do not mix those up before a fight. /  / Boil the bogbean once. My sister says twice. My sister's tonic tastes of twice.
+- `data·62a6a9`: by Granny Wenlow /  / Taste everything, once. Only take a very little. Whatever it does to you first, you will remember it. /  / If there are two things that do the same to you, then they will do it together in a bottle. If you have three of them, that is all right as well, but you did not need the third. /  / You want sunwort for your wind, and tuskroot for your arm. Write on the bottle which one it is. You will think that you are going to remember. /  / Boil the bogbean once. My sister says that it ought to be twice, because our mother did it twice. I expect that she is right. I have done it my way for so long, now, that I would not know how to begin. /  / If it is for a child then make it sweet. It does not work any better. It is only that they have been brave enough already.
 - `data·597995`: The Wrong Cat
-- `data·f0eafb`: A ballad in four verses, three of them lost. /  / The Warden had a cat to find, / the owner had a cat in mind, / the Watch brought one of the right kind / of colour. It was not the cat. /  / (The remaining verses were sold for ale. The inn kept the name.)
+- `data·5c0ac4`: They found her when the snow had gone, / a grey one, in the lane. / He carried her in his own coat, / and dug it in the rain. /  / He told the warden she was dead, / he stood there with his hat, / and in between his muddy feet / there walked the Warden's cat. /  / So nobody has ever said / whose cat it was that died, / and no one asked. But someone left / some flowers by her side. /  / (It used to be sung at the inn. The inn took its name from it. They do not sing it when Wick Tallow is there.)
 - `data·e8d3e6`: A Very Old Receipt
-- `data·d524e4`: LUCKLUSTER CLAN. TERMS OF REWIND. /  / Issued at the Duhrmarrow counter. Keep this slip. You will not remember signing it. /  / One. You will die. This is not a defect of the service. /  / Two. Death in the field: one quarter of all wealth carried, payable on waking. /  / Three. Recall before death: three quarters. Caution is a premium service. /  / Four. A region finished: one tenth, and our congratulations, which are free. /  / Five. The Clan does not lend. The Clan extends. /  / (The slip is older than the Law, older than the war, and stamped PAID in a hand that enjoyed it.)
+- `data·e724a9`: LUCKLUSTER CLAN. TERMS OF REWIND. /  / Given at the counter in Duhrmarrow. Please keep this. You will not remember that you signed it. /  / You are going to die. We are not able to do anything about that. /  / If you die, then a quarter of everything that you were carrying is ours, and you will pay it when you wake up. /  / If you ask us to bring you back before you die, then it is three quarters. /  / If you have finished a region, then it is a tenth, and we are glad for you. /  / We do not lend. We only wait. /  / (It is older than the Law, and it is older than the war. It has been stamped PAID. On the back somebody has written a list of names, and has crossed them out, one by one, until there is only one left.)
 - `data·3c18f3`: The Foreman's Tally
-- `data·914be4`: Day 212. Seam four broke through into worked stone. Not ours. Older. Bone in the walls, stacked like cordwood. /  / Day 213. The Watch came and nailed a notice to the head-frame. Third article. We are to fill the seam in and say nothing. /  / Day 214. The paymaster locked his chest and left. Nobody told the digger. It does not read notices. /  / Day 215. It is still digging.
+- `data·80a205`: Day 212. Seam four has broken through into a wall. It was not us who built it. It is older than that. There are bones in it, and they have been stacked very neatly, like logs. /  / Day 213. The Watch came, and they nailed a notice to the frame. It is the third article. We are to fill in the seam, and say nothing. /  / Day 214. The paymaster locked his chest and went away. Nobody has told the digger. It cannot read. /  / Day 215. It is still digging. I went down to try to tell it. It stopped, and looked at me, and waited, and when I did not give it an order it went on.
 - `data·160794`: The Tithe Book
-- `data·c68d20`: Tithe of the Vale, by season. /  / From the Old Graveyard, by the Deacon: forty-one. / From the Hollin lanes, walking: nine. / From the mine, seam four, when it is opened again: all of it. /  / Struck into coin here and sent north under the pass by night. The Gravelord pays one coin for one voice, and keeps both. /  / The Warden's seal is on the door. The seal was cheap.
+- `data·ca8554`: The tithe of the Vale, by season. /  / From the Old Graveyard, by the Deacon: forty-one. / From the lanes round Hollin, walking: nine. / From the mine, seam four, when it is opened again: all of it. /  / They are struck into coin here, and they are sent north at night, under the pass. The Gravelord pays one coin for one voice, and he keeps both of them. /  / The Warden's seal is on the door. It did not cost very much.
 - `data·871643`: Notice: The Gilt Band
-- `data·8e2097`: Varro Gilt is dead and his raiders still wear his crown on their sleeves. They hit the farms on the shrine road by day and camp in the east hills. Raid-Captain Sorrel Gilt leads them. /  / Bounty paid at the Watch-house. Ilse, Warden.
+- `data·46047d`: Varro Gilt is dead, and his people still wear his crown on their sleeves. They go to the farms on the shrine road, in the daytime, and at night they camp in the hills to the east. Sorrel Gilt leads them now. She was his daughter. /  / There is a bounty. It will be paid at the Watch-house. /  / Ilse, Warden
 - `data·2222f4`: The Third Cut
-- `data·41a430`: A fencing master's notes. Mostly about feet.
+- `data·e0ed2c`: These are a fencing master's notes. Most of them are about where to put your feet.
 - `data·f211c0`: Long Watch Drill Book
-- `data·bcc789`: Breathe out. Loose. Do it nine thousand more times.
+- `data·1cf0b0`: Breathe out. Let go. Do it nine thousand more times, and then come and see me.
 - `data·758e72`: Kilnlands Tempering
-- `data·4e54fd`: The Grael do not quench. They wait.
-- `data·3bb5f0`: If it is blue and grows on a grave, do not put it in soup. Usually.
-- `data·892057`: The trick is not to be quiet. The trick is to sound like something that belongs.
+- `data·fb3276`: The Grael do not put it into water. They wait until it is ready, and they sit with it.
+- `data·2027ee`: If it is blue, and it grows on a grave, then do not put it in the soup. I am leaving this page for my sister's boy.
+- `data·814968`: It does not matter if they hear you. It matters that they think that you belong there.
 - `data·e1785e`: Pins and Patience
-- `data·274568`: Every lock is a conversation. Most of them want to be talked into it.
-- `data·8bb6d5`: Stone listens. Frost waits. Storm hurries. Fire just wants out.
+- `data·062d0a`: Every lock was made by somebody. Think about who it was, and what they were afraid of.
+- `data·5e25eb`: The Four That Answer
+- `data·3b3596`: Stone listens to you. Frost waits for you. Storm cannot wait. Fire only wants to get out.
 - `data·e7d0ce`: The Bearer's Primer
-- `data·6de11c`: A light is a promise that someone is still here.
+- `data·be9200`: If there is a light, then it means that there is somebody still here.
 - `data·66087e`: Marginalia (no title)
-- `data·493aba`: The dead are not gone. They are waiting to be asked. The Law forbids the asking.
+- `data·e13e74`: The dead have not gone. They are waiting until somebody asks them. The Law says that we may not ask.
 - `data·cc7417`: Odda's Rules of Haggling
-- `data·10672b`: Rule one: walk away. Rule two: come back.
-- `data·070475`: Flame, Wind, Stone, Blood, Star. Older than any school. Luckluster made its fortune on them.
+- `data·11bd1b`: First you walk away. Then you come back. Most people only ever learn the first one.
+- `data·92bbd0`: Flame, Wind, Stone, Blood, Star. They are older than any of the schools. The Luckluster clan made all of its money with them.
 - `data·d3e7c1`: What the Hedge Knows
-- `data·b9fa23`: Call softly. Whatever answers has its own plans.
+- `data·9ec2ce`: Call it softly. It was doing something before you called, so say thank you when it comes.
 - `data·026bc8` n: Hollinberry Bush
 - `data·c3f9d9` n: Emberite Seam
 - `data·bd6635` d: A snap of storm. Fast and cheap.
-- `data·6bc40b` d: Fire that wants out.
+- `data·8076fa` d: A ball of fire. It flies from your hand, and it burns whatever it touches.
 - `data·49232b` d: Slows what it strikes.
 - `data·e5e9de` d: Your skin remembers being rock.
 - `data·ed351c` d: Bursts where it lands.
 - `data·252cef` n: Call Fire Spirit
-- `data·3bcf88` d: A small fire that follows you and dislikes your enemies.
+- `data·8b8a27` d: A small, living fire. It follows you, and it goes for anybody who attacks you.
 - `data·374071` d: A golem, for a while. The Grael look away.
 - `data·5f87e7` d: Thorns, out of the ground, all around you.
-- `data·b7b0d3` d: A wolf answers. It stays while it suits it.
+- `data·ae0611` d: A wolf comes to you, and it fights beside you for a time.
 - `data·a41624` d: Rough, but it turns a knife.
 - `data·695d36` d: Mends slowly, like a tree.
 - `data·ea8bfe` n: Soothe Beast
 - `data·07df31` d: A beast forgets it was angry.
 - `data·4ab4a4` n: Call Cave Bear
-- `data·7d8461` d: Do not stand in front of it.
-- `data·01b4e2` d: Somebody's rib, at speed.
+- `data·1b42b0` d: A storm of thorns, in front of you. It hurts everything that it touches.
+- `data·cd7cb6` d: A splinter of bone, thrown very hard.
 - `data·cb6201` n: Raise Skeleton
 - `data·379acd` d: The first article of the Law is about exactly this.
 - `data·711267` n: Borrowed Life
 - `data·4d29fe` d: Takes health and keeps it.
 - `data·d05c67` n: Raise the Fallen
 - `data·63c6df` d: A body nearby gets up and fights for you.
+- `data·47e27b` d: Everybody near you is taken with terror, and runs.
 - `data·2a37a2` d: Closes what is open.
 - `data·b02cf6` d: A light that follows you. The dead dislike it.
 - `data·f4dc62` n: Turn the Dead
@@ -491,7 +506,7 @@ In the order it sits in the code, file by file.
 - `data·6786cb` d: They like you more than they have reason to.
 - `data·92ac15` d: They see something worse than you.
 - `data·2910a0` d: Until you touch something.
-- `data·a4d26a` d: Reach four times as far. Shopkeepers hate it.
+- `data·b0a763` d: For a time you can reach four times as far, and pick things up from across a room.
 - `data·73bf38` d: A sword of held light, for a while.
 - `data·1becd3` d: Simple locks give up.
 - `data·e5d013` d: Remember this spot.
@@ -557,14 +572,14 @@ In the order it sits in the code, file by file.
 - `data·7461b5` name: The Bonewright's Maul
 - `data·cf6ec0` d: He used it to stamp coins out of bone. It remembers what bone is for, and the dead do not like it.
 - `data·da1367`: The Tin Crown
-- `data·14d821` d: The Rat King's. It is tin, it is dented, and people somehow listen to whoever wears it.
+- `data·777147` d: The Rat King's crown. It is only tin, and it is dented, but people listen to whoever has it on.
 - `data·c7046c`: The Deacon's Ring
 - `data·c2fbce` d: Black iron, cold to touch. The Choir's Mother is carved inside, very small.
 - `data·4871b6` name: The Foreman's Reckoning
-- `data·d34211` d: A miner's axe sharpened for forty years past sense. The Foreman settled every argument with it.
-- `data·94a112` d: Old Redeye's pelt, made into a coat. It ate a tinker. You are wearing it. Try not to think about it.
+- `data·ddc5a0` d: A miner's axe. The Foreman sharpened it every night for forty years, long after there was anybody left to give orders to.
+- `data·91df3e` d: Old Redeye's hide, made into a coat. It is very warm. There is a long scar over one shoulder, where a spear went in, and healed.
 - `data·7fc7fc`: Sorrel's Gilt Helm
-- `data·2214ef` d: Gilt over steel, and the gilt is real. Sorrel Gilt robbed the road for six years in it.
+- `data·cc124f` d: Steel, with real gold over it. Sorrel Gilt wore it on the road for six years, so that people would tell each other about it.
 - `data·70fa2e` d: Part of Old Clatter's back. It stopped a harpoon once. It will stop most things.
 - `data·1fa578`: The Keeper's Lens
 - `data·b03ec6` d: A spare lens from the Great Lamp of the Gullwatch, on a chain. It holds a little of the light.
@@ -573,7 +588,7 @@ In the order it sits in the code, file by file.
 - `data·c758c6`: The Cold Tide Ring
 - `data·99990c` d: The Drowned Captain wore it on his sword hand. It is always wet.
 - `data·7696b4`: Wreck-Iron Boots
-- `data·6d803d` d: Boots hammered out of a ship's iron. Heavy, and they do not care what you walk on.
+- `data·6c57d8` d: Boots, hammered out of a ship's iron. They are heavy. You can walk on anything in them.
 - `data·af81c3` n: The Engine-Warden
 - `data·b2289e` d: A note you feel in your teeth.
 - `data·7dc4ce` n: Combine Guard
@@ -601,25 +616,25 @@ In the order it sits in the code, file by file.
 - `data·495a2e` n: Gold-Rush Gun
 - `data·686987` n: Starving Miner
 - `data·491b57`: A Jungle Veil
-- `data·e766b7` d: Green gauze and a hood. Down the river, it lets a man walk where men may not. Mostly.
+- `data·862671` d: Green gauze, with a hood. Down the river there are streets where no man may walk. With this on, most people will not look twice.
 - `data·6fc096`: The Heart-Seed
 - `data·8f2bed` d: Warm, the size of a fist, and it beats. Slowly.
 - `data·dcebca` d: A barbed hardwood hook on forty paces of living vine, the way the Thornwild wardens carry them. Use it facing a tree, a boulder or a post and it pulls you there. Use it on a foe: small ones come to you, big ones you go to. Works from the quick slots.
 - `data·7f9d7b`: Sorrel's Bill of Sale
 - `data·7d8569` d: Eleven names, a price by each, and a place of delivery: "the old graves, after dark, to the Deacon's people." Mine is the twelfth name. It has no price yet.
 - `data·24b111`: Treasure Map: the Vale
-- `data·d75cc0`: A square of calfskin, folded so often it has gone soft. /  / The river, the bridge, Halwick as a small box with a flag on it. Away from the box, an X, gone over three times in different inks. /  / On the back: "Soft earth. Bring a shovel. Tell nobody. I mean it this time." /  / (The X is on your map now.)
+- `data·f59f3f`: It is a square of calfskin, and it has been folded so often that it has gone soft. /  / There is the river, and there is the bridge, and Halwick is a little box with a flag on it. Outside the box there is an X. Somebody has gone over it three times, in three different inks. /  / On the back it says: "The ground is soft. Take a shovel. Do not tell your brother." /  / (The X is on your map now.)
 - `data·7f97d3`: Treasure Map: the Salt Coast
-- `data·391866`: Sailcloth, stiff with salt. Somebody has inked the coast on it from memory and the memory was fair. /  / Saltmarrow is a ring. The X is not at sea, which is unusual for a sailor. /  / Under it: "Buried above the tide line for once. Shovel." /  / (The X is on your map now.)
+- `data·d94c89`: It is a piece of sailcloth, and it is stiff with salt. Somebody drew the coast on it from memory, and got it nearly right. /  / Saltmarrow is a ring. The X is on the land. Under it he has written: "I have put it above where the tide comes. I have had enough of the sea. You will need a shovel." /  / (The X is on your map now.)
 - `data·b896e4`: Treasure Map: the Red Reach
-- `data·bc26fb`: A page torn from a Combine ledger. On the front, water tickets. On the back, canyons drawn with a burnt stick, and an X. /  / "Not in the bank. Never in the bank. Dig where the ground is soft." /  / (The X is on your map now.)
+- `data·2e6695`: It is a page out of one of the Combine's books. On one side there are the tickets for water. On the other side somebody has drawn the canyons, with a burned stick, and there is an X. /  / "It is not in the bank. I do not trust them. Dig where the ground is soft. It is for the girls, if I do not get back." /  / (The X is on your map now.)
 - `data·e4a117`: Treasure Map: the Thornwild
-- `data·50b9a8`: A strip of bark paper, painted. The river is a blue snake; the temples are suns and moons. Between them a small red X, with a jaguar drawn next to it as a warning or a boast. /  / (The X is on your map now.)
+- `data·494859`: It is a strip of bark, and it has been painted. The river is a blue snake, and the temples are suns and moons. There is a small red X between them, and somebody has drawn a jaguar next to it, looking the other way. /  / (The X is on your map now.)
 - `data·7166cb`: Treasure Map: the Cinderlands
-- `data·375e47`: A thin sheet of beaten copper, scratched with a nail. Paper does not last out there. /  / The mountain, the fire, three small houses, and an X cut deep enough to feel with a thumb. /  / "Under the ash the ground is soft. Shovel. Go quickly." /  / (The X is on your map now.)
+- `data·2c5c65`: It is a thin sheet of copper, and it has been scratched with a nail. Paper does not last, out there. /  / There is the mountain, and the fire, and three small houses. The X has been cut so deep that you can feel it with your thumb. /  / "The ground is soft under the ash. You must bring a shovel, and you must be quick." /  / (The X is on your map now.)
 - `data·74b0c4` d: Twenty years late, addressed to Aldous Netmender, Dunmere.
 - `data·3d6d83` d: Gold, with black rosettes. No claw goes through it, the smiths say.
-- `data·509e93` d: Oro's work. No claw goes through it. She checked.
+- `data·e913ea` d: Oro made it. No claw can go through it. She tried it on herself first.
 - `data·de0984`: The Moon-Hide
 - `data·cb8ebc` d: Jaguar hide worked pale by the Moon Temple. The Thornwild's thanks, or its fear.
 - `data·657891` name: The Moon-Spear
@@ -647,7 +662,7 @@ In the order it sits in the code, file by file.
 - `data·ae70fa` d: Somebody else's words, folded small. Deliver it.
 - `data·f9bd8f` n: Burning Hand
 - `data·ba781b` d: Lay a burning hand on what is in front of you. Close work.
-- `data·6d8556` d: A cold grip. Two of these freeze almost anything solid.
+- `data·26172e` d: You take hold of them, and the cold goes in. If you do it twice then almost anything will freeze solid.
 - `data·b39e84` d: Take hold and let the storm through. It staggers what it does not kill.
 - `data·da2153` d: Put your hand through the fire in your own chest and give it to somebody else.
 - `data·b0e0b7` n: Wall of Flame
@@ -693,8 +708,8 @@ In the order it sits in the code, file by file.
 - `data·37ee65`: Swimming does not tire you
 - `data·e0a086` d: Horses, and anything else that will carry you.
 - `data·063557` perks: Your mount is a tenth faster
-- `data·a119fd`: Your mount tires less
-- `data·cf366d`: Strike from the saddle with no penalty
+- `data·b9c617`: The saddle is a rest: health and stamina come back as you ride
+- `data·750f72`: Strike from the saddle
 - `data·ac7c3b`: Your mount a fifth faster again
 - `data·882fa2` d: Sail, oar and tiller.
 - `data·00f633` perks: Turn the boat faster
@@ -757,57 +772,57 @@ In the order it sits in the code, file by file.
 - `story·cc2892`: Two-Knives Halloway
 - `story·f64c55`: the Ashen Man
 - `story·ed6009`: the Salt Wolf
-- `story·73135b`: The world stops waiting for you. Notice boards fill up; roads get dangerous; fallen lands begin to move.
-- `story·7e6b79`: From here, the world makes its own story. Notice boards, innkeepers and the roads will tell me what is happening.
-- `story·06e2cc`: Done. Back to whoever asked.
+- `story·35b4c8`: There are notices on the boards now, and the roads are getting dangerous. The lands that have fallen are beginning to move.
+- `story·b4164f`: Things are happening everywhere now, and they will not wait for me. I can ask at the inns, or look at the notice boards, or I can just keep to the roads and see who I meet.
+- `story·6a5f34`: That is done. I should go back to whoever asked me.
 - `story·d8a6f4` text: ${gn} in ${tn} asks for help: ${n} ${(MOB(mk)).toLowerCase()} near ${place(at)}, ${pick(WHY)}.
-- `story·e0daa3` back: Back to ${gn} in ${tn}.
+- `story·3ef61e` back: I should go back to ${gn}, in ${tn}.
 - `story·437f0d` name: A Letter for ${NPCS[to].name}
 - `story·8ca5df` text: ${gn} in ${tn} wants a letter carried to ${NPCS[to].name} in ${TOWNNAME[other]}.
-- `story·ac91f2` back: Back to ${gn} to say it arrived.
-- `story·4ea2d8` text: Somebody ${gn} loves is missing near ${place(at)}. Taken, or lost. ${gn} is in ${tn}.
-- `story·9cfc80` back: Found, and safe. Back to ${gn}.
-- `story·e576f8` done: I brought someone home to ${gn}.
+- `story·a85378` back: I should tell ${gn} that it has got there.
+- `story·72aff2` text: There is somebody whom ${gn} loves, and they are missing, near ${place(at)}. They may have been taken, or they may only be lost. ${gn} is in ${tn}.
+- `story·90e1da` back: I have found them, and they are safe. I should tell ${gn}.
+- `story·9c0460` done: I brought somebody home to ${gn}.
 - `story·a12324` text: ${v} has a price on their head. Seen near ${place(at)}. ${gn} in ${tn} pays.
-- `story·c92274` back: ${v} is dead. Back to ${gn}.
+- `story·473493` back: ${v} is dead. I should tell ${gn}.
 - `story·3f3524` done: I collected the price on ${v}.
 - `story·2c4231` name: ${TOWNNAME[town]} Under Attack
 - `story·b50b97` text: ${who[0].toUpperCase() + who.slice(1)} are marching on ${TOWNNAME[town]}. Three days, the scouts say. Be there.
 - `story·f23c91` done: ${TOWNNAME[town]} held against ${who}.
-- `story·a418c3` text: ${TOWNNAME[town]} has fallen to ${who}. Its people are hiding in the hills. Drive the invaders out.
+- `story·7df99f` text: ${TOWNNAME[town]} has fallen to ${who}. The people are hiding up in the hills, and they can see the smoke from their own chimneys. Somebody has to drive the others out.
 - `story·1dc8b5` name: War at ${place(at)}
 - `story·80447f` text: ${A[1][0].toUpperCase() + A[1].slice(1)} and ${B[1]} are fighting over ${place(at)}. Whoever holds it holds the road. Go there and take a side.
-- `story·6ff695` done: I settled who holds ${place(at)}.
+- `story·c6adbc` done: I decided who should have ${place(at)}.
 - `story·9ec573` name: A Rumour of ${pick(['Gold', 'Old Silver', 'a Captain's Chest', 'a War-Chest', 'a Hoard'])}
-- `story·c9e61f` text: People are whispering about something buried near ${place(at)}. Rumours are usually wrong. Usually.
-- `story·d1995d` done: I chased a rumour, and it was not wrong.
-- `story·a6ce59`: ${TOWNNAME[g.town]} was hit while I was elsewhere.
-- `story·0569c1`: ${TOWNNAME[g.town]} was raided while you were away.
+- `story·4831a2` text: People say that there is something buried near ${place(at)}. They have been saying it for years, and nobody has ever gone to look.
+- `story·869d03` done: I went to look, and it was there.
+- `story·1e8535`: They attacked ${TOWNNAME[g.town]}, and I was somewhere else.
+- `story·8b5d30`: They attacked ${TOWNNAME[g.town]} while you were away.
 - `story·6193fb`: ${TOWNNAME[g.town]} has fallen to ${ARMY[g.from][1]}.
 - `story·65513c`: They are here. ${g.name}!
-- `story·1fbf76`: Voices, and somebody tied to a tree.
-- `story·f7ddc3`: ${g.mobs[g.mobs.length - 1][2]} turns round, and smiles.
+- `story·a3487e`: You can hear voices. There is somebody tied to a tree.
+- `story·cf8f48`: ${g.mobs[g.mobs.length - 1][2]} turns round, and smiles at you.
 - `story·535b3a`: There they are.
-- `story·9273cf`: Under a loose stone near ${place(g.at)}: ${g.reward} coin, and something else.
+- `story·09a656`: There is a loose stone, near ${place(g.at)}. Under it there are ${g.reward} coin, and something else.
 - `story·e5826a`: Bounty Hunter
-- `story·f1f87d`: Somebody has paid to have you killed. They are here to collect.
-- `story·307e65`: Footsteps behind you on the road. Too many, too quick.
-- `story·63fce0`: You have made enemies. Here are some of them.
+- `story·605526`: Somebody has paid to have you killed, and they have come to do it.
+- `story·39ff68`: There are footsteps behind you on the road. There are too many of them, and they are too quick.
+- `story·ed8ee7`: You have made some enemies. Here they are.
 - `story·b6cd4c` foot: <button data-a="a">Fight for ${g.A[1]}</button><button data-a="b">Fight for ${g.B[1]}</button><button data-a="close">Walk away</button>
-- `story·0cf963`: Tap to take it.
-- `story·1c5df1`: Heard of any work?
-- `story·59b168`: Rumour is, there is something buried near ${place(g.at)}. Rumours are cheap. So am I.
-- `story·635d65`: ${g.text} I would go, if I were you. I am not, which is the point.
+- `story·466abf`: You can tap it, to take it.
+- `story·fe64ea`: Have you heard of any work?
+- `story·3ce83b`: They say that there is something buried near ${place(g.at)}. My uncle used to talk about it. He was always going to go and look.
+- `story·f03977`: ${g.text} I would go myself, but there is nobody to leave the place with. I would be glad to know that somebody had gone.
 - `story·c6def7`: About what you asked
-- `story·43514f`: You did it. Thank you. Truly.
-- `story·0a536f`: I did not think anybody would. Here.
-- `story·fd1c77`: Good. That is one less thing to lie awake about.
+- `story·1b5ec2`: You did it. I had not let myself think that you would. Thank you.
+- `story·2cb71f`: I had asked eleven people before you. I did not like to tell you that. Here.
+- `story·74fa5b`: Thank you. I am going to go home, and tell them. I do not know what I shall do first.
 - `story·8f6516`: A letter for you
-- `story·fdc89c`: For me? From who? ...Oh. Oh, from them.
-- `story·d5e56d`: A letter. Nobody writes me letters. Thank you.
-- `story·5a4a75`: I will read it later. When I am alone.
+- `story·b0a6b2`: Is it for me? Who is it from? ...Oh. Oh, it is from them.
+- `story·f4c6b3`: It is a letter. It has got my name on it. Nobody has ever written to me before. Thank you.
+- `story·74843b`: I am not going to read it now. I would like to be by myself when I do. Thank you for bringing it.
 - `story·cbfcf6`: The travelling merchant
-- `story·779ce3`: A merchant came in this morning with a cart of odd things. Ask quick; she leaves at dusk.
-- `story·2d632e` lines: You are short. She does not haggle.
-- `story·7859c3` lines: Pleasure. Do not ask where it came from.
+- `story·b8553e`: There is a merchant who came in this morning, with a cart full of odd things. You had better be quick, she goes when it gets dark.
+- `story·02fa64` lines: You have not got enough for that. She is sorry, and she cannot do it for less.
+- `story·8619f2` lines: I hope that you get some use out of it. I never found out where it had come from.
 - `story·a35e33` t: Nothing today.

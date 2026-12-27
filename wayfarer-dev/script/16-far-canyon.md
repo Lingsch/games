@@ -8,47 +8,47 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 In the order it sits in the code, file by file.
 
 ### farwords4.js (27 lines)
-- `farwords4·59ec1a`: It is payday at the mine and the saloon has taken the doors off.
-- `farwords4·887f95`: Cards, a fight, or a quiet word with a man who knows where the seam goes.
-- `farwords4·ed953d`: There is a hanging at noon and a stranger rode in this morning asking who is being hanged.
-- `farwords4·704c79`: He is tying his horse outside the jail.
-- `farwords4·a70aa5`: The stage is four hours late and the bank is nervous.
-- `farwords4·4a8fa7`: Somebody should ride out. Somebody expendable.
-- `farwords4·d463ca`: A medicine show has set up in the wash, selling one bottle that cures everything.
-- `farwords4·2edcbd`: It does cure one thing. Find out which before the town drinks it all.
-- `farwords4·187d07`: The preacher and the saloon-keeper are having it out in the street, with scripture.
-- `farwords4·24dca3`: The town is betting. The odds are even.
+- `farwords4·ba165e`: The mine has paid everybody today. The saloon has taken its doors off, so that nobody will be hurt by them.
+- `farwords4·61ce09`: There is a man at the end of the bar who has not touched his drink. He was down there on the last shift.
+- `farwords4·ac5395`: They are going to hang somebody at noon. A stranger rode in this morning, and asked who it was.
+- `farwords4·e9aac0`: He is tying up his horse, outside the jail. His hands are shaking.
+- `farwords4·0f9479`: The coach is four hours late, and the bank has shut its shutters.
+- `farwords4·aad1ef`: Somebody ought to ride out and see. The driver's wife has already got her coat on.
+- `farwords4·9f1cec`: There is a man with a wagon, in the dry wash, and he is selling a bottle that cures everything.
+- `farwords4·cdd654`: It does cure something. A child who could not walk has just got down off her father's shoulders. He is still pouring.
+- `farwords4·748a70`: The preacher and the man from the saloon are out in the street, shouting at each other. They were at school together.
+- `farwords4·0772a8`: A crowd has come. Neither of them wanted that.
 - `farwords4·12c9c8`: Claim Jumper
-- `farwords4·fb88b8`: Somebody moved my stakes. My claim is now forty feet to the left, in a cactus.
-- `farwords4·d2deb1`: I know who. I want it proved. I want it proved in front of people.
-- `farwords4·b74646`: Caught with the mallet in his hand. In front of the whole street. Better than gold.
-- `farwords4·0de122`: Somebody moved {N}'s claim stakes at {W}.
-- `farwords4·e5925a`: The saloon piano is at the bottom of the gulch. Do not ask.
-- `farwords4·cf78fa`: Without it this town has nothing but talk, and you have heard the talk.
-- `farwords4·2501fd`: Up the gulch? In one piece? It is a semitone flat and I have never heard anything so lovely.
-- `farwords4·55b2d6`: The saloon piano is at the bottom of the gulch at {W}.
-- `farwords4·752eb4`: The poster says dead or alive. I want alive. He is my brother.
-- `farwords4·fef5e5`: Bring him in before somebody who reads the first word gets to him.
-- `farwords4·076d73`: Alive. Swearing. In irons. Mother will be so pleased.
-- `farwords4·c9323f`: {N}'s brother has a price on his head and is hiding at {W}.
-- `farwords4·acd561`: The schoolhouse is full of rattlesnakes. I am the schoolteacher.
-- `farwords4·5f4273`: The children think it is the best thing that has ever happened.
-- `farwords4·f13338`: All out. The children are heartbroken. I have promised them a lizard.
-- `farwords4·8809ed`: The schoolhouse of {T} is full of rattlesnakes.
+- `farwords4·c94ee1`: Somebody has moved my stakes. I had a claim by the water, and now it is forty feet away from it, on some rocks.
+- `farwords4·6adfef`: I know who it was. His wife is ill. I would have let him have half of it, if he had asked me. But he did not ask me, and I want him to have to say so.
+- `farwords4·44a04f`: He had the mallet in his hand? In front of everybody? And he cried. ...No. Take the stakes out. Tell him to put them down the middle.
+- `farwords4·bb0a55`: Somebody has moved {N}'s stakes, at {W}.
+- `farwords4·399d3e`: The piano from the saloon is at the bottom of the gulch. I put it there. I had heard that she was going to be married.
+- `farwords4·127dc4`: I have been sorry since about ten minutes afterwards. It is the only one for two hundred miles. She used to play it on Sundays, with the doors open. Would you help me to get it up?
+- `farwords4·35fa22`: It is back. It is in one piece. Listen. She has just gone in. She is playing it. One of the notes is a bit flat now, and I am always going to know why.
+- `farwords4·a1bc21`: The piano from the saloon is at the bottom of the gulch, at {W}.
+- `farwords4·a8837a`: It says "dead or alive", on the paper. I would like it to be alive. He is my brother.
+- `farwords4·10a6dc`: He is at {W}. There are four men who have gone out to look for him, and they are not going to ask him any questions. Tell him that I still have the whistle.
+- `farwords4·0475b2`: He is here. He is alive. ...You have got thin. You stupid, stupid boy. Mother has made up your bed every single night.
+- `farwords4·95ef89`: {N}'s brother has a price on his head, and he is hiding at {W}.
+- `farwords4·34fd69`: The schoolhouse is full of rattlesnakes. I am the teacher. I opened the door, and I said, "Good morning," as I always do.
+- `farwords4·a26815`: The children are at the window. They have given them names. I have told them to stand back, and they do not, they never do.
+- `farwords4·38c596`: They have all gone? Then I can ring the bell. ...They want to know if one of them could stay. I had to say no. I am going to teach them about snakes.
+- `farwords4·959f91`: The schoolhouse in {T} is full of rattlesnakes.
 
 ### farwords6.js (6 lines)
-- `farwords6·ae34a6`: The stage came in on time. Nobody can remember that happening and nobody trusts it.
-- `farwords6·246ad0`: The driver is new, polite and does not blink much. Have a look in the boot.
-- `farwords6·ba0daf`: Somebody has struck water where the company swore there was none.
-- `farwords6·95523d`: The company men ride in at sundown. The well needs people standing round it.
-- `farwords6·f300b9`: The hanging is postponed because the rope was stolen, and so was the spare.
-- `farwords6·d8c29a`: The condemned man says he knows who. He would. Listen anyway.
+- `farwords6·9c3abd`: The coach came in at the right time. Nobody can remember that it ever did that before.
+- `farwords6·9d719e`: There is a new driver. She says that the other one asked her to finish it for him. She has got his gloves on.
+- `farwords6·923551`: Somebody has found water, and the company had sworn that there was not any.
+- `farwords6·8a9e48`: The company's men are going to be here when the sun goes down. There is a woman standing next to the well, with two of her sons, and she has asked people to come and stand there, too.
+- `farwords6·ac9731`: They were going to hang somebody today, and the rope has been stolen. So has the other one.
+- `farwords6·2074e3`: He says that he knows who took it. He says that it was his little sister, and would somebody please go and tell her to stop.
 
 ### farwords7.js (4 lines)
-- `farwords7·95da10`: It rained upriver, and the town is on the roofs with a picnic, waiting for the flood to come and go.
-- `farwords7·414c83`: Climb up. Bring something; it is that sort of picnic.
-- `farwords7·f374e4`: A dust devil has taken up in the main street and will not move on. It has been there since Tuesday.
-- `farwords7·52791a`: The saloon is running a book on when it leaves. The saloon also sells brooms.
+- `farwords7·bb63f9`: It has rained up the river. The whole town is on the roofs, with something to eat, waiting for the water to go by.
+- `farwords7·e54159`: There is a house with nobody on it. The shutters are closed, and there is smoke coming out of the chimney.
+- `farwords7·cae138`: There is a dust devil in the main street, and it will not move on. It has been there since Tuesday.
+- `farwords7·553dd4`: It stands outside the bank. That was where they shot the Dooley boy, on Tuesday.
 
 ### farzones.js (71 lines)
 - `farzones·bae2f1` name: the Canyon Frontier
@@ -80,8 +80,8 @@ In the order it sits in the code, file by file.
 - `farzones·2399d0`: the Dead Shift
 - `farzones·4a94e0`: pit ponies, dead
 - `farzones·49a70d`: lamp-eyed things
-- `farzones·ff7361`: working a played-out mine at night with a full dead crew
-- `farzones·43b3b1`: They struck it. The seam is real. It is just not theirs.
+- `farzones·1353c8`: working a mine at night, where there is nothing left, and all of the men are dead
+- `farzones·bc356a`: They did find it, in the end. The gold is there. It is only that it is not theirs.
 - `farzones·3ebdd6`: the Range War
 - `farzones·8e38c8`: the Cattle Queen
 - `farzones·66ecf5`: range riders

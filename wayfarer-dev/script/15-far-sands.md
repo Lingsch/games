@@ -11,48 +11,48 @@ In the order it sits in the code, file by file.
 - `farbeasts·1091a7`: Dune Strider
 
 ### farwords4.js (28 lines)
-- `farwords4·942fed`: The caravan is in: three hundred camels and news from everywhere.
-- `farwords4·fd369f`: Everything is for sale for one day, including the news.
-- `farwords4·d7e002`: The well-keeper has declared the water holy until further notice and is charging accordingly.
-- `farwords4·ca19ba`: There is a queue, a riot forming, and a back way in.
-- `farwords4·67fea9`: A sandstorm has pinned the whole town indoors, and somebody is using it.
-- `farwords4·a025ef`: By the time it lifts, something will be missing.
-- `farwords4·f6179f`: The storyteller in the square has been telling one story for nine nights and will not say how it ends unless paid.
-- `farwords4·ea7a45`: The town is taking up a collection. It is your story.
-- `farwords4·211d28`: A djinn has been seen in the market, shopping.
-- `farwords4·04c2d7`: He pays well and haggles badly. Do not ask what he wants a crib for.
+- `farwords4·2c13fb`: The caravan has come in. There are three hundred camels, and people from everywhere.
+- `farwords4·90a5e0`: There is a woman going along the line, and asking each of them if they have seen her brother.
+- `farwords4·59ec47`: The well-keeper has said that the water is holy now, and that people will have to pay for it.
+- `farwords4·c8000a`: There is a long line, and it is very hot, and somebody at the front has begun to shout.
+- `farwords4·7b0460`: There is a sandstorm, and everybody has had to stay indoors. Somebody is out in it.
+- `farwords4·e0bb9f`: You can hear them trying the doors, one after another, all along the street.
+- `farwords4·e06876`: There is a storyteller in the square, who has been telling the same story for nine nights. She will not say how it ends.
+- `farwords4·ce146c`: It is about somebody who came from a long way off, on foot. You know the next part. You were there.
+- `farwords4·2ccf7e`: A djinn has been seen in the market. It was buying things.
+- `farwords4·44615a`: It bought a crib, and a blanket, and some milk. It paid for them, and it did not ask the price.
 - `farwords4·7de259`: Water Carrier
-- `farwords4·ca8120`: My mule is dead and the cistern is at the top of the hill.
-- `farwords4·0103ee`: Forty skins. I will pay by the skin. I will pay extra if you do not sing.
-- `farwords4·489572`: Forty. And not one note. You are a professional.
-- `farwords4·ce8cb1`: Forty water-skins need carrying up from {W}.
-- `farwords4·c4e317`: I sold a carpet to a man from the south. It came back. By itself.
-- `farwords4·74a3c4`: It is on my roof. It will not let me near it. It seems upset.
-- `farwords4·1df4c7`: It wanted to be finished? One corner? Twenty years I have had that pattern wrong.
-- `farwords4·715634`: A carpet has come home by itself and is sulking on {N}'s roof.
+- `farwords4·a101ba`: My mule is dead, and the cistern is at the top of the hill.
+- `farwords4·458b2c`: It is forty skins of water. She used to do it with me. She knew the way, I only walked behind her and held on to her tail. I would pay you for each one.
+- `farwords4·b5d91c`: That is all of the forty. You stopped where she always stopped. How did you know to do that?
+- `farwords4·f56f8f`: There are forty skins of water, at {W}, which have to be carried up the hill.
+- `farwords4·f3e03f`: I sold a carpet, to a man from the south. Yesterday it came back, by itself.
+- `farwords4·1dc41d`: It is up on my roof. It will not let me near it. It is an old one, my mother began it, and I finished it, after she died.
+- `farwords4·0ec00d`: It was the corner? I had done the corner wrong? ...She always did a mistake there, on purpose. I had put it right. I am going to undo it. I can do that tonight.
+- `farwords4·1fc3b2`: {N} sold a carpet, and it has come home by itself, and it will not come down off the roof.
 - `farwords4·bcd017`: Scorpion in the Boot
-- `farwords4·222939`: There is a scorpion in the Caliph's boot. I am the boot-keeper.
-- `farwords4·fb767c`: If he finds it, I die. If I touch it, I die. You see my position.
-- `farwords4·c73637`: Out, alive, and in a jar. I shall keep it. It will remind me to check.
-- `farwords4·d95cdd`: There is a scorpion in the ruler's boot, and the boot-keeper is sweating.
-- `farwords4·d92437`: My father walks out every dawn toward a city that is not there.
-- `farwords4·c234fc`: One day he will reach it. Go with him. Tell me what he sees.
-- `farwords4·95089a`: He sees my mother? Waving? ...Then let him walk. Go with him again tomorrow, would you.
-- `farwords4·cff9ec`: {N}'s father walks toward a mirage at {W} every dawn.
+- `farwords4·c58b49`: I look after the ruler's boots. There is a scorpion in the left one. He is going to want them in an hour.
+- `farwords4·65e45e`: If I wake him then he will ask why I did not look before. And if I put my hand in there, then I have four children. Would you help me?
+- `farwords4·0bc224`: It is out? You have got it in a jar? Look at it. It is only a little one. It must have been as frightened as I was. Let us take it outside.
+- `farwords4·38d783`: There is a scorpion in the ruler's boot, and I have an hour.
+- `farwords4·fb283e`: My father gets up, every day, when it is still dark, and he walks out to a city that is not there.
+- `farwords4·ac5477`: He is quite happy. He takes a clean shirt. One day he is not going to stop, and turn round. Would you go with him? Would you tell me what it is that he sees?
+- `farwords4·90bde3`: He sees my mother? She is standing at the gate, and she waves to him? ...Then I will not try to stop him any more. Would you go with him again tomorrow? I will iron the shirt.
+- `farwords4·92c0ef`: Every day, when it is getting light, {N}'s father walks out toward a city that is not there, at {W}.
 
 ### farwords6.js (6 lines)
-- `farwords6·d34b89`: The well has come up sweet for the first time in a generation, and the well-keeper is furious.
-- `farwords6·1f648d`: Sweet water means somebody has been down there. He wants a name.
-- `farwords6·9d31e7`: A caravan arrived with sixty camels and one driver, who will not say where the others got off.
-- `farwords6·44a716`: He is selling their goods cheap. Ask him over tea, not in the street.
-- `farwords6·f10e0e`: It rained. Four drops. The town has declared a holiday and is arguing over who was hit.
-- `farwords6·892b2e`: Be a witness. It pays in dates, and in being remembered.
+- `farwords6·465171`: The water in the well is sweet. It has been bitter since before most of them were born.
+- `farwords6·e23d18`: The well-keeper has gone as white as paper. He says that somebody must have been down there, and he wants to know who it was.
+- `farwords6·195cb5`: A caravan has come in. There are sixty camels, and one man. He will not say where the others are.
+- `farwords6·1e07df`: He is selling their things, and he takes whatever people offer him. His hands are shaking so much that he cannot count it.
+- `farwords6·91dd6d`: It rained. There were four drops. They have stopped work for the day.
+- `farwords6·c7b76c`: A very old man had one of them fall on his hand. He has not dried it. People are coming up to look.
 
 ### farwords7.js (4 lines)
-- `farwords7·55db62`: The sandstorm last night moved the east dune to the west side of town. The mapmaker is taking it personally.
-- `farwords7·fd8e7b`: Hold the other end of his measuring chain. He pays by the dune.
-- `farwords7·67a46a`: After the storm, a door was found standing in the sand outside the walls. Only the door.
-- `farwords7·da8d5e`: It is locked. The locksmith is willing if somebody else stands in front.
+- `farwords7·b96bd4`: The storm picked up the big dune, last night, and put it down on the other side of the town.
+- `farwords7·35718b`: There is a street under it. They had all got out. But somebody has gone back in, for the cat.
+- `farwords7·c4269c`: After the storm there was a door, standing in the sand, outside the walls. There is only the door.
+- `farwords7·225714`: It is locked. There is a light under it.
 
 ### farzones.js (73 lines)
 - `farzones·4ce49c` name: the Sand Kingdoms
@@ -72,8 +72,8 @@ In the order it sits in the code, file by file.
 - `farzones·762bdd`: the Djinn of the Empty Quarter
 - `farzones·b0f2d7`: wish-twisted men
 - `farzones·404cc3`: brass servants
-- `farzones·874b8d`: granting wishes, exactly as worded
-- `farzones·471f28`: The djinn hates it as much as anyone and wants to be released from the service.
+- `farzones·aabaa7`: giving people exactly what they wished for, in the words that they used
+- `farzones·27fafd`: The djinn hates it as much as anybody does, and would like to be allowed to stop.
 - `farzones·f8d010`: The Buried Pharaoh
 - `farzones·853094`: the Unwrapping
 - `farzones·9810c6`: the Pharaoh Below
@@ -113,7 +113,7 @@ In the order it sits in the code, file by file.
 - `farzones·d84c57`: mirage guards
 - `farzones·797b8f`: dream merchants
 - `farzones·a7a416`: the half-real
-- `farzones·3c395e`: The people who walk in are happier there, and will say so.
+- `farzones·379afe`: The people who have walked in are happier there. They will tell you so.
 - `farzones·a05eaf`: the Step Pyramid
 - `farzones·54910b`: the Buried City
 - `farzones·6f957a`: rooftops first; the streets are three floors below

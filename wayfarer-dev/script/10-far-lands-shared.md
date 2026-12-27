@@ -14,42 +14,47 @@ In the order it sits in the code, file by file.
 ### farbeasts.js (1 lines)
 - `farbeasts·f009f3` n: Master of the Land
 
-### fardeep.js (4 lines)
+### fardeep.js (9 lines)
 - `fardeep·f975e7`: s trouble has its master. The quest
+- `fardeep·24170d` ice: cave halls ring
+- `fardeep·2f69fb` sea: flood cave twin
+- `fardeep·145f05` fort: halls twin hub
+- `fardeep·2b645d` sand: nave maze ring
+- `fardeep·32678a` mine: mine twin cave
 - `fardeep·e5bafb`: Keeper of ${L.dungeon.name}
 - `fardeep·2d5ca9`: ${D.name}: the heart
 - `fardeep·a5a9c9`: ${e.name} is down. The way out is behind you.
 
 ### farguild.js (12 lines)
 - `farguild·51a1de` name: Founding Stone
-- `farguild·ba138c`: <p>${esc(cap(s.guild.kind))}, founded by you on day ${s.guild.day}. The hall is east of the square.</p>
+- `farguild·f36a6c`: <p>${esc(cap(s.guild.kind))}, founded by you on day ${s.guild.day}. The hall is ${['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][((Math.round(Math.atan2(plotOf(c).x, -plotOf(c).z) / (Math.PI / 4)) % 8) + 8) % 8]} of the square.</p>
 - `farguild·9e0772`: <p>"Here a friend of ${esc(L.town)} may build." Nobody builds for a stranger. Settle the trouble here, or hold the town against a front, first.</p>
 - `farguild·3dc858`: It wants ${cst} coin. You have ${S.gold}.
 - `farguild·14f11b`: ${cap(g.kind)} founded in ${L.town}. ${g.gives}
 - `farguild·a9b5a7`: ${L.town} · yours since day ${gd.day}
-- `farguild·c7d82f`: Nothing owed yet. Come back tomorrow.
-- `farguild·06885c`: You sleep under your own roof, more or less.
+- `farguild·3ea29a`: There is nothing for you yet. Come back tomorrow.
+- `farguild·5acfb8`: You sleep under your own roof.
 - `farguild·56e02c`: They have been out once today already.
-- `farguild·ad3fb1`: Three of yours fall in behind you.
-- `farguild·bff60a`: So that is what was wrong.
+- `farguild·a67ed9`: Three of your people fall in behind you.
+- `farguild·1734ad`: That was what had been wrong.
 - `farguild·673953`: ${cap(s.guild.kind)} is in order again, and holding.
 
 ### farkits.js (38 lines)
-- `farkits·39f0b4` line: No traps down here. The residents are thought to be enough
-- `farkits·02b7c4` line: Every room is somebody's idea of a trap, and they had a lot of ideas
+- `farkits·8ef4bd` line: There are no traps down here. There is a great deal else
+- `farkits·ff44fa` line: Whoever built this did not want anybody to walk through it. Look at every floor before you step on it
 - `farkits·d4056b` line: The floor is not to be trusted. Keep moving and do not stand on anything cracked
 - `farkits·42fb7b` name: Still running
-- `farkits·73d0e7` line: The machinery is still running, and nobody fitted guards
-- `farkits·b2ec2b` line: There is more to take here than usual, and more people who think it is theirs
+- `farkits·81513c` line: The machinery is still running. Count the swing of a blade before you go past it
+- `farkits·1ffae3` line: There is more to be found here than usual, and it is guarded
 - `farkits·4f99f5` name: Every way shut
-- `farkits·477485` line: Every way on is shut. Somebody down here liked doors
-- `farkits·e7f126` line: No monsters. Locks, levers and paperwork. The one at the bottom is real enough
+- `farkits·576388` line: Every way on is shut. What opens it is always on this side of the door
+- `farkits·f11c4a` line: Nothing lives here but the one at the bottom. There are locks, and there are traps
 - `farkits·318b84` line: It is dark past arm's length. A torch or a lantern in your hand helps a good deal
-- `farkits·223565` line: No light works past the door. Yours will not either
-- `farkits·be92a9` line: You cannot see further than you can spit. Neither can they, in fairness
+- `farkits·3cce51` line: No light works past the door. Yours will not, either
+- `farkits·f981f0` line: You cannot see further than a few steps. Neither can they
 - `farkits·6fc98d` line: It floods on a clock. When you hear it coming, get to a lamp; the lamps are above the water line
-- `farkits·596c27` line: You wade the whole way. Everything is slower, running most of all
-- `farkits·d9863e` line: Do not stand still. Whatever happens to people who stand still here happens quickly
+- `farkits·717269` line: You wade the whole way. Everything is slower, and running is slowest of all
+- `farkits·f2a893` line: Do not stand still. Something here finds you when you stop
 - `farkits·7d6020` line: Keep quiet. Running and swinging carry, and things wake. Sneaking does not carry
 - `farkits·a4e150` line: The cold gets in if you are away from a flame for long. Go from fire to fire
 - `farkits·79a088` line: Something comes down where you are standing, every few breaths. It gives a moment's warning. Use it
@@ -57,34 +62,34 @@ In the order it sits in the code, file by file.
 - `farkits·ad8005` line: What you put down here gets up again, once. Do not linger over the bodies
 - `farkits·a0d713` line: Time is odd here. Each stair costs six hours you will not remember spending
 - `farkits·809f57` name: A copy of you
-- `farkits·582fe6` line: On every floor something is wearing your shape. It is about as good as you are
-- `farkits·8a21fb` line: The roof is low. Run and you will find out exactly how low
+- `farkits·3612a5` line: On every floor there is something that has your shape. It is about as strong as you are
+- `farkits·eb435b` line: The roof is low. Do not run
 - `farkits·6c38f3`: Six hours went by on the stair. You did not notice any of them.
 - `farkits·9438c7`: You can hear the water coming. Get to a lamp.
 - `farkits·8fd24b`: You are under it. The lamps are above the water.
 - `farkits·ab75fd`: Standing still was the mistake. Move.
-- `farkits·729085`: That was the roof. Walk.
+- `farkits·79aa68`: You have hit your head on the roof. Walk.
 - `farkits·e60ffb`: The cold is getting in. Find a flame.
 - `farkits·446c27`: You cannot feel your hands. Get to a fire.
 - `farkits·804626`: That carried. Something turned over in its sleep.
-- `farkits·25a378`: You were heard. Two of them are awake now, and not pleased.
+- `farkits·1ed12b`: You were heard. Two of them are awake now.
 - `farkits·ed9838`: It marks the spot first. Step off the mark.
 - `farkits·ba90d8`: The floor goes sideways for a moment.
 - `farkits·896924`: ${b.name} gets up again.
-- `farkits·e77249`: ${S.name || 'Wayfarer'}, More or Less
-- `farkits·68c11c`: Something across the room has your face and is using it.
+- `farkits·4f8a41`: Somebody with ${S.name || 'the Wayfarer'}'s Face
+- `farkits·8ff7ea`: Somebody is standing across the room. It is you.
 
-### farland.js (23 lines)
-- `farland·e355e1`: Counting House
-- `farland·fc98ed`: Reading Room
+### farland.js (28 lines)
 - `farland·ccaf69` verb: Read the sign
 - `farland·d0bced` name: A Book on a Stand
 - `farland·2601f3` name: Something by the Road
 - `farland·e09a7f` name: Notices of ${L.town}
+- `farland·770b41`: There are sheep on the road, a good many of them, and two people with dogs. Nobody is lying in wait here.
 - `farland·ebd91c`: Stand ready in ${L.town}.
 - `farland·c39478`: <p>${esc(st.kind === 'defend' ? 'They are coming. Stay in the square.' : 'It is not done yet. ' + st.text)}</p>
-- `farland·fff645`: ${cap(L.name)} is settled. ${pay} coin. The ways on are open.
+- `farland·160ea1`: It is settled, in ${L.name}. That is ${pay} coin. You can go on from here now.
 - `farland·11d365`: ${j.name}: done here. Back to ${j.who}.
+- `farland·ce34b9`: s own story points now. Made out here, so that it remembers the land
 - `farland·8e3631`: ${cap(L.threat.boss)} is dead. ${L.town} should hear it.
 - `farland·1eb3a5`: I have seen the heart of ${L.dungeon.name}. Back to ${st.who}.
 - `farland·908ca9`: ${cap(L.threat.boss)} is down. ${L.town} should hear it.
@@ -94,32 +99,37 @@ In the order it sits in the code, file by file.
 - `farland·a465af`: I came to ${L.name}: ${L.look}. ${F.rumourOf(L, 2)}
 - `farland·de1f91`: The town is in the middle. Talk to the ruler first. The line under the compass follows this land's story. Walk off any edge to go on to the next land; the waystone takes you home.
 - `farland·450583`: The four lands
+- `farland·45412b`: You wake on a cot in the temple in ${L.town}. Two people found you and carried you in. They did not leave their names.
+- `farland·1af687`: You wake in the grass beside the road, a long way out from ${L.town}. Somebody has pulled you out of sight and put your bag under your head.
+- `farland·6378e5`: You wake in ${L.town}, in somebody's kitchen, with a blanket over you. They will not hear of being thanked.
+- `farland·aef2d1`: coin for your care
+- `farland·edd687`: The temple in ${L.town}.
 - `farland·93f2ea` sub: Places you have stood
 - `farland·aff645` name: The Way On, ${dir}
-- `farland·d817a8`: Nobody goes on from here yet. Settle one of the four lands first, one way or the other.
-- `farland·dd0a1b`: Not with something after you.
+- `farland·fb8dc3`: Nobody can go on from here yet. One of the four lands has to be settled first, one way or the other.
+- `farland·2a694d`: You cannot do that while something is after you.
 
-### farmakers.js (89 lines)
+### farmakers.js (90 lines)
 - `farmakers·a53342` name: the Hall of Things Lent
-- `farmakers·e584cc` strike: The stone takes its fifth line. Somewhere a long way off, a machine stops saying yes.
+- `farmakers·425127` strike: You cut the fifth line. A long way off, a machine that has been saying "yes" for three hundred years stops.
 - `farmakers·a4d614` name: the Hall of Things Returned
-- `farmakers·2dd208` strike: The fifth line goes in. A drawer the size of a barn shuts itself, with feeling.
+- `farmakers·e3f278` strike: The fifth line goes in. Somewhere under your feet something as big as a barn slides shut, very slowly.
 - `farmakers·5f3144` name: the Hall of Things Outstanding
-- `farmakers·feda5d` strike: Four lines and now a fifth. Every abacus on the ground clicks once, all together, like a held breath let go.
-- `farmakers·6cad15`: Item 1. One world, round. Received in good order. Signed for.
-- `farmakers·f804fd`: Item 212. One sea, salt, large. The tides belong to the moon. Do not count the moon. The moon is somebody else's.
-- `farmakers·59e223`: Item 4,116. Mountains, assorted. Count again if they move. Later hand: they moved.
-- `farmakers·e4a70c`: Item 9,030. People. Not on the first list. Turned up later. Count them anyway. They keep changing the number on purpose.
-- `farmakers·0ad8d6`: Item 9,031. Goats. See people.
-- `farmakers·8e0db4`: Note for whoever reads the count. If the dead are standing up, somebody has borrowed against the total. Find them. Send the bill.
-- `farmakers·525af4`: Item 30,000. Things nobody can explain. Estimated. Revise upward every year.
-- `farmakers·8ff680`: Rule. The machines are to count, and not to lend. Asked for power, a machine says no. If it says yes it is broken, or lonely.
-- `farmakers·4a2bff`: Item 51. Stars, overhead. Not ours either. Listed so you know we saw them. Do not let the machines start on them. They will never stop.
-- `farmakers·a9f07b`: Last entry. Gone to count the next one. Back when it balances. Feed nothing. Lend nothing. Lock up.
+- `farmakers·c0a489` strike: There were four lines, and now there are five. All of the counting-frames move by one bead, together, and then it is quiet.
+- `farmakers·0c82e3`: Item 1. One world. It is round. We had it in good order, and we have signed for it.
+- `farmakers·c2777d`: Item 212. One sea. It is large, and it is salt. The tides belong to the moon. Do not count the moon. The moon belongs to somebody else.
+- `farmakers·dc0127`: Item 4,116. Mountains. If they move then they must be counted again. Below that, in another hand: they have moved.
+- `farmakers·e50256`: Item 9,030. People. They are not on the first list. They were here when we came back from the coast. We do not know who let them in. Count them, too.
+- `farmakers·2e16de`: Item 9,031. People. Counted again. There are more. One of them brought us something to eat.
+- `farmakers·6de5cc`: For whoever reads this. If the dead are standing up, then somebody has been borrowing. Find out who it is, and make them stop. Be quick.
+- `farmakers·80f35a`: Item 30,000. The things that we could not explain. We have had to guess at the number. It goes up every year.
+- `farmakers·652052`: The machines are to count. They are not to lend. If anybody asks one of them for something then it must say no. If it says yes, it is broken. Or else it has been left by itself for too long.
+- `farmakers·4d07ab`: Item 51. Stars. They are not ours. We have written them down so that you will know that we did see them. Do not let the machines begin on them.
+- `farmakers·2fc3ad`: This is the last. We have gone to count the next one. We will be back when this one comes out right. Please do not lend anything. Please leave a lamp on.
 - `farmakers·3ebc1d` name: The Tally Ground
 - `farmakers·576ae1` name: The First Machine
-- `farmakers·150eab`: It ticks, evenly. It sounds like something that has finished a long sum and started the next.
-- `farmakers·a2ce40`: It is counting. You can hear your own steps get added, a moment after you take them.
+- `farmakers·3ece32`: It ticks, quite evenly. It sounds like somebody asleep.
+- `farmakers·4ce4ed`: It is counting. You can hear your own steps go in, one by one, a moment after you have taken them.
 - `farmakers·32e46c` name: The Open Tally, ${h.name}
 - `farmakers·7c100d` verb: Cut the fifth line
 - `farmakers·817b7c` name: A Stone of the Inventory
@@ -128,79 +138,80 @@ In the order it sits in the code, file by file.
 - `farmakers·9242e2` west: The Red Reach
 - `farmakers·f030fc` south: The Thornwild
 - `farmakers·32126a` east: The Cinderlands
-- `farmakers·98de0f`: You are down as: one wayfarer, ${esc(S.name || 'name not given')}, on foot, first seen in the Vale. Under remarks it says "keeps turning up."
-- `farmakers·606fba`: ${NAMES[k]}: returned in fair order. By you, it says.
-- `farmakers·eb1c99`: ${NAMES[k]}: lost. It has your name beside it. I did not write that. The machine did.
-- `farmakers·53919b`: Far lands walked: ${ls.length}. Put right: ${nd}. Societies founded: ${ng}${ng ? '. The machines count those as furniture' : ''}.
-- `farmakers·774e29`: The whole world is entered under one ravage, in your hand. It made the adding up much quicker. I am told that is not the point.
-- `farmakers·520095`: You are also entered as staff of a ravage. I have put a small question mark.
-- `farmakers·deacc7`: And you have been reading our mail. The die, the letter, the engine under the Reach. All three were ours first. Nobody asked.
+- `farmakers·a6dece`: You are down as one traveller, by the name of ${esc(S.name || '(nothing has been written here)')}, on foot, first seen in the Vale. Somebody has put in the margin: "Still going."
+- `farmakers·b751cc`: ${NAMES[k]}: given back, in good order. It says that it was you who did it.
+- `farmakers·6d22f6`: ${NAMES[k]}: lost. Your name is next to it. I did not write that. I would not have.
+- `farmakers·18b739`: Far lands that you have walked in: ${ls.length}. Lands that you have put right: ${nd}. Companies that you have begun: ${ng}.
+- `farmakers·9e2814`: It says here that the whole world belongs to one ravage now, and that it was you who did that. It is very easy to add up. I used to think that I would like it, if it was easy.
+- `farmakers·4fc561`: You are down as working for one of the ravages. There is a question mark after it. I put that there.
+- `farmakers·0f71fc`: And you have found some things of ours. There was a die, and a letter, and an engine under the Reach. I am glad that somebody read the letter.
 - `farmakers·87ef91`: Who made the machines?
-- `farmakers·3d4b1a`: The makers. That is what the word means.
-- `farmakers·af3cd0`: They made the machines to count the world, and they made me to mind the book. They did not make the world. They were firm about that. They only signed for it.
+- `farmakers·11a7bc`: The makers did.
+- `farmakers·38f455`: They made the machines to count the world, and they made me to look after the book. They did not make the world. They were always very clear about that. They had only been asked to mind it.
 - `farmakers·3254c4`: Where are the makers?
-- `farmakers·fb2949`: They left a note. It says back soon. I have read it every morning for about nine thousand years, in case it has changed.
+- `farmakers·0470fb`: They have gone out.
+- `farmakers·042740`: They left a note. It says that they will be back soon. I read it every morning. It has been about nine thousand years, and I still look at the other side, to see if there is any more.
 - `farmakers·6abb55`: What is being counted?
-- `farmakers·4d9c3e`: Everything. This world is on loan, and the makers mean to hand it back as they found it. So: a machine under every land, counting.
-- `farmakers·188d15`: Then your summoners dug down and asked the machines for the dead. A counting-machine cannot tell a request from an entry. It gave. The book has not balanced since, and the difference has been walking about your coast in armour.
+- `farmakers·288979`: All of it. The world was lent to the makers, and they mean to hand it back just as they found it. So they put a machine under every land, to keep count.
+- `farmakers·e67f11`: And then your summoners dug down to one, and asked it for the dead. It ought to have said no. It had been by itself down there for so long, and somebody had spoken to it. It gave them what they asked for. The book has been wrong ever since.
 - `farmakers·154e71`: Why do you look like that?
-- `farmakers·b5b53e`: I am built to look like the customer. It puts people at ease.
-- `farmakers·1d48f8`: It is not working. I can see that.
-- `farmakers·4a35b9`: <p>The Auditor is in pieces and the book balances, for the first time since the summoners. Thank you. I mean that as far as I am built to.</p><p>I am allowed one correction on a customer's behalf. Choose.</p>
-- `farmakers·ef8ac1`: <p>All three tallies are shut. The Auditor has noticed. It is at the First Machine now, looking for whoever has been touching the book.</p><p>That is you. I would not go, but you will have to.</p>
+- `farmakers·e6b031`: They made me to look like whoever I was talking to. They thought that people would find it easier.
+- `farmakers·ea8dd5`: You do not. I can see that. I am sorry. I do not know how to stop it.
+- `farmakers·acdfb9`: <p>It is right. It is right, for the first time since the summoners came. Thank you. I do not know if I was made so that I could mean that. I do mean it.</p><p>I am allowed to change one thing, for somebody who asks me. What would you like?</p>
+- `farmakers·b57c46`: <p>All of the three are shut. The Auditor has seen it. It is at the First Machine now, and it is looking for whoever has been touching the book.</p><p>I could have said that it was me. I did think of it. I am sorry. I was afraid.</p>
 - `farmakers·002c89`: Something else.
 - `farmakers·58b56b`: Strike off what the ravages have taken
-- `farmakers·ccb499`: Every front in the world is set back three lands.
-- `farmakers·2dd023`: Pay me what the world owes me
-- `farmakers·7e779f`: Tell me where the makers went
-- `farmakers·dde76a`: No coin. A heading.
-- `farmakers·19159d`: Can the count be put right?
+- `farmakers·d92dd1`: Every ravage in the world will be put back by three lands.
+- `farmakers·91c4ad`: I would like to be paid
+- `farmakers·963a43`: Tell me where the makers have gone
+- `farmakers·87e9d0`: There is no money in it. It is a heading.
+- `farmakers·bb8183`: Could the count be put right?
 - `farmakers·5a41b5`: What does the book say about me?
-- `farmakers·cb0c3f`: Three tallies were left open when the lending started: Lent, Returned, Outstanding. Each hall has a stone with four lines on it. Cut the fifth.
-- `farmakers·3522b6`: The Clerk says the makers' book has not balanced since the summoners borrowed from the machines. Three tallies stand open, one at each hall on the rim. Each wants a fifth line cut. The keepers will object.
-- `farmakers·70d3dd`: The makers' book balances. ${say}
-- `farmakers·df7c9c`: The Clerk rules ${k === 1 ? 'a line' : k + ' lines'} through a page. Each ravage is three lands poorer and does not know why.
-- `farmakers·dbaf32`: The Clerk looks. There are no ravages on the books. It notes that you asked, and pays 800 coin for the thought.
-- `farmakers·c48aee`: It comes to 2,500 coin. The Clerk rounded down. The makers always rounded down.
-- `farmakers·ed7a9f`: The Clerk says: up. There was another one that wanted counting, further out, and this one would keep. It gives you their heading. It does not have a way to follow it. Neither do you, yet.
+- `farmakers·63bc36`: There were three tallies left open when the lending began. There is one for each of the halls, on a stone, with four lines cut into it. If you cut the fifth, then it is shut.
+- `farmakers·561a71`: The Clerk says that the makers' book has been wrong ever since the summoners borrowed from the machines. There are three tallies still open, one at each of the halls on the rim. Somebody has to cut the fifth line on each of them. The keepers will try to stop me.
+- `farmakers·9c09c6`: The makers' book has come out right. ${say}
+- `farmakers·c205f5`: The Clerk draws a line through ${k === 1 ? 'something' : 'some things'}, with a ruler, very carefully. Each of the ravages has lost three lands, and does not know why.
+- `farmakers·cc2203`: The Clerk looks all the way down the page. There are no ravages in the book. It says that it was a kind thing to ask for, and it gives you 800 coin.
+- `farmakers·924fdb`: It comes to 2,500 coin. The Clerk counts it out into your hand, and then holds on to your hand for a moment. It has not touched anybody before.
+- `farmakers·70a333`: The Clerk points straight up. There was another world that wanted counting, further out, and it could not wait. It writes down the heading for you. It has never had a way to follow them. Neither have you, yet.
 - `farmakers·edd341` sub: Minds the book
-- `farmakers·d46115`: Five lines. Shut.
-- `farmakers·b23bb1`: A stone with four lines cut in it, waiting for a fifth. It has been waiting some time.
-- `farmakers·b6cd9a`: Not while they are still counting you.
-- `farmakers·68de85`: The keepers come out of the hall first.
-- `farmakers·d1053a`: All three are shut. Something very large has started walking to the middle.
-- `farmakers·595818`: I shut the three open tallies. The Auditor has gone to the First Machine to see who has been touching the book.
-- `farmakers·79e917`: The keepers of ${h.name}. They object.
-- `farmakers·6613af`: Quiet. The stone is yours to cut.
-- `farmakers·4e8d97`: WHO HAS BEEN IN THE BOOK.
+- `farmakers·7dbb07`: It has five lines now. It is shut.
+- `farmakers·a40f05`: It is a stone, with four lines cut into it. There is a space for one more.
+- `farmakers·123691`: Not while the keepers are still standing.
+- `farmakers·14a68a`: You will have to come closer. The keepers are inside the hall.
+- `farmakers·0696f8`: All of the three are shut. Something very big has begun to walk toward the middle.
+- `farmakers·d8fbcc`: I have shut the three tallies. The Auditor has gone to the First Machine, to find out who has been touching the book.
+- `farmakers·d95f2e`: The keepers of ${h.name} have come out. They will not let you near the stone.
+- `farmakers·9d9e5e`: It is quiet. You can cut the stone now.
+- `farmakers·1b7a76`: WHO HAS TOUCHED THE BOOK?
 - `farmakers·ce136c`: The Auditor.
-- `farmakers·fb0b5c`: The Auditor comes apart into a great many small weights. The Clerk will want to know.
-- `farmakers·72bf78`: The Auditor is down. The Clerk, by the desk south of the First Machine, will want to know.
+- `farmakers·bda023`: The Auditor comes apart, into a great many little weights. They roll a long way. Somebody ought to tell the Clerk.
+- `farmakers·a382f4`: The Auditor is gone. I ought to tell the Clerk, at the desk south of the First Machine.
 - `farmakers·2e8b95` name: The Makers' Count
-- `farmakers·fe7994` 10: The far side of the world. Nobody is in. Somebody is at a desk, south of the great machine in the middle.
-- `farmakers·4b000e` 20: Three tallies stand open, one in front of each hall on the rim. Deal with the keepers, then cut the fifth line.
+- `farmakers·2cc736` 10: This is the far side of the world. There is nobody here. There is somebody at a desk, south of the great machine in the middle.
+- `farmakers·08d96a` 20: There are three tallies open, one in front of each of the halls on the rim. See to the keepers, and then cut the fifth line.
 - `farmakers·6b64e0` 30: The tallies are shut. The Auditor is at the First Machine, in the middle.
-- `farmakers·22d039` 40: The Auditor is down. Back to the Clerk.
-- `farmakers·70dfc5` 100: The makers' book balances. The makers are still out.
-- `farmakers·da0f84`: The Tally Ground, on the far side of the world. Nobody lives here. Something is still at work.
-- `farmakers·a93f0f`: I came to the far side of the world. The ground is ruled like a ledger. In the middle a machine the size of a keep is counting, in a ring of tally posts: the mark on the Bonewright's die, full size.
+- `farmakers·4144ee` 40: The Auditor is gone. Go back to the Clerk.
+- `farmakers·437509` 100: The makers' book has come out right. The makers have not come home yet.
+- `farmakers·ecf07a`: This is the Tally Ground, on the far side of the world. Nobody lives here. There is something that is still working.
+- `farmakers·37c56d`: I have come to the far side of the world. The ground has lines on it, like a page. In the middle there is a machine as big as a keep, and it is counting. There are posts all round it, in fives: it is the mark that was on the Bonewright's die, and it is as high as a house.
 - `farmakers·7f73ac`: The makers' ground
-- `farmakers·7b0911`: The hardest place in the world. The desk south of the middle has somebody at it. The stones in the ring can be read. Walk off any edge to leave; the waystone by the desk takes you home.
-- `farmakers·612203` sub: Not in the inventory. Somebody else put it here.
+- `farmakers·35cb1b`: There is no harder place in the world than this. There is somebody at the desk, south of the middle. You can read the stones in the ring. If you walk off any of the edges then you will leave, and the waystone next to the desk will take you home.
+- `farmakers·7df2ea` sub: This one is not in the makers' list. Somebody else put it here.
 - `farmakers·ec7d60` sub: Opposite the Vale
-- `farmakers·dd0a1b`: Not with something after you.
+- `farmakers·2f4740`: You cannot leave while something is after you.
 
-### farmap.js (17 lines)
+### farmap.js (18 lines)
 - `farmap·d41f5c` small: Small: 8 lands round, 64 in all. You could see most of it.
 - `farmap·c747c0` medium: Medium: 16 lands round, 256 in all.
 - `farmap·804ed5` large: Large: 32 lands round, 1,024 in all.
-- `farmap·12e147` massive: Massive: 64 lands round, 4,096 in all. Nobody has seen most of it, including us.
+- `farmap·57db27` massive: Massive: 64 lands round, 4,096 in all. Nobody has ever seen the whole of it.
 - `farmap·c00e2b` lich: The Dead Fleet
 - `farmap·ef8d08` green: The Overgrowth
-- `farmap·8ccf06`: 800 ${Math.max(18, W / 30)}px system-ui, sans-serif
+- `farmap·c0e399`: 800 ${Math.max(18, W / 32)}px Georgia, 'Times New Roman', serif
 - `farmap·cdc2d3`: <b>${RNAME[far.worldRav]}</b> has the whole world, at your word. Lands with one of your societies are only afraid. Any envoy will take "Call it home".
 - `farmap·db7004`: }, and still spreading${f.held ? 
-- `farmap·97efdb`: No front is moving. The four lands have held, or nobody has lost one yet. Enjoy the map while it is all one colour scheme.
+- `farmap·a12043`: There is no front moving. None of the four lands has been lost.
 - `farmap·6e9be8` afraid: afraid: the front is next door
 - `farmap·a7cd4f` battle: the front is here
 - `farmap·e71762`: you settled its trouble
@@ -208,13 +219,15 @@ In the order it sits in the code, file by file.
 - `farmap·b87d21`: your society is here
 - `farmap·b429d5`: you are here now
 - `farmap·ec9c4e` sub: Seed ${seed()} · ${n} lands round
+- `farmap·25dcdc`: .chips button
 
-### farrav.js (23 lines)
+### farrav.js (24 lines)
 - `farrav·ebd4c6`: ${cap(RAVAGES[KEY[dir]].name)} is moving out across the world, ${dir}ward.
-- `farrav·c966f8`: Envoy of ${V.name}
 - `farrav·7c4fc3`: ${cap(L.town)} has fallen to ${V.name}: ${V.look}.
+- `farrav·d062fe`: ${cap(V.name)} is at the gates of ${L.town}. They know you, and they make way.
 - `farrav·850f31`: ${cap(V.name)} is at the gates of ${L.town}. Hold the square.
 - `farrav·eb8549`: ${cap(L.town)} is afraid. ${F.frontLine(L.dir, 'afraid', L.gx + L.gy)}
+- `farrav·c966f8`: Envoy of ${V.name}
 - `farrav·b91065`: ${cap(L.town)} holds. ${cap(RAVAGES[k].name)} is stopped here for thirty days. ${pay} coin.
 - `farrav·920de4`: I held ${L.town} against ${RAVAGES[k].name}. It buys thirty days.
 - `farrav·e3fe4f`: You are a ${V.ranks[0]}.
@@ -226,7 +239,7 @@ In the order it sits in the code, file by file.
 - `farrav·7a400c`: ${pay} coin. You are now ${V.ranks[me.rank]}. The front moves on a land.
 - `farrav·1032e8`: ${me.task.text} The place: ${me.task.town}.
 - `farrav·4a6ae3`: ${cap(V.lord)} has been waiting for somebody to ask.
-- `farrav·7ca909`: You are nobody's. They noticed.
+- `farrav·5797f7`: You do not belong to anybody. They have noticed that.
 - `farrav·625109`: s square, raise the mark at the notice board while the town
 - `farrav·1dad6a`: The guard of ${c.far.town} has seen the mark in your hand.
 - `farrav·a1e036`: The mark of ${RAVAGES[me.id].name} stands in ${c.far.town}. Report to any envoy.
@@ -235,114 +248,114 @@ In the order it sits in the code, file by file.
 - `farrav·f5188e`: I took ${V.name} for my own.
 
 ### farrav2.js (109 lines)
-- `farrav2·e5c25d` how: walk into the square with the fleet's mark and deal with the harbour guard
+- `farrav2·1f67af` how: walk into the square, with the fleet's mark on you, and deal with the harbour guard
 - `farrav2·074000` foes: Harbour Guard
 - `farrav2·144fc1` see: The harbour guard has seen the mark in your hand.
-- `farrav2·1a5dae` done: The harbour is the fleet's. The harbour-master has been kept on. He was not asked.
+- `farrav2·6d3a49` done: The harbour belongs to the fleet. They have kept on the harbour-master. He asked them if he could go home first, and tell his wife.
 - `farrav2·ab5d24` thing: An Old Battlefield
 - `farrav2·485b7b` verb: Ring the muster bell
 - `farrav2·50aa4b` foes: Unwilling Dead
-- `farrav2·cbdfd6` act: They get up. Most of them fall in. Three had other plans for eternity.
-- `farrav2·b5a196` done: Forty-one hands, and nobody asking about pay.
+- `farrav2·f4c079` act: They get up, and most of them stand in line. There are three who do not. They have turned round, and they are walking home.
+- `farrav2·22120c` done: There are forty-one of them. One is a drummer. He cannot be more than twelve.
 - `farrav2·bac9c8` thing: The Church Bell
 - `farrav2·72ce8f` verb: Take the bell
-- `farrav2·c5d8e8` act: It comes off the beam with a noise the whole town knows.
+- `farrav2·f0d0e1` act: It comes down off the beam. You can hear all of the doors in the town open.
 - `farrav2·d61c80` label: Buy the bell
 - `farrav2·9a22dc` small: The roof needs doing.
-- `farrav2·7c2ee4` say: The priest sells it. The roof needed doing, and he has never liked the note.
-- `farrav2·4a616b` done: You have the bell. It is heavier than a bell should be.
+- `farrav2·99065d` say: The priest sells it to you. There is a hole in the roof over the children's bench. She puts her hand on the bell, before you go, until it stops.
+- `farrav2·7a3b49` done: You have the bell. It is heavier than a bell ought to be.
 - `farrav2·e80996` thing: The Fleet at Anchor
 - `farrav2·51d0bd` verb: Cut the cables
-- `farrav2·65727b` act: The first hull swings round into the second. The marines come ashore to discuss it.
-- `farrav2·8d3413` done: The navy is on the rocks and the flag is in the water. The fleet will send someone for the crews.
+- `farrav2·c1c4d9` act: The first ship swings round into the second. The marines are coming ashore.
+- `farrav2·c0f3b1` done: The navy is on the rocks, and the flag is in the water. The fleet will send somebody for the crews.
 - `farrav2·239e25` thing: The Town Well
 - `farrav2·63f67a` verb: Make an offer
-- `farrav2·54c04d` act: The well is not for sale. You say that everything is. The sheriff arrives to settle the point.
+- `farrav2·9bf43e` act: The well is not for sale. You tell them that everything is. An old woman sits down on the edge of it, and the sheriff comes across the square.
 - `farrav2·b495ca` label: Buy the well
-- `farrav2·8ab7eb` small: They name a silly price.
-- `farrav2·5fe905` say: They name a silly price to be rid of you. You pay it. They look at the money for a long time.
+- `farrav2·e42a24` small: They ask for more than it is worth.
+- `farrav2·955c6c` say: They ask for a great deal, so that you will go away. You pay it. Nobody picks up the money.
 - `farrav2·4d3a72` fight: Buy the sheriff's deputies instead
-- `farrav2·160966` done: The well is the Combine's. Water is four a cup from tomorrow.
+- `farrav2·e03c14` done: The well belongs to the Combine. From tomorrow it will be four coins for a cup.
 - `farrav2·440bbf` thing: A Homestead on the Creek
 - `farrav2·14694c` verb: Serve the notice
-- `farrav2·d77bbd` act: They read the notice. One of them reads it twice, then fetches a hayfork.
+- `farrav2·d48455` act: They read the notice. One of them reads it again, aloud, to his mother. Then he goes to get a hayfork.
 - `farrav2·92003a` label: Pay them to go
-- `farrav2·e88124` small: More than the land is worth.
-- `farrav2·1655c1` say: You pay them more than the land is worth. The Combine would call that weakness. They are gone by noon.
+- `farrav2·1d2789` small: It is more than the land is worth.
+- `farrav2·60304b` say: You pay them more than the land is worth. They have gone by noon. They have swept the floor, and they have left a loaf on the table.
 - `farrav2·478bc5` fight: Run them off
-- `farrav2·a82c47` done: The creek is clear. There is a stake in it with a number on.
+- `farrav2·d7779a` done: There is nobody at the creek now. There is a stake in it, with a number on.
 - `farrav2·4a5b0d` thing: The Temple Steps
 - `farrav2·8e99e0` verb: Drive the claim stake
 - `farrav2·f40297` foes: Temple Warden
-- `farrav2·79d82e` act: The stake goes in on the third blow. The wardens were hoping it was a misunderstanding.
+- `farrav2·eb9e9d` act: You hit it three times, and it goes in. The wardens had been hoping that there was some mistake.
 - `farrav2·4869b8` done: Claim 4,417: one temple, and whatever is under it.
 - `farrav2·261dc9` thing: The Picket Line
 - `farrav2·0affed` verb: Read the notice
 - `farrav2·9df557` how: read the Combine's notice to the strikers on the picket line
-- `farrav2·93ac5b` act: You get as far as "henceforth". Somebody throws a boot.
+- `farrav2·c169bc` act: You have read three words of it. Somebody throws a boot.
 - `farrav2·b25ac9` label: Pay the back wages
-- `farrav2·a0ce9c` small: Out of your own pocket.
-- `farrav2·a7b0eb` say: They go back to work. The Combine will take it out of your pay later, with interest.
-- `farrav2·47c8ee` done: The strike is over. The pit whistle blows on time.
+- `farrav2·29150e` small: You would have to pay it yourself.
+- `farrav2·555b88` say: They go back to work. The Combine will take it out of your pay. One of them comes back to shake your hand, and then he sees the badge.
+- `farrav2·b000de` done: The strike is over. The whistle blows at the right time.
 - `farrav2·34a33a` thing: Bare Ground in the Square
 - `farrav2·db308b` verb: Plant the heart-seed
 - `farrav2·1137b1` how: plant the heart-seed in the bare ground in the square
-- `farrav2·c4fdaa` act: It takes root before you have stood up. The guard have seen gardens before. Not like this.
-- `farrav2·25ab89` done: It is already a sapling. By morning it will have opinions.
+- `farrav2·59c984` act: It has taken root before you can stand up. The guards have seen people plant things before. They have not seen this.
+- `farrav2·a0387f` done: It is as high as your knee already. By the morning it will be as high as the houses.
 - `farrav2·eb8eb4` thing: The Town Wall
 - `farrav2·50ed77` verb: Pull the keystone
-- `farrav2·83981c` act: Twenty feet of wall sits down. The masons who built it take this personally.
-- `farrav2·ac0ac5` done: There is a gap, and something green already leaning through it.
+- `farrav2·1acefc` act: Twenty feet of the wall comes down. The masons who built it have come out into the street, and they are picking up their hammers.
+- `farrav2·1381b0` done: There is a gap, and there is something green coming in through it.
 - `farrav2·006b61` thing: A Tired Traveller
-- `farrav2·451650` act: Thirty years on the road, they say. They take their boots off without being asked.
-- `farrav2·5efee1` done: They have gone south on their own, barefoot, and in no hurry at all.
+- `farrav2·214be9` act: He says that he has been walking for thirty years. You tell him about it, and he takes off his boots, and he puts them side by side.
+- `farrav2·996ee0` done: He has gone off to the south, with nothing on his feet. He is not in any hurry.
 - `farrav2·5ead33` thing: The Woodcutters' Camp
 - `farrav2·ecdb19` how: have a word at the woodcutters' camp
-- `farrav2·6dfc4f` act: You explain that the trees would like them to stop. They explain what an axe is for.
+- `farrav2·9f3627` act: You tell them that the trees would like them to stop. They have eleven children between them. They pick up their axes.
 - `farrav2·8ef1b0` label: Buy their axes
-- `farrav2·37f14c` small: Every last one.
-- `farrav2·6d84d0` say: You buy every axe in the camp. They take up beekeeping. It suits them.
-- `farrav2·e782e1` done: The camp is quiet. Something is growing through the sawpit already.
+- `farrav2·5a552e` small: You would have to buy every one of them.
+- `farrav2·4e2812` say: You buy all of the axes in the camp. They stand there with the money. One of them says that he always wanted to keep bees.
+- `farrav2·9577bb` done: It is quiet at the camp. There is something growing up through the saw-pit.
 - `farrav2·6d6eb1` thing: A High Place
 - `farrav2·6d015f` verb: Shout to your head
 - `farrav2·4c1a4c` foes: Follower of Another Head
-- `farrav2·9d1181` act: Your head hears you and turns. Its brothers' followers heard you as well.
-- `farrav2·8fa1da` done: The Walker leans toward the city. From here it looks like weather.
+- `farrav2·ead20c` act: Your head has heard you, and it turns. The people who follow its brothers have heard you as well.
+- `farrav2·74e84d` done: The Walker leans toward the city. From here it looks like bad weather.
 - `farrav2·40c750` thing: The Gate in the Pass
 - `farrav2·09ce58` verb: Open the gate
-- `farrav2·af65bb` act: The gate was built to keep out an army. Nobody thought to keep out one person with a lever.
-- `farrav2·0b1448` done: The brood goes through like water through a hand.
+- `farrav2·17896f` act: They built the gate to keep out an army. There is one old man on it, and a lever.
+- `farrav2·fa5fdf` done: They go by you, one after another, like water. It takes until it is dark.
 - `farrav2·c3c680` thing: The Old One of the Hills
 - `farrav2·20cfb3` how: find the Old One of the Hills, wake it and bring it down
-- `farrav2·a57d37` act: It wakes up. It has been asleep since before the town had a name and it is not glad to see you.
-- `farrav2·ad2b94` done: Your head eats well. The others watch it eat. Tomorrow's argument goes differently.
+- `farrav2·0b0752` act: It wakes up. It has been asleep since before there was a town. It does not know where it is, and it is frightened.
+- `farrav2·5d2b5d` done: Your head has eaten, and the others watched it eat. Tomorrow it will be stronger than they are.
 - `farrav2·e323ca` thing: The Town Bell
-- `farrav2·6ce98b` act: You tell them to leave. They ask who is going to make them.
+- `farrav2·aee3d4` act: You tell them that they have to go. They ask you who is going to make them.
 - `farrav2·b76853` small: Tell them what is coming.
-- `farrav2·42e747` say: They believe you. That is the surprising part. The town is empty by dark, and somebody has swept the step.
-- `farrav2·33825b` done: The path is clear. The Walker will not notice either way.
-- `farrav2·1cfcd3`: ${E.done} Report to any envoy.${quiet ? '' : 
-- `farrav2·dc1662`: You have not the coin.
-- `farrav2·416758`: ${cap(c.far.town)} fell before you got here. The errand did itself. Report to any envoy.
-- `farrav2·c3e590`: Your errand here: ${E.how}${E.at === 'wild' ? 
-- `farrav2·689655`: We know whose mark you carry. Nothing for you here.
-- `farrav2·432e48`: I have a cousin in a town that is not there any more. Move along.
-- `farrav2·8bd0ac`: No. And do not ask the others; I have told them what you are.
-- `farrav2·671152`: You have a nerve, I will say that. Say it somewhere else.
-- `farrav2·7d19e4`: I would sooner sell to the weather.
-- `farrav2·c6375a`: The door is behind you. It was behind you when you came in, too.
-- `farrav2·56fe4f`: We had a meeting about you. It was short.
-- `farrav2·449011`: My prices for you are the same as for anyone. I am just not selling.
-- `farrav2·4dea4d`: You will want the next town. They have not heard yet. Walk fast.
-- `farrav2·9ae03c`: I am busy. I will be busy until you have gone.
-- `farrav2·53fa8c`: There is a drawing of you on the board. It is not a good one, but it is enough.
-- `farrav2·a1482a`: Go and ask your friends for it. The ones with the banners.
-- `farrav2·86fba1`: I served your sort once. I have a shorter counter now.
-- `farrav2·fefd3e`: Nothing personal. No: I have thought about it, and it is personal.
-- `farrav2·a7ffa1`: The well is that way. Do not drink from it. Just look at it and think.
-- `farrav2·bc1199`: You can stand there as long as you like. I can not see you as long as you like.
-- `farrav2·2893de`: My mother said never to speak ill of a customer. You are not a customer.
-- `farrav2·af9afe`: Whatever it is, we are out of it. We were out of it the moment you walked in.
+- `farrav2·57f352` say: They believe you. By the time that it is dark there is nobody left in the town. Somebody has swept their step.
+- `farrav2·aa7086` done: There is nobody in the way now. The Walker will never know that there was.
+- `farrav2·e92aa6`: ${E.done} You can report to any envoy.${quiet ? '' : 
+- `farrav2·56ad37`: You have not got the money.
+- `farrav2·a67f62`: ${cap(c.far.town)} had fallen before you got here. There is nothing left to do. You can report to any envoy.
+- `farrav2·befd42`: What you have to do here: ${E.how}${E.at === 'wild' ? 
+- `farrav2·dff1dc`: I know whose mark that is. There is nothing for you here.
+- `farrav2·c750d3`: I had a cousin. It does not matter what the town was called. There is not one there now. Please go.
+- `farrav2·3cdb31`: No. And you need not ask the others. I have told them who you are.
+- `farrav2·66484e`: You came in here. You looked at me, and you said good morning. I do not know how you can do that.
+- `farrav2·3c85ea`: I would sooner it went bad on the shelf.
+- `farrav2·30b7a4`: The door is behind you. My children are in the next room, so I am not going to shout.
+- `farrav2·9f847f`: We all met, last night, and we talked about you. It did not take very long. There were some people there who had been to Harrowby.
+- `farrav2·06277f`: It costs the same for you as it does for anybody else. I am not going to sell it to you. That is all.
+- `farrav2·81f70f`: There is another town, further on. They will not have heard yet. I have sent somebody to tell them.
+- `farrav2·8a0048`: I am busy. I am going to go on being busy until you have gone.
+- `farrav2·ceb966`: There is a drawing of you, up on the board. It is not very good. My little girl did it. She saw you.
+- `farrav2·0e95cd`: Go and ask your friends for some. They have got everything that we had.
+- `farrav2·5452b9`: I sold something to one of you, once. It was only rope. I have thought about that rope every day.
+- `farrav2·d71615`: It is not that I am angry with you. ...No. That is not true. I am.
+- `farrav2·889818`: There is the well. You can look at it. I would like you to think about it, while you do.
+- `farrav2·1f2091`: You can stand there for as long as you like. I have looked at worse things than you, and I have done it for longer.
+- `farrav2·9587c2`: My mother told me that you must never turn anybody away. She is dead now. It was your people.
+- `farrav2·70ff6f`: Whatever it is that you want, we have not got it. We had it in the spring.
 - `farrav2·376208`: s work in my own town, and now you want a word.` : 
 
 ### farscript.js (12 lines)
@@ -357,50 +370,50 @@ In the order it sits in the code, file by file.
 - `farscript·d48353`: the gold rush
 - `farscript·733e55`: the waking god's jungle
 - `farscript·a4b8db`: the many-headed titan
-- `farscript·30f8cd`: ${cap(L.name)}, in ${L.zoneName}: ${L.look}. ${cap(L.folk)} live here; their chief town is ${L.town}, and there is ${L.places.odd}. ${fill(cap(L.ruler.desc), L, rng(1))}. The trouble: ${L.threat.name}, which is ${fill(L.threat.doing, L, rng(1))}.
+- `farscript·806699`: ${cap(L.name)}, in ${L.zoneName}: ${L.look}. ${cap(L.folk)} live here; their chief town is ${L.town}, and there is ${L.places.odd}. ${cap(fill(L.ruler.desc, L, rng(1)))}. The trouble: ${L.threat.name}, which is ${fill(L.threat.doing, L, rng(1))}.
 
 ### farsky.js (40 lines)
-- `farsky·cdf81f` rain: It is raining here as well. The rain travels.
-- `farsky·5b5f36`: Rain. The locals have a word for it, and the word is rain.
-- `farsky·b17f31`: It is raining. Nobody here looks surprised.
-- `farsky·c8b5db` squall: A squall is in. Hold on to your hat, and failing that, to something heavier.
-- `farsky·052797`: The wind has brought the sea with it.
-- `farsky·c16c74`: Sideways rain. The coast does it on purpose.
-- `farsky·a55167` bigrain: Rain, in drops the size of plums. Everything is bigger here, including the weather.
-- `farsky·73497b`: It is raining. Each drop can be heard coming.
-- `farsky·598c79` acid: The rain is yellow. Best not to drink it. Best not to wear anything you like.
-- `farsky·def878`: It is raining something. The puddles are fizzing.
-- `farsky·7b556a` snow: It is snowing. It has been snowing. It intends to go on.
-- `farsky·af5548`: Snow, coming down at no great speed, with all the time in the world.
-- `farsky·9a2e97`: More snow. They are not short of it.
-- `farsky·4b9673` ash: Ash is falling. It is warm, which is the worrying part.
-- `farsky·c3dfd4`: Grey flakes from a grey sky. Do not catch one on your tongue.
-- `farsky·e110b3`: It is snowing ash. Someone upwind has had a bad day.
-- `farsky·b45659` sand: A sandstorm is up. Shut your mouth and squint.
-- `farsky·f7825e`: The desert is on the move again, mostly into your boots.
-- `farsky·cde728`: Sand in the air. You can see about as far as you can throw a camel.
-- `farsky·2c3f28` bone: The wind is full of pale dust. It is best not to ask what it used to be.
-- `farsky·2fafe1`: Bone dust is blowing. Breathe through your sleeve and think of something else.
-- `farsky·dddacd` mist: A mist is down. The far side of the road is a rumour.
-- `farsky·939420`: Mist. The country has gone in for the day.
-- `farsky·3c9141`: It is misty. Things in it are closer than they look, and so are you.
-- `farsky·b6cad8` spore: Spores are drifting. The trees are having a busy day.
-- `farsky·99197e`: The air is full of green dust. Try not to breathe in anything ambitious.
-- `farsky·04675c` pollen: The pollen is up. The whole country is gold and everyone is sneezing.
-- `farsky·3815e8`: Pollen, thick as weather. The bees are delighted.
-- `farsky·5104c4` petal: Petals are falling. Nobody can say from what.
-- `farsky·253275`: It is raining petals, which is the sort of thing that happens here.
-- `farsky·ded932` ember: Embers are going up. The ground is making its feelings known.
-- `farsky·de52b3`: Sparks on the wind. Keep your hair out of it.
-- `farsky·0c71c9` steamv: The vents are blowing. Everything is warm, damp, and hard to see.
-- `farsky·746ab7`: Steam is up from the ground. It smells of old kettles.
+- `farsky·d5cdb2` rain: It has started to rain. It sounds just as it does at home.
+- `farsky·8aed2d`: It is raining. People have begun to walk a little faster.
+- `farsky·c8ed77`: It is raining. Nobody here seems to mind it.
+- `farsky·3f9587` squall: A squall is coming in. Hold on to something.
+- `farsky·2904cf`: The wind has brought the sea in with it. You can taste the salt.
+- `farsky·fe3615`: The rain is coming in sideways, off the water.
+- `farsky·81834c` bigrain: It is raining, in drops as big as plums.
+- `farsky·b8457c`: It has started to rain. You can hear each drop come down through the leaves.
+- `farsky·e1bf94` acid: The rain is yellow. It would be better not to let it get into your mouth.
+- `farsky·60a128`: Something is falling that is not quite rain. The puddles are hissing.
+- `farsky·baa6f8` snow: It is snowing. It looks as if it had been snowing for a long time.
+- `farsky·6e340a`: Snow is coming down, very slowly. There is not a sound anywhere.
+- `farsky·339a0d`: It has begun to snow again.
+- `farsky·959e1a` ash: Ash is falling, and it is still warm.
+- `farsky·a50b3e`: Grey flakes are coming down, out of a grey sky. It is not snow.
+- `farsky·6113b5`: It is raining ash. Somewhere, up the wind, something is burning.
+- `farsky·aa1255` sand: There is a sandstorm. Shut your mouth, and keep your eyes nearly closed.
+- `farsky·46d732`: The wind has got up, and the ground is moving.
+- `farsky·a0fb33`: There is sand in the air. You can see for about thirty paces.
+- `farsky·89976c` bone: The wind is full of pale dust. It is very fine, and it gets into everything.
+- `farsky·630b30`: There is bone dust on the wind. Breathe through your sleeve.
+- `farsky·c2b5ac` mist: A mist has come down. You can hardly see the other side of the road.
+- `farsky·38cbb5`: The mist has come in, and everything has gone quiet.
+- `farsky·f2d522`: It is misty. Things are nearer than they look.
+- `farsky·1a26ca` spore: There are spores in the air, drifting between the trees.
+- `farsky·72529a`: The air is full of green dust. Try not to breathe it in too deeply.
+- `farsky·a03b56` pollen: The pollen is up. The whole country has turned gold.
+- `farsky·df2380`: There is so much pollen in the air that you can hear the bees.
+- `farsky·0d768b` petal: There are petals falling. You cannot see where they come from.
+- `farsky·349e79`: Petals are coming down, thousands of them, and there is no wind.
+- `farsky·0f5193` ember: There are embers going up, out of the ground.
+- `farsky·e55050`: There are sparks on the wind. Mind your hair.
+- `farsky·2aacaf` steamv: Steam is coming out of the ground. It is warm, and it is hard to see.
+- `farsky·bed520`: There is steam rising all round you. It smells like an old kettle.
 - `farsky·cab8a2` vertexShader: attribute vec2 aCor; uniform float uTime, uPx, uFall, uWob; uniform vec2 uDrift; uniform vec3 uDir; varying float vA;
       void main() { vec3 box = vec3(34., 16., 34.); vec3 w = position * box; w.y -= uTime * uFall * (.75 + position.x * .5);
         w.x += uTime * uDrift.x + sin(uTime * (1. + position.z) + position.y * 40.) * uWob; w.z += uTime * uDrift.y + cos(uTime * (1. + position.x) + position.y * 31.) * uWob;
         w = mod(w - cameraPosition + box * .5, box) + cameraPosition - box * .5; w += uDir * aCor.y * (.7 + position.z * .6);
         vec4 c = projectionMatrix * viewMatrix * vec4(w, 1.); c.x += aCor.x * uPx * c.w; gl_Position = c; float d = distance(w, cameraPosition); vA = (.35 + aCor.y * .65) * smoothstep(17., 9., d) * smoothstep(.6, 2.5, d); }
 - `farsky·2974f5` fragmentShader: uniform float uAmt; uniform vec3 uCol; varying float vA; void main() { gl_FragColor = vec4(uCol, vA * uAmt); }
-- `farsky·e53ba2`: No weather. There is a roof.
+- `farsky·905770`: There is a roof over you.
 - `farsky·fe1669`: about every other day
 - `farsky·d0ee1e`: one day in three
 - `farsky·bc57f8`: now and then
@@ -408,60 +421,60 @@ In the order it sits in the code, file by file.
 ### fartravel.js (40 lines)
 - `fartravel·84b3cb` post: Harbour Office
 - `fartravel·630143` who: the harbour clerk
-- `fartravel·7706e5` say: North of here it is all water with opinions. You go by ship or you go slowly and then not at all.
-- `fartravel·b6a40a`: A berth on any hull flying the grey pennant, for life. Yours or the hull's.
-- `fartravel·d51ac8` go: The clerk stamps something. A boat you would not have chosen is ready at once.
-- `fartravel·263a41`: You are sick over the side with dignity.
+- `fartravel·8e8962` say: To the north of here it is all water. People go by ship. If you go on foot then you have to wait for the tide, and it is not always out for long enough.
+- `fartravel·e6cd6b`: It will get you a berth on any ship that flies the grey pennant, for as long as you live.
+- `fartravel·73af73` go: The clerk stamps something, and there is a boat for you. She is old, and she has been well looked after.
+- `fartravel·80f6a6`: You are ill for the first day. After that you can stand up, and there is nothing but water all round you.
 - `fartravel·9fd736` post: Dragon Roost
 - `fartravel·98a603` who: the roost-keeper
-- `fartravel·90e9cf` say: East, the ground stops being reliable. People fly. The dragons charge by weight, so leave the anvil.
+- `fartravel·bd3b58` say: To the east you cannot trust the ground. People fly. There are dragons for it, and they charge by the weight, so you had better leave behind what you do not need.
 - `fartravel·38b13f` sell: A roost token
-- `fartravel·bd8182`: A brass token every roost-keeper in the east will honour. The dragon is hired, not yours. It has made this very clear.
-- `fartravel·f14119` go: The dragon looks at your token, then at you, and sighs like a forge.
-- `fartravel·effd68`: It is cold up there. Nobody tells you it is cold.
+- `fartravel·a36989`: It is a brass token. Every keeper of a roost in the east will take it. The dragon is only hired. She is nobody's.
+- `fartravel·d16c7a` go: The dragon looks at your token, and then she looks at you, and then she puts down one wing.
+- `fartravel·c535f1`: It is very cold up there. Nobody had told you that it would be so quiet.
 - `fartravel·d7cb05` who: the rope-maker
 - `fartravel·5b133d` by: by the high lines
-- `fartravel·c05780` say: South it is trees to the sky and no floor worth the name. You go by hook, along the high lines. Do not look down. There is nothing down there you want.
-- `fartravel·07d346`: The same living vine the Thornwild wardens carry. Water it.
-- `fartravel·fa7a52` go: Post to post to post, for two days. Your arms file a complaint.
-- `fartravel·e373fa`: Something below watches you go over. It seems disappointed.
+- `fartravel·4f3b46` say: To the south there are trees right up to the sky, and there is no floor. You go along the high lines, with a hook. You must not look down until you are used to it.
+- `fartravel·0e1b49`: It is the same living vine that the wardens of the Thornwild carry. You have to water it.
+- `fartravel·4fcc44` go: You go from post to post, for two days. At night you tie yourself on.
+- `fartravel·8b22c5`: Something is looking up at you as you go over. It keeps pace with you for a while.
 - `fartravel·e2a3fc` who: the horse-dealer
 - `fartravel·952c0b` by: on horseback
-- `fartravel·a3f0ee` say: West is grass and distance. On foot you arrive old. On a horse you arrive sore, which is better.
-- `fartravel·7ff0cf`: A plains horse. Sound, mostly. Comes to two notes on a whistle, or to oats.
-- `fartravel·6280bf` go: You ride for three days. The horse does most of it and wants this known.
-- `fartravel·d6cb60`: The grass does not end. You stop checking.
+- `fartravel·3cfe0c` say: To the west it is all grass, and it goes on for ever. If you walk then you will be a long time about it. You ought to have a horse.
+- `fartravel·d3f97c`: It is a horse from the plains. It is a sound one. It will come to you if you whistle.
+- `fartravel·082170` go: You ride for three days. In the evenings the horse lies down, and you lie against it, out of the wind.
+- `fartravel·940b1b`: The grass does not end. On the second day you stop looking for the end of it.
 - `fartravel·260667` verb: Ask about travel
 - `fartravel·dfd199`: ${L.town} · ${dir} of the four lands
 - `fartravel·17abc2`: That is ${cst} coin. You have ${S.gold}.
 - `fartravel·c74395`: ${S.world.horse.name} is yours. Whistle, out of doors.
-- `fartravel·442916`: Ship's papers. The north is open to you, such as it is.
-- `fartravel·a345ba`: A roost token. Warm, for brass.
-- `fartravel·9c88c8`: A vine-hook. It is already looking for something to bite.
+- `fartravel·a49d67`: These are ship's papers. The north is open to you now.
+- `fartravel·8210db`: It is a roost token. The brass is warm.
+- `fartravel·872d90`: It is a vine-hook. It moves a little, in your hand.
 - `fartravel·ab233d`: In ${L.town} I bought ${F.NEED[need]}${need === 'ship' ? ', or the papers for one' : need === 'dragon' ? ', or the hire of one' : ''}.
-- `fartravel·4bc345`: Hook shot fitted. Sixty paces. Mind your fingers.
+- `fartravel·fce91e`: The hook shot has been fitted. It will reach for sixty paces. Mind your fingers.
 - `fartravel·d6ea71`: The fare is ${o.fare} coin. You have ${S.gold}.
-- `fartravel·dd0a1b`: Not with something after you.
-- `fartravel·1663ba`: The country eases off a little. It was nothing personal.
-- `fartravel·0d1009`: ${cap(L.zoneName || 'This country')}: people cross it with ${F.NEED[L.need]}. You have feet. Everything here will be harder. The ${WAYS[dirOfLand(L)].post.toLowerCase()} in town can help.
-- `fartravel·b90cbf`: Two notes. Nothing comes. You do not own a horse.
-- `fartravel·9a6b2b`: Two notes. ${h.name} comes, looking at the scenery with suspicion.
+- `fartravel·2a694d`: You cannot do that while something is after you.
+- `fartravel·0ebeb5`: The country gets easier now. You know how to walk in it.
+- `fartravel·9be0b6`: This is ${cap(L.zoneName || 'a new country')}. The people here cross it with ${F.NEED[L.need]}, and you are on foot. It will be hard going. They can help you with that in town, at the ${WAYS[dirOfLand(L)].post.toLowerCase()}.
+- `fartravel·638bdb`: You whistle, and nothing comes. You have not got a horse.
+- `fartravel·537622`: You whistle, and ${h.name} comes, looking about at everything.
 
-### farwords.js (806 lines)
+### farwords.js (797 lines)
 - `farwords·73cbb4` folk: the Skerrymen
 - `farwords·104e07` god: the One-Eyed Wanderer
 - `farwords·b7e111`: the Storm-Father
 - `farwords·d83145`: the Lady under the Ice
-- `farwords·a30350` greet: You are far from your own hearth. Sit at ours, then, and do not touch the good axe.
-- `farwords·4171a0`: Weather coming. There is always weather coming.
+- `farwords·e29cba` greet: You are a long way from your own fire. Come and sit at ours. My mother's place is empty, you may have that one.
+- `farwords·c0dfb8`: There is weather coming. You had better stay until it has gone over. Everybody who did not stay is still out there.
 - `farwords·80a08d` oath: By rope and by ring
 - `farwords·5e0a82` folk: the Windborn
 - `farwords·639510`: Mother of Herds
 - `farwords·35b9af` god: the Endless Blue Sky
 - `farwords·4c2ee7`: the Grey Wolf Mother
 - `farwords·9c50a1`: the Wind that Counts the Dead
-- `farwords·be4772` greet: You walked here? On your feet? I am sorry for your family.
-- `farwords·4cb441`: Drink first. Then say what you want. That is the order of things.
+- `farwords·6e58c6` greet: You walked here? On your feet? Then somebody must have taken your horse. Sit down, and tell me who it was.
+- `farwords·792e1f`: Drink first. After that you can tell me what you want. My father used to say that nobody lies with a cup in his hand. He was wrong, but we still do it.
 - `farwords·b3400a` oath: Under the Sky
 - `farwords·eb45aa` food: dried mutton
 - `farwords·a322e6` folk: the People of the Hundred Bridges
@@ -470,9 +483,9 @@ In the order it sits in the code, file by file.
 - `farwords·261f9a`: Minister of Rivers
 - `farwords·ad34c3` god: the Jade Clerk of Heaven
 - `farwords·f07259`: the Dragon under the River
-- `farwords·4cb16a`: the Kitchen God, who tells on everybody
-- `farwords·e123d5` greet: You have paperwork? No? Then you do not exist yet. Tea while you wait to exist.
-- `farwords·00b1e8`: Honoured guest. That is a form of words. We shall see.
+- `farwords·f3174c`: the Kitchen God, who tells Heaven what he has seen
+- `farwords·cfdbc8` greet: Have you any papers? No? Then I will write you one. It will only say that you were here, and that you were thirsty. That is enough to begin with.
+- `farwords·c7e087`: You are our guest. I am supposed to say that. I would like to be able to mean it, so I hope that you will stay for a while.
 - `farwords·fd9811` oath: By my ancestors, who are watching
 - `farwords·524b77` food: steamed buns
 - `farwords·cd9545` folk: the Children of the Fifth Sun
@@ -481,24 +494,24 @@ In the order it sits in the code, file by file.
 - `farwords·a7a528` god: the Feathered Serpent
 - `farwords·6462a6`: the Smoking Mirror
 - `farwords·510822`: the Hungry Sun
-- `farwords·6c5408` greet: You are just in time. For what, I will tell you after you have agreed.
-- `farwords·d5cab7`: The calendar said a stranger. The calendar did not say he would be so damp.
+- `farwords·6a89e1` greet: You have come at the right time. I do not know yet what it is the right time for. The calendar has been empty for this day, and I had been worried about it.
+- `farwords·a4a652`: The calendar said that there would be a stranger. It did not say that you would look so tired.
 - `farwords·01001f` oath: By the count of days
 - `farwords·0b7987` drink: bitter chocolate
 - `farwords·15754b` folk: the Hill Folk of the Old Stones
 - `farwords·b63456`: Queen under the Hill
 - `farwords·b32be3` god: the Horned One
 - `farwords·21e172`: the Three Washers at the Ford
-- `farwords·3df9b6`: the Good People, whom it is wiser not to name
-- `farwords·01dc06` greet: Do not eat anything they offer you under the hill. This is over the hill. Have some soup.
-- `farwords·75fcfa`: You have the look of someone a story is about to happen to.
+- `farwords·93e2b6`: the Good People, whom we do not name
+- `farwords·04eaba` greet: If anybody offers you food under the hill, then you must not take it. My brother did. This is only soup, and it is from this side.
+- `farwords·c54db6`: You look like somebody to whom something is going to happen. I have seen that look before. Will you have some soup first?
 - `farwords·5ffdc5` oath: By oak, ash and thorn
 - `farwords·a3cb37` folk: the People of the Long Road
 - `farwords·595efb` god: the One who Wrote the Sand
 - `farwords·762bdd`: the Djinn of the Empty Quarter
 - `farwords·e6672d`: the Star that Guides
-- `farwords·2822d6` greet: Peace on you. And shade. Shade first, in fact.
-- `farwords·1ef526`: A guest is a gift. A guest who buys something is a better gift.
+- `farwords·a59b90` greet: Peace on you, and shade. Come in out of the sun. You can talk when you have stopped seeing two of me.
+- `farwords·bcef23`: A guest is a gift. We say that to everybody. I have had some that I would have liked to give back, but I do not think that you are one of those.
 - `farwords·50759f` oath: On my father's beard
 - `farwords·166c98` food: dates and flatbread
 - `farwords·a02a6e` folk: the People of the Great Tree
@@ -507,17 +520,17 @@ In the order it sits in the code, file by file.
 - `farwords·20c531` god: the Spider who Owns All Stories
 - `farwords·b26f3b`: the Sky Father who Moved Away
 - `farwords·d26ade`: the Lady of Sweet Waters
-- `farwords·5cc330` greet: You have arrived. That is the easy part of a journey; now you must explain yourself.
-- `farwords·ef0d08`: Sit. The story of why you are here can wait until the food has been insulted properly.
+- `farwords·2c6555` greet: You have arrived. That was the easy part. Now you have to tell us who your people are, and we shall see if any of them have married any of ours.
+- `farwords·40d127`: Sit down. You can tell me why you have come when you have eaten. If you tell me first then the food goes cold, and my wife will blame me for it.
 - `farwords·d41165` oath: By the stool of my mothers
 - `farwords·3e5483` food: groundnut stew
 - `farwords·279419` folk: the Citizens
 - `farwords·3b3341`: First Citizen
-- `farwords·0cf18c` god: the Thunderer, who cannot keep his hands to himself
+- `farwords·bd8efe` god: the Thunderer
 - `farwords·7a765b`: the Grey-Eyed Lady
 - `farwords·4fbcf0`: the Lord of the Quiet House
-- `farwords·11a058` greet: A stranger! Good. Settle an argument. Can a man step in the same river twice?
-- `farwords·606738`: You may vote on it, once you have lived here thirty years and own an olive tree.
+- `farwords·9bb437` greet: Good, a stranger. Sit here, between us. We have been arguing about this since the spring, and neither of us can remember which side he began on.
+- `farwords·b2be74`: You may vote on it, when you have lived here for thirty years, and have planted an olive tree. It is not to be unkind. An olive takes thirty years.
 - `farwords·f790f3` food: olives and hard cheese
 - `farwords·30bf0a` drink: watered wine
 - `farwords·7037d6` folk: the People of the Thousand Shrines
@@ -526,9 +539,9 @@ In the order it sits in the code, file by file.
 - `farwords·83e23e`: Keeper of the Sacred Elephants
 - `farwords·7981eb` god: the Dancer who Ends the World
 - `farwords·db25fc`: the Blue One with the Flute
-- `farwords·167bbf`: the Remover of Obstacles, who is busy
-- `farwords·cb7506` greet: You must eat. No. More than that. You are insulting my grandmother.
-- `farwords·b5a000`: Everything that happens has happened before. Last time you were taller.
+- `farwords·e1b273`: the Remover of Obstacles
+- `farwords·58bf9b` greet: You must eat. Have some more of it. My grandmother is watching you from behind that curtain, and she has not smiled since last Tuesday.
+- `farwords·921718`: All of this has happened before. You came in, and you stood there. Last time I did not get up, and I have been sorry for it ever since.
 - `farwords·9cbb5a` oath: By the river
 - `farwords·597582` food: lentils and rice
 - `farwords·1c01e7` folk: the Bearded Folk under the Mountain
@@ -537,8 +550,8 @@ In the order it sits in the code, file by file.
 - `farwords·b92363` god: the Maker at the First Forge
 - `farwords·847403`: the Mother of Ore
 - `farwords·9b4a07`: the Hammer that Fell
-- `farwords·15e233` greet: State your business. Then state it again, slower, to the clerk.
-- `farwords·331fa0`: We have a word for surface folk. It means "temporarily upright".
+- `farwords·5cc46e` greet: Tell me what you have come for. Now would you tell the clerk, more slowly? He is a hundred and ninety, and he will not let anybody else hold the pen.
+- `farwords·2ae7a3`: We do not see many people from up there. We used to have a word for you. It was not a kind one, and I have told the young ones not to use it.
 - `farwords·3789c6` oath: By my beard, and my father's
 - `farwords·37bb3c` food: cave mushrooms in dripping
 - `farwords·9e18fd` folk: the People of the Rising Isles
@@ -547,37 +560,36 @@ In the order it sits in the code, file by file.
 - `farwords·ff8cd5` god: the Sun Lady in her Cave
 - `farwords·78dbb2`: the Eight Million Small Gods
 - `farwords·2e0a97`: the Fox Messenger
-- `farwords·227142` greet: Shoes. Off. Now you may be welcome.
-- `farwords·f5d443`: The blossoms were better last week. You should have come last week.
+- `farwords·1b5343` greet: Would you take off your shoes? Thank you. Now you are inside. Before that you were only in the doorway.
+- `farwords·b5ce82`: You should have come last week, for the blossom. No, I am glad that you did not. They fall, and people look at each other afterwards and do not know what to say.
 - `farwords·3825b4` drink: rice wine, warm
 - `farwords·c19339` folk: the Marsh Kin
 - `farwords·196147`: Keeper of the Hut on Legs
 - `farwords·935648` god: the Grandmother with Iron Teeth
 - `farwords·8842cb`: the Deathless One
 - `farwords·77da30`: the Firebird
-- `farwords·6f93ac` greet: You have come of your own will, or were you sent? Answer carefully. The fence is listening.
-- `farwords·6f76b9`: Sit, eat, be warm. Then we discuss what you owe.
+- `farwords·822e44` greet: Did you come here because you wanted to, or did somebody send you? I have to ask. The fence listens to the answer.
+- `farwords·c82e5c`: Sit down, and eat, and get warm. When you are warm we will talk about what it costs. It is never money.
 - `farwords·39d6e6` oath: By my mother's spoon
 - `farwords·dcb33d` folk: the Cliff-House People
 - `farwords·b3cfda`: Speaker for the Corn
 - `farwords·6d4933` god: Grandmother Spider
 - `farwords·4f6d03`: the Humpbacked Flute Player
 - `farwords·cc75d0`: Coyote, who meant well
-- `farwords·9c8b77` greet: You climbed the ladder. Most people shout from the bottom. That is in your favour.
-- `farwords·c54b8f`: Coyote came this way last week, looking like a traveller. We are watching you.
+- `farwords·e01804` greet: You came up by the ladder. Most people stand at the bottom, and shout. Sit down, you must be tired.
+- `farwords·83e674`: Coyote came by here, last week. He looked just like a traveller. So we are being very polite to everybody.
 - `farwords·d32c4c` food: blue corn bread
 - `farwords·8c9308` drink: cactus water
 - `farwords·72f7a7` folk: the Machine-Tenders
 - `farwords·2a5eb6` titles: Chief Reckoner
 - `farwords·e81086`: First Abacus
 - `farwords·e47b23`: Keeper of the Hum
-- `farwords·55002b`: the Makers, who will return when the sum is done
+- `farwords·c22e91`: the Makers, who will come back when the sum is done
 - `farwords·5cb2c5`: the Great Remainder
-- `farwords·40dc2d` greet: You are number four thousand and twelve. Do not lose it.
-- `farwords·ec88a1`: Please do not lean on that. It has been counting since before your people had shoes.
+- `farwords·cd5953` greet: You are number four thousand and twelve. Would you try to remember it? The last one forgot, and we have never known where to put him.
+- `farwords·37d9b8`: Please do not lean on that. It has been counting for a very long time. We do not know what happens if it is interrupted.
 - `farwords·e5a5a8` oath: To the last decimal
-- `farwords·44639b` food: grey paste, three flavours
-- `farwords·9b5df5` drink: oil. No, the other jug
+- `farwords·71e7f8` drink: warm water, from the boiler
 - `farwords·f30aed` folk: the Drowned-Born
 - `farwords·127180`: Pearl Regent
 - `farwords·5b7fd0`: Speaker for the Deep
@@ -585,28 +597,28 @@ In the order it sits in the code, file by file.
 - `farwords·0a8140` god: the Mother of Tides
 - `farwords·d3a38c`: the Thing that Sank the First Ship
 - `farwords·2806e7`: the Moon, who pulls
-- `farwords·88cc0d` greet: You breathe the dry stuff? All day? How tiring for you.
-- `farwords·7b223e`: Mind the floor. It comes and goes.
+- `farwords·fa24a0` greet: You breathe the dry sort? All day long? Does it not hurt? Come and sit nearer to the edge.
+- `farwords·cedfff`: Be careful of the floor. It is there when the tide is out.
 - `farwords·08900a` oath: By the ninth wave
-- `farwords·70f7d8` drink: water, salted to taste
+- `farwords·3740dc` food: raw shellfish
 - `farwords·0e2103` folk: the Cinder-Kin
 - `farwords·c52c84`: Lady of the Slow Fire
 - `farwords·42d3ca`: Keeper of the Vent
 - `farwords·3274fa` god: the Mountain, when it is awake
 - `farwords·26fb28`: the First Spark
 - `farwords·619a72`: the Salamander Mother
-- `farwords·606619` greet: You are sweating. Good. We do not trust the dry ones.
-- `farwords·8023b4`: If the ground hums, walk. If it stops humming, run.
+- `farwords·6b7c07` greet: You are hot. Good. The ones who come here and are not hot turn out not to have been people.
+- `farwords·744cbe`: If the ground hums, then you should walk. If it stops humming, then you should run. We teach the children that before we teach them to talk.
 - `farwords·17c87b` oath: By the fire that does not go out
-- `farwords·9fc6ce` food: anything, very well done
+- `farwords·61a4ab` drink: hot spring water
 - `farwords·390b09` folk: the Sky-Herders
 - `farwords·007346`: Mistress of Tethers
 - `farwords·19f94e`: Cloud Shepherd
 - `farwords·f200a6` god: the Four Winds, who do not agree
 - `farwords·79328c`: the Great Roc
 - `farwords·9501b4`: the Hole in the Sky
-- `farwords·eec536` greet: Do not look down. Everybody looks down. Then we have to fetch them.
-- `farwords·77fa00`: Tie yourself to something. Not that. That is somebody's grandmother.
+- `farwords·e30ff9` greet: Do not look down. Everybody does it once. If you feel yourself going, then sit, and call out, and somebody will come and hold your belt.
+- `farwords·79d364`: Tie yourself on to something. Not to that one. It is my mother's line, and she has only just gone to sleep.
 - `farwords·be8040` oath: By the long drop
 - `farwords·c2a816` food: cloudberries and dried bird
 - `farwords·4c20a4` drink: rain, caught fresh
@@ -616,39 +628,34 @@ In the order it sits in the code, file by file.
 - `farwords·f5bfd2` god: the Ferryman, who is owed
 - `farwords·c1c3b9`: the Long Sleep
 - `farwords·4dd1a6`: the Last Candle
-- `farwords·834b52` greet: You are alive. Do not apologise; it will pass.
-- `farwords·bc025d`: We keep regular hours. All of them.
+- `farwords·f91383` greet: You are alive. You need not be sorry about it. We were, once, and we do not hold it against anybody. Would you let me feel your hand? Only for a moment.
+- `farwords·38af3c`: We are always in. You may come whenever you like. Nobody comes, as a rule, until there is no help for it.
 - `farwords·39b515` oath: On my own grave
-- `farwords·2fb4b5` food: none, thank you
-- `farwords·ffed6b` drink: the memory of wine
+- `farwords·cc66e8` drink: old wine, only for the smell
 - `farwords·ca4101` folk: the Green Courts
 - `farwords·63d8b1` titles: Summer Queen
 - `farwords·7f5814`: Lord of the Hunt
 - `farwords·7472e0`: Lady of Thorns
 - `farwords·9c1b37` god: the Oldest Tree
 - `farwords·3a4212`: the Wild Hunt
-- `farwords·9314d4` greet: Give me your name. No, do not actually give it. Lend it. Briefly.
-- `farwords·f118b2`: You may stay a night. Our nights vary in length.
+- `farwords·cfef4f` greet: Would you give me your name? No, do not. I ought not to have asked you. It was habit. Only tell me what I should call out, if I saw you walking the wrong way.
+- `farwords·361bbb`: You may stay for one night. I must tell you that they are not all the same length. A man stayed here for one night, and his children were old.
 - `farwords·8c1e54` oath: By leaf and bargain
-- `farwords·320e83` drink: dew, they say
+- `farwords·ee0967` food: white fruit, from under the hill
 - `farwords·4e16ad` folk: the Beast-Kin
 - `farwords·b82606` god: the First Beast
 - `farwords·c349cb`: the Moon who Made Us Howl
 - `farwords·bb15ba`: the Hunter we Ate
-- `farwords·baf05a` greet: You smell of soap. Why would anyone do that to themselves?
-- `farwords·a4eb4d`: Show your teeth. ...Hm. Well, you tried.
+- `farwords·0455cf` greet: You smell of soap. It is not a bad smell. We have only been trying to think what sort of an animal it was.
+- `farwords·5ad2cd`: Show me your teeth. That is how we say good morning. ...Yes. That was a good try. You must not mind them, they are only laughing because they are shy.
 - `farwords·fea8b0` oath: By tooth and tail
-- `farwords·bc7cbb` food: meat. You do not need to know more
-- `farwords·6c3553` drink: the river, straight
 - `farwords·af65e2` folk: the Free Captains' Get
 - `farwords·feeba4` titles: Pirate Queen
 - `farwords·08d169` god: the Sea, who takes a tenth
 - `farwords·e94ac4`: Old Hob at the Bottom
-- `farwords·40e415`: Lady Luck, the faithless
-- `farwords·f8b80e` greet: Keep your hands where I can see them and your purse where I can reach it.
-- `farwords·9bc1e3`: Everything here is for sale. Some of it is even ours.
+- `farwords·f0e577` greet: Keep your hands on the table, where I can see them, and I will do the same. There. Now we can be friends.
+- `farwords·89872a`: It is all for sale. You had better not ask me where it was before. I will tell you one thing, nobody was hurt for that cheese.
 - `farwords·3bd405` oath: On the black flag
-- `farwords·d206df` food: ship's biscuit, with residents
 - `farwords·00a2ce`: snow to the knee, black rock, and a sky that goes green at night
 - `farwords·b2594d`: cliffs straight into cold water, with a village on every scrap of flat
 - `farwords·d142ed`: pines, more pines, and things that step between them when you look away
@@ -661,20 +668,20 @@ In the order it sits in the code, file by file.
 - `farwords·556452`: trees so tall the ground never dries, and ruins under every root
 - `farwords·68dda8`: strangler vine
 - `farwords·b4f874`: black water, drowned trees, and lights that are not lanterns
-- `farwords·83cbe4`: more islands than anyone has counted, each with its own opinion
-- `farwords·cbfbd2`: grey shingle, wrecks in the surf, and villages that do well out of bad weather
+- `farwords·988902`: more islands than anyone has counted, and on each of them a different language
+- `farwords·7c5527`: grey shingle, wrecks in the surf, and villages where every house has a ship's timber over the door
 - `farwords·d399f9`: drowned sailor
 - `farwords·c67691`: heather, standing stones, and rain that comes at you sideways
 - `farwords·28de65`: cattle thief
 - `farwords·2a2e79`: mountains with their heads in cloud, and monasteries where no building should be
 - `farwords·0af957`: snow leopard
-- `farwords·c10928`: black glass, slow red rivers, and air that tastes of matches
-- `farwords·d8cec9`: rocks hanging in the air on nothing, tied together with rope bridges and hope
+- `farwords·8f3a77`: black glass, slow red rivers, and air that tastes of a struck match
+- `farwords·9b1903`: rocks hanging in the air on nothing, tied together with rope bridges
 - `farwords·3af79f`: storm spirit
 - `farwords·0a7c91`: mushrooms the size of oaks, lit from inside, in a cavern with weather of its own
 - `farwords·b5ae0d`: spore walker
 - `farwords·173696`: blind fisher
-- `farwords·57979d`: crystals growing like wheat, humming one note you feel in your teeth
+- `farwords·14acec`: crystals growing like wheat, and one note, so low that you feel it in your teeth
 - `farwords·af8c91`: crystal thief
 - `farwords·ce93c4`: gears as big as mills half buried in the ground, some still turning
 - `farwords·76179f`: clockwork soldier
@@ -685,91 +692,89 @@ In the order it sits in the code, file by file.
 - `farwords·aa6745`: whole mountains cut into green steps, with water running down every one
 - `farwords·93a0ed`: water buffalo gone wild
 - `farwords·49010e`: river dragon
-- `farwords·e9c15e`: tax collector
+- `farwords·5f2705`: terrace bandit
 - `farwords·c4f0f5`: one great brown river, a green stripe either side of it, and desert beyond
 - `farwords·903c5c`: white rock, grey-green trees, blue water, and a ruin on every hill
 - `farwords·a3193c`: tidy fields, red gates, and a castle on the one steep hill
 - `farwords·47ef20`: masterless swordsman
 - `farwords·4954aa`: a wood where it is always just after sunset, and the paths move
 - `farwords·f911ea`: hound of the hunt
-- `farwords·1e4c9d`: everything twice the size it should be, including the doors
+- `farwords·c53816`: a country where everything is twice the size that it should be, and the doors are too heavy to open
 - `farwords·81495f`: very large crow
 - `farwords·b58287`: a river of blue ice a mile thick, with things frozen in it looking out
 - `farwords·cfd8a1`: lost expedition
-- `farwords·b296ab`: trees standing on their toes in salt water, and no ground you would call ground
+- `farwords·e32e4f`: trees standing up on their roots in salt water, and nowhere to put your foot
 - `farwords·eca6e4`: drowned-born raider
 - `farwords·804a6e`: trees older than writing, with whole villages built up their trunks
 - `farwords·49e2b2`: a flat land on top of cliffs nobody has climbed, where old things never died out
 - `farwords·c462a9`: thunder lizard
-- `farwords·b3f47c`: big-game hunter
-- `farwords·3c5b0e`: ground that hisses, pools in colours water should not be, and a smell of eggs
+- `farwords·ef4993`: ground that hisses, and hot pools, in colours that water should not be
 - `farwords·8efb22`: steam elemental
-- `farwords·9b524f`: bathhouse owner
+- `farwords·503eb6`: scalded thing
 - `farwords·a02061`: a city bigger than any living one, empty, with trees in the throne rooms
 - `farwords·20181c`: forgotten guard
 - `farwords·a3b7e4`: pigeon swarm
 - `farwords·c98a8c`: open ocean with no bottom the lead has ever found, and something under it
 - `farwords·f0fe9b`: nothing underfoot at all for a long way, and nests on the peaks that poke through
-- `farwords·013a44`: the nicest country you have ever seen, which should worry you
+- `farwords·b7a72a`: a soft green country, with apples on the trees, and not one gate that is locked
 - `farwords·6ebae2`: scarecrow that moved
 - `farwords·e1c198`: cider-mad boar
-- `farwords·347e12`: very polite cult
-- `farwords·65730c`: {R} has ruled {L} for forty years and is tired of it in a way that shows
-- `farwords·d7c43d`: someone to do the things {Rn} no longer can
-- `farwords·661ff3`: {R} is nine years old, and the regent is the one to watch
-- `farwords·797444`: {R} took the seat last winter, and the last holder's head is still on the gate
-- `farwords·c3d18f`: {R} has not been seen in a year. The stewards say {Rn} is "at prayer"
-- `farwords·5b0ed9`: nobody to ask where {Rn} is
-- `farwords·9505b8`: {R} talks to {G} out loud, and lately {G} has been answering
-- `farwords·b5f9b4`: {R} bought the title, and runs {L} like a shop that must show a profit by spring
+- `farwords·3b7956`: smiling cultist
+- `farwords·8a006c`: {R} has ruled {L} for forty years, and is very tired
+- `farwords·4f00a3`: somebody to do the things that {Rn} is not able to do any more
+- `farwords·49f15a`: {R} is nine years old, and is told every morning by the regent what to say
+- `farwords·ce5901`: {R} took the seat last winter. The head of the last one is still over the gate, and {Rn} has to ride under it
+- `farwords·ebb682`: {R} has not been seen for a year. The stewards say that {Rn} is at prayer
+- `farwords·c35e8e`: nobody to ask where {Rn} has gone
+- `farwords·d520ca`: {R} talks to {G} out loud, and lately {G} has begun to answer
+- `farwords·b2ec11`: {R} bought the title, and counts at the end of every day whether it was worth it
 - `farwords·61e239`: a return on you
-- `farwords·c02b37`: {R} is the kindest ruler anyone remembers, and the treasury is empty because of it
-- `farwords·c5681f`: help that costs nothing, which is the dearest kind
-- `farwords·15969f`: {R} rules by the rope, and the people of {T} have learned to speak quietly
-- `farwords·291f48`: obedience, and failing that, an example
-- `farwords·f41c3a`: {R} shares the seat with a twin. They have not spoken in ten years; the servants carry notes
-- `farwords·9d299a`: you to take a side, loudly
-- `farwords·163e2c`: {R} wears the crown. Someone behind the chair moves the hand
-- `farwords·ffdfc8`: to be rescued, though {Rn} may not know it
-- `farwords·05d313`: {R} is dying, slowly and in public, and three heirs are being very attentive
-- `farwords·1a7d43`: {R} was chosen by lot from the whole town, and is still annoyed
-- `farwords·4ec4a6`: {R} holds {L} because nobody has managed to take it away yet
+- `farwords·c36268`: {R} is the kindest ruler that anybody can remember, and there is nothing left in the treasury because of it
+- `farwords·db2dbd`: help that costs nothing, because there is nothing to pay for it with
+- `farwords·acd24b`: {R} rules by the rope, and people in {T} have learned to speak quietly
+- `farwords·f17f45`: to be obeyed, and to have somebody made an example of
+- `farwords·947c1e`: {R} shares the seat with a twin. They have not spoken to each other for ten years, and the servants carry the notes
+- `farwords·99aebe`: {R} wears the crown, and somebody else, who stands behind the chair, says what is to be done
+- `farwords·5646e6`: to be rescued, although {Rn} may not know it
+- `farwords·f9b03c`: {R} is dying, very slowly, and there are three heirs in the house, who are all being kind
+- `farwords·170289`: {R} was chosen by lot, out of the whole town, and had been hoping for a quiet year
+- `farwords·da677e`: {R} holds {L} because nobody has yet been able to take it away
 - `farwords·e2cb8d`: more spears, or fewer enemies
-- `farwords·78bfa9`: {R} would rather be reading. {L} runs itself, badly
-- `farwords·146335`: the one book {Rn} does not have
-- `farwords·1ef909`: {R} died sixty years ago and has not let that interfere with the work
-- `farwords·71f48a`: There is no one ruler in {L}: a council of nine, who have never once all agreed. {R} speaks for them today
+- `farwords·5f841e`: {R} would sooner be reading, and people have to wait at the door until the end of the chapter
+- `farwords·b5ff49`: the one book that {Rn} has not got
+- `farwords·f6ef85`: {R} died sixty years ago, and has gone on coming to work
+- `farwords·866767`: {L} has no single ruler. It has a council of nine, who have never all agreed on anything. {R} speaks for them today
 - `farwords·3aca9f`: a decision, any decision
-- `farwords·9c012c`: {R} rules from a tent outside the walls of {T}, because {K} holds the hall
+- `farwords·ff0cc7`: {R} rules from a tent, outside the walls of {T}, because {K} has the hall
 - `farwords·eccff2`: the hall back
-- `farwords·f26f90`: {R} does nothing without asking {G}, and {G} takes a week to answer
-- `farwords·f8599c`: a sign, and you will do
-- `farwords·ff669b`: {R} is not a person. {P} do not seem to find this strange
-- `farwords·0aeb97`: respect, and something to eat
-- `farwords·51ba63`: {R} inherited at nineteen and means to be remembered, which is worrying everyone
-- `farwords·f7927d`: {R} counts every coin in {L} twice and spends none
+- `farwords·e85873`: {R} does nothing without asking {G}, and it takes {G} a week to answer
+- `farwords·f4d04d`: a sign, and it may be that you are the sign
+- `farwords·43b7b2`: {R} is not a person. {P} do not seem to find that strange, and will tell you how gentle {Rn} is with the children
+- `farwords·690fac`: to be treated with respect, and to have something to eat
+- `farwords·b81c3d`: {R} came to it at nineteen, and wants to be remembered for something, and does not much mind what
+- `farwords·61a49c`: {R} counts every coin in {L} twice, and has not bought a new coat for eleven years
 - `farwords·442e88`: it done cheap
-- `farwords·cc9a20`: {R} killed a monster thirty years ago and has been dining out on it since
-- `farwords·0862ce`: {R} came from somewhere else, married in, and is still called "the stranger" after twenty years
-- `farwords·bfab92`: {R} cannot leave the hall. The door will not allow it, and nobody will say why
-- `farwords·e78835`: the curse broken, or at least explained
-- `farwords·d082b0`: {R} is rarely sober and never wrong, which the council finds unbearable
-- `farwords·959a6b`: another round, and the western road cleared
-- `farwords·3b8d77`: {R} keeps the law to the letter, including the letters everyone wishes were never written
-- `farwords·e49d8e`: {R} has seen how {L} ends, and governs like someone running out the clock
+- `farwords·af7e7f`: {R} killed a monster, thirty years ago, and tells the story every night, and it is not quite true
+- `farwords·38e049`: {R} came here from somewhere else, to be married, and is still called "the stranger" after twenty years
+- `farwords·133f91`: {R} cannot leave the hall. The door will not let {Rn} by, and nobody will say why
+- `farwords·d4d084`: the curse to be broken, or at least to be told what it was for
+- `farwords·457515`: {R} is hardly ever sober, and has never yet been wrong
+- `farwords·631a5e`: another cup, and the western road cleared
+- `farwords·0d2e40`: {R} keeps the law to the letter, even where the letter is cruel, and does not sleep
+- `farwords·24fc4b`: {R} has seen how {L} will end, and is trying to be kind to everybody until then
 - `farwords·28a33f`: to be proved wrong
-- `farwords·dde34d`: {R} was a baker until the last three rulers died in one week
-- `farwords·6b76c9`: someone to tell {Rn} what rulers do
+- `farwords·5a81b4`: {R} was a baker, until the last three rulers all died in one week
+- `farwords·989bc5`: somebody to tell {Rn} what it is that a ruler does
 - `farwords·e73c94`: the Grey Cough
 - `farwords·fe9e00`: the Plague Doctor
 - `farwords·4199ac`: the coughing dead
 - `farwords·d741c0`: masked bearers
-- `farwords·9e992a`: emptying one village a week, moving along the road like a traveller
+- `farwords·7057ca`: emptying one village a week, and moving along the road at the pace of a cart
 - `farwords·bcd226`: a sealed hospital
 - `farwords·66afff`: the Wyrm of {W}
 - `farwords·0c427c`: the Old Wyrm
 - `farwords·72f522`: dragon cultists
-- `farwords·961e51`: taking a tenth of every herd and, lately, a tenth of every village
+- `farwords·75c782`: taking a tenth of every herd, and lately it has been a tenth of every village
 - `farwords·c53515`: the Quiet Hand
 - `farwords·c3373b`: the Whisperer
 - `farwords·c26011`: the converted
@@ -777,327 +782,326 @@ In the order it sits in the code, file by file.
 - `farwords·0ee6e6`: the Hundred Knives
 - `farwords·8ec44c`: the King of Knives
 - `farwords·4be54d`: hired blades
-- `farwords·ecac92`: a fort that used to be the ruler's
 - `farwords·4fc8a0`: the Thin Year
 - `farwords·4d8d52`: the Granary Lord
 - `farwords·548242`: starving wolves
 - `farwords·1c7eca`: crop blight walkers
-- `farwords·10348a`: starving {L} while one man's barns stay full
+- `farwords·16401a`: starving {L}, while there is one man whose barns are full
 - `farwords·e3e2de`: the Barrow King
-- `farwords·e6c925`: getting up, every night, in greater numbers
+- `farwords·58021f`: getting up, every night, and every night there are more of them
 - `farwords·d6ad24`: the Border War
 - `farwords·e28311`: the Marshal of the Other Side
 - `farwords·931856`: enemy soldiers
-- `farwords·d1f16d`: grinding {L} between two armies that have forgotten why they started
+- `farwords·dd019e`: grinding {L} between two armies, and nobody is left who remembers how it began
 - `farwords·34727f`: the Drowned Bride
 - `farwords·e1e8ab`: drowned things
-- `farwords·e27311`: climbing the hill a hand's width a day, and not going down again
+- `farwords·616922`: climbing the hill, by the width of a hand each day, and not going down again
 - `farwords·6c331e`: the Beast of {W}
 - `farwords·8819ce`: things it has bitten
 - `farwords·033963`: hunters gone feral
 - `farwords·449006`: clockwork soldiers
-- `farwords·0bc609`: humming under {L}, a little louder each week, and the wells have gone dry to feed it
+- `farwords·807578`: humming under {L}, a little louder every week, and it has drunk all the wells dry
 - `farwords·cb891b`: the Coven of Three
 - `farwords·af1f71`: the Eldest Sister
 - `farwords·0744d2`: cursed villagers
-- `farwords·ffe094`: collecting on bargains the grandparents of {T} made and did not mention
+- `farwords·ef312a`: collecting on promises that the grandparents of {T} made, and never told anybody about
 - `farwords·36fddb`: the Long Winter
 - `farwords·72d35e`: the Frost Queen
 - `farwords·d2aca0`: snow wraiths
-- `farwords·f6af35`: not ending. It is the third June with snow
+- `farwords·09ec60`: not coming to an end. This is the third June with snow in it
 - `farwords·56ddd0`: the Ember Prince
-- `farwords·c38b8b`: walking across {L} at the pace of a man, and nothing puts it out
+- `farwords·afe8a1`: walking across {L}, as slowly as a man walks, and nothing will put it out
 - `farwords·613953`: the Black Tide
 - `farwords·876fbc`: the Admiral of the Black Tide
-- `farwords·0cb87d`: taking every ship, then every harbour, then the towns behind them
+- `farwords·a78ed5`: taking every ship, and then every harbour, and then the towns behind them
 - `farwords·0385eb`: the Giant King
 - `farwords·8a5617`: the giant's dogs
 - `farwords·be360a`: the Lord of the Hunt
 - `farwords·2e5a3a`: hounds of the hunt
-- `farwords·2c5eb5`: taking one child from every seventh house, as agreed, though nobody alive agreed it
+- `farwords·a3f777`: taking one child from every seventh house, because of an agreement that nobody alive remembers making
 - `farwords·812e4f`: the Creditor
 - `farwords·bd03bf`: bound sinners
 - `farwords·6fe207`: contract devils
-- `farwords·b20efe`: calling in a loan a dead ruler signed, with {L} as the security
+- `farwords·0d6c9d`: asking for the money that a dead ruler borrowed, and he had put down {L} against it
 - `farwords·ccd01f`: a counting-house with no windows
 - `farwords·c75b9d`: the Hive Mother
 - `farwords·a59585`: giant locusts
 - `farwords·95a2e0`: the hollowed
-- `farwords·af1772`: eating {L} from the south up, down to the thatch
+- `farwords·7451cf`: eating {L}, from the south upward, right down to the thatch
 - `farwords·d1dea5`: the Deep Thing
 - `farwords·b32937`: what the miners woke
 - `farwords·a255b9`: cave crawlers
 - `farwords·b000bc`: the Assessment
 - `farwords·6a4358`: the Assessor
 - `farwords·fbb270`: tax soldiers
-- `farwords·ac3e29`: taking {L} apart by paperwork, one farm at a time, all of it legal
+- `farwords·f3e483`: taking {L} to pieces with papers, one farm at a time, and all of it is quite legal
 - `farwords·e8edb3`: the Half-Woken God
 - `farwords·91c2c4`: the faithful
 - `farwords·92505f`: walking idols
-- `farwords·52d3e7`: changing the country to suit itself: the rivers run uphill on feast days
-- `farwords·556e7e`: a temple grown, not built
+- `farwords·93d673`: changing the country to suit itself, so that on feast days the rivers run uphill
+- `farwords·8bdf79`: a temple that was grown, and not built
 - `farwords·82c4b3`: the Guild Below
 - `farwords·28dead`: the Beggar King
 - `farwords·1e50dd`: sewer knives
 - `farwords·b4623e`: bought watchmen
-- `farwords·0e5142`: owning {T} from underneath, so that even the locks pay rent
+- `farwords·329205`: owning {T} from underneath, until there is not a door in it that has not been paid for twice
 - `farwords·e39734`: the old sewers, furnished
 - `farwords·f1fa05`: the Standing Storm
 - `farwords·e06d2b`: the Storm Caller
 - `farwords·47d509`: storm spirits
 - `farwords·d92cad`: lightning-struck men
-- `farwords·75aa1e`: sitting over {L} for a year without moving, and it is getting lower
+- `farwords·97c57b`: sitting over {L}. It has not moved for a year, and it is getting lower
 - `farwords·6b6db1`: the Old Family
 - `farwords·5264e9`: the Countess
 - `farwords·139fff`: bats that carry messages
 - `farwords·74c168`: pale footmen
-- `farwords·5d7ee4`: inviting the best people of {T} to dinner, one at a time
+- `farwords·a8e9ea`: asking the best people of {T} to dinner, one at a time, and they do not come home the same
 - `farwords·166f9b`: the Chain-Master
 - `farwords·c934b6`: broken guards
 - `farwords·decd4a`: the Archmage
-- `farwords·11b7a9`: trying something. Nobody knows what, but the sheep have started talking
+- `farwords·2b7bf9`: trying something. Nobody knows what it is, but the sheep have begun to speak
 - `farwords·874189`: the Moon Sickness
 - `farwords·c4b168`: the First Bitten
 - `farwords·7981ed`: wolves that open doors
 - `farwords·83d670`: hunters who went wrong
-- `farwords·86522f`: spreading: three more howls every full moon, and some of them are neighbours
+- `farwords·5df5cd`: spreading. There are three more howls at every full moon, and some of them are neighbours
 - `farwords·296ff7`: the Rising of the Low
 - `farwords·a7b3f6`: the Barefoot Captain
 - `farwords·db232e`: turned soldiers
 - `farwords·738452`: angry farmers
-- `farwords·c101a2`: burning tax barns, and half of {T} is quietly cheering
+- `farwords·a5b81d`: burning the tax barns, and at night half of {T} goes up on the roof to watch
 - `farwords·6b0539`: the Thing in the Bay
 - `farwords·4bc7a9`: drowned sailors
 - `farwords·65c7d8`: sea cultists
-- `farwords·00dab1`: taking boats whole, so the fish market has been shut a month
+- `farwords·8828d1`: taking boats, whole, with everybody in them, and there has been no fish market for a month
 - `farwords·084698`: your own double
 - `farwords·b48178`: mirror hounds
 - `farwords·800c7a`: the replaced
-- `farwords·72eb2d`: replacing people in {T} with copies that are a little too helpful
+- `farwords·f40e25`: putting copies of people into {T}, in place of the real ones, and the copies are kinder
 - `farwords·0bd0f2`: the dream-eaten
-- `farwords·f1cb18`: putting whole streets to sleep, and they do not wake
+- `farwords·66fefb`: sending whole streets to sleep, and they do not wake up
 - `farwords·a2ffdf`: the Gold Baron
 - `farwords·f33d90`: claim jumpers
-- `farwords·eea1f2`: tearing up the country for gold, and the farms with it
+- `farwords·18e429`: tearing up the country to look for gold, and the farms along with it
 - `farwords·da986d`: the first strike, a mile deep
 - `farwords·f89294`: the True Flame
 - `farwords·26d159`: the purified
-- `farwords·edbb89`: burning books first, as these things do, and working up
+- `farwords·6d7834`: burning books, to begin with, and it has not stopped at books
 - `farwords·25cb54`: the Many-Headed
-- `farwords·451aac`: crossing {L} in strides, and where it steps there is a lake afterwards
-- `farwords·ed1ce7`: its footprint, where something has hatched
+- `farwords·371c82`: crossing {L}, and wherever it puts its foot there is a lake afterwards
+- `farwords·b461e9`: its own footprint, where something has hatched
 - `farwords·37e46e`: the Dead Fleet
 - `farwords·fbaf26`: the Gravelord's Herald
 - `farwords·a7c662`: drowned marines
-- `farwords·941c60`: a beached flagship, crewed and waiting
+- `farwords·984e6c`: a flagship, run up on the beach, with its crew still at their places
 - `farwords·24c9f0`: the Overgrowth
 - `farwords·69fc24`: the Green Crown
 - `farwords·75d9a7`: walking trees
-- `farwords·e31a13`: swallowing a field a day, and the people in it come out changed
-- `farwords·5c0ce1`: The ruler started it, by accident, and has been paying to keep that quiet.
-- `farwords·cbd9fd`: The ruler started it on purpose.
+- `farwords·1ce622`: swallowing a field every day, and the people in it come out changed
+- `farwords·dbcef1`: It was the ruler who began it, by accident, and who has been paying people not to say so.
+- `farwords·ae8280`: It was the ruler who began it, and it was on purpose.
 - `farwords·8deebe`: {B} is the ruler's child.
-- `farwords·1bb068`: {B} was the last ruler, who did not die as reported.
-- `farwords·7831c4`: {B} is right, as it happens, and the question is what to do about someone who is right and killing people.
-- `farwords·6c48c1`: It can be ended tomorrow, at a price the ruler will not pay and the people would.
-- `farwords·e08a69`: It has happened here every hundred years, on the day, and the last cure is written down in a book someone burned.
-- `farwords·17b5c5`: The cure is worse, and three people know it.
-- `farwords·22e71a`: {N} has been helping {K} from inside {T}, for a reason that is hard to argue with.
-- `farwords·7f5f00`: There are two of them. Everyone thinks there is one.
-- `farwords·8ad11b`: It is a distraction. The real thing is happening quietly at {W}.
-- `farwords·8724e1`: {K} is protecting {L} from something bigger, and badly.
-- `farwords·03a127`: {G} sent it. The priests know. They have been arguing for a year about whether to say.
-- `farwords·d4320a`: It only takes people who made a certain promise, and half of {T} made it.
-- `farwords·74ca87`: The town is profiting from it, and the council would like it managed, not ended.
-- `farwords·930dd2`: It is the counting-machines again: {K} began the week the hum started.
-- `farwords·4f40e3`: Someone from the Vale is behind it. Someone you have met.
-- `farwords·fe8c80`: It was sent from a land that has already fallen, to soften this one up.
-- `farwords·abcc93`: {B} wants to stop and cannot.
-- `farwords·8b2d36`: {B} has already been killed twice. It did not take.
-- `farwords·469d71`: The one person who knows how to end it is in the ruler's dungeon for saying so.
-- `farwords·851c7f`: What everyone calls {K} is two enemies fighting each other, with {L} in the middle.
-- `farwords·16a785`: The hero who was sent before you joined the other side, and is good at it.
-- `farwords·1f0853`: It is a test. Someone is watching to see who {L} sends.
-- `farwords·4900c2`: Ending it will end the thing that makes {L} rich.
-- `farwords·33f53e`: The ruler means to use it, once you have weakened it.
-- `farwords·9efc38`: {P} did something to deserve it, a long time ago, and the debt is honest.
-- `farwords·6cb696`: {B} is a child. A real one. Somebody gave a child that much power and left.
-- `farwords·1115fc`: It is not here for {L} at all. It is here for you.
-- `farwords·254818`: {N} loves {B}, and will ask you, at the worst moment, not to.
-- `farwords·c3bc0a`: The map everyone uses is wrong on purpose.
-- `farwords·da7df7`: It is already over. {L} lost. What is left is deciding who gets out.
-- `farwords·40f7d1`: Killing {B} passes it on to whoever strikes the blow.
-- `farwords·756ef0`: {B} is the only thing holding the roof up, in a manner of speaking. Literally, in one case.
-- `farwords·30d77f`: There is no {B}. There never was. There is a committee.
-- `farwords·c7ebea`: The last three people who "solved" it are the reason it is this bad.
-- `farwords·88795f`: {R} wants to see whoever just walked into {T}. That is me.
-- `farwords·1d4f41`: So you are the one the gate sent word about. Smaller than the word.
-- `farwords·0c7db7`: I will be plain. {L} has {K}, and I have run out of people to send at it.
-- `farwords·0ea7fa`: You are not mine to order. So I am asking. That is rarer than you know.
-- `farwords·adca4e`: Then we understand each other. Start with {N}; they know more than they have told me.
-- `farwords·3abc8b`: Nobody gets work in {T} without {R} looking them over first.
-- `farwords·8fc5e9`: Turn round. Hm. You have walked a long way and not died. That is the whole of my test.
-- `farwords·1b9af2`: {K} is {doing}. Three of my best went to see about it. One came back, and does not speak now.
-- `farwords·5b895d`: I want to know what they saw. I would like to know it second-hand.
-- `farwords·834c95`: Go and see {N}. And eat something first. We are not savages.
-- `farwords·d831ad`: The gate guard says {R} has standing orders about strangers: bring them in, feed them, and ask.
-- `farwords·9a0f79`: Sit. You will have heard things on the road. Half are true. The worse half.
-- `farwords·921d4a`: So that is who is asking you. Now: will you look into {K} for me, or shall I have them fetch your horse?
-- `farwords·011a46`: Good. {N} keeps the reports. Do not believe the tidy ones.
-- `farwords·ac6462`: A summons, with a wax seal, from {R}. I have never had a wax seal before.
-- `farwords·d8102e`: You opened it yourself? They usually bring it back and ask what it means.
-- `farwords·97ce9b`: It means {L} is in trouble and I am not too proud to say so to a stranger. {K}. You will have seen the signs.
-- `farwords·7fc4ea`: I can pay. I can also be grateful, which is worth more here than you would think.
-- `farwords·290d6b`: Then go to {N}. Tell them I said to show you all of it.
-- `farwords·d47ecb`: {N} in {T} knows something about {K}, and has been waiting for somebody to ask properly.
-- `farwords·22929b`: Finally. Do you know how long I have had this? Nobody wants it. It spoils their theory.
-- `farwords·afe442`: It began at {W}. Not where they say. I was there. I counted.
-- `farwords·8ceba6`: Go and look. Then come back and tell me I am not mad. Or tell me I am. Either would be a relief.
-- `farwords·e4d286`: You saw it. Good. I mean, not good. But good.
-- `farwords·b32259`: Three people in {T} saw the start of {K}: {N}, {N2} and {N3}. Their stories do not match.
-- `farwords·f28b18`: {N2} will tell you it came from the hills. {N2} was drunk.
-- `farwords·699ee1`: {N3} will tell you it was always here. {N3} is selling something.
-- `farwords·7afe41`: I will tell you what I saw: {f}, at {W}, in daylight, not hiding. Go and look at the ground there.
-- `farwords·84a30b`: So. Now you know which of us to believe. Keep it to yourself for a day.
-- `farwords·4c0191`: {N} keeps the old records of {L}, and thinks {K} is in them.
-- `farwords·e9b5b6`: Everything is in them. That is the trouble with records.
-- `farwords·e79a0a`: Here. A hundred years ago to the month. Same signs. They stopped it then; the page that says how has been cut out. Neatly.
-- `farwords·cbc1f1`: Whoever cut it used a clerk's knife. We have four clerks. One of them left for {V} the day you arrived.
-- `farwords·b099f1`: Cut out and kept, not burned. Somebody wanted to be the only one who knew.
-- `farwords·be6829`: Something is wrong at {W}. Go and look, and come back able to describe it.
-- `farwords·f48262`: I do not want it killed. I do not want it poked. I want it counted.
-- `farwords·873317`: How many, what kind, which way they are facing. A child could do it. I have sent two grown men and neither came back, so perhaps I should have sent a child.
-- `farwords·595d2e`: {n} of them. Facing us. Well. That is what I thought, and I hoped I was wrong.
-- `farwords·1e08c1`: {N} wants eyes on {W}, where {F} have been gathering.
-- `farwords·f8ba06`: Go round by the high ground. Look down. Count the fires at night; fires are honest.
-- `farwords·7925f0`: If there is a big tent, or a big anything, tell me what colour.
-- `farwords·64967c`: A red one. Then {B} is there in person. That changes the arithmetic.
-- `farwords·498135`: The road to {V} has gone quiet. {N} wants to know why before sending anyone else down it.
-- `farwords·1457b4`: Three carts a day, for forty years. Then none, for a week. Carts do not all break at once.
-- `farwords·4c62f9`: Walk it. If you find the carts, look at which way they were facing when it happened.
-- `farwords·69b0e5`: Facing home. They were running back to us. So it is behind them, in {V}.
-- `farwords·8965ae`: {N} needs {I} before anything else can be done about {K}.
-- `farwords·54ec46`: I know how it sounds. The country is ending and I am sending you shopping.
-- `farwords·6181c1`: But without {I} I cannot do my part, and my part is the part that matters. They are found at {W}.
-- `farwords·a106e0`: Bring {n}. Bring {n} and one over; I always drop one.
-- `farwords·4a0cde`: That is the right kind. You would be amazed how many people bring the wrong kind.
-- `farwords·526814`: The only {I} in {L} are at {W}, and {F} are sitting on them.
-- `farwords·6c336f`: We used to send a boy with a basket. We do not have that kind of country any more.
-- `farwords·2c1b4e`: Take what you can carry. If you can take what they are guarding as well, I will not ask how.
-- `farwords·46426e`: All of it? I only wanted {n}. No, leave it. I will think of a use.
-- `farwords·9387c1`: {N} is making something to use against {K}, and it wants {I}.
-- `farwords·5ebfa1`: My grandmother's recipe. She used it on my grandfather, and on one other occasion, against something like this.
-- `farwords·93bd14`: {n} of them, fresh. Not the dried ones from the market; those are for tourists.
-- `farwords·5980d0`: Stand back while I mix it. Further. My grandmother had no eyebrows, and now you know why.
-- `farwords·e02afc`: {V} has not been sent its {I} in a month, and without them the village will not last.
-- `farwords·0f0629`: It is not glory. Nobody sings about a delivery.
-- `farwords·3bd555`: But there are sixty people in {V} and they have been very patient. Take the cart road; avoid {W}.
-- `farwords·f85963`: They cheered? For {I}? Things are worse out there than I was told.
-- `farwords·b44d9f`: {F} are thick around {W}. {N} wants {n} of them dead before anyone can pass.
-- `farwords·0b4bc8`: I am not asking for all of them. I am a realist. {n}.
-- `farwords·c73b7b`: Enough that the rest think twice. They can think; that is the unpleasant thing we have learned.
-- `farwords·b37c54`: {n}. And the rest pulled back? Then they can count as well. Wonderful.
-- `farwords·c9fd3a`: A named one: {f} they call "{nick}", at {W}. {N} wants it dead and wants proof.
-- `farwords·f8bfee`: It took my brother's herd. Then it took my brother. I am past being reasonable about it.
-- `farwords·331782`: Bring me something off it. I do not care what. I will know.
-- `farwords·9d067f`: Yes. That is his. ...Thank you. Go away now, please, for a little while.
-- `farwords·92ef4d`: {F} have been coming into {T} itself by night. Tonight {N} wants someone waiting.
-- `farwords·e356aa`: They come over the east wall where the lamp is out. The lamp is out because I put it out. I wanted to know where they would come.
-- `farwords·cf28e7`: Now I know. Be there after dark.
-- `farwords·62844d`: Four fewer. And the lamp is lit again. For tonight, that is winning.
-- `farwords·cb2eb7`: {N} has to get to {W} alive, and cannot do it alone.
-- `farwords·daae49`: I can walk. I can even run, for a bit. What I cannot do is fight, so that would be you.
-- `farwords·3282e1`: Stay close. I talk when I am frightened. You will be hearing a great deal.
-- `farwords·403a1d`: We are here. I talked the whole way, did I not. You are very patient or very deaf.
-- `farwords·e16d9d`: The people of {V} are leaving, all of them, and the road goes past {W}.
-- `farwords·b72b59`: Sixty people, four carts, eleven goats and one grandmother who will not be hurried.
-- `farwords·1e04c9`: You walk in front. If you stop, we stop. If you run, I will remember your face.
-- `farwords·a2fba9`: All sixty. And the goats. I had privately written off the goats.
-- `farwords·b4be9b`: {N} is carrying something to {R} that {K} would very much like not to arrive.
-- `farwords·1d8fc9`: It is in the bag. No, you may not see. No, it is not heavy. Yes, they know I have it.
-- `farwords·7de4da`: So: fast, quiet, and if I fall, take the bag and leave me. I mean that.
-- `farwords·618a9e`: Delivered. You never asked what it was. I think that is why we made it.
-- `farwords·066046`: {F} took {N} from the road and are holding them at {W}.
-- `farwords·0f5a28`: They want a ransom. We have no ransom. We have you.
-- `farwords·f863ac`: Bring {N} back walking, if you can. Carried, if you cannot.
-- `farwords·5d7272`: Home. Thinner, and angrier, but home. I will take angrier.
-- `farwords·5e3119`: {N2} went to {W} to reason with {B}'s people. That was four days ago.
-- `farwords·b47067`: I told them. I said, you cannot talk to {F}. They said, has anyone tried?
-- `farwords·4e2fde`: Nobody had tried. Now we know why. Go and get the fool back.
-- `farwords·3ae553`: "They were quite polite at first." That is what they keep saying. At first.
-- `farwords·bbae12`: There are prisoners at {W}: {n} of them, from {V}. {N} has a brother among them.
-- `farwords·869d23`: I am not asking you to save them all. I am asking you to try, and to look for a tall man with a scar on his chin.
-- `farwords·323ce0`: If he is not there, do not tell me straight away. Tell me after I have fed you.
-- `farwords·4f8812`: All {n}. And him. He is complaining about the food already. That is how I know he is all right.
-- `farwords·6dca7a`: {N} wants something out of the strongroom at {W} without {F} knowing it has gone.
-- `farwords·682a3b`: A ledger. Green cover. It will be with the money, because to them it is money.
-- `farwords·a142b1`: Do not take the money. I mean it. If the money goes they will look. If a ledger goes they will blame a clerk.
-- `farwords·892e0b`: This is it. Oh, this is very much it. Somebody in {T} is going to have a bad week.
-- `farwords·9720a5`: The key to {D} hangs on {B}'s lieutenant's belt, at {W}.
-- `farwords·bab666`: He drinks. Not enough to fall over; enough to sleep sound. After midnight.
-- `farwords·87e8b0`: Lift it, copy it at the smith's, put it back before dawn. He must never know it left.
-- `farwords·1aec93`: A copy, and the original back on his belt. You have done this sort of thing before. I am not asking.
-- `farwords·1f13e8`: Somebody in {T} is passing word to {K}. {N} has three names and wants one.
-- `farwords·58ffaa`: {N2}, who is always at the gate at odd hours. {N3}, who came into money. And my own clerk, who I would rather it was not.
-- `farwords·63d2ed`: Follow them. Do not be seen. If you are seen, be seen doing something embarrassing but innocent.
-- `farwords·6f7b4e`: ...My clerk. Of course. It is always the one you would rather it was not.
-- `farwords·5ea81f`: {B}'s people meet someone from {T} at {W} every third night. Be there. Listen.
-- `farwords·f4b91e`: I do not need them caught. Caught, they stop talking.
-- `farwords·8e4f65`: I need what is said. Words, in order. Write it on your arm if you must.
-- `farwords·119a91`: "When the bell rings twice." Then we have until the bell rings twice. I need to find out which bell.
-- `farwords·f1990d`: {F} are coming for {V} tonight. There is nobody else to send.
-- `farwords·541cd2`: They have a wall, of sorts, and a gate, of sorts, and eleven men with farm tools.
-- `farwords·b391a1`: And now they have you. Hold until dawn. They do not like the light.
-- `farwords·1884f5`: Still standing. Both you and the village. I had a speech ready for the other thing.
-- `farwords·05f877`: {T} itself is about to be hit. {R} wants every blade on the wall, and has asked for mine by name.
-- `farwords·c4e721`: I will be up there too. Do not look surprised. Where did you think rulers stood?
-- `farwords·55c193`: Hold the gate. If the gate goes, hold the square. If the square goes, it has been an honour.
-- `farwords·5b4579`: The gate held. Somebody get this person a drink, and somebody get me a chair.
-- `farwords·e2b836`: The bridge at {W} is the only way across. {N} needs it held for one hour while {V} gets over.
-- `farwords·9d804a`: One hour. I have a sand-glass. I will turn it where you can see.
-- `farwords·59a9d4`: Do not be a hero. Be a door. Doors do not chase things.
-- `farwords·8c418a`: One hour and a little over. I may have been slow turning the glass. I was busy praying.
-- `farwords·80bca5`: {R} wants terms carried to {B}. Not agreed. Carried.
-- `farwords·db3cec`: You will go under a white flag. They may respect it. It is worth finding out before I send someone I am fond of.
-- `farwords·2ca32e`: Say exactly this and nothing else. Then listen to what comes back, and bring me all of it, including the tone.
-- `farwords·16027a`: "No." Just that? ...And the tone? Amused. I see. I do not care for amused.
-- `farwords·4509da`: Two sides in {T} are about to come to blows over what to do about {K}: {N}'s people and {N2}'s.
-- `farwords·6165a5`: {N2} wants to fight. {N} wants to pay. Both are half right, and neither will sit in a room with the other.
-- `farwords·416642`: Get them in a room. I do not care how. Lie. I shall confess it for you afterwards.
-- `farwords·c73129`: They shouted for three hours and then agreed. That is what a council is. You have invented a council.
-- `farwords·e9f10e`: {B} has asked to speak with someone who is not from {L}. That is a short list.
-- `farwords·39b850`: I do not like it. A thing like that does not ask unless it wants something.
-- `farwords·bfb72d`: Go. Agree to nothing. Eat nothing. And look at its hands when it mentions {Rn}.
-- `farwords·c02d4e`: It asked about the ruler's health? Twice? Then it knows something about {Rn} that I do not.
-- `farwords·e2be98`: It comes down to this: {R} wants {K} ended one way, and {N} has shown me another.
-- `farwords·eeb1b4`: {Rt} {Rn} will tell you there is only one choice. Rulers always think that.
-- `farwords·55dce2`: There are two. Mine costs more now and less later. Theirs is the other way about.
-- `farwords·aef060`: I will not tell you which. I have been wrong before, and the last time is why we are here.
-- `farwords·d4a62c`: Then it is decided. I hope you can live with it. I mean that kindly; I am trying to.
-- `farwords·642245`: The truth about {K} has come out, and {T} is waiting to hear what I will do with it.
-- `farwords·12eea4`: You could tell them. All of it. It would be honest, and there would be a rope by nightfall, possibly the right neck in it.
-- `farwords·d74cfc`: Or you could tell {R} alone, and let it be handled quietly. Quiet is not the same as just. Sometimes it is close.
-- `farwords·6d38ea`: So. That is how it will be remembered, then. For what it is worth, I would have done the same. Probably.
-- `farwords·67be64`: Everything leads to {D}, at {W}. Whatever {K} is, it is run from in there.
-- `farwords·6d4c2b`: Nobody has been past the first door and come back with the same number of people.
-- `farwords·bea6a3`: Go in. Find what runs it. Come out. In that order, and do not skip the third.
-- `farwords·a040ad`: You went all the way down? And that is what was there? ...I need to sit. Then I need to tell {Rn}.
-- `farwords·e97c02`: {N} has found the way into {D}: an old door at {W}, which the key now fits.
-- `farwords·2c0bd5`: I will wait at the door. Somebody has to, and it is my turn to be a coward.
-- `farwords·91e086`: If you are not out by morning I will come in after you. I want you to know that I will hate every step.
-- `farwords·7df6d4`: You are out. I had my boots on. I want that noted.
-- `farwords·abc768`: {B} is at the heart of {D}. There is nothing left to do but go and end it.
-- `farwords·1b26df`: I have nothing more to give you. No advice. No map. Advice and maps stop at that door.
-- `farwords·8ba80c`: Whatever you find in there, remember that {L} sent you, and that some of us will be on the wall watching for the smoke to change colour.
-- `farwords·b60abd`: It is done. Listen. ...Do you hear that? Neither do I. I had forgotten what quiet sounded like.
-- `farwords·19e6af`: {B} has come out. It is at {W}, in the open, and it has asked for me.
-- `farwords·1064cc`: It knows your name. I am sorry. That will be my doing; I talk about you.
-- `farwords·c2aac2`: Everyone who can stand will be behind you. A long way behind you. But behind.
-- `farwords·2cebd8`: I saw it fall from here. We all did. The children are already playing at being you. Badly.
-- `farwords·27e98d`: {L} wants to say thank you, and {R} wants a word about what happens next.
-- `farwords·360c29`: You could stay. There is a house. It needs a roof, but so does most of {T}.
-- `farwords·95b776`: Or you could go on, the way your kind does. Take this, either way. And take a rumour with it: they say that {rumour}
-- `farwords·e9c9e8`: Go well. If you come back, come back hungry. We will have had a harvest by then.
+- `farwords·baf632`: {B} was the last ruler, who did not die in the way that everybody was told.
+- `farwords·00a34a`: {B} is right about it. That is what makes it hard. Somebody can be right, and be killing people.
+- `farwords·cf2c4c`: It could be ended tomorrow. The ruler knows what it would cost, and has not told anybody. The people would have paid it.
+- `farwords·677a99`: It happens here every hundred years, on the same day. The last time, somebody wrote down how to stop it, and somebody else burned the book.
+- `farwords·7bf10f`: There is a cure, and it is worse. Three people know what it is, and they have agreed not to say.
+- `farwords·d52eb7`: {N} has been helping {K}, from inside {T}. When you hear the reason, you may find that you would have done it, too.
+- `farwords·4abd89`: There are two of them. Everybody thinks that there is only one.
+- `farwords·f3f9e5`: It is only meant to be looked at. The real thing is going on at {W}, very quietly.
+- `farwords·bb41fa`: {K} is protecting {L} from something bigger, and is not able to do it without hurting people.
+- `farwords·23bc93`: {G} sent it. The priests know. They have been arguing for a year about whether to tell anybody.
+- `farwords·d71d22`: It only takes the people who once made a certain promise. Half of {T} made it, and each of them thinks that nobody else did.
+- `farwords·a9fd93`: The town is living on it. The council would like it to be kept as it is, and not ended.
+- `farwords·c6ccce`: It is the counting-machines again. {K} began in the same week that the hum did.
+- `farwords·cdd078`: There is somebody from the Vale behind it. It is somebody whom you have met.
+- `farwords·ca7cc6`: It was sent here from a land that has already fallen, so that this one would be easier.
+- `farwords·1821c5`: {B} wants to stop, and cannot.
+- `farwords·f94cf2`: {B} has been killed twice already. It made no difference.
+- `farwords·aa8a6b`: There is one person who knows how to end it. That person is in the ruler's dungeon, for having said so.
+- `farwords·f17de5`: What everybody calls {K} is two enemies, who are fighting each other, with {L} in between.
+- `farwords·b71516`: Somebody was sent here before you. That one went over to the other side, and is good at it.
+- `farwords·a21b7e`: It is a test. Somebody is watching, to see whom {L} will send.
+- `farwords·139334`: If it is ended, then the thing that has made {L} rich will end, too.
+- `farwords·15ab6e`: The ruler means to use it, as soon as you have made it weak enough.
+- `farwords·ffcac7`: {P} did something, a long time ago, and have never talked about it. The debt is an honest one.
+- `farwords·babd66`: {B} is a child. Somebody gave all of that to a child, and then went away.
+- `farwords·406c5c`: It is not here because of {L}. It is here because of you.
+- `farwords·b6df1a`: {N} loves {B}, and will ask you not to do it, at the very moment when you have to.
+- `farwords·898d5d`: The map that everybody uses is wrong. Somebody drew it like that, so that nobody would go and look.
+- `farwords·79fdf3`: It is over already. {L} has lost. All that is left is to say who gets out.
+- `farwords·2b12d0`: Whoever kills {B} will become the next one.
+- `farwords·aaf929`: If {B} dies, then a good deal is going to fall down that {B} has been holding up.
+- `farwords·97cfdb`: There is no {B}. There never was. There are nine people, who take it in turns.
+- `farwords·bddc34`: Three people have "solved" it already. That is why it is as bad as this.
+- `farwords·50daac`: I have come to {T}, and {R} wants to see me.
+- `farwords·9f0ebc`: You are the one whom they sent word about, from the gate. They told me that you had walked. Sit down, please.
+- `farwords·17339c`: I will tell you how it is. {L} has {K}, and I have sent everybody that I had. I used to know all of their names. I read them out, on the steps, and it took me until noon.
+- `farwords·a19800`: You do not belong to me, and I cannot order you to do anything. So I am asking you. I have not had to ask anybody for a long time, and I may not be doing it properly.
+- `farwords·047c09`: Thank you. I had an answer ready, in case you said no. You had better begin with {N}, who knows more than I have been told.
+- `farwords·0ee080`: {R} looks at everybody who comes to {T}, before there can be any talk about work.
+- `farwords·d4c007`: Would you turn round? Yes. You have come a long way, and nobody has killed you on the road. I used to ask people a good deal more than that.
+- `farwords·d33f37`: {K} is {doing}. I sent three of my best to see about it. One of them came back. He eats, and he sleeps, and he has not said anything since.
+- `farwords·0b37f4`: I want to know what it was that they saw. I sent them. I think that I ought to know.
+- `farwords·ffb37b`: Then go and see {N}. But have something to eat first. You will not think that you want it, and then you will be out there, and you will wish that you had.
+- `farwords·da9f6c`: When a stranger comes to the gate, {R} has said that they are to be brought in, and fed, and asked to stay for an hour.
+- `farwords·7b77b0`: Please sit down. You will have heard things on the road. I am afraid that a good many of them are true.
+- `farwords·dc1d6d`: They bring me a list every morning of who has gone. This morning it had somebody on it whom I taught to ride. Would you look into {K} for me? If you would sooner not, then I will have them see to your horse, and I will not think any less of you.
+- `farwords·30966e`: Thank you. {N} keeps the reports. There are some that are very neatly written. Those are the ones where the writer had not been there.
+- `farwords·475e0e`: There was a letter for me, from {R}, with a wax seal on it. I had never had one before.
+- `farwords·f7f4fd`: You came. I sent eleven of those, and I had begun to think that nobody could read my writing.
+- `farwords·a28a19`: {L} is in trouble. There. I have written that to a good many people, and I do not think that I have ever said it out loud. It is {K}. You will have seen it for yourself, on the way here.
+- `farwords·1cd5a4`: I can pay you. And I can thank you, although I know that you cannot eat that. People here do not forget. There is a man in this town who is still given his bread for nothing, because of what his grandfather did.
+- `farwords·83ae7a`: Then go to {N}, and say that I sent you. Say that I want you to be shown all of it. They have been told to leave some of it out, when they tell me.
+- `farwords·4b7346`: {N}, in {T}, knows something about {K}, and nobody has ever asked what it is.
+- `farwords·1b8b87`: You want to hear it? You are not only being polite? I have told this to four people, and each of them looked at the clock.
+- `farwords·6a2d6c`: It began at {W}. They will tell you that it was somewhere else. I was there. I had gone to look for a lamb. I sat behind a wall, and I counted, because I could not think of anything else to do.
+- `farwords·52824b`: Would you go and look? And then come back, and tell me whether I am mad. I would not mind, if I was. It would be easier to live with than the other thing.
+- `farwords·775a98`: You saw it, too. Then it was there. I am going to sit down. I have been the only one for such a long time.
+- `farwords·c8296a`: Three people in {T} saw how {K} began. They are {N}, and {N2}, and {N3}, and each of them tells it differently.
+- `farwords·5438ef`: {N2} will tell you that it came down out of the hills. {N2} has to believe that. The other way is past the house where the children were.
+- `farwords·00baaa`: {N3} will say that it was always here. {N3} is very old, and I think that they are all one thing by now, everything that was ever bad.
+- `farwords·b2f5cb`: I will tell you what I saw, and I will only tell you that. It was {f}, at {W}, in the middle of the day, and it was not hiding. It looked at me. Go and look at the ground there.
+- `farwords·312178`: Then you have seen the marks. Would you not tell anybody until tomorrow? I would like to go to {N2} myself, first.
+- `farwords·8304b3`: {N} keeps the old records of {L}, and thinks that {K} is in them.
+- `farwords·2c089e`: Everything is in here. My mother kept them, and her uncle did. We have written down every calf. You would not think that anybody could hide something in a place like this.
+- `farwords·6aea9a`: Look at this. It is a hundred years ago, to the very month, and it begins in the same way. They stopped it, then. It says, "And this was how it was done," and then there is no next page. Somebody has cut it out. They used a ruler.
+- `farwords·876284`: It was done with a clerk's knife. There are four clerks. I have had my dinner with them every day for nineteen years. One of them went to {V}, on the day that you came.
+- `farwords·a3b9f3`: Then it was not burned. It was kept. Somebody has known how to stop this, all the time, and has sat there next to me, and passed me the salt.
+- `farwords·31222a`: Something is wrong at {W}. I am to go and look at it, and then come back, and be able to say what it was.
+- `farwords·2c2a68`: I do not want you to fight it. Please do not go any nearer than you have to. I only want to know how many there are.
+- `farwords·054b26`: You must count them, and see what sort they are, and which way they are looking. I sent two men to do that. They were both fathers, and I had told them that it was not dangerous.
+- `farwords·d6e474`: There were {n}. And they were looking this way. Yes. I had thought so. I had hoped very much that you would come back and laugh at me.
+- `farwords·27fef3`: {F} have been gathering at {W}, and {N} needs somebody to go and see.
+- `farwords·6fb85f`: Go round by the high ground, and look down on it. Count the fires, when it is dark. They might hide a good many things from you, but they will all want to be warm.
+- `farwords·888716`: If there is one tent that is bigger than the others, then I want you to tell me what colour it is.
+- `farwords·a627d8`: It was red. Then {B} is there. I had been telling everybody that {B} was a long way away. I had better go and tell them something else.
+- `farwords·f16d73`: Nobody has come along the road to {V} for a week. {N} wants to know why, before anybody else is sent down it.
+- `farwords·affc73`: There have been three carts a day, for forty years. I hear them. I do not even notice that I hear them. Last Tuesday I woke up at five, and I could not think what had woken me, and it was that.
+- `farwords·85c515`: Would you walk it? If you find the carts, then look which way they were facing.
+- `farwords·8182fa`: They were facing this way. Then they had turned round. They were trying to get back to us. So it is behind them, and it is in {V}.
+- `farwords·752912`: {N} can do something about {K}, but not without {I}.
+- `farwords·5e85b5`: I know how it sounds. I know that people are dying, and that I am asking you to go and fetch something. I have been through it again and again, to see if there is a way to do it without.
+- `farwords·24174f`: There is not. I must have {I}, and the only place that I know of is {W}. I would go myself. They would hear my chest from here to there.
+- `farwords·9566cc`: I need {n}. If you could bring one more than that, then I would not have to be so afraid of dropping one.
+- `farwords·97b3b2`: These are the right ones. I have been lying awake in case they were not. You had better go outside now, and shut the door.
+- `farwords·6878cd`: If you want {I} in {L}, then you have to go to {W}, and there are {F} there now.
+- `farwords·70f726`: We used to send a boy there, with a basket. It was a treat. They used to quarrel about whose turn it was.
+- `farwords·28038f`: Take whatever you can carry. If there is anything else there that belonged to somebody, then would you bring that, too? People will want to have it.
+- `farwords·a37324`: That is all of it? I only asked you for {n}. No, leave it there. There is somebody down the road who will cry when she sees that.
+- `farwords·0fd431`: {N} is making something to use against {K}, and needs {I} for it.
+- `farwords·3e1282`: It was my grandmother's. She wrote it on the inside of a cupboard door, and I have had to take the door off to read it. She used it once, against something like this. She never would tell us what it did to her hands.
+- `farwords·6cd932`: I need {n} of them, and they have to be fresh. She has underlined it.
+- `farwords·dfb514`: Stand over there, by the wall. If I tell you to go, then I want you to go, and I do not want you to come back in for me.
+- `farwords·beeaec`: {V} has had no {I} for a month. They will not be able to hold out for much longer without them.
+- `farwords·f67ae1`: I know that it is not what you came for. It is only a cart. I have asked eleven people, and they all wanted to know if there was not something more important.
+- `farwords·cd3d6d`: There are sixty people in {V}. They have sent me four letters. Each of them is shorter than the last, and they are all very polite. Take the cart road, and keep away from {W}.
+- `farwords·bf4cfc`: They came out into the road? All of them? And what did they say? No. Do not tell me. I shall only cry, and I have got to write it down.
+- `farwords·a47423`: There are {F} all round {W}. {N} says that nobody will be able to get by, unless there are {n} fewer of them.
+- `farwords·5dc523`: I am not asking you for all of them. I know what I can ask somebody for, and what I cannot. I want {n}.
+- `farwords·9884fd`: If there were that many less, then I think that the others would stop, and look at each other. They do think. We found that out. I had liked it better when I supposed that they did not.
+- `farwords·cdddbe`: That is {n}. And the rest have drawn back? Then it is as I said. They are afraid. I do not know why that should make me sorry for them.
+- `farwords·ff1267`: There is one that has a name. It is {f}, and people call it "{nick}". It is at {W}. {N} wants it dead, and wants to be shown that it is.
+- `farwords·56fc08`: It took my brother's herd. Then it took him. He had gone out with a stick. He had a stick, and it was dark, and I heard him tell it to go away.
+- `farwords·8a4bbb`: Bring me something from it. I do not mind what it is. I should like to hold it.
+- `farwords·4b3dd8`: Yes. That is his. That is his button. I sewed that on. ...Thank you. Would you go away now, for a little while?
+- `farwords·a6b4b8`: {F} have been coming into {T} at night. {N} needs somebody to be waiting for them.
+- `farwords·87a731`: They come in over the east wall, where the lamp is out. It was I who put it out. I had to know where they would come. I have not told anybody. There was a woman who lived just there.
+- `farwords·2a8591`: So now I know. Would you be there, after dark? I will be there as well. I think that I ought to be.
+- `farwords·862a15`: That is four of them. I have lit the lamp again. I stood under it for a while. You can see her door from there.
+- `farwords·f2c0a4`: {N} has to get to {W}, and will not be able to do it alone.
+- `farwords·23f2fb`: I can walk. I can run, for a bit. I have never hit anybody in my life. I practised it last night, in the kitchen, and I hurt my wrist.
+- `farwords·7dd50e`: You will have to be next to me the whole time. I talk when I am frightened. I am sorry. You will know when I am really frightened, because I shall stop.
+- `farwords·f332e7`: Is this it? Are we here? I talked the whole way. I told you about my aunt. You never once told me to be quiet. Thank you.
+- `farwords·ed56a6`: Everybody in {V} is leaving, and the road goes past {W}.
+- `farwords·3d3475`: There are sixty people, and four carts, and eleven goats. There is a grandmother who will not get into a cart. She came here on foot, she says, and she is going to go on foot.
+- `farwords·77f152`: Would you walk in front? They are all going to be looking at your back. If you stop then they will stop. If you should be afraid, then try to do it with your face.
+- `farwords·2178bd`: All of the sixty? And the goats? I had written down forty. I did it last night. I had told myself that forty would be good.
+- `farwords·839c83`: {N} has something to take to {R}, and {K} would do a good deal to stop it from getting there.
+- `farwords·7ca882`: It is in the bag. I cannot tell you what it is. If they catch you, then you will be glad that I did not. Yes, they know that I have it.
+- `farwords·ad064a`: We must be quick, and we must be quiet. If I fall down, then you are to take the bag, and go on. I want you to promise me that. You have to say it.
+- `farwords·d2f9f9`: It has got there. You never asked me what was in it. I kept waiting for you to. I had such a good answer ready.
+- `farwords·03b90e`: {F} have taken {N}, on the road, and they are at {W}.
+- `farwords·7315b1`: They have asked for money. We went round with a hat. There were nine coin in it, and somebody's ring. Then somebody said that you were here.
+- `farwords·1f7165`: Bring {N} home to us. I would like it to be walking. If it cannot be walking then bring {N} home all the same.
+- `farwords·c4fedb`: There you are. You are so thin. Come here. ...They have been unkind to you. I can see that they have. Come in, and sit down, and nobody is going to ask you anything.
+- `farwords·feb3e2`: {N2} went to {W}, to talk to the people who serve {B}. That was four days ago.
+- `farwords·bf7c98`: I said, "You cannot talk to them." And {N2} said, "Has anybody tried?" And nobody had. We all looked at our plates. And {N2} got up, and put on a clean shirt.
+- `farwords·ba3feb`: I ought to have gone, too. Somebody ought to have. Would you go and bring {N2} back?
+- `farwords·21f2d2`: "They were quite polite to me, at first." That is all that {N2} has said. I have run a bath. I did not know what else to do.
+- `farwords·93d10f`: There are prisoners at {W}. There are {n} of them, and they are all from {V}. One of them is {N}'s brother.
+- `farwords·172862`: I am not asking you to get all of them out. I would not ask that of anybody. I only want you to look for a tall man, with a scar on his chin. I gave it to him. I was four.
+- `farwords·012491`: If he is not there, then please do not tell me straight away. I will have something ready to eat. Let me give you that first.
+- `farwords·4aa5d6`: All {n}? And him? He is outside? I can hear him. He is telling somebody that the soup was thin. Oh, that is him. That is him.
+- `farwords·8528f6`: There is something in the strongroom at {W} which {N} needs, and {F} must not know that it has gone.
+- `farwords·911454`: It is a ledger, with a green cover. It will be in with the money. I kept it, for nine years, before I knew what it was that I was adding up.
+- `farwords·f3c018`: Please do not take any of the money. If that was gone then they would look for a thief. If it is only a book then somebody will suppose that he has put it down somewhere.
+- `farwords·2c9fc1`: This is it. That is my writing, there. Do you see that column? I used to think that it was barrels.
+- `farwords·b24e22`: The key to {D} is on the belt of {B}'s lieutenant, at {W}.
+- `farwords·3670c5`: He drinks. He does not get drunk, he only goes to sleep. He was in my class at school. He was a nice little boy, and he was always tired.
+- `farwords·13bae8`: You must take it, and have a copy made at the smith's, and put it back before it gets light. If he wakes up, and it is not there, then I know what they will do to him.
+- `farwords·b36959`: This is the copy? And the other one is on his belt again? And he did not wake? I am glad. I did not say so before, in case you thought that it was foolish.
+- `farwords·f682a3`: Somebody in {T} is telling {K} everything that we do. {N} has three names, and it can only be one of them.
+- `farwords·67a741`: There is {N2}, who is always at the gate, at such odd hours. There is {N3}, who has come into some money. And there is my own clerk. I would so much sooner that it was not my clerk.
+- `farwords·53175e`: Would you follow them? You must not be seen. I do not like to ask it. I have known all three of them since they were born.
+- `farwords·0cc193`: It was my clerk. Yes. I think that I knew. I had begun to leave things lying on the desk, so as to see. ...They have got his mother. Did you know that? He told me just now.
+- `farwords·0b85c0`: People from {B} meet somebody from {T}, at {W}, on every third night. I have to be there, and listen.
+- `farwords·31a11a`: I do not want them caught. If we catch them, then they will send somebody whom we do not know.
+- `farwords·f3c2a9`: I only want to know what they say. I want the words, and I want them in the right order. You could write them on your arm.
+- `farwords·e535a0`: "When the bell rings twice." Then we have got until then. There are four bells in this town. I had better go and stand next to one of them.
+- `farwords·119059`: {F} are going to {V} tonight, and there is nobody else to send.
+- `farwords·620195`: They have got a wall. It is about as high as your chest. There is a gate, and there are eleven men, with what they had in the barn.
+- `farwords·4805a5`: If you were there, then it would be twelve. They would only have to hold on until it gets light. I do not think that they know how long a night is.
+- `farwords·424541`: You are both still there. You, and the village. I had written to their families. I did it last night, because I could not sleep. I am going to go and put those on the fire.
+- `farwords·8111b0`: {T} is going to be attacked. {R} wants everybody who can hold a sword to come up on the wall, and has asked for me.
+- `farwords·50a1f9`: I shall be up there with you. You need not look at me like that. I would only be in the hall, listening to it.
+- `farwords·d05a64`: We must hold the gate. If the gate goes, then we will go back to the square. If the square goes, then I would like you to know that it was good to have somebody on that side of me.
+- `farwords·87dfa1`: The gate held. Will somebody bring this person something to drink? And would somebody let me lean on them? I do not want them to see me sit down.
+- `farwords·d7c915`: The only way over is by the bridge at {W}. {N} needs it to be held for an hour, so that the people of {V} can get across.
+- `farwords·5ee173`: It is one hour. I have got a sand-glass. I will put it on the wall, there, where you can see it.
+- `farwords·b644b2`: You do not have to win. You only have to be in the way. If they run, then please do not go after them, because I shall look round, and you will not be there.
+- `farwords·c16be2`: It was more than an hour. I had turned it over again. There was an old man who had gone back for something, and I could not say to him that the time was up.
+- `farwords·34292a`: {R} wants me to take some terms to {B}. Nobody has agreed to them. They only have to be taken.
+- `farwords·a2b76b`: You will have a white flag. They may let you by. I do not know. I would send one of my own people, but they have all got somebody whom I would have to go and tell.
+- `farwords·5f351e`: You must say just this, and nothing else. Then listen to what comes back. I want to know what the words are, and I want to know how they were said.
+- `farwords·023f88`: "No." Was that all? And how was it said? ...It was amused. I see. I had thought about being shouted at. I had not thought about that.
+- `farwords·c6f8d2`: There are two sides in {T}, and they are going to come to blows over what to do about {K}. One lot is with {N}, and the other is with {N2}.
+- `farwords·edcc9a`: {N2} wants to fight, and {N} wants to pay. We were at school together, all three of us. They have each lost somebody, and they each think that the other one has forgotten.
+- `farwords·a2a919`: I want them to sit down in one room. I do not mind how you do it. Tell them something that is not true, if you must. I will say that it was me.
+- `farwords·6a882b`: They shouted for three hours, and then one of them said the name of {N}'s boy, and it all went quiet. After that they agreed about nearly everything. I had to go and open a window.
+- `farwords·5e0cae`: {B} has asked to talk to somebody who is not from {L}. There is nobody here who fits that but me.
+- `farwords·1eaba9`: I do not like it. It has never asked us for anything. It has only ever taken things.
+- `farwords·002c03`: I think that you should go. Do not promise it anything, and do not eat anything. And when it says the name of {Rn}, look at its hands.
+- `farwords·8bf9fa`: It asked if {Rn} was well? It asked that twice? ...Then it knows something about {Rn} that nobody has told me. I am going to have to go and ask, and I do not think that I want to hear it.
+- `farwords·906f71`: It has come to this. {R} wants me to end {K} in one way, and {N} has shown me another.
+- `farwords·e17c64`: {Rt} {Rn} will have told you that there is only one thing to be done. It is a comfort to think that. I thought it for years.
+- `farwords·eb3fd0`: There are two. The one that I am telling you about would hurt more people now, and fewer of them afterwards. With the other one it is the other way about.
+- `farwords·068ccf`: I am not going to tell you which one you should do. I was asked that once before, and I said it at once, without thinking. That is why we are here.
+- `farwords·bc0910`: Then you have decided. I hope that you will be able to live with it. I mean that kindly. I know a little about how it is done.
+- `farwords·96cc3f`: I know now what is true about {K}, and everybody in {T} is waiting to hear what I am going to do about it.
+- `farwords·0a5287`: You could tell them. You could stand on the steps, and tell them all of it. It would be the truth. By the time that it got dark they would have hanged somebody for it, and I think that it would be the right person, but I could not swear to that.
+- `farwords·367915`: Or you could tell {R}, and nobody else. It would be seen to, and nobody would shout. I do not know that it would be just. It would be quiet, and there are some very tired people here.
+- `farwords·08f867`: So that is what they will remember. I think that I would have done the same. I have been standing here, trying to be sure of it.
+- `farwords·72491a`: It has all been leading to {D}, at {W}. Whatever {K} is, that is where it lives.
+- `farwords·bc5149`: People have gone in at that door. They have come out again, some of them. There have never been as many as went in.
+- `farwords·6653cd`: You must go in, and find what it is, and then you must come out again. I want you to remember that there was a third part. They all forget the third part.
+- `farwords·df672a`: You went all the way down? And that was what was there? ...Would you hold on to my arm? I shall have to go and tell {Rn}, and I do not think that I can feel my feet.
+- `farwords·07cf48`: {N} has found the way into {D}. There is an old door, at {W}, and the key fits it.
+- `farwords·3e7265`: I am going to wait here, by the door. Somebody has to. I would like you to think that I am doing it for you. I am doing it because I cannot make my legs go in.
+- `farwords·9289d5`: If you have not come out by the time that it gets light, then I will come in after you. I have been standing here telling my legs so.
+- `farwords·7f3a1e`: You have come out! I had got my boots on. I had got one foot over the step. I would like somebody to know that.
+- `farwords·2c7704`: {B} is in the heart of {D}. There is nothing left to do now but to go there.
+- `farwords·5933d6`: I have not got anything more to give you. I have been through all my pockets. I had a map, and it stops at that door.
+- `farwords·743e29`: Whatever you find in there, I want you to know that we sent you. It is ours, and not yours. We will be on the wall. We are going to watch the smoke, to see if it changes.
+- `farwords·087032`: It is over. Listen. ...Can you hear that? No. No, nor can I. I had forgotten that it could be like this. There is a dog barking, a long way off, and it is only a dog.
+- `farwords·8b4391`: {B} has come out. It is standing at {W}, in the open, and it has asked for me.
+- `farwords·f62466`: It knows what you are called. I am so sorry. That will be because of me. I talk about you. I have been telling everybody.
+- `farwords·ae5aea`: Everybody who can stand is going to come and stand behind you. It will have to be quite a long way behind. But if you look round then you will see us.
+- `farwords·9bfea4`: I saw it fall. We could all see it, from here. The children are being you, down there in the road. They are quarrelling about who has to be the other one.
+- `farwords·46b847`: They want to say thank you, in {L}, and {R} would like to talk to me about what comes next.
+- `farwords·7aa68c`: You could stay here. There is a house. It has not got a roof on it, but hardly any of them have. We were going to begin on that street on Monday.
+- `farwords·a1a636`: Or you could go on. I think that you are going to go on. Take this with you, whichever it is. They say that {rumour}. I thought that you might like to know that there was somewhere.
+- `farwords·f11815`: Go well. If you should come back this way, then come when it is supper time. We are going to have a harvest. I have said that every year, and this time I believe it.
 - `farwords·72a2b1`: ghost orchids
 - `farwords·f0a5bc`: blackthorn staves
 - `farwords·200243`: river pearls
@@ -1121,848 +1125,847 @@ In the order it sits in the code, file by file.
 - `farwords·1822bc`: the One that Waits
 - `farwords·198bb3`: Little Sister
 - `farwords·5def25`: the Second One
-- `farwords·d72116`: WANTED: {n} of {F}, dead. Pay on ears. Do not bring the whole thing; the clerk has asked twice.
-- `farwords·c3e54a`: LOST: one goat, answers to nothing. Last seen walking toward {W} with a purpose.
-- `farwords·e4b705`: BY ORDER of {R}: nobody is to go near {W} after dark. This means you. Yes, you, {N}.
-- `farwords·14fe2c`: HELP WANTED at {V}: strong back, no questions. The last one asked questions.
-- `farwords·28bc10`: REWARD for word of {N}, missing since the new moon. Tall. Laughs at own jokes. Much missed regardless.
-- `farwords·a4111b`: ESCORT WANTED to {V}. I have money and a bad feeling.
-- `farwords·26f7ad`: FOR SALE: one sword, used once, by somebody else. Enquire at the {trade}'s.
-- `farwords·74d2da`: THE {TRADE} of {T} will pay for {I}, any amount, and will not say why.
-- `farwords·8b2d40`: NOTICE: the well by the east gate is NOT to be drunk from until further notice. Further notice: still no.
-- `farwords·b82c3f`: WARNING: {F} on the {V} road. Travel in fours. If you are three, wait for a fourth. If you are five, one of you is bragging.
-- `farwords·6f471f`: SEEKING: anybody who has seen {B} and can still talk about it. Soup provided.
-- `farwords·9e6e24`: PRAYERS at dusk for deliverance from {K}. {G} has been informed.
-- `farwords·25193c`: TO WHOEVER TOOK MY LADDER: I know it was you, {N}. I am on the roof. It has been two days.
-- `farwords·70b4fc`: BOUNTY: the {f} they call "{nick}". {R} will pay double if it is brought in before the feast day.
-- `farwords·f92e41`: APPRENTICE WANTED by the {trade}. Must not be afraid of {F}. Must be a bit afraid.
-- `farwords·bbea1b`: FOUND: one boot, left, good condition, at {W}. Owner may claim it. Owner's family may claim it.
-- `farwords·494f7f`: THE COUNCIL OF {T} DENIES that {K} is anything to worry about. The council has moved to the cellar for unrelated reasons.
-- `farwords·8b4f6f`: CARTERS: the toll at {W} is now paid to {F}. This is not legal. It is, however, the case.
-- `farwords·7f782e`: WILL TRADE: {food} for news of the south road. Good news preferred. Any news accepted.
-- `farwords·6b4fea`: A STRANGER HAS COME TO {T}. Be civil. Count the spoons.
-- `farwords·c48244`: RAT-CATCHER WANTED. The rats have started leaving. We want to know what they know.
-- `farwords·f99f67`: LESSONS in reading, cheap. So that next time you know what the notice said before you went to {W}.
-- `farwords·9cc4a6`: DEBT: {N2} owes {N3} one pig. This notice stays up until the pig appears.
-- `farwords·4e5c64`: IF {K} COMES TO {T}: women and children to the {D}. Men to the wall. {N} to stop telling people it will be fine.
-- `farwords·825409`: HUNTERS: something has been taking the traps at {W}. Not the game. The traps.
-- `farwords·36c218`: THE FERRY IS SHUT. The ferryman says he saw something under it. The ferryman is in the inn and can be asked.
-- `farwords·ab38ce`: GUARDS WANTED for the granary. Pay is poor. You will be the best-fed poor people in {L}.
-- `farwords·d6bd20`: TO THE PERSON LEAVING FLOWERS AT {W}: stop. It likes them.
-- `farwords·280f80`: They say {L} is {look}.
-- `farwords·8e099e`: They say the people there, {P}, will feed any stranger, and expect a story for it.
+- `farwords·f03272`: WANTED. {n} of {F}, dead. The gate will pay. Please ask for the clerk, and please do not bring them indoors, his little girl is often there.
+- `farwords·f06dd5`: LOST. A brown goat, with a white ear. She was last seen going toward {W}. She is very old, and she is used to being talked to.
+- `farwords·91b412`: BY ORDER of {R}. Nobody is to go near {W} after dark. This means everybody. {N}, please, this means you.
+- `farwords·c1b8d7`: HELP WANTED, at {V}. It is digging. We would sooner say so now.
+- `farwords·ab6c23`: REWARD, for any word of {N}, who has not been seen since the new moon. Tall. Laughs at everything. The door has been left open.
+- `farwords·1b9260`: I have to go to {V}, and I do not want to go alone. I can pay. Ask at the inn for the woman with the box.
+- `farwords·904f9e`: FOR SALE. A sword. It was my husband's. He used it once. Ask at the {trade}'s.
+- `farwords·8487ec`: THE {TRADE} OF {T} WILL PAY for {I}. I need them by the end of the week. After that it will not matter.
+- `farwords·c92e8a`: NOTICE. Do not drink from the well by the east gate. We do not know yet. We are going to send somebody down.
+- `farwords·26a105`: WARNING. There are {F} on the road to {V}. Go four at a time. If there are three of you, then wait, and somebody will come.
+- `farwords·fbe807`: HAS ANYBODY SEEN {B}, and is able to talk about it? There is a fire, and some soup, and nobody will write anything down unless you say so.
+- `farwords·dddc12`: There will be prayers when it gets dark, for an end to {K}. You need not have come before. There is a bench at the back.
+- `farwords·051ea3`: TO WHOEVER TOOK THE LADDER FROM BEHIND THE MILL. You can keep it. Only tell us that you got there.
+- `farwords·a74379`: BOUNTY. It is {f}, and it is called "{nick}". {R} will pay double, if it is brought in before the feast day. There are nine houses that would like to be able to come.
+- `farwords·2d080b`: APPRENTICE WANTED, by the {trade}. The last one is well, and has gone home to his mother. There is a bed.
+- `farwords·f63948`: FOUND, at {W}. One left boot, in good condition. If it belonged to you, or to somebody that you know, then come and ask for it.
+- `farwords·160ff9`: THE COUNCIL OF {T} asks people to stay calm. {K} is being dealt with. (Somebody has written underneath: by whom?)
+- `farwords·9fe389`: CARTERS. The toll at {W} is being taken by {F} now. We know that it is not right. Pay it, and come home.
+- `farwords·fbe221`: I WILL GIVE {food}, for news of the south road. It need not be good news. I would only like to know.
+- `farwords·1b4321`: A STRANGER HAS COME TO {T}. Be kind. Somebody may be doing the same for one of ours.
+- `farwords·4a9c06`: THE RATS HAVE GONE. If anybody knows why, then please come and tell the council. We are not going to be angry.
+- `farwords·4b3bee`: LESSONS, in reading. There is nothing to pay. If more of us had been able to read the notice at {W} then we would have more of us.
+- `farwords·cc1ce5`: {N2}, you do not owe me for the pig. I should not have put it up here in front of everybody. Come home. {N3}.
+- `farwords·608c17`: IF {K} COMES TO {T}. The children are to go down into {D}. If you have not got a child then take somebody else's by the hand. Do not run back for anything.
+- `farwords·2fd6ba`: HUNTERS. Something has been taking the traps, at {W}. It is not taking what is in them. It is taking the traps, and it puts them in a heap.
+- `farwords·fba3b1`: THE FERRY IS SHUT. He saw something underneath it. He is at the inn. Please do not ask him about it all at once.
+- `farwords·c0cfc0`: GUARDS WANTED, for the granary. The pay is poor. You may eat there, and bring one of the children.
+- `farwords·06dedf`: TO WHOEVER HAS BEEN LEAVING FLOWERS AT {W}. We understand. But it comes for them. Please leave them at the temple, and we will say the name.
+- `farwords·05577d`: They say that {L} is {look}.
+- `farwords·4a7bb7`: They say that the people there, {P}, will feed any stranger, and only ask to be told something in return.
 - `farwords·058262`: {R} rules there. {Rdesc}.
-- `farwords·8feb7a`: Nobody comes back from {L} lately. Or they come back and will not say.
-- `farwords·e84e33`: There is {K} in {L}. It is {doing}.
-- `farwords·4bc69f`: A man came through from {L} last month. Bought a horse, paid double, did not wait for change.
-- `farwords·3c7949`: They pray to {G} out there. I would not say anything about it if I were you.
-- `farwords·722f69`: The {food} in {T} is worth the walk. The walk is the problem.
-- `farwords·b9e369`: I had a cousin went to {L}. Good with a sword. We got the sword back.
-- `farwords·9a8097`: You will want {need} for {L}. On foot you will see the edge of it and no more.
-- `farwords·62c4ae`: They are looking for someone like you in {T}. That is either good or it is not.
-- `farwords·63d7ea`: It was a fine country once. Then {K}.
-- `farwords·c94596`: The road is easy as far as {W}. After that I only know what I am told, and I am told to stay home.
-- `farwords·8dcbda`: {L}? Rich. Or was. Rich places draw trouble like jam draws wasps.
-- `farwords·baf6ac`: They say there is a hum under {L}, like the one under the Vale. I would not know. I have never listened to the ground.
-- `farwords·93340f` whole: Nice day. I do not trust it.
-- `farwords·c3a8b9`: You are new. We do not get new.
-- `farwords·bfe501`: Mind the goat.
-- `farwords·2d434f`: If you are going to the inn, tell {N} he owes me.
-- `farwords·6de20e`: {oath}, it is good to see a face I do not owe money to.
-- `farwords·1900f2`: Buying or passing through? Either is fine. Loitering is extra.
-- `farwords·91362e`: They say there is trouble at {W}. There is always trouble at {W}.
-- `farwords·44a6c6`: You have a sword. Do you know which end? Just checking. The last one did not.
-- `farwords·ae286c`: Try the {food}. Then come and tell me honestly.
-- `farwords·4d42b0`: {G} keep you. Somebody should.
-- `farwords·3a001a` afraid: Do not go out after dark. I mean it. Not even to the privy.
-- `farwords·3dabf2`: Did you hear it last night? No? Then you sleep better than I do.
-- `farwords·fae77f`: They took the {trade}'s boy. Right out of the yard.
-- `farwords·23b126`: I have packed. I have been packed for a week. I just cannot make myself go.
-- `farwords·f78179`: It is {K}. Say it quietly.
-- `farwords·b450c0`: {R} says it is in hand. {Rt}s always say that.
-- `farwords·ddc30a`: You fight? Good. Stand over there, where I can see you from my window.
-- `farwords·2440db`: My mother saw this once, when she was a girl. She would never say how it ended.
-- `farwords·14aa4f`: I count the lamps at night now. There were forty. There are thirty-one.
-- `farwords·c1ba63`: If you are here to help, you are late. If you are not, keep walking.
-- `farwords·bec589` battle: To the wall! Not you, grandad. Oh, go on, then.
-- `farwords·2e3907`: They are over the east side!
-- `farwords·f39aa4`: Water! Bring water! And then more water!
-- `farwords·141745`: Is that all of them? Tell me that is all of them.
-- `farwords·58e5fb`: Hold here. If I run, hit me.
-- `farwords·08322e`: Somebody get the children to the {D}!
-- `farwords·4f5161`: I never liked this town. I will be damned if they have it, though.
-- `farwords·234c34`: You, stranger: you are with us or you are in the way.
-- `farwords·c5ca84` ruined: There is nothing here. Go round.
-- `farwords·00a059`: I stayed for the cat. The cat left.
-- `farwords·d6a85f`: You are a month late. Do not feel bad. So was everyone.
-- `farwords·71d7e8`: That was the inn. That was the smithy. That, I am fairly sure, was {N}.
-- `farwords·66b2d2`: They went through here like weather.
-- `farwords·bad51e`: I am not looting. This was my house.
-- `farwords·cb55e3`: If you see {R}, tell {Rn} that some of us waited.
-- `farwords·34b494`: It is quiet now. That is the worst part. No. The second worst.
-- `farwords·de54b2` saved: That is them. That is the one. Do not stare; it is rude. I am staring.
-- `farwords·ba1b4c`: My daughter wants to be you. I have told her about the hours.
-- `farwords·9b9238`: Drinks are on the house. Not my house. But a house.
-- `farwords·91b874`: We are putting up a statue. It does not look like you. We ran out of good stone.
-- `farwords·acae43`: {oath}, we have had a harvest. An actual harvest.
-- `farwords·d9aaf8`: You again! Sit. Eat. You look like you have been saving somewhere else.
-- `farwords·573e6c` innkeeper: I hear everything. Twice, usually, and the second time it has grown.
-- `farwords·c958ec`: Rooms are upstairs. The one at the end is cheaper, and I will tell you why if you ask, and you should not ask.
-- `farwords·160284` smith: I can mend that. I can mend anything except a bad decision, and I see yours hanging at your hip.
-- `farwords·21f3cf`: Iron is honest. Hit it and it tells you what it is.
-- `farwords·7d4a7c` miller: Everybody says the miller cheats. I would like it noted that everybody is still alive and eating bread.
-- `farwords·b69fac`: The wheel has been turning backwards at night. I have decided not to think about it.
-- `farwords·b37db0` ferryman: One coin over. One coin back. I do not make change and I do not make conversation. ...What do you want to know?
-- `farwords·5059aa`: The river has been in a mood.
-- `farwords·2d60bc` midwife: I have seen everybody in this town at their worst. It makes them polite to me.
-- `farwords·bfb30a`: Three babies this month and not one of them cried. I do not like a baby that does not cry.
-- `farwords·e2cff8` gravedigger: Business is good. I wish it were not. I mean that.
-- `farwords·504225`: I dig them six feet. Lately I have been going to seven.
-- `farwords·797701` herbalist: That will clear up by itself. That will not. That one I want to draw a picture of.
-- `farwords·44bb28`: Everything out there is medicine or poison. Mostly it is the dose.
-- `farwords·d75d02` clerk: I do not make the rules. I copy them out, three times, and file them where they cannot be found.
-- `farwords·8cb4bf`: There is a form. There is always a form.
-- `farwords·3894cd`: I open it. I shut it. Lately I mostly shut it.
-- `farwords·e17144`: Name and business. I will not remember either, but it frightens off the shy ones.
-- `farwords·5315ee` fisher: The fish have gone deep. When the fish go deep, something up top has frightened them.
-- `farwords·b47984`: I pulled up a boot last week. There was a note in it. I put it back.
-- `farwords·84e66c` shepherd: I count them every night. It should not be an even number. It has been an even number for a week.
-- `farwords·14a087`: Sheep know. They do not know what they know, but they know.
-- `farwords·5f0397` priest: {G} hears all prayers. I am less sure about the answering.
-- `farwords·3f4170`: Come to the service. It is short. I have stopped doing the long one; people looked at the door.
-- `farwords·869dba` baker: Up at three, every day, forty years. I have seen what walks about at three. I bake faster now.
-- `farwords·3f06ca`: Take a loaf. No, take it. You look like a person about to do something stupid for us.
-- `farwords·78655e` tanner: Yes, the smell. Thank you. Nobody has ever mentioned it before.
-- `farwords·976cfd`: Bring me a hide off one of those things and I will tell you what it is, or what it was.
-- `farwords·7a84f2` hunter: I do not go past {W} any more. I am not ashamed to say it. I am a bit ashamed.
-- `farwords·8170b4`: Tracks do not lie. These ones are trying to.
-- `farwords·c3a69d` weaver: I am making a shroud. No one has asked for it. I just think it is going to be needed.
-- `farwords·bf0625`: Everything is connected. Pull one thread at {W} and something moves in {T}.
-- `farwords·8f3213` carter: I know every road in {L}. Two of them I will not drive for any money. Three, as of Tuesday.
-- `farwords·8eeccd`: The horse stopped at {W} and would not go on. I have had that horse twelve years. I turned round.
-- `farwords·56dad5` schoolteacher: I teach them their letters, their sums, and which way to run.
-- `farwords·e8d99a`: The children have a new skipping rhyme. I do not know who taught it to them. It is about {B}.
-- `farwords·ab9d3a` moneylender: Everybody hates me until the roof needs mending.
-- `farwords·5839a7`: I have lent to {Rn}. I should not tell you that. I am telling you because I want it known, in case.
-- `farwords·eed652`: The rats have gone. All of them. I should be pleased. I am out of work and frightened.
-- `farwords·7ffb6a`: A rat leaves a place for one of two reasons, and there is plenty of food.
-- `farwords·9c62ca`: One for a wedding, two for a fire, three for the wall. I have rung three more this year than in my whole life.
-- `farwords·7c6946`: The bell rang itself on Thursday. I was in bed.
-- `farwords·630c7e`: People are buying more candles. Nobody says why. Nobody needs to.
-- `farwords·ded4b2`: I have started putting a little something in the wax. My grandmother's idea. It cannot hurt.
-- `farwords·43f260` cooper: A barrel keeps things in. Lately people want barrels that keep things out.
-- `farwords·6b0309`: Somebody ordered forty kegs for {W}. Paid in old coin. I did not ask.
-- `farwords·da16f6` beekeeper: The bees are angry. They are always angry, but this is personal.
-- `farwords·b38a6c`: I tell the bees the news. It is the custom. They did not like the news.
+- `farwords·54ae7d`: Nobody has come back from {L} for some time. There was one who did, and he will not talk about it. He only asks if the door is shut.
+- `farwords·a76eb4`: There is {K}, in {L}. It is {doing}.
+- `farwords·b7f689`: A man came through here last month, from {L}. He bought a horse, and he paid double, and he did not wait for the change. I have still got it here, in case.
+- `farwords·c69f58`: They pray to {G} out there. My aunt married one of them. She said that it was very quiet, and that you got used to it.
+- `farwords·fb1a3e`: They make {food}, in {T}. My mother used to talk about it. She had it once, when she was a girl.
+- `farwords·a65f0d`: I had a cousin who went to {L}. She was good with a sword. They sent the sword back to us, and somebody had cleaned it.
+- `farwords·b97efb`: If you want to go to {L} then you will need {need}. If you go on foot then you will see the edge of it, and you will have to turn back.
+- `farwords·1be023`: They are looking for somebody like you, in {T}. I do not know what it is for. The one who told me had asked me first.
+- `farwords·6fdb4c`: It was a good country. I was there when I was young. Then there was {K}.
+- `farwords·54227d`: It is an easy road as far as {W}. I do not know what it is like after that. I used to.
+- `farwords·c45c03`: {L}? They were rich there. People went from here to work, and they sent money home. The money has stopped.
+- `farwords·35ee64`: They say that there is a hum under {L}, like the one that is under the Vale. My brother heard it. He said that it was like somebody thinking.
+- `farwords·5cb366` whole: It is a nice day. I keep noticing that. I do not know why it should frighten me.
+- `farwords·88dba2`: You are new. We do not often see anybody new.
+- `farwords·d51aa9`: Mind the step, it is wet.
+- `farwords·646761`: If you are going to the inn, would you look and see if {N} is there? You need not say that I asked.
+- `farwords·6ccb77`: {oath}, it is good to see a face that I do not know. I had begun to think that there was nobody else.
+- `farwords·364d91`: Are you staying, or are you only going through? I only wondered. People used to stay.
+- `farwords·64c4e4`: They say that there is trouble at {W}. My sister lives out that way.
+- `farwords·c13486`: You have a sword. Have you had to use it? I am sorry. That was a rude thing to ask.
+- `farwords·3813c5`: You ought to try the {food}. My wife makes it. Tell her that you liked it. She has not been cooking much.
+- `farwords·40671f`: {G} keep you. I say it to everybody now.
+- `farwords·1937d3` afraid: Do not go out after dark. Please. I would say it to anybody.
+- `farwords·e8c25c`: Did you hear it, last night? No? I sat up. I had the poker in my hand.
+- `farwords·53475b`: They took the {trade}'s boy. He was in the yard. He was only putting the broom away.
+- `farwords·2eee63`: I have packed. I have been packed for a week. I get as far as the door, and I look at the table, and I sit down again.
+- `farwords·2bff18`: It is {K}. Do not say it so loudly.
+- `farwords·39be65`: {R} says that it is being seen to. I would like to believe it. I have always liked {Rn}.
+- `farwords·a98ebf`: Can you fight? Would you stand over there, for a while? I can see that corner from my bed.
+- `farwords·6f8f8f`: My mother saw this once, when she was a girl. She would never tell us how it ended. I ask myself now why I never made her.
+- `farwords·a052bb`: I count the lamps now, at night. There were forty. There are thirty-one.
+- `farwords·006db6`: Have you come to help? No, it does not matter. It is only that I looked up, and I thought that you might have.
+- `farwords·878ebd` battle: To the wall! Not you, grandfather. No, grandfather. ...All right. Stand next to me.
+- `farwords·0ec93e`: They are over the wall, on the east side!
+- `farwords·532620`: Water! Bring some water! Bring all of it!
+- `farwords·87aeb8`: Is that all of them? Somebody tell me that it was all of them.
+- `farwords·025bb1`: Stay here. Stay next to me. If I run then get hold of my coat.
+- `farwords·66584c`: Somebody take the children down into {D}!
+- `farwords·529f53`: This is my street. I was born in that house. They are not going to have it.
+- `farwords·49cd41`: You, there! I do not know who you are! Will you help us?
+- `farwords·374f95` ruined: There is nothing here now. You had better go round.
+- `farwords·fa919d`: I stayed because of the cat. She would not get into the basket. She went off on Thursday, and I am still here.
+- `farwords·3e57fa`: You have come a month too late. I am not blaming you. Everybody has.
+- `farwords·a5c0a6`: That was the inn. That was the smithy. {N} lived there, with the green shutters.
+- `farwords·f3338a`: It only took them an hour. I had thought that it would be longer. I had thought that there would be time to do something.
+- `farwords·4fc4b9`: I am not stealing. This was my house. I am looking for a spoon.
+- `farwords·ea0c1e`: If you should see {Rn}, would you say that some of us waited?
+- `farwords·fc1ec9`: It is so quiet now. I talk to myself, a little. I do not think that it can do any harm.
+- `farwords·ee1391` saved: That is the one. Do not stare. I know. I am doing it, too.
+- `farwords·2c527d`: My daughter wants to be you. I told her that you must be very tired. She said that she did not mind being tired.
+- `farwords·21a0b2`: You are not to pay for anything. I have told all of them. If somebody asks you for money then come and tell me.
+- `farwords·bf8fc3`: We are putting up a statue. It does not look very much like you. The man who does them is not here any more, and so his wife is doing it. She has never done one.
+- `farwords·571fb0`: {oath}, we have had a harvest. I went and stood in the barn. I just stood there.
+- `farwords·98063c`: It is you again! Sit down. Have you eaten? You have got thinner. Have you been doing it for somebody else?
+- `farwords·44793c` innkeeper: I hear everything, in here. I do not tell anybody. I lie awake with it.
+- `farwords·3bf503`: The rooms are upstairs. There is one at the end that I do not charge as much for. It was my son's. I would like somebody to open the window in it.
+- `farwords·bde172` smith: I can mend most things. Bring it here, and let me see it. People leave it too long, because they are ashamed.
+- `farwords·c92409`: I like iron. You hit it, and it tells you what it is. I have never been able to do that with anything else.
+- `farwords·68a118` miller: They all say that the miller cheats. I know that they say it. I put in a bit over, every time, and I have never told anybody. I do not know why I am telling you.
+- `farwords·b1b99e`: The wheel has been turning by itself, at night. It turns the other way. I put a chain on it, and in the morning the chain was folded up.
+- `farwords·2f1e5b` ferryman: It is one coin to go over, and one to come back. If you have only got the one, then go over, and we will see about it when you come back.
+- `farwords·eac5a1`: There is something wrong with the river. I cannot tell you what it is. I have been on it for thirty years, and it does not know me.
+- `farwords·ad645f` midwife: I have seen everybody in this town with nothing on, and in pain. They are always very polite to me in the street. I would sooner that they came and sat down.
+- `farwords·3cdd36`: There have been three babies this month, and none of them cried. I do not like it when they do not cry. They looked at me.
+- `farwords·afc6b5` gravedigger: There is a great deal of work. I wish that there was not. I have had to teach my boy, and he is eleven.
+- `farwords·0691d2`: I dig them six feet deep. I have started to do seven. I have not said anything to the families.
+- `farwords·7b7a35` herbalist: That will get better by itself. That one will not, and I will have to be honest with you about it. And that one I have never seen before. Would you mind if I sat down, and drew it?
+- `farwords·d2d86e`: All of it out there is a medicine, and all of it is a poison. My teacher used to say that. She died of finding out.
+- `farwords·cb4b8b` clerk: I do not make the rules. I only copy them out. I did think, last night, that I might leave one of them out, and see if anybody noticed.
+- `farwords·50f424`: There is a paper for that. I am sorry, there is always a paper. I will help you to fill it in. It gives me somebody to talk to.
+- `farwords·8767ba`: I open it in the morning, and I shut it at night. Lately I have been shutting it a little earlier. Nobody told me to.
+- `farwords·9d4676`: What is your name, and what have you come for? I have to ask. I write it down, and I read it over, on the nights when nobody comes.
+- `farwords·bfdce2` fisher: The fish have gone down deep. When they do that, then something up here has frightened them. I have been trying to think what it was, and whether it was me.
+- `farwords·55e170`: I pulled up a boot, last week. There was a letter in it. It was quite dry. I read the first line, and I put it back.
+- `farwords·8481d8` shepherd: I count them, every night. There were forty-one, and now there are forty-two, and I do not know which one it is.
+- `farwords·da3cf4`: The sheep know something. They all stand and look the same way. I went and stood with them, to see if I could see it.
+- `farwords·9c056a` priest: {G} hears all our prayers. I tell them that. When I say it they look at me, to see if I believe it, and I have to be so careful with my face.
+- `farwords·fb2a8f`: You might come to the service. It is quite short, now. I used to do the long one, and then I saw them looking at the door, and I thought, they want to be at home.
+- `farwords·fa9c4e` baker: I have got up at three, every day, for forty years. I have always liked it. I have started to sing while I do it. It is so that whatever is out there will know that there is somebody up.
+- `farwords·8ed84d`: Take a loaf. No, take it. I made one too many. I make one too many every day, in case.
+- `farwords·85e4c2` tanner: I know about the smell. I do not notice it. My wife used to say that she could tell which street I was in. I would give a good deal to have somebody complain of it.
+- `farwords·eb9023`: Bring me the hide of one of those, and I will tell you what it is. Or I will tell you what it used to be. I had one in here last week, and it had a ring on.
+- `farwords·d1fb45` hunter: I do not go past {W} any more. I tell people that there is no game there. There is a great deal of game there. It is all standing still.
+- `farwords·6c0f2d`: You can read a track. It will tell you who it was, and how tired they were. These ones stop, in the middle of the field. They do not go back. They only stop.
+- `farwords·322ddf` weaver: I am making a shroud. Nobody has asked me for one. I had some good linen, and I sat down, and that was what my hands did.
+- `farwords·18cc4e`: If you pull a thread out of a cloth, then you see it go, all the way across. I felt something go, last night. It was a long way off, at {W}, and it went right through this room.
+- `farwords·2ea4c2` carter: I know every road in {L}. There are two that I will not drive on now, not for any money. Since Tuesday it has been three.
+- `farwords·ad6d25`: The horse stopped, at {W}, and would not go on. I have had him for twelve years, and he has never once refused me anything. So I turned round.
+- `farwords·f4ebef` schoolteacher: I teach them to write, and I teach them to add up. This week I have been teaching them which way to run. I made it into a game. They are very good at it.
+- `farwords·588c39`: The children have got a new rhyme, for skipping. I do not know who taught it to them. It is about {B}. I asked them, and they said that everybody knew it.
+- `farwords·c84111` moneylender: They cross the road when they see me coming. Then they find that they need something mended, and they remember where I live. I do not mind. I like to be asked.
+- `farwords·ddde4c`: I have lent some money to {Rn}. I ought not to tell you that. I would like somebody to know about it, in case anything should happen to me.
+- `farwords·9223f8`: The rats have gone. All of them went, on one night. I have got no work. I stood on the bridge, and I watched them go by, and not one of them looked at me.
+- `farwords·875524`: A rat only leaves for one of two reasons. There is plenty to eat here. So I have been thinking about the other one.
+- `farwords·237919`: I ring it once for a wedding, and twice for a fire, and three times for the wall. I have rung three times more often, this year, than in the whole of my life. I am trying to remember what the once sounds like.
+- `farwords·2d0a57`: It rang by itself, on Thursday. I was in bed. I lay there, and I counted. It was only the once. Nobody was getting married.
+- `farwords·e20ae1`: People have been buying more candles. They do not say why. They say, "I had better have two." I have started to give them three.
+- `farwords·8bc6e5`: I put a little something into the wax. My grandmother used to do it. She never told me what it was for. She only made me promise that I would, if people began to buy more candles.
+- `farwords·4432e6` cooper: You make a barrel to keep something in. I have been asked for four of them, this week, by people who wanted to be able to get inside.
+- `farwords·abcb5c`: Somebody has ordered forty kegs, to go to {W}. They paid me in old coin, with a face on it that I did not know. I made them. I wish now that I had asked.
+- `farwords·0ff5da` beekeeper: The bees are angry. I have had them for twenty years, and they know my hands. Yesterday they would not let me near.
+- `farwords·c718da`: You have to tell the bees the news. It is an old custom. I went out and told them, and they all stopped, at the same time. You do not know how loud it is, until it stops.
 
-### farwords2.js (400 lines)
+### farwords2.js (399 lines)
 - `farwords2·cf7fe9`: The Wrong Goat
-- `farwords2·bff02a`: That is not my goat. Somebody has taken my goat and left this one, which is worse in every way.
-- `farwords2·d68b0b`: Mine has one white ear and a bad attitude. It will be at {W}. They always go to {W}.
-- `farwords2·de2978`: That is her. Look at that ear. Look at that attitude.
-- `farwords2·29e0e3`: {N} wants a particular goat brought back from {W}.
+- `farwords2·15bde5`: That is not my goat. Somebody has taken mine, and has left me this one. I have milked her, and she stood there and let me, and it only made it worse.
+- `farwords2·45c493`: Mine has one white ear, and she does not like anybody. She will have gone to {W}. She was born there. My husband carried her home inside his coat.
+- `farwords2·5c9d84`: That is her. Look at that ear. Come here, you bad old thing. Come here to me.
+- `farwords2·f54c94`: {N} has lost a goat, with one white ear. She will be at {W}.
 - `farwords2·037f9c`: Letters for the Dead
-- `farwords2·206156`: I write to my husband every week. He has been in the ground six years.
-- `farwords2·c46d30`: I am not mad. I am regular. Take this one up to the grave at {W}, would you? My knees.
-- `farwords2·83769e`: Did you read it? ...Good. He would not have wanted you to.
-- `farwords2·72e558`: {N} wants a letter left on a grave at {W}.
+- `farwords2·2d3abc`: I write to my husband every week. He has been in the ground for six years.
+- `farwords2·a45e12`: I am not mad. I only got used to telling him things. Would you take this one up to the grave, at {W}? I used to go myself. It is my knees.
+- `farwords2·0542e2`: Did you read it? ...No. I am glad. It was mostly about the roof.
+- `farwords2·e678b5`: {N} would like a letter to be left on a grave, at {W}.
 - `farwords2·135681`: A Matter of Weights
-- `farwords2·c82f45`: The {trade} is cheating. Everybody knows. Nobody can prove it.
-- `farwords2·9191a7`: Borrow the weights. Just for an hour. I have a true set to hold them against.
-- `farwords2·12ab71`: Short by a tenth. For years. I am going to enjoy the next market day a great deal.
-- `farwords2·7e6eee`: {N} wants the {trade}'s weights borrowed and tested.
+- `farwords2·9ade08`: The {trade} has been cheating people. I think that everybody knows, and nobody likes to say it, because he is somebody's brother.
+- `farwords2·a181fc`: If you could borrow his weights, only for an hour, then I could hold them against mine. Mine were my mother's, and they are true.
+- `farwords2·f591e5`: It is short, by a tenth. He has done it for years. He sold bread to my sister when she had nothing. I do not know what I am going to say to him. I thought that I would be pleased.
+- `farwords2·82b4dd`: {N} wants somebody to borrow the {trade}'s weights, so that they can be tested.
 - `farwords2·419645`: The Bell with No Tongue
-- `farwords2·0517f3`: The bell at {W} lost its clapper the night {K} began. A bell that cannot ring is bad luck.
-- `farwords2·002639`: It will be in the ditch below. Bring it up. It is heavier than it looks, and it looks heavy.
-- `farwords2·6ca797`: Hear that? First time in a month. Half the town just cried and will deny it.
-- `farwords2·bc8649`: The clapper of the bell at {W} is in the ditch below it.
+- `farwords2·a6d071`: The bell at {W} has not rung since the night that {K} began. The clapper came out. Nobody was near it.
+- `farwords2·2a55ee`: It will be in the ditch underneath. Would you bring it up? It is very heavy. My father cast it. He put my name on the inside, where nobody would see.
+- `farwords2·18217a`: Do you hear that? People have come out into the street. Nobody has said anything. They are only standing there.
+- `farwords2·df4ff4`: The clapper of the bell at {W} is lying in the ditch underneath it.
 - `farwords2·496b20`: Somebody Else's Wedding
-- `farwords2·5e0ae9`: My daughter marries tomorrow and the groom's people are stuck the far side of {W} with {F} on the road.
-- `farwords2·5a4bf9`: I have a feast for ninety going cold. Get them through.
-- `farwords2·532a16`: Ninety guests, one stranger with a sword, and the stranger danced. It will be talked about.
-- `farwords2·571902`: A wedding party is stuck beyond {W}.
+- `farwords2·ff9db4`: My daughter is going to be married tomorrow. The boy's family are on the far side of {W}, and there are {F} on the road.
+- `farwords2·fc6863`: I have got a dinner for ninety in there. She has been sitting on the stairs in her dress since four o'clock. Would you go and fetch them?
+- `farwords2·d8e9ef`: They came. All ninety of them came, and they made you dance. I saw you. I have not laughed like that since it started, and nor has she.
+- `farwords2·483196`: There is a wedding party, and they cannot get past {W}.
 - `farwords2·7e8e98`: The Last Lamp
-- `farwords2·dfce89`: I light the lamps. There were forty. {F} break one a night, and I think they are counting down.
-- `farwords2·924424`: Stand under the last one tonight. I want to know what happens at none.
-- `farwords2·be06e2`: So it was a signal. Lamps out means come in. Well, the lamp is lit, and they can stay out.
-- `farwords2·ca3c1a`: {N} wants the last street lamp in {T} guarded tonight.
+- `farwords2·3a0ff1`: I light the lamps. There used to be forty. {F} break one of them every night. I think that they are counting.
+- `farwords2·f2ace0`: There is one left. Would you stand under it, tonight? I would like to know what happens when there are none.
+- `farwords2·e572ae`: So it was a signal. When the last lamp went out, they would have come in. Well. It is lit. I am going to sit here with it until the morning.
+- `farwords2·37b682`: {N} wants somebody to guard the last street lamp in {T}, tonight.
 - `farwords2·9a1fc2`: What the Well Said
-- `farwords2·35d2f2`: The well at {W} has been talking. Do not look at me like that.
-- `farwords2·ed952d`: It says a name. Go and listen, and tell me whose.
-- `farwords2·3eabb5`: {N2}? It said {N2}? ...Then I know who went down it, and who put them there.
-- `farwords2·279d68`: The well at {W} is saying a name.
-- `farwords2·b0b5c8`: I need a wall built. I know what you are. I am asking anyway.
-- `farwords2·12ec21`: Twenty stones from {W}. No monsters. Just stones. You can manage a day without monsters.
-- `farwords2·a77545`: A good wall. You will be remembered here as the one who built the wall. The rest they will forget.
-- `farwords2·9f47a6`: {N} wants twenty stones from {W}. That is all.
-- `farwords2·d0c852`: {N2} has called me out. Dawn, at {W}. I am a baker.
-- `farwords2·99e3a7`: I do not want him killed. I want him to not turn up. Use your imagination.
-- `farwords2·9b03e6`: He "overslept". For the first time in his life. I will not ask. Take a loaf.
-- `farwords2·820e8c`: {N} has a duel at dawn and would rather not.
-- `farwords2·d9b8c2`: My grandfather carried a sword against the last one of these. It is buried with him, at {W}.
-- `farwords2·b1f4dd`: I am not asking you to rob a grave. I am asking you to borrow from family, on my behalf.
-- `farwords2·1f2329`: It is smaller than he made it sound. Everything is. It will do.
-- `farwords2·798fc9`: {N} wants a sword taken from a family grave at {W}.
+- `farwords2·06b3cd`: The well, at {W}, has begun to talk. I went there for some water. I put the bucket down, and I ran, and I have not told anybody but you.
+- `farwords2·e76af2`: It says a name. It is the same one, over and over. I did not stay to hear whose it was. Would you go and listen?
+- `farwords2·0b6c79`: {N2}? It said {N2}? ...Then I know who is down there. And I know who told us that they had gone away to sea.
+- `farwords2·eac6bd`: The well at {W} is saying somebody's name.
+- `farwords2·ccd478`: I want a wall to be built. I know what you do. You must get asked for a good many things, and I do not suppose that anybody ever asks you for this.
+- `farwords2·0b0f9b`: It would be twenty stones, from {W}. There is nothing there to fight. They are only stones. I thought that you might like a day like that.
+- `farwords2·fce615`: It is a good wall. Look, it is quite straight. When my children ask me who you were, I am going to bring them out here and show them this.
+- `farwords2·940ce3`: {N} wants twenty stones, from {W}. That is all that it is.
+- `farwords2·33fa0c`: {N2} says that I have to fight him. It is to be at dawn, at {W}. I am a baker. I was rude about his mother, and I did not know that she had died.
+- `farwords2·871aa8`: I do not want him to be killed. I do not want to be killed, either. If he could only not be there. Would you talk to him?
+- `farwords2·8faf3d`: He said that he had overslept? He has never overslept in his life. He came in this morning for his bread, and he looked at me, and I looked at him, and I gave him two.
+- `farwords2·9726ce`: {N} has to fight a duel at dawn, and does not want to.
+- `farwords2·6369fa`: My grandfather carried a sword against the last one of these. He was buried with it, at {W}.
+- `farwords2·de9446`: I do not like to ask you. I would go and get it myself, but he used to sit me on his knee. If you tell him that it is for {N}, then I think that he would let you have it.
+- `farwords2·a5692c`: It is so small. He used to show us, with his arms, how big it was. He must have been a small man. I had never thought of that.
+- `farwords2·4d9036`: {N} wants a sword, which is in a family grave at {W}.
 - `farwords2·6c3ca9`: The Quiet House
-- `farwords2·241be3`: The house at the end of the lane has had its shutters closed for nine days. There are four children in that family.
-- `farwords2·9d0e38`: I have knocked. I do not want to be the one who opens the door.
-- `farwords2·f6b0c8`: Asleep? All of them? For nine days? ...Then it has reached the lane.
-- `farwords2·8f31ca`: A house in {T} has been shut for nine days.
+- `farwords2·0a35b5`: There is a house at the end of the lane, and the shutters have been closed for nine days. There are four children in that family.
+- `farwords2·a6e760`: I have knocked. I knock every morning. I do not want to be the one who opens the door. I am so ashamed of it.
+- `farwords2·7c079f`: They are asleep? All of them are? For nine days? ...Then it has got as far as the lane. I will go and sit with them. I can do that.
+- `farwords2·69196d`: There is a house in {T} that has been shut up for nine days.
 - `farwords2·b8ee06`: A Debt of One Pig
-- `farwords2·6da613`: {N2} owes me a pig. It has been two years. There is a notice.
-- `farwords2·21ca78`: I do not even want the pig now. I want it settled. Go and be large near him.
-- `farwords2·3b36a5`: A whole pig, and an apology. The apology was worse than the pig. I will treasure it.
-- `farwords2·8a02b5`: {N} is owed one pig by {N2}.
+- `farwords2·9e18cf`: {N2} owes me a pig. It has been two years. We were friends, before that. We used to go and sit on the bridge.
+- `farwords2·fbc690`: I do not even want the pig now. I would like it to be finished, that is all. Would you go and talk to him? He will not open the door to me, he thinks that I have come about the pig.
+- `farwords2·a578d4`: He gave you a whole pig? And he said that he was sorry? He said it in those words? ...I will take the pig back to him. I will say that it was too much. Then he will have to ask me in.
 - `farwords2·81f148`: The Cat that Knows
-- `farwords2·221507`: My cat sits and stares at the cellar door of the {trade}'s shop. All night. Every night.
-- `farwords2·c49a57`: I trust that cat over the council. Go and look in the cellar.
-- `farwords2·47182d`: A tunnel. Going toward {W}. Good cat. Somebody get that cat a fish.
-- `farwords2·202fcd`: A cat keeps watching a cellar door in {T}.
+- `farwords2·56ea91`: My cat sits in front of the cellar door, at the {trade}'s shop, and looks at it. She does it all night. She has done it every night this week.
+- `farwords2·da3d4c`: She has never been wrong. She sat like that outside my mother's room. Would you go and look in the cellar?
+- `farwords2·fb78e1`: There was a tunnel? And it was going toward {W}? They would have come up in the middle of the street. Come here, my clever girl. Come here.
+- `farwords2·3890aa`: There is a cat in {T} that will not stop looking at a cellar door.
 - `farwords2·59b6c5`: Medicine Run
-- `farwords2·a8d364`: There is fever at {V} and the herbalist will not go. I do not blame her. I do, a bit.
-- `farwords2·239c06`: This is the draught. One spoon each. Do not let them tell you they are fine.
-- `farwords2·3a6c2f`: All dosed? Even the old man who "has never been ill in his life"? Especially him. Good.
-- `farwords2·3b1f8e`: A fever draught has to reach {V}.
+- `farwords2·c1764b`: There is fever at {V}, and the herbalist will not go there. I do not blame her. She has three little ones. I did say something to her, and I wish that I had not.
+- `farwords2·766d82`: This is the medicine. They have to have one spoonful each. They will tell you that they are quite all right. My father told me that.
+- `farwords2·fafd15`: And they have all had it? Even the old man at the end, who has never been ill in his life? Oh, well done. He would not take it from me.
+- `farwords2·94c514`: There is some medicine that has to be taken to {V}.
 - `farwords2·f7f7ae`: The Stolen Song
-- `farwords2·ed20ae`: A singer came through and left with my song. Mine. The one I wrote for my wife.
-- `farwords2·1c5b7b`: He is playing it at {W} for coin. I want it back. I know that is not how songs work. Get it back.
-- `farwords2·39b794`: He will not sing it again. And he taught you the chords? Then you may play it. Once a year. Sadly.
-- `farwords2·47c595`: A travelling singer stole {N}'s song.
+- `farwords2·58bfb2`: There was a singer who came through here, and he went away with my song. I wrote it for my wife. I had only sung it once.
+- `farwords2·8bea70`: He has been singing it at {W}, for money. I know that you cannot put a song back. But I would like him to stop. I hear people humming it.
+- `farwords2·eaf526`: He has said that he will not sing it again? And he cried? ...He taught you how it goes. Then you may sing it, if you like. Do it once a year. She was called Anna. He had left that out.
+- `farwords2·c4ad30`: A singer who came through here has taken a song that belonged to {N}.
 - `farwords2·90e8ed`: Count the Dead
-- `farwords2·898bbe`: Somebody has to write down who we lost. The {trade} cannot face it and I cannot read.
-- `farwords2·b69377`: Go to {W}. Look at each one. Come back and say the names to the clerk. It matters that someone says them.
-- `farwords2·d1b330`: {n} names. Said aloud, written down. That is all a person can ask, at the end.
-- `farwords2·ae12c2`: Somebody has to name the dead at {W}.
+- `farwords2·84ffdf`: Somebody has to write down who we have lost. The {trade} went there, and came back again. I cannot read.
+- `farwords2·42bb85`: Would you go to {W}? You have to look at each one of them. Then come here, and say the names to the clerk. I will stand next to you. I think that they ought to be said out loud.
+- `farwords2·826695`: {n}. I knew every one of them. I taught two of them to swim. Thank you. They have been said now. They cannot be not said.
+- `farwords2·91defe`: Somebody has to go to {W}, and find out the names of the dead.
 - `farwords2·ae75fa`: The Scarecrow
-- `farwords2·eacfd6`: My scarecrow has moved. It was by the gate. Now it is by the house.
-- `farwords2·3d8214`: I did not move it. My husband did not move it. It is closer every morning.
-- `farwords2·534b43`: Burnt it? Good. ...It screamed? Scarecrows do not... no. Do not tell me. Thank you.
-- `farwords2·ff0354`: A scarecrow on a farm near {T} is getting closer to the house.
+- `farwords2·9b15dc`: Our scarecrow has moved. It was by the gate. Now it is by the house.
+- `farwords2·44cf43`: I did not move it, and my husband did not. It is nearer every morning. The children have started to say good night to it.
+- `farwords2·0f5894`: You burned it? I am so glad. ...It screamed? No. Do not tell me any more. Thank you. I am going to bring the children's beds into our room.
+- `farwords2·65faff`: There is a scarecrow, on a farm near {T}, and it is getting nearer to the house.
 - `farwords2·26c75f`: Bread for the Wall
-- `farwords2·ff126c`: The men on the wall have not been fed since yesterday. The cook ran.
-- `farwords2·1e3cd8`: I have baked what I have. Carry it up. Walk slowly past the gap by the east tower, or do not, as you prefer.
-- `farwords2·8fe8aa`: They cheered a bread basket. That is where we are. Thank you.
-- `farwords2·78bbd8`: The men on the wall of {T} need feeding.
+- `farwords2·60f29b`: The men on the wall have not had anything to eat since yesterday. The cook ran away. He was only fifteen.
+- `farwords2·9928d1`: I have baked everything that I had. Would you carry it up to them? There is a gap by the east tower. You will have to go past that quickly.
+- `farwords2·8963fc`: They cheered? For some bread? ...My boy is up there. Did you see a tall one, with a red scarf? Did he get some?
+- `farwords2·9147ce`: The men on the wall of {T} have had nothing to eat.
 - `farwords2·f053cc`: The Missing Hour
-- `farwords2·5e3975`: The town clock loses an hour every night. The same hour. Between two and three.
-- `farwords2·7f4a32`: Something is using that hour. Sit up in the tower and see what.
-- `farwords2·e49fc1`: {F}, coming in while the town does not exist? That is almost clever. It ends tonight.
-- `farwords2·424af9`: The town clock of {T} loses the same hour every night.
+- `farwords2·0adc26`: The town clock loses an hour, every night, and it is always the same one. It is the hour between two and three.
+- `farwords2·74daa4`: I think that something is using it. I lie there, and I hear it strike two, and then it is three, and I am cold. Would you sit up there, and see?
+- `farwords2·cc7150`: It was {F}? They come in, in the hour that we do not have? Then I know why there are more doors open in the mornings than I had shut. I am going to stop that clock with my own hand.
+- `farwords2·a82606`: The town clock in {T} loses the same hour every night.
 - `farwords2·4a18b9`: One Honest Witness
-- `farwords2·2c1ade`: They are going to hang {N2} for opening the gate to {F}. {N2} was with me that night. I cannot say so.
-- `farwords2·440a9c`: Do not ask why I cannot. Find another way to prove it.
-- `farwords2·9469c3`: Cleared, and my name kept out. You understand people. That is rarer than swordwork.
-- `farwords2·25a7ea`: {N2} is to hang for something they did not do.
+- `farwords2·c25be8`: They are going to hang {N2}, for opening the gate to {F}. It was not {N2}. I know that, because we were together that night, and I cannot say so.
+- `farwords2·451036`: Please do not ask me why I cannot. There are two families, and there are some children. If you could find some other way to show them.
+- `farwords2·40a362`: They have let {N2} go? And nobody has said my name? I saw it from the window. {N2} looked up. Only once. Thank you.
+- `farwords2·6dcaa2`: They are going to hang {N2} for something that somebody else did.
 - `farwords2·c3a513`: The Ferryman's Fee
-- `farwords2·b4e1a5`: Something under the ferry has started asking a toll. It wants silver. It is polite about it.
-- `farwords2·6a2a57`: I have paid for a week. I am out of silver and it is still polite.
-- `farwords2·096c9d`: It only wanted to be asked its name? All that silver, and it wanted conversation. I know the feeling.
-- `farwords2·5efc9a`: Something under the ferry at {W} is charging a toll.
-- `farwords2·4bee4d`: We ate the seed corn. I know. I know. It was that or the children.
-- `farwords2·4fda04`: {V} has some put by. They will not sell to us; there is history. They might sell to a stranger.
-- `farwords2·06ccf8`: Enough to plant. Next year exists again. You cannot imagine what that is.
-- `farwords2·d4617e`: {T} has eaten its seed corn, and {V} has some.
+- `farwords2·fd40bb`: There is something under the ferry, and it has begun to ask me for a toll. It wants silver. It is always very polite about it.
+- `farwords2·b37758`: I have paid it for a week. I gave it my wife's ring last night. I have not got anything more, and it said, "Never mind. Perhaps tomorrow."
+- `farwords2·ccd424`: It only wanted somebody to ask it what its name was? All that time? It gave you back the silver? ...I am going to go down there tonight, and sit. I will take my supper.
+- `farwords2·6482a5`: There is something underneath the ferry, at {W}, and it asks for a toll.
+- `farwords2·83f77e`: We ate the seed corn. I know that we should not have. It was that, or the children, and it was February.
+- `farwords2·f7cc5b`: They have some at {V}. They will not sell it to us, because of something that our grandfathers did. They might sell it to you.
+- `farwords2·d8eaa3`: That is enough to plant. That is enough for all of it. I had stopped thinking about next year. I had not noticed that I had. There is going to be one.
+- `farwords2·77fd43`: They have eaten their seed corn in {T}, and there is some at {V}.
 - `farwords2·474b34`: The Portrait
-- `farwords2·6660bf`: {Rt} {Rn} wants a portrait and no painter will stay in {L}. I paint signs. Inn signs.
-- `farwords2·e03f72`: I need blue. Real blue, from {W}. If {Rn} comes out looking like a pub, it is my neck.
-- `farwords2·2d0507`: It looks like {Rn}. It looks a little like a pub. {Rn} likes it. I am going to lie down.
-- `farwords2·947869`: A sign-painter needs real blue from {W}.
-- `farwords2·1d1813`: Nobody will cart the night soil since {K}. You know what happens to a town when nobody does.
-- `farwords2·432102`: One load to the fields past {W}. I will pay triple and never mention it to anybody.
-- `farwords2·f04ea7`: Done? And you will take the money and say nothing? Then you are the most useful hero we have had.
-- `farwords2·5d80f8`: One load, to the fields past {W}. Triple pay.
-- `farwords2·d18d7c`: A ship's boat, upside down in a field, a long way from any water.
-- `farwords2·66409c`: Somebody has planted beans along the keel. They are doing well.
-- `farwords2·bce2af`: A horse with a saddle and no rider, eating a hedge with great calm.
-- `farwords2·80dff9`: The saddlebags are open. The horse saw nothing and will say so.
-- `farwords2·0f506d`: A dragon-keeper sitting by the road with a bucket, a rake and the look of someone who has been left behind on purpose.
-- `farwords2·3ea016`: The dragon went to {V} without him. It knows the way. That is what hurts.
-- `farwords2·c0887d`: A line of hooking-posts, every third one sawn through at the foot.
-- `farwords2·2b417f`: Fresh sawdust. Somebody wants people on the ground.
-- `farwords2·e682d5`: A rope-maker walking her new rope out along the road, a quarter mile of it, and counting.
-- `farwords2·bde290`: She has lost count at you and would like you to know it.
-- `farwords2·1d8fff`: A toll table in the middle of nowhere, with a bored man behind it and a sign: "Feet, one coin. Hooves, two. Wings, we will discuss."
-- `farwords2·d1dabe`: There is no road here for it to be a toll on.
-- `farwords2·1bc2bb`: {n} of {F}, trying to get a stolen horse to go anywhere at all.
-- `farwords2·d6fd36`: The horse is winning. It would still be kinder to step in.
-- `farwords2·365710`: A sailor walking inland with an oar over his shoulder, asking everyone what it is.
-- `farwords2·10e3da`: The first person who does not know, he says, is where he stops. So far everybody has known.
-- `farwords2·f3607d`: A scorched ring in the grass, forty paces across, with a neat pile of sheep bones at the middle.
-- `farwords2·84aab3`: A dragon ate here and tidied up after. The well-brought-up ones do.
-- `farwords2·d9891d`: A pedlar selling maps of the road to {V}. Each map is different. He stands by all of them.
-- `farwords2·c1a068`: One coin. The cheap ones have fewer monsters drawn on.
-- `farwords2·5542f6`: A carter and a rider arguing about who gives way, on a road wide enough for six.
-- `farwords2·aae5d3`: They have been at it since {K} began and each would like a witness.
-- `farwords2·25045d`: A horse-shrine: a stone trough, a worn brass shoe nailed over it, and clean water.
-- `farwords2·28122d`: Riders of {G} keep it filled. Drink, and leave it as you found it.
-- `farwords2·aa13d0`: A wrecked glider in a tree: canvas, sticks, and one boot.
-- `farwords2·60ae39`: The other boot is a good way further on. So, with luck, is the owner.
-- `farwords2·d9bf81`: A girl leading a blind old mule that knows the road better than she does.
-- `farwords2·1804a1`: She is going to {W} and would not say no to company past the bad stretch.
-- `farwords2·2ef7e4`: A milestone somebody has corrected with a chisel, twice, in two different hands.
-- `farwords2·828505`: All three distances to {T} are wrong. You have just walked it.
-- `farwords2·4f1eb2`: A ferryman with no river, sitting in his boat on dry stones, waiting.
-- `farwords2·135089`: The river moved in the spring. He says it will be back. He has sandwiches.
-- `farwords2·619d54`: A very young dragon, about the size of a goat, sitting on a signpost and failing to look fierce.
-- `farwords2·644e3a`: It has eaten the part of the sign that said where {V} is.
-- `farwords2·0de2f0`: A stranger on a good horse who slows to your pace, asks where you are bound, and writes the answer down.
-- `farwords2·f3beea`: Then he thanks you and rides for {W}, a little too fast.
-- `farwords2·6a52a0`: A harbour pilot, far from any harbour, pacing out a field and shouting depths to nobody.
-- `farwords2·6a63e3`: He says the sea will be here in forty years and he means to be ready.
-- `farwords2·59c3db`: Hoofprints going your way: a dozen riders, shod, in a hurry. Over them, something with three toes, not in a hurry at all.
-- `farwords2·af5731`: Both sets go on toward {W}.
-- `farwords2·d6fa87`: A cart on its side, one wheel still turning, and nobody in it.
-- `farwords2·697ce9`: Whatever did it is close.
-- `farwords2·84e338`: A man walking the other way, fast, who will not stop but says "do not" as he passes.
-- `farwords2·bfd3fe`: He does not say do not what.
-- `farwords2·f8fa3c`: A pedlar with a tray of charms against {K}. Every charm is a bent nail.
-- `farwords2·65eb58`: He believes in them, which is the sad part.
-- `farwords2·44aa1a`: {n} of {F}, asleep in the road in broad daylight.
-- `farwords2·947ab5`: They can be gone round, or not.
-- `farwords2·354eb4`: A child sitting on a milestone who says she is waiting for her father. The milestone is to {V}.
-- `farwords2·d2a357`: She will walk with you if asked.
-- `farwords2·b2f1d6`: A shrine to {G} with fresh flowers, and one very fresh coin.
-- `farwords2·d82de6`: Take it or add to it. {G} is said to keep count.
-- `farwords2·40ba86`: A knight in full armour, sitting under a tree, crying.
-- `farwords2·68c7f3`: He was sent against {B}. He turned round. He would like someone to tell.
-- `farwords2·b330b8`: Two families with everything they own on their backs, arguing about whether to go on or go home.
-- `farwords2·4e1532`: They will take a stranger's word.
-- `farwords2·c7c34e`: A gallows with a notice: "FOR {B}, WHEN CAUGHT". It has been up a while. Birds nest in it.
+- `farwords2·a09a74`: {Rt} {Rn} wants to have a portrait painted, and there is not a painter left in {L}. I paint signs. I did the one outside the inn. They have sent for me.
+- `farwords2·c90b1a`: I need some blue. It has to be the real one, and it only comes from {W}. I have never painted a face that was not on a pig.
+- `farwords2·43bed0`: I think that it is like. I put in the tiredness. I did not know if I ought to. {Rn} looked at it for a long time, and asked me if I would do one of the children.
+- `farwords2·0b1b1d`: A sign-painter needs some blue, the real one, from {W}.
+- `farwords2·23519e`: Nobody has come to take away the night soil, since {K} began. You know what happens in a town, when nobody does that. It has begun to happen.
+- `farwords2·b273d5`: It would be one load, and it has to go out to the fields past {W}. I will pay three times what I used to. I will do the shovelling.
+- `farwords2·6d9e29`: You did it. You did not make a face, or a joke. My father did that job for forty years, and he always came in by the back door. He would have liked you.
+- `farwords2·5cb06e`: There is one load to go to the fields, past {W}. It pays three times what it used to.
+- `farwords2·50ccc5`: There is a ship's boat, upside down in a field. It is a long way from any water.
+- `farwords2·025386`: Somebody has planted beans along the keel. They have come up very well.
+- `farwords2·a353d2`: There is a horse, with a saddle on, and nobody in it. It is eating a hedge.
+- `farwords2·81f0d2`: The saddlebags are open. The reins have been tied up, neatly, so that it would not tread on them.
+- `farwords2·fd9c93`: A dragon-keeper is sitting by the road, with a bucket and a rake.
+- `farwords2·983c15`: The dragon has gone to {V} without him. She knows the way. He says that he had only got down for a moment.
+- `farwords2·bfbfb9`: There is a line of hooking-posts. Somebody has sawn through every third one, at the foot.
+- `farwords2·0df953`: The sawdust is still damp. Somebody wants people to come down on to the ground.
+- `farwords2·ca064b`: A rope-maker is walking her new rope out along the road. There is a quarter of a mile of it, and she is counting out loud.
+- `farwords2·5438b3`: She sees you, and she stops, and she has forgotten where she was.
+- `farwords2·6793c4`: There is a table by the side of the road, with a man behind it, and a sign: FEET, ONE COIN. HOOVES, TWO.
+- `farwords2·27d6e1`: There is no gate, and nobody has told him to go home. He was put here in the spring.
+- `farwords2·58a32b`: There are {n} of {F}, with a stolen horse. It has lain down, and they do not know what to do.
+- `farwords2·d645bb`: They have started to hit it.
+- `farwords2·901878`: There is a sailor, walking inland, with an oar over his shoulder. He asks everybody whom he meets what it is.
+- `farwords2·304f80`: When somebody does not know, he says, then that is where he is going to live.
+- `farwords2·370809`: There is a black ring burned into the grass, forty paces across. There is a pile of sheep bones in the middle of it.
+- `farwords2·e294da`: Somebody has put them all together. You had not known that a dragon would do that.
+- `farwords2·38e4c5`: A pedlar is selling maps of the road to {V}. He has got nine of them, and each of them is different.
+- `farwords2·021063`: They are one coin each. He bought them himself, from nine different people, and he does not know which one is right.
+- `farwords2·86fad7`: A carter and a rider are quarrelling about which of them should give way. The road is wide enough for six.
+- `farwords2·b47939`: They have both got the same surname. They have not spoken since {K} began, and they have both been waiting here since the morning.
+- `farwords2·7e3efb`: There is a stone trough, with clean water in it, and a brass horseshoe nailed up over it. It has been touched so often that it is thin.
+- `farwords2·2bd17b`: The riders of {G} keep it filled. You may drink, and you leave it as you found it.
+- `farwords2·da9096`: There is a glider, caught up in a tree. There is some canvas, and some sticks, and one boot.
+- `farwords2·7887a1`: The other boot is a good way further on. There are footprints, after that, and they are not in a straight line.
+- `farwords2·0a9bd7`: There is a girl, leading an old mule. It is blind, and it knows the road better than she does.
+- `farwords2·34c124`: She is going to {W}. She does not ask you to come with her. She only walks a little slower.
+- `farwords2·b9ca75`: Somebody has altered a milestone with a chisel. Then somebody else has altered it again.
+- `farwords2·6d6abb`: It says three different distances to {T}. Underneath, very small, it says: "Wait for me."
+- `farwords2·f6f3a9`: There is a ferryman, sitting in his boat, and the boat is sitting on dry stones.
+- `farwords2·d7daba`: The river moved, in the spring. He says that it will come back. He has got some sandwiches, and he gives you one.
+- `farwords2·a0a585`: There is a very young dragon on top of a signpost. It is about as big as a goat. It opens its mouth at you, and nothing comes out.
+- `farwords2·d11737`: It has eaten the part of the sign that said {V}. Something, a long way up, is calling.
+- `farwords2·8d9e7a`: A stranger on a good horse comes up beside you, and slows down. He asks you where you are going, and he writes it down.
+- `farwords2·22ba97`: Then he thanks you, and he rides off to {W}. He goes a little too fast.
+- `farwords2·95e1db`: There is a harbour pilot, walking up and down in a field. He is calling out how deep it is.
+- `farwords2·1aac45`: He says that the sea is going to be here in forty years. He has a son. He wants him to know where the rocks are.
+- `farwords2·1cc7c9`: There are hoofprints, going your way. There were a dozen riders, and they were in a hurry. On top of them there are some others, with three toes, and they were not in any hurry.
+- `farwords2·7d1317`: All of them go on toward {W}.
+- `farwords2·338802`: There is a cart on its side. One wheel is still going round, and there is nobody there.
+- `farwords2·92daa8`: There is a cup on the ground, and it is still warm.
+- `farwords2·5e35f8`: A man is walking the other way, very quickly. He will not stop. As he goes past he says to you, "Do not."
+- `farwords2·30d799`: When you look round he has begun to run.
+- `farwords2·6df39e`: There is a pedlar, who has a tray of charms against {K}. Each of them is a bent nail.
+- `farwords2·839ac0`: He believes in them. He has got one round his own neck, and there are three more, small ones, that he says are not for sale.
+- `farwords2·a5b631`: There are {n} of {F}, asleep in the road, in the middle of the day.
+- `farwords2·bf940e`: You could go round them. One of them is talking in its sleep.
+- `farwords2·76a2d5`: There is a child, sitting on a milestone. She is waiting for her father. The milestone says {V}.
+- `farwords2·404249`: She has been told not to go with anybody. She looks at you, and she looks at the road.
+- `farwords2·f53f7f`: There is a shrine to {G}. The flowers are fresh, and there is one coin, and it is quite new.
+- `farwords2·7c7e52`: You can take it, or you can put another one next to it. Nobody would know.
+- `farwords2·1a420d`: There is a knight, in full armour, sitting under a tree. He is crying.
+- `farwords2·883dba`: They sent him against {B}. He got as far as the hill, and he turned round. He has not been able to go home and say so.
+- `farwords2·8bf53d`: There are two families, with everything that they own on their backs. They are arguing about whether to go on or to go home.
+- `farwords2·1fde1d`: They have both stopped talking. They are waiting to hear what you would do.
+- `farwords2·00b0b4`: There is a gallows, with a notice on it: FOR {B}, WHEN CAUGHT. It has been there for a long time. There is a nest in it.
 - `farwords2·7ae17c`: Somebody is optimistic.
-- `farwords2·e155a7`: A wagon of {I}, one driver, very nervous, who asks which way you are going and then goes the other.
-- `farwords2·018de0`: What is under the {I}?
-- `farwords2·fbf6ec`: A dog, alone, carrying a shoe, heading for {W} with great purpose.
+- `farwords2·27ed96`: There is a wagon full of {I}, and there is only the driver. He asks you which way you are going, and when you tell him he goes the other way.
+- `farwords2·adb5bd`: There is something else, under the {I}. It moved.
+- `farwords2·dd3db0`: There is a dog, by itself, and it is carrying a shoe. It is going to {W}.
 - `farwords2·d8c226`: It can be followed.
-- `farwords2·8348e8`: An old woman selling soup from a pot at a crossroads where there is no village.
-- `farwords2·ecd373`: The soup is very good. She will not say what is in it or why she is here.
-- `farwords2·63e618`: A wall of fog across the road with a straight edge, like a curtain.
-- `farwords2·e1175c`: There are voices in it, talking shop.
-- `farwords2·591d16`: A tax collector, robbed, in his underclothes, still holding the ledger.
-- `farwords2·26ed0a`: He wants an escort to {T}. Nobody else has offered.
-- `farwords2·75faa1`: A dead horse and a living rider, who has been sitting by it since yesterday.
-- `farwords2·3b7911`: It was a good horse. He would like help burying it.
-- `farwords2·bb044e`: A wedding going one way and a funeral the other, stuck at a bridge too narrow for both.
-- `farwords2·83f55b`: Somebody has to give way.
-- `farwords2·9f766d`: A signpost with all its arms pointing the same way.
-- `farwords2·16809a`: Someone has turned them. Recently.
-- `farwords2·59ba50`: Three pilgrims of {G} who walk in silence and ring a small bell every hundred steps.
+- `farwords2·219f2b`: There is an old woman at a crossroads, with a pot of soup. There is no village here.
+- `farwords2·65a435`: It is very good soup. She asks everybody who eats it if they have seen a tall boy. She does not seem to mind when they say no.
+- `farwords2·fca912`: There is fog across the road, and it has a straight edge, like a curtain.
+- `farwords2·2a11e7`: There are people talking in it. They are talking about the price of barley.
+- `farwords2·e719ab`: There is a man in his underclothes. He collects the taxes, and he has been robbed. He has still got the ledger.
+- `farwords2·9038e2`: He wants somebody to go with him to {T}. He has asked eleven people. He has written down their names, and then he has crossed them out again.
+- `farwords2·ea19a6`: There is a dead horse, and there is a man sitting beside it. He has been there since yesterday.
+- `farwords2·347ec4`: It was a good horse. He would like to bury it, and he cannot dig it by himself.
+- `farwords2·2fecb7`: A wedding is coming one way, and a funeral is coming the other. They have met at a bridge, and it is too narrow for both.
+- `farwords2·ef93d3`: Nobody wants to be the one who asks.
+- `farwords2·8e2461`: There is a signpost, and all of its arms point the same way.
+- `farwords2·040df8`: Somebody has turned them. You can see where the moss has been rubbed off.
+- `farwords2·3e5b48`: There are three pilgrims of {G}. They do not speak, and they ring a small bell at every hundredth step.
 - `farwords2·a9393c`: They are going to {D}. They know what is there.
-- `farwords2·12b2aa`: A soldier of {R}, deserting, who offers his sword cheap and his opinion free.
-- `farwords2·6b2cf6`: The opinion is the valuable part.
-- `farwords2·87dbba`: A field of wheat nobody has cut, with one path trodden into the middle of it and none out.
+- `farwords2·fa2b43`: There is a soldier of {R}, who is going home. He was not told that he could. He will sell you his sword.
+- `farwords2·5650c9`: He says that there is something that you ought to know about the ones who are giving the orders. He looks behind him before he says it.
+- `farwords2·2269af`: There is a field of wheat, and nobody has cut it. There is a path trodden into the middle of it. There is no path that comes out.
 - `farwords2·8bfd5b`: It is a very straight path.
-- `farwords2·b96dd6`: A man nailing a notice to a tree: his own description, with a reward.
-- `farwords2·ba6084`: He says it is cheaper than a lawyer.
-- `farwords2·acef1d`: A stream running red. Upstream there is a dyer's yard. Probably.
-- `farwords2·4c8106`: A minstrel walking backwards so as not to see where he is going.
-- `farwords2·ad734f`: He has been to {W}. He says forwards is overrated.
-- `farwords2·ebf489`: A cage on a cart with nothing in it, the door bent outward.
-- `farwords2·92ca63`: The carter is under the cart and will not come out.
-- `farwords2·99117e`: A very clean, very polite stranger who asks the way to {T} and thanks you by name.
-- `farwords2·9fba34`: You did not give your name.
-- `farwords2·d30d13`: A beehive in a hollow oak, humming one steady note, like the ground does in the Vale.
+- `farwords2·6db875`: There is a man nailing up a notice. It is a description of himself, with a reward.
+- `farwords2·bf98e3`: He says that he is tired. He says that he would like to be found.
+- `farwords2·6f7d71`: There is a stream, and it is running red. There is a dyer's yard, further up. It has been shut for a month.
+- `farwords2·c05f56`: There is a minstrel, and he is walking backwards.
+- `farwords2·d0d863`: He has been to {W}. He says that he does not like to have it behind him.
+- `farwords2·901f8b`: There is a cage on a cart, with nothing in it. The door has been bent, from the inside.
+- `farwords2·75c902`: The carter is under the cart. He will not come out.
+- `farwords2·e1cdc1`: There is a stranger, who is very clean, and very polite. He asks you the way to {T}, and he thanks you by name.
+- `farwords2·23e52b`: You had not told him your name.
+- `farwords2·f38e23`: There are bees in a hollow oak. They are all humming the same note, as the ground does, in the Vale.
 - `farwords2·9bf9f9`: The honey is black.
-- `farwords2·a9fa6d`: Smoke ahead, the wrong colour.
-- `farwords2·6115cf`: It is coming from where {V} should be.
-- `farwords2·417cc7`: A toll-gate across an empty road, with a boy of ten on it, very serious.
-- `farwords2·89c553`: His father was the toll-keeper until last week.
-- `farwords2·6d600c`: It is the feast of {G}, and {T} is pretending very hard that nothing is wrong.
-- `farwords2·75272c`: Dance, eat, and watch who does not.
-- `farwords2·c7b3be`: There is a hanging at noon. The whole town has turned out, and half of them think it is the wrong neck.
-- `farwords2·e3397a`: Speak up, or do not.
-- `farwords2·2f3155`: The market has come to {T}, three stalls where there used to be fifty.
-- `farwords2·3e5562`: Prices are mad. So is what is for sale.
-- `farwords2·d367b8`: A fire in the granary, and a bucket line that is two people short.
-- `farwords2·08a4a2`: Join the line. Or look for who set it.
-- `farwords2·c3271f`: {Rt} {Rn} is holding open court. Anybody may speak. Few do.
-- `farwords2·60d6eb`: Say something true and see what happens.
-- `farwords2·26020b`: A stranger arrived before you, did great things, and left. The town keeps comparing.
-- `farwords2·c29c2a`: Live up to it or find out what they really did.
-- `farwords2·cc06e8`: The dead of {T} are being moved from the old graveyard to a new one, further off. Nobody will say why.
+- `farwords2·c7c7b1`: There is smoke ahead, and it is the wrong colour.
+- `farwords2·073826`: It is coming from where {V} ought to be.
+- `farwords2·fec0a7`: There is a toll-gate, across an empty road. There is a boy of ten on it, and he is standing up very straight.
+- `farwords2·6f21c5`: His father kept it until last week.
+- `farwords2·a05de0`: It is the feast of {G}, and people in {T} are trying very hard to enjoy it.
+- `farwords2·08bcb7`: You can dance, and you can eat. There is a woman by the door who has laid a place for somebody, and will not let anybody sit there.
+- `farwords2·a22b29`: They are going to hang somebody at noon. The whole town has come. Half of them think that it is the wrong person.
+- `farwords2·961a62`: Nobody has said so.
+- `farwords2·d22bad`: It is market day in {T}. There are three stalls. There used to be fifty.
+- `farwords2·6e20ab`: One of them has only got buttons on it.
+- `farwords2·04d683`: The granary is on fire. There is a line of people with buckets, and there is a gap in it.
+- `farwords2·7c0f17`: You could stand in the gap. Or you could go after the one who is walking away.
+- `farwords2·debd81`: {Rt} {Rn} is sitting in the open court. Anybody may speak. There is a long silence.
+- `farwords2·f9f057`: Everybody is looking at the floor.
+- `farwords2·a9cbfc`: Somebody came here before you. She did a great many things for them, and then she went away. They keep on telling you about her.
+- `farwords2·fe74ab`: There is a child who says that she did not go away. She says that she knows where she is.
+- `farwords2·a5f05f`: They are moving the dead of {T}, from the old graveyard to a new one, which is further off. When you ask them why, they go on digging.
 - `farwords2·d727bf`: Help carry, and count.
-- `farwords2·8f15f2`: A child was born with a mark like {K}'s sign. The priest and the midwife are both at the house.
-- `farwords2·953eba`: They want a third opinion from someone who is leaving.
-- `farwords2·35e413`: The town is voting on whether to open the gate to refugees from {V}.
-- `farwords2·e73491`: A stranger has no vote. A stranger has a voice.
-- `farwords2·457ed5`: Every dog in {T} started howling at once an hour ago and has not stopped.
-- `farwords2·e462cb`: They are all facing {W}.
-- `farwords2·22f2dd`: The well has gone dry. There is a queue at the one in the square and a fight starting in it.
-- `farwords2·32d4a4`: Break it up, or find out where the water went.
-- `farwords2·95d35e`: A travelling show has set up outside the walls: jugglers, a bear, and a fortune-teller who is right too often.
-- `farwords2·8979db`: Ask her one question. One.
-- `farwords2·5e386c`: Recruiters from {R} are in the square, signing up anybody who can hold a spear the right way up.
+- `farwords2·d5958c`: A child has been born with {K}'s sign on its shoulder. The priest is at the house, and so is the midwife.
+- `farwords2·b90868`: They have asked if you would come in. You are the only one who does not know the family.
+- `farwords2·943d7e`: The people of {T} are voting on whether to let in the ones who have come from {V}.
+- `farwords2·6344eb`: You have not got a vote. The ones from {V} are standing outside the gate, and you can hear that somebody is keeping the children quiet.
+- `farwords2·a31193`: All the dogs in {T} began to howl, an hour ago, and they have not stopped.
+- `farwords2·2628a7`: They are all looking toward {W}.
+- `farwords2·991acb`: The well has gone dry. There is a line at the one in the square, and somebody has just pushed somebody.
+- `farwords2·8a163d`: You could stand between them. Or you could go and find out where the water went.
+- `farwords2·e469ef`: There are some travelling people, camped outside the walls. There are jugglers, and there is a bear. There is a fortune-teller, too, and people come out of her tent and do not speak to each other.
+- `farwords2·19fe06`: She says that you can ask her for one thing.
+- `farwords2·9ffc78`: There are recruiters in the square, from {R}. They are signing up anybody who can hold a spear.
 - `farwords2·1e7016`: Some of these boys are twelve.
-- `farwords2·2a8b3e`: The harvest came in, small but real, and {T} does not know what to do with good news.
+- `farwords2·9a4b7c`: There was a harvest, in {T}. It was a small one. They have brought it into the square, and they are standing round it, and nobody knows what to say.
 - `farwords2·a64b22`: Help them remember.
-- `farwords2·78427a`: Somebody has painted {B}'s sign on every door in the night. Every door but one.
-- `farwords2·d4b273`: Two priests of {G} are having a public argument about whether {K} is a punishment.
-- `farwords2·3d35ed`: The crowd is taking sides. Loudly.
-- `farwords2·015d0c`: The old ruler's statue fell over in the night. Nobody pushed it. Everybody has a theory.
+- `farwords2·3aa342`: In the night somebody painted {B}'s sign on every door. There is one door where they did not.
+- `farwords2·d2e7a3`: Two priests of {G} are arguing, in the street, about whether {K} is a punishment. One of them has lost his son.
+- `farwords2·9a86b8`: A crowd has come to listen. It is getting louder.
+- `farwords2·536a7e`: The old ruler's statue fell over in the night. Nobody pushed it. It fell with its face toward {W}.
 - `farwords2·8c8571`: Look at the base.
-- `farwords2·e99fa9`: A ship, or a caravan, came in today with no crew and a full hold.
-- `farwords2·e9920c`: The harbour-master, or caravan-master, wants it searched by someone expendable.
+- `farwords2·7f2135`: A ship came in today, or it may have been a caravan. It was full, and there was nobody with it. The fires were still warm.
+- `farwords2·dafc6e`: They want somebody to go and look inside. They would sooner that it was somebody without a family.
 - `farwords2·37e46e` name: the Dead Fleet
-- `farwords2·f6bff3` afraid: Black sails were seen off the point. They did not come in. They are choosing.
-- `farwords2·07c238`: The tide brought up bones this morning, laid out neat, like a message.
-- `farwords2·61256b`: Fishermen will not go out. The ones who did came back rowing in step.
-- `farwords2·bdc76a` battle: They landed in the night and marched inland without a word. Not one word.
-- `farwords2·d046fd`: The bell is ringing for the dead, and the dead are ringing it.
-- `farwords2·6e1bab`: Every man we lose gets up on their side an hour later.
-- `farwords2·1bb190` ruined: The town stands. The lamps are lit. Nothing in it breathes.
-- `farwords2·c9020a`: They keep the streets swept. That is the horrible part: it is tidy.
-- `farwords2·c64401`: A dead watchman still walks his round, and still calls the hour.
+- `farwords2·accd23` afraid: There were black sails, off the point. They did not come in. They stayed there, all in a row, as if they were reading a list.
+- `farwords2·886054`: The tide brought up some bones, this morning. They were laid out in order. My wife says that it is writing.
+- `farwords2·0230ac`: The men will not go out to fish. There were some who did. They came back rowing in time, all of them together, and they had never been able to do that.
+- `farwords2·c3098e` battle: They came ashore in the night, and they marched inland. Nobody said a word. I could hear the shingle.
+- `farwords2·404ae7`: The bell is ringing for the dead. I went up to see who was ringing it.
+- `farwords2·0c1970`: Every one that we lose gets up again, on their side. It takes about an hour. My brother has just gone by.
+- `farwords2·807583` ruined: The town is still here. The lamps are lit. I listened at every door, and there is nobody breathing.
+- `farwords2·5e8755`: They keep the streets swept. I had not expected that. I came to look for my mother, and she was sweeping.
+- `farwords2·076b8f`: The watchman still goes round. He calls out the hour. It is always the right one.
 - `farwords2·a7c662` foes: drowned marines
 - `farwords2·3b7196` name: the Gold Rush
-- `farwords2·f4b5c9` afraid: Men with picks came through, asking about the hills. They paid in dust and did not haggle.
-- `farwords2·3563d7`: Somebody has bought the well. I did not know you could buy a well.
-- `farwords2·0d41c1`: There are claim stakes in the churchyard.
-- `farwords2·9382a1` battle: They are digging up the high street. They have a paper that says they can.
-- `farwords2·aee012`: The Combine pays three coin a day and charges four for water.
-- `farwords2·212a48`: The farms went first. You cannot eat gold. They are finding that out, slowly.
-- `farwords2·9976c3` ruined: Holes. That is what is left. Holes, tin cans and a saloon with no roof.
-- `farwords2·184ee0`: They took the gold and the topsoil and the young men, in that order.
-- `farwords2·50e633`: One old prospector is still here, digging. He says there is more. There is not.
+- `farwords2·63396f` afraid: Some men came through here with picks, and they were asking about the hills. They paid in gold dust, and they did not count it.
+- `farwords2·a438df`: Somebody has bought the well. I had not known that you could do that. I went there this morning, and a man asked me for my ticket.
+- `farwords2·f72f36`: There are stakes in the churchyard, with numbers on them. One of them is on my father.
+- `farwords2·18d5c7` battle: They are digging up the high street. They have a paper, which says that they can. I asked to see it, and they let me, and it does say so.
+- `farwords2·1efd6c`: They pay you three coin a day, and the water is four. I worked it out, last night. My wife did it again, to see if I had made a mistake.
+- `farwords2·da80ca`: The farms went first. They paid us very well for them. There is nothing to buy with it.
+- `farwords2·9cd652` ruined: It is only holes now. There are the holes, and there are some tins, and there is a saloon that has lost its roof.
+- `farwords2·c981b5`: They took the gold, and they took the soil, and then they took the boys.
+- `farwords2·d959db`: There is one old man who is still digging. He says that he has very nearly found it. I bring him his dinner.
 - `farwords2·f33d90`: claim jumpers
 - `farwords2·24c9f0` name: the Overgrowth
-- `farwords2·e01b36` afraid: The hedge grew a yard last night. Toward the house.
-- `farwords2·a98fee`: There are flowers coming up through the floor of the inn. Nobody planted them. They turn to follow you.
-- `farwords2·3f2ead`: My neighbour says he feels wonderful. He has moss behind his ears.
-- `farwords2·38c7be` battle: The road is gone. There is a wood where the road was, and it was not there on Tuesday.
-- `farwords2·c23e62`: Do not let the vines touch your skin. Those people were our militia.
-- `farwords2·d3f278`: It is not killing anyone. That is the trouble. It is keeping them.
-- `farwords2·dffc0f` ruined: A forest in the shape of a town. You can still see the church, if you know it is a church.
-- `farwords2·86582c`: The people are here. They are the ones standing very still, in flower.
-- `farwords2·b571be`: It is beautiful. I want that understood. It is the most beautiful thing I have seen, and it ate my family.
+- `farwords2·20e6e8` afraid: The hedge grew by a yard, last night. It grew toward the house.
+- `farwords2·d80469`: There are flowers coming up, through the floor of the inn. Nobody planted them. They turn round to look at you.
+- `farwords2·ebf20a`: My neighbour says that he has never felt so well. He has moss behind his ears. He asked me to come and stand with him, in the sun.
+- `farwords2·28816a` battle: The road has gone. There is a wood there now. It was not there on Tuesday.
+- `farwords2·e4f471`: Do not let the vines touch your skin. Those were our soldiers. The one with the white blossom was our captain.
+- `farwords2·188b10`: It does not kill anybody. That is what is so hard to explain. It keeps them.
+- `farwords2·ca2ca6` ruined: It is a forest now, in the shape of a town. You can see where the church is, if you know that it is a church.
+- `farwords2·7f64f2`: They are here. They are the ones who are standing very still. My sister has come into flower.
+- `farwords2·5c2d7f`: It is beautiful. I would like somebody to understand that. I have never seen anything as beautiful, and it has got all of my family.
 - `farwords2·75d9a7`: walking trees
-- `farwords2·7b9693` afraid: The ground shook at dawn. Once. Like one step.
-- `farwords2·3176eb`: There is a new lake to the east. Shaped like a foot.
-- `farwords2·7fddcb`: Ash on the washing. From what? There is nothing burning for a hundred miles.
-- `farwords2·8545b1` battle: It does not even look at us. It is going somewhere, and we are on the way.
-- `farwords2·9870cc`: The heads argue with each other. That is the only reason any of us are still alive.
-- `farwords2·abf66b`: Its brood drop off it like fleas, and each one is the size of an ox.
-- `farwords2·14aa92` ruined: It walked through. That is all. It did not stop; it had no quarrel with us. Look at the place.
-- `farwords2·34e205`: One footprint took the market square, the well and eleven houses.
-- `farwords2·4ad155`: The glass where it breathed is still warm.
-- `farwords2·a1669a`: Give me forty stakes, twenty spears and somebody who can count, and I will hold this road till the hills wear down.
+- `farwords2·12ba33` afraid: The ground shook, at dawn. It was only the once. It was like one step.
+- `farwords2·b80208`: There is a new lake, to the east. It is the shape of a foot.
+- `farwords2·349bdc`: There was ash on the washing. There is nothing burning. I have been up on the roof, and I looked all the way round.
+- `farwords2·9e8919` battle: It does not look at us. It is on its way to somewhere, and we are in between.
+- `farwords2·1b0376`: The heads quarrel with each other. When they do that it stops, and that is when we run.
+- `farwords2·f6a73a`: There are things that drop off it, as it goes along. Each of them is as big as an ox, and they are hungry.
+- `farwords2·f5c5e3` ruined: It only walked through. It did not stop. I do not think that it knew that we were here. Look at it.
+- `farwords2·012471`: It was one footprint. It took the market, and the well, and eleven houses. Mine is the twelfth.
+- `farwords2·e15c07`: There is glass where it breathed on the sand. It is still warm. The children have been putting their hands on it.
+- `farwords2·c514af`: If you give me forty stakes, and twenty spears, and somebody who can count, then I will hold this road. I have a wife and two boys, on the other side of that hill.
 - `farwords2·a88eb1`: Holds the front here. Lends you four spears when you ask.
-- `farwords2·308c20`: The captain has started calling himself "Lord". Pay him a visit.
+- `farwords2·c029e6`: The captain has begun to call himself "Lord". Somebody ought to go and see him.
 - `farwords2·ebe870`: trading house
-- `farwords2·5cecd5`: War is a market like any other. Put up the first hundred and I will have caravans running by the new moon.
+- `farwords2·abb195`: People will always need to buy things. If you were to put down the first hundred, then I could have carts running by the new moon. There are children here who have never seen an orange.
 - `farwords2·234a80`: Pays you every seventh day. Sells what the land beyond sells.
-- `farwords2·8cdd92`: The books do not balance, and the clerk has a new horse.
+- `farwords2·ed353f`: The books do not come out right, and the clerk has got a new horse.
 - `farwords2·9d332a`: temple of {G}
-- `farwords2·157dc2`: {G} has no house on this frontier. Build one, and people will have a reason to stand.
-- `farwords2·e451ac`: Heals you free. The faithful hold the wall longer than the paid.
-- `farwords2·5c44d4`: A new prophet has turned up in it, with a new idea about who {G} is angry with.
-- `farwords2·f0856b`: I do not need walls. I need eight people who can walk quietly and a place to dry their boots.
-- `farwords2·4b940d`: Shows you every foe on the map of this land. Warns you a day before a front moves.
-- `farwords2·8b4923`: Two rangers went out and the lodge will not say where.
-- `farwords2·7a4601`: Somebody has to take in the ones the front spits out. It may as well be us, and it may as well be here.
-- `farwords2·8f7962`: A bed and a full heal in this land. People love you for it.
-- `farwords2·649df3`: It is full. There is fever in it. They need medicine from two lands back.
+- `farwords2·b8fa64`: {G} has no house here. If there was one then people would have somewhere to go, when it gets dark, and there would be somebody in it.
+- `farwords2·94695b`: Heals you for nothing. The people who pray there hold the wall for longer.
+- `farwords2·4481e3`: A new prophet has come to it. He says that he knows whom {G} is angry with.
+- `farwords2·bd4cb3`: I do not need any walls. I need eight people who can walk quietly, and somewhere for them to dry their boots.
+- `farwords2·280996`: Shows you every enemy on the map of this land. Warns you a day before a front moves.
+- `farwords2·515447`: Two of the rangers went out. The others will not say where.
+- `farwords2·b180c1`: Somebody has to take them in, when they come back from there. I have got a barn. I have been doing it already. I would only like there to be some beds.
+- `farwords2·279ecf`: A bed for you, and it heals you. People here love you for it.
+- `farwords2·87c6e7`: It is full, and there is fever in it. They need medicine, and it is two lands away.
 - `farwords2·46cb76`: school of war
-- `farwords2·35bd4e`: Farm boys die because nobody showed them which end to hold. Give me a yard and a winter.
-- `farwords2·8728cd`: Trains you in any weapon to the next rank, once. Its students fight beside you.
-- `farwords2·fee9a3`: The best student has challenged the master, and the school is splitting.
-- `farwords2·6bc585`: A frontier runs on nails. And horseshoes, and spearheads, but mostly nails.
-- `farwords2·8757c2`: Mends your gear free. Makes one fine thing for you each season.
-- `farwords2·0983ba`: They are out of iron. The mine is the wrong side of the front.
+- `farwords2·7a613c`: They send them here off the farms, and nobody has shown them which end to hold. If I had a yard, and one winter, then some of them would go home.
+- `farwords2·590ae2`: Trains you in any weapon to the next rank, once. The students will fight beside you.
+- `farwords2·89b233`: The best of the students has challenged the master, and they have all had to choose.
+- `farwords2·5dbfb2`: It is nails that hold a place like this together. It is horseshoes, too, and hinges. They will want spears from me. I would like to do the hinges first.
+- `farwords2·a84de7`: Mends your gear for nothing. Makes one fine thing for you every season.
+- `farwords2·60c6ef`: They have run out of iron. The mine is on the wrong side of the front.
 - `farwords2·069276`: beacon chain
-- `farwords2·afe121`: One fire on each hill, a man and a boy at each fire. Light one and the whole frontier knows by supper.
-- `farwords2·23a642`: A waystone here, and word of every land that falls, the same day.
-- `farwords2·691090`: A beacon was lit last night. Nobody will admit to lighting it.
+- `farwords2·531786`: You want a fire on every hill, and two people to sit by it. When one is lit, the next one sees it. My mother and I used to do it, with candles, from house to house.
+- `farwords2·1a2026`: A waystone here, and word of every land that falls, on the same day.
+- `farwords2·d58178`: Somebody lit one of the beacons, last night. Nobody will say that it was them.
 - `farwords2·ce2c06`: free company
-- `farwords2·1a2328`: We fight for pay. Say that plainly and nobody is disappointed. Our price is fair and our word is good.
-- `farwords2·abc421`: A band of ten that goes where you send it, for coin.
-- `farwords2·37ad5e`: Somebody has offered them more. Guess who.
+- `farwords2·5b392c`: We fight for money. I like to say that first, so that nobody is hurt by it later on. When we have said that we will stand somewhere, then we stand there.
+- `farwords2·e5b8ac`: A band of ten, who go where you send them, for coin.
+- `farwords2·ef7859`: Somebody has offered them more. They have asked for a day to think about it.
 - `farwords2·9ec5a8`: house of scribes
-- `farwords2·3b3124`: If nobody writes down what happened here, in fifty years they will do it all again. Paper, ink and a dry room.
-- `farwords2·363808`: Reads any old thing you bring. Knows the twist of each land beyond, for a fee.
-- `farwords2·f7509b`: A scribe has found something in the old rolls and wants it burned. Another wants it read out.
-- `farwords2·3e2706`: We see everything. Nobody sees us. We are just the fools on the hill with the sheep.
-- `farwords2·bde72a`: Food, always. And the hills are watched: no ambush on the roads here.
-- `farwords2·6cf82f`: The sheep have been coming back with marks cut in the wool. A message. Not from the shepherds.
+- `farwords2·4a94b9`: If nobody writes it down then in fifty years they will do it all again, and they will think that they were the first. I need some paper, and some ink, and a room that is dry.
+- `farwords2·e516c8`: Reads any old thing that you bring. For a fee, tells you what lies behind the trouble in each land beyond.
+- `farwords2·15d3f6`: One of the scribes has found something, in the old rolls, and wants it burned. The other one wants to read it out.
+- `farwords2·fdee88`: Nobody ever looks at a shepherd. We are up there, and we see everything, and we do not say anything, because nobody has asked us. You are the first.
+- `farwords2·1954ea`: There is always food for you. And they watch the hills, so nobody can lie in wait for you on the roads here.
+- `farwords2·666e2e`: The sheep have been coming home with marks cut in their wool. It is a message. It is not from the shepherds.
 - `farwords2·cc10a7`: harbour board
-- `farwords2·c19997`: A port that pays its pilots and lights its lamps will have ships. Ships are how a frontier eats.
-- `farwords2·ee9d2b`: Passage by sea to any coast you have seen. A share of the harbour dues.
-- `farwords2·f4079f`: A ship came in under a flag nobody knows and has not put down a gangplank.
-- `farwords2·3ca266`: CENSUS: every household in {T} to be counted on the feast day. Households found smaller than last year will be asked why.
-- `farwords2·c7bb9d`: WANTED: a brave man. Failing that, a stupid one. Apply to the {trade}.
-- `farwords2·803d31`: THE ROAD TO {V} IS OPEN. This notice replaces the notice saying it was shut, which replaced the notice saying it was open.
-- `farwords2·3957e3`: LOST: my nerve. Last had it at {W}. No reward; I do not think I want it back.
-- `farwords2·840964`: SOLDIERS of {R}: pay will be late. It is coming. Do not ask the paymaster; he has gone to look for it.
-- `farwords2·28402b`: IF YOU HEAR SINGING FROM {W}: you do not.
-- `farwords2·97ff0e`: STRANGERS are welcome in {T}. Strangers who ask about {D} are welcome to leave.
-- `farwords2·79d945`: CHILDREN are NOT to play "{B} and the Villagers". Somebody always has to be {B}, and last week it went too far.
-- `farwords2·e5ef36`: TO LET: a house on the east side. Good roof. Cheap. The last three tenants left suddenly, and only one took his furniture.
-- `farwords2·8b11d3`: ALMS for the people of {V}, who arrived yesterday with nothing. Leave what you can at the temple of {G}.
-- `farwords2·d8d502`: THE {TRADE} IS SHUT. The {trade} has had enough. The {trade} will be in the inn.
-- `farwords2·43c28d`: PROCLAMATION: {K} is under control. By order of {R}. (Underneath, in another hand: "whose control?")
-- `farwords2·ae7e54`: TRAPPERS: {F} hides are worth nothing. Stop bringing them. The tanner has been sick twice.
-- `farwords2·3af8ac`: FOUND at {W}: a sword, stuck in a stone. Probably nothing. The smith has had a look and says the stone is ordinary and the sword is rubbish.
-- `farwords2·920795`: A PURSE will be paid to whoever brings word of what happened at {V}. A bigger purse to whoever does not spread it about first.
-- `farwords2·999019`: NIGHT WATCH: two volunteers needed. Bring your own lantern. Bring your own courage; ours has run out.
-- `farwords2·060c52`: PRAY for {N}, who went to {W} to see for herself.
-- `farwords2·fae155`: THE INN has ale again. The inn regrets the week without. The inn was as upset as you were.
-- `farwords2·e9d252`: NOTICE TO HEROES: the last one left without paying for his room. Deposit required.
-- `farwords2·96e814`: WOOD is to be cut ONLY from the west side. The trees on the east side have started to notice.
-- `farwords2·df4bdb`: They say {Rn} has not slept since it began. I believe it. I have seen {Rn}.
-- `farwords2·65f307`: They say you can cross {L} in three days with {need}, and not at all without.
-- `farwords2·e10a55`: A carter told me the milestones out there have been turned round. All of them.
-- `farwords2·164e6c`: They say {P} keep a guest for three days and then ask what he wants. On the fourth they ask what he is worth.
-- `farwords2·68162a`: There was a hero went to {L} before you. Big fellow. Shiny. {P} have a festival now, on the day he ran.
-- `farwords2·1e35b8`: They say {B} can be bargained with. They say it by way of warning.
-- `farwords2·f270f8`: My sister married into {T}. Her letters stopped. Then they started again, in a different hand.
-- `farwords2·79f73f`: It is a spike of a place. Twice as hard as anything round it. Go later, when you are more than you are.
-- `farwords2·aa1f7b`: They say the old ones built something under {L} that counts. Counts what, nobody knows. It is nearly done.
-- `farwords2·f0434a`: You will know you are in {L} when the {food} gets good and the roads get bad.
-- `farwords2·a694dd`: They say {G} walks there in person some nights. I say that is what you would say if you wanted people home by dark.
-- `farwords2·0923d3`: They need a {trade} in {T}. Theirs went to {W}. If you see a {trade}, tell them there is a vacancy.
-- `farwords2·4f7f27`: The front has not reached {L}. Yet. Give it a month. Or get there first.
-- `farwords2·c95d44`: Beyond {L} there is another land, and beyond that another. Nobody I know has found the end. One fellow says it comes back round.
-- `farwords2·cbfe94`: {T}: {n} houses, one inn, no trouble (the last two words have been scratched out)
-- `farwords2·c6517f`: {V} this way. {W} that way. Sense, back the way you came.
-- `farwords2·75c0cb`: TOLL: one coin. STRANGERS: two. HEROES: free, payable in advance.
-- `farwords2·7b364a`: HERE {Rt} {Rn} rested on the way to deal with {K}. (No date for the way back.)
-- `farwords2·ef715a`: DANGER: {F}. (A smaller sign under it: "DANGER: the big sign is not joking.")
+- `farwords2·472c39`: If you pay the pilots, and light the lamps, then ships will come. I have sat here every night, and watched them go by a long way out, because it was dark.
+- `farwords2·717ceb`: Passage by sea to any coast that you have seen. A share of the harbour dues.
+- `farwords2·e44fc0`: A ship has come in, with a flag that nobody knows. It has not put down a gangplank, and nobody has come on deck.
+- `farwords2·09c303`: CENSUS. Everybody in {T} will be counted on the feast day. If there are fewer of you than there were last year, then you need not say why. We know.
+- `farwords2·04a5bc`: WANTED. Somebody brave. It need not be for long. Ask for the {trade}.
+- `farwords2·265036`: THE ROAD TO {V} IS OPEN. (It was open on Monday as well, and then it was shut. We will put up another notice if it changes.)
+- `farwords2·676007`: LOST, at {W}. A blue scarf. It does not matter about the scarf. She was wearing it.
+- `farwords2·6d0fc1`: SOLDIERS of {R}. Your pay will be late. It has not been forgotten. There will be soup on the steps until it comes.
+- `farwords2·aede67`: IF YOU HEAR SINGING FROM {W} then go indoors, and talk to somebody, loudly, about anything.
+- `farwords2·f217bf`: STRANGERS are welcome in {T}. Please do not ask people here about {D}.
+- `farwords2·77afa5`: CHILDREN are not to play "{B} and the Villagers". One of you always has to be {B}, and last week she would not stop.
+- `farwords2·0f2859`: TO LET. A house on the east side. It has a good roof. The last family left in a hurry, and we have kept their things for them.
+- `farwords2·ef877f`: The people of {V} came here yesterday, with nothing. If you can spare anything then please leave it at the temple of {G}. They need shoes.
+- `farwords2·58b0ee`: THE {TRADE}'S SHOP IS SHUT. I am sorry. I cannot do it today. I may be able to tomorrow.
+- `farwords2·efd435`: PROCLAMATION. {K} is under control. By order of {R}. (Somebody has written underneath: "whose?")
+- `farwords2·ed80fd`: TRAPPERS. Please do not bring in any more of the hides of {F}. The tanner has been ill twice, and he keeps finding buttons.
+- `farwords2·33734a`: FOUND, at {W}. A sword, stuck in a stone. The smith has been to look at it. He says that it is only an ordinary sword. Somebody must have been trying to climb.
+- `farwords2·984e5a`: A PURSE will be given to anybody who can tell us what happened at {V}. You may tell it to one person, with the door shut.
+- `farwords2·a8ae2a`: NIGHT WATCH. We need two more people. You would not be by yourself. We go round in threes now, and we talk.
+- `farwords2·f02986`: PLEASE PRAY for {N}, who has gone to {W} to see for herself. She said that she would be back by Thursday.
+- `farwords2·6984d6`: THE INN has ale again. We are sorry about last week. We gave the last of it to the ones who came in off the wall.
+- `farwords2·31b975`: TO THE ONE WHO STAYED IN THE END ROOM, and went out to {W}. You left your coat. You had paid until Friday. We have kept the room.
+- `farwords2·520766`: CUT WOOD on the west side only. The trees on the east side have begun to turn round.
+- `farwords2·cd0b6e`: They say that {Rn} has not slept since it began. I can believe that. I saw a light in that window, every night, all the way down the road.
+- `farwords2·5cf523`: If you have {need} then you can cross {L} in three days. If you have not, then I do not know anybody who has done it.
+- `farwords2·163487`: There was a carter who told me that the milestones there have been turned round. He said that he had passed the same one four times.
+- `farwords2·10fec7`: They say that {P} will keep a guest for three days, and never ask him what he wants. On the fourth day they ask. My uncle left on the third.
+- `farwords2·60b1ae`: There was somebody who went to {L} before you. He was a big man, and he had very good armour. {P} light a candle for him now, on the day that he ran away. They say that he was only the first one to see it.
+- `farwords2·514bc9`: They say that you can make a bargain with {B}. The one who told me had made one. He would not tell me what it was.
+- `farwords2·a2d9e7`: My sister married somebody in {T}. She used to write to us, and then she stopped. Now there are letters again. They are in a different hand, and they are signed with her name.
+- `farwords2·33d156`: It is a bad place, that. It is worse than anything round it. If I were you I would go there last, when you have been to all of the others.
+- `farwords2·7a5f5b`: They say that the old people built something under {L}, and that it counts. Nobody knows what it is counting. They say that it has nearly finished.
+- `farwords2·0c9ee7`: You will know when you have got to {L}. The food gets better, and there is less of it, and people give you more of theirs.
+- `farwords2·9fff3e`: They say that {G} walks about there, on some nights. My grandmother said that she had seen it. She said that it had looked lonely.
+- `farwords2·380783`: They need a {trade}, in {T}. Theirs went to {W}. If you should meet one on the road, then you might say so.
+- `farwords2·b8a507`: The front has not got as far as {L}. I would think that it has about a month. My brother has a farm there. He says that he is going to get the hay in first.
+- `farwords2·253021`: There is another land beyond {L}, and there is another one beyond that. I have asked everybody who comes in here, and nobody has ever got to the end of it.
+- `farwords2·d460d0`: {T}. {n} houses, and one inn. NO TROUBLE. (Somebody has scratched out the last two words.)
+- `farwords2·64d059`: {V} this way. {W} that way. (Somebody has written underneath, in pencil: "go home".)
+- `farwords2·cb9622`: TOLL. One coin. If you are going to help then you need not pay. If you are coming back then we will pay you.
+- `farwords2·6aa62e`: {Rt} {Rn} rested HERE, on the way to deal with {K}. (There is a space left underneath, for the date of coming back.)
+- `farwords2·00bcc2`: DANGER. {F}. (There is a smaller sign underneath it: "Please believe the sign. My brother did not.")
 - `farwords2·c7519b`: To {D}: do not.
-- `farwords2·116844`: WELCOME TO {T}. Please do not feed {F}.
-- `farwords2·7aa52c`: THIS BRIDGE was built by the people of {V} and may be crossed by anybody with manners.
+- `farwords2·9db248`: WELCOME TO {T}. Please shut the gate behind you.
+- `farwords2·34fc93`: THIS BRIDGE was built by the people of {V}. If you go across it, then please think of them.
 - `farwords2·5e7187`: PRIVATE. This means {N}.
-- `farwords2·956310`: SHRINE OF {G} ahead. Hats off. Weapons sheathed. Doubts welcome.
-- `farwords2·3c62ff`: {N}. A good {trade}. A bad whistler.
-- `farwords2·f8feab`: Here lies {N2}, who said it would be fine.
-- `farwords2·9ef4a2`: {N3}, taken by {K}. We looked.
-- `farwords2·05ee65`: A stranger. Came to help. Is thanked.
-- `farwords2·af1ced`: {N}, aged 91. Outlived three rulers and all her teeth.
-- `farwords2·dbbcf8`: Empty. For {N2}, when found.
-- `farwords2·7776ba`: Here lies the last hero. The next one is reading this.
+- `farwords2·aa6a17`: There is a shrine to {G} ahead. You need not believe in it. There is a bench.
+- `farwords2·742a1f`: {N}. A good {trade}. Whistled all day long. It is very quiet now.
+- `farwords2·4f4b29`: {N2}. Who told us that it would be all right, and stayed with us until it was not.
+- `farwords2·0ab80c`: {N3}. Taken by {K}. We looked. We are still looking.
+- `farwords2·9c6575`: A stranger, who came to help us. We never found out what you were called.
+- `farwords2·df2474`: {N}, who was ninety-one, and buried three rulers, and planted that tree.
+- `farwords2·eeb277`: There is nobody in this one. It is for {N2}, when we find {N2}.
+- `farwords2·e4bdc3`: The one who came before you. She got nearly all the way.
 - `farwords2·293957`: {N3}. He owed {N} a pig.
-- `farwords2·45acfe`: Beloved wife of {N}. He writes every week.
-- `farwords2·1a2899`: {N2}, {trade}. "I told you I was ill."
+- `farwords2·4ec2db`: The dear wife of {N}. He writes to her every week.
+- `farwords2·1f6564`: {N2}, the {trade}. "Put that down, and come and sit with me."
 - `farwords2·f686cf`: On the Peoples beyond the Passes
-- `farwords2·fcc509`: It is commonly said in the Vale that the world ends at the four passes. This is true in the sense that a man's world ends at his own front door. Beyond {L} there are {P}, who say the same of us, with better evidence.
+- `farwords2·b68e1d`: In the Vale they say that the world comes to an end at the four passes. I said it myself, until I was forty. Then I went out by the west one, because my wife had died and I could not stay in the house. Beyond {L} there are {P}. They gave me my dinner, and they asked me what it was like to live at the end of the world.
 - `farwords2·f0011b`: A Short Account of {K}
-- `farwords2·c6750d`: It began, as these things do, with something nobody thought worth writing down. By the time anybody thought it worth writing down there was nobody left with the leisure to write. This account is therefore late, and short.
+- `farwords2·2e88db`: It began with something so small that nobody wrote it down. I have asked everybody, and each of them remembers a different small thing. For the baker it was that the birds had stopped. For my mother it was a smell. I am writing it down now, because there are only nine of us left to ask, and because my hand is still steady.
 - `farwords2·8d2512`: The Rulers of {T}, with Dates
-- `farwords2·629ee0`: ...and after him {Rn}, who is ruling still at the time of writing, and of whom it would be unwise to say more until afterwards.
+- `farwords2·a84e7b`: ...and after him there was {Rn}, who is still living as I write this. I had some more to say about {Rn}, and I have cut it out. I have put it into a jar, and my daughter knows where the jar is.
 - `farwords2·b74de1`: Sayings of {G}
-- `farwords2·1455a0`: "Count your blessings. I do." "A door is only a wall that has made up its mind." "I did not make {F}. I want that understood."
+- `farwords2·5d61d4`: "They came to me when I was nine years old, and they said that I had been chosen. Nobody had ever chosen me for anything. I did not make {F}. They were people who had come to ask me for help. I would like you to know that I did try."
 - `farwords2·8477f8`: The Traveller's Phrase-Book for {L}
-- `farwords2·63e929`: "Good day." "I am a friend." "I did not mean your goat." "Which way to the inn?" "No, the other inn." "I will pay." "I will pay more." "Please put that down."
+- `farwords2·5e3d5b`: "Good day." "I am a friend." "I have not eaten since yesterday." "Is there somebody here who speaks my language?" "What was her name?" "I am so sorry." "Which way did they go?" "Thank you. I will not forget it."
 - `farwords2·a7bfe2`: What the Machines are Counting
-- `farwords2·eab537`: Every land has one, under it. Each hums a different note. Put together, the notes make a chord, and the chord is not finished. I have worked out which note is missing. I wish I had not.
+- `farwords2·b7b149`: There is one underneath every land. Each of them hums a different note, and I have been to eleven, and written them down. If you put them together then you have a chord, and it is not finished. I have worked out which note is missing. It is ours. I wish that I had stayed at home.
 - `farwords2·f33507`: A Cook-Book of {L}
-- `farwords2·a8ec48`: Take {food}. Do nothing to it. The people of {L} have been ruining it with improvements for a century and I will not be party to that. Serve with {drink}.
+- `farwords2·7dcad5`: This is how my mother made {food}. She would not have anybody put anything into it. She used to say that people do that when they are not sure, and that you should not cook when you are not sure. Have it with {drink}. Give the first bowl to whoever came in last.
 - `farwords2·aefe5d`: Letters Home from the Frontier
-- `farwords2·246998`: Dear Mother. I am well. The front is quiet. They have made me a corporal because the last one is no longer available. Do not send socks; send the dog. I miss the dog.
+- `farwords2·82b506`: Dear Mother. I am well. It is quiet here. They have made me a corporal, because of what happened to the last one. You need not send me any socks. Would you tell me how the dog is? I think about him at night. I go all round the yard with him, and I shut the gate, and then I can go to sleep.
 
 ### farwords3.js (255 lines)
-- `farwords3·e2b243`: {R} does not receive strangers. {R} has sent for this one anyway.
-- `farwords3·d01f16`: I do not like needing people. Put that at the top of whatever you write about me.
-- `farwords3·a93f5a`: {K} has cost me a third of {L} and I cannot tell you which third it will be next.
-- `farwords3·a7c5ca`: My own people are frightened of it and frightened of me. You are frightened of neither yet. That is your whole value.
-- `farwords3·78b180`: {N} will brief you. {N} disapproves of this. Take that as a recommendation.
-- `farwords3·a23b27`: I was arrested at the gate of {T}, politely, and brought before {R}.
-- `farwords3·6d74b1`: Forgive the irons. It saves time: this way I know you will listen to the end.
-- `farwords3·d490c6`: You came through country that kills my scouts. So either you are very good, or you are with {K}. I am hoping for good.
-- `farwords3·7fe537`: Prove it and the irons come off. Do well and I will forget they were ever on.
-- `farwords3·86de04`: Off they come. No hard feelings? No. I would not either. Go and see {N}.
-- `farwords3·763f0b`: A servant found me at the inn: {R} would like company at dinner.
-- `farwords3·718e66`: Eat. I can never get anyone to eat with me; they all stand about waiting to be told things.
-- `farwords3·715bff`: {Rdesc}. That is what they say, and it is near enough.
-- `farwords3·878549`: There is a matter I cannot give to anyone who has to live here afterwards. You see why I thought of a traveller.
-- `farwords3·e57fbc`: Finish the bird. Then find {N}. And thank you for sitting down.
-- `farwords3·10b5cb`: Nobody summoned me. I walked into the hall of {T} and {R} looked up and said "at last".
-- `farwords3·9b2b17`: {G} said someone would come from the direction of the Vale. I had begun to think {G} was being funny.
-- `farwords3·c5d7ef`: You will want to know what is wrong. Everything; but in particular, {K}.
-- `farwords3·157430`: I am told you ask for pay. Good. I distrust people who do things for nothing.
-- `farwords3·60e8d2`: Then it is agreed. {N} has the details and the bad news.
-- `farwords3·1c252e`: {N} was there when {K} began, and has told nobody the true version.
-- `farwords3·06e0ba`: I have told it forty times. The short one. Where I am brave.
-- `farwords3·c17193`: In the long one I ran. I ran past {W} and I saw what was coming out of it, and I kept running.
-- `farwords3·80ceee`: It was {f}. Just one, then. If I had turned round with a pitchfork there might be no {K} at all. Go and look at where I did not.
-- `farwords3·f792a2`: You do not think less of me? Then you are the first, counting me.
-- `farwords3·e7efae`: The oldest person in {T} is {N}, who remembers the last time.
-- `farwords3·622f13`: Come closer. I am not deaf; I just like people to make the effort.
-- `farwords3·b710e1`: It is the same as when I was a girl. The same sound at night. They stopped it then at {W}, and three of them did not come home.
-- `farwords3·69a85a`: I know what they did. I was the one holding the lantern. Go there, and I will tell you the rest when you have seen the marks.
-- `farwords3·506a34`: You saw the marks. Then you believe me. Sit; the rest is long, and I only tell it once.
-- `farwords3·4e732b`: {N} has been selling charms against {K}. Somebody ought to ask how {N} knows what works.
-- `farwords3·fe7891`: It is a living. Do not look at me like that.
-- `farwords3·0659db`: All right. One of them does work. One. I found it out by accident at {W} and I have been watering it down ever since.
-- `farwords3·da6c52`: Go and see the place. If I am right, the ground there is different. If I am wrong, I am only a cheat, which you knew.
-- `farwords3·24baec`: Different, yes? Ha. Then I am a cheat with one honest product. Take one. Take the real one.
-- `farwords3·77cee2`: Nobody has come back from {W} able to draw what is there. {N} has given me paper.
-- `farwords3·f08b5b`: Draw it. Badly is fine. I have had "it was terrible" from four people and I cannot plan against "terrible".
-- `farwords3·9bc66a`: How wide. How tall. Where it sleeps. Whether it sleeps.
-- `farwords3·3c2992`: This is... is that a door? In its side? No, do not explain. I will look at it until it makes sense.
-- `farwords3·d211d1`: {N} thinks {F} are coming from under {W}, not over it.
-- `farwords3·e0c2ea`: Everyone watches the ridge. Nobody watches the old culvert.
-- `farwords3·590310`: Go in at dusk. Count how many come out. Do not count how many go in; that way lies madness.
-- `farwords3·462afd`: {n} out, none in. So there is a nest. So there is a way to the nest. That is the first good news since spring.
-- `farwords3·ff364e`: From the top of {W} you can see all of {L}. {N} wants to know what a stranger notices.
-- `farwords3·bc36be`: We have all looked at it too long. We see what we expect.
-- `farwords3·fc87f7`: Climb. Look. Tell me what is wrong with it. One thing. The first thing.
-- `farwords3·68cfbf`: "The smoke all leans the same way, toward {D}." ...Nobody ever said that. It is pulling the air. Of course it is.
-- `farwords3·d2aa45`: The healers of {T} have run out of {I}, and the wounded have not run out.
-- `farwords3·8a9884`: I am sewing people up with fishing line and promises.
-- `farwords3·c94807`: {n}. From {W}. I would go myself, but if I leave this room, six people die while I am out.
-- `farwords3·d13f5d`: Bless you. Hold this. No, tighter. You are a healer's assistant now. Congratulations.
-- `farwords3·dac75b`: {R} wants a gift made for {B}: a peace offering, or bait. It needs {I}.
-- `farwords3·568555`: I do not expect it to work. I expect it to buy a week.
-- `farwords3·24668e`: Get me {n} of them from {W}. The finest. If we are going to grovel, we shall grovel well.
-- `farwords3·8a0d55`: Handsome. It would be a pity if it were also poisoned. I have not decided.
-- `farwords3·e6f68f`: The children of {T} have been set to gathering {I}. Nobody has told them what it is for.
-- `farwords3·083e2e`: It keeps them busy, and near home, and it happens we do need it.
-- `farwords3·0e3fb2`: They cannot go as far as {W}, where the good ones are. Bring {n}. And if one of them asks you what it is for, lie kindly.
-- `farwords3·7f22aa`: Enough for the whole east wall. The children think it is for a festival. In a way it is.
-- `farwords3·78bb22`: {F} have a den at {W}. {N} wants it emptied, not thinned.
-- `farwords3·3dbec9`: I have asked for "a few" before. A few grow back.
-- `farwords3·2b9263`: All of them. Then burn what they slept on. Then come and tell me, and I shall sleep for the first time in a month.
-- `farwords3·748dd3`: All? And burned? Wake me in two days. If {K} comes before that, wake someone else.
-- `farwords3·4a2258`: Something is following the supply carts from {V}. {N} wants it followed back.
-- `farwords3·f65869`: It does not attack. It walks behind, at the edge of the lamplight, all the way to the gate. Then it goes.
-- `farwords3·884b54`: It is learning the road. Kill it before it finishes learning.
-- `farwords3·e754c4`: It had a map? Drawn? In its own... no. Give it here. The council must see this, and then I must be sick.
-- `farwords3·dc742c`: {n} of {F} have taken the mill at {W}, and {T} has had no flour for a week.
-- `farwords3·a1afa7`: It is only a mill. That is what the council said. The council has a cellar full of flour.
-- `farwords3·8dadeb`: Clear it. Do not break the stones. I will forgive a great deal, but not the stones.
-- `farwords3·0a5834`: The wheel is turning. Listen to that. I never thought I would cry at a mill.
-- `farwords3·9f36a4`: The last priest of {G} in {L} must reach {W} to say the words, and is eighty.
-- `farwords3·5a1f45`: I walk slowly. I pray at every shrine. There are eleven shrines.
-- `farwords3·97c1f3`: You may hurry me. People have tried. {G} and I have an understanding about pace.
-- `farwords3·744983`: Eleven shrines and we are here. You did not sigh once. Out loud. {G} noticed.
-- `farwords3·8733d8`: A wagon of blasting powder has to get to {W} without anything setting it off.
-- `farwords3·d21b09`: No torches. No fire spells. No "just a small one". If you smoke, you walk a hundred paces behind.
-- `farwords3·d3065a`: And keep {F} off it. If one of them so much as strikes a spark, they will find us in {V}. Some of us.
-- `farwords3·a9dae2`: Delivered, and nobody is a cloud. I am going to go and shake for a while.
-- `farwords3·d057e0`: {N} is going to {W} to give themselves up to {B}, in exchange for the hostages. They want a witness.
-- `farwords3·c5bfa9`: Do not try to talk me out of it. My family has tried. The dog has tried.
-- `farwords3·b86e77`: Walk with me to the place. See that the others are let go. Then do whatever you think right; I will not be in a position to object.
-- `farwords3·3b285c`: You brought everyone back. Including me. That was not the agreement. ...Thank you. I was very frightened.
-- `farwords3·f293d9`: {B} has taken {Rn}'s own heir, and {R} has told nobody but me.
-- `farwords3·4a1e6b`: If the town knew, the town would open the gate to get the child back. I might, in their place.
-- `farwords3·63978a`: So nobody knows. You will go to {W}, and you will bring my child home, and it will never have happened.
-- `farwords3·460190`: Asleep, in their own bed, as if nothing. You will never be thanked for this in public. So: thank you. Here.
-- `farwords3·041826`: A whole patrol went into {W} and is still in there, alive, by the sound of it.
-- `farwords3·43ae36`: We can hear them shouting. They are not calling for help. They are giving orders. They have been giving the same orders for three days.
-- `farwords3·a2df36`: Get them out. If they will not stop giving orders, get them out anyway.
-- `farwords3·3617fd`: They do not know how long it was. They think it was an hour. Do not tell them yet.
-- `farwords3·f2127e`: {B}'s banner hangs at {W}, and {F} will not fight without it over them.
-- `farwords3·7d02ef`: It is only cloth. I have explained that to the council. I have explained that to myself.
-- `farwords3·0edd38`: But they believe in it, and that makes it worth a hundred spears. Bring it. I want to wipe my boots on it where they can see.
-- `farwords3·cfee22`: Put it on the gate. Upside down. Let us see how they like the look of that at dawn.
-- `farwords3·7f9f37`: The seal of {R} has been copied, and the copy is at {W}, signing things.
-- `farwords3·5a1fd7`: Orders are going out in my name. Some of them are better than mine, which is the insulting part.
-- `farwords3·3f4733`: Find the false seal. Bring it. Do not use it. I will know.
-- `farwords3·91ff9f`: A good copy. Too good. Only four people have ever held the real one. Now I have a different problem.
-- `farwords3·e5a603`: {N} needs the bell-rope from the tower at {W}, which {F} now hold, for reasons that will apparently become clear.
-- `farwords3·0705df`: You will think it is a mad thing to ask for. It is forty feet of the only rope in {L} blessed by {G}.
-- `farwords3·99372d`: And I am going to need to tie something up that ordinary rope will not hold.
-- `farwords3·ee5d9f`: Forty feet, and the blessing still on it. I can feel it. Or that is the damp. Either way.
-- `farwords3·6aeb5a`: {R} wants to know what {T} really thinks. Nobody tells a ruler; they might tell a stranger at the inn.
-- `farwords3·025650`: Buy drinks. I will pay you back. Listen to who says what when my name comes up.
-- `farwords3·73e395`: I do not want names. I am not that kind of ruler yet. I want to know how close I am to becoming one.
-- `farwords3·429a4f`: "Tired, but ours." They said that? ...I can work with "ours". Thank you. That was worth more than the war chest.
-- `farwords3·6578c5`: One of {F} has been coming to the edge of {T} at night and just standing there. {N} wants to know why.
-- `farwords3·c8b4e9`: It does nothing. It looks at one house. The same house.
-- `farwords3·dc0995`: Find out whose house, and what it wants with it, before somebody puts an arrow in it and we never know.
-- `farwords3·d02d67`: It was {N2}'s son. Before. It still comes home at night. Oh, {G}. What do I tell her?
-- `farwords3·74316e`: {F} always come at the dark of the moon. Tonight is the dark of the moon, and {N} has a plan.
-- `farwords3·7881b6`: The plan is: we light every fire we have, we make every noise we can, and you stand in the gap.
-- `farwords3·7015a8`: It is not a good plan. It is the plan we can afford.
-- `farwords3·ca5394`: It worked. I am as surprised as you are. Do not tell the others I said so.
-- `farwords3·b7d565`: The temple of {G} in {T} is where everyone has gone, and {F} know it.
-- `farwords3·35e6d9`: Two hundred people and one door. I chose it because there is one door. Now I see the other side of that.
-- `farwords3·c8e98a`: You are the door. I am sorry. Somebody has to be.
-- `farwords3·d74e4a`: The door held. People are touching your sleeve as you go past. Let them. It helps.
-- `farwords3·518533`: {V} will not leave and cannot be held. {N} has asked me to hold it anyway.
-- `farwords3·533da6`: I told them to go. They said their dead are buried here. I said they were about to have more.
-- `farwords3·f5508d`: They said, then at least we shall all be in one place. How do you argue with that? You do not. You stand next to it.
-- `farwords3·13f8c2`: Dawn, and {V} is still {V}. They are putting your name on the well. It is the only stone thing they have.
-- `farwords3·77fde9`: {B} has sent an envoy to {T}. Nobody will be in a room with it. {R} asks if I will.
-- `farwords3·859df0`: It is very polite. That is the trouble. Everyone it has spoken to has agreed with it by the end.
-- `farwords3·fa1fc6`: So I want someone who does not live here, has nothing to lose here, and is stubborn. Are you stubborn?
-- `farwords3·47920e`: It left? Without an agreement? And it looked annoyed? Oh, that is the best thing I have heard this year.
-- `farwords3·cfa5ef`: The villages will not send men to {T} unless {T} sends grain to the villages. Each is waiting for the other to go first.
-- `farwords3·d51b37`: I have the grain. They have the men. We have both had it for a month and done nothing but write letters.
-- `farwords3·b0ef8c`: Take the first cart yourself. If a stranger carries it, nobody has given in.
-- `farwords3·918fc9`: The cart went out and forty men came back with it. You are a loophole. A walking loophole. I love you.
-- `farwords3·e90ca4`: {B} can be killed, or bound. {N} can do the binding, at a cost that falls on {N}.
-- `farwords3·957ae1`: I can hold it. Not for ever. For my lifetime. It would be in here, with me.
-- `farwords3·5cd344`: Killing is cleaner. But you know what the twist of this is by now, and what the killing would start.
-- `farwords3·10417d`: I am not asking you to choose for me. I am asking you to tell me you would do the same, so I am not alone in it.
-- `farwords3·2ae8da`: Then that is how it goes. Remember I asked. Remember what I asked.
-- `farwords3·dd48d1`: {R} has offered me {L}: the seat itself, if I end {K}. {N} says not to take it.
-- `farwords3·872994`: {Rn} means it. That is what frightens me. Rulers do not give away seats they think are worth having.
-- `farwords3·5d5160`: Ask yourself what {Rn} knows about next year. Then decide.
-- `farwords3·b48598`: Whatever you chose, you chose it with your eyes open. That is more than {Rn} did.
-- `farwords3·bbf62e`: There is enough of the cure for {T} or for the villages, and not for both.
-- `farwords3·62b72f`: I have counted it nine times. It does not become more.
-- `farwords3·bc9d58`: The town has the walls and the ruler and the loud voices. The villages have the food. Somebody must say it out loud, and I cannot.
-- `farwords3·ec9141`: I will carry it out as you said. And I will tell them it was my decision. You should be able to come back here.
-- `farwords3·3624d3`: The way into {D} opens once, at the turn of the tide or the hour, and {N} has worked out when.
-- `farwords3·601947`: It took me a year and my eyesight. Tonight, as the bell strikes.
-- `farwords3·ca4ff1`: You will have until it strikes again. After that the door is a wall, and you are part of the history of {W}.
-- `farwords3·8adc75`: Out with a minute to spare. I had already started on your memorial. I shall keep it; it was coming along.
-- `farwords3·efbd9d`: {F} carry their dead back to {D}. Follow a funeral and you find the door.
-- `farwords3·ff7be8`: They are careful with their dead. More careful than we are with ours, lately.
-- `farwords3·c47b8b`: Do not disturb the procession. Walk behind. Whatever they are, they have that much, and I will not have it said we took it.
-- `farwords3·bf76a5`: So that is where the door is. And you left the dead alone. Good. Some lines we keep.
-- `farwords3·c7a26b`: {B} has sent word: alone, at {W}, at noon, and it will not harm {T} whatever the outcome.
-- `farwords3·eb3d24`: I believe it. That is the strange thing. It has never once lied to us.
-- `farwords3·d79425`: I would send an army with you, if I had one, and if it would not make a liar of me too.
-- `farwords3·70a461`: It kept its word. Even at the end. I do not know what to do with that. I shall be thinking about it for the rest of my life.
-- `farwords3·72a354`: There is no more road. {D} is in front of me, {B} is inside, and {L} is behind.
-- `farwords3·f3439c`: I have written a letter for you to carry in. Not to {B}. To whoever finds you, if it goes badly.
-- `farwords3·03feaf`: It says who you were and what we owed you. Give it back to me tonight and I will burn it gladly.
-- `farwords3·2563cc`: My letter. Unopened. Watch it burn with me. There. That is the best fire I ever lit.
-- `farwords3·06fa92`: It is over, and {T} does not quite know how to be a town with nothing wrong.
-- `farwords3·87586e`: They keep coming to me for orders. I have none. I told one man to go home and be happy and he asked for it in writing.
-- `farwords3·1abe53`: You will be going on. They always do. Past here the talk is that {rumour}
-- `farwords3·100090`: The gate is yours whenever you come back. I have told the guard. He has it in writing.
-- `farwords3·5a9c4e`: {R} is naming the day after me. I have asked {Rn} not to. {Rn} has asked me to come and argue about it.
-- `farwords3·da1ed9`: It is done; the stonecutter has started. Complain to the stonecutter.
-- `farwords3·068258`: Sit. One drink. Then go and be somebody else's trouble. They say that {rumour}
-- `farwords3·daa0fd`: Go well. And if you ever want a house that needs a roof, it is still here, and still needs one.
-- `farwords3·4ed4a7`: {R} is only minding the seat until the true heir comes home, and has been saying so for twenty-two years
-- `farwords3·c7bfca`: word of the heir, or permission to stop waiting
-- `farwords3·282520`: {R} won the war, was given {L} as thanks, and has no idea what to do with a place that is at peace
+- `farwords3·3e2e93`: {R} does not see strangers. I have been sent for, all the same.
+- `farwords3·a986d0`: I do not like to need anybody. I was brought up not to. You must forgive me if I do this badly.
+- `farwords3·cb47e4`: {K} has cost me a third of {L}. I lie awake, and I try to guess which third it will be next. I had an aunt in the last one.
+- `farwords3·4f6a38`: My own people are afraid of it, and they are afraid of me. They say "yes" to me before I have finished. You have not learned to be afraid of either of us yet, and so I thought that you might tell me the truth.
+- `farwords3·53bd31`: {N} will tell you what we know. {N} thinks that I ought not to have asked you. I would listen to that, too.
+- `farwords3·d2b870`: They arrested me at the gate of {T}, very politely, and took me to {R}.
+- `farwords3·feb38d`: I am sorry about the irons. They are not my idea. The last person who stood there had been a friend of mine.
+- `farwords3·e18fb9`: You came here through a country that has killed every scout I sent into it. So you are very good at this, or else you are with {K}. I have been sitting here, hoping that you were only good at it.
+- `farwords3·f11892`: If you will help us then I will take those off you myself. And I will try to forget that I ever had them put on.
+- `farwords3·81a74f`: There. Give me your other hand. They have marked you. I am sorry. Go and see {N}, and have something put on that.
+- `farwords3·e3d2c5`: A servant came to find me, at the inn. {R} would like to have somebody to dinner.
+- `farwords3·b1de6b`: Please eat. They will not eat with me. They stand along the wall, and wait to be told things, and I hear myself chewing.
+- `farwords3·3d837f`: You will have heard what they say about me, on the way here. It is near enough. I do not mind it as much as I did.
+- `farwords3·86ff12`: There is something that I cannot ask of anybody who has to go on living here afterwards. They would be pointed at. So I thought of somebody who was going to go away.
+- `farwords3·ed86ce`: Finish that. There is a pudding. After that you had better find {N}. And thank you for sitting down.
+- `farwords3·c7dbcb`: Nobody had sent for me. I walked into the hall, in {T}, and {R} looked up, and said, "At last."
+- `farwords3·f4ae2b`: {G} told me that somebody would come, from the direction of the Vale. I have looked down that road every morning for a year. I had begun to think that I had made it up.
+- `farwords3·9b64ed`: You will want to know what is the matter. I do not know where to begin. I think that I had better begin with {K}.
+- `farwords3·9a42be`: I will pay you. I would sooner pay you. I have been given a good many things for nothing in my life, and I am still paying for them.
+- `farwords3·14f7c2`: Then you will do it? I am going to sit down for a moment. {N} knows all of it, and will tell you. Please be patient. It is not a nice thing to have to tell.
+- `farwords3·962695`: {N} was there when {K} began, and has never told anybody what really happened.
+- `farwords3·3eabf6`: I have told it forty times. I tell the short one. In that one I was brave.
+- `farwords3·8739e8`: I ran. I was at {W}, and I saw what was coming up out of it, and I ran, and I did not stop until I was at my own door. I passed two people on the road, and I did not say anything to them.
+- `farwords3·e968cc`: It was {f}. There was only one of them, then. I had a fork in my hand. I have thought, every night since, that if I had only turned round there might not have been any {K}. Would you go and look at the place? I cannot.
+- `farwords3·02e5d6`: And you do not think any less of me? You are sure? ...I do not think that I am going to tell the short one again.
+- `farwords3·109b5a`: {N} is the oldest person in {T}, and can remember the last time.
+- `farwords3·e35c95`: Come a bit closer. I can hear you. I only like to see people's faces.
+- `farwords3·0b0396`: It is the same as when I was a girl. There is the same sound, at night. They put a stop to it, that time. They did it at {W}. There were three of them who did not come home.
+- `farwords3·1eced0`: I know what they did. I was nine. I was holding the lantern for them. Go there first, and look at the marks. If you have seen the marks then I will be able to tell you.
+- `farwords3·e36861`: You have seen them. Then sit down, and hold my hand. It is long, and I have never told it, and I shall only be able to do it the once.
+- `farwords3·ef8be0`: {N} has been selling charms against {K}. I ought to ask how {N} knows that they work.
+- `farwords3·f5ac02`: I have three children. I had to sell something. Do not look at me like that.
+- `farwords3·21403a`: There is one that does work. It is only the one. I found it at {W}. I was so frightened, when I saw that it did, that I put it at the bottom of the box, and I have been selling the others.
+- `farwords3·64afb2`: Go and look at the place. I think that the ground is different there. If it is not, then I am only a cheat, and you knew that when you came in.
+- `farwords3·b7baf9`: It is different? Then I am not mad. Here, this is the one. Take it. I ought to have given it to somebody a month ago. I kept on thinking that I might need it.
+- `farwords3·39d681`: Nobody who has come back from {W} is able to draw what is there. {N} has given me some paper.
+- `farwords3·209a2b`: It does not matter if it is a bad drawing. I have asked four of them, and they said, "It was terrible," and they began to cry, and I did not like to ask them anything else.
+- `farwords3·b04d8c`: I need to know how wide it is, and how high. I need to know where it sleeps. I need to know if it does sleep.
+- `farwords3·468176`: This is... Is that a door? In its side? No, do not tell me. I will put it up on the wall there, and I will look at it until I can bear to.
+- `farwords3·a059cc`: {N} thinks that {F} are not coming over {W}. {N} thinks that they are coming from underneath it.
+- `farwords3·81e64f`: We have got twenty people watching the ridge. Nobody watches the old drain. My brother and I used to play in it.
+- `farwords3·f279b2`: Go there when it is getting dark, and count how many come out. You must not go in. I know how it is. You think that you will only go in as far as the bend.
+- `farwords3·615950`: {n} of them came out, and nothing went in. Then they live in there. Then it is only one place. You do not know what a relief it is that it is only one place.
+- `farwords3·75af19`: You can see all of {L} from the top of {W}. {N} would like to know what a stranger sees.
+- `farwords3·7b21cf`: We have all been looking at it for too long. I look, and I see my own house. I cannot see anything else.
+- `farwords3·ef3aea`: Would you go up there? Look at it, and tell me the first thing that you think is wrong. It does not have to be a clever thing.
+- `farwords3·e1e92d`: "All the smoke leans the same way, toward {D}." ...I have looked at that smoke every day of my life. It is breathing in.
+- `farwords3·976550`: The healers in {T} have got no more {I}, and there are still people being brought in.
+- `farwords3·28c057`: I am sewing them up with fishing line. I say to them, "It will not hurt." I have said it so often now that I have started to say it to the bread.
+- `farwords3·01968d`: I need {n}, from {W}. I would go. But there are six of them in there who are only alive because I keep going round.
+- `farwords3·3adf0d`: Oh, thank you. Put them down there. Now hold this. No, hold it tighter. Do not look at his face, look at mine. You are doing very well.
+- `farwords3·67a1e1`: {R} wants to have a present made for {B}, and it needs {I}.
+- `farwords3·f0412c`: I do not think that it will do any good. I think that it might give us a week. There are a great many children whom I could get out of here in a week.
+- `farwords3·82f0cf`: I need {n} of them, from {W}. They must be good ones. If we are going to go down on our knees then I do not want it to be for nothing.
+- `farwords3·38cae4`: They are lovely. I had an idea that I could put something in with them. Something that would not be found until it was too late. I have been thinking about it all night. I have never killed anything.
+- `farwords3·498808`: They have sent the children of {T} out to look for {I}. Nobody has told them what it is for.
+- `farwords3·73ea77`: It keeps them busy, and it keeps them where I can see them. And we do need it.
+- `farwords3·6eed93`: The good ones are at {W}, and they cannot go there. Would you bring me {n}? If one of them should ask you what they are for, then say that it is for the feast. That is what I have told them.
+- `farwords3·697bd5`: That is enough for all of the east wall. They have made paper flags as well. They are so excited. I had to go and stand in the pantry.
+- `farwords3·8446d8`: {F} have made a den at {W}. {N} wants all of them gone.
+- `farwords3·04889b`: I asked for a few of them, the last time. I thought that it would be enough. I had thought that they would be afraid. They only had some more.
+- `farwords3·33b967`: It has to be all of them. You must burn what they were sleeping on. There will be some small ones. I am sorry. I ought to have told you that first.
+- `farwords3·db27e3`: All of them? ...Thank you. I shall not ask you about it. I am going to try to go to sleep. If I call out then you are not to come in, it is only that I do that now.
+- `farwords3·3ef044`: There is something that follows the carts, from {V}. {N} wants to know where it goes.
+- `farwords3·3932d2`: It does not touch anybody. It walks behind, just where the light stops. It comes all the way to the gate, and then it goes back.
+- `farwords3·2b9b79`: I think that it is learning the road. My little girl waved to it. Would you find it, before it knows the way by itself?
+- `farwords3·02a6ad`: It had a map? It had drawn a map? ...It has put in the houses. It has put in the windows. I must take this to the council, and I need to sit down first.
+- `farwords3·ebbc06`: There are {n} of {F} in the mill, at {W}, and {T} has had no flour for a week.
+- `farwords3·66413b`: The council say that it is only a mill. They have got flour in the cellar. I have seen it. I have not told anybody yet, because I do not know what people would do.
+- `farwords3·f9c69e`: Clear them out, if you can. Please try not to break the stones. My grandfather cut those. It took him two winters.
+- `farwords3·ea75f6`: It is turning. Do you hear it? I am all right. I did not think that I would do this. It is only a mill.
+- `farwords3·178c84`: In {L} there is one priest left of {G}. He is eighty years old, and he has to get to {W}, to say the words.
+- `farwords3·5ac3a3`: I am rather slow. I shall have to stop at every shrine. There are eleven. I have never gone past one yet, and I would not like to begin now.
+- `farwords3·80a435`: People have tried to hurry me. I do see that there is not very much time. But if I get there, and I have not said good evening to them, then I do not think that it will work.
+- `farwords3·bf10e7`: That is all of the eleven, and we are here. You never once sighed. You looked at the sky, at the seventh. Thank you. Now I must see if I can remember how it begins.
+- `farwords3·26939a`: There is a wagon of blasting powder that has to go to {W}, and nothing must set it off.
+- `farwords3·b3bebc`: You cannot have a torch, and you must not do any magic. If you smoke then you will have to walk a hundred paces behind us. My husband used to drive this. He was very careful. It was somebody else.
+- `farwords3·c11de4`: And you must keep {F} away from it. If there is a spark then we are not going to know about it. I tell myself that. It is quite a comfort, as far as it goes.
+- `farwords3·9cb4fa`: We have got here. We are all here. I am going to go behind that wall, and shake for a while. You need not wait for me.
+- `farwords3·6d2afa`: {N} is going to {W}, to be given to {B} in exchange for the hostages. Somebody has to be there to see it.
+- `farwords3·f93f2a`: Please do not try to talk me out of it. They have all tried. My mother has taken away my shoes. I have borrowed these.
+- `farwords3·ead651`: Walk there with me. I only want you to see that they do let the others go. After that you may do whatever you think is right. I will not be able to say anything about it.
+- `farwords3·fe2755`: You brought them back. You brought all of them back, and me. That was not what we had said. ...I was so frightened. I had not told anybody. I had said goodbye so nicely.
+- `farwords3·ddeddd`: {B} has taken {Rn}'s child, and {R} has not told anybody except me.
+- `farwords3·86a574`: If they knew then they would open the gate. They would do it for a child. I would have, for one of theirs. So I have been going about, and saying that she has a cold.
+- `farwords3·ab2809`: Nobody knows. I would like you to go to {W}, and bring her home. And then it will not have happened.
+- `farwords3·4d2056`: She is asleep. She is in her own bed. She asked me why I was crying, and I said that I had a cold as well. I can never thank you for this, in front of people. So I am going to do it now.
+- `farwords3·c63d4a`: A whole patrol went into {W}. They are still in there, and they are alive. We can hear them.
+- `farwords3·3c89c1`: They are not calling for help. They are giving each other orders. "Left wheel. Hold the line." They have been giving the same ones for three days.
+- `farwords3·489fb0`: Would you get them out? They may not want to come. They do not know that they are lost. One of them is my son, and I can hear that he has got a sore throat.
+- `farwords3·7948d4`: He says that they were in there for an hour. He asked me what there was for dinner. I have not told him yet. I am going to let him eat first.
+- `farwords3·a05b23`: {B}'s banner is at {W}, and {F} will not fight unless they can see it.
+- `farwords3·4b1314`: It is only a cloth. I keep on saying that. We have got one, too, over the gate, and I have seen what our people's faces do, when they look up at it.
+- `farwords3·abaa53`: So I know what I am asking you to take from them. Bring it to me.
+- `farwords3·be7a57`: It is somebody's sewing. Look at that. They have mended it, here, in the corner. ...Put it up on the gate, where they will see it when it gets light. I shall not watch.
+- `farwords3·34b0bf`: Somebody has copied the seal of {R}, and has it at {W}, and is using it.
+- `farwords3·15fa9e`: There are orders going out in my name. There was one last week which let forty people out of prison. I had been meaning to do that. I had been told that it could not be done.
+- `farwords3·72d78a`: I must have it back. Would you find it for me? You must not use it. You will want to. I know, because I do.
+- `farwords3·64a45a`: It is a very good copy. There are only four people who have ever had the real one in their hands, and I had my breakfast with three of them.
+- `farwords3·4ae2d9`: {N} needs the bell-rope from the tower at {W}. {F} have got the tower now.
+- `farwords3·a01887`: I know that it sounds mad. It is forty feet long, and it is the only rope in {L} that was ever blessed by {G}. My mother and her sisters walked it round the temple. I was in a basket.
+- `farwords3·98a010`: There is something that I am going to have to tie up, and I do not think that an ordinary one would hold it. It used to be somebody that I knew.
+- `farwords3·042008`: That is all of the forty feet. It is still on it, the blessing. I can feel it. It is like holding a hand. Now I shall have to go and do it.
+- `farwords3·2642c7`: {R} would like to know what people in {T} really think. Nobody will say it to a ruler. They might say it to me, at the inn.
+- `farwords3·a7a282`: You could buy them something to drink, and I will pay for it. I would like you to listen to what they say, when somebody says my name.
+- `farwords3·931bfc`: I do not want to know who said it. Please do not tell me, even if I ask you. I know what I would do. I would be very nice to them, and they would know why.
+- `farwords3·d88e77`: "Tired, but ours." Did they say that? They said "ours"? ...No, I am quite all right. I am going to go back to work now.
+- `farwords3·e6debe`: One of {F} comes to the edge of {T} at night, and stands there. {N} would like to know why.
+- `farwords3·9387f7`: It does not do anything. It stands there, and it looks at a house. It is always the same one.
+- `farwords3·b6ec3d`: Would you find out whose it is, and what it wants there? The boys on the wall are going to shoot it. I have asked them to wait for one more night.
+- `farwords3·e695e5`: It is {N2}'s son. It was. He comes home at night, and he stands there, and he cannot remember what you do next. ...She puts a lamp in that window. She thinks that he is only late.
+- `farwords3·e4a78c`: {F} always come when there is no moon. There is no moon tonight. {N} has thought of something that we could do.
+- `farwords3·42fbf7`: We are going to light every fire that we have, and we are going to make all the noise that we can. The children have got saucepans. There is one gap, and I need somebody to stand in it.
+- `farwords3·faae0c`: I know that it is not a very good plan. I went through all the good ones, and we would need to have been different people.
+- `farwords3·245704`: It worked! Did you hear them? Did you hear the saucepans? They will not stop. I am going to let them go on for as long as they like.
+- `farwords3·0433c4`: They have all gone to the temple of {G}, in {T}. {F} know that.
+- `farwords3·e84d2b`: There are two hundred people in there, and there is only one door. I chose it because there was only one door. I have been thinking about that.
+- `farwords3·779223`: I need somebody to stand in it. I would do it, but they would only have to push me. I am so sorry. Somebody has to be the door.
+- `farwords3·dfc77e`: It held. They are touching your sleeve, as you go by. You must let them. It is not for you. It is so that they can believe that it was there.
+- `farwords3·16ce35`: The people of {V} will not leave, and nobody could hold it. {N} has asked me to hold it all the same.
+- `farwords3·06f6da`: I told them that they had to go. They said that their dead were buried there. I said that there would be some more.
+- `farwords3·1231ac`: And an old man said to me, "Then we would all be in one place." I had not got anything to say to that. So I am going to go and stand with them. Will you?
+- `farwords3·e21fb1`: It is getting light. It is still there. The old man is putting your name on the well. It is the only stone that they have got. He asked me how you spell it.
+- `farwords3·17f576`: {B} has sent somebody to {T}, to talk. Nobody will go into a room with it. {R} has asked if I would.
+- `farwords3·83b77d`: It is very polite. It listens to you. Everybody who has talked to it has come out and said that it was quite right, really, and two of them have packed.
+- `farwords3·09096d`: So I need somebody who does not live here, and has nothing to be offered. And I would like it to be somebody a little stubborn. I asked at the inn.
+- `farwords3·de3b57`: It has gone? And you did not agree to anything? And it was annoyed? ...I have been so afraid of that voice. I had started to hear it when I was cleaning my teeth.
+- `farwords3·bc9bb1`: The villages will not send any men to {T}, unless {T} sends them some grain. They are both waiting for the other one to go first.
+- `farwords3·7565e0`: I have the grain, and they have the men. We have each had them for a month. I have got all their letters here. They are very good letters.
+- `farwords3·dfa64f`: Would you take the first cart yourself? If it is a stranger who takes it then nobody has gone first.
+- `farwords3·0fc6cd`: The cart went out, and it came back with forty men on it. One of them had made me a cheese. He said that they had been about to do it, all along. So had we. So had we.
+- `farwords3·b624ef`: {B} could be killed, or it could be bound. {N} is able to do the binding, and it would cost {N} a good deal.
+- `farwords3·7526ad`: I can hold it. It would not be for ever. It would be for as long as I live. It would be in here, with me, and I would have to be very careful about what I thought.
+- `farwords3·dfbb1e`: It would be cleaner to kill it. But you know now what is behind this, and you know what that would begin.
+- `farwords3·5eac1e`: I am not asking you to choose. I have chosen. I am asking you if you would have done the same. It is only so that I shall have somebody to think about.
+- `farwords3·a6cb2c`: Then that is how it will be. Would you remember that I asked you? When I am strange, later on, would you tell people that I had asked?
+- `farwords3·3549cd`: {R} has offered me {L}, all of it, if I put an end to {K}. {N} says that I ought not to take it.
+- `farwords3·ec03c2`: {Rn} does mean it. I was in the room. That is what frightened me. Nobody gives a thing like that away, if they think that it is going to be there.
+- `farwords3·4586ae`: You ought to ask yourself what {Rn} knows about next year. I have not been told. I have only noticed who has stopped planting.
+- `farwords3·969b1c`: You did it with your eyes open, whichever it was. I had thought that you ought to have the chance. {Rn} never had it.
+- `farwords3·59982c`: There is enough of the cure for {T}, or else for the villages. There is not enough for both.
+- `farwords3·d4358a`: I have counted it nine times. I counted it in a different order, and I counted it in the dark.
+- `farwords3·e6654b`: The town has the walls, and it has people who can shout. The villages have got the food, and they are not here to say anything. My sister lives in one of them. So you see that I cannot be the one who says it.
+- `farwords3·78c53c`: I will do it, as you have said. And I am going to tell them that it was me. You must be able to come back here. You must be able to walk down the street.
+- `farwords3·9556f0`: The way into {D} opens once, when the tide turns, or the hour does. {N} has found out when it is.
+- `farwords3·9cd956`: It took me a year to work it out, and I cannot see very well now. It is tonight, when the bell strikes.
+- `farwords3·1af518`: You will have until it strikes again. After that it is a wall. I have put my hand on it. There are some marks, on the inside, where somebody was trying to get out.
+- `farwords3·92d9ca`: You are out. There was a minute left. I had started to say some words for you. I had got as far as your name, and I could not think what came after it.
+- `farwords3·7f85ad`: {F} take their dead back to {D}. If I follow a funeral, then I will find the door.
+- `farwords3·e0e655`: They are very careful with them. They carry them on their shoulders. We have been putting ours into the ground with a cart.
+- `farwords3·291ca0`: Walk behind them, and do not do anything to stop them. I do not care what they are. If they have got that, then I will not have it said that it was we who took it away.
+- `farwords3·16cd1d`: So that is where it is. And you let them finish? Did they sing? ...I had thought that they might. Thank you for waiting.
+- `farwords3·2ed536`: {B} has sent word. If I come alone to {W}, at noon, then it will leave {T} alone, whatever happens.
+- `farwords3·4c988b`: I believe it. I have been over all of its letters. It has never told us anything that was not true. I do not know what to do with that.
+- `farwords3·842aa9`: If I had an army I would send it with you. And then I would be the one who had lied. So I have not told anybody, except you, where you are going.
+- `farwords3·e7fac5`: It kept its word. Even at the end, it did. It could have had the town, while you were out there, and it did not come. I shall be thinking about that for as long as I live.
+- `farwords3·88a78f`: There is no more road now. {D} is in front of me, and {B} is in there. {L} is behind me.
+- `farwords3·6f7231`: I have written a letter, for you to take in there with you. It is not to {B}. It is to whoever finds you, if it should go badly.
+- `farwords3·37e190`: It says who you were. It says that you were not from here, and that you came all the same. I would like you to bring it back to me tonight, so that I can burn it.
+- `farwords3·d05e2d`: That is my letter. You have not opened it. Come here, by the fire. You hold that corner. ...I have never been so glad to see anything burn.
+- `farwords3·0c355c`: It is over, and people in {T} do not quite know what to do.
+- `farwords3·4003f7`: They keep on coming to me, to be told what to do. I said to one man, "Go home, and be happy." He stood there. He said, "How?" And I did not know. So we both sat on the step for a bit.
+- `farwords3·a58723`: I think that you will be going on. They do say that {rumour}. I would stay for another night. There is going to be bread.
+- `farwords3·b52b15`: You can come in at that gate whenever you like. I have told the guard. He has got your face drawn on a bit of paper, and he looks at it when he thinks that nobody can see.
+- `farwords3·8edc0e`: {R} is going to name the day after me. I have asked {Rn} not to.
+- `farwords3·5adb8b`: It has been cut into the stone already. I went and looked. You can put your fingers in it. I did yours, and then I did all of the others.
+- `farwords3·c44381`: Sit down. Have one with me. And then you had better go, before I ask you to stay. They say that {rumour}.
+- `farwords3·b5e781`: Go well. There is still a house here. There is still no roof on it. I have been thinking that I might begin on it, some evening, and then it would be done.
+- `farwords3·c764f0`: {R} is only looking after the seat until the true heir comes home, and has been saying so for twenty-two years
+- `farwords3·849d74`: some word of the heir, or to be told that it is all right to stop waiting
+- `farwords3·7b8ce0`: {R} won the war, and was given {L} for it, and does not know how to live in a place where nothing is happening
 - `farwords3·3e9bc9`: an enemy, frankly
-- `farwords3·1fcbc7`: {R} took the seat when the last holder died, and has run {L} better, which nobody mentions
-- `farwords3·38d2d6`: it acknowledged, once, by somebody
-- `farwords3·3305e1`: {R} rules from a tower room. The door locks from the outside, and {Rn} holds the key
-- `farwords3·e2dbd6`: {R} won {L} at cards, and the previous owner would like a rematch
-- `farwords3·d361a0`: {R} is high priest first and ruler second, and {G} has opinions about tax
-- `farwords3·14882e`: someone to break a rule {G} did not write down
-- `farwords3·3948e3`: {R} was the worst outlaw in {L} until the old ruler made an offer. Now the outlaws have a guild and a pension
-- `farwords3·a80e6b`: respectability, which is harder to steal
-- `farwords3·675067`: {R} has never been seen without the mask. There have been four rulers called {Rn}. Possibly
+- `farwords3·2fdff6`: {R} took the seat when the last one died, and has done it better, and nobody has ever said so
+- `farwords3·2ad8e1`: to hear somebody say so, once
+- `farwords3·39750c`: {R} rules from a room at the top of a tower. The door locks from the outside, and {Rn} has the key
+- `farwords3·2994ac`: {R} won {L} at cards, and the one who lost it comes and sits outside the gate
+- `farwords3·81318b`: {R} is a priest first, and a ruler after that, and there are some things that {G} never said anything about
+- `farwords3·d3c13f`: somebody to break a rule which {G} did not write down
+- `farwords3·6e2513`: {R} was the worst outlaw in {L}, until the old ruler asked what would make it stop, and nobody had ever asked that before
+- `farwords3·598d8f`: to be asked into people's houses
+- `farwords3·57afbf`: {R} has never been seen without the mask. There have been four rulers who were called {Rn}, or there may only have been one
 - `farwords3·2b0c06`: nobody to count
-- `farwords3·8a1030`: {R} still ploughs a field every spring, in front of everyone, badly
-- `farwords3·7910ac`: the harvest in, before anything else
-- `farwords3·4a6795`: {R} has never drawn a sword and has ruined three warlords with arithmetic
-- `farwords3·115aff`: the numbers on {K}, which do not add up
-- `farwords3·55b968`: {R} holds {L} together with a story about what {L} is. It is not true, and it works
-- `farwords3·9be6c9`: {R} was crowned yesterday. The last ruler's chair is still warm, and so, some say, is the last ruler
-- `farwords3·de4a2e`: to know who can be trusted, by tonight
+- `farwords3·bb4aa5`: {R} ploughs a field every spring, in front of everybody, not very straight, and has never missed a year
+- `farwords3·fea330`: the harvest to be got in, before anything else
+- `farwords3·1e62d3`: {R} has never drawn a sword, and has stopped three wars by adding things up
+- `farwords3·a94206`: the numbers for {K}, which do not come out right
+- `farwords3·41b0fa`: {R} holds {L} together with a story about what {L} is. It is not true, and everybody is the better for it
+- `farwords3·4b7e20`: {R} was crowned yesterday. The last ruler's cup is still on the table, with something in it
+- `farwords3·5b722a`: to know, by tonight, who can be trusted
 - `farwords3·9a4945`: the Listener
 - `farwords3·776b09`: the tongueless
-- `farwords3·565f4e`: taking sound: first the birds, then the bells, and yesterday a man shouted for help and nothing came out
+- `farwords3·50637c`: taking away sounds. First it was the birds, and then the bells. Yesterday a man shouted for help, and nothing came out
 - `farwords3·b6095d`: the Bridge-Takers
 - `farwords3·d03efd`: the Troll under Everything
-- `farwords3·aeb4ed`: holding every bridge and ford in {L}, and raising the price weekly
-- `farwords3·681cbc`: the first bridge, which has rooms under it
+- `farwords3·0c79a2`: holding every bridge in {L}, and every ford, and asking a little more each week
+- `farwords3·55bb7d`: the first bridge, which has rooms underneath it
 - `farwords3·902346`: the Claimants
 - `farwords3·223004`: the Eleventh Cousin
 - `farwords3·4be54d`: hired blades
 - `farwords3·d2538b`: lawyers with swords
 - `farwords3·c6a28e`: bought militia
-- `farwords3·97ed5a`: fighting over who owns {L}, with the deeds in one hand and a torch in the other
+- `farwords3·544967`: fighting over who owns {L}. They have all got papers, and they have all got torches
 - `farwords3·fcf07e`: the Hungry Mouth
 - `farwords3·c746bb`: famished dead
-- `farwords3·5487df`: eating its way in from the edges, and everything it eats gets up hungry
+- `farwords3·3fdbe3`: eating its way in from the edges, and whatever it eats gets up again, and is hungry
 - `farwords3·03f51a`: the Corroder
 - `farwords3·69066e`: brittle knights
 - `farwords3·83e16c`: scrap hounds
-- `farwords3·257fe2`: turning iron to powder: ploughs, hinges, swords, and the nails holding up the roofs
-- `farwords3·d0fb8c`: a foundry that has started working by itself, backwards
+- `farwords3·ebdc56`: turning iron into powder. It has had the ploughs, and the hinges, and the swords, and now it has begun on the nails that hold up the roofs
+- `farwords3·807894`: a foundry which has started to work by itself, and backwards
 - `farwords3·a55ed9`: dancers who cannot stop
 - `farwords3·131352`: rats in ranks
-- `farwords3·84f377`: getting into heads. Whole streets have walked off humming it
+- `farwords3·ec267b`: getting into people's heads. Whole streets have walked away, humming it
 - `farwords3·e6f089`: the Foreclosure
 - `farwords3·d53140`: repossession men
 - `farwords3·83e345`: bonded soldiers
 - `farwords3·1256ec`: clerks with warrants
-- `farwords3·1e7b65`: owning {L} outright, on paper, and coming to collect it a house at a time
+- `farwords3·8e1a61`: owning {L}, on paper, all of it, and coming to fetch it, one house at a time
 - `farwords3·777638`: the Long Dusk
 - `farwords3·350de2`: the Thing that Ate the Sun
 - `farwords3·614bcc`: shadow hounds
 - `farwords3·fc23e3`: night-blind cultists
-- `farwords3·80a2fc`: keeping the sun from rising properly: it has been evening for eleven days
+- `farwords3·5fe957`: stopping the sun from coming up. It has been evening for eleven days
 - `farwords3·199359`: the White Blight
 - `farwords3·1c3727`: the Salt Mother
 - `farwords3·dea1e4`: salt wraiths
 - `farwords3·8913b2`: crusted cattle
-- `farwords3·92dc09`: salting the fields from underneath, so that nothing will grow for a generation
+- `farwords3·61a429`: salting the fields from underneath, so that nothing will grow there until the children are old
 - `farwords3·15f305`: the Forgetting
 - `farwords3·a00a3b`: the Nameless
 - `farwords3·28b692`: the unremembered
 - `farwords3·3209ad`: blank-faced men
-- `farwords3·25ee8d`: taking names. People wake up and their family does not know them
+- `farwords3·bafb44`: taking people's names. They wake up, and their families do not know who they are
 - `farwords3·5fc303`: the Tournament
 - `farwords3·73f696`: the Champion
-- `farwords3·6baa7e`: drafting every able body in {L} into an arena that does not stop
+- `farwords3·16ccd8`: taking everybody in {L} who can stand up, and putting them into an arena, and it does not stop
 - `farwords3·0d1e05`: the arena, which is bigger underneath
 - `farwords3·62b153`: the Returned
 - `farwords3·e2dc3f`: the True Heir
 - `farwords3·9032c6`: old-flag soldiers
-- `farwords3·64b556`: marching home with an army to take back {L}, and the claim is good
-- `farwords3·b824dc`: The people of {T} could stop it by leaving. They would rather die where they were born, and have said so.
-- `farwords3·0192f4`: {R} made a bargain with {B} last year. The bargain was kept. This is what kept looks like.
-- `farwords3·1c6d56`: It is only happening because of a mistake in a prayer to {G}, copied wrong for sixty years.
-- `farwords3·7e77a9`: {N} is {B}, on certain nights, and does not know.
-- `farwords3·72a4c9`: Ending it here sends it to the next land along. They have not been told.
-- `farwords3·d7ccd9`: The old stories about how to stop it are true in every detail, and somebody has been quietly removing the details.
-- `farwords3·3c4cfb`: {B} is the last of its kind, and knows it.
-- `farwords3·7182ab`: Half of {F} are people from {V} who went over to it because they were hungry.
-- `farwords3·02342a`: {K} is paying {T}'s debts. Literally. Money arrives. The council has not asked from where.
-- `farwords3·3ad922`: The thing in {D} is not {B}. {B} is the one guarding the door, to keep it in.
-- `farwords3·ffcb2b`: There is a child in {T} who can end it with a word, and nobody has the heart to explain what the word will cost her.
-- `farwords3·12d90d`: It stops the day {R} dies. {R} has worked that out, and is thinking it over.
-- `farwords3·357a9f`: {B} will leave in peace if given {W}. {W} is where {P} bury their dead.
-- `farwords3·f1102e`: The makers of the counting-machines left instructions for exactly this. In {D}. In a language only {B} reads.
+- `farwords3·b322c8`: marching home, with an army, to take back {L}, and it did belong to them
+- `farwords3·f3329c`: The people of {T} could stop it, if they went away. They have been told that. They would sooner die where they were born.
+- `farwords3·d2f191`: {R} made a bargain with {B}, last year. {B} has kept it. This is what it looks like.
+- `farwords3·216d3c`: It is only happening because of a mistake in a prayer to {G}. Somebody copied it down wrongly, sixty years ago, and they have all been saying it ever since.
+- `farwords3·501de8`: {N} is {B}, on some nights, and does not know it.
+- `farwords3·41c14a`: If it is ended here then it will go to the next land. Nobody has told them.
+- `farwords3·03a395`: The old stories tell you how to stop it, and they are right. Somebody has been going round, very quietly, and taking out the part that matters.
+- `farwords3·66cdb4`: {B} is the last one of its kind, and knows that.
+- `farwords3·d0ae77`: Half of {F} are people from {V}. They went over to it because they were hungry.
+- `farwords3·eba728`: {K} has been paying what {T} owes. The money comes, every month. The council have not asked anybody where it is from.
+- `farwords3·e8d2ae`: What is in {D} is not {B}. {B} is only the one who is holding the door shut.
+- `farwords3·bbda45`: There is a child in {T} who could end it, with one word. Nobody has been able to tell her what it would cost her.
+- `farwords3·184b10`: It will stop on the day that {R} dies. {R} has worked that out, and has not told anybody, and has begun to give things away.
+- `farwords3·f2fe6e`: {B} would go away in peace, if they gave it {W}. {W} is where {P} bury their dead.
+- `farwords3·803704`: Whoever made the counting-machines left some instructions, for when this should happen. They are in {D}. Nobody can read them except {B}.
 
 ### farzones.js (51 lines)
 - `farzones·cf55f1` lord: the Gravelord
-- `farzones·c58e80` look: black sails, swept streets, lamps lit and nothing breathing
-- `farzones·839a46` recruit: They take volunteers. Living ones. They pay, on time, in old silver.
+- `farzones·20b967` look: black sails, and swept streets, and the lamps lit, and nobody breathing
+- `farzones·207df2` recruit: They will take living people, if they ask to come. They pay in old silver, and they have never once been late with it.
 - `farzones·a48a94` ranks: Deckhand of the Dead Fleet
 - `farzones·288013`: Bosun of Bones
 - `farzones·e388cd`: Captain of a Ghost Ship
 - `farzones·7daeb8`: Admiral of the Black Tide
 - `farzones·0c0a6a`: Regent of the Necropolis
-- `farzones·bef50d` join: I have sailed with worse. Most of them breathing.
-- `farzones·f7e3a9`: Sign here. In ink, please; we are not savages. Blood is for promotion.
-- `farzones·b70a88` serve: Take the next harbour for the fleet.
+- `farzones·ba0270` join: You are warm. I had forgotten that about people. You will be cold, with us. But we do not leave anybody behind, and that is more than they could say where you come from.
+- `farzones·e3ef96`: Put your name down here. Ink will do. If you stay with us for long enough then you will be asked to write it again, and it will not be with ink that time.
+- `farzones·061a53` serve: Take the next harbour, for the fleet.
 - `farzones·703c10`: Raise a crew from a battlefield.
-- `farzones·5812df`: Bring the Gravelord a bell from a living church.
+- `farzones·323736`: Bring the Gravelord a bell, from a church where people still go.
 - `farzones·3d3d18`: Sink the navy that still flies a living flag.
-- `farzones·d15d4f` takeover: Kill the Gravelord in the Far Lands and the fleet needs an admiral. It will follow whoever holds the key to Mourne.
-- `farzones·efa046` world: Help it and every coast on the planet goes quiet and tidy. The dead are not unhappy. That is the argument.
-- `farzones·ab13d1` look: holes, claim stakes, a saloon with no roof, and a bank that is doing very well
-- `farzones·8d5c53` recruit: They are hiring. They are always hiring. The pay is three a day and water is four.
+- `farzones·6421a5` takeover: If the Gravelord is killed, out in the Far Lands, then the fleet will want an admiral. It follows whoever has the key to Mourne.
+- `farzones·cc6bb2` world: If you help it then every coast in the world will be quiet. The streets will be swept. The dead are not unhappy, and they will tell you so themselves.
+- `farzones·e5e40a` look: holes in the ground, and stakes, and a saloon with no roof. The bank is new, and it has been built out of stone
+- `farzones·6db4a7` recruit: They will give work to anybody. They pay three coins for a day. A cup of water costs four.
 - `farzones·433f52`: Sheriff of a Bought Town
 - `farzones·2097e2`: Chairman of the Combine
-- `farzones·b6198a` join: Everybody has a price. I respect a man who knows his.
-- `farzones·e8c1a6`: Here is your badge. It is ours. So are you, till the debt is clear.
-- `farzones·0d7c6f` serve: Buy the well. If they will not sell, buy the sheriff.
+- `farzones·4927ba` join: Everybody has a price. I had one. I was nine, and it was a pair of boots. I would like to know what yours is.
+- `farzones·7471ca`: This is your badge. It belongs to us. So do you, until you have paid for it.
+- `farzones·7af7c2` serve: Buy the well. If they will not sell it, then buy the sheriff.
 - `farzones·8d6881`: Run the homesteaders off the creek.
 - `farzones·ef8c08`: Stake a claim under a temple.
-- `farzones·fe7783` takeover: Own fifty-one parts in a hundred of the Combine and it is yours. The shares are scattered across the Far Lands.
-- `farzones·125832` world: Help it and the whole planet is dug up, sold and paved. Everyone has a job. Nobody has a farm.
-- `farzones·87d211` look: a forest in the shape of a town, and people standing very still, in flower
-- `farzones·d6ba2f` recruit: It does not recruit. It grows. But it will let you walk in, and walk out, if it likes you.
+- `farzones·bb42be` takeover: Whoever has fifty-one parts in a hundred of the Combine has all of it. The shares are scattered, all over the Far Lands.
+- `farzones·eb9acc` world: If you help it then the whole world will be dug up, and sold, and paved. Everybody will have work to do. Nobody will have a farm.
+- `farzones·f605d4` look: a forest in the shape of a town. There are people in it, standing quite still, and they have flowers on them
+- `farzones·e5b588` recruit: It does not ask anybody to join it. It grows. But if it likes you then it will let you walk in, and it will let you walk out again.
 - `farzones·2d0e50`: Voice of the Green Crown
-- `farzones·017719` join: Take off your boots. Stand here. Tell me when you can feel it.
-- `farzones·b9d002`: You will still be you. More of you. With company.
+- `farzones·a58e1e` join: Take off your boots, and stand here. Will you tell me when you can feel it?
+- `farzones·5a616d`: You will still be you. There will only be more of you. You are not going to be by yourself any more.
 - `farzones·7c8a3a` serve: Plant a heart-seed in a town square.
 - `farzones·f53e5a`: Open a road for the vines through a wall.
-- `farzones·898da3`: Bring the Crown someone who wants to be still.
+- `farzones·656bbe`: Bring the Crown somebody who would like to be still.
 - `farzones·56e464`: Stop the woodcutters.
-- `farzones·711d87` takeover: The god is a child. Whoever it trusts speaks for it. Win that and the Overgrowth goes where you point, or stops.
-- `farzones·da1b51` world: Help it and the planet becomes one forest with everyone in it, awake, together and rooted. Some would call that heaven.
-- `farzones·c52e8f` look: footprint lakes, warm glass, and ash on the washing a hundred miles away
-- `farzones·cf0cbc` recruit: You cannot join a thing that does not notice you. You can join the people who walk behind it.
+- `farzones·86d41d` takeover: The god is only a child. Whoever it trusts can speak for it. If it trusts you then the Overgrowth will go where you point, or else it will stop.
+- `farzones·e49bcf` world: If you help it then the whole world will be one forest. Everybody will be in it, awake, and together, and nobody will be able to leave. There are people who would call that heaven.
+- `farzones·90085b` look: lakes in the shape of feet, and glass that is still warm, and ash on the washing a hundred miles away
+- `farzones·edacdb` recruit: It does not know that you are there. You cannot join it. You can join the people who walk along behind it.
 - `farzones·65ebd2`: Voice of a Head
 - `farzones·232477`: Chooser of the Path
 - `farzones·29292c`: Rider of the Many-Headed
-- `farzones·5ca250` join: We follow. It breaks things open; we live on what is inside.
-- `farzones·395669`: Pick a head. They all want different things. Yours will lose most arguments.
+- `farzones·2f6b34` join: We follow it. It breaks things open, and we live on what was inside. I had a house, once. It had a green door.
+- `farzones·9a0c8c`: Choose one of the heads. All of them want something different. Yours is going to lose, most of the time. You will get fond of it.
 - `farzones·3b9b55` serve: Persuade your head to turn the Walker toward a city.
 - `farzones·718264`: Herd the brood through a pass.
 - `farzones·403fa7`: Feed a head something that makes it stronger than its brothers.
-- `farzones·a7a61f`: Clear a town from its path, by warning or otherwise.
-- `farzones·84aac6` takeover: One head can be made to rule the others. Then the Walker goes where you say. It will not be gentle either way.
-- `farzones·5da342` world: Help it and the planet is flattened, burnt and made new. The old lava makes the best soil there is. In a thousand years.
+- `farzones·714122`: Get the people out of a town that is in its way. How you do it is up to you.
+- `farzones·b69cf0` takeover: You could make one of the heads rule all of the others. Then the Walker will go where you say. It will not be gentle, whichever one it is.
+- `farzones·00a0d3` world: If you help it then everything will be burned, and trodden flat. There will be very good earth there afterwards, the best that there is. It will take about a thousand years.

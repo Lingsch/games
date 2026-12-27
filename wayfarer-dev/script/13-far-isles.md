@@ -17,56 +17,56 @@ In the order it sits in the code, file by file.
 - `farwords·25ba7c` god: the Trickster who Fished up the Land
 - `farwords·585144`: the Lady of the Fire Mountain
 - `farwords·9ce2f7`: the Shark Father
-- `farwords·59f0d6` greet: You came the wrong way round the island. Everyone does, once.
-- `farwords·a5fe96`: Eat. You are thin. Everyone from the big lands is thin and worried.
+- `farwords·08332c` greet: You came round by the wrong side of the island. Everybody does, the first time. We have been waving to you since the morning.
+- `farwords·4c9b58`: Eat something. You are thin. Everybody who comes from the big lands is thin, and looks behind him.
 - `farwords·d360cc` oath: By the hook and the line
 - `farwords·872706` drink: coconut water
 
 ### farwords4.js (28 lines)
-- `farwords4·d9ab59`: The canoes are racing between the islands today, and the prize is a marriage.
+- `farwords4·b52111`: They are racing the canoes from island to island today. Whoever wins will be married tonight.
 - `farwords4·279f1b`: Paddle, bet, or object.
-- `farwords4·ef464f`: A whale has beached itself in the lagoon and the priests say it must be asked why.
-- `farwords4·d93135`: Somebody has to do the asking. It is traditionally a stranger.
-- `farwords4·eca3fd`: The tide went out an hour ago and has not come back.
-- `farwords4·a3fd0a`: Everyone is on the seabed picking up treasure. The old people are running uphill.
-- `farwords4·967e22`: It is the day the dead are feasted, and one of them has turned up in person and is complaining about the food.
-- `farwords4·7ea3bb`: He wants a word with whoever cooked.
-- `farwords4·f7214c`: A new island came up in the night, steaming.
-- `farwords4·706793`: Three chiefs have already planted flags on it. It is still hot.
-- `farwords4·b29810`: My son has walked on the forbidden beach. The priest says he must be sent away.
-- `farwords4·e7b8db`: Unless somebody else says they did it. Somebody who is leaving anyway.
-- `farwords4·192fd1`: You said it was you? In front of everyone? You may never come back here. Come back anyway.
-- `farwords4·062db4`: A boy has broken a taboo, and a stranger could take the blame.
-- `farwords4·0e0b98`: The big tree is not fruiting. It is the only big tree.
-- `farwords4·99bf09`: There is a woman on the far island who talks to trees. She does not talk to us.
-- `farwords4·0b1149`: She came? She sang to it? And she wants nothing? That worries me more than a price.
-- `farwords4·ca88e5`: The breadfruit tree is barren, and the tree-speaker lives at {W}.
+- `farwords4·aed9d5`: A whale has come ashore in the lagoon, and it is still breathing. The priests say that somebody has to ask it why.
+- `farwords4·f7413b`: It ought to be a stranger who asks. They have all turned round to look at you.
+- `farwords4·82c739`: The tide went out an hour ago, and it has not come back.
+- `farwords4·e534e9`: Everybody is out on the sea bed, picking things up. The old people have begun to run uphill.
+- `farwords4·b19693`: It is the day when they lay a place for the dead, and one of them has come. He is sitting at the end of the table.
+- `farwords4·c000a5`: He says that it does not taste as it used to. His wife is standing behind his chair, and she cannot speak.
+- `farwords4·88f4f2`: In the night a new island came up out of the sea. There is steam coming off it.
+- `farwords4·e2bdc1`: Three chiefs have put up their flags on it already. The ground is still too hot to stand on.
+- `farwords4·1b7b0f`: My son walked on the beach where nobody may go. He is six. There was a bird that he wanted to see. The priest says that he must be sent away.
+- `farwords4·6fbfe2`: If somebody else were to say that they had done it, then it would be them. It would have to be somebody who was going away in any case. I know what I am asking.
+- `farwords4·a9f64d`: You said that it was you. In front of all of them. You can never come back here now. ...He has drawn you a bird. I will put a lamp out on the point, every year, on this day. You will know what it means.
+- `farwords4·6e3fba`: A little boy has gone where he should not have gone, and I could say that it was me.
+- `farwords4·357601`: There is no fruit on the big tree. It is the only big tree that we have.
+- `farwords4·f73d16`: There is a woman on the far island, who talks to trees. We were not kind to her mother. She has not spoken to any of us since. She might speak to you.
+- `farwords4·b01fec`: She came? And she sang to it? And she would not take anything for it? ...I am going to go over there. I am going to take her some of the first ones, and I am going to say it.
+- `farwords4·29da37`: There is no fruit on the breadfruit tree. The woman who could help lives at {W}, and she does not talk to them.
 - `farwords4·19634a`: Shark Callers
-- `farwords4·7ab018`: I call the sharks for the hunt. Yesterday one called back.
+- `farwords4·f0f47f`: I call the sharks, for the hunt. My father taught me. Yesterday I called, and one of them called me back. It knew my name.
 - `farwords4·67ca8f`: It used my name.
-- `farwords4·8ab4e5`: My grandfather. In a shark. Well. He always said he would be back.
-- `farwords4·666f65`: A shark has called {N} by name at {W}.
+- `farwords4·88bffb`: My grandfather. He is in there. ...He used to say that he would only be out past the reef. I had always thought that it was something you say to children.
+- `farwords4·6f3849`: A shark has called {N} by name, at {W}.
 - `farwords4·b376b8`: Canoe Timber
-- `farwords4·c863e6`: The log for the great canoe is cut and lying at {W}, and the men will not go to fetch it.
-- `farwords4·fdc406`: They say the stump bled.
-- `farwords4·4fb47e`: It bled sap. Red sap. You tasted it? You are either brave or new.
-- `farwords4·3b78d2`: The great canoe's log is lying at {W}, and the stump bled.
+- `farwords4·16af17`: We have cut the log for the great canoe. It is lying at {W}, and the men will not go there to fetch it.
+- `farwords4·d9d567`: They say that the stump was bleeding. They are not cowards. One of them put his hand on it, and it was warm.
+- `farwords4·43a838`: It was sap? It was only red sap? You tasted it? ...I had been lying there, thinking about what we had killed. Thank you. I will still say something to it, before we begin.
+- `farwords4·1159db`: The log for the great canoe is lying at {W}. They say that the stump bled.
 
 ### farwords6.js (6 lines)
-- `farwords6·b2cb00`: Every canoe on the beach has been turned to face the same way in the night.
-- `farwords6·21f129`: They point at an island that is not on the reef chart. Paddle, or help turn them back.
-- `farwords6·97f738`: The feast is laid for a chief who died forty years ago, and his seat has been sat in.
-- `farwords6·0f7748`: The cushion is still warm. Eat first. It would be rude not to.
-- `farwords6·557672`: The tide went out at noon and has not come back.
-- `farwords6·a6d4fd`: People are walking out to see what was under the bay. Some of them are running back.
+- `farwords6·bd5e97`: In the night somebody turned all the canoes round, so that they face the same way.
+- `farwords6·4dbf82`: They are pointing at an island, and there is no island there. The children say that there is.
+- `farwords6·6c959f`: They have made a feast for a chief who died forty years ago, as they do every year. Somebody has been sitting in his chair.
+- `farwords6·2927bd`: The cushion is still warm. His widow has asked everybody to go on eating, and to leave her there for a little.
+- `farwords6·267314`: The tide went out at noon, and it has not come back in.
+- `farwords6·35515e`: People have walked out there, to see what was under it. Some of them are running back.
 
 ### farwords7.js (4 lines)
-- `farwords7·f0689b`: It has rained on one island for nine days and not on the others, and the others are getting ideas.
-- `farwords7·44bad5`: Row over with the delegation. Bring a hat for the meeting.
-- `farwords7·300fa2`: The morning mist came in with a boat in it that nobody owns.
-- `farwords7·582a63`: It is tied up now. Nobody will go aboard first. You are standing nearest.
+- `farwords7·5d8cf0`: It has been raining on one of the islands for nine days, and it has not rained on any of the others.
+- `farwords7·e3b7af`: They have started to say that somebody there must have done something. Four canoes are going over to ask. They have taken the clubs with them.
+- `farwords7·e9863f`: The mist came in this morning, and there was a boat in it. Nobody knows whose it is.
+- `farwords7·2dfb70`: They have tied it up. There is a fire burning in the pot, and a fish on it, just done.
 
-### farzones.js (81 lines)
+### farzones.js (80 lines)
 - `farzones·264ab2` name: the Drowned Isles
 - `farzones·05d8fa`: white sand cay
 - `farzones·e6542d`: coral shallows
@@ -102,9 +102,9 @@ In the order it sits in the code, file by file.
 - `farzones·072e3b`: his nine brothers
 - `farzones·13160e`: talking fish
 - `farzones·4a6c1b`: birds that lie
-- `farzones·d12bc7`: He loses on purpose to anyone who makes him laugh.
-- `farzones·c28ef5`: The Cannibal Reef
-- `farzones·3ac52e`: the Long Pig Men
+- `farzones·0d9275`: He loses on purpose to anybody who sits down and talks to him.
+- `farzones·9fb425`: The Reef of Bones
+- `farzones·2c9671`: the Men of the Reef
 - `farzones·6a6426`: the Chief of the Reef
 - `farzones·e6b765`: reef warriors
 - `farzones·935974`: trophy takers
@@ -143,7 +143,6 @@ In the order it sits in the code, file by file.
 - `farzones·4d0b5e`: the Coral Maze
 - `farzones·6ed6c0`: it cuts, and it grows back behind you
 - `farzones·f52cab`: the Trickster's House
-- `farzones·e7cce6`: every door opens on the room you just left, until you laugh
 - `farzones·bb9434`: a floating market
 - `farzones·4c69f7`: six villages, six chiefs, one well
 - `farzones·5d0f6a`: a pearl divers' camp

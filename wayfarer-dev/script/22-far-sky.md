@@ -8,48 +8,48 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 In the order it sits in the code, file by file.
 
 ### farwords4.js (28 lines)
-- `farwords4·8a7eaf`: A tether snapped in the night and the east quarter is drifting.
-- `farwords4·97ea38`: It is still in shouting distance. For now.
-- `farwords4·19b3d4`: It is hatching day at the roost, and one egg is the wrong colour.
-- `farwords4·8200b8`: The dragon-keepers are arguing about whether to tell the mother.
-- `farwords4·14d6d0`: A ground-lander fell UP into town this morning and is clinging to a chimney.
-- `farwords4·f755a3`: He says where he comes from, down is the other way.
-- `farwords4·d0c884`: The wind dropped. All of it. Nothing is flying, and the isles are settling.
-- `farwords4·ab8081`: Somebody knows where the wind went.
-- `farwords4·fc2339`: The cloud whales are passing, and it will rain for the first time this year.
-- `farwords4·22ce99`: Everyone has a barrel out. One man has a harpoon.
+- `farwords4·8b3a47`: One of the ropes broke, in the night, and the east part of the town is drifting away.
+- `farwords4·627c17`: You can still hear them, if they shout. They have begun to shout the names of their children.
+- `farwords4·907bd3`: The eggs are going to hatch today, at the roost. There is one that is the wrong colour.
+- `farwords4·ccb4ee`: She has been turning it over, all night long, with her nose. Nobody likes to go in and tell her.
+- `farwords4·96eb03`: This morning somebody fell up into the town, from underneath. He is holding on to a chimney.
+- `farwords4·4e11f5`: He says that where he comes from, it is the other way. He would like us to stop looking at him.
+- `farwords4·3b17eb`: The wind has dropped. There is none at all. Nothing can fly, and the islands have started to sink.
+- `farwords4·b637ce`: There is a woman who says that she knows where it has gone. She says that it was her fault.
+- `farwords4·9c4982`: The cloud whales are going over. It is going to rain, for the first time this year.
+- `farwords4·1d0430`: Everybody has put out a barrel. There is one man who has a harpoon. His children are very thin.
 - `farwords4·ac5aac`: Runaway Kite
-- `farwords4·da9508`: My fishing kite got away with the whole day's catch on it.
-- `farwords4·9721ee`: It is snagged on the spire. Forty fish, getting no fresher.
-- `farwords4·77a15c`: All forty. One has been pecked. I shall say that one was yours.
-- `farwords4·67f918`: {N}'s kite and catch are snagged at {W}.
-- `farwords4·f95f11`: One strand in the east tether is rotten. I can smell it. I am the only one who can.
-- `farwords4·62e1aa`: They say I am mad. Go and look. Take a knife. And a very long breath.
-- `farwords4·ed6665`: Black right through? And you spliced it yourself, hanging? They owe me an apology and you a town.
-- `farwords4·21045c`: A tether-smeller says the east rope at {W} is rotten.
-- `farwords4·3c6a98`: My boy has never been down. Sixteen years old, never touched ground.
-- `farwords4·6c40a8`: He wants a handful of soil. Real soil. Do not tell his mother.
-- `farwords4·e03c05`: He ate some? He said it tasted of everything? Do NOT tell his mother.
-- `farwords4·8276f6`: A sky-born boy wants a handful of soil from the ground.
+- `farwords4·389566`: My kite has got away. I fish with it. It had the whole of the day's catch on it.
+- `farwords4·4930e5`: It has caught on the spire, up there. There are forty fish. I have been standing here since the morning, looking at my children's dinner.
+- `farwords4·57e45a`: That is all forty. There is one that has been pecked. Would you stay, and eat with us? You had better have the good one.
+- `farwords4·9f1ead`: {N}'s kite has caught on something, at {W}, with all of the fish on it.
+- `farwords4·14818f`: There is a strand in the east rope that is rotten. I can smell it. Nobody else can.
+- `farwords4·cbaea1`: They say that it is because I am old. They are very patient with me. There are two hundred people who live on the end of that rope. Would you go and look?
+- `farwords4·84a110`: It was black, right through? And you mended it yourself, hanging there? ...Would you come and tell them? You need not say that I told them so. I will just stand next to you.
+- `farwords4·9c3793`: {N} says that the east rope, at {W}, is rotten, and nobody will listen.
+- `farwords4·48e557`: My boy has never been down. He is sixteen. He was born up here, and he has never put his foot on the ground.
+- `farwords4·8c57b1`: He is ill. He would like a handful of earth. He wants to know what it is like. I have told him that it is only dirt, and he says, "I know. That is what I would like."
+- `farwords4·08bf93`: He put his face in it. He said that it smelled of everything. ...He is asleep now. He has still got it in his hand.
+- `farwords4·e392cb`: There is a boy who was born in the sky, and he would like a handful of earth.
 - `farwords4·8efcfa`: The Nest Tax
-- `farwords4·53b487`: A roc has built on my roof. By the old law, I must now pay it rent.
-- `farwords4·a65ecf`: In sheep. I am a tailor.
-- `farwords4·7befe9`: It will take cloth? For the nest? At last, a landlord with taste.
-- `farwords4·ad3d31`: A roc has nested on a tailor's roof and is owed rent.
+- `farwords4·5664b8`: A roc has made her nest on my roof. There is an old law about it. I may not move her, and I have to bring her something, every day.
+- `farwords4·7b4477`: It ought to be a sheep. I am a tailor. I have never even had a sheep.
+- `farwords4·a6b4b1`: She would like cloth? It is for the nest? ...I have got a roll of blue velvet. It was for a wedding, and there was not a wedding. I have never been able to cut it. She can have that.
+- `farwords4·063994`: A roc has made her nest on a tailor's roof, and he does not know what to give her.
 
 ### farwords6.js (6 lines)
-- `farwords6·cf1854`: The island is drifting lower than it should and people are pretending not to look over the edge.
-- `farwords6·1e6f11`: The tether crew want hands on the winch. It is safer than it sounds, they say.
-- `farwords6·26b7e3`: A cloud has parked against the market and will not move on. It has been there two days.
-- `farwords6·136bec`: Things are going missing in it. So far only things.
-- `farwords6·1bd695`: The kite festival is on and one of the kites has somebody's grandmother on it.
-- `farwords6·be10e5`: She is waving. She wants more string, and says so.
+- `farwords6·82d3ee`: The island is lower than it ought to be. Nobody will say so. They have moved the children's beds up to the top floor.
+- `farwords6·c53bf8`: They need some more hands, on the winch. An old man has come out in his night-shirt to push.
+- `farwords6·8f30c7`: There is a cloud that has come up against the market, and it will not go away. It has been two days.
+- `farwords6·5b8e49`: Things have been going missing in it. It has only been things, so far. A man has gone in to look for his hat.
+- `farwords6·8a155b`: It is the day for the kites. There is one with somebody's grandmother on it.
+- `farwords6·a7ce4b`: She is waving. She is ninety, and she has asked for a bit more string, and nobody has got the heart to tell her no.
 
 ### farwords7.js (4 lines)
-- `farwords7·12e8fe`: The cloud deck dropped in the night and the lower town is under it. Upper town is lowering baskets of bread.
-- `farwords7·1b19be`: Go down on the rope with the lamp-men. It is only fog, they say, most of it.
-- `farwords7·5aadc1`: It snowed upward this morning for about a minute. Nobody is discussing it.
-- `farwords7·f40506`: The weather-priest is discussing it, loudly, in the square. He wants a second witness.
+- `farwords7·4f8dd0`: The clouds came up in the night, and the lower half of the town is under them. They are letting down bread, in baskets.
+- `farwords7·546e63`: One of the baskets came up again with a shoe in it. It is a child's. They are trying to work out what it means.
+- `farwords7·1d9c49`: This morning it snowed upward. It was about a minute. Nobody has said anything about it.
+- `farwords7·b2450a`: The priest has. He is going from door to door, and asking them, one by one, if they saw. He only wants one of them to say yes.
 
 ### farzones.js (83 lines)
 - `farzones·153586` name: the Sky Reaches
@@ -75,7 +75,7 @@ In the order it sits in the code, file by file.
 - `farzones·9dcc28`: sky cultists
 - `farzones·efd627`: birds flying backwards
 - `farzones·20099b`: getting wider, and the birds will not fly under it
-- `farzones·25cecb`: It is a window, not a door, and the thing behind it is only curious.
+- `farzones·8094a8`: It is only a window. What is behind it only wants to look.
 - `farzones·578ed8`: The Four Winds Disagree
 - `farzones·6ef82b`: the Wind War
 - `farzones·26aabc`: the North Wind

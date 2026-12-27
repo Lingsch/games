@@ -12,48 +12,48 @@ In the order it sits in the code, file by file.
 
 ### farwords4.js (29 lines)
 - `farwords4·2730e8`: The goblin market is in the clearing tonight.
-- `farwords4·32b1c5`: Buy nothing with a promise. Sell nothing you would miss. Eat nothing at all.
-- `farwords4·f673e2`: A door has appeared in the oak in the square, with a knocker.
-- `farwords4·5def16`: It was knocked from the inside this morning.
-- `farwords4·2639f5`: Midsummer, and the two courts are meeting to hand over the crown. One of them is late.
-- `farwords4·083046`: While they wait, the season is nobody's.
-- `farwords4·e47377`: A child came back from the wood today. She has been gone an hour. She is forty years older.
-- `farwords4·795c7c`: She is asking for her mother, who is younger than she is.
-- `farwords4·c36025`: Every tree in the wood dropped its leaves at once, in June.
-- `farwords4·2e5ad6`: They are waiting for something to pass.
+- `farwords4·70eeb6`: Do not promise them anything. Do not eat anything. If somebody there knows your name, then keep on walking.
+- `farwords4·78e78d`: There is a door in the oak, in the square. It has got a knocker on it. It was not there yesterday.
+- `farwords4·121320`: This morning somebody knocked, from the inside.
+- `farwords4·6a0bc4`: It is midsummer, and the two courts have met, so that the one can hand the crown to the other. One of them is late.
+- `farwords4·28b103`: Until they come it is not any season. The leaves have stopped in the air.
+- `farwords4·9e545b`: A child has come back out of the wood. She was gone for an hour. She is forty years older than she was.
+- `farwords4·89ed8c`: She has asked for her mother. Her mother is standing just there. She is younger than she is.
+- `farwords4·c55bc3`: All the trees in the wood dropped their leaves at the same time. It is June.
+- `farwords4·93ae4a`: They are waiting for something to go by.
 - `farwords4·8dfbdf`: Milk for the Hill
-- `farwords4·242f1e`: I leave a bowl of milk out, as you do. This morning the bowl was washed, dried and put away.
-- `farwords4·46b8a3`: In my own cupboard. I want to know if that is a thank-you or a warning.
-- `farwords4·e230b5`: A thank-you. And they want cream on Sundays. I can manage cream.
-- `farwords4·e9f467`: Something washed up and put away {N}'s milk bowl.
+- `farwords4·56f552`: I put out a bowl of milk at night, as you do. This morning somebody had washed it, and dried it, and put it away in my cupboard.
+- `farwords4·8949c2`: It was in the right place. They must have opened every door. I live by myself. I would like to know if I ought to be afraid.
+- `farwords4·bbde4a`: It was to say thank you? And they would like some cream, on Sundays? ...I have been here by myself for nineteen years. I shall put out two bowls.
+- `farwords4·832aad`: Somebody has washed up {N}'s milk bowl, and put it away.
 - `farwords4·35bed2`: The Borrowed Face
-- `farwords4·1d946d`: A man with my face was seen at market. Buying things. On my credit.
-- `farwords4·14a78a`: He has better manners than me. People prefer him.
-- `farwords4·42bf8e`: He will stop, if I say good morning to people? ...Is that all it wanted? Good morning. There. I hate this.
-- `farwords4·2c4ec9`: Somebody is wearing {N}'s face at market.
-- `farwords4·be0dff`: I need iron nails for the cradle. Cold iron. You know why.
-- `farwords4·8b6417`: The smith will not sell me any. Somebody has had a word with the smith.
-- `farwords4·23876c`: A full dozen. Whoever had the word will be annoyed. Good.
-- `farwords4·57f0bf`: {N} needs cold iron nails for a cradle, and the smith has been warned off.
+- `farwords4·a5945b`: There was a man at the market with my face on. He bought some things, and he said that I would pay for them.
+- `farwords4·2020f1`: He is nicer than I am. They have told me so. They said, "You were in such a good mood yesterday." I went home, and I looked in the glass for a long time.
+- `farwords4·0d34ad`: He will go away, if I say good morning to people? Was that all? ...Good morning. Good morning, Mrs Hale. How is your boy? ...She has stopped. She is telling me. I had no idea.
+- `farwords4·793815`: There is somebody at the market with {N}'s face.
+- `farwords4·e18d7f`: I need some nails, for the cradle. They have to be cold iron. You know why.
+- `farwords4·d1aeb6`: The smith will not sell them to me. He will not look at me, either. Somebody has been to see him. It is the third child in this street that is going to be born this month, and the other two do not cry.
+- `farwords4·b0b282`: That is a dozen. Hold the lamp, would you? I am going to put them in now. ...She was kicking, while I did that. I think that she knew.
+- `farwords4·cf111f`: {N} needs some nails of cold iron, for a cradle, and the smith has been told not to sell any.
 - `farwords4·fbf64f`: The Path that Moved
-- `farwords4·cf21c2`: The path to my mother's goes by the pond. Since Tuesday it goes by the hanging tree.
-- `farwords4·ee1332`: Walk it with me. If it changes while we are on it, hold my hand and do not look back.
-- `farwords4·6d9fa9`: It took us by the pond. It likes you. Walk me home again, would you.
-- `farwords4·502722`: The path from {T} to {V} has started choosing its own way.
+- `farwords4·5057da`: The path to my mother's house goes by the pond. Since Tuesday it has been going past the tree where they hang people.
+- `farwords4·c47f36`: Would you walk it with me? If it changes, when we are on it, then I would like to hold on to your hand. And we must not look back.
+- `farwords4·fcd8ad`: It took us by the pond. I had thought that it was angry with me. I had not been to see her since the spring. I think now that it only wanted me to be frightened enough to go.
+- `farwords4·5cf16d`: The path from {T} to {V} has begun to go wherever it likes.
 
 ### farwords6.js (6 lines)
-- `farwords6·0e80be`: The oak in the square dropped all its leaves at once this morning, in summer.
-- `farwords6·b398c5`: They fell in a ring. Nobody will step inside it. Somebody ought to.
-- `farwords6·1f0ca9`: A stag walked into the inn, stood at the bar for a while, and left.
-- `farwords6·2f1221`: It left something on the counter. The innkeeper will not touch it.
-- `farwords6·54ef8c`: The children have all learned the same new song, and none of them will say who taught it.
-- `farwords6·91e258`: It has a verse about you in it. It did not this morning.
+- `farwords6·653f3e`: The oak in the square dropped all of its leaves this morning. It is the middle of the summer.
+- `farwords6·9a8b34`: They fell in a ring. Nobody will step into it. There is a dog sitting in the middle, wagging its tail at somebody.
+- `farwords6·f77b30`: A stag walked into the inn. It stood at the bar for a time, and then it went out again.
+- `farwords6·fbb628`: It left something on the counter. It is a ring. The innkeeper has gone upstairs, and he has shut the door. He lost his wife in that wood.
+- `farwords6·c36dbb`: All of the children are singing something new. None of them will say who taught it to them.
+- `farwords6·90db85`: There is a verse with your name in it. There was not one this morning.
 
 ### farwords7.js (4 lines)
-- `farwords7·f34ca4`: The trees let go their spores all on the same morning, and the town is keeping its windows shut and its voices down.
-- `farwords7·4b3205`: A forester will tell you what it means for the price of a drink. It means the trees have decided something.
-- `farwords7·ed06cc`: The mist in the wood has been the same shape three days running.
-- `farwords7·6f3954`: The shape is a path. Two woodcutters went up it and came back agreeing with each other, which is new.
+- `farwords7·3e0c11`: The trees have all let go of their spores, on the same morning. People have shut their windows, and they are talking quietly.
+- `farwords7·3d6567`: It means that they have decided about something. An old forester has put on his good coat, and he is walking toward the wood.
+- `farwords7·a5f1a8`: The mist in the wood has been the same shape for three days.
+- `farwords7·953015`: It is the shape of a path. Two woodcutters walked up it. They had hated each other for years, and they have come back, and they are sharing a loaf.
 
 ### farzones.js (86 lines)
 - `farzones·e368e0` name: the Elder Woods
@@ -96,7 +96,7 @@ In the order it sits in the code, file by file.
 - `farzones·58d9ce`: the Huntsman
 - `farzones·1d00a1`: spectral hounds
 - `farzones·bdd0b4`: the run-down
-- `farzones·43806a`: It hunts oath-breakers only. There are a lot of them.
+- `farzones·ee004d`: It only hunts people who have broken their word. There are a great many of them.
 - `farzones·af8005`: the Fox Wedding
 - `farzones·55cc74`: the Fox Bride
 - `farzones·6d6bbc`: lantern bearers
@@ -112,7 +112,7 @@ In the order it sits in the code, file by file.
 - `farzones·e2f2f0`: the Stag Speaker
 - `farzones·078c55`: talking wolves
 - `farzones·adb733`: crow heralds
-- `farzones·ead1aa`: They have cause, and a list.
+- `farzones·6c3ba5`: They have good reason to, and they have got a list.
 - `farzones·6930e9`: The Thorn Princess
 - `farzones·2a74f1`: the Lady of Thorns
 - `farzones·ebdef3`: thorn knights
@@ -133,7 +133,7 @@ In the order it sits in the code, file by file.
 - `farzones·b2dca0`: the Fox Bride's House
 - `farzones·1ba750`: paper walls, and shadows on them that are not yours
 - `farzones·404b37`: the Parliament of Beasts
-- `farzones·7a6c84`: a trial, with you in the dock
+- `farzones·6d446b`: there is a trial, and you are the one who is being tried
 - `farzones·73da79`: the Hunt's Kennels
 - `farzones·b24c8d`: they can smell an oath-breaker
 - `farzones·6f21a1`: the Hedge of Thorns

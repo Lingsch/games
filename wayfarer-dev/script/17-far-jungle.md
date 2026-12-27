@@ -10,53 +10,60 @@ In the order it sits in the code, file by file.
 ### farbeasts.js (1 lines)
 - `farbeasts·e19191`: Spore Drifter
 
+### fardeep.js (5 lines)
+- `fardeep·f4bf22` jungle: cave hub nave
+- `fardeep·92f027` race: flood bridge ring
+- `fardeep·83f5df` lava: bridge hub cave
+- `fardeep·9a2cc0` white: nave ring hub
+- `fardeep·ac4006` garden: hub cave flood
+
 ### farwords4.js (30 lines)
-- `farwords4·ed0a8c`: The ball game is today, and the losing captain keeps his head only if the crowd says so.
-- `farwords4·3846bc`: The crowd listens to strangers. It thinks they are omens.
-- `farwords4·db715d`: The river is running backwards.
-- `farwords4·a04c14`: The priests say it does this. They did not say it this fast.
-- `farwords4·5e1b3b`: A jaguar walked into the market, sat down in the shade and has been watching one stall all day.
-- `farwords4·8a6403`: The stallholder would like to know what he did.
-- `farwords4·95a70d`: It is the day of no names: for one day nobody is who they are.
-- `farwords4·f907c2`: Debts, feuds and marriages are all off until sunset. People are making use of it.
-- `farwords4·7ac898`: The canopy road has been cut in three places in one night.
-- `farwords4·c1fc59`: Someone is on the wrong side of each cut.
+- `farwords4·5c892d`: It is the day of the ball game. If the captain loses, then the crowd will say whether he is to live.
+- `farwords4·221e68`: He is nineteen. He is standing by the wall, and bouncing the ball, and he has seen you looking.
+- `farwords4·aa3c5d`: The river is running backward.
+- `farwords4·df96ef`: The priests say that it does that. One of them has gone home to pack.
+- `farwords4·152468`: A jaguar walked into the market this morning. It lay down in the shade, and it has been looking at one of the stalls ever since.
+- `farwords4·945c5a`: The man who has the stall sells baskets. He has not moved for three hours. He says that he once left something behind in the forest.
+- `farwords4·ff0f39`: It is the day of no names. Until the sun goes down nobody here is who they are.
+- `farwords4·a5e3bc`: Somebody has taken hold of your arm. "I could not say this to you yesterday," they say, "and I will not be able to say it tomorrow."
+- `farwords4·26667a`: The road through the treetops has been cut, in three places, and it was all done in one night.
+- `farwords4·c26325`: There are people on the wrong side of each cut. You can hear them calling to one another.
 - `farwords4·909195`: The Parrot Knows
-- `farwords4·985791`: My late husband's parrot has started saying a name. Not mine.
-- `farwords4·3fdb4f`: It also says where the money is. It will only say that part to strangers.
-- `farwords4·2a2949`: Under the hearthstone. And the name was his sister's. I owe a dead man an apology.
-- `farwords4·6d4baa`: A dead man's parrot will only talk to strangers.
+- `farwords4·66bded`: My husband had a parrot. He died in the spring, and it has started to say a name. It is not mine.
+- `farwords4·44ba70`: It says where the money is, too. It will only say that when there is a stranger in the room. I do not care about the money. I would like to know who she was.
+- `farwords4·e46f1d`: It is his sister? He had a sister? ...She died when she was nine. He never told me. He used to talk to the bird about it. I was in the next room, and I thought that he was only being silly.
+- `farwords4·d84e51`: There is a parrot, which belonged to somebody who has died, and it will only talk to strangers.
 - `farwords4·95d788`: Medicine Vine
-- `farwords4·56f208`: The vine that cures the fever grows on one tree, on the far bank, and the bridge is down.
-- `farwords4·ed6f29`: You have a hook. I have seen it. You know what I am asking.
-- `farwords4·6188bf`: Across and back on a rope. My grandmother did that. She was mad too.
-- `farwords4·0286e5`: The fever vine grows across the river at {W}, and the bridge is down.
+- `farwords4·40c8ec`: There is a vine that is good for the fever. It grows on one tree, on the other bank, and the bridge has come down.
+- `farwords4·2982a2`: You have a hook. I saw it when you came in. I have three of them in there, and the smallest one has stopped asking for water.
+- `farwords4·685a9d`: You went over there, and back, on a rope? ...Hold her head up. There. She has swallowed it. My mother went across like that, for me. I had always thought that it was a story.
+- `farwords4·9bfebf`: There is a vine that is good for the fever, at {W}. It is on the other side of the river, and the bridge is down.
 - `farwords4·1e21e4`: Temple Sweeper
-- `farwords4·821da6`: I sweep the temple steps. Nine hundred steps. Every dawn there are footprints going up. None coming down.
-- `farwords4·a17647`: I would like to know what I am sweeping round.
-- `farwords4·710fcb`: It lives at the top and comes down the back? Then I shall sweep the front and mind my business.
-- `farwords4·641e57`: Footprints go up the temple steps at {W} every night and none come down.
+- `farwords4·f9a94b`: I sweep the steps of the temple. There are nine hundred. Every morning there are footprints on them, going up. There are none that come down.
+- `farwords4·0ad102`: My husband did it before me. One morning there was his broom, on the top step. I would like to know what it is that I have been sweeping up to.
+- `farwords4·fa93c9`: It lives there? And it goes down by the back? And it had a broom? ...Has it kept it all this time? No. I will not go up. I will leave it a new one.
+- `farwords4·fd840c`: Every night there are footprints that go up the steps of the temple, at {W}, and there are none that come down.
 - `farwords4·70ebb6`: The Orchid Hunter
-- `farwords4·ef1bef`: A foreigner is paying a fortune for one flower. I know where it grows.
-- `farwords4·e0779c`: It grows on a grave. My grandfather's. I need the money.
-- `farwords4·e5d969`: You talked him out of it? And he paid me to guide him somewhere else? Grandfather would laugh.
-- `farwords4·43b6ec`: An orchid hunter wants a flower that grows on a grave at {W}.
+- `farwords4·d5e441`: There is a man who will pay a great deal for a certain flower. I know where there is one.
+- `farwords4·dd2f94`: It is on my grandfather's grave. He brought it down from the high forest, in his hat. I have got two girls who need shoes. I have told the man that I will say tomorrow.
+- `farwords4·e9bfd3`: He does not want it now? And he is going to pay me to show him where there are some others? ...I went and told my grandfather. I think that the thing opened a bit.
+- `farwords4·f066d6`: Somebody wants a flower that grows on a grave, at {W}.
 
 ### farwords6.js (6 lines)
-- `farwords6·e294c7`: The howlers stopped at dawn, all at once, and have not started again.
-- `farwords6·e22168`: Everybody is whispering. Go to the tree line and find out what they are whispering about.
-- `farwords6·7d2eda`: A stone head has turned up in the market overnight, facing the temple, smiling.
-- `farwords6·6d19c6`: It was not smiling yesterday, says the man who says it was there yesterday.
-- `farwords6·3f9a17`: The river is running red with clay from somewhere upstream that should be forest.
-- `farwords6·29e771`: Somebody is digging. Go up and ask them what for, with company.
+- `farwords6·b022ec`: The howlers all stopped, at the same moment, when it got light. They have not begun again.
+- `farwords6·7b949f`: Everybody is whispering, and nobody knows why they are. There is something standing just inside the trees.
+- `farwords6·751e03`: There is a head in the market, made of stone. It is facing the temple, and it is smiling.
+- `farwords6·3f1ac3`: There is a man here who says that it has always been there. He says that it was not smiling yesterday.
+- `farwords6·41e0d7`: The river has turned red. It is clay. It has come down from where there ought to be forest.
+- `farwords6·84bdb4`: Somebody is digging, up there. There were some people who lived in that part, and nobody has heard from them.
 
 ### farwords7.js (4 lines)
-- `farwords7·3fec8c`: The rains are two days late and the frogs have gone quiet, which the old women say is rude of both.
-- `farwords7·c2e3ab`: Carry the offering up to the rain-stone. It is heavy and it is fruit.
-- `farwords7·9dbf45`: The spores came down thick last night and everything left outdoors has grown a beard.
-- `farwords7·c619b0`: Scrubbing brushes are being handed out. So is the blame.
+- `farwords7·43ddd9`: The rains are two days late. The frogs have stopped.
+- `farwords7·f4dc2d`: Somebody has to carry the fruit up to the rain-stone. It is heavy, and it is steep, and the woman who does it had a baby last night.
+- `farwords7·c52fe0`: The spores came down very thick last night, and there is grey fur on everything that was left out of doors.
+- `farwords7·e24a25`: They are scrubbing it off. There is a doll, on one of the steps, and it has grown a whole coat. The child will not let them touch it.
 
-### farzones.js (86 lines)
+### farzones.js (85 lines)
 - `farzones·7ea726` name: the Deep Jungle
 - `farzones·83ee62`: canopy floor
 - `farzones·677a36`: overgrown ruins
@@ -87,7 +94,7 @@ In the order it sits in the code, file by file.
 - `farzones·6b4afa`: the Sun-Priest
 - `farzones·a18386`: temple guards
 - `farzones·9ed233`: obsidian knives
-- `farzones·06377f`: He has checked. It does.
+- `farzones·af3ecd`: He has tried it. It is true.
 - `farzones·1b95f4`: City of Apes
 - `farzones·74f488`: the Ape King's War
 - `farzones·223aaf`: the Ape King
@@ -108,7 +115,7 @@ In the order it sits in the code, file by file.
 - `farzones·9de386`: your reflection
 - `farzones·7beb22`: obsidian men
 - `farzones·a9b8ce`: showing people what they are, and most cannot bear it
-- `farzones·6b4708`: It shows the truth. Every time.
+- `farzones·13f318`: It shows people the truth. It has never once been wrong.
 - `farzones·986bd0`: the Collector
 - `farzones·5738f8`: blowpipe men
 - `farzones·ad84bc`: shrunken things
@@ -126,7 +133,7 @@ In the order it sits in the code, file by file.
 - `farzones·19ce4e`: the Step Temple
 - `farzones·0d83d0`: nine levels, each a day of the calendar
 - `farzones·d8be5f`: the Ball Court
-- `farzones·ad2a4f`: you must play, and losing has rules
+- `farzones·7e4e78`: you have to play, and there is a rule about what happens to the ones who lose
 - `farzones·c32854`: the Ape City
 - `farzones·d82f97`: the Serpent's Coil
 - `farzones·bee287`: one corridor, a mile long, in a spiral
@@ -137,7 +144,6 @@ In the order it sits in the code, file by file.
 - `farzones·6e1937`: the Canopy Road
 - `farzones·bfc3e4`: two hundred feet up, on rope
 - `farzones·5ce009`: the Fever Hospital
-- `farzones·0a83c3`: abandoned, except for the patients
 - `farzones·2eb88f`: a pyramid city
 - `farzones·b3a99c`: a town in the trees, on rope
 - `farzones·c75ce6`: a camp of people who walked out of the Overgrowth

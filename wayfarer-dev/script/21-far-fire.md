@@ -11,47 +11,47 @@ In the order it sits in the code, file by file.
 - `farbeasts·e68d96`: Cinder Beetle
 
 ### farwords4.js (27 lines)
-- `farwords4·79764d`: The ground has been warm for a week and this morning the fountain boiled.
-- `farwords4·a38ef6`: The priests say stay. The smiths have packed.
-- `farwords4·bd1b78`: It is the day the forges are let go cold, once a year, for cleaning.
-- `farwords4·8ecd1a`: One has refused to go out.
-- `farwords4·a4b375`: Ash fell all night and this morning there are footprints in it, leading into town from the crater.
+- `farwords4·854715`: The ground has been warm all week. This morning the fountain boiled.
+- `farwords4·1ecc4a`: The priests say that we should stay. The smiths have already gone.
+- `farwords4·45e7da`: Once a year they let all of the forges go cold, and clean them.
+- `farwords4·7353cc`: There is one that will not go out. They have poured water on it. It is burning blue.
+- `farwords4·7401cb`: Ash fell all through the night. This morning there are footprints in it. They come from the crater, and they go into the town.
 - `farwords4·aceebd`: None lead out.
-- `farwords4·61a815`: The glassblowers are holding their contest, and one piece moved.
-- `farwords4·35f5a4`: The maker swears he only made a horse.
-- `farwords4·92d88e`: A rainmaker has arrived and wants paying in advance.
-- `farwords4·73aff2`: The last one was paid in advance. He is under the square.
-- `farwords4·23c809`: I sell bed-warmers: stones from the vent. Last night one hatched.
-- `farwords4·555972`: It is under my bed. It is the size of a cat. It purrs. It has set fire to two blankets.
-- `farwords4·ab5832`: Back at the vent, with its mother? And she did not eat you? Then I shall go back to selling stones, and candle them first.
-- `farwords4·5f4f4f`: One of {N}'s warm stones has hatched.
-- `farwords4·f81c89`: I made my wife a glass eye. It sees. Not what the other one sees.
-- `farwords4·277525`: She will not tell me what. She has started keeping a diary.
-- `farwords4·ed1333`: It sees tomorrow? One day ahead? ...She has known every one of my birthday presents. For years.
-- `farwords4·211946`: A glass eye made in {T} can see something it should not.
-- `farwords4·483a9b`: The best ash for glass is at {W}, under the new flow.
-- `farwords4·39f23b`: It is cool on top. I am told it is cool on top.
-- `farwords4·ba8736`: Three sacks, and your boots are still boots. Cool on top, then. I owe a man an apology.
-- `farwords4·556357`: The glassmakers want ash from under the new flow at {W}.
+- `farwords4·d2805f`: The glassblowers are showing what they have made. There is a little horse, and it moved.
+- `farwords4·c74292`: The girl who made it has put it into her pocket. She says that she did not mean to.
+- `farwords4·cd28dc`: A man has come who says that he can make it rain. He would like to be paid first.
+- `farwords4·1cee20`: We paid the last one first. There is a stone over him, in the square. He was only a boy, and he had thought that he could.
+- `farwords4·5bac52`: I sell stones, to put in the bed. They come from the vent, and they stay warm all night. Last night one of them hatched.
+- `farwords4·051d18`: It is under my bed. It is about as big as a cat. It is purring. It has set fire to two blankets, and it looked so sorry.
+- `farwords4·2f623d`: You have taken it to its mother? And she let you go? ...I am going to look at each of them against a candle, from now on. It had got used to my voice.
+- `farwords4·8707fd`: One of the warm stones that {N} sells has hatched.
+- `farwords4·e32cf8`: I made my wife a glass eye. She lost the other one in the fire. It is good work, I got the colour quite right. She can see out of it.
+- `farwords4·d30db3`: She has gone very quiet. She writes something down, every night, and she puts it under the pillow. I am afraid that I have done something to her.
+- `farwords4·e6e8c0`: She sees tomorrow? It is only one day? ...She has been so kind to me this week. She made me go and see my brother on Tuesday. He died on Wednesday. Oh, my love.
+- `farwords4·74e8ac`: There is a glass eye, made in {T}, and it can see something that it should not.
+- `farwords4·6cda49`: The best ash for making glass is at {W}, where the new flow is. You have to get it from underneath.
+- `farwords4·9a74e5`: They tell me that it is cool on top. My son went. He has not got any feeling in that foot now. He says that it was cool on top.
+- `farwords4·78e5d1`: That is three sacks. Show me your boots. Let me see them. Good. I would have never forgiven myself. This is going to be a window, for the hospital.
+- `farwords4·206636`: The glassmakers want some ash, from under the new flow at {W}.
 - `farwords4·6d8db4`: The Cold Hearth
-- `farwords4·6955ec`: My fire went out. In this country. Do you know what the neighbours are saying?
-- `farwords4·da7e97`: It will not light. Not with flint, not with a coal from next door. It has been insulted somehow.
-- `farwords4·4a4368`: My daughter? It was waiting for my daughter to come home? ...She is at the door. How did it know?
-- `farwords4·ee5ab0`: A hearth in {T} has gone out and refuses to be relit.
+- `farwords4·e7540d`: My fire has gone out. My grandmother lit it. It has been burning in there for sixty years, and I got up this morning, and the room was cold.
+- `farwords4·d66018`: It will not light again. I have tried it with a flint, and next door they gave me a coal, and it would not take. I do not know what I have done.
+- `farwords4·a3d0c5`: My daughter? It was waiting for her? But she went away in the... ...She is at the door. She is standing there. Look at the fire. Look at it!
+- `farwords4·71544b`: There is a fire in {T} that has gone out, and it will not let anybody light it.
 
 ### farwords6.js (6 lines)
-- `farwords6·f7c500`: The mountain has gone quiet. No smoke, no rumble, three days now.
-- `farwords6·642f96`: The smiths have stopped work to listen. Somebody should go and look in the top.
-- `farwords6·1f99fa`: Ash fell in the night in the shape of footprints, from the gate to the temple and not back.
-- `farwords6·0074cf`: The temple door is shut from the inside. Knock, or wait with everyone else.
-- `farwords6·527fc9`: The hot springs have turned cold and the bath-keepers are suing the volcano.
-- `farwords6·54a241`: They need someone to serve the papers. The fee is good. It would have to be.
+- `farwords6·38b779`: The mountain has gone quiet. There has not been any smoke for three days.
+- `farwords6·3560f5`: The smiths have put down their hammers so that they can hear. Somebody ought to go and look over the edge.
+- `farwords6·7feb5d`: Ash fell in the night, and there are footprints in it. They go from the gate to the temple, and they do not come back.
+- `farwords6·9723a0`: The door of the temple is shut, and it has been shut from the inside. There is a very small pair of shoes on the step.
+- `farwords6·b36aa2`: The hot springs have gone cold. There are people here who came a long way to sit in them. They cannot walk.
+- `farwords6·cb7875`: One of the women who looks after the baths is carrying the water in from the kitchen, one kettle at a time.
 
 ### farwords7.js (4 lines)
-- `farwords7·d7407b`: Ash fell all night, and the children have been sent out to sweep the roofs before they get heavy.
-- `farwords7·a839ce`: Hold a ladder. Roofs here come down slowly and then all at once.
-- `farwords7·b01e7a`: The embers went up from the east vent in a straight line at dawn, which they are not supposed to do.
-- `farwords7·ffd19b`: The vent-watcher wants somebody to walk out and look in. She has done it twice and is owed a turn off.
+- `farwords7·bd7feb`: It rained ash all night. They have sent the children up, to sweep the roofs, before they get too heavy.
+- `farwords7·e25907`: They need somebody to hold the ladders. One of the roofs has just made a noise.
+- `farwords7·0148f2`: When it got light, the sparks from the east vent were going up in a straight line. They do not do that.
+- `farwords7·5134b3`: The woman who watches it has been out there twice today. She has written something on a paper, and folded it, and given it to her daughter.
 
 ### farzones.js (76 lines)
 - `farzones·fd1fcd` name: the Fire Lands

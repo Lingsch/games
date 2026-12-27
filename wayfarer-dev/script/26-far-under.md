@@ -8,51 +8,51 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 In the order it sits in the code, file by file.
 
 ### farwords4.js (29 lines)
-- `farwords4·89ad4a`: The glow-moss went dark for a full minute.
-- `farwords4·ed6e0e`: Everyone has agreed not to discuss it.
-- `farwords4·fe6070`: The Deep Market has come up to this level for one night.
-- `farwords4·dfbd8e`: Do not sell your shadow. People do. They always think they will not miss it.
-- `farwords4·9c6b0d`: A lamp-seller has arrived selling light from the surface, in jars.
-- `farwords4·da4693`: The children have never seen that colour.
-- `farwords4·4f8759`: The ceiling dripped today. It has never dripped.
-- `farwords4·6aa0db`: Something above is thawing, or growing.
-- `farwords4·f4c3bb`: A boat came in off the sunless sea with one passenger who will not say which shore he left from.
-- `farwords4·e731b2`: There is only supposed to be one shore.
-- `farwords4·152f2c`: We are down to the last jar. After that it is glow-moss, and you cannot read by moss.
-- `farwords4·bca6cf`: The oil seep is past the bat vault. Go quietly. Go very quietly.
-- `farwords4·27884f`: Six jars, and you did not wake them. Read to me. I have been saving a book.
-- `farwords4·fde1b2`: The last lamp oil is at {W}, past the bats.
+- `farwords4·144c5a`: The glow-moss went out. It was for a whole minute.
+- `farwords4·0ee367`: Everybody stood quite still, and then they all went on with what they had been doing. Nobody has said a word about it.
+- `farwords4·e0fd45`: The Deep Market has come up as far as this, for one night.
+- `farwords4·024bb8`: They will buy your shadow. People do sell them. You can see who has, by how they stand.
+- `farwords4·6499ba`: Somebody has come who sells light. It is from up above, and he has got it in jars.
+- `farwords4·5ff1a3`: The children have never seen that colour. One of them has asked him if it hurts.
+- `farwords4·855881`: The roof dripped, today. It has never done that.
+- `farwords4·376489`: There is something above us that is melting. Or else it is something growing.
+- `farwords4·a34f4e`: A boat has come in, over the sunless sea. There was one person in it. He will not say which shore he set out from.
+- `farwords4·77ac96`: There is only supposed to be the one.
+- `farwords4·c72038`: We are down to the last jar of oil. After that there is only the moss, and you cannot read by it.
+- `farwords4·7e3bd1`: It comes up out of the ground at {W}. You have to go past where the bats are. My sister went. She was always so quiet.
+- `farwords4·4f5ba6`: That is six jars. And you did not wake them. ...Would you read to me? My eyes are not good. She used to do it. There is a book, there, and she had got as far as page ninety.
+- `farwords4·687818`: The last of the lamp oil is at {W}, and you have to go past the bats.
 - `farwords4·ba385c`: Something in the Well
-- `farwords4·d26d0b`: There is a light at the bottom of the well. We are already at the bottom of everything.
-- `farwords4·976beb`: So what is under us?
-- `farwords4·7212aa`: Another town? Looking up at us? Wondering the same thing? I am going to sit down.
+- `farwords4·4d3247`: There is a light at the bottom of the well. We are at the bottom of everything here. There is not supposed to be anything underneath us.
+- `farwords4·0f25bf`: I leaned over, and I called out, "Is anybody there?" And I heard somebody say it back. It was not an echo. It was a woman.
+- `farwords4·8603c3`: There is another town? And they are looking up? And they thought that they were the only ones, too? ...I am going to send the bucket down. I am going to put some bread in it.
 - `farwords4·88f930`: There is a light at the bottom of the well in {T}.
 - `farwords4·93e818`: Mushroom Rustlers
-- `farwords4·296caa`: Somebody is cutting my caps at night. Just the big ones.
-- `farwords4·23e5e5`: I do not mind a thief. I mind a thief with taste.
-- `farwords4·4c77a7`: The caps are walking off by themselves? To a meeting? Then I am not a farmer. I am a landlord.
-- `farwords4·86187a`: Something is taking the best caps from {N}'s beds.
+- `farwords4·0200e8`: Somebody has been cutting my mushrooms at night. They only take the big ones.
+- `farwords4·5103d7`: I would give them some, if they were hungry. I sit out there with a lamp, and I must go to sleep, because in the morning there are only the stalks.
+- `farwords4·c6fcc8`: They are walking away by themselves? They have a meeting? And I have been... I have been eating them. ...No. Give me a moment. I will have to go and talk to them. What does one say?
+- `farwords4·7863e7`: Something has been taking the best mushrooms from {N}'s beds.
 - `farwords4·3d850f`: Surface Sickness
-- `farwords4·1ca17e`: My daughter wants to see the sun. The physician says it would kill her. I say not seeing it will.
-- `farwords4·c6cf60`: Take her as far as the cave mouth at dusk. Just dusk. Bring her back.
-- `farwords4·d9740e`: She cried, and then she laughed, and then she slept? Then we go again tomorrow. A little earlier.
-- `farwords4·9f7069`: A girl of {T} wants to see the sky from the cave mouth.
+- `farwords4·e00361`: My daughter would like to see the sun. The physician says that it would kill her. She has got it into her head that it would be like her mother.
+- `farwords4·60edb6`: Would you take her as far as the mouth of the cave, when it is getting dark? It would only be for a minute. I cannot take her. I would not be able to make her come back.
+- `farwords4·fd4180`: She cried, and then she laughed, and then she went to sleep on your shoulder? ...She has asked if she can go again. She says that it was only just going in, and it looked round.
+- `farwords4·5ef072`: There is a girl in {T} who would like to see the sky.
 
 ### farwords6.js (6 lines)
-- `farwords6·6d5a76`: The lamps burned blue for an hour and then went back, and nobody is talking about it loudly.
-- `farwords6·458934`: Blue means air from somewhere new. The miners want a volunteer with a bird.
-- `farwords6·eb1a99`: Something knocked on the lower gate, three times, politely.
-- `farwords6·2e7d21`: Custom says you answer on the second day. That is today.
-- `farwords6·de0d92`: The mushroom harvest has come up with faces on. Small ones. Asleep.
-- `farwords6·43d4b0`: The growers would like a second opinion before anybody makes soup.
+- `farwords6·30f5f8`: The lamps went blue for an hour, and then they went back. Nobody is talking about it very loudly.
+- `farwords6·0ffb2c`: It means that there is some air coming in, from somewhere new. The miners want somebody to go and look, and to take a bird.
+- `farwords6·2668c3`: Something knocked on the lower gate. It knocked three times, and not very hard.
+- `farwords6·a2e406`: You are supposed to answer it on the second day. That is today. Everybody has found that they have something else to do.
+- `farwords6·90866a`: The mushrooms have come up, and they have got faces. They are quite small. They are asleep.
+- `farwords6·22931e`: The people who grow them have put down their knives. They would like somebody else to look, before they say anything.
 
 ### farwords7.js (4 lines)
-- `farwords7·860659`: Water has started dripping from the cavern roof over the market, and the stallholders are calling it rain to see how it feels.
-- `farwords7·07b601`: Somebody should go up and look at the roof. Somebody tall, or with rope.
-- `farwords7·ccac97`: A draught has come up the old shaft smelling of cut grass. Half the town is standing at the top, breathing.
-- `farwords7·6d9623`: Go down with a lamp and find where it is coming from. They will want it described slowly.
+- `farwords7·584284`: There is some water coming down from the roof of the cavern, over the market. They are calling it rain, to see what it feels like to say it.
+- `farwords7·d031f6`: A woman has put out her washing-up, to be rained on. The masons are not laughing. They are looking at the roof.
+- `farwords7·1a9a70`: There is some air coming up the old shaft, and it smells of cut grass. Half of the town is standing there, breathing in.
+- `farwords7·d3739a`: They want somebody to go down and find out where it comes from. There is an old man who has got hold of your sleeve. "Barley," he says. "That is barley."
 
-### farzones.js (78 lines)
+### farzones.js (77 lines)
 - `farzones·71f3de` name: the Under-Realms
 - `farzones·8e5946`: mushroom forest
 - `farzones·3b500b`: glow-moss cavern
@@ -87,7 +87,6 @@ In the order it sits in the code, file by file.
 - `farzones·ab6420`: deep dwarves
 - `farzones·f09223`: stone hounds
 - `farzones·89b64e`: tunnel sappers
-- `farzones·f98d48`: undermining every town above, literally
 - `farzones·d0b324`: He is digging away from something, and the towns are in the way.
 - `farzones·dd20a2`: The Fossil Wakes
 - `farzones·435813`: the Old Bones
@@ -116,7 +115,7 @@ In the order it sits in the code, file by file.
 - `farzones·dafc4c`: you climb between them; some are asleep
 - `farzones·82a398`: the Crystal Grotto
 - `farzones·d6df04`: sound breaks things here
-- `farzones·4a5017`: no fighting allowed; everything else is
+- `farzones·35278b`: nobody may fight in there, and anything else may be done
 - `farzones·63e3fc`: the Bat Vault
 - `farzones·43aad2`: the ceiling is alive
 - `farzones·7ec3bb`: the Under-King's Mine

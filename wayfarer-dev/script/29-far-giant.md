@@ -11,47 +11,47 @@ In the order it sits in the code, file by file.
 - `farkits·982f80` line: Everything here is built for something bigger than you, and so are the things that live in it
 
 ### farwords4.js (27 lines)
-- `farwords4·1d8b44`: A giant has come to market. He is being very careful.
-- `farwords4·76e4b5`: He wants one loaf. The baker is trying to work out what size.
-- `farwords4·9c4ee5`: It rained fish this morning, and one of them was a shark.
-- `farwords4·a72441`: Something up the beanstalk is emptying a pond.
-- `farwords4·e74c4b`: The ground shook in a rhythm, like footsteps, and then like dancing.
-- `farwords4·aa07a9`: There is a wedding up on the table-land. You could hear the band.
-- `farwords4·126607`: A thunder lizard egg has rolled into the square.
-- `farwords4·a5b8d3`: It is rocking. The mother can be heard.
-- `farwords4·e6739d`: The small folk have sent an ambassador. He is on a table, shouting.
-- `farwords4·5d75d2`: He has terms. They are reasonable. Nobody can hear them.
-- `farwords4·5b0df2`: A giant lost a button in my field. It is on my barn. It is my barn roof now.
-- `farwords4·c9c764`: He wants it back. He asked nicely. It is the nicely that frightens me.
-- `farwords4·700064`: Rolled all the way up the hill? And he gave you a thimble? You could bathe in that.
-- `farwords4·72244b`: A giant wants his button back, and it is {N}'s barn roof.
+- `farwords4·cd614d`: A giant has come to market. He is being very careful where he puts his feet.
+- `farwords4·b77edf`: He would like one loaf. He says that it is for his mother, and that she is not eating. The baker has begun to cry.
+- `farwords4·334bec`: It rained fish, this morning. One of them was a shark.
+- `farwords4·45c155`: There is something up the beanstalk that is emptying a pond.
+- `farwords4·4bc808`: The ground was shaking, in time, as if somebody was walking. Now it is as if somebody was dancing.
+- `farwords4·a2ed5b`: There is a wedding, up on the table-land. If you put your ear to the ground then you can hear the tune.
+- `farwords4·4d63eb`: An egg has rolled into the square. It is as big as a cart.
+- `farwords4·acc51f`: It has begun to rock. You can hear the mother. She is a long way off, and she is coming.
+- `farwords4·a13b9a`: The small folk have sent somebody to talk to us. He is on the table, and he is shouting.
+- `farwords4·95c80b`: If everybody would only be quiet then we could hear him. He has got a list. He has walked for nine days, and he has lost two of his people on the way.
+- `farwords4·188598`: A giant lost a button in my field. It was so big that I put it on the barn. It has been a good roof.
+- `farwords4·fab22d`: He has come to ask if he could have it back. He was so polite. He said that his wife had sewn it on, and that she was not able to do it now.
+- `farwords4·20bea3`: You rolled it all the way up there? And he has given me her thimble, for a roof? ...He said that? He said that she would have liked it to be some use?
+- `farwords4·c87ace`: A giant would like his button back, and it is the roof of {N}'s barn.
 - `farwords4·d20a8b`: Mouse Problem
-- `farwords4·e114c5`: I have mice. I mean I have the small folk, and they have mice, and the mice are armed.
-- `farwords4·4a874a`: I only want my cheese left alone. I will sign anything.
-- `farwords4·4821bd`: A treaty? With a seal the size of a pea? I shall frame it. Under glass. A magnifying one.
-- `farwords4·5ef729`: {N} wants a treaty with the small folk about cheese.
-- `farwords4·019e2d`: The giantess pays me to wash one sock. One. It takes the whole river and all day.
-- `farwords4·c19a71`: I have lost it. It went over the weir. It will be at {W}. You cannot miss it.
-- `farwords4·23877e`: Dragged back by an ox team? Tell nobody how much she pays. I have a reputation as a poor woman.
-- `farwords4·086dd8`: A giantess's sock has gone over the weir to {W}.
-- `farwords4·b499bb`: A terror bird left its egg in my hayloft and walked off.
-- `farwords4·d69f04`: It is hatching. I am told the first thing it sees is its mother.
-- `farwords4·7df0c6`: It saw you? It is following you? Well. Congratulations. Feed it nothing you are fond of.
-- `farwords4·0443f4`: A terror bird egg is hatching in {N}'s hayloft.
+- `farwords4·cbe104`: I have got mice. No. I have got small folk, and they have got mice. They ride them. They come for the cheese.
+- `farwords4·2d166d`: I would give it to them. I put some out, and they sent it back, with a stick through it. I think that I must have insulted them. Would you go and find out what I did?
+- `farwords4·1465ca`: You have to let them win it? ...I see. So I am to stand there, and wave a spoon, and then I am to run away? I can do that. I have not played at anything for years.
+- `farwords4·f3a37f`: {N} would like to make peace with the small folk, about some cheese.
+- `farwords4·e9f075`: There is a giantess, and I do her washing. It is only one sock at a time. It takes me all day, and the whole of the river.
+- `farwords4·407276`: I have lost one of them. It went over the weir. It will be at {W}. She will not be angry. She will only say that it does not matter, and I will see her face. They were her little boy's.
+- `farwords4·a4360e`: You got it back! It took an ox team? I am going to put it over the line, there, where she can see it from the hill. ...Look. She has sat down.
+- `farwords4·09d4f4`: A giantess has lost a sock. It went over the weir, to {W}.
+- `farwords4·3dd931`: One of the terror birds has left her egg in my hay loft. The hunters got her, on Tuesday. She was trying to get back here.
+- `farwords4·aa66fb`: It is hatching. They say that the first thing that it sees is its mother. I am so old. It would only have to do it all over again.
+- `farwords4·1c3532`: It saw you. It is standing on your foot. ...I am sorry. I do not know what you are going to do. I will knit it something.
+- `farwords4·0d26b2`: A terror bird's egg is hatching, in {N}'s hay loft.
 
 ### farwords6.js (6 lines)
-- `farwords6·e837ce`: A footprint filled with rain overnight and the children are swimming in it.
-- `farwords6·82c6d1`: It is fresh. The toes point at the town. Find out where the other foot went.
-- `farwords6·afb970`: Somebody enormous has been at the hay, and has left payment: one coin, the size of a cartwheel.
-- `farwords6·a748e7`: The farmer cannot lift it and cannot spend it. He would like it changed.
-- `farwords6·eafeb2`: The church bell was borrowed in the night and returned polished.
-- `farwords6·c44c6f`: There is a thumbprint on it you could sleep in. A thank-you seems in order. From a distance.
+- `farwords6·593ea7`: There was a footprint. It rained, in the night, and it has filled up, and the children are swimming in it.
+- `farwords6·891eb6`: It is a new one, and the toes are pointing at the town. Their mothers have not thought about that yet.
+- `farwords6·587dc6`: Somebody very big has been at the hay. They have left some money for it. It is one coin, and it is as big as a cartwheel.
+- `farwords6·e195fa`: There is a mark in the ground, next to it, where somebody has knelt. The farmer thinks that they were trying not to wake the dog.
+- `farwords6·5d699c`: Somebody borrowed the church bell in the night. They have brought it back, and it has been polished.
+- `farwords6·06afd2`: There is a thumb-mark on it that you could lie down in. The vicar says that there was a very big baby crying, up on the hill, and then it stopped.
 
 ### farwords7.js (4 lines)
-- `farwords7·f60098`: One raindrop came through the baker's roof, and the baker is suing the sky.
-- `farwords7·6a6c2b`: The notary needs the hole measured. Bring the long ladder and a sense of occasion.
-- `farwords7·257052`: After the rain, the footprint outside town is a lake, and somebody has put ducks on it.
-- `farwords7·196b18`: The duck man and the footprint's owner have not met. One of them should be warned.
+- `farwords7·91440b`: One drop of rain came in through the baker's roof, and it has put out the oven. That oven had been alight since the city was built.
+- `farwords7·47858f`: He is sitting in front of it. People have been coming in all morning, with coals from their own fires. He does not know which one to take.
+- `farwords7·4697fe`: There is a footprint, outside the town, and it has rained, and now it is a lake. Somebody has put some ducks on it.
+- `farwords7·740a14`: Whoever's foot it was has come back. He is standing at the edge, on one leg, and he does not like to put the other one down.
 
 ### farzones.js (80 lines)
 - `farzones·e37495` name: Giant Country
@@ -65,7 +65,7 @@ In the order it sits in the code, file by file.
 - `farzones·33a075`: cyclops cliffs
 - `farzones·9fd7d2`: the Appetite
 - `farzones·c2514c`: eating the herds, the herders and the fence
-- `farzones·00565e`: He is on a diet. This is the diet.
+- `farzones·e59b54`: He is starving. This is what he eats, when he is trying not to eat people.
 - `farzones·b7e3e5`: The Beanstalk
 - `farzones·2abd11`: the Giant's Wife
 - `farzones·a91fde`: cloud giants
@@ -76,14 +76,14 @@ In the order it sits in the code, file by file.
 - `farzones·b85e27`: the Old Ones
 - `farzones·c0373a`: thunder lizards
 - `farzones·a38fff`: Big-game hunters drove them down.
-- `farzones·0ba119`: The Cyclops' Flock
+- `farzones·ebafa2`: The Cyclops and His Sheep
 - `farzones·1613ad`: the Blinding
 - `farzones·fb1fde`: He was blinded by the last hero who came through, and that hero is honoured in {T}.
 - `farzones·4043f0`: the Little War
 - `farzones·689051`: the King of the Small
 - `farzones·414b50`: mouse cavalry
 - `farzones·1e3df4`: needle knights
-- `farzones·9704e3`: raiding larders, tying shoelaces, and it has escalated
+- `farzones·405664`: coming out of the walls at night, at first for bread, and now for knives
 - `farzones·deab73`: They were here first, and {T} is built on their capital.
 - `farzones·224834`: The Sleeping Giant
 - `farzones·81dbb7`: the Hill that Breathes
@@ -96,14 +96,14 @@ In the order it sits in the code, file by file.
 - `farzones·2bcc3b`: bound wizards
 - `farzones·799735`: shape-changed courtiers
 - `farzones·95bde1`: collecting scholars, by force
-- `farzones·a99050`: He cannot read, and is too proud to say.
+- `farzones·d41067`: He cannot read, and he is ashamed of it.
 - `farzones·ced48c`: The Great Bird Egg
 - `farzones·d82b50`: the Terror Bird
 - `farzones·887ade`: terror birds
 - `farzones·05481d`: nest raiders
 - `farzones·b6e7a4`: omelette cultists
 - `farzones·2ff0eb`: hunting whoever took the egg, through every village in turn
-- `farzones·227612`: The egg is in {R}'s kitchen.
+- `farzones·47efb3`: {R} has the egg, and has been keeping it warm.
 - `farzones·37e86d`: the Giant-Killers
 - `farzones·85bb04`: hired slingers
 - `farzones·a56caf`: killing giants for sport, including the peaceful ones
@@ -115,7 +115,7 @@ In the order it sits in the code, file by file.
 - `farzones·ed7212`: smashing the only stair up the cliffs, step by step
 - `farzones·ba5cd6`: Something at the top wants to come down.
 - `farzones·33e369`: the Giant's Castle
-- `farzones·e39549`: you are mouse-sized; the cat is the boss
+- `farzones·83ddbd`: you are as small as a mouse in there, and there is a cat
 - `farzones·0682f8`: the Beanstalk
 - `farzones·6c542c`: a climb, with weather
 - `farzones·9dd76c`: the Cyclops' Cave
@@ -127,7 +127,7 @@ In the order it sits in the code, file by file.
 - `farzones·911196`: the Giant's Stair
 - `farzones·1b8303`: things hang in it, and some are alive
 - `farzones·8fdfaa`: the Bone Valley
-- `farzones·9409b0`: ribs for a roof, and something lives in the skull
+- `farzones·9213b1`: there are ribs for a roof, and something is living in the skull
 - `farzones·93c4fb`: a town in a giant's boot
 - `farzones·1062ba`: a human town and a giant farmstead, neighbours
 - `farzones·6cbcf3`: tree-trunk villages

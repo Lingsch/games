@@ -12,48 +12,48 @@ In the order it sits in the code, file by file.
 - `farbeasts·26498f`: Fallen Statue
 
 ### farwords4.js (28 lines)
-- `farwords4·058e05`: The games are on: three days, free bread, and the Champion fights at sunset.
-- `farwords4·db128a`: There is a slot on the bill, and a stranger's name has been written in.
-- `farwords4·d97472`: A triumph is being held for a victory nobody has heard of.
-- `farwords4·c87ec6`: The general is real. The prisoners are actors. Probably.
-- `farwords4·6d1591`: The senate is voting on whether the empire still exists.
-- `farwords4·a25409`: It is close. They would welcome expert testimony from abroad.
-- `farwords4·763b14`: An aqueduct arch came down in the night, and the baths are dry.
-- `farwords4·618dc0`: This is, by local standards, the end of the world.
-- `farwords4·96bbd5`: The oracle has shut her doors and hung out one word: "Tomorrow."
-- `farwords4·a4d03b`: The queue is not leaving.
-- `farwords4·f6b45c`: I carve emperors. There has not been one for three hundred years.
-- `farwords4·c06c4b`: I have forty busts of nobody. Find me a face worth carving.
-- `farwords4·7d447f`: Her? The fishwife? ...Yes. Look at that jaw. That is an empress. Sit her down.
-- `farwords4·b8f8a7`: A sculptor of {T} wants a face worth carving.
+- `farwords4·5a1bb8`: The games are on. They are for three days, and there is bread for nothing, and at sunset the Champion will fight.
+- `farwords4·e4b553`: There is a name written in, at the bottom of the bill. It is yours. The Champion has a wooden sword that he was promised, and he has been waiting for it for six years.
+- `farwords4·210d31`: They are holding a triumph. It is for a victory, and nobody has heard of it.
+- `farwords4·11b2ba`: The general is real. He is very old. The prisoners are actors, and he does not know, and everybody has been asked not to say.
+- `farwords4·f1e493`: The senate is voting about whether there is still an empire.
+- `farwords4·3338e3`: It is very close. One old man has been holding on to the back of his chair since the morning. They have asked if you would tell them what you saw outside.
+- `farwords4·e5a2d1`: One of the arches of the aqueduct came down in the night, and there is no water.
+- `farwords4·8f2e0f`: Nobody knows how to mend it. The last person who did was somebody's great-grandfather.
+- `farwords4·4fe3a8`: The oracle has shut her doors. She has hung up a board, with one word on it. "Tomorrow."
+- `farwords4·2c7c04`: They are all still standing there. Some of them have come a long way, and somebody has fainted.
+- `farwords4·eff24a`: I carve emperors. My family has always done it. There has not been an emperor for three hundred years.
+- `farwords4·62f58c`: I have got forty of them in there, and they are nobody. I made the faces up. I would like to do one that was real, before my hands go.
+- `farwords4·adcc22`: Her? The one who sells the fish? ...Yes. Oh, yes. Look at how she holds her head. She buried four sons, did you know that? Ask her if she would come and sit down.
+- `farwords4·227441`: There is a sculptor in {T} who is looking for a face.
 - `farwords4·13ae3e`: Roads Department
-- `farwords4·65deb4`: I am the last Surveyor of Roads. Milestone forty is missing.
-- `farwords4·fe46b1`: Without it, legally, the road stops at thirty-nine, and so does the empire.
-- `farwords4·87547a`: Back in its socket. The empire is one mile longer. Do not laugh. It matters to me.
-- `farwords4·f94e75`: Milestone forty is missing, and it is at {W}.
-- `farwords4·f313d4`: I have written a poem to a girl in the old tongue. She cannot read the old tongue.
-- `farwords4·452a96`: Read it to her. Do not improve it. Do not look at her while you read it.
-- `farwords4·33cc94`: She laughed? At which line? ...It was meant to be funny. Mostly. Did she say yes?
-- `farwords4·aa7174`: A poem in the old tongue needs reading aloud to a girl in {V}.
+- `farwords4·38e21c`: I am the Surveyor of Roads. I am the last one. There were four hundred of us. Milestone forty is missing.
+- `farwords4·800c6e`: I walk it every year, and I touch each of them. I got to thirty-nine, and there was only some grass. I stood there until it was dark. I did not know if I was allowed to go on.
+- `farwords4·7f2f9b`: It is in its place again? I am going to go and walk it. I am going to start at the beginning. ...Nobody uses the road. I do know that. But if somebody did, then they would know how far it was.
+- `farwords4·86e11a`: Milestone forty is missing. It is at {W}.
+- `farwords4·1aefe4`: I have written a poem to somebody. It is in the old tongue, because I could not say it in ours. She does not know the old tongue.
+- `farwords4·a54e14`: Would you read it to her? I have put how it sounds, underneath. You must not make it any better. And you must not look at her when you get to the fourth line.
+- `farwords4·85d22d`: She laughed? Where did she laugh? ...At the fourth line? And then what did she do? She asked you to do it again? And she was not laughing, the second time?
+- `farwords4·6fcef7`: There is a poem in the old tongue, and somebody has to read it to a girl in {V}.
 - `farwords4·84725f`: The Standard
-- `farwords4·a19d72`: The legion's eagle is lost. They will not march, eat or sleep till it is found.
-- `farwords4·c91991`: They are very good at not sleeping. It has been a century.
-- `farwords4·e68e8b`: The eagle. Bent, but the eagle. You should see them. Old men, crying, in ranks.
-- `farwords4·0ba6f5`: The lost eagle of the last legion is at {W}.
+- `farwords4·2c077f`: The legion has lost its eagle. They will not march, and they will not eat, and they will not lie down, until they have got it back.
+- `farwords4·c23c5c`: That was a hundred years ago. They are standing out there now. You can see the wall through them. My great-grandfather is the one on the end.
+- `farwords4·967b58`: You found it. It is bent, but that is what it is. ...They have all put down their shields. He looked at me. He did look at me. And then there was only the wall.
+- `farwords4·187e0e`: The eagle of the last legion is at {W}.
 
 ### farwords6.js (6 lines)
-- `farwords6·d5af4c`: A legion marched through at dawn in good order. There have been no legions for two hundred years.
-- `farwords6·f72dd5`: They left a requisition slip for bread. The baker wants to know who pays.
-- `farwords6·0e9275`: Somebody has repainted the old emperor's statue, and done it well.
-- `farwords6·3788e5`: The paint was dry by morning and nobody owns a ladder that tall.
-- `farwords6·8b5826`: The aqueduct started running last night. It was dry before the grandfathers were born.
-- `farwords6·91b192`: Follow it back to where the water gets in. Take someone who can read old signs.
+- `farwords6·b59995`: A legion marched through, when it was getting light. There have not been any legions for two hundred years.
+- `farwords6·2c8047`: They asked for some bread, very politely, and they left a paper for it. The baker has read it out. One of the names on it is the same as his.
+- `farwords6·aca442`: Somebody has painted the statue of the old emperor. They have done it beautifully.
+- `farwords6·90bfb9`: They have given him a scar, which was not in any of the books. There is an old woman here who says that he did have one. She says that her grandmother's grandmother gave it to him.
+- `farwords6·f90fc6`: There is water in the aqueduct. It has been dry since before their grandfathers were born.
+- `farwords6·42dc5e`: Somebody a long way off must have mended it. They are standing underneath with their mouths open, like children in the rain.
 
 ### farwords7.js (4 lines)
-- `farwords7·7b25c9`: The rain came through the palace roof onto the empty throne, and the last usher has put a bucket on it.
-- `farwords7·3570fe`: He would like the bucket carried out with ceremony. There is a form. He has the form.
-- `farwords7·625acd`: Mist in the old forum, and the statues appear to have changed places again.
-- `farwords7·519de9`: The antiquarian has chalked their feet. Help him check the chalk before it rains.
+- `farwords7·77948e`: The rain has come through the roof of the palace, on to the empty throne. The last of the ushers has put a bucket on it.
+- `farwords7·75ebc6`: He empties it every hour. He bows to it, first. He is quite aware of how it looks, he says.
+- `farwords7·4a1a7e`: There is mist in the old forum, and the statues seem to have moved.
+- `farwords7·75b612`: Somebody drew round their feet in chalk. One of them has stepped out of it. She was looking at the gate, and now she is a good deal nearer to the gate.
 
 ### farzones.js (79 lines)
 - `farzones·92d120` name: the Fallen Empire
@@ -70,7 +70,7 @@ In the order it sits in the code, file by file.
 - `farzones·0e1dde`: the Last Legion
 - `farzones·39efa5`: standard bearers
 - `farzones·487e8b`: camp followers
-- `farzones·2068ec`: Nobody has told them. Their orders are good, and so are they.
+- `farzones·f494d0`: Nobody has told them. They are good soldiers, and they have been given an order.
 - `farzones·4ac0cd`: The Tournament
 - `farzones·73f696`: the Champion
 - `farzones·6baa7e`: drafting every able body in {L} into an arena that does not stop
