@@ -1,12 +1,18 @@
 # Wayfarer | 03 • Gameplay & Engineering
 
-## December 27, 2026 CT • Build 18.25
+## December 27, 2026 CT • Build 18.28
 
-[Approved 18-build roadmap, results and outstanding checks](Wayfarer-18-Feature-Completion.md) • 18.12 through 18.29. Gameplay published through [619cc0a](https://github.com/Lingsch/games/commit/619cc0a186d0df06aca36c97e62f737d81e9dce6) on main and gh-pages.
+[Approved 18-build roadmap, results and outstanding checks](Wayfarer-18-Feature-Completion.md) • 18.12 through 18.29. Gameplay published through [1af5c9c](https://github.com/Lingsch/games/commit/1af5c9c2014df9bc8d7c71c08ac7e74f833270a3) on main and gh-pages.
 
-Pages succeeded for 18.14 and 18.18. Verified both branch heads and the changed file hashes through 18.25. The standard 155 simulations triggered 154 finales by day 600 and the remaining small map at day 657. Extra seed 982034 in a medium world with three active fronts is under investigation for a prolonged stalemate. No controller or full normal-speed campaign claim.
+[Test notes and exact coverage](https://github.com/Lingsch/games/blob/0749adf0b7c929b68c37a3eac6260084d133c2df/wayfarer-dev/cycle-18.12-18.28.md) · [Release tree and updated script index](https://github.com/Lingsch/games/tree/0749adf0b7c929b68c37a3eac6260084d133c2df/wayfarer-dev/script). Both branches at 0749adf include the indexed dialogue after the gameplay commit. Verified 97 changed files against the release tree. [GitHub Pages deployed successfully](https://github.com/Lingsch/games/actions/runs/52080428135). The public Game Hub and title both showed 18.28. What’s new opened, Show earlier builds listed every release from 18.12 through 18.28 and Close returned to the title. The cloud browser was slow enough to time out twice on the first scene before responding. Test startup on a real PC.
 
-**Next work.** Continue with 18.26 dialogue checks, 18.27 ordinary campaign combat, and 18.28 regressions. Hold 18.29 and 19.0 until the open checks are resolved.
+A level 13 player on Fair spent 491 of 750 test coins on equipment and supplies, finished all eleven eastern quests and kept the title after reload. The test supplied experience, moved between objectives and skipped puzzle floors. A separate accelerated run covered those floors. A second win used all six healing draughts. Two repeat runs on the merged game also succeeded, one with gifted food and one with ten purchased portions. Defeat, recovery and the boss returning were checked separately. Normal earnings, play time and difficulty from a fresh creation remain open.
+
+In 155 realm simulations, 154 reached a finale trigger by day 600 and one on day 657. A separate contested world, medium seed 982034, kept exchanging lands. With the south protected, the three fronts can hold at most 176 eligible lands. The 70 percent threshold requires 178. The seven-hall route remained available in all six tested orders using test funds and quest records. No automatic timeout was added.
+
+The new index reflects existing answers. The Writing ledger still has four batches closed with gaps, four without reports and one awaiting retest. No pending writing was approved. The new tests use disposable profiles. The art checkout was partial, and software rendering does not establish PC performance.
+
+**Next work.** Keep 18.29 open. Gameplay can continue repairs while the sign-off checks are open. Suggested next builds are 18.28.1 for a new character through one campaign on Fair using only earned money, gear and experience, 18.28.2 for physical supplier routes, trade and object access across settlements, and 18.28.3 for a clean and upgraded save comparison with a full-art PC and controller pass when hardware is available. Record when players can afford the eastern equipment, any guidance problems and all deaths. Keep remaining dialogue with Writing for review. Reserve 19.0 for a completed audit.
 
 ## Build 18.11 • December 25, 2026 CT
 
