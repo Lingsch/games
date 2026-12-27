@@ -62,6 +62,14 @@ The fresh human Sellsword finished the toll-house on Fair and earned 40 coins fr
 
 Odda sold the existing apple for two coins. The till went to 302. That sale did not create a theft record. An old quote failed after closure, and a different item was still stealable while sneaking. Confirmed the reopen and refill, with the stolen good still missing. Nearby purchases at Saltmarrow and Odda passed with partial art. The shortage and timed-delivery assertions passed. Physical supplier travel and full room coverage remain open.
 
+## Build 18.28.3 • December 27, 2026 CT
+
+[Release b135287](https://github.com/Lingsch/games/commit/b1352872faa17af252ab96a26225deb40231bb3e) on main and gh-pages. [GitHub Pages deployed successfully](https://github.com/Lingsch/games/actions/runs/52090932839). Standard browser gamepads can move, look, fight, use objects, open the pack and choose menu actions. System lists the controls. Release after focus loss or disconnect before the controller sends another action. [Controls and test notes](https://github.com/Lingsch/games/blob/b1352872faa17af252ab96a26225deb40231bb3e/wayfarer-dev/controls-18.28.3.md).
+
+Twenty-four gamepad checks passed with an injected standard mapping. The title opened and closed the release notes using controller input while rendering normally in Chromium. The keyboard, resize and menu regressions passed in software WebGL. On the published tree, the opening and independent save slots passed again, the New Game Plus and ending checks passed, and the extended world checks passed. One mixed bandit fight left one opponent standing on both 18.28.2 and 18.28.3. The other three encounters and the 17 focused combat assertions passed on both. Physical input, full-art hardware performance and the complete earned-money run remain open.
+
+**Next work.** Continue the same Fair campaign from the first 100 earned coins in 18.28.4. Track gear, defeats, supplies and the regional ending without purse or experience grants. Use 18.28.5 to test a supplier moving actual goods between settlements, then broaden the object checks. Keep 18.29 for clean and existing save checks, a physical controller, full-art PC performance, and remaining Writing review before deciding whether 19.0 is ready.
+
 ## Test and publication log
 
 December 27, 2026 CT. Published through Build 18.28 on main and gh-pages. Reproducible tests live in [wayfarer-dev](https://github.com/Lingsch/games/tree/1af5c9c2014df9bc8d7c71c08ac7e74f833270a3/wayfarer-dev). Each result describes the tested portion of its row. Use isolated browser saves. Tests use targeted setup and time jumps unless stated. Browser logic checks often suppress idle drawing.

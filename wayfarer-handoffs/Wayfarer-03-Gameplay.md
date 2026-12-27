@@ -1,5 +1,13 @@
 # Wayfarer | 03 • Gameplay & Engineering
 
+## Build 18.28.3 • December 27, 2026 CT
+
+[Release b135287](https://github.com/Lingsch/games/commit/b1352872faa17af252ab96a26225deb40231bb3e) on main and gh-pages. [GitHub Pages deployed successfully](https://github.com/Lingsch/games/actions/runs/52090932839). Standard browser gamepads can move, look, fight, use objects, open the pack and choose menu actions. System lists the controls. Release after focus loss or disconnect before the controller sends another action. [Controls and test notes](https://github.com/Lingsch/games/blob/b1352872faa17af252ab96a26225deb40231bb3e/wayfarer-dev/controls-18.28.3.md).
+
+Twenty-four gamepad checks passed with an injected standard mapping. The title opened and closed the release notes using controller input while rendering normally in Chromium. The keyboard, resize and menu regressions passed in software WebGL. On the published tree, the opening and independent save slots passed again, the New Game Plus and ending checks passed, and the extended world checks passed. One mixed bandit fight left one opponent standing on both 18.28.2 and 18.28.3. The other three encounters and the 17 focused combat assertions passed on both. Physical input, full-art hardware performance and the complete earned-money run remain open.
+
+**Next work.** Continue the same Fair campaign from the first 100 earned coins in 18.28.4. Track gear, defeats, supplies and the regional ending without purse or experience grants. Use 18.28.5 to test a supplier moving actual goods between settlements, then broaden the object checks. Keep 18.29 for clean and existing save checks, a physical controller, full-art PC performance, and remaining Writing review before deciding whether 19.0 is ready.
+
 ## Build 18.28.2 • December 27, 2026 CT
 
 [Release 09b81ed](https://github.com/Lingsch/games/commit/09b81ed56659af12b135013a01999385e9a729be) on main and gh-pages. [GitHub Pages deployed successfully](https://github.com/Lingsch/games/actions/runs/52090616838). Loose shop goods use the merchant till, stop offering a purchase during a closure, and stay sold out until a later open visit. Sneaking and theft marks continue to work. [Trade test results](https://github.com/Lingsch/games/blob/09b81ed56659af12b135013a01999385e9a729be/wayfarer-dev/trade-18.28.2.md).
