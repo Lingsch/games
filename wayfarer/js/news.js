@@ -3,6 +3,13 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.23",
+    "While you were away",
+    [
+      "Sleep or travel across a calamity and the regional history now records the day it happened. Armies can no longer start marching before the trouble that raised them."
+    ]
+  ],
+  [
     "Build 18.22",
     "After a treaty",
     [

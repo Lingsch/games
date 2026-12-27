@@ -5,11 +5,11 @@
 // The envoy will take you on. Each ravage is a faction with five ranks: join it, run its errands (each one pushes the
 // front a land further), rise, and at the fourth rank challenge its lord and take it over. Then it goes where you say:
 // on, or home.
-import { G, S, X, dayOf, TAU } from './core.js';
+import { G, S, X, dayOf, on, TAU } from './core.js';
 import * as Gm from './game.js';
 import * as R from './rules.js';
 import { MOBS } from './data.js';
-import { fallen } from './lands.js';
+import { FALL, fallen } from './lands.js';
 import { card, bind, open, close } from './ui.js';
 import * as F from './farscript.js';
 import { RAVAGES } from './farzones.js';
@@ -26,7 +26,18 @@ export const stateOf = L => { const s = FS().lands[L.id]; if (s?.freed && !(FS()
 // a front starts the day its land falls; pace is days per land
 // another pace from today on, with everything that it has taken so far still taken (9999 days to a land: it has stopped)
 const setPace = X.farPace = (f, p) => { const got = Math.max(0, (dayOf() - f.day) / f.pace); f.pace = p; f.day = dayOf() - got * p; };
-function startFronts() { for (const dir in KEY) if (fallen(dir) && !FR()[dir]) { FR()[dir] = { day: dayOf(), pace: X.ruinPace?.(KEY[dir]) || 6, held: 0 }; X.toast?.(`${cap(RAVAGES[KEY[dir]].name)} is moving out across the world, ${dir}ward.`, 'warn'); } }
+function startFronts() {
+  for (const dir in KEY) {
+    if (!fallen(dir) || FR()[dir]) continue;
+    // A long rest can cross the deadline. Older story flags use 1 for yes and carry no date.
+    const when = S.world.flags[FALL[dir]], today = dayOf();
+    const day = Number.isInteger(when) && when > 1 && when <= today ? when : today;
+    FR()[dir] = { day, pace: X.ruinPace?.(KEY[dir]) || 6, held: 0 };
+    X.toast?.(`${cap(RAVAGES[KEY[dir]].name)} is moving out across the world, ${dir}ward.`, 'warn');
+  }
+}
+// The realm simulation can catch up in the same tick, before the next periodic check.
+on('regionalDeadline', startFronts);
 const mine = () => FS().rav || null;       // { id, rank, done }
 function dress(c) { const L = c.far, wr = FS().worldRav; if (!L || (!wr && (!L.ravage || L.dir === 'far'))) { if (c.far) X.farRavLook?.(c, null, 'whole'); return; } const st = stateOf(L), k = wr || X.realmRuin?.(L) || ruinOf(L.dir), V = RAVAGES[k], s = FS().lands[c.id] || (FS().lands[c.id] = { q: 0, ph: 0, found: dayOf() }); c.rav = { state: st, k }; X.farRavLook?.(c, k, st);
   if (st === 'whole') return; const joined = mine()?.id === k, pool = army(k);
