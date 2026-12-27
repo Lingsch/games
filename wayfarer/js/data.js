@@ -179,6 +179,7 @@ M('x_glider', "Hobb's Glider", 130, 3, { use: 'glider', d: 'It is made out of a 
 M('x_crowfeather', 'Crow Feather', 3, .01, { d: 'Black, and a little oily. Granny Wenlow pays for these, and will not say what for.' }); F('f_duck', 'Wild Duck', [['stam', 10, 0]], 7, 1.2, { raw: 1 }); F('f_roastduck', 'Roast Duck', [['heal', 3, 30], ['fortSt', 25, 300]], 18, 1);
 M('x_lostmarble', "One of Pip's Marbles", 1, .02, { d: 'Glass, with a twist of colour in it. Somebody small loved it very much, and named it.' });
 M('x_crowseed', 'Crow-Seed', 12, .1, { use: 'crowseed', d: 'A pinch of seed in a twist of paper. Put it on your head out of doors, in daylight, and stand still. Granny Wenlow says the crows know what it means. She will not say what it means.' });
+M('x_marenjam', "Jam for Harron", 0, .8, { quest: 1, d: "A sealed jar from Sister Maren. Deliver it to Harron Ashlar at his tower." });
 M('x_mothring', "Moth's Mother's Ring", 0, .1, { d: 'Plain silver, worn thin on one side. The Watch wrote STOLEN? on the tag, with the question mark.' });
 M('x_tuppence', 'Tuppence', 0, .5, { d: 'A crow. He is called Tuppence. He rides on your shoulder, and he puts his beak into your ear when he wants something.' });
 I('w_kelloath', { name: "Kell's Oath", type: 'weapon', wtype: 'sword', dmg: 20, spd: 1.1, reach: 1.85, wt: 7, val: 950, sk: 'blade', look: { art: 'kelloath', type: 'sword', col: 0xd8e8ff, trim: 0x3a62a8 }, fx: { fortHp: 20 }, unique: 1 });

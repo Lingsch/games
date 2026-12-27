@@ -107,10 +107,34 @@ on('kill', e => { for (const [id, mob] of BOUNTY) if (e.mk === mob && st(id) < 2
 X.boardItems = () => BOUNTY.map(([id, mob, name, text, coin]) => ({ title: `WANTED: ${name}`, text, state: st(id) === 0 ? 'Tap to take the notice.' : st(id) === 10 ? 'Taken.' : st(id) === 20 ? 'Dead. Collect from the Warden.' : id === 'b_bristle' && flag('bristleHome') ? 'Gone home.' : 'Paid.', take: () => { if (st(id) === 0) set(id, 10); } })).concat(S.bounty > 0 ? [{ title: `WANTED: ${S.name}`, text: `${S.bounty} coin. Anybody who sees this person is to tell the Watch, and is not to go near. If you are the person named, then come to the Watch-house and pay, and it need go no further.` }] : []).concat([{ title: 'BY ORDER OF THE WARDEN', text: 'The four passes are shut until I say otherwise. The Ossuary is sealed, under the third article of the Fourfold Law, and nobody is to go into it for any reason. I know that this is hard on those of you who trade. I would not ask it if I did not have to. Ilse, Warden.' }]);
 
 // ---------- jam for a hermit, and his notes ----------
-QD.jam = { name: 'Jam for a Hermit', mark: s => s === 10 ? spot('tower') : s === 20 ? { x: 29, z: -13 } : null, stages: { 10: 'Carry Sister Maren\'s jar of jam to the hermit Harron Ashlar, in the tower on the crag east of Halwick.', 20: 'Harron took the jam, and said that it was adequate. Sister Maren will want to know.', 100: 'I took Harron his jam. He did not tell me to go away a second time.' } };
-topic('maren', 'Anything need carrying?', () => st('jam') === 0, ['There is an old man who lives by himself, in the tower on the east crag. I take him a jar of jam every solstice. I have done it for nineteen years. He has never thanked me, and he has never once sent back an empty jar unwashed.', 'It is past the solstice now. I have had funerals, and I have not been able to get away. Would you take it up to him? He will tell you to go away. Please go in all the same, and see whether he is eating.'], () => { give('f_jam'); set('jam', 10); });
-topic('corwin', 'Jam, from Sister Maren', () => st('jam') === 10 && has('f_jam'), ["I’d like that on the lower shelf, please. The upper one’s for specimens. You can tell her I found it perfectly adequate. On second thoughts, tell her I had some straight out of the jar.", "Here, would you take this? You can put your hand right down to the toe and get a good grip on a hot handle. I’ve been meaning to have the other one washed."], () => { R.removeItem('f_jam'); give('x_sock'); disp('corwin', 20); set('jam', 20); });
-topic('maren', 'He said it was adequate', () => st('jam') === 20, ["Adequate! I wish I’d written down how long I had those plums on the boil. Thirty coin, as promised. Wait a moment, I can teach you Mend before you go. Have you got time?"], () => { pay(30); learn('mend'); set('jam', 100); });
+// An in-progress save from before the parcel existed can still deliver ordinary jam.
+function jamInPack() {
+  if (has('x_marenjam')) return 'x_marenjam';
+  if (has('f_jam')) return 'f_jam';
+  return null;
+}
+QD.jam = { name: 'Jam for a Hermit', mark: s => s === 10 ? spot(jamInPack() ? 'tower' : 'temple') : s === 20 ? { x: 29, z: -13 } : null, stages: { 10: () => jamInPack()
+    ? 'Carry Sister Maren’s jar of jam to Harron Ashlar, in the tower on the crag east of Halwick.'
+    : 'The jar is missing. Ask Sister Maren at the temple for a replacement.', 20: 'Harron took the jam, and said that it was adequate. Sister Maren will want to know.', 100: 'I took Harron his jam. He did not tell me to go away a second time.' } };
+topic('maren', 'Anything need carrying?', () => st('jam') === 0 || (st('jam') === 10 && !jamInPack()), ['There is an old man who lives by himself, in the tower on the east crag. I take him a jar of jam every solstice. I have done it for nineteen years. He has never thanked me, and he has never once sent back an empty jar unwashed.', 'It is past the solstice now. I have had funerals, and I have not been able to get away. Would you take it up to him? He will tell you to go away. Please go in all the same, and see whether he is eating.'], () => {
+  const stage = st('jam');
+  if (stage !== 0 && (stage !== 10 || jamInPack())) return;
+  give('x_marenjam');
+  set('jam', 10);
+});
+topic('corwin', 'Jam, from Sister Maren', () => st('jam') === 10 && !!jamInPack(), ["I’d like that on the lower shelf, please. The upper one’s for specimens. You can tell her I found it perfectly adequate. On second thoughts, tell her I had some straight out of the jar.", "Here, would you take this? You can put your hand right down to the toe and get a good grip on a hot handle. I’ve been meaning to have the other one washed."], () => {
+  const jar = jamInPack();
+  if (st('jam') !== 10 || !jar || !R.removeItem(jar)) return;
+  give('x_sock');
+  disp('corwin', 20);
+  set('jam', 20);
+});
+topic('maren', 'He said it was adequate', () => st('jam') === 20, ["Adequate! I wish I’d written down how long I had those plums on the boil. Thirty coin, as promised. Wait a moment, I can teach you Mend before you go. Have you got time?"], () => {
+  if (st('jam') !== 20) return;
+  pay(30);
+  learn('mend');
+  set('jam', 100);
+});
 QD.notes = { name: 'Socks and Spellbooks', mark: s => s === 10 ? spot('raid') : s === 20 ? spot('tower') : null, stages: { 10: 'Gilt raiders took a carter\'s load that held Harron Ashlar\'s notes on stone. Raid-Captain Sorrel Gilt keeps whatever looks valuable. Their camp is in the east hills, south of the Coast Road.', 20: 'I have Harron\'s notes. He will want them back.', 100: 'Returned. He taught me what was in them.' } };
 topic('corwin', 'Would you teach me?', () => (st('jam') >= 20 || !npcAlive('maren')) && st('notes') === 0,  () => [st('jam') >= 20 ? "I could make a start if I had my notes on stone. A carter was bringing them up last month when Sorrel Gilt’s lot took his load. Do you ever get out into those hills south of the Coast Road? I should be obliged if you’d look for them. In the meantime I can teach you out of what I’ve got here." : "I’ve a lesson somewhere in the east hills at present. Sorrel Gilt took a load off a carter last month and my notes on stone went with it. If you get to their camp south of the Coast Road I’d be grateful to have them back. We can get on with the other subjects here."], () => set('notes', 10));
 on('item', id => { if (id === 'x_spellbook' && st('notes') < 20) set('notes', 20); if (id === 'x_map_choir' && st('graves') < 60) set('graves', 60); if (id === 'x_ledger2' && st('ledger') < 20) set('ledger', 20); if (id === 'x_die' && st('bones') < 30) set('bones', 30); });

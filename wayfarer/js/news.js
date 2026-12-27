@@ -3,6 +3,14 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.28.4",
+    "A jar for Harron",
+    [
+      "Maren gives you a sealed parcel for Harron. It stays in your pack until you deliver it.",
+      "If you lost the jar on an older journey, the journal sends you back to Maren for a replacement. Harron still accepts a jar you already had."
+    ]
+  ],
+  [
     "Build 18.28.3",
     "Controller controls",
     [
