@@ -1,4 +1,5 @@
 import { STARTS } from './townwear.js'; import { facePanel, makerEnd, readyMade } from './faces.js'; import { KINDS, ORDER, folkFor, recipeOf } from './folkwho.js'; import { folkReady, loadFolk, repaint } from './folk.js';
+import { stock } from './shopstock.js';
 import { stockOnDisplay, transferDisplay } from './objects.js';
 // Wayfarer: every panel. Title and making a character, the pack, magic, skills, journal and map, talk and trade,
 // training, chests and pockets, locks, beds, the five crafts, the Watch.
@@ -16,7 +17,7 @@ import { tagMark, books } from './inscriptions.js';
 import { BUILDINGS } from './places.js';
 import { landPic } from './mappaint.js';
 
-const VERSION = 'Build 18.28.4';
+const VERSION = 'Build 18.28.5';
 const SCH = { blast: 'Blasting', touch: 'Touch', shaping: 'Shaping', druid: 'Druidry', necro: 'Necromancy', lamp: 'Lamplight', illusion: 'Illusion', binding: 'Binding', alter: 'Alteration', conj: 'Conjuration', myst: 'Mysticism', reck: 'Reckoning' }, SCH_IC = { blast: 'flame', touch: 'hand', shaping: 'rune', druid: 'paw', necro: 'skull', lamp: 'sun', illusion: 'eye', binding: 'knot', alter: 'alter', conj: 'conj', myst: 'myst', reck: 'reck' };
 const keepScroll = (c, fn) => { const b = c.querySelector('.body'), t = b ? b.scrollTop : 0; fn(); const nb = $('modal').querySelector('.body'); if (nb) nb.scrollTop = t; };
 const row = (ic, name, right, o = {}) => `<div class="row ${o.sel ? 'sel' : ''} ${o.off ? 'off' : ''}" data-a="${o.a || 'sel'}" data-id="${o.id ?? ''}" data-k="${o.k ?? ''}">${icon(ic, o.col ? `color:${o.col}` : '')}<span class="n">${esc(name)}${o.tags || ''}${o.sub ? `<small>${o.sub}</small>` : ''}</span><span class="v">${right || ''}</span></div>`;
@@ -204,20 +205,6 @@ function talk(e, page) {
 }
 X.talk = talk;
 function absolve(e) { const cost = Math.round(S.bounty * 1.2); if (!S.bounty) return talk(e, { lines: ['You do not owe the Watch anything. I am glad.'] }); talk(e, { lines: [`The Warden will take ${cost} from me, and ask fewer questions than her guards would.`], opts: [{ t: `Pay ${cost}`, then: () => { if (S.gold < cost) { X.toast('Not enough coin.', 'warn'); return; } S.gold -= cost; Gm.clearCrime(); X.sfx?.('bell'); return { lines: ['It is done. Go home. And think about who had to clear up after you.'] }; } }, { t: 'Not today', then: () => null }] }); }
-function stock(e) {
-  const n = e.npc, st = npcSt(e);
-  if (X.shopClosed?.(n)) return st;
-  const due = st.delivery?.day ?? (st.stockDay || 0) + 2;
-  if (!st.stock || st.stockDay < 0 || dayOf() >= due) {
-    const old = st.stock || [];
-    st.stock = (n.sells || []).map(a => a.slice());
-    st.gold = (n.gold || 0) + (st.invest ? 400 : 0);
-    st.stockDay = dayOf();
-    X.stockUp?.(n, st);
-    for (const [id, , marks] of old) if (marks?.length) R.putRow(st.stock, id, marks.length, marks);
-  }
-  return st;
-}
 const willBuy = (n, d) => !d.quest && d.val > 0 && (n.fence || n.buys === 'all' || (Array.isArray(n.buys) ? n.buys.includes(catOf(d)) || n.buys.includes(d.type) : (n.sells || []).some(([id]) => ITEMS[id].type === d.type)));
 X.payDisplay = (e, price) => {
   const st = stock(e);

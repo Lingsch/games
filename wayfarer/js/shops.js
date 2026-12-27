@@ -51,6 +51,7 @@ X.stockUp = (n, st) => {
   if (thin) st.gold = round(st.gold * .5);
   const days = worst >= .6 ? 4 : worst > 0 ? 3 : 2;
   st.delivery = { day:thin ? b.tight + 7 : dayOf() + days, load };
+  X.planSupply?.(n, st.delivery, st.stock);
 };
 // A shortage raises the asking price. The merchant's offer is calculated
 // separately so the same shortage does not first depress the offer.
@@ -111,7 +112,7 @@ X.shopLine = n => {
       out.push(`There is ${v >= .6 ? 'hardly any' : 'not much'} ${WORD[k]} to be had here this week. Whoever brings some will be paid well for it.`);
   }
   if (route) {
-    const left = route.day - dayOf(), from = source[route.load];
+    const left = route.day - dayOf(), from = route.from === 'hollin' ? 'Little Hollin' : source[route.load];
     out.push(`The next delivery${from ? ' from ' + from : ''} is due ${left <= 0 ? 'today' : left === 1 ? 'tomorrow' : 'in ' + left + ' days'}.`);
   }
   return out.join(' ');

@@ -129,6 +129,7 @@ import { groundReady, groundRest, loadSurfaces } from './ground.js';
 import './art.js';      // Rod's modelled art over the drawn world: imported last, so it is set down after everything else
 import { loadFolk } from './folk.js'; import { warmWear } from './folkwear.js'; loadFolk().then(warmWear);      // Build 16.48: the people themselves
 import './everything.js';      // Build 16.47: a use for every object, wherever it stands: after the art, whose models it takes apart
+import './supplies.js';
 
 const fade = $('fade');
 let grounded = false, up = false, shown = 0, frames = 0, last = performance.now(), fpsN = 0, fpsT = 0;

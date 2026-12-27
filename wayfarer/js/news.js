@@ -3,6 +3,14 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.28.5",
+    "Produce on the Shrine Road",
+    [
+      "On delivery mornings, Linnet Ford carries apples and turnips from Little Hollin to Fenna in Halwick.",
+      "Fenna waits for the shipment before replenishing her produce. Trade shows where the next load is coming from."
+    ]
+  ],
+  [
     "Build 18.28.4",
     "A jar for Harron",
     [
