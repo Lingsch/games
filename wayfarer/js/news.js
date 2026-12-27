@@ -3,6 +3,14 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.28.2",
+    "At the counter",
+    [
+      "Coins for loose goods go to the merchant’s till even if you have never opened the Trade panel.",
+      "When a shop shuts, its loose goods stop offering purchases. Goods bought earlier stay off the shelf during the closure. Sneaking can still let you steal something, and the owner can still recognize it."
+    ]
+  ],
+  [
     "Build 18.28.1",
     "A new journey",
     [

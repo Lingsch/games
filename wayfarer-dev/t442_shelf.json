@@ -1,0 +1,15 @@
+{
+  "url": "wayfarer/index.html",
+  "viewport": [
+    950,
+    700
+  ],
+  "ready": "!!window.wf && !!document.querySelector('#title button')",
+  "timeout": 100,
+  "steps": [
+    {
+      "js": "(async()=>{\n  const {G,S,R,X,Gm,step}=wf;\n  R.newGame({name:'Shelf test',people:'human',calling:'sellsword',look:{seed:'shelf'}});\n  document.querySelector('#title').classList.add('hide');\n  G.titleCam=false;\n  S.opts.art=false;\n  Gm.startGame();\n  Gm.enterCell('in_store');\n  const c=G.cell,p=G.player,odda=G.ents.find(e=>e.key==='odda');\n  const items=c.objs.filter(o=>o.kind==='item'&&o.owner==='odda'&&!o.gone);\n  const a=items.find(o=>o.item==='f_apple'),b=items.find(o=>o.item==='f_bread');\n  const report={available:items.map(o=>[o.item,o.id]),odda:!!odda};\n  if(!a||!b)return window.shelfReport=report;\n  function near(o){\n    Object.assign(p,{x:o.x,z:o.z+.65,y:c.hgt(o.x,o.z+.65),yaw:Math.PI,act:null});\n    G.focus={ob:o};\n  }\n  function use(o){near(o);Gm.interact();}\n  near(a);\n  const offer=X.forSale(a,a.item,a.n);\n  if(!offer)throw Error('No price for Odda\u2019s apple');\n  const coins=S.gold,n=R.itemCount(a.item), theft=S.stats.stolen;\n  use(a);\n  report.first={cost:coins-S.gold,till:S.npc.odda?.gold??null,units:R.itemCount(a.item)-n,bought:a.gone,loss:S.stats.stolen-theft,price:offer.n,merchant:odda.npc.gold};\n  near(b);\n  const stale=X.forSale(b,b.item,b.n);\n  const afterBuy=S.gold;\n  S.world.biz.odda={shut:1,loss:3000};\n  report.closedLabel=Gm.focusInfo({ob:b}).verb;\n  report.closedQuote=X.forSale(b,b.item,b.n)?.n??null;\n  report.stale=stale?X.buyShelf(stale,b.item,b.n):null;\n  use(b);\n  report.blocked=!b.gone&&S.gold===afterBuy&&S.stats.stolen===theft;\n  if(!b.gone){\n    const before=R.itemCount(b.item);\n    p.sneak=true;use(b);p.sneak=false;\n    report.stolen={units:R.itemCount(b.item)-before,owner:S.inv.find(i=>i.id===b.item)?.origins?.at(-1)?.owner??null,gold:S.gold};\n  }\n  R.save();\n  report.saved=JSON.parse(localStorage.getItem(R.KEY)).world.taken[a.id]===1;\n  Gm.enterCell('vale');\n  Gm.passTime(5*24,false,true);\n  Gm.enterCell('in_store');\n  report.stockShut=!!S.world.taken[a.id] && G.cell.objs.find(o=>o.id===a.id)?.gone===true;\n  delete S.world.biz.odda.shut;\n  Gm.enterCell('vale');\n  Gm.enterCell('in_store');\n  report.stockOpen=G.cell.objs.find(o=>o.id===a.id)?.gone===false && !S.world.taken[a.id];\n  report.stolenStillGone=!!S.world.taken[b.id];\n  return window.shelfReport=report;\n})()\n",
+      "expect": "(()=>{const r=window.shelfReport,f=r?.first;return f?.bought&&f.cost===f.price&&f.till>=f.merchant+f.price&&f.units===1&&f.loss===0&&r.closedLabel==='Shop is shut'&&r.closedQuote===null&&r.stale===false&&r.blocked&&r.stolen?.units===1&&r.stolen.owner==='odda'&&r.stolen.gold===30-f.cost&&r.saved&&r.stockShut&&r.stockOpen&&r.stolenStillGone&&!window.wfErrors?.length})()"
+    }
+  ]
+}

@@ -18,12 +18,62 @@ const hash = s => { let h = 2166136261; s = String(s); for (let i = 0; i < s.len
 function trader(own) { const p = G.player, c = G.cell; if (!own || !p || !c || p.sneak || G.combatT > 0 || p.dead) return null; const ok = e => !e.dead && !e.gone && !e.asleep && !e.hostilePC && !e.alarm && hypot(e.x - p.x, e.z - p.z) < 12;
   const n = NPCS[own]; if (n) { if (!n.sells?.length || n.guard || !npcAlive(own)) return null; const e = G.ents.find(e => e.key === own && ok(e)); return e ? { e, n, k: own } : null; }
   if (own === 'town' && c.city && ROLE[c.city.role] && !['temple', 'guard', 'seat', 'school', 'bank', 'baths', 'stable'].includes(c.city.role)) { const i = c.city.house?.keeper, e = G.ents.find(e => e.city?.room && e.city.q?.i === i && ok(e)); if (!e) return null; const L = c.city.land, k = `cshop_${L.gx}_${L.gy}_${c.city.i}`; return { e, n: { id: k, faction: 'none' }, k }; } return null; }
-X.forSale = (o, id, n = 1) => { const d = ITEMS[id]; if (!d || d.quest || d.unique || !(d.val > 0) || id === 'gold' || /^k_|_key$/.test(id)) return null; const t = trader(o.owner); if (!t) return null; return { n: max(1, round(R.buyPrice(d, t.n) * n)), who: t }; };
+const shelfGood = id => {
+  const item = ITEMS[id];
+  return item && !item.quest && !item.unique && item.val > 0 && id !== 'gold' && !/^k_|_key$/.test(id);
+};
+X.shelfShut = (o, id) => !!(shelfGood(id) && !G.player?.sneak && X.shopClosed?.(NPCS[o.owner]));
+X.forSale = (o, id, n = 1) => {
+  if (!shelfGood(id) || X.shelfShut(o, id)) return null;
+  const who = trader(o.owner);
+  return who ? { n: max(1, round(R.buyPrice(ITEMS[id], who.n) * n)), who } : null;
+};
 const SOLD = ['That is {n}. Thank you.', 'It is {n}. Mind the step on your way out.', '{n}, please. I had just put that there.', 'Yes, you can have that one. It is {n}.', 'I would have wrapped it for you. It is {n}.', '{n}. There is another one at the back, if you like it.'];
 // true: it has been paid for, and it is yours. false: there is not enough in your purse
-X.buyShelf = (s, id, n = 1, where) => { if (S.gold < s.n) { X.toast?.(`It costs ${s.n} coin. You have ${S.gold}.`, 'warn'); X.sfx?.('deny'); return false; } S.gold -= s.n; const st = S.npc[s.who.k]; if (st && st.gold != null) st.gold += s.n; R.gain?.('merc', .3 + s.n / 60); X.sfx?.('coin'); if (where) (S.world.sold || (S.world.sold = {}))[where] = dayOf(); S.stats.shelf = (S.stats.shelf || 0) + 1; if ((s.who.e.saidT || 0) < G.time) { s.who.e.saidT = G.time + 6; s.who.e.yaw = Math.atan2(G.player.x - s.who.e.x, G.player.z - s.who.e.z); Gm.bark(s.who.e, SOLD[floor(random() * SOLD.length)].replace('{n}', `${s.n} coin`).replace(/^./, c => c.toUpperCase())); } return true; };
-// what has been bought off a shelf is there again after five days
-const back = c => { const B = S.world.sold; if (!B) return; for (const id in B) if (dayOf() - B[id] >= 5) { delete S.world.taken?.[id]; const o = (c?.objs || []).find(q => q.id === id && q.gone); if (o) { o.gone = false; if (o.mesh) o.mesh.visible = true; } if (!c || o || !c.objs) delete B[id]; } };
+X.buyShelf = (offer, _id, _quantity = 1, shelfId) => {
+  const { n: price, who } = offer;
+  if (X.shopClosed?.(who.n)) {
+    X.toast?.('The shop is shut.', 'warn');
+    return false;
+  }
+  if (S.gold < price) {
+    X.toast?.(`It costs ${price} coin. You have ${S.gold}.`, 'warn');
+    X.sfx?.('deny');
+    return false;
+  }
+  if (NPCS[who.k] && X.payDisplay) {
+    X.payDisplay(who.e, price);
+  } else {
+    S.gold -= price;
+    const till = S.npc[who.k];
+    if (till?.gold != null) till.gold += price;
+  }
+  R.gain?.('merc', .3 + price / 60);
+  X.sfx?.('coin');
+  if (shelfId) (S.world.sold ||= {})[shelfId] = dayOf();
+  S.stats.shelf = (S.stats.shelf || 0) + 1;
+  if ((who.e.saidT || 0) < G.time) {
+    const e = who.e;
+    e.saidT = G.time + 6;
+    e.yaw = Math.atan2(G.player.x - e.x, G.player.z - e.z);
+    const line = SOLD[floor(random() * SOLD.length)].replace('{n}', `${price} coin`);
+    Gm.bark(e, line.replace(/^./, c => c.toUpperCase()));
+  }
+  return true;
+};
+// Bought shelf goods can return on a later visit once the shop is open.
+function back(cell) {
+  const sold = S.world.sold;
+  if (!sold || !cell?.objs) return;
+  for (const object of cell.objs) {
+    if (!object.gone || sold[object.id] == null || dayOf() - sold[object.id] < 5) continue;
+    if (X.shopClosed?.(NPCS[object.owner])) continue;
+    delete S.world.taken?.[object.id];
+    delete sold[object.id];
+    object.gone = false;
+    if (object.mesh) object.mesh.visible = true;
+  }
+}
 on('enter', () => back(G.cell));
 // somebody has fetched it, and it stands where it always stood
 on('enter', () => { const B = S.world.thingsBack; if (!B?.length || !G.cell) return; for (const t of X.things?.IX?.get?.(G.cell)?.all || []) { const o = B.includes(t.id) && t.src.pot; if (!o || o.gone || t.x0 === undefined) continue; t.x = o.x = t.x0; t.y = o.y = t.y0; t.z = o.z = t.z0; if (o.mesh) o.mesh.position.set(o.x, o.y, o.z); } S.world.thingsBack = B.length > 40 ? B.slice(-20) : B; });
