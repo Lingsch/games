@@ -3,6 +3,14 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.25",
+    "A new journey",
+    [
+      "The Clerk now counts the threats that actually reached your world. A fight still to come can no longer be overlooked.",
+      "In New Game Plus you can adjust the pace of the kingdoms as soon as you start. Old wars and orders stay behind when they end."
+    ]
+  ],
+  [
     "Build 18.24",
     "What you left at home",
     [
