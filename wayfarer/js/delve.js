@@ -88,7 +88,12 @@ const TPL = {
 const BEATS = ['fight', 'trap', 'blades', 'rest', 'darts', 'ambush', 'crumble', 'vault', 'gauntlet', 'fight2'];
 const GATES = ['open', 'lever', 'open', 'key', 'brazier', 'open', 'block', 'lever', 'key', 'open'];
 const strSeed = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
-const dv = id => { const w = S.world.dv || (S.world.dv = {}); return w[id] || (w[id] = { g: {}, k: {}, b: {}, s: {} }); };
+function dv(id) {
+  const floors = S.world.dv ??= {}, st = floors[id] ??= {};
+  // Older floor records can have only some of the puzzle maps.
+  st.g ??= {}; st.k ??= {}; st.b ??= {}; st.s ??= {};
+  return st;
+}
 // ---------- lay a floor out ----------
 function layout(id, f) {
   { const r = DELVE[id].lay?.(f); if (r) return r; }      // the far lands' own ground plans (delveplan.js)
@@ -163,8 +168,22 @@ X.delveBlade = () => bladeMesh();
 const spikeMesh = () => mk(g => { if (put(g, 'd_spikes')) return; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) g.cone(.16, 1, 5, { p: [a * 1.1, .5, b * 1.1], col: [0x4a4a52, 0xc8c8d4] }); });
 function stairMesh(gb, x, z, up, c) { if (up && c ? stand(c, 'd_up', { p: [x, 0, z + .8], ry: Math.PI, t: [0xa8a8b0], sd: 1 }) : put(gb, up ? 'd_up' : 'd_down', { p: [x, 0, z + (up ? .8 : -.8)], ry: up ? Math.PI : 0, t: [0xa8a8b0] })) return; for (let i = 0; i < 4; i++) gb.box(2.4, .3 + i * .3, .45, { p: [x, (.3 + i * .3) / 2 * (up ? 1 : .4), z + (i - 1.5) * .42 * (up ? 1 : -1)], col: [0x4a4a50, 0x8a8a92] }); gb.plane(2.2, 2.6, { p: [x, 1.3, z + (up ? .9 : -.9)], r: [0, up ? Math.PI : 0, 0], col: up ? 0xcfe4f4 : 0x0a0a10, glow: up ? 1 : 0 }); }
 // ---------- which door leads where ----------
-X.cellRedirect = (id, at) => { const D = DELVE[id]; if (!D) return null; const from = G.cell; if (from?.dvOf === id) { (S.world.delved = S.world.delved || {})[id] = 1; return null; }
-  if (!at || !at.back || (S.world.delved || {})[id] || S.opts?.noDelve) return null; (S.world.dvIn = S.world.dvIn || {})[id] = { cell: from?.id || 'vale', back: at.back }; return `${id}_d1`; };
+X.cellRedirect = (id, at) => {
+  const from = G.cell, D = DELVE[id];
+  if (!from) {
+    // startGame restores the saved room and coordinates. A changed setting applies at the next outside door.
+    // A far heart opened directly in an older build may have saved its exit only in pos.out.
+    const land = D?.far || S.world?.far?.cur;
+    if (land && at?.back && /^fd[a-z]{4,5}$/.test(id) && !S.world.dvIn?.[id]?.back)
+      (S.world.dvIn ??= {})[id] = { cell: land, back: at.back };
+    return null;
+  }
+  if (!D) return null;
+  if (from.dvOf === id) { (S.world.delved ??= {})[id] = 1; return null; }
+  if (!at?.back) return null;
+  (S.world.dvIn ??= {})[id] = { cell: from.id, back: at.back };
+  return S.world.delved?.[id] || S.opts?.noDelve ? null : `${id}_d1`;
+};
 { const b0 = X.buildCell; X.buildCell = id => { const m = /^([a-z]+)_d(\d)$/.exec(id); return m && DELVE[m[1]] ? buildFloor(m[1], +m[2]) : b0?.(id) || null; }; }
 // arriving: stand at the right stair; make the guardian a guardian; nobody down here is weaker than you by much
 on('enter', () => { const c = G.cell, p = G.player; if (!c?.dv) return; if (c.cameUp && c.spots.down) { p.x = c.spots.down.x; p.z = c.spots.down.z; p.yaw = 0; } c.cameUp = false;

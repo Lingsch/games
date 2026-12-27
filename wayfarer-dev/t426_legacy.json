@@ -1,0 +1,28 @@
+{
+  "url": "wayfarer/index.html",
+  "viewport": [
+    1000,
+    640
+  ],
+  "ready": "!!window.wf && !!document.querySelector('#title button')",
+  "timeout": 90,
+  "steps": [
+    {
+      "js": "(()=>{\n  const {S,G,X,R,Gm}=wf;\n  const out={};\n  R.newGame({name:'Muir',people:'human',calling:'sellsword',look:{seed:'face1'}});\n  S.seed=357142;\n  S.world.flags.tutDone=1;\n  S.quests.first={st:100};\n  document.getElementById('title').classList.add('hide');\n  G.titleCam=false;\n  Gm.startGame();\n  S.opts.noDelve=true;\n  const back={x:2,z:62,yaw:Math.PI};\n  Gm.enterCell('mines',{back});\n  out.direct=G.cell.id==='mines' && R.save();\n  const saved=JSON.parse(localStorage.getItem(R.KEY));\n  S.opts.noDelve=false;\n  R.keepOpts();\n  if(!R.load()) throw Error('Cannot reload the direct entry');\n  Gm.startGame();\n  out.resume=G.cell.id;\n  out.sameRoom=S.cell===saved.cell && G.cell.id===saved.cell && G.player.x===saved.pos.x && G.player.z===saved.pos.z && G.player.yaw===saved.pos.yaw;\n  out.back=G.cell.backTo.z===back.z && !S.world.delved?.mines && !S.opts.noDelve;\n  out.quest=S.quests.first.st===100;\n  Gm.enterCell('vale',back);\n  Gm.enterCell('mines',{back});\n  out.nextDoor=G.cell.id==='mines_d1';\n  for(const o of G.cell.objs.filter(o=>o.name==='A Cold Brazier')) o.act();\n  const gate=G.cell.dv.gates.find(g=>g.open);\n  if(!gate || !R.save()) throw Error('Gate did not open or could not save');\n  S.opts.noDelve=true;\n  R.keepOpts();\n  if(!R.load()) throw Error('Cannot reload the open gate');\n  Gm.startGame();\n  out.floor=G.cell.id==='mines_d1' && S.opts.noDelve===true;\n  out.gate=G.cell.dv?.gates.some(g=>g.k===gate.k && g.open && g.col.off);\n  return window.legacy=out;\n})()",
+      "expect": "legacy.direct && legacy.sameRoom && legacy.back && legacy.quest && legacy.nextDoor && legacy.floor && legacy.gate && !(window.wfErrors||[]).length"
+    },
+    {
+      "js": "(()=>{\n  const {S,G,X,R,Gm}=wf;\n  const out={};\n  const saved=JSON.parse(localStorage.getItem(R.KEY));\n  const key=R.KEY;\n  const old={...saved,v:1};\n  localStorage.setItem(key,JSON.stringify(old));\n  out.refused=!R.load() && S.name===saved.name && localStorage.getItem(key)===JSON.stringify(old);\n  saved.skills.hafted={v:44,xp:2};\n  saved.skills.elem={v:28,xp:3};\n  for(const k of ['axe','mace','blast','touch','shaping']) delete saved.skills[k];\n  saved.maj=['hafted','elem','sword'];\n  delete saved.world.drops;\n  delete saved.runed;\n  delete saved.attr;\n  delete saved.world.dv.mines_d1.b;\n  delete saved.world.dv.mines_d1.s;\n  localStorage.setItem(key,JSON.stringify(saved));\n  if(!R.load()) throw Error('Cannot load compatible old save');\n  Gm.startGame();\n  out.skills=S.skills.axe.v===44 && S.skills.mace.xp===2 && S.skills.blast.v===28 && S.skills.touch.xp===3 && S.skills.shaping.v===28 && S.maj.join(',')==='mace,blast,sword';\n  out.migrated=S.attr!=null && S.runed!=null && Array.isArray(S.world.drops);\n  out.room=G.cell.id;\n  out.open=G.cell.id==='mines_d1' && G.cell.dv.gates.some(g=>g.open && g.col.off) && !!S.world.dv.mines_d1.b && !!S.world.dv.mines_d1.s;\n  S.opts.noDelve=false;\n  const stair=G.cell.objs.find(o=>o.deep && o.to==='mines');\n  if(stair){\n    Gm.enterCell(stair.to,{back:stair.back});\n    out.earned=G.cell.id==='mines' && S.world.delved?.mines===1;\n    Gm.enterCell('vale',stair.back);\n    Gm.enterCell(stair.to,{back:stair.back});\n    out.shortcut=G.cell.id==='mines';\n  }\n  return window.legacy=out;\n})()",
+      "expect": "legacy.refused && legacy.skills && legacy.migrated && legacy.open && legacy.earned && legacy.shortcut && !(window.wfErrors||[]).length"
+    },
+    {
+      "js": "(()=>{\n  const {S,G,X,R,Gm}=wf;\n  const out={};\n  const land=X.farLand(1,0);\n  Gm.enterCell(land.id,{x:0,z:10,yaw:Math.PI});\n  X.farLandTest.FS().cur=land.id;\n  const door=G.cell.objs.find(o=>o.hole && o.back);\n  if(!door) throw Error('No far dungeon');\n  S.opts.noDelve=true;\n  Gm.enterCell(door.to,{back:door.back});\n  const exit=()=>G.cell.objs.find(o=>o.kind==='door' && o.to===land.id);\n  const matches=()=>exit()?.at?.x===door.back.x && exit()?.at?.z===door.back.z;\n  out.farDirect=G.cell.id===door.to && matches();\n  out.door=door.back;\n  out.exit=exit()?.at;\n  out.saved=R.save();\n  return window.legacy=out;\n})()",
+      "expect": "legacy.farDirect && legacy.saved && !(window.wfErrors||[]).length"
+    },
+    {
+      "js": "(()=>{\n  const {S,G,X,R,Gm}=wf;\n  const out={};\n  const saved=JSON.parse(localStorage.getItem(R.KEY));\n  const door={to:saved.cell,back:saved.pos.out};\n  const land={id:saved.world.far.cur};\n  delete saved.world.dvIn;\n  localStorage.setItem(R.KEY,JSON.stringify(saved));\n  if(!R.load()) throw Error('Cannot select old far save');\n  document.getElementById('title').classList.add('hide');\n  G.titleCam=false;\n  S.opts.noDelve=false;\n  R.keepOpts();\n  if(!R.load()) throw Error('Cannot reload old far save');\n  Gm.startGame();\n  out.farRoom=G.cell.id===door.to;\n  const exit=()=>G.cell.objs.find(o=>o.kind==='door' && o.to===land.id);\n  out.farBack=exit()?.at?.x===door.back.x && exit()?.at?.z===door.back.z;\n  if(exit()){\n    G.focus={ob:exit()};\n    Gm.interact();\n  }\n  out.farExit=G.cell.id===land.id && G.player.x===door.back.x && G.player.z===door.back.z;\n  return window.legacy=out;\n})()",
+      "expect": "legacy.farRoom && legacy.farBack && legacy.farExit && !(window.wfErrors||[]).length",
+      "reload": true
+    }
+  ]
+}

@@ -3,6 +3,14 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.14",
+    "Back through the right door",
+    [
+      "A save made in the heart of a dungeon opens in that room even if you changed the dungeon setting between visits. Older floors missing a puzzle record can open again.",
+      "Leave a dungeon in the Far Lands and you come out at the entrance you used."
+    ]
+  ],
+  [
     "Build 18.13",
     "Fighting in a crowd",
     [
