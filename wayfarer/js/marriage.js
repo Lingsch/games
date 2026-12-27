@@ -186,7 +186,7 @@ for (const k in ROM) addCourt(k);
 function closeOthers(k) { for (const [o, r] of Object.entries(RM())) if (o !== k && r.s >= 1 && !r.end) { r.end = dayOf(); r.closed = 1; } }
 export function addLater(k) {
   topic(k, 'We should talk', () => st(k).closed && !st(k).told && npcAlive(k), ['I have heard about you, and about somebody else. No, it is all right. I would sooner have heard it from you. But I would sooner know than not.', 'We have always got on, you and I. I hope that we still shall. Come by sometimes. You need not stay long.'], () => { st(k).told = 1; });
-  topic(k, 'Come and live with me', () => spouse()?.k === k && HOMES.some(([, , ok]) => ok()), ['Where?'], null, () => [...HOMES.filter(([, , ok]) => ok()).map(([h, n]) => ({ t: n[0].toUpperCase() + n.slice(1), then: () => { spouse().home = h; return { lines: ROM[k].home }; } })), { t: 'Not yet.', then: () => null }]);
+  topic(k, 'Come and live with me', () => spouse()?.k === k && HOMES.some(availableHome), ['Where?'], null, () => [...HOMES.filter(availableHome).map(([h, n]) => ({ t: n[0].toUpperCase() + n.slice(1), then: () => { if (spouse()?.k !== k || S.world.lets?.[h]) return null; spouse().home = h; return { lines: ROM[k].home }; } })), { t: 'Not yet.', then: () => null }]);
   topic(k, 'Anything to eat?', () => spouse()?.k === k && spouse().fed !== dayOf(), () => [pick(['Sit down and eat something. You can tell me about it when you have finished. I will wait. I want to hear all of it.', 'I have made too much again. I always cook as if you were going to bring somebody. Take what is left with you, in the cloth.', 'Here. Still hot. Mind it.'])], () => { spouse().fed = dayOf(); R.addItem(ROM[k].meal, 1); });
   if (ROM[k].shop) topic(k, 'How is business?', () => spouse()?.k === k && (dayOf() - (spouse().paid ?? spouse().day)) > 0, () => [`It has gone quite well. This is your half: ${Math.min(30, dayOf() - (spouse().paid ?? spouse().day)) * ROM[k].shop} coin. I have written it all down, if you would like to look.`], () => { const n = Math.min(30, dayOf() - (spouse().paid ?? spouse().day)) * ROM[k].shop; spouse().paid = dayOf(); S.gold += n; X.sfx?.('coin'); });
 }
@@ -197,6 +197,7 @@ topic('maren', 'We are here to be married', () => { const w = S.world.wed; retur
   () => { const k = S.world.wed.k; S.world.spouse = { k, day: dayOf() }; delete S.world.wed; S.stats.married = dayOf(); R.journal(`I married ${NPCS[k].name} at the Temple of the Four.`); X.toast?.(`Married: ${NPCS[k].name}`, 'quest'); X.sfx?.('quest'); const s = S.npc[k] = S.npc[k] || {}; s.disp = Math.max(s.disp || 0, 40); });
 // where they are: at the date spot on the day, at the Temple on the wedding day, at home at night
 const HOMES = [['wallside', 'Wallside House', () => flag('ownWallside')], ['plothall', 'the house above the mill road', () => flag('plotHall')], ['cotD', "the Widow's Cottage", () => flag('ownCottage')], ['shome', 'the Harbour House in Saltmarrow', () => flag('ownSaltHouse')]];
+const availableHome = ([id, , owned]) => owned() && !S.world.lets?.[id];
 X.whereOver = (n, h) => {
   const k = n.id, r = RM()[k], w = S.world.wed;
   if (r && r.s === 2 && r.date === dayOf() && ROM[k] && h >= ROM[k].date.hours[0] - 1 && h < ROM[k].date.hours[1]) { const d = ROM[k].date; return { cell: d.cell, x: d.x, z: d.z, yaw: d.yaw }; }

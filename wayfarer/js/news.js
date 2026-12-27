@@ -3,6 +3,14 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.28",
+    "Coming home",
+    [
+      "Children no longer double up when a sibling arrives or vanish when you wait at home. Moving on ends a game of hide and seek, and a rented house stays off the list of homes you can offer your family.",
+      "A short wait charges thirst once. Time spent travelling and asleep counts toward spoilage. Turning Hardcore off stops food going bad. Freezing stops at a quarter of your health."
+    ]
+  ],
+  [
     "Build 18.27",
     "Through Rock-Mouth",
     [

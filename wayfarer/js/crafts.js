@@ -164,10 +164,17 @@ const WET = /ale|wine|milk|tea|water|cider|mead|juice|broth|soup|stew|beer/i;
   S.skin = w - 1; NN().thirst = Math.max(0, (NN().thirst || 0) - 40); X.sfx?.('drink'); X.toast?.(`You drink. ${S.skin} ${S.skin === 1 ? 'mouthful' : 'mouthfuls'} left.`); return true; }; }
 { const was = X.needK; X.needK = k => { const v = was ? was(k) : 1; if (!S.hardy) return v; const t = NN().thirst || 0; if (k === 'st') return v * (1 - Math.max(0, t - 50) / 250); if (k === 'hpr') return t > 85 ? 0 : v; return v; }; }
 { const was = X.needChips; X.needChips = () => { let h = was?.() || ''; if (S.hardy) { const t = NN().thirst || 0; if (t >= 80) h += '<span class="bad">Parched</span>'; else if (t >= 50) h += '<span class="bad">Thirsty</span>'; } return h; }; }
-{ let last = null, said = 0, fillT = 0; const was = X.questTick; X.questTick = dt => { was?.(dt); if (!S.hardy || !G.player || !S.world) { last = S?.clock; return; } const dm = S.clock - (last ?? S.clock); last = S.clock;
+// Waiting has already advanced thirst when the next frame runs.
+{ let last = null, said = 0, fillT = 0, world;
+  on('time', hours => {
+    if (S.hardy) NN().thirst = Math.min(100, (NN().thirst || 0) + hours * 60 * 100 / 1800);
+    last = S.clock;
+  });
+  const was = X.questTick; X.questTick = dt => { was?.(dt);
+    if (world !== S.world) { world = S.world; last = S.clock; said = 0; fillT = 0; }
+    if (!S.hardy || !G.player || !S.world) { last = S?.clock; return; } const dm = S.clock - (last ?? S.clock); last = S.clock;
     const n = NN(); if (dm > 0 && dm <= 120) n.thirst = Math.min(100, (n.thirst || 0) + dm * 100 / 1800); const p = G.player, c = G.cell;
     if ((fillT -= dt) < 0) { fillT = 1; const inWater = p.swim || (c?.water != null && p.y < c.water + .2), well = (c?.objs || []).some(o => (o.kind === 'well' || /well/i.test(o.name || '')) && Math.hypot(o.x - p.x, o.z - p.z) < 3);
       if ((inWater || well) && R.itemCount('f_waterskin') && (S.skin ?? 5) < 5) { S.skin = 5; X.toast?.('You fill your waterskin.', '', 'skin'); } if (inWater && (n.thirst || 0) > 30) n.thirst = Math.max(0, n.thirst - 3); }
     const l = n.thirst >= 80 ? 2 : n.thirst >= 50 ? 1 : 0; if (l > said) X.toast?.(l === 2 ? 'Your mouth is dry as dust. Drink something.' : 'You are thirsty.', 'warn'); said = l; }; }
 import { on } from './core.js';
-on('time', hours => { if (S.hardy) NN().thirst = Math.min(100, (NN().thirst || 0) + hours * 60 * 100 / 1800); });

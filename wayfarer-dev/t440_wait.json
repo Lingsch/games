@@ -1,0 +1,15 @@
+{
+  "url": "wayfarer/index.html",
+  "viewport": [
+    960,
+    640
+  ],
+  "ready": "!!window.wf && !!document.querySelector('#title button')",
+  "timeout": 300,
+  "steps": [
+    {
+      "js": "(async()=>{\n  const {S,G,X,R,Gm}=wf;\n  const {showHud,close}=await import('./js/ui.js'),{dayOf}=await import('./js/core.js'), {Q}=await import('./js/quests.js');\n  const C=X.cradleTest, out={}, check=(pass,msg)=>{out[msg]=!!pass}, near=(a,b)=>Math.abs(a-b)<1e-5;\n  const kids=()=>G.ents.filter(e=>e.kid&&!e.gone);\n  const rows=(c=G.cell)=>c.objs.filter(o=>o.id?.startsWith('kid_'));\n  const step=()=>X.questTick(1);\n  const render=G.renderer.render;G.renderer.render=()=>{};\n  try {\n    R.newGame({name:'Winter',people:'human',calling:'sellsword',look:{seed:'face1'}});\n    document.getElementById('title').classList.add('hide');G.titleCam=false;Gm.startGame();showHud(true);\n    S.opts.hints=false;S.opts.q=1;G.quality=1;S.world.flags.tutDone=1;S.world.fallOn=0;S.quests.first={st:100};close();\n    S.hardy=true;S.need={food:0,rest:0,cold:0,thirst:0};step();\n    const saved=()=>JSON.parse(localStorage.getItem(R.KEY));\n    const btn=k=>document.querySelector('#modal [data-a=\"'+k+'\"]') || document.querySelector('[data-a=\"'+k+'\"]');\n    const toggle=()=>{X.menu('system');btn('hardy').click();close();};\n    R.addItem('f_meat',1);X.cupTest.spoil();check(S.fresh?.f_meat?.length,'freshness seeded');\n    toggle();check(!S.fresh&&!S.hardy&&!saved().fresh&&!saved().hardy,'Hardy off clears freshness before save');\n    Gm.passTime(72,false,true);\n    toggle();check(S.hardy&&!S.fresh&&saved().hardy&&!saved().fresh,'Hardy on resets saved state');\n    X.cupTest.spoil();step();check(R.itemCount('f_meat')===1&&S.fresh?.f_meat?.length,'three days disabled preserves food');\n    const p=G.player;p.hp=10;p.mp=3;p.st=3;G.combatT=0;G.detected=false;p.swim=false;\n    const t0=S.time;X.wait();document.getElementById('rSl').value=1;btn('go').click();await new Promise(res=>setTimeout(res,950));\n    const snap=saved();step();\n    check(near(S.need.thirst,100/30)&&near(snap.need.thirst,S.need.thirst),'one hour thirst counted once and saved');\n    check(p.hp===R.maxHp()&&p.st===R.maxSt()&&p.mp===R.maxMp(),'Wait restores all resources');\n    check(snap.hp===p.hp&&snap.st===p.st&&snap.mp===p.mp,'Wait saves final resources');\n    check(R.load()&&S.hp===p.hp&&S.mp===p.mp&&S.st===p.st&&near(S.need.thirst,100/30),'reload matches Wait');\n    check(!(window.wfErrors||[]).length,'no runtime errors');\n    return window.test440={ok:Object.values(out).every(Boolean),checks:out,snapshot:[snap.hp,snap.st,snap.mp,snap.need.thirst]};\n  } finally {G.renderer.render=render}\n})()\n",
+      "expect": "window.test440?.ok===true"
+    }
+  ]
+}

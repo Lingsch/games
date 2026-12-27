@@ -16,14 +16,15 @@ const SAY = { food: ['You are getting hungry.', 'You are starving. Eat something
 const lvl = (k, v) => v >= 80 ? 2 : v >= 50 ? 1 : 0;
 X.needChips = () => { if (!S.hardy) return ''; const n = N(); let h = ''; for (const k in WORDS) { const l = lvl(k, n[k]); if (l) h += `<span class="bad">${WORDS[k][l - 1][1]}</span>`; } return h; };
 X.ate = d => { if (!S.hardy) return; const n = N(); n.food = Math.max(0, n.food - Math.min(45, 10 + (d.val || 2) * 2)); };
-let last = null, said = { food: 0, rest: 0, cold: 0 };
+let world, last = null, said = { food: 0, rest: 0, cold: 0 };
 function warm() { const c = G.cell, p = G.player; if (!c.outdoor) return true; return (c.fires || []).some(f => Math.hypot(f.x - p.x, f.z - p.z) < 6); }
 function tick(dt) {
+  if (world !== S.world) { world = S.world; last = S.clock; said = { food: 0, rest: 0, cold: 0 }; }
   if (!S.hardy || !G.player || !S.world) { last = S.clock; return; } const p = G.player, n = N(), dm = S.clock - (last ?? S.clock); last = S.clock; if (dm <= 0 || dm > 120) return;
   n.food = Math.min(100, n.food + dm * 100 / 2880); n.rest = Math.min(100, n.rest + dm * 100 / 2400);
   const h = hourOf(), night = h < 6 || h >= 20, tgt = warm() ? 0 : (night ? 62 : 12) + (X.wetNow?.() || 0) * 40 + (p.swim ? 30 : 0);
-  n.cold += (tgt - n.cold) * Math.min(1, dm * (tgt > n.cold ? .03 : .12));
-  if (n.cold > 85 && p.hp > R.maxHp() * .25) p.hp -= dt * .5;
+  n.cold = Math.min(100, n.cold + (tgt - n.cold) * Math.min(1, dm * (tgt > n.cold ? .03 : .12)));
+  if (n.cold > 85 && p.hp > R.maxHp() * .25) p.hp = Math.max(R.maxHp() * .25, p.hp - dt * .5);
   for (const k in said) { const l = lvl(k, n[k]); if (l > said[k]) X.toast?.(SAY[k][l - 1], 'warn'); said[k] = l; }
 }
 on('time', (hours, sleeping) => { if (!S.hardy) return; const n = N(); n.food = Math.min(100, n.food + hours * 60 * 100 / 2880); n.rest = sleeping ? Math.max(0, n.rest - hours * 14) : Math.min(100, n.rest + hours * 60 * 100 / 2400); if (sleeping || !G.cell?.outdoor) n.cold = 0; last = S.clock; });
