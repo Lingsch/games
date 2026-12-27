@@ -56,6 +56,12 @@ The fresh human Sellsword finished the toll-house on Fair and earned 40 coins fr
 
 **Next work.** Continue tracking earned resources past Halwick. 18.28.2 checks purchases of physical stock and deliveries. 18.28.3 checks existing saves, full-art performance and controls. 18.29 remains the feature-freeze review. Keep 19.0 pending.
 
+## Build 18.28.2 • December 27, 2026 CT
+
+[Release 09b81ed](https://github.com/Lingsch/games/commit/09b81ed56659af12b135013a01999385e9a729be) on main and gh-pages. [GitHub Pages deployed successfully](https://github.com/Lingsch/games/actions/runs/52090616838). Loose shop goods use the merchant till, stop offering a purchase during a closure, and stay sold out until a later open visit. Sneaking and theft marks continue to work. [Trade test results](https://github.com/Lingsch/games/blob/09b81ed56659af12b135013a01999385e9a729be/wayfarer-dev/trade-18.28.2.md).
+
+Odda sold the existing apple for two coins. The till went to 302. That sale did not create a theft record. An old quote failed after closure, and a different item was still stealable while sneaking. Confirmed the reopen and refill, with the stolen good still missing. Nearby purchases at Saltmarrow and Odda passed with partial art. The shortage and timed-delivery assertions passed. Physical supplier travel and full room coverage remain open.
+
 ## Test and publication log
 
 December 27, 2026 CT. Published through Build 18.28 on main and gh-pages. Reproducible tests live in [wayfarer-dev](https://github.com/Lingsch/games/tree/1af5c9c2014df9bc8d7c71c08ac7e74f833270a3/wayfarer-dev). Each result describes the tested portion of its row. Use isolated browser saves. Tests use targeted setup and time jumps unless stated. Browser logic checks often suppress idle drawing.

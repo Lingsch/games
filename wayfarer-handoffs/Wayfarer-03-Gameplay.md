@@ -1,5 +1,11 @@
 # Wayfarer | 03 • Gameplay & Engineering
 
+## Build 18.28.2 • December 27, 2026 CT
+
+[Release 09b81ed](https://github.com/Lingsch/games/commit/09b81ed56659af12b135013a01999385e9a729be) on main and gh-pages. [GitHub Pages deployed successfully](https://github.com/Lingsch/games/actions/runs/52090616838). Loose shop goods use the merchant till, stop offering a purchase during a closure, and stay sold out until a later open visit. Sneaking and theft marks continue to work. [Trade test results](https://github.com/Lingsch/games/blob/09b81ed56659af12b135013a01999385e9a729be/wayfarer-dev/trade-18.28.2.md).
+
+Odda sold the existing apple for two coins. The till went to 302. That sale did not create a theft record. An old quote failed after closure, and a different item was still stealable while sneaking. Confirmed the reopen and refill, with the stolen good still missing. Nearby purchases at Saltmarrow and Odda passed with partial art. The shortage and timed-delivery assertions passed. Physical supplier travel and full room coverage remain open.
+
 ## Build 18.28.1 • December 27, 2026 CT
 
 [Release 09eb44d](https://github.com/Lingsch/games/commit/09eb44d9673c71b344dd7e69d2b9acf295ec8ccb) on main and gh-pages. [Pages deployed successfully](https://github.com/Lingsch/games/actions/runs/52089833300). Continue preserves the choice to Wake up or Skip. The cell door and recovered starter kit survive a browser reload. A dungeon fire processes the hour through the shared time system, then saves the recovered resources. [Tests and reproduction notes](https://github.com/Lingsch/games/blob/09eb44d9673c71b344dd7e69d2b9acf295ec8ccb/wayfarer-dev/campaign-18.28.1.md).
