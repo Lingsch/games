@@ -50,10 +50,10 @@ topic('maren', 'The crypt is still open', cryptOpen,
 const hasMap = () => reached('graves', 50) && st('graves') < 100 && has('x_map_choir');
 topic('wick', "The Choir's map", hasMap,
   ["I’ll have that under the next coffin before anybody comes up for the service. Here’s sixty of my own for letting me see to it. I’d rather not have somebody coming up here with a list of names for me to dig round."],
-  () => { R.removeItem('x_map_choir'); pay(60); disp('wick', 15); setFlag('gravesEnd', 'wick'); set('graves', 100); R.journal('I gave the Choir\'s map to Wick Tallow, to bury under the next coffin. Someone called the Gravelord is buying the war dead.'); });
+  () => { if (!hasMap() || !R.removeItem('x_map_choir')) return; pay(60); disp('wick', 15); setFlag('gravesEnd', 'wick'); set('graves', 100); R.journal('I gave the Choir\'s map to Wick Tallow, to bury under the next coffin. Someone called the Gravelord is buying the war dead.'); });
 topic('ned', "Burn the Choir's map", hasMap,
   ["I’ve got a good fire for it. Are you sure you’ve read all you mean to read? If there’s anything there you want to ask somebody about you’ll have to do it from memory afterwards.", "That red bit held on quite a while. I had a mind to get the poker and turn it over and see what was on the back. I let it go. Here, you can have the pleasure of emptying it out."],
-  () => { R.removeItem('x_map_choir'); disp('ned', 10); setFlag('gravesEnd', 'burned'); set('graves', 100); R.journal('I burned the Choir\'s map at Ned Gravel\'s brazier. Nobody will dig by it again. Nobody in the Vale has read the part marked in red, either.'); });
+  () => { if (!hasMap() || !R.removeItem('x_map_choir')) return; disp('ned', 10); setFlag('gravesEnd', 'burned'); set('graves', 100); R.journal('I burned the Choir\'s map at Ned Gravel\'s brazier. Nobody will dig by it again. Nobody in the Vale has read the part marked in red, either.'); });
 { const s0 = QD.graves.stages[100]; QD.graves.stages[100] = () => flag('gravesEnd') === 'wick' ? 'Wick Tallow has the Choir\'s map, to bury under the next coffin. The Ossuary was next on it, in red.' : flag('gravesEnd') === 'burned' ? 'I burned the Choir\'s map. The Ossuary was next on it, in red, and I am the only one who saw that.' : s0(); }
 
 // ---------- Ned Gravel: what becomes of the six ----------
@@ -94,9 +94,12 @@ const hasDie = () => st('bones') === 30 && has('x_die');
 const quiet = (f, ...ids) => { setFlag(f); for (const k of ids) S.world.dead[k] = dayOf() + 9999; };
 topic('brann', 'Break this on your anvil', hasDie,
   ['I do not like the look of that. I do not like the weight of it either. It is heavier than a thing that size should be.', 'Stand back from the anvil. If it is going to be broken, it will be broken once, and all the way through.', 'There. Four pieces. They are going into the quench and then into the river, and I would thank you never to bring me another one.'],
-  () => { R.removeItem('x_die'); disp('ilse', -8); disp('brann', 8); setFlag('bonesEnd', 'broken'); quiet('wasteQuiet', 'oss1', 'oss2', 'wasterisen', 'wraith1'); set('bones', 100); R.journal('Brann Coldiron broke the coin die into four pieces on his anvil and put them in the river. Nobody paid me for it. Someone called the Gravelord, north of the pass, is still owed his tithe.'); });
+  () => { if (!hasDie() || !R.removeItem('x_die')) return; disp('ilse', -8); disp('brann', 8); setFlag('bonesEnd', 'broken'); quiet('wasteQuiet', 'oss1', 'oss2', 'wasterisen', 'wraith1'); set('bones', 100); R.journal('Brann Coldiron broke the coin die into four pieces on his anvil and put them in the river. Nobody paid me for it. Someone called the Gravelord, north of the pass, is still owed his tithe.'); });
 topic('maren', 'I will carry the die north myself', hasDie,
   ['Over the pass, to the one who is owed. You mean to put it into his hands, or to break it in front of him.', 'Then it is not buried and it is not broken. It is only carried, and everything depends on the one who carries it.', 'Do not sleep with it under your head. Do not let anyone strike a coin with it, least of all to see whether it still works.'],
-  () => { setFlag('bonesEnd', 'kept'); set('bones', 100); R.journal('I have kept the coin die. I mean to carry it north over the pass myself, to the one called the Gravelord, and end it where it starts.'); });
+  () => { if (!hasDie()) return; setFlag('bonesEnd', 'kept'); set('bones', 100); R.journal('I have kept the coin die. I mean to carry it north over the pass myself, to the one called the Gravelord, and end it where it starts.'); });
 { const s0 = QD.bones.stages[100]; QD.bones.stages[100] = () => flag('bonesEnd') === 'broken' ? 'Brann Coldiron broke the die on his anvil and put the pieces in the river. The pass stays shut. Whoever is north of it is still owed.' : flag('bonesEnd') === 'kept' ? (has('x_die') ? 'I have kept the die, and I am carrying it north myself. Whoever is north of the pass is still owed.' : 'I kept the die to carry north. I no longer have it.') : s0(); }
+const gravesGoal = QD.graves.localGoal, bonesGoal = QD.bones.localGoal;
+QD.graves.localGoal = c => gravesGoal(c) || (hasMap() && Q.speakTo('wick', 'ned'));
+QD.bones.localGoal = c => bonesGoal(c) || (hasDie() && Q.speakTo('brann'));
 X.choir2Test = { hasMap, hasDie, cryptOpen };

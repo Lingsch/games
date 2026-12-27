@@ -203,6 +203,8 @@ function startSwing(p, power) {
   p.st -= paid;
   p.act = { name: mv.n, t: 0, dur: (power ? .8 : .45) * mv.dur / sp * (weak ? 1.3 : 1), hitU: power ? .54 : mv.fin || mv === PLUNGE ? .52 : .45, kind: power ? 'power' : 'light', paid, weak, slow: .45, swing: true, mv, off: X.offSwing?.(p, power) || 0, yaw0: p.yaw, hits: mv.multi ? mv.multi.slice() : null, clip: clipOf(mv, mk) };
   { const a = p.act, reach = w ? w.reach : 1.25, t = foeAhead(p, reach + 2.4), far = t ? dist(t, p) - (t.r || .4) - reach * .62 : 0; a.foe = t; a.yaw0 = t ? Math.atan2(t.x - p.x, t.z - p.z) : aimYaw(p); a.step = mv.lunge || mv === PLUNGE ? 0 : t ? clamp(far, 0, power || mv.fin ? 1.7 : 1.15) : .30; a.near = t && mv.lunge ? Math.max(0, far) : null; p.readyT = 4; }
+  // Protect bystanders if a locked opponent slips away during the swing.
+  if (G.lockOn && !G.lockOn.dead && !G.lockOn.yielded) p.act.locked = G.lockOn;
   if (p.act.clip) p.act.hk = mv.multi ? mv.multi.slice() : [p.act.hitU];
   p.comboT = mv.fin ? 0 : 1.1; if (mv.fin) p.combo = -1; p.buf = 0;
 }
@@ -218,7 +220,10 @@ function playerHit(p) {
   const side = e => angDiff(a.yaw0 ?? p.yaw, Math.atan2(e.x - p.x, e.z - p.z)), within = (e, d) => mv.aoe ? d <= mv.aoe + e.r : d <= reach + e.r && Math.abs(side(e)) <= arc + (d < 1 ? .6 : 0);
   const strike = (e, d) => { if (e.dead || e.follower || e.dog || !openBlow(p, e)) return false;
     if (e.yielded && a.foe && a.foe !== e) return false;
-     if (!(e.hostilePC || hostile(e, p)) && (n > 0 || ((mv.all || mv.aoe) && G.lockOn !== e && list.some(([q, qd]) => qd < reach + 3 && (q.hostilePC || hostile(q, p)))))) return false;
+    if (!(e.hostilePC || hostile(e, p))) {
+      if (n > 0 || (a.locked && a.locked !== e)) return false;
+      if ((mv.all || mv.aoe) && G.lockOn !== e && list.some(([q, qd]) => qd < reach + 3 && (q.hostilePC || hostile(q, p)))) return false;
+    }
     let dmg = (w ? w.dmg : 3 + R.sk('unarmed') * .08) * (.55 + sv * .009) * (1 + (R.at('str') - 40) * .006) * (power ? 2.0 : 1) * (mv.dm || 1) * wk * (e.stun > 0 ? 1.4 : 1) * (a.weak ? .6 : 1) * (1 + R.fxP('fortDmg') / 100 + (fxHas(p, 'howl') ? .2 : 0)) * (X.treeDmg?.(skill, power) ?? 1) * (a.off ? X.offK?.(a.off) ?? 1 : 1) * rnd(.9, 1.1);
     if (mv.fin && R.hasPerk('blade', 1) && skill === 'blade') dmg *= 1.35; if (e.frozenT > 0) { dmg *= 2; e.frozenT = 0; e.stun = 0; X.toast?.('Shattered.', 'skill', 'shatter'); V.burst(e.x, e.y + 1, e.z, [.7, .9, 1], 14, 6); } p.hits = (p.hits || 0) + 1; if (R.hasPerk('blade', 4) && skill === 'blade' && p.hits % 5 === 0) dmg *= 2;
     const unaware = e.ai && !e.ai.tgt && !(e.ai.alertT > 0) && !perceives(e, p), o = { el: 'phys', melee: true, silver: w?.silver, magic: !!rune || !!p.bound, power, brk: mv.brk, kb: mv.kb || (power ? 1 : .35) }; if (mv.stag) o.stagger = mv.stag; o.big = !!mv.fin; o.edge = t === 'sword' || t === 'dagger' || t === 'axe' || t === 'spear';
@@ -466,7 +471,26 @@ export function castSpell(id, o = {}) {
     else if (sp.kind === 'bolt') bolt(p, sp, null, mul);
     else if (sp.kind === 'touch') { let t = null, bd = 2.8; for (const e of G.ents) if (e !== p && !e.dead && !e.yielded && e.team !== 'summon' && !e.follower && !e.dog && dist(e, p) < (e === G.lockOn ? 2.8 : bd) && Math.abs(angDiff(p.yaw, Math.atan2(e.x - p.x, e.z - p.z))) < 1 && openBlow(p, e)) { bd = dist(e, p); t = e; if (t === G.lockOn) break; } if (t) { X.spellAt?.(sp, t); if (sp.leechMp) { const m = Math.min(sp.leechMp * mul, t.mp ?? sp.leechMp); if (t.mp != null) t.mp = Math.max(0, t.mp - m); p.mp = Math.min(R.maxMp(), p.mp + m); } if (sp.grip && t !== p) { t.chill = (t.chillT > 0 ? t.chill || 0 : 0) + sp.grip - 1; t.chillT = 6; } const d = damage(p, t, sp.dmg * mul * (ELEMENTAL.includes(sp.sch) ? 1.15 : 1), { el: sp.el, magic: true, fx: sp.fx, stagger: sp.stag, kb: sp.stag ? .8 : 0 }); V.burst(t.x, t.y + 1, t.z, sp.col, 10, 4); if (sp.leech) { p.hp = Math.min(R.maxHp(), p.hp + d); V.heal(p.x, p.y, p.z, [.8, .4, 1]); } } X.sfx?.('cast'); }
     else if (sp.kind === 'wall') { if (!G.cell.outdoor) { X.toast?.('There is nothing here that will burn. You have to be outdoors.', 'warn'); ok = false; } else { const n = 5 + Math.round(sv / 25), fx = Math.sin(p.yaw), fz = Math.cos(p.yaw); for (let i = 0; i < n; i++) { const k = i - (n - 1) / 2; X.ignite?.(p.x + fx * 3.4 + fz * k * 1.5, p.z + fz * 3.4 - fx * k * 1.5, 2, 1.4); } X.sfx?.('fire'); } }
-    else if (sp.kind === 'gust') { V.burst(p.x + Math.sin(p.yaw) * 2, p.y + 1, p.z + Math.cos(p.yaw) * 2, sp.col, 20, 9); X.sfx?.('cast'); for (const e of G.ents) { if (e === p || e.dead || e.team === 'summon' || e.follower || dist(e, p) > 8 || Math.abs(angDiff(p.yaw, Math.atan2(e.x - p.x, e.z - p.z))) > .9 || !openBlow(p, e)) continue; damage(p, e, sp.dmg * mul, { el: 'storm', magic: true, kb: 4.5 + sv * .03, stagger: .5 }); } for (const b of G.cell.burns || []) if (Math.hypot(b.x - p.x, b.z - p.z) < 9) b.t = 0; for (const s of shots) if (s.owner !== p && Math.hypot(s.x - p.x, s.z - p.z) < 7) { s.vx *= -1; s.vz *= -1; s.owner = p; } }
+    else if (sp.kind === 'gust') {
+      V.burst(p.x + Math.sin(p.yaw) * 2, p.y + 1, p.z + Math.cos(p.yaw) * 2, sp.col, 20, 9);
+      X.sfx?.('cast');
+      const inCone = o => Math.abs(angDiff(p.yaw, Math.atan2(o.x - p.x, o.z - p.z))) <= .9;
+      for (const e of G.ents) {
+        if (e === p || e.dead || e.team === 'summon' || e.follower || dist(e, p) > 8 || !inCone(e) || !openBlow(p, e)) continue;
+        damage(p, e, sp.dmg * mul, { el: 'storm', magic: true, kb: 4.5 + sv * .03, stagger: .5 });
+      }
+      for (const b of G.cell.burns || []) if (Math.hypot(b.x - p.x, b.z - p.z) < 9) b.t = 0;
+      const hand = { x: p.x, y: p.y + (p.h || 1.7) * .68, z: p.z };
+      for (const s of shots) {
+        if (s.life <= 0 || s.owner === p || s.owner?.team === 'summon' || s.owner?.follower) continue;
+        const dx = s.x - p.x, dz = s.z - p.z;
+        // Deflect incoming shots in the visible cone. Leave outgoing fire alone.
+        if (Math.hypot(dx, dz) >= 7 || dx * s.vx + dz * s.vz >= 0 || !inCone(s) || shotBlocked(hand, s)) continue;
+        s.vx *= -1;
+        s.vz *= -1;
+        s.owner = p;
+      }
+    }
     else if (sp.kind === 'self') { if (sp.bound) { p.bound = { id: sp.bound, t: sp.dur }; X.regear?.(); } for (const f of sp.fx || []) R.applyFx(p, f[0] === 'heal' || f[0] === 'armor' || f[0] === 'ward' ? [f[0], Math.round(f[1] * mul), f[2]] : f); V.heal(p.x, p.y, p.z, sp.col); X.sfx?.(sp.fx?.[0]?.[0] === 'heal' ? 'heal' : 'cast'); }
     else if (sp.kind === 'area') { V.burst(p.x, p.y + .3, p.z, sp.col, 22, sp.area * 1.4); X.sfx?.('cast'); for (const e of G.ents) { if (e === p || e.dead || e.team === 'summon' || dist(e, p) > sp.area || !openBlow(p, e)) continue; if (sp.only === 'undead' && !e.def?.undead) continue; if (sp.grip) { e.chill = (e.chillT > 0 ? e.chill || 0 : 0) + sp.grip - 1; e.chillT = 6; } damage(p, e, (sp.dmg || 0) * mul, { el: sp.el || 'nature', magic: true, fx: sp.fx, kb: sp.quake ? 1 : .6, stagger: sp.quake }); } if (sp.quake) G.shake = .6; }
     else if (sp.kind === 'target') { let t = G.lockOn && !G.lockOn.dead ? G.lockOn : null, bs = 1e9; if (!t) for (const e of G.ents) { if (e === p || e.dead) continue; const d = dist(e, p), a = Math.abs(angDiff(G.camYaw + Math.PI, Math.atan2(e.x - p.x, e.z - p.z))); if (d < 20 && a < .5 && d + a * 20 < bs) { bs = d + a * 20; t = e; } }

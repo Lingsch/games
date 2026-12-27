@@ -10,6 +10,7 @@ import { ITEMS } from './data.js';
 import { NPCS, npcAlive } from './people.js';
 import { ROLE } from './cityfolk.js';
 import { touchable } from './tags.js';
+import { recordShelfSale, restockShelf } from './shopstock.js';
 const { max, min, abs, round, floor, random, hypot, PI } = Math, cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 const hash = s => { let h = 2166136261; s = String(s); for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); return (h ^ h >>> 15) >>> 0; };
 
@@ -50,8 +51,7 @@ X.buyShelf = (offer, _id, _quantity = 1, shelfId) => {
   }
   R.gain?.('merc', .3 + price / 60);
   X.sfx?.('coin');
-  if (shelfId) (S.world.sold ||= {})[shelfId] = dayOf();
-  S.stats.shelf = (S.stats.shelf || 0) + 1;
+  recordShelfSale(shelfId);
   if ((who.e.saidT || 0) < G.time) {
     const e = who.e;
     e.saidT = G.time + 6;
@@ -63,15 +63,9 @@ X.buyShelf = (offer, _id, _quantity = 1, shelfId) => {
 };
 // Bought shelf goods can return on a later visit once the shop is open.
 function back(cell) {
-  const sold = S.world.sold;
-  if (!sold || !cell?.objs) return;
+  if (!S.world.sold || !cell?.objs) return;
   for (const object of cell.objs) {
-    if (!object.gone || sold[object.id] == null || dayOf() - sold[object.id] < 5) continue;
-    if (X.shopClosed?.(NPCS[object.owner])) continue;
-    delete S.world.taken?.[object.id];
-    delete sold[object.id];
-    object.gone = false;
-    if (object.mesh) object.mesh.visible = true;
+    if (object.gone) restockShelf(object);
   }
 }
 on('enter', () => back(G.cell));

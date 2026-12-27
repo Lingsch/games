@@ -16,7 +16,8 @@ export const LANDNAME = { vale: 'The Vale', north: 'The Salt Coast', west: 'The 
 export const DAYS = 30;
 export const DONE = { north: () => !!flag('gravelordDead') || !!S.world.darkEnd, west: () => st('west12') === 100, south: () => !!flag('southDone'), east: () => !!flag('eastDone') };
 export const FALL = { north: 'necropolis', west: 'westRuin', south: 'godWoke', east: 'manyTitan' };
-export const fallen = k => !!flag(FALL[k]);
+// Unlike the four regions, the Vale can be restored by the Quiet.
+export const fallen = k => k === 'vale' ? !!S.world?.vfall?.fall && !S.world.vfall.clean : !!flag(FALL[k]);
 export const playerLand = () => { const c = G.cell, p = G.player; if (!c || !p) return 'vale'; if (c.outdoor) return landOf(p.x, p.z); const b = c.land ? null : c.backTo; return c.land || (b ? landOf(b.x, b.z) : 'vale'); };
 X.landName = (x, z) => LANDNAME[landOf(x, z)];
 X.playerLand = playerLand;

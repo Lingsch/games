@@ -3,6 +3,26 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.28.8",
+    "Markets and mixed fights",
+    [
+      "Paid goods return to open shop displays after five days. Stolen goods stay missing. The counter tells you when the shop is shut or the seller is away.",
+      "You can still buy a business in a surviving region after the Vale falls. Linnet stops carrying produce to an empty stall.",
+      "Gust sends incoming shots back through its forward arc. It leaves friendly shots and missiles behind walls alone.",
+      "When a locked target slips away during a swing, the blow can no longer land on a bystander instead."
+    ]
+  ],
+  [
+    "Build 18.28.7",
+    "From the toll-house to the Cinderlands",
+    [
+      "Follow the compass to the Gaoler, then the exit. Indoor markers point to people, including delivery recipients and employers. They also lead to Tally’s desk and the coin die. The map points to entrances.",
+      "If you reload before looting the Deacon, look for his key in his hall. The compass leads from the key to his coffer.",
+      "Leaving the Vale keeps your escape objective selected. Follow Gorrum’s next task or choose another. Inside the Heart of the Mountain, the compass guides you around the wall to the War-Engine.",
+      "Repeat hand-ins no longer pay out again for the Watch, the ledger, the Choir’s map, the die or Gorrum’s final reward. Shortages after the fall now reflect where you are."
+    ]
+  ],
+  [
     "Build 18.28.6",
     "Half a day in recovery",
     [

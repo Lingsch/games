@@ -1,4 +1,5 @@
 import { handReach } from './reach.js';
+import { recordShelfSale, restockShelf } from './shopstock.js';
 import {fitStockFruit} from './marketArt.js';
 import { gearGeometry, whenGear } from './gearart.js';
 import { M } from './toon.js';
@@ -159,6 +160,7 @@ export function syncDisplay(c) {
     }
   }
   c.display?.forEach(o => {
+    if (o.kind === 'display') restockShelf(o);
     const saved = S.world.displayPositions?.[o.id];
     const [x,y,z] = o.home;
     const support = c.table ? {...c.table.home,y:.82,hw:.8,hd:.45} : c.tableSurface;
@@ -182,9 +184,15 @@ const ray = new THREE.Raycaster();
 const cursor = new THREE.Vector2();
 let marker;
 function stall(c){
-  if(c?.outdoor && G.player && c.markets)
-    for(const m of c.markets.values())
-      if(m.root.visible && Math.hypot(G.player.x-m.x,G.player.z-m.z)<7) return m;
+  if (!c?.outdoor || !G.player || !c.markets) return;
+  for (const m of c.markets.values()) {
+    if (!m.root.visible || Math.hypot(G.player.x-m.x,G.player.z-m.z) >= 7) continue;
+    // A stall can stream in after entering the Vale, or be revisited on foot.
+    if (S.world.sold) {
+      for (const o of m.stock.values()) if (!o.mesh.visible) restockShelf(o);
+    }
+    return m;
+  }
 }
 function nearby(c){
   if(!c?.outdoor || !G.player || !c.frontages) return [];
@@ -423,25 +431,26 @@ export function pointDisplay() {
   G.focus = ob ? { ob, precise:true, tooFar:!ob.movable && !fixtureReach(ob) } : null;
 }
 function seller(o) {
-  if (X.shopClosed?.(NPCS[o.owner])) return null;
+  if (X.shopClosed?.(NPCS[o.owner]) || S.world.moved?.[o.owner]) return null;
   return G.ents.find(e => e.key === o.owner && e.npc && !e.dead && !e.gone && (!o.market || Math.hypot(o.x-e.x,o.z-e.z)<5) &&
     !e.asleep && !e.hostilePC && npcAlive(o.owner));
 }
 export function displayInfo(o) {
   const d = ITEMS[o.item], owner = NPCS[o.owner], red = !!G.player.sneak && !S.world.allMine;
-  const verb = !inRange(o) ? 'Move closer' : S.world.allMine ? 'Take' : red ? 'Steal' : !seller(o) ? 'Seller unavailable' :
+  const verb = !inRange(o) ? 'Move closer' : S.world.allMine ? 'Take' : red ? 'Steal' :
+    X.shopClosed?.(owner) ? 'Shop is shut' : !seller(o) ? 'Seller unavailable' :
     'Buy · ' + R.buyPrice(d, owner) + ' coin';
-  const hours = o.market && o.owner === 'dunstan' && npcAlive(o.owner) &&
+  const hours = o.market && o.owner === 'dunstan' && npcAlive(o.owner) && !S.world.moved?.[o.owner] &&
     ({ f_apple:'8 to noon', f_fish:'noon to 3 pm', g_spice:'3 to 6 pm' })[o.item];
   const sub = hours && verb === 'Seller unavailable' ? owner.name + ' · ' + hours : owner.name + ' · ' + d.wt + ' wt';
   return { name:d.name, verb, red, sub, val:d.val };
 }
 export function stockOnDisplay(e) {
   if (S.world.allMine || X.shopClosed?.(e.npc)) return [];
-  if (stall(G.cell) && S.opts.art!==false)
-    return [...stall(G.cell).stock.values()].filter(o=>o.mesh.visible && seller(o)===e);
-  if (!G.cell?.display || !G.cell.roomAsset?.visible || S.opts.art === false) return [];
-  return [...G.cell.display.values()].filter(o => o.kind === 'display' && o.owner === e.key && !S.world.taken[o.id]);
+  const stock = visibleStock(G.cell);
+  if (!stock) return [];
+  return [...stock.values()].filter(o => o.kind === 'display' && o.mesh.visible &&
+    !S.world.taken[o.id] && seller(o) === e);
 }
 export function transferDisplay(o, merchant, stolen = false) {
   const c=G.cell;
@@ -457,6 +466,7 @@ export function transferDisplay(o, merchant, stolen = false) {
     const price = R.buyPrice(d, merchant.npc);
     if (S.gold < price) { X.toast('Not enough coin.', 'warn'); return false; }
     X.payDisplay(merchant, price);
+    recordShelfSale(o.id);
   }
   if (S.world.displayPositions) delete S.world.displayPositions[o.id];
   S.world.taken[o.id] = 1;
@@ -500,7 +510,8 @@ export function useDisplay(commit) {
 function takeDisplay(o, commit) {
   const stolen = !!G.player.sneak && !S.world.allMine, merchant = seller(o);
   if (!S.world.allMine && !stolen && !merchant) {
-    X.toast?.(displayInfo(o).sub + ' · Seller unavailable.');
+    const { sub, verb } = displayInfo(o);
+    X.toast?.(sub + ' · ' + verb + '.');
     return true;
   }
   if (transferDisplay(o, merchant, stolen)) {

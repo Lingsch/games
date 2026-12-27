@@ -2,6 +2,23 @@
 import { S, X, dayOf } from './core.js';
 import { putRow } from './rules.js';
 
+// Only a paid purchase establishes a restock date. A taken flag by itself
+// can also mean theft, a deed pickup, or an older, unidentified removal.
+export function recordShelfSale(id) {
+  if (id) (S.world.sold ||= {})[id] = dayOf();
+  S.stats.shelf = (S.stats.shelf || 0) + 1;
+}
+
+export function restockShelf(o) {
+  const sold = S.world.sold;
+  if (sold?.[o.id] == null || dayOf() - sold[o.id] < 5) return;
+  if (X.shopClosed?.({id:o.owner}) || S.npc?.[o.owner]?.dead || S.world.moved?.[o.owner]) return;
+  delete S.world.taken?.[o.id];
+  delete sold[o.id];
+  o.gone = false;
+  if (o.mesh) o.mesh.visible = true;
+}
+
 export function stock(merchant) {
   const { key, npc } = merchant;
   const state = S.npc[key] ||= {};

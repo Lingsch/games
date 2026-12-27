@@ -11,10 +11,10 @@ import { BUILDINGS } from './places.js';
 import { MAPN } from './ui.js';
 
 const inVale = () => { const c = G.cell; return !!c && !c.far && (c.id === 'vale' || !c.outdoor); };
-const spot = k => G.cells.vale?.spots[k] || (BUILDINGS[k] ? (BUILDINGS[k].door || { x: BUILDINGS[k].x, z: BUILDINGS[k].z }) : null);
+const spot = k => BUILDINGS[k]?.door || G.cells.vale?.spots?.[k] || (BUILDINGS[k] ? { x: BUILDINGS[k].x, z: BUILDINGS[k].z } : null);
 // where someone is at this hour, as a spot the compass can point at
 function posOf(k) { const n = NPCS[k]; if (!n || !npcAlive(k)) return null;
-  try { const w = whereIs(n, hourOf()); if (w && !w.gone) { if (w.cell === G.cell?.id && w.x != null) return { x: w.x, z: w.z }; if (!inVale()) return null; if (w.cell === 'vale' && w.x != null) return { x: w.x, z: w.z }; if (w.cell?.startsWith('in_')) return spot(w.cell.slice(3)); return null; } } catch (e) { /* fall through */ }
+  try { const w = whereIs(n, hourOf()); if (w && !w.gone) { if (G.cell?.outdoor && w.cell === G.cell.id && w.x != null) return { x: w.x, z: w.z }; if (!inVale()) return null; if (w.cell === 'vale' && w.x != null) return { x: w.x, z: w.z }; if (w.cell?.startsWith('in_')) return spot(w.cell.slice(3)); return null; } } catch (e) { /* fall through */ }
   if (!inVale()) return null; return n.work?.cell === 'vale' && n.work.x != null ? { x: n.work.x, z: n.work.z } : spot(n.home); }
 const near = (list, p) => { let b = null, bd = 1e9; for (const m of list) { if (!m) continue; const d = Math.hypot(m.x - p.x, m.z - p.z); if (d < bd) { bd = d; b = m; } } return b; };
 
@@ -40,7 +40,12 @@ function jobMark(w) { const j = w.j, p = G.player; if (w.done) return posOf(w.bo
   if (j.t === 'dig' && inVale()) return spot('graveyard');
   if (j.t === 'kill' && j.mobs && G.cell?.outdoor) return near((G.ents || []).filter(e => !e.dead && !e.gone && j.mobs.includes(e.mk)), p);
   return null; }
-X.jobTasks = () => (X.workActive?.() || []).map(w => ({ id: 'job_' + w.h, name: `Work for ${w.n}`, text: w.done ? `Done. ${NPCS[w.boss]?.name || 'They'} will pay for it` : w.j.log, mark: jobMark(w) }));
+X.jobTasks = () => (X.workActive?.() || []).map(w => {
+  const who = w.done ? w.boss : w.j.t === 'carry' ? w.j.to : w.j.t === 'collect' ? w.j.from : null;
+  return { id: 'job_' + w.h, name: `Work for ${w.n}`,
+    text: w.done ? `Done. ${NPCS[w.boss]?.name || 'They'} will pay for it` : w.j.log,
+    mark: jobMark(w), localGoal: () => who && Q.speakTo(who) };
+});
 
 // ---------- being told where someone is ----------
 const DIRS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];

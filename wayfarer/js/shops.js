@@ -11,6 +11,8 @@ import * as F from './farscript.js';
 import { ITEMS } from './data.js';
 import { NPCS, npcAlive } from './people.js';
 import { fallen } from './lands.js';
+import { landOf } from './world.js';
+import { BUILDINGS } from './places.js';
 import { Q } from './quests.js';
 import { card, bind, open, close } from './ui.js';
 const { topic, pay } = Q, { max, min, round, floor, hypot, random } = Math, cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
@@ -238,9 +240,35 @@ let tW = 8; function bagStop() { const p = G.player, c = G.cell; if (!c?.outdoor
 const COST = n => round((600 + (n.gold || 100) * 7) / 50) * 50, YIELD = n => max(6, round((n.gold || 100) / 14)), HOW = { cheap: ['Cheap', .7, 1], fair: ['Fair', 1, 0], dear: ['Dear', 1.45, -1] };
 const MGR = ['edwin', 'ada', 'tobin', 'jory', 'pim', 'tam', 'nell'];
 const OWN = { shutQ: 'You have shut?', shut: ['I sold the scales this morning. It is a strange thing, to sell the scales. I did not know how to price them.', 'It was one thing after another that went, and each time I thought, well, that is the last. I could not buy any more to put in the window. I am not angry. I would only like to have been asked.'], buyQ: 'Would you sell me the business?', buy: ['Sell it? To you? ...I would have to think about who I would be, on a Monday.', 'It would be {c} coin. I would stay on, if you wanted, and stand where I always stand. I would only stop lying awake.'], shutBuy: ['You would open it again? It would be {c} coin, that is for the shelves, and for what I owe. I would come back and stand behind the counter. I would like that. I have been standing behind the kitchen table.'], sold: ['Then it is yours. There is a trick to the lock. I will show you. ...You will want to know everything about it, I suppose. The left-hand drawer sticks.'], poor: ['You have not got that. It is all right. I only said yes because I was sure that you would not.'], asQ: 'How is the shop?' };
+function canBuyShop(n) {
+  const k = n.id, b = BZ()[k];
+  if (b?.mine || !npcAlive(k) || S.world.moved?.[k]) return false;
+  // All four regions share the outdoor cell. Check the actual stall or
+  // shop location, independent of the player's location and the Vale's fate.
+  const spot = n.work?.cell === 'vale' ? n.work : BUILDINGS[n.home];
+  if (fallen(spot ? landOf(spot.x, spot.z) : 'vale')) return false;
+  return !!b?.shut || (S.npc[k]?.disp || 0) >= 30 && R.sk('merc') >= 20;
+}
 for (const k in NPCS) { if (!trader(k)) continue; const n = NPCS[k];
   topic(k, OWN.shutQ, () => !!BZ()[k]?.shut && !BZ()[k].saidShut, OWN.shut, () => { BZ()[k].saidShut = 1; });
-  topic(k, OWN.buyQ, () => !BZ()[k]?.mine && (BZ()[k]?.shut || (S.npc[k]?.disp || 0) >= 30 && R.sk('merc') >= 20) && !fallen('vale'), () => (BZ()[k]?.shut ? OWN.shutBuy : OWN.buy).map(t => say1(t, { c: price(k) })), null, () => [{ t: `Buy it (${price(k)} coin)`, then: () => { if (BZ()[k]?.mine) return null; const c = price(k); if (S.gold < c) return { lines: OWN.poor }; S.gold -= c; X.sfx?.('coin'); const b = BZ()[k] = BZ()[k] || { loss: 0 }; b.mine = dayOf(); b.shut = 0; b.loss = 0; b.tight = 0; b.paid = dayOf(); b.how = 'fair'; b.fund = 0; const st = S.npc[k] = S.npc[k] || {}; st.stockDay = -99; st.disp = (st.disp || 0) + 10; S.stats.shopsOwned = (S.stats.shopsOwned || 0) + 1; R.journal(`I have bought ${n.name}'s business.`); return { lines: OWN.sold }; } }, { t: 'Not today.', then: () => null }]);
+  topic(k, OWN.buyQ, () => canBuyShop(n),
+    () => (BZ()[k]?.shut ? OWN.shutBuy : OWN.buy).map(t => say1(t, { c: price(k) })), null, () => {
+      const c = price(k);
+      return [{ t: `Buy it (${c} coin)`, then: () => {
+        if (!canBuyShop(n) || price(k) !== c) return null;
+        if (S.gold < c) return { lines: OWN.poor };
+        S.gold -= c;
+        X.sfx?.('coin');
+        const b = BZ()[k] ||= {};
+        Object.assign(b, { mine: dayOf(), shut: 0, loss: 0, tight: 0, paid: dayOf(), how: 'fair', fund: 0 });
+        const st = S.npc[k] ||= {};
+        st.stockDay = -99;
+        st.disp = (st.disp || 0) + 10;
+        S.stats.shopsOwned = (S.stats.shopsOwned || 0) + 1;
+        R.journal(`I have bought ${n.name}'s business.`);
+        return { lines: OWN.sold };
+      } }, { t: 'Not today.', then: () => null }];
+    });
   topic(k, OWN.asQ, () => !!BZ()[k]?.mine, () => [report(k)], null, () => shopRows(k)); }
 const price = k => { const b = BZ()[k]; return b?.shut ? round(COST(NPCS[k]) * .6 / 50) * 50 : COST(NPCS[k]); };
 // what it has made since you last took the money: by how you set the prices, by who looks after the book, and by what there is to sell

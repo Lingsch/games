@@ -42,7 +42,14 @@ function next(A, s) { const n = s + 10; set(A.id, n > A.steps.length * 10 ? 100 
 { const b0 = X.board; X.board = o => { const r = b0?.(o); const A = ARR[X.playerLand?.()]; if (A) { const s = st(A.id), sp = A.steps[s / 10 - 1]; if (sp && sp[0] === 'b') next(A, s); } return r; }; }
 { let t = 0; const t0 = X.questTick; X.questTick = dt => { t0?.(dt); if ((t -= dt) > 0 || !S.world || !G.player || !G.cell) return; t = 2;
   const land = X.playerLand?.(), A = ARR[land];
-  if (A && !st(A.id) && G.cell.outdoor && !fallen(land) && (flag('tutDone') || st('first'))) { set(A.id, 10); const busy = /^(scatter|war_|hole_|rise_)/.test(S.track || '') && !(S.quests[S.track]?.st >= 99); if (!busy) S.track = A.id; X.toast?.(busy ? `${A.name}. It is in the journal, for when you would like it.` : `${A.name}. The line under the compass shows you where to begin. Tap it if you would like to follow something else.`, 'quest'); }      // the story that you are following stays the one that you follow
+  if (A && !st(A.id) && G.cell.outdoor && !fallen(land) && (flag('tutDone') || st('first'))) {
+    // The Vale escape and Harron's trap can already have set a destination.
+    const arriving = S.world.vfall?.fall?.exit === land || (land === 'east' && S.track === 'east2');
+    const busy = S.track === 'none' || (st(S.track) < 99 &&
+      ((arriving && st(S.track) > 0) || /^(scatter|war_|hole_|rise_)/.test(S.track || '')));
+    set(A.id, 10); if (!busy) S.track = A.id;
+    X.toast?.(busy ? `${A.name}. It is in the journal, for when you would like it.` : `${A.name}. The line under the compass shows you where to begin. Tap it if you would like to follow something else.`, 'quest');
+  }
   for (const k in ARR) { const B = ARR[k], s = st(B.id); if (!s || s >= 99) continue; const sp = B.steps[s / 10 - 1]; if (!sp) continue;
     if (fallen(k)) { set(B.id, 100); continue; }
     if (sp[0] === 'n' && !npcAlive(sp[1])) { next(B, s); continue; }       // nobody left to ask: move on

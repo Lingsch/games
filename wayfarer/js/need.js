@@ -18,7 +18,7 @@ const N = () => S.world.need || (S.world.need = { day: -9, had: [], back: [] }),
 
 // ---------- how hard it is ----------
 export function want(L = landHere()) { if (!S.world) return 0; const T = X.shopTest; let w = 0; if (T) { w += T.short('food', L) * .55; for (const k of ['fish', 'cloth', 'wood', 'metal', 'herbs', 'physic']) w += T.short(k, L) * .07; }
-  if (!L) { if (fallen('vale')) return 1; w += min(.3, Object.keys(S.world.mend || {}).length * .1); for (const k in S.world.biz || {}) if (S.world.biz[k].shut) w += .1; for (const l of ['north', 'west', 'south', 'east']) if (fallen(l)) w += .1; }
+  if (!L) { if (fallen('vale') && X.playerLand?.() === 'vale') return 1; w += min(.3, Object.keys(S.world.mend || {}).length * .1); for (const k in S.world.biz || {}) if (S.world.biz[k].shut) w += .1; for (const l of ['north', 'west', 'south', 'east']) if (fallen(l)) w += .1; }
   else { const id = `far_${L.gx}_${L.gy}`; if (X.cityHeld?.({ id, far: L })) w += .35; w += (hash(id + 'poor') % 100) / 500; } if (S.world.need?.ease && dayOf() - S.world.need.ease < 10) w -= .15; return max(0, min(1, w)); }
 X.want = () => want();
 // more goes missing: from the traders of the Vale, once in a while, and mostly something to eat

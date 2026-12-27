@@ -16,8 +16,9 @@ const segments = ROAD.slice(1).map(([x, z], i) => Math.hypot(x - ROAD[i][0], z -
 const length = segments.reduce((sum, span) => sum + span, 0);
 const shipment = () => S.npc?.[BUYER]?.delivery;
 const carried = route => route?.from === 'hollin' && Array.isArray(route.cargo);
+const destinationOpen = () => !fallen('vale') && npcAlive(BUYER) && !S.world.moved?.[BUYER];
 function available() {
-  return !fallen('vale') && npcAlive(CARRIER) && npcAlive(BUYER)
+  return destinationOpen() && npcAlive(CARRIER)
     && !(S.followers || []).includes(CARRIER) && S.follower !== CARRIER
     && !(S.npc[CARRIER]?.jail > dayOf()) && !S.npc[CARRIER]?.hostile
     && !S.world.moved?.[CARRIER];
@@ -46,7 +47,7 @@ X.supplyReady = (npc, route) => {
   return true;
 };
 X.receiveSupply = (npc, state, route) => {
-  if (npc.id !== BUYER || !carried(route)) return;
+  if (npc.id !== BUYER || !carried(route) || !destinationOpen()) return;
   for (const [id, count] of route.cargo) {
     const row = state.stock.find(row => row[0] === id);
     if (row) row[1] = count;
@@ -105,7 +106,15 @@ function updateCrate() {
 }
 function completeDueShipment() {
   const route = shipment(), npc = NPCS[BUYER];
-  if (!carried(route) || dayOf() < route.day || !npcAlive(BUYER)) return;
+  if (!carried(route)) return;
+  // Keep the normal stock timer if the buyer can no longer receive a crate
+  // at the Halwick stall. A displaced merchant may still trade elsewhere.
+  if (!destinationOpen()) {
+    delete route.from;
+    delete route.cargo;
+    return;
+  }
+  if (dayOf() < route.day) return;
   if (X.supplyReady(npc, route) && !X.shopClosed?.(npc)) stock({ key: BUYER, npc });
 }
 on('enter', () => { completeDueShipment(); updateCrate(); });

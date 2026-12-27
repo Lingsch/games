@@ -13,13 +13,35 @@ import { Q } from './quests.js';
 import { NPCS, whereIs } from './people.js';
 import { BUILDINGS } from './places.js';
 const { topic, st, set, flag, setFlag, pay, QD } = Q;
-const spot = k => G.cells.vale?.spots[k] || (BUILDINGS[k] ? (BUILDINGS[k].door || { x: BUILDINGS[k].x, z: BUILDINGS[k].z }) : null);
+const spot = k => BUILDINGS[k]?.door || G.cells.vale?.spots?.[k] || (BUILDINGS[k] ? { x: BUILDINGS[k].x, z: BUILDINGS[k].z } : null);
 const npcAt = k => { const n = NPCS[k]; if (!n) return null; try { const w = whereIs(n, hourOf()); if (w && w.cell === 'vale' && w.x != null) return { x: w.x, z: w.z }; if (w && w.cell && w.cell.startsWith('in_')) return spot(w.cell.slice(3)); } catch (e) { /* fall through */ } return n.work?.cell === 'vale' ? n.work : spot(n.home); };
-const LEADS = [['turnips', () => spot('farmN')], ['jam', () => spot('temple') || { x: 13, z: -20 }], ['graves', () => spot('graveyard')]];
-QD.first = { name: 'A Bad Night on the Kingsroad', mark: s => s === 20 ? npcAt('ilse') || spot('watch') : s === 30 ? { x: 6.8, z: -14 } : s === 40 ? npcAt('marta') || spot('inn') : s === 50 ? (() => { const p = G.player; let b = null, bd = 1e9; for (const [id, f] of LEADS) { if (st(id)) continue; const m = f(); if (!m) continue; const d = Math.hypot(m.x - p.x, m.z - p.z); if (d < bd) { bd = d; b = m; } } return b; })() : null,
+const LEADS = [['turnips', () => spot('farmN'), 'hartley'], ['jam', () => spot('temple') || { x: 13, z: -20 }, 'maren'], ['graves', () => spot('graveyard'), 'wick']];
+function firstContact() {
+  switch (st('first')) {
+    case 20: return Q.speakTo('ilse');
+    case 40: return Q.speakTo('marta');
+    case 50: return Q.speakTo(...LEADS.filter(([id]) => !st(id)).map(([, , who]) => who));
+  }
+}
+function nextLead() {
+  // Interior coordinates are room-relative. Measure from the doorway on the Vale map.
+  const room = G.cell?.id || '';
+  const p = room.startsWith('in_') && BUILDINGS[room.slice(3)]?.door || G.player;
+  if (!p) return null;
+  let nearest = null, best = Infinity;
+  for (const [id, mark] of LEADS) {
+    if (st(id)) continue;
+    const m = mark();
+    if (!m) continue;
+    const d = Math.hypot(m.x - p.x, m.z - p.z);
+    if (d < best) { best = d; nearest = m; }
+  }
+  return nearest;
+}
+QD.first = { localGoal: firstContact, name: 'A Bad Night on the Kingsroad', mark: s => s === 20 ? npcAt('ilse') || spot('watch') : s === 30 ? { x: 6.8, z: -14 } : s === 40 ? npcAt('marta') || spot('inn') : s === 50 ? nextLead() : null,
   stages: { 10: 'Break out of the cells under the old toll-house.', 20: () => flag('tutSkipped') ? 'Halwick is through the gate. Find Warden Ilse, Captain of the Watch: she likes to know who is in her town.' : 'Tell Warden Ilse in Halwick that Gilt raiders are holding people under the old toll-house.', 30: 'Read the Watch notice board in Halwick market. It is where paid work is posted.', 40: 'Ask Marta Vane at the Wrong Cat what is going on in the Vale. Innkeepers hear everything.', 50: 'There are three people who need somebody: the Hartleys, at the farm north-east of the town, about their turnips; Sister Maren, at the temple, who has something to be carried; and Wick, about the singing in the graveyard. Choose one of them.', 100: 'I know my way round Halwick. The rest is up to me.' } };
 X.guideStart = (s, skipped) => { if (skipped) setFlag('tutSkipped', 1); if (st('first') < s) set('first', s); S.track = 'first'; };
-topic('ilse', 'Raiders are holding people under the toll-house', () => st('first') === 20 && !flag('tutSkipped'), () => ['Under the toll-house? That is a mile from my gate. I have ridden past it twice a week for eleven years. I used to say good morning to the man at the door.', flag('tutRescued') ? 'Maren said they brought you in half dead. Sit down. I’ll have somebody up there before you’ve finished telling me.' : 'You got out by yourself. Sit down. No, do sit down, your hands are shaking. I ought to have found you. It ought not to have been you who came and found me.', 'This is yours. We pay it to anybody who finds one of their camps. I know that you did not go looking for it.', 'If you want some work then there is a board, in the market. I put the notices up myself. You can read it when you have slept.'], () => { pay(40); R.gain('speech', 4); set('first', 30); });
+topic('ilse', 'Raiders are holding people under the toll-house', () => st('first') === 20 && !flag('tutSkipped'), () => ['Under the toll-house? That is a mile from my gate. I have ridden past it twice a week for eleven years. I used to say good morning to the man at the door.', flag('tutRescued') ? 'Maren said they brought you in half dead. Sit down. I’ll have somebody up there before you’ve finished telling me.' : 'You got out by yourself. Sit down. No, do sit down, your hands are shaking. I ought to have found you. It ought not to have been you who came and found me.', 'This is yours. We pay it to anybody who finds one of their camps. I know that you did not go looking for it.', 'If you want some work then there is a board, in the market. I put the notices up myself. You can read it when you have slept.'], () => { if (st('first') !== 20 || flag('tutSkipped')) return; pay(40); R.gain('speech', 4); set('first', 30); });
 topic('ilse', 'I am new in Halwick', () => st('first') === 20 && !!flag('tutSkipped'), ['Then there are three things that you will want to know. The passes are shut. There is the Law, which has four articles, and I hold people to all of them. And if you need money then there is a board in the market, with work on it.', 'Please do not go near the Ossuary. I have lost two people up there. You can find out everything else by asking. They are good people here, and they like to be asked.'], () => set('first', 30));
 topic('marta', 'What is going on round here?', () => st('first') === 40, ['Sit down. You look as if you had slept in a cellar. ...You had? Then have some of this. I am not going to charge you for it. I know of three people who need somebody.', 'The Hartleys have a farm, north-east of the town. Something takes a row of their turnips, every night. She sits up with a lamp now, and she is not well.', 'Sister Maren, at the temple, has a jar that has to go up to the old man in the tower. Nobody else will take it, because he is rude to everybody. I think that he would mind very much if it did not come.', 'And there is Wick, who digs the graves. He says that he can hear singing up there, when it is dark. People laugh at him. I went up there with him, one night, and I have not laughed since.', 'You could go to any of them. Or you can stay here for a bit, and get warm. They will still be there in the morning.'], () => set('first', 50));
 { const b0 = X.board; X.board = o => { const r = b0?.(o); if (st('first') === 30) { set('first', 40); X.hint?.('board', 'Notice boards', 'Tap a notice to take it. Bounties pay on proof; the Watch-house pays out. Every town has a board, and they change.'); } return r; }; }
@@ -30,7 +52,13 @@ function tasks() { const out = []; { const d = X.dirTask?.(); if (d) out.push(d)
 const nearBoard = () => { const c = G.cells.vale, p = G.player; if (!c) return null; let b = null, bd = 1e9; for (const o of c.objs) if (o.kind === 'board') { const d = Math.hypot(o.x - (c === G.cell ? p.x : S.pos?.out?.x ?? 0), o.z - (c === G.cell ? p.z : S.pos?.out?.z ?? 0)); if (d < bd) { bd = d; b = o; } } return b; };
 // in a place that goes down: the next thing that opens the way on
 function delveGoal(c) { const id = c.dvId, D = c.dv, ob = k => c.objs.find(o => o.id === k); if (S.world.tutStash && c.dvOf === 'toll' && D.gates[0]?.open) { const o = ob(id + '_kit'); if (o) return { text: 'Take your things back from the pegs', x: o.x, z: o.z }; }
-  const g = D.gates.filter(g => !g.open).sort((a, b) => a.k - b.k)[0]; if (!g) { const o = c.objs.find(o => o.delve); return o ? { text: o.tut ? 'The way out is past the Gaoler' : 'The way down', x: o.x, z: o.z } : null; }
+  const g = D.gates.filter(g => !g.open).sort((a, b) => a.k - b.k)[0]; if (!g) {
+    const o = c.objs.find(o => o.delve);
+    if (!o) return null;
+    const boss = o.deep && G.ents.find(e => e.mini && !e.dead && !e.yielded);
+    if (boss) return { text: `Get past ${boss.name.replace(/^The /, 'the ')}`, x: boss.x, z: boss.z };
+    return { text: o.tut ? 'Leave the toll-house' : 'The way down', x: o.x, z: o.z };
+  }
   const stt = (S.world.dv || {})[id] || { k: {}, b: {} };
   if (g.type === 'cell') return { text: 'Get the cell door open: pick it or force it', x: g.x, z: g.z };
   if (g.type === 'lever') { const o = ob(`${id}_lev${g.k}`); return { text: 'Pull the lever to raise the gate', x: (o || g).x, z: (o || g).z }; }
@@ -38,12 +66,12 @@ function delveGoal(c) { const id = c.dvId, D = c.dv, ob = k => c.objs.find(o => 
   if (g.type === 'brazier') { const b = D.braz.find(b => b.rk === g.k && !stt.b[b.key]); return { text: 'Light every brazier', x: (b || g).x, z: (b || g).z }; }
   if (g.type === 'block') { const b = D.blocks.find(b => b.rk === g.k), pl = D.plates.find(q => q.rk === g.k); const near = b && pl && Math.hypot(G.player.x - b.x, G.player.z - b.z) < 3.4; return { text: 'Push the block onto the brass plate', x: (near ? pl : b || g).x, z: (near ? pl : b || g).z }; }
   return { text: 'Find the way on', x: g.x, z: g.z }; }
-function goal() { const c = G.cell, p = G.player; if (!c || !p) return null;
+function goal() { const c = G.cell, p = G.player; if (!c || !p || S.track === 'none') return null;
   if (c.dv && c.dvId) { const g = delveGoal(c); if (g) return { ...g, here: true }; }
-  if (S.track === 'none') return null; const T = tasks(); let t = T.find(t => t.id === S.track) || T.find(t => t.mark) || T[0];
+  const T = tasks(); let t = T.find(t => t.id === S.track) || T.find(t => t.mark) || T[0];
   if (!t) { if (!flag('tutDone') && !st('first')) return null; const b = nearBoard(); return b ? { text: 'Nothing in hand. Notice boards have work', x: b.x, z: b.z, here: c.outdoor } : null; }
   // An indoor objective belongs to this room. The world map keeps the entrance.
-  const local = !c.outdoor && QD[t.id]?.localGoal?.(c, p);
+  const local = !c.outdoor && (t.localGoal?.() || QD[t.id]?.localGoal?.(c, p));
   if (local) return { ...local, here: true, id: t.id };
   const op = c.outdoor || abroad(); return { text: short(t.text) || t.name, x: t.mark?.x, z: t.mark?.z, here: op && !!t.mark, away: !op && !!t.mark, id: t.id }; }
 // ---------- the line under the compass ----------
