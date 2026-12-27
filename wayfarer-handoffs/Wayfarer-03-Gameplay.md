@@ -1,8 +1,12 @@
 # Wayfarer | 03 • Gameplay & Engineering
 
-## December 27, 2026 CT • Feature completion
+## December 27, 2026 CT • Build 18.25
 
-[Approved 18-build roadmap](Wayfarer-18-Feature-Completion.md) • 18.12 through 18.29. Start with PC controls and performance, ordinary-damage group fights and existing dungeon saves. Build 19.0 depends on passing the listed completion checks.
+[Approved 18-build roadmap, results and outstanding checks](Wayfarer-18-Feature-Completion.md) • 18.12 through 18.29. Gameplay published through [619cc0a](https://github.com/Lingsch/games/commit/619cc0a186d0df06aca36c97e62f737d81e9dce6) on main and gh-pages.
+
+Pages succeeded for 18.14 and 18.18. Verified both branch heads and the changed file hashes through 18.25. The standard 155 simulations triggered 154 finales by day 600 and the remaining small map at day 657. Extra seed 982034 in a medium world with three active fronts is under investigation for a prolonged stalemate. No controller or full normal-speed campaign claim.
+
+**Next work.** Continue with 18.26 dialogue checks, 18.27 ordinary campaign combat, and 18.28 regressions. Hold 18.29 and 19.0 until the open checks are resolved.
 
 ## Build 18.11 • December 25, 2026 CT
 
