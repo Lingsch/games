@@ -3,6 +3,14 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.18",
+    "At the smithy",
+    [
+      "A smith pays a finished order once. The price on the tag includes the same deadline bonus you collect at the counter. Keep your equipped piece and hand over a spare.",
+      "Bring back unused supplies if you give up the job. The smith charges for what is missing, and leaves your pack alone if you cannot settle up."
+    ]
+  ],
+  [
     "Build 18.17",
     "When a shop runs short",
     [

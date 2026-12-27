@@ -9,6 +9,7 @@ import { ITEMS } from './data.js';
 import { NPCS, npcAlive } from './people.js';
 import { card, bind, open, close } from './ui.js';
 import { forgeOwner } from './forge.js';
+import { gradeOf, baseOf } from './grades.js';
 const { max, min, round, floor } = Math;
 const hash = s => { let h = 2166136261; s = String(s); for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); return (h ^ h >>> 15) >>> 0; };
 export const touchable = 1;
@@ -29,17 +30,82 @@ const benchOf = ob => { const k = forgeOwner(ob); if (k) return k; const c = G.c
 export function tagsOf(b) { if (!b) return null; const t = T()[b]; if (t && (t.w === week() || t.took != null)) return t; const s = `${S.seed || S.name}|${b}|${week()}`, sk = R.sk('smith'), pool = R.RECIPES.filter(r => r.st === 'smith' && /^(w|a|sh)_/.test(r.out[0]) && ITEMS[r.out[0]] && r.lv <= sk + 12 && !ITEMS[r.out[0]].unique && FOR.some(([re]) => re.source !== '.' && re.test(r.out[0]))); if (!pool.length) return null; const L = [], L0 = X.farLand && /^far_(\d+)_(\d+)/.exec(b) ? X.farLand(+RegExp.$1, +RegExp.$2)?.folkNames : null;
   for (let i = 0; i < 3; i++) { const r = pool[hash(s + i) % pool.length], id = r.out[0]; if (L.some(q => q.id === id)) continue; const A = FOR.map((q, j) => j).filter(j => FOR[j][0].source !== '.' && FOR[j][0].test(id) && !L.some(q => q.i === j)), d = ITEMS[id], g = min(2, max(0, floor((sk - r.lv) / 18) + (hash(s + i + 'g') % 3 === 0 ? 1 : 0))); L.push({ i: A.length ? A[hash(s + i + 'w') % A.length] : FOR.length - 1, id, g, pay: round(d.val * (.9 + g * .75) + 12 + r.lv * .8), who: L0?.length ? L0[hash(s + i + 'n') % L0.length].name : NAMES[hash(s + i + 'n') % NAMES.length] }); }
   return T()[b] = { w: week(), L, took: null, day: 0, done: [] }; }
-const gradeOf = id => { const m = /\+(\d)$/.exec(id); return m ? +m[1] : 0; }, base = id => id.replace(/\+\d$/, '');
-const fits = q => S.inv.filter(e => base(e.id) === q.id && gradeOf(e.id) >= q.g && e.n > (e.s || 0) && !R.isEquipped(e.id)).sort((a, b) => gradeOf(a.id) - gradeOf(b.id))[0];
+const spare = e => e ? max(0, e.n - (e.s || 0) - Object.values(S.eq).filter(id => id === e.id).length) : 0;
+const fits = q => S.inv.filter(e => baseOf(e.id) === q.id && gradeOf(e.id) >= q.g && spare(e)).sort((a, b) => gradeOf(a.id) - gradeOf(b.id))[0];
+const due = t => t.day + 10 - dayOf();
+const timeLeft = t => { const d = due(t); return d < 0 ? 'Late.' : d === 0 ? 'Due today.' : d === 1 ? 'Due tomorrow.' : d + ' days left.'; };
+const reward = (q, t, e) => round(q.pay * (due(t) < 0 ? .7 : 1) * (1 + (e ? gradeOf(e.id) - q.g : 0) * .2));
+const active = (b, t, i) => T()[b] === t && t.took === i && !t.done.includes(i);
+const where = b => NPCS[b] ? `${NPCS[b].name}’s bench` : `the forge in ${G.cell.city?.land?.town || G.cell.far?.town || G.cell.name}`;
 const needOf = q => R.RECIPES.find(r => r.st === 'smith' && r.out[0] === q.id)?.need || [], matText = q => needOf(q).map(([i, n]) => `${n} ${(ITEMS[i]?.name || i).toLowerCase()}`).join(', ');
+// Settle each material separately. A smith only buys replacements for what is missing.
+function returns(q) {
+  const needed = new Map(), goods = [];
+  for (const [id, n] of needOf(q)) needed.set(id, (needed.get(id) || 0) + n);
+  let cost = 0;
+  for (const [id, n] of needed) {
+    const count = min(n, spare(S.inv.find(e => e.id === id)));
+    if (count) goods.push([id, count]);
+    cost += (n - count) * (ITEMS[id]?.val || 1);
+  }
+  return { goods, cost: round(cost) };
+}
 const DONE = ['{W} turns it over, and tries the edge with a thumb, and does not say anything. Then the money is counted out on the bench, slowly.', '"That is it," says {W}. "That is just what I meant." It goes home under a coat.', '{W} has brought the wrong change, and will not hear of leaving it. In the end you are given a jar of plums as well.', '{W} asks who made it, and is told, and looks round the door to see what you look like.'];
-export function tagCard(ob, back) { const b = benchOf(ob), t = tagsOf(b); if (!t) return; const acts = {}, rows = t.L.map((q, i) => { if (t.done.includes(i)) return ''; const it = ITEMS[q.id], mine = t.took === i, ok = mine && fits(q), left = 10 - (dayOf() - t.day); acts['t' + i] = () => mine ? ok ? give(b, t, i, ok, back) : drop(b, t, i, ob, back) : t.took == null ? take(b, t, i, ob, back) : null; return `<div class="row${t.took != null && !mine ? ' off' : ''}" data-a="t${i}" style="flex-wrap:wrap"><span class="n">${esc(it.name)}, ${esc(GR[q.g])}<small>For ${esc(q.who)}. ${esc(FOR[q.i][1])}</small><small>${mine ? ok ? 'You have it with you. Hang it up.' : `You have taken this one. ${left > 0 ? `${left} day${left === 1 ? '' : 's'} left.` : 'It is late.'} Tap it to hang the tag back.` : `With it: ${esc(matText(q))}.`}</small></span><span class="v">${q.pay}c</span></div>`; }).join('');
+export function tagCard(ob, back) {
+  const b = benchOf(ob), t = tagsOf(b); if (!t) return;
+  const acts = {}, rows = t.L.map((q, i) => {
+    if (t.done.includes(i)) return '';
+    const mine = t.took === i, item = mine && fits(q), pay = mine ? reward(q, t, item) : q.pay;
+    let text;
+    if (item) text = `${timeLeft(t)} Hang it up with your ${ITEMS[item.id].name.toLowerCase()}.`;
+    else if (mine) {
+      const { cost, goods } = returns(q);
+      const price = cost ? `${goods.length ? 'the rest of the materials and ' : ''}${cost} coin` : 'the materials';
+      text = `${timeLeft(t)} Hang the tag back with ${price}.`;
+    } else text = `With it: ${matText(q)}.`;
+    acts['t' + i] = () => mine ? item ? give(b, t, i, item, back) : drop(b, t, i, ob, back) : take(b, t, i, ob, back);
+    return `<div class="row${t.took != null && !mine ? ' off' : ''}" data-a="t${i}" style="flex-wrap:wrap"><span class="n">${esc(ITEMS[q.id].name)}, ${esc(GR[q.g])}<small>For ${esc(q.who)}. ${esc(FOR[q.i][1])}</small><small>${esc(text)}</small></span><span class="v">${pay}c</span></div>`;
+  }).join('');
   const c = card({ title: 'Tags over the bench', cls: 'sm', body: `<p class="dim">Take one, and what it is made of comes with it. You can make it wherever there is a forge, and you have ten days.</p><div class="rows">${rows || '<p>There is only the string. There will be new ones next week.</p>'}</div>`, foot: '<button data-a="b">Back to the bench</button>' }); bind(c, { ...acts, b: () => { close(); back?.(); } }); open(c, { name: 'tags' }); X.sfx?.('page'); }
-function take(b, t, i, ob, back) { const q = t.L[i]; t.took = i; t.day = dayOf(); for (const [id, n] of needOf(q)) R.addItem(id, n); R.journal(`I have taken a tag from over the bench. ${cap(q.who)} wants ${GR[q.g]}: ${ITEMS[q.id].name.toLowerCase()}. ${FOR[q.i][1]} I have ten days.`); X.sfx?.('pick'); X.toast?.(`With it: ${matText(q)}.`, 'loot'); tagCard(ob, back); }
-function drop(b, t, i, ob, back) { const q = t.L[i], N = needOf(q), have = N.every(([id, n]) => R.itemCount(id) >= n), cost = have ? 0 : round(N.reduce((a, [id, n]) => a + (ITEMS[id]?.val || 1) * n, 0)); if (have) for (const [id, n] of N) R.removeItem(id, n); else { if (S.gold < cost) return X.toast?.(`What it was made of has been used up. That is ${cost} coin.`, 'warn'); S.gold -= cost; X.sfx?.('coin'); } t.took = null; X.toast?.(have ? 'You put it all back in the box.' : `${cost} coin, for the iron.`); tagCard(ob, back); }
-function give(b, t, i, e, back) { const q = t.L[i], late = dayOf() - t.day > 10, better = gradeOf(e.id) - q.g, pay = round(q.pay * (late ? .7 : 1) * (1 + better * .2)); R.removeItem(e.id, 1); S.gold += pay; t.done.push(i); t.took = null; X.sfx?.('coin'); R.gain?.('smith', 6 + q.g * 4); S.stats.tags = (S.stats.tags || 0) + 1; if (NPCS[b] && npcAlive(b)) { const s = S.npc[b] = S.npc[b] || {}; s.disp = (s.disp || 0) + (late ? 1 : 4); } const c = card({ title: ITEMS[q.id].name, cls: 'sm', body: `<p>${esc(cap(DONE[hash(b + i + t.w) % DONE.length].replace(/\{W\}/g, q.who)).replace(/^"(.)/, (m, a) => `"${a.toUpperCase()}`))}</p><p class="dim">${pay} coin.${late ? ' It was late, and that has been taken off.' : better > 0 ? ' It was better than what was asked for, and that has been put on.' : ''}</p>`, foot: '<button class="pri" data-a="x">Good.</button>' }); bind(c, { x: () => { close(); back?.(); } }); open(c, { name: 'tags' }); }
+function take(b, t, i, ob, back) {
+  if (tagsOf(b) !== t || t.took != null || t.done.includes(i)) return;
+  const q = t.L[i]; t.took = i; t.day = dayOf(); t.where = where(b);
+  for (const [id, n] of needOf(q)) R.addItem(id, n);
+  R.journal(`I took a tag for ${q.who} from ${t.where}. ${ITEMS[q.id].name}, ${GR[q.g]}. ${FOR[q.i][1]} I have until day ${t.day + 10} to bring it back.`);
+  X.sfx?.('pick'); X.toast?.(`With it: ${matText(q)}.`, 'loot'); tagCard(ob, back);
+}
+function drop(b, t, i, ob, back) {
+  if (!active(b, t, i)) return;
+  const { goods, cost } = returns(t.L[i]);
+  if (S.gold < cost) return X.toast?.(`You need ${cost} coin for the missing materials.`, 'warn');
+  for (const [id, n] of goods) R.removeItem(id, n);
+  if (cost) { S.gold -= cost; X.sfx?.('coin'); }
+  t.took = null;
+  X.toast?.(cost ? `${cost} coin for the missing materials.` : 'You put it all back in the box.');
+  tagCard(ob, back);
+}
+function give(b, t, i, e, back) {
+  if (!active(b, t, i)) return;
+  const q = t.L[i], late = due(t) < 0;
+  if (!e || fits(q) !== e || !R.removeItem(e.id, 1)) return;
+  const better = gradeOf(e.id) - q.g, pay = reward(q, t, e);
+  S.gold += pay; t.done.push(i); t.took = null; X.sfx?.('coin'); R.gain?.('smith', 6 + q.g * 4); S.stats.tags = (S.stats.tags || 0) + 1; if (NPCS[b] && npcAlive(b)) { const s = S.npc[b] = S.npc[b] || {}; s.disp = (s.disp || 0) + (late ? 1 : 4); } const c = card({ title: ITEMS[q.id].name, cls: 'sm', body: `<p>${esc(cap(DONE[hash(b + i + t.w) % DONE.length].replace(/\{W\}/g, q.who)).replace(/^"(.)/, (m, a) => `"${a.toUpperCase()}`))}</p><p class="dim">${pay} coin.${late ? ' It was late, and that has been taken off.' : better > 0 ? ' It was better than what was asked for, and that has been put on.' : ''}</p>`, foot: '<button class="pri" data-a="x">Good.</button>' }); bind(c, { x: () => { close(); back?.(); } }); open(c, { name: 'tags' }); }
 // a tag that has been taken and forgotten: after three weeks it is off the string, and the smith thinks the less of you
 on('time', () => { const A = S.world?.tags; if (!A) return; for (const b in A) { const t = A[b]; if (t.took != null && dayOf() - t.day > 21) { t.took = null; if (NPCS[b]) { const s = S.npc[b] = S.npc[b] || {}; s.disp = (s.disp || 0) - 6; } } else if (t.took == null && t.w < week() - 3) delete A[b]; } });
 // at the bench: a button with how many there are
-{ const was = X.craft; X.craft = (st, ob) => { was(st, ob); if (st !== 'smith') return; const m = document.getElementById('modal'), row = m?.querySelector('.body .chips'); if (!row || !m.querySelector('.body')) return; const t = tagsOf(benchOf(ob)); if (!t) return; const n = t.L.length - t.done.length, k = document.createElement('button'); k.dataset.tg = '1'; k.textContent = t.took != null ? 'Your tag' : `Tags (${n})`; k.addEventListener('click', e => { e.stopPropagation(); close(); tagCard(ob, () => X.craft(st, ob)); }); row.appendChild(k); }; }
+// The tag travels with the work. Only the original bench takes it back.
+{ const was = X.craft; X.craft = (st, ob) => {
+  was(st, ob); if (st !== 'smith' || G.menu !== 'craft') return;
+  const m = document.getElementById('modal'), row = m?.querySelector('.body .chips'); if (!row) return;
+  for (const [b, t] of Object.entries(S.world.tags || {})) {
+    if (t.took == null) continue;
+    const q = t.L[t.took], idx = R.RECIPES.findIndex(r => r.st === 'smith' && r.out[0] === q.id);
+    const name = m.querySelector(`[data-a="mk"][data-id="${idx}"] .n`);
+    if (!name) continue;
+    const note = document.createElement('small');
+    note.textContent = `Tag for ${q.who} · ${GR[q.g]} · ${t.where || NPCS[b]?.name || 'the original bench'} · ${timeLeft(t)}`;
+    name.appendChild(note);
+  }
+  const t = tagsOf(benchOf(ob)); if (!t) return;
+  const n = t.L.length - t.done.length, k = document.createElement('button'); k.dataset.tg = '1'; k.textContent = t.took != null ? 'Your tag' : `Tags (${n})`; k.addEventListener('click', e => { e.stopPropagation(); close(); tagCard(ob, () => X.craft(st, ob)); }); row.appendChild(k); }; }
 X.tagTest = { tagsOf, tagCard, benchOf, FOR, fits, take, give, drop, needOf };
