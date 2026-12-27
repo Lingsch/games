@@ -31,11 +31,72 @@ export function drawHall(w, h, px, mode, o = {}) {
   const g = x.createRadialGradient(cx, hz - dw * .5, dw * .2, cx, hz, Math.max(w, h) * .7); g.addColorStop(0, 'rgba(255,190,100,.42)'); g.addColorStop(.35, 'rgba(0,0,0,.06)'); g.addColorStop(1, 'rgba(5,3,8,.86)'); x.fillStyle = g; x.fillRect(0, 0, w, h);
   const s = x.createLinearGradient(0, 0, 0, h); s.addColorStop(0, 'rgba(8,6,12,.62)'); s.addColorStop(.4, 'rgba(8,6,12,0)'); s.addColorStop(1, 'rgba(8,6,12,.5)'); x.fillStyle = s; x.fillRect(0, 0, w, h); return c;
 }
-// Two pictures for the switch on the title
+// Mode tiles appear on the title screen and in an empty journal.
+// A pair of sevens is a Double, a legal slap with the starting rules.
+function doubleSevens(a) {
+  for (const side of [-1, 1]) {
+    a.at(side * 17, -10, 1, side * 15, b => {
+      const red = side > 0, face = red ? C.red : C.ink;
+      b.r(-21,-29,42,59,C.ink,1.4,null,4);
+      b.r(-21,-32,42,59,C.white,1.4,null,4);
+      b.r(-18,-29,36,53,null,.45,C.sand,2);
+      b.p('M-15 -25 H-1 V-22 L-9 -7 H-14 L-6 -21 H-15Z', face, 0);
+      b.at(8,-16,.15,0,q => P.suit(q,{s:red?'H':'S'}));
+    });
+  }
+  // Broad enamel rim and the same wedjat used by the Egyptian cards.
+  a.o(0,17.5,30,C.ink,1.35);
+  a.o(0,15,30,C.gold,1.4);
+  a.arc(0,15,27.5,193,341,1.7,C.goldhi);
+  a.arc(0,15,27.5,14,166,1.7,C.golddk);
+  a.o(0,15,25,C.lapis,1);
+  a.o(0,15,22.6,null,.6,C.turq);
+  a.at(-1,13,.414,0,b => {
+    const lw=b.lw;
+    b.lw=.96;
+    P.wedjat(b,{c:C.ink});
+    b.lw=.68;
+    P.wedjat(b,{c:'#ffcd57'});
+    b.o(2,-3,12.4,C.gold,1.25);
+    b.o(2,-3,7.8,C.ink,0);
+    b.o(5,-7,2.5,C.white,0);
+    b.lw=lw;
+  });
+}
+
 export function modeArt(w, h, px, mode) {
   if (mode === 'cheat') return westHall(w,h,px,true);
   if (mode === 'lie') return farmSwitch(w, h, px);
-  const c = canvas(w * px, h * px), x = c.getContext('2d'); x.scale(px, px); x.fillStyle = '#24449c'; x.fillRect(0, 0, w, h); const k = Math.min(w / 120, h / 100);
-  mural(x, w, h, px, 'm' + mode, a => { for (let i = 0; i < 16; i++) a.at(w / 2, h * .62, 1, i * 22.5, b => b.s(`-3,0! -${w * .12},-${h * 1.4}! ${w * .12},-${h * 1.4}! 3,0!`, '#2c52b4', 0));
-    if (mode === 'slap') { for (const [r, s, X] of [[7, 'S', -30], [7, 'H', -6]]) a.at(w / 2 + X * k * .8, h * .56, .7 * k, X / 3, b => P.card(b, { s })); a.at(w / 2 + 16 * k, h * .5, .92 * k, 24, b => P.hand(b)); }
-  }, { wear: .3 }); return c; }
+  const c = canvas(w * px, h * px), x = c.getContext('2d');
+  x.scale(px, px);
+  x.fillStyle = C.lapis;
+  x.fillRect(0, 0, w, h);
+  const k = Math.min(w / 111, h / 104);
+  mural(x, w, h, px, 'm' + mode, a => {
+    const sky = a.c.createLinearGradient(0,0,0,h);
+    sky.addColorStop(0,'#122256');
+    sky.addColorStop(.57,'#2761ac');
+    sky.addColorStop(.86,'#ffa951');
+    a.r(0,0,w,h,sky,0);
+    const ray = Math.max(w,h);
+    for (let i=0;i<16;i++) a.at(w/2,h*.65,1,i*22.5,b =>
+      b.s(`0,0! -${ray*.1},-${ray}! ${ray*.1},-${ray}!`,'#8cc9ff23',0));
+    // The desert extends past both edges even in landscape.
+    a.r(0,h*.785,w,h*.215,C.ochre,0);
+    a.at(w/2,h*.504,k,0,b => {
+      for(const side of [-1,1]) b.at(40*side,9,1,0,q => {
+        q.s('-23,21! 0,-8! 25,21!',C.goldhi,.9);
+        q.s('0,-8! 25,21! 7,21!',C.brick,.9);
+        q.s('-7,0! 0,-8! 7,0!',C.gold,.75);
+      },side<0);
+      for(const [x,y,s] of [[-45,-41,4.1],[38,-42,2.6],[49,-22,4],[-50,-15,2.4]]) {
+        b.at(x,y,s,0,q=>q.s('0,-1.3! .3,-.3 1,0! .3,.3 0,1.3! -.3,.3 -1,0! -.3,-.3',C.goldhi,0));
+      }
+      const d=w/k;
+      b.s(`-${d},41! -38,35 16,42 52,32 ${d},39! ${d},86! -${d},86!`, '#c3732a',0);
+      b.s(`-${d},48! -40,47 -10,44 48,51 ${d},45! ${d},86! -${d},86!`, '#a24f26',0);
+      doubleSevens(b);
+    });
+  }, { wear:.14 });
+  return c;
+}

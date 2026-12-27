@@ -1,6 +1,10 @@
 # Lie, Cheat and Slap handoff
 
-27 December 2026, version 3.6.3.
+27 December 2026, version 3.6.4.
+
+## 3.6.4 Slap title tile
+
+The Slap selector and the empty Slap journal now show the Eye of Horus in front of a pair of sevens. The cards demonstrate a Double. Both views use modeArt in src/art/hall.js. The in-game slap animation and three-game launcher artwork are unchanged.
 
 ## 3.6.3 Boss rules, market stock and item use
 
