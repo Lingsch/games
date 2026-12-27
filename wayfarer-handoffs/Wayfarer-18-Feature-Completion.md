@@ -70,6 +70,16 @@ Twenty-four gamepad checks passed with an injected standard mapping. The title o
 
 **Next work.** Continue the same Fair campaign from the first 100 earned coins in 18.28.4. Track gear, defeats, supplies and the regional ending without purse or experience grants. Use 18.28.5 to test a supplier moving actual goods between settlements, then broaden the object checks. Keep 18.29 for clean and existing save checks, a physical controller, full-art PC performance, and remaining Writing review before deciding whether 19.0 is ready.
 
+## Builds 18.28.4 and 18.28.5 • December 27, 2026 CT
+
+**18.28.4** protects Maren’s delivery parcel from ordinary food actions. Existing saves can deliver the old jar or ask Maren for a replacement. Quest and payout checks passed in three disposable slots. The quest replay reached 640 coins using supplied combat and pickup events. Hetta quoted 263 for the steel sword and kite shield. [Release dbf3797](https://github.com/Lingsch/games/commit/dbf379701f8c4feffca547a4abe49ded38392199) · [Pages deployment](https://github.com/Lingsch/games/actions/runs/52103277727) · [Campaign regression](https://github.com/Lingsch/games/blob/dbf379701f8c4feffca547a4abe49ded38392199/wayfarer-dev/campaign-18.28.4.md)
+
+**18.28.5** adds a saved produce shipment from Little Hollin to Fenna’s Halwick stall. Linnet Ford carries a crate along the Shrine Road. The stall receives a shipment once. Tests ran the Vale geometry and NPC movement, and checked reload, closure, absence, older shipment records and marked stolen goods. The tested delivery was 12 apples and four turnips. Other suppliers keep timed deliveries. The extended world regression also passed. [Release cdb5acd](https://github.com/Lingsch/games/commit/cdb5acd6a2cca5eae65f85c796b591d68ee85e81) · [Pages deployment](https://github.com/Lingsch/games/actions/runs/52103759915) · [Route regressions](https://github.com/Lingsch/games/blob/cdb5acd6a2cca5eae65f85c796b591d68ee85e81/wayfarer-dev/supply-18.28.5.md)
+
+**Fair combat check.** An isolated Sellsword used the starter iron sword, round shield and one healing draught to defeat Greymane at ordinary damage. The bounty brought the purse to 160. Ilse’s graveyard advance then brought it to 220. The Sellsword defeated the two guards in a separate Deacon chamber test and died with the Deacon still alive. The engine ran scripted movement and targeting, with assisted scene entry and dialogue. The test skipped the Catacombs approach and procedural floor, and it rendered no graphics. The complete creation-to-ending campaign, full-art PC performance and physical controller checks remain open.
+
+**Next work.** 18.28.6 continues the earned-gear campaign past the Catacombs, Vale fall and a regional ending. Record bought equipment, battle supplies, deaths and guidance. 18.28.7 broadens physical supplies and object checks in other settlements and follows up on mixed enemy groups. 18.29 verifies clean and upgraded saves and gathers physical PC and controller evidence. Bring in reviewed Writing and record the sign-off decision before 19.0.
+
 ## Test and publication log
 
 December 27, 2026 CT. Published through Build 18.28 on main and gh-pages. Reproducible tests live in [wayfarer-dev](https://github.com/Lingsch/games/tree/1af5c9c2014df9bc8d7c71c08ac7e74f833270a3/wayfarer-dev). Each result describes the tested portion of its row. Use isolated browser saves. Tests use targeted setup and time jumps unless stated. Browser logic checks often suppress idle drawing.
@@ -102,6 +112,6 @@ In 155 realm simulations, 154 reached a finale trigger by day 600 and one on day
 
 The new index reflects existing answers. The Writing ledger still has four batches closed with gaps, four without reports and one awaiting retest. No pending writing was approved. The new tests use disposable profiles. The art checkout was partial, and software rendering does not establish PC performance.
 
-**Next work.** Keep 18.29 open. Gameplay can continue repairs while the sign-off checks are open. Suggested next builds are 18.28.1 for a new character through one campaign on Fair using only earned money, gear and experience, 18.28.2 for physical supplier routes, trade and object access across settlements, and 18.28.3 for a clean and upgraded save comparison with a full-art PC and controller pass when hardware is available. Record when players can afford the eastern equipment, any guidance problems and all deaths. Keep remaining dialogue with Writing for review. Reserve 19.0 for a completed audit.
+**Open sign-off.** The current build queue is listed above. Reserve 19.0 for the completed audit.
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
