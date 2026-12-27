@@ -325,6 +325,10 @@ export function say(e, raw, labels = []) { const n = e.npc, text = String(raw ||
   // A direct question about recent events takes precedence over general
   // gossip, childhood memories and partial matches on other Talk buttons.
   if (!n.hailed && e.t !== 'mob') {
+    if (/^(?:what did you see me (?:take|steal)|did you see me (?:steal|take (?:it|anything))|what did i steal|did you see me use (?:a spell|magic))\??$/.test(text)) {
+      const memory = X.recalledLoss?.(e.key);
+      if (memory) return { lines:[memory] };
+    }
     const answer = X.valeRecall?.(e, text);
     if (answer) return answer;
     if (/^(?:what (?:has )?happened since|whats happened since|what(?:s| is) new|anything new|where did you go (?:when the vale fell|after the fall)|whats? changed since)\b/.test(text)) {

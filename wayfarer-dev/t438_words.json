@@ -1,0 +1,15 @@
+{
+  "url": "wayfarer/index.html",
+  "viewport": [
+    820,
+    530
+  ],
+  "ready": "!!window.wf && !!document.querySelector('#title button')",
+  "timeout": 180,
+  "steps": [
+    {
+      "js": "(async()=>{\n  const {R,Gm,S,G,X}=wf, {say}=await import('./js/lives.js'), {NPCS}=await import('./js/people.js');\n  const out=window.wordsTest={};\n  const check=(name,value)=>{out[name]=!!value;if(!value)throw Error(name)};\n  R.newGame({name:'Nell',people:'human',calling:'sellsword',look:{seed:'face1'}});\n  document.getElementById('title').classList.add('hide');G.titleCam=false;Gm.startGame();\n  const w=S.world;w.vfall={fall:{line:'river',moved:{}}};\n  const ask=(key,q)=>say({key,npc:NPCS[key],t:'npc'},q,['Trade','Spells','What happened?'])?.lines?.[0]||'';\n  const rows=[\n    ['bones','watch','ilse','Why did you break the die?','hammer'],\n    ['bones','temple','maren','Where is the die buried?','farthing'],\n    ['bones','gilded','thorne','How much was the coin die worth?','second bag'],\n    ['shore','watch','ilse','Did they believe us about the rats?','terrier'],\n    ['shore','osric','odd','How did Osric help you?','coat'],\n    ['shore','osric','plumb','Did Odd help?','wedge'],\n    ['shore','thorne','thorne','What happened to my timber?','rent'],\n    ['door','edda','edda','What did you ask Harron?','slept'],\n    ['door','you','corwin','Do you miss the ward?','candle'],\n    ['door','harron','corwin','Why did you take back the ward-book?','table'],\n    ['door','thorne','thorne','Did you read the ward book?','two hundred'],\n    ['flood','bell','maren','Why six bells?','dark'],\n    ['flood','boat','aldous','Why the lantern?','foot'],\n    ['flood','thorne','thorne','Why the toll?','gate']\n  ];\n  for(const [q,end,key,words,part] of rows){\n    S.quests[q]={st:100};w.flags[q+'End']=end;\n    check(q+end+key,ask(key,words).includes(part));\n    S.quests[q].st=10;\n    check(q+end+key+'Closed',!X.valeRecall({key},words));\n    S.quests[q].st=100;\n  }\n  check('fourChoices',rows.filter(a=>a[2]==='thorne').every(a=>ask(a[2],a[3]).includes(a[4])));\n  check('otherWard',!X.valeRecall({key:'corwin'},'Do you miss the ward?'));\n  w.missing=[{uid:'p1',owner:'odda',item:'f_apple',day:1,witnesses:['marta'],magic:true}];\n  check('identity',ask('marta','What did I steal?').includes('apple')&&!X.recalledLoss('odda'));\n  check('magic',ask('marta','Did you see me use a spell?').includes('with a spell'));\n  check('trade',say({key:'marta',npc:NPCS.marta,t:'npc'},'Trade',['Trade']).click?.test('Trade'));\n  return Object.assign(out,{ok:true});\n})()\n",
+      "expect": "window.wordsTest.ok && !(window.wfErrors||[]).length"
+    }
+  ]
+}

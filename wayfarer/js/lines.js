@@ -402,10 +402,43 @@ for (const row of reunions) topic(row[2], row[3], () => remembers(row), [row[4]]
 // Let a typed question reach the same answer before general childhood,
 // directions or trading keywords. Do not answer for another witness.
 const plainQuestion = q => q.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+// Short questions a returning traveller might ask. Keep each one tied to
+// its speaker and quest. Someone who sold two things to Thorne can ask
+// about either without being steered to his first reply.
+const reunionQuestions = {
+  bones: {
+    ilse: /^(?:why did you break (?:it|the die)|what about the hammer)$/,
+    maren: /^(?:where did you (?:hide|bury) (?:it|the die)|where is the die buried)$/,
+    thorne: /^(?:how much was the (?:coin )?die worth|would you have paid more for the die)$/
+  },
+  shore: {
+    ilse: /^(?:did they believe (?:you|us) about the rats|what about the rats)$/,
+    odd: /^(?:how did you get out in the dark|how did osric help you)$/,
+    plumb: /^(?:did odd help|how did odd do|what about the props)$/,
+    thorne: /^(?:what happened to my timber|did you charge rent for the timber)$/
+  },
+  door: {
+    edda: /^(?:what did you ask harron|did you ask harron about the ward)$/,
+    corwin: /^(?:do you miss the ward|did you miss the ward|why did you take back the ward book|what about the ward)$/,
+    thorne: /^(?:did you read the ward book|what did you do with the ward book)$/
+  },
+  flood: {
+    maren: /^(?:why (?:did you )?ring (?:the )?(?:flood )?bell (?:six times|twice)|why six bells)$/,
+    aldous: /^(?:why the lantern|why put the lantern (?:up front|in the bow))$/,
+    thorne: /^(?:why the toll|why charge a toll|what about the toll on the dyke)$/
+  }
+};
+function matchesReunion([quest, choice, who], q) {
+  if (who === 'corwin') {
+    if (q.includes('take back') && choice !== 'harron') return false;
+    if (q.includes('miss') && choice !== 'you') return false;
+  }
+  return reunionQuestions[quest]?.[who]?.test(q);
+}
 X.valeRecall = (e, text) => {
   if (!S.world.vfall?.fall) return null;
   const q = plainQuestion(text);
   const row = reunions.find(r => e.key === r[2] && remembers(r) &&
-    (q === plainQuestion(r[3]) || (r[0] === 'bones' && /^(what happened to|what became of|what did you do with) (?:the )?coin die$/.test(q))));
+    (q === plainQuestion(r[3]) || matchesReunion(r,q) || (r[0] === 'bones' && /^(what happened to|what became of|what did you do with) (?:the )?coin die$/.test(q))));
   return row ? { lines: [row[4]] } : null;
 };

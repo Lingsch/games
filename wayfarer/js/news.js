@@ -3,6 +3,14 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.26",
+    "Asking about the Vale",
+    [
+      "Ask in your own words about the flood bell, the ward, the timber or the coin die. The person who was there can answer the question you meant, even when you have several pieces of business together.",
+      "Ask a witness what they saw you take or whether they saw you use a spell. The answer depends on what that person actually saw."
+    ]
+  ],
+  [
     "Build 18.25",
     "A new journey",
     [
