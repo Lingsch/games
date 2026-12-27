@@ -16,7 +16,8 @@ import * as THREE from './three.js';
 import { G, S, X, on, emit, hash2, strSeed, dayOf, hourOf, isNight, fmtTime, angDiff, clamp, TAU, esc } from './core.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
-import { visibleStock, displayReach } from './objects.js';
+import { handReach } from './reach.js';
+import { visibleStock, displayReach, fixtureReach } from './objects.js';
 import * as C from './combat.js';
 import { V } from './vfx.js';
 import { ITEMS, LOOT } from './data.js';
@@ -130,6 +131,21 @@ function potThing(c, o) { let t = potsT.get(o); if (!t) { const n = o.T?.k || PO
 const BRK = { bale: 'hay', hay: 'hay', line: 'washing', crow: 'crow', shed: 'shed', stall: 'stall', mound: 'spoil', fence: 'fence', crop: 'wheat' };
 function brThing(c, o) { let t = brT.get(o); if (t) return t; if (o.ruin) return null; let k = o.key ? 'window' : BRK[o.name] || kindOfModel(o.build?.model); if (o.name === 'crop' && ITEMS.f_turnip && /turnip/.test(o.id + (o.drops?.[0]?.[0] || ''))) k = 'turnip'; if (!k || !KIND[k]) return null; const y = o.y ?? c.hgt(o.x, o.z), L = o.col || {}, long = k === 'fence' || k === 'washing';
   t = new Thing(c, k, o.x, o.key ? y + 1.1 : y, o.z, o.yaw || 0, L.hw || (long ? 1.9 : L.r || .7), k === 'washing' ? 1.9 : o.key ? 1 : 1.2, L.hd || (long ? .2 : L.r || .7), { br: o }, 'b' + o.id); if (o.key) { t.b = BUILDINGS[o.key]; t.hx = .5; t.hz = .15; } if (o.name === 'crop') t.give = o.drops?.[0]?.[0]; brT.set(o, t); return t; }
+// A distant latch, light or loose good is fair game. Climbing, sitting,
+// working a forge and other actions that need your body stay close.
+const remoteUse = new Set(['take', 'search', 'light', 'ring', 'lift']);
+function withinHand(t, p, d, magic, lifting = false, scale = 1) {
+  const u = t.d[1], normal = HANDS[u] || 1.5;
+  const lift = lifting || (t.src.pot && u !== 'search' && u !== 'sit');
+  const remote = magic && (lift || remoteUse.has(u));
+  if (d <= normal * (remote ? 1 : scale)) return true;
+  if (!remote) return false;
+  const weight = lift ? Math.max(1, 8 * t.hx * t.hz * t.h * 5) :
+    u === 'take' ? (ITEMS[itemOf(t)]?.wt || 0) * (t.o.n || 1) : 0;
+  return handReach(t, d, normal, true, weight, Math.hypot(t.x-p.x, t.z-p.z) - d);
+}
+const reachable = (t, p, lifting = false, scale = 1) => !t.off && !t.gone && t.c === G.cell &&
+  withinHand(t, p, reach(t, p)[0], R.hasFxP('farhand'), lifting, scale);
 const cand = [];
 // things somebody wrote down by hand come first: which uses each kind of those stands for, and how close it has to be
 const COVER = { container: ['search', .55], station: ['work', 1.9], seat: ['sit', .8], bed: ['sleep', 1.7], board: ['board', 1.8], well: ['drink', 1.8], shrine: ['pray', 2], lamp: ['light', 1.1], item: ['take', .3], sealed: ['look', 3], waystone: ['look', 2.4], boat: ['search', 3], dig: ['look', 1.2], casement: ['window', 1], display: ['take', .3] };
@@ -139,11 +155,11 @@ function covered(t, c) { if (t.cov) return true; const u = t.d[1]; for (const o 
 const EYE = { x: 0, y: 0, z: 0, fx: 0, fy: 0, fz: 1 }, WEAK = { look: 1, heavy: 1, climb: 1, stone: 1 };      // (a tower to look at never comes before its own door)
 X.thingFocus = (best, bs, choices) => { const p = G.player, c = G.cell, ix = c && IX.get(c); if (!ix || S.opts?.everything === false || p.carry || p.boat || p.swim || p.dead || p.seat || G.cut || G.combatT > 0 || G.lockOn || p.climb || p.glide) return best; if (p.ride) return best;
   let eye = null; if (S.opts?.fp && G.cam) { const e = G.cam.matrixWorld.elements; EYE.x = e[12]; EYE.y = e[13]; EYE.z = e[14]; EYE.fx = -e[8]; EYE.fy = -e[9]; EYE.fz = -e[10]; eye = EYE; }
-  const slow = (p.an?.speed || 0) < 2.4, far = R.hasFxP('farhand') ? 2.5 : 1; cand.length = 0;
-  const look = t => { if (!t || t.off || t.gone) return; const u = t.d[1], minor = t.o.small || t.src.wild; if (minor && !slow) return; const top = HIGH[u] || 2.25; if (t.y > p.y + top || t.y + t.h < p.y - .7) return; const H = (HANDS[u] || 1.5) * (u === 'take' ? far : 1), [d, a] = reach(t, p, eye); if (d > H || a > (d < .35 ? 2.2 : minor ? .8 : 1.35)) return;
+  const slow = (p.an?.speed || 0) < 2.4, far = R.hasFxP('farhand'); cand.length = 0;
+  const look = t => { if (!t || t.off || t.gone) return; const u = t.d[1], minor = t.o.small || t.src.wild; if (minor && !slow) return; const top = HIGH[u] || 2.25; if (t.y > p.y + top || t.y + t.h < p.y - .7) return; const [d, a] = reach(t, p, eye); if (!withinHand(t, p, d, far) || a > (d < .35 ? 2.2 : minor ? .8 : 1.35)) return;
     cand.push([d + a * (eye ? 2.2 : 1.1) + (LEAN[u] ?? .2) + (eye ? 0 : Math.max(0, Math.abs(t.y + Math.min(t.h, 1.4) * .5 - p.y - .9) - .5) * .3), t]); };
   const gx = Math.floor(p.x / CELL), gz = Math.floor(p.z / CELL); for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const t of ix.g.get((gx + i) * 8191 + gz + j) || []) if (Math.abs(t.x - p.x) < 12 && Math.abs(t.z - p.z) < 12 && !(t.src.slot && (t.src.slot.skip?.() || !X.artTest.artOn())) && !(t.src.whole && !t.src.whole.cur)) look(t);
-  for (const o of c.pots || []) if (!o.gone && !o.held && Math.abs(o.x - p.x) < 2.5 && Math.abs(o.z - p.z) < 2.5) look(potThing(c, o));
+  for (const o of c.pots || []) if (!o.gone && !o.held && Math.abs(o.x - p.x) < (far ? 8 : 2.5) && Math.abs(o.z - p.z) < (far ? 8 : 2.5)) look(potThing(c, o));
   if (c.outdoor) { for (const o of ix.near || []) if (!o.gone && (o.mesh || o.key)) look(brThing(c, o)); if (slow) for (const q of propsNear(p.x, p.z, 3.2)) if (!q.felled || X.propType?.(q) === 'stump') look(q.felled ? stumpOf(c, q) : wild(c, q)); }
   if (!cand.length) return best;
   cand.sort((a, b) => a[0] - b[0]);
@@ -173,7 +189,7 @@ X.thingInfo = t => { const o = t.o, r = rec(t), u = t.d[1], theirs = red(t); let
   if (t.src.pot && !['search', 'sit'].includes(u)) verb = 'Lift'; else if (u === 'light') verb = t.dark ? 'Light' : 'Snuff'; else if (u === 'search' && r?.c && !(S.world.cont[r.c] || []).some(a => a[1] > 0) && S.world.cont[r.c]) sub = 'empty'; else if (o.stay && picked(r) || (u === 'bush' || u === 'shake' || u === 'stones') && picked(r)) sub = 'picked over';
   const sale = u === 'take' && theirs && !o.stay && !o.x && X.forSale?.(t, itemOf(t), o.n || 1);      // wares.js: whoever stands behind the counter would take the money for it
   if (u === 'take' && theirs && !o.x) verb = sale ? 'Buy' : 'Steal'; if (u === 'work' && o.st === 'cook') verb = 'Cook'; if (u === 'spoil') verb = 'Dig'; if (t.k === 'spoil') verb = 'Dig';
-  const it = u === 'take' && !o.stay && !Array.isArray(o.it) && ITEMS[itemOf(t)]; const main2 = lifts(t) && verb !== 'Lift';
+  const it = u === 'take' && !o.stay && !Array.isArray(o.it) && ITEMS[itemOf(t)]; const main2 = lifts(t) && verb !== 'Lift' && reachable(t, G.player, true);
   return { name: t.k === 'fruit' && it ? it.name : t.name, verb, red: theirs && !sale && (u === 'take' || u === 'search'), sub, val: sale ? sale.n : it && !sub ? it.val * (o.n || 1) : 0, two: main2 ? 'Lift' : null }; };
 const FRUIT = c => { const r = parseInt(c[0], 16), g = parseInt(c[1], 16), b = parseInt(c[2], 16); return b > g && r > 7 || b >= g && g > r ? 'f_plum' : r > 12 && g > 11 ? 'f_pear' : r > 11 && g > 6 ? 'f_orange' : g >= r ? 'f_pear' : 'f_apple'; };
 function itemOf(t) { const it = t.give || t.o.it; if (it === 'fruit') return Math.max(t.hx, t.hz) > .16 && t.h > .22 && t.hx / t.hz < 1.5 && t.hz / t.hx < 1.5 ? 'f_melon' : FRUIT(t.col || 'f60'); if (Array.isArray(it)) return it[strSeed(t.id) % it.length]; return it; }
@@ -226,7 +242,7 @@ const USE = {
 // what the game already knows how to do with one of its own objects
 function use(ob, t) { const f = G.focus; G.focus = { ob: { ...ob, x: t.x, y: t.y, z: t.z, r: 3, id: t.id } }; Gm.interact(); G.focus = f; }
 function dig(t) { const o = t.src.br; if (!S.inv.some(e => ITEMS[e.id]?.tool === 'shovel')) { X.toast?.('Soft, and turned not long ago. A shovel would open it.', 'warn'); X.sfx?.('deny'); return; } G.player.act = { name: 'chop', t: 0, dur: .8, hitU: 2 }; X.sfx?.('land'); if (o) X.wreckTest.smash(o, 'hit'); G.focus = null; }
-X.useThing = t => { const p = G.player; if (!t || p.act || G.menu || p.dead) return; face(t); NEW(); if (t.src.pot && t.d[1] !== 'search' && t.d[1] !== 'sit') return lift(t); (USE[t.d[1]] || USE.look)(t); emit('use', t.k, t); };
+X.useThing = t => { const p = G.player; if (!t || p.act || G.menu || p.dead || !reachable(t, p)) return; face(t); NEW(); if (t.src.pot && t.d[1] !== 'search' && t.d[1] !== 'sit') return lift(t); (USE[t.d[1]] || USE.look)(t); emit('use', t.k, t); };
 // ---------- a tap on the thing itself ----------
 // A quick tap on the view means "that one": whatever is under the finger is used, and if it is too far off you walk to it first.
 const O3 = new THREE.Vector3(), D3 = new THREE.Vector3();
@@ -252,7 +268,7 @@ export function under(sx, sy, max = 15) { const p = G.player, c = G.cell, ix = c
   }
   for (const e of G.ents) { if (e === p || e.gone || !near(e.x, e.z) || e === p.ride) continue; if (e.dead ? !e.loot?.length : e.t !== 'npc' && !e.def?.pet && !e.def?.mount && !e.yielded && !X.canHail?.(e) || e.hostilePC && !e.dead) continue; const k = along(e.x, (e.y || 0) + (e.dead ? .3 : (e.h || 1.7) * .55), e.z, e.dead ? .7 : .55); if (k) take(k[0] - .3, { ent: e }); }
   return best; }
-const spot = f => f.ent || f.ob, inReach = (f, p) => f.thing ? reach(f.thing, p)[0] <= (HANDS[f.thing.d[1]] || 1.5) * .92 : f.ent ? Math.hypot(f.ent.x - p.x, f.ent.z - p.z) < 2.0 + (f.ent.r || .4) : f.ob.kind === 'display' ? displayReach(f.ob) : Math.hypot(f.ob.x - p.x, f.ob.z - p.z) < f.ob.r * .85;
+const spot = f => f.ent || f.ob, inReach = (f, p) => f.thing ? reachable(f.thing, p, false, .92) : f.ent ? Math.hypot(f.ent.x - p.x, f.ent.z - p.z) < 2.0 + (f.ent.r || .4) : f.ob.kind === 'display' ? displayReach(f.ob) : fixtureReach(f.ob, undefined, .85);
 let goal = null; const busy = p => p.dead || G.menu || G.cut || p.act || p.boat || p.swim || p.climb || p.glide || p.ride || p.seat || G.combatT > 0 || G.lockOn;
 const doIt = f => { const p = G.player, s = spot(f); p.yaw = Math.atan2(s.x - p.x, s.z - p.z); // Tapping a stall points at the goods. Confirm price or theft before transferring.
   if (f.ob?.kind === 'display') return X.nearby?.(f.ob);
@@ -261,7 +277,7 @@ X.tapWorld = (sx, sy) => { const p = G.player; goal = null; if (!p || busy(p) ||
 // walking there: the stick is moved for you, and lets go the moment you touch it yourself
 X.walkStep = (I, own) => { if (!goal) return; const p = G.player, f = goal.f, s = spot(f); if (own || !p || busy(p) || s.gone || s.off || I.jumpTap || I.atk) { goal = null; return; } if (inReach(f, p)) { goal = null; I.mx = I.my = 0; p.an.speed = 0; doIt(f); return; }
   const dx = s.x - p.x, dz = s.z - p.z, d = Math.hypot(dx, dz), a = G.camYaw; if (d < goal.d - .15) { goal.d = d; goal.stuck = 0; } else goal.stuck++; goal.t++; if (goal.stuck > 45 || goal.t > 900) { goal = null; return; } const k = d > 3 ? .92 : .6, ux = dx / d, uz = dz / d; I.mx = (Math.cos(a) * ux - Math.sin(a) * uz) * k; I.my = -(Math.sin(a) * ux + Math.cos(a) * uz) * k; I.sprint = false; };
-X.useTwo = () => { const t = G.focus?.thing; if (!t || G.player.act || G.menu || !lifts(t)) return false; face(t); lift(t); return true; };
+X.useTwo = () => { const t = G.focus?.thing; if (!t || G.player.act || G.menu || !lifts(t) || !reachable(t, G.player, true)) return false; face(t); lift(t); return true; };
 
 // ---------- lifting ----------
 // The thing becomes one of the loose pots of touch.js, which can already be carried, set down and thrown.

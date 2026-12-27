@@ -2,7 +2,7 @@ import { onBack, shieldBack } from './swim.js';
 import {farLook} from './creation.js';
 import {frame as portraitFrame} from './studio.js';
 import { fillChest, tickChest } from './chests.js';
-import { approachGoods, byOrchard, tidyDisplay, clearCloseView, endMove, pointDisplay, useDisplay, displayInfo, syncDisplay, visibleStock, displayReach } from './objects.js';
+import { approachGoods, byOrchard, tidyDisplay, clearCloseView, endMove, pointDisplay, useDisplay, displayInfo, syncDisplay, visibleStock, displayReach, fixtureReach } from './objects.js';
 // Wayfarer: the running world. You, the camera, everyone's day, doors and rooms, what you can touch, what the Watch
 // thinks of it, and the passing of time.
 import * as THREE from './three.js';
@@ -311,7 +311,7 @@ function scanFocus(choices) {
   let count = 0;
   const p = G.player, c = G.cell; let best = null, bs = 1e9; const far = R.hasFxP('farhand') ? 4 : 1, fy = p.yaw;
   for (const o of c.objs) { if (o.gone) continue; const dx = o.x - p.x, dz = o.z - p.z; if (dx > 8 * far || dx < -8 * far || dz > 8 * far || dz < -8 * far) continue; if (o.kind === 'plant' && X.picked(o.id)) continue; if (o.kind === 'dig' && S.world.flags['dug_' + o.id]) continue;
-    const d = Math.hypot(dx, dz); if (d > o.r * (o.kind === 'item' || o.kind === 'container' ? far : 1) || Math.abs((o.y || 0) - p.y) > 3.6) continue; const a = d < .7 ? 0 : Math.abs(angDiff(fy, Math.atan2(dx, dz))); if (a > 1.9) continue; const s = d + a * 1.1 - (o.kind === 'door' ? .3 : o.kind === 'item' ? .9 : 0); count++; if (choices) choices.push({ ob:o, score:s }); if (s < bs) { bs = s; best = { ob: o }; } }
+    const d = Math.hypot(dx, dz); if (d > o.r && !fixtureReach(o, far > 1) || Math.abs((o.y || 0) - p.y) > 3.6) continue; const a = d < .7 ? 0 : Math.abs(angDiff(fy, Math.atan2(dx, dz))); if (a > 1.9) continue; const s = d + a * 1.1 - (o.kind === 'door' ? .3 : o.kind === 'item' ? .9 : 0); count++; if (choices) choices.push({ ob:o, score:s }); if (s < bs) { bs = s; best = { ob: o }; } }
   const stock = visibleStock(c);
   if (stock && !p.carry && !G.cut && !G.lockOn && !(G.combatT > 0) && !p.swim && !p.ride && !p.boat) {
     for (const o of stock.values()) {
@@ -411,6 +411,8 @@ export function interact() {
   if (f.ent) { const e = f.ent; if (e.dead) return X.loot?.(e); if (e.yielded) return X.loot?.(e, true); if (e.t === 'mob' && X.canHail?.(e)) return X.hail(e); if (e.def?.catchme) { p.act = { name: 'pickup', t: 0, dur: .35, hitU: 2 }; emit('grab', e); return; } if (e.def?.pet) { e.yaw = Math.atan2(p.x - e.x, p.z - e.z); e.an.speed = 0; if (e.ai) { e.ai.wx = null; e.ai.t = 3; } p.act = { name: 'pickup', t: 0, dur: .45, hitU: 2 }; bark(e, pick(e.def.pet)); X.sfx?.('ui'); emit('pat', e); return; } if (e.def?.mount) return p.ride === e ? getDown() : rideUp(e); if (e.t !== 'npc') return; if (p.sneak && !e.sees) return X.pickpocket?.(e); if (e.asleep) { e.asleep = false; e.pose = { ...e.pose, sleep: false }; bark(e, 'Mm? What?'); return; }
     e.talking = true; e.an.speed = 0; p.an.speed = 0; e.yaw = Math.atan2(p.x - e.x, p.z - e.z); p.yaw = Math.atan2(e.x - p.x, e.z - p.z); e.model.root.rotation.y = e.yaw; p.model.root.rotation.y = p.yaw; emit('talk', e.key); return X.talk?.(e); }
   const o = f.ob, lk = (o.kind === 'door' || o.kind === 'container' || o.kind === 'celldoor') ? lockState(o) : null;
+  if ((o.kind === 'item' || o.kind === 'container') && !f.precise &&
+      (o.gone || !fixtureReach(o))) return;
   if(o.sill && (o.gone || S.opts.art===false || Math.hypot(p.x-o.x,p.z-o.z)>o.r || (o.plant && X.picked(o.id)))) return;
   if(o.kind==='casement'){
     if (f.peek) { if (o.open && o.house) X.lookIn?.(o.house); return; }
@@ -438,7 +440,7 @@ export function interact() {
   if (knowsDeskCode(o,lk)) {
     return X.deskCode(o,()=>{
       if (G.cell!==c || G.player.dead || !lockState(o) ||
-          Math.hypot(G.player.x-o.x,G.player.z-o.z)>o.r*(R.hasFxP('farhand')?4:1)) return;
+          !fixtureReach(o)) return;
       S.world.unlocked[lk.id]=1;
       X.sfx?.('lock');
       if (owned(o)) commit('lockpick',0);

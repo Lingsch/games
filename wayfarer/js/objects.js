@@ -1,3 +1,4 @@
+import { handReach } from './reach.js';
 import {fitStockFruit} from './marketArt.js';
 import { gearGeometry, whenGear } from './gearart.js';
 import { M } from './toon.js';
@@ -338,7 +339,7 @@ function destination() {
     at = {x,y:table.y,z,turn,surface:'table'};
   else if (hit.object.parent === G.cell.roomAsset)
     at = !table && Math.abs(y-1.098) <= .002 ? {x,y:1.098,z,turn} : {x,y,z,turn,surface:'floor'};
-  if (!at || !supported(at,table) || !inRange(at)) return;
+  if (!at || !supported(at,table) || !inRange(at, undefined, o)) return;
   if (G.cell.chairs?.some(s=>Math.hypot(x-s.x,z-s.z)<.48)) return;
   if (at.surface === 'floor' && G.ents.some(e => !e.gone && Math.hypot(e.x-x,e.z-z) < (e.r || .35)+.11)) return;
   const near = p => Math.hypot(p.x-x,p.z-z) < (table ? .30 : .22);
@@ -375,16 +376,19 @@ export function visibleStock(c) {
 export function displayReach(o, far = R.hasFxP('farhand')) {
   return o.kind === 'display' && o.mesh?.visible && !S.world.taken[o.id] && inRange(o, far);
 }
-function inRange(o, far = R.hasFxP('farhand')) {
+function inRange(o, far = R.hasFxP('farhand'), load = o) {
   const p = G.player;
-  return Math.hypot(p.x-o.x, p.z-o.z, p.y+1.3-o.y) <= (far ? 6 : o.market ? 1.85 : 1.5);
+  return handReach(o, Math.hypot(p.x-o.x, p.z-o.z, p.y+1.3-o.y),
+    o.market ? 1.85 : 1.5, far, ITEMS[load.item]?.wt);
 }
-// Match the normal interaction distance for fixed objects. Only containers
-// inherit Far Hand here. Sitting and sleeping require physical proximity.
-function fixtureReach(o) {
-  if (o.market) return inRange(o);
-  const far = (o.kind === 'container' || o.kind==='item' || o.container) && R.hasFxP('farhand') ? 4 : 1;
-  return Math.hypot(G.player.x-o.x,G.player.z-o.z) <= o.r * far;
+// A chair or bed needs the player there. Moving a lid does not mean
+// lifting its whole chest. Taking an item uses the weight of the load.
+export function fixtureReach(o, far = R.hasFxP('farhand'), scale = 1) {
+  if (o.market) return inRange(o, far);
+  const d = Math.hypot(G.player.x-o.x, G.player.z-o.z);
+  const allowed = far && (o.kind === 'container' || o.kind === 'item' || !!o.container);
+  const weight = o.kind === 'item' ? (ITEMS[o.item]?.wt || 0) * (o.n || 1) : 0;
+  return handReach(o, d, o.r * (allowed ? 1 : scale), allowed, weight);
 }
 export function clearCloseView() {
   return G.input.precise && aiming() && !S.opts.fp;
@@ -554,7 +558,7 @@ export function returnTarget() {
   if (!canReturn(o) || !inRange(o)) return;
   const place=returnPlace(G.cell,o);
   if (!place) return X.toast('There’s something in the way.');
-  if (!inRange(place.dest)) return X.toast('Move closer to its original place.');
+  if (!inRange(place.dest, undefined, o)) return X.toast('Move closer to its original place.');
   putBack(G.cell,o,place);
   X.toast(ITEMS[o.item].name+' returned.');
   X.sfx?.('pick');

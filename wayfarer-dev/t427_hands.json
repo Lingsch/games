@@ -1,0 +1,15 @@
+{
+  "url": "wayfarer/index.html",
+  "viewport": [
+    820,
+    530
+  ],
+  "ready": "!!window.wf && !!document.querySelector('#title button')",
+  "timeout": 180,
+  "steps": [
+    {
+      "js": "(async()=>{\n  const {G,S,X,R,Gm}=wf;\n  const {handRange}=await import('./js/reach.js');\n  const {displayReach,fixtureReach}=await import('./js/objects.js');\n  const out=window.farTest={};\n  const check=(name,pass)=>{out[name]=!!pass;if(!pass)throw Error(name)};\n  R.newGame({name:'Kara',people:'human',calling:'sellsword',look:{seed:'kara'}});\n  document.getElementById('title').classList.add('hide');G.titleCam=false;Gm.startGame();\n  S.world.flags.tutDone=1;S.quests.first={st:100};S.opts.everything=true;\n  const p=G.player,c=G.cell,old=c.col;\n  // A clear lane with one removable, very thin wall.\n  c.col=new old.constructor();p.yaw=0;\n  try {\n    const at=d=>({x:p.x,y:p.y+1.3,z:p.z+d});\n    const fruit={...at(7.35),id:'test/fruit',kind:'display',item:'f_apple',market:true,mesh:{visible:true}};\n    const ob=(kind,d)=>({...at(d),r:1.5,kind});\n    const prop=(use,d)=>({c,...at(d),d:['Test',use],o:{it:'f_apple'},src:{},hx:.1,hz:.1,h:.2,yaw:0});\n    const test=(u,d)=>X.things.inReach({thing:prop(u,d)},p);\n    const inList=o=>Gm.nearbyChoices().some(f=>f.ob===o);\n    Gm.dropItem('f_apple',1,p.x,p.z+5,true);\n    const drop=c.dropObs.at(-1),count=R.itemCount('f_apple');\n    check('ordinary',!displayReach(fruit)&&!inList(drop)&&!test('search',4));\n    const cast=()=>R.applyFx(p,['farhand',1,120]);\n    cast();\n    check('market',displayReach(fruit)&&!displayReach({...fruit,...at(7.5)}));\n    check('counter',displayReach({...fruit,market:false,...at(5.9)})&&!displayReach({...fruit,market:false,...at(6.1)}));\n    check('focus',inList(drop)&&X.things.inReach({ob:drop},p));\n    check('props',test('search',5.8)&&test('take',6)&&!test('take',6.5));\n    check('physical',!test('sit',3)&&!test('sleep',3)&&!fixtureReach(ob('seat',3))&&!fixtureReach(ob('door',3)));\n    check('lid',fixtureReach(ob('container',5.95))&&!fixtureReach(ob('container',6.05)));\n    const orig=[S.skills.myst,S.skills.binding];S.skills.myst={v:5};S.skills.binding={v:5};\n    const weak=handRange(1.5,9);S.skills.myst.v=90;\n    check('load',weak>1.5&&weak<handRange(1.5,9)&&handRange(1.5,9)<=6&&handRange(1.5,.25)===6);\n    [S.skills.myst,S.skills.binding]=orig;\n    const wall=c.col.add({x:p.x,z:p.z+2.7,hw:2,hd:.014,top:p.y+3});\n    check('obstruction',!displayReach(fruit)&&!inList(drop)&&!test('take',5)&&!fixtureReach(ob('container',4)));\n    G.focus={ob:drop};Gm.interact();check('staleWall',R.itemCount('f_apple')===count);\n    wall.off=true;\n    p.fx=p.fx.filter(f=>f.id!=='farhand');\n    G.focus={ob:drop};Gm.interact();check('expired',R.itemCount('f_apple')===count);\n    cast();G.focus={ob:drop};Gm.interact();\n    check('pickup',R.itemCount('f_apple')===count+1&&drop.gone);\n    p.act=null;G.focus={ob:drop};Gm.interact();check('once',R.itemCount('f_apple')===count+1);\n    return Object.assign(out,{ok:true});\n  }finally{c.col=old}\n})()\n",
+      "expect": "window.farTest.ok && !(window.wfErrors||[]).length"
+    }
+  ]
+}

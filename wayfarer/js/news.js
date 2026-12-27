@@ -3,6 +3,14 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.15",
+    "A longer reach",
+    [
+      "Far Hand and Telekinesis now reach light goods, containers and market displays from four times the usual distance. A heavier load needs more skill in Binding or Mysticism. You still have to walk over to sit down or work a forge.",
+      "A solid wall stops a distant grab. If the spell wears off while you are choosing, the item stays put."
+    ]
+  ],
+  [
     "Build 18.14",
     "Back through the right door",
     [
