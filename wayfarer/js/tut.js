@@ -44,22 +44,65 @@ const ROOM = [
 ];
 // what the raiders took off you, and getting it back
 function stash() { if (S.world.tutStash) return; const st = { items: [], gold: S.gold }; for (const slot of ['weapon', 'shield']) { const id = S.eq[slot]; if (id) { st.items.push(id); delete S.eq[slot]; R.removeItem(id, 1); } } S.gold = 0; S.world.tutStash = st; X.regear?.(); }
-X.tutKit = quiet => { const st = S.world.tutStash; if (!st) { if (!quiet) X.toast?.('Empty pegs. You have everything.'); return false; } delete S.world.tutStash; pegs(); for (const id of st.items) { R.addItem(id, 1); R.equip(id, true); } S.gold += st.gold; X.regear?.(); if (!quiet) { X.sfx?.('equip'); X.toast?.(`Your own gear, and your ${st.gold} coin. They had not even split it yet.`, 'loot'); } return true; };
+X.tutKit = quiet => {
+  const kit = S.world.tutStash;
+  if (!kit) {
+    if (!quiet) X.toast?.('Empty pegs. You have everything.');
+    return false;
+  }
+  delete S.world.tutStash;
+  pegs();
+  for (const id of kit.items) {
+    R.addItem(id, 1);
+    R.equip(id, true);
+  }
+  S.gold += kit.gold;
+  X.regear?.();
+  if (!quiet) {
+    X.sfx?.('equip');
+    X.toast?.(`Your own gear, and your ${kit.gold} coin. They had not even split it yet.`, 'loot');
+    R.save();
+  }
+  return true;
+};
 // what hangs on the pegs is what they took: your own weapon, point down, your own shield, and the purse
 function pegs() { const c = G.cell, o = c?.dvOf === 'toll' && c.objs.find(o => /_kit$/.test(o.id || '')); if (!o) return; if (c.pegG) { c.group.remove(c.pegG); c.pegG = null; } const st = S.world.tutStash; o.r = st ? 2.2 : 0; if (!st) return; const g = c.pegG = new THREE.Group(); g.position.set(o.x, 0, o.z - .6);
   for (const id of st.items) { const it = ITEMS[id]; if (!it) continue; const sh = it.type === 'shield', m = sh ? shieldMesh(it.look, M.char) : weaponMesh(it.look, M.char), long = /bow|staff|spear/.test(it.wtype || ''); if (sh) { m.position.set(0, 1.12, .1); m.rotation.x = -.1; } else { m.position.set(-.8, long ? 1.05 : 1.4, .06); m.rotation.z = long ? .04 : Math.PI - .05; } g.add(m); }
   const p = itemMesh('x_purse'); p.position.set(.8, 1.12, .08); p.scale.setScalar(1.5); g.add(p); c.group.add(g); }
 on('enter', id => { if (id === 'toll_d1') pegs(); else lift(); });
-let force = 0;
-X.cellDoor = done => { const n = R.itemCount('lockpick'), c = card({ title: 'The Cell Door', cls: 'sm', body: `<p class="say">Iron bars, an old lock, and hinges that have been wet for forty years.</p><p class="dim">Every lock in the world gives you the same choice: pick it quietly, or break it loudly. Chests and house doors too: hit them with whatever you are holding.</p>`, foot: `<button data-a="force">Put your shoulder to it${force ? ' again' : ''}</button><button class="pri" data-a="pick"${n ? '' : ' disabled'}>Pick the lock (${n} pick${n === 1 ? '' : 's'})</button>` });
-  bind(c, { pick: () => { close(); X.lockpick?.({ name: 'The Cell Door' }, { lvl: 1, id: 'tollcell' }, ok => { if (ok) { R.gain('lock', 6); done(); } }); },
-    force: () => { close(); force++; G.shake = .5; X.sfx?.('anvil'); const p = G.player; if (p) p.st = Math.max(0, p.st - 20); if (force >= 3) { R.gain('athletics', 6); done(); } else X.toast?.(force === 1 ? 'The frame shifts. That was loud. Again.' : 'A hinge goes. Once more.', 'warn'); } }); open(c, { name: 'celldoor' }); };
-function startCellar() { setFlag('tutOn', 1); force = 0; stash(); if (!R.itemCount('x_flint')) R.addItem('x_flint', 1); if (R.itemCount('lockpick') < 3) R.addItem('lockpick', 3 - R.itemCount('lockpick')); (S.world.dvIn = S.world.dvIn || {}).toll = { cell: 'vale', back: { x: 2, z: 74, yaw: Math.PI } }; R.journal('Gilt raiders took me on the Kingsroad, a mile short of Halwick. I am in a cell under the old toll-house. They have my sword and my purse. They missed the picks in my boot.'); S.hints = S.hints || {}; X.guideStart?.(10); Gm.enterCell('toll_d1'); }
+X.cellDoor = done => { const force = S.world.tutForce || 0, n = R.itemCount('lockpick'), c = card({ title: 'The Cell Door', cls: 'sm', body: `<p class="say">Iron bars, an old lock, and hinges that have been wet for forty years.</p><p class="dim">Every lock in the world gives you the same choice: pick it quietly, or break it loudly. Chests and house doors too: hit them with whatever you are holding.</p>`, foot: `<button data-a="force">Put your shoulder to it${force ? ' again' : ''}</button><button class="pri" data-a="pick"${n ? '' : ' disabled'}>Pick the lock (${n} pick${n === 1 ? '' : 's'})</button>` });
+  const finish = () => {
+    delete S.world.tutForce;
+    done();
+    R.save();
+  };
+  bind(c, { pick: () => { close(); X.lockpick?.({ name: 'The Cell Door' }, { lvl: 1, id: 'tollcell' }, ok => { if (ok) { R.gain('lock', 6); finish(); } }); },
+    force: () => {
+      close();
+      const attempts = force + 1;
+      G.shake = .5;
+      X.sfx?.('anvil');
+      const p = G.player;
+      if (p) p.st = Math.max(0, p.st - 20);
+      if (attempts >= 3) {
+        R.gain('athletics', 6);
+        finish();
+      } else {
+        S.world.tutForce = attempts;
+        X.toast?.(attempts === 1 ? 'The frame shifts. That was loud. Again.' : 'A hinge goes. Once more.', 'warn');
+        R.save();
+      }
+    }
+  });
+  open(c, { name: 'celldoor' });
+};
+function startCellar() { delete S.world.flags.tutPending; delete S.world.tutForce; setFlag('tutOn', 1); stash(); if (!R.itemCount('x_flint')) R.addItem('x_flint', 1); if (R.itemCount('lockpick') < 3) R.addItem('lockpick', 3 - R.itemCount('lockpick')); (S.world.dvIn = S.world.dvIn || {}).toll = { cell: 'vale', back: { x: 2, z: 74, yaw: Math.PI } }; R.journal('Gilt raiders took me on the Kingsroad, a mile short of Halwick. I am in a cell under the old toll-house. They have my sword and my purse. They missed the picks in my boot.'); S.hints = S.hints || {}; X.guideStart?.(10); Gm.enterCell('toll_d1'); }
 X.tutDone = () => { X.tutKit?.(true); setFlag('tutDone', 1); setFlag('tutOn', 0); R.journal('I broke out of the cells under the toll-house. The Gaoler will not be keeping anybody else. Halwick is just up the road, and its Warden will want to hear about this.'); X.toast?.('Daylight, and nobody behind you. Halwick is up the road.', 'quest'); R.gain('athletics', 10); pendIntro = true; X.guideStart?.(20); };
 let pendIntro = false, intro0 = null;
 { intro0 = X.intro; X.intro = () => { if (flag('tutDone') || S.opts?.skipTut) return intro0?.();
+    setFlag('tutPending', 1);
     const c = card({ title: 'The Kingsroad, after dark', cls: 'sm', noX: true, body: `<p class="say">A mile short of Halwick, with the town lights in sight, six people step out of the hedge. They are polite about it. They have done this before.</p><p class="say">You wake on straw, behind bars, under the old toll-house. Somebody upstairs is arguing about what a traveller with thirty coin and a decent sword is worth to anybody.</p><p class="dim">Breaking out takes about ten minutes and teaches everything the game asks of you.</p>`, foot: '<button data-a="skip">Skip it: I know how this goes</button><button class="pri" data-a="go">Wake up</button>' });
-    bind(c, { go: () => { close(); startCellar(); }, skip: () => { close(); setFlag('tutDone', 1); intro0?.(); X.guideStart?.(20, true); } }); open(c, { name: 'tut' }); }; }
+    bind(c, { go: () => { close(); startCellar(); }, skip: () => { close(); delete S.world.flags.tutPending; setFlag('tutDone', 1); intro0?.(); X.guideStart?.(20, true); R.save(); } }); open(c, { name: 'tut' }); }; }
 // enterCell saves after these handlers. Repair interrupted 18.2 starts and temple rescues once.
 on('enter', () => {
   if (!S.world?.flags?.tutOn || flag('tutDone')) return;
@@ -69,6 +112,7 @@ on('enter', () => {
     return;
   }
   setFlag('tutOn', 0);
+  delete S.world.tutForce;
   setFlag('tutDone', 1);
   if (current > 10 || S.world.vfall?.fall) return;
   setFlag('tutRescued', 1);

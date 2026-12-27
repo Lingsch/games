@@ -1,0 +1,15 @@
+{
+  "url": "wayfarer/index.html",
+  "viewport": [
+    950,
+    700
+  ],
+  "ready": "!!window.wf && !!document.querySelector('#title button')",
+  "timeout": 100,
+  "steps": [
+    {
+      "js": "(async()=>{\n  const {G,S,X,R,Gm}=wf;\n  const {dayOf}=await import('./js/core.js');\n  R.newGame({name:'Camp test',people:'human',calling:'sellsword',look:{seed:'fire'}});\n  document.querySelector('#title').classList.add('hide');\n  G.titleCam=false;\n  S.hardy=true;\n  Gm.startGame();\n  X.tutTest.startCellar();\n  const fire=G.cell.objs.find(o=>o.id==='toll_d1_rest6');\n  const player=G.player;\n  Object.assign(player,{x:fire.x-1.2,z:fire.z,y:0,yaw:Math.PI/2,hp:20,mp:12,st:15});\n  S.clock=3*1440+23*60+20;\n  const clock=S.clock, day=dayOf();\n  S.need={food:5,rest:7,cold:9,thirst:3};\n  R.addItem('f_meat',1);\n  S.fresh={f_meat:[[day-2,1]]};\n  const fireUse=()=>{G.focus={ob:fire};Gm.interact();};\n  G.threat=true;\n  fireUse();\n  const blocked=S.clock===clock && player.hp===20;\n  G.threat=false;G.combatT=0;player.act=null;\n  fireUse();\n  const saved=JSON.parse(localStorage.getItem(R.KEY));\n  const out={\n    blocked,\n    hour:S.clock-clock,\n    nextDay:dayOf()===day+1,\n    thaw:S.need.cold===0,\n    hunger:S.need.food,\n    thirst:S.need.thirst,\n    healed:player.hp===R.maxHp() && player.st===R.maxSt() && player.mp===R.maxMp(),\n    current:[R.itemCount('f_meat'),R.itemCount('f_rot')],\n    saved:saved.clock===S.clock && saved.hp===player.hp && saved.need?.food===S.need.food,\n    rotSaved:saved.inv.some(i=>i.id==='f_rot'&&i.n===1),\n  };\n  window.fireReport=out;\n  return out;\n})()\n",
+      "expect": "(()=>{const r=window.fireReport;return r.blocked&&r.hour===60&&r.nextDay&&r.thaw&&r.hunger>7&&r.hunger<7.1&&r.thirst>3&&r.healed&&r.current.join()==='0,1'&&r.saved&&r.rotSaved&&!window.wfErrors?.length})()"
+    }
+  ]
+}

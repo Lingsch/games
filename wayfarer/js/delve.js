@@ -128,7 +128,7 @@ function buildFloor(id, f) {
     if (ch === 'Y') { for (const e of [-1, 1]) { gb.box(.14, 1.78, .14, { p: [x + e * 1.3, .89, z - 1.7], col: [0x4a3422, 0x80603e] }); gb.box(.18, .1, .86, { p: [x + e * 1.3, .05, z - 1.7], col: 0x4a3422 }); } gb.box(2.5, .1, .1, { p: [x, .32, z - 1.7], col: 0x5a4028 }); c.col.add({ x, z: z - 1.7, hw: 1.4, hd: .16, yaw: 0, low: true });      // a rack to hang them on: there is no wall behind it
       if (!put(gb, 'd_pegs', { p: [x, 0, z - 1.72] })) gb.box(2.4, .1, .5, { p: [x, 1.6, z - 1.6], col: 0x5a4028 }); for (let i = 0; i < 3; i++) gb.cyl(.03, .03, .3, 4, { p: [x - .8 + i * .8, 1.5, z - 1.4], r: [Math.PI / 2, 0, 0], col: 0x3a3a44 });      // (what hangs on them is yours: tut.js)
       c.objs.push({ kind: 'touch', id: `${cid}_kit`, x, y: 0, z: z - .8, r: 2.2, name: 'Your Things, on the Pegs', verb: 'Take them back', act: () => X.tutKit?.() }); }
-    if (ch === 'R') { if (!put(gb, 'campfire', { p: [x, 0, z] })) { gb.cyl(.5, .6, .15, 8, { p: [x, .08, z], col: 0x3a3a3a }); gb.cone(.25, .6, 5, { p: [x, .45, z], col: 0xffa030, glow: 1 }); } c.fires.push({ x, y: .8, z, c: [1, .7, .35] }); if (!put(gb, 'd_bedroll', { p: [x + 1.7, 0, z + .3], ry: .5 })) gb.box(1.6, .1, .7, { p: [x + 1.6, .06, z + .4], col: 0x6a4a36 }); c.objs.push({ kind: 'touch', id: `${cid}_rest${rk}`, x, y: 0, z, r: 2, name: 'A Fire Somebody Left', verb: 'Sit a while', act: () => { const p = G.player; if (G.threat || G.combatT > 0) { X.toast?.('Not with something hunting you.', 'warn'); return; } p.hp = R.maxHp(); p.st = R.maxSt(); p.mp = R.maxMp(); S.clock += 60; X.sfx?.('quest'); X.toast?.('You sit an hour by the fire. Everything hurts less.', 'quest'); R.save?.(); } }); }
+    if (ch === 'R') { if (!put(gb, 'campfire', { p: [x, 0, z] })) { gb.cyl(.5, .6, .15, 8, { p: [x, .08, z], col: 0x3a3a3a }); gb.cone(.25, .6, 5, { p: [x, .45, z], col: 0xffa030, glow: 1 }); } c.fires.push({ x, y: .8, z, c: [1, .7, .35] }); if (!put(gb, 'd_bedroll', { p: [x + 1.7, 0, z + .3], ry: .5 })) gb.box(1.6, .1, .7, { p: [x + 1.6, .06, z + .4], col: 0x6a4a36 }); c.objs.push({ kind: 'touch', id: `${cid}_rest${rk}`, x, y: 0, z, r: 2, name: 'A Fire Somebody Left', verb: 'Sit a while', act: restAtFire }); }
     if (ch === 'N') { const L = LORE[D.theme] || LORE.stone, line = L[(strSeed(cid) + nNote++) % L.length], own = D.hole && X.holeNote?.(cid, nNote); if (!put(gb, 'd_lectern', { p: [x, 0, z] })) { gb.box(.5, .9, .5, { p: [x, .45, z], col: 0x5a5048 }); gb.box(.4, .04, .3, { p: [x, .92, z], r: [.3, 0, 0], col: 0xe8dcc0 }); } c.col.add({ x, z, r: .4, low: true }); c.objs.push({ kind: 'touch', id: `${cid}_note${nNote}`, x, y: 0, z, r: 1.8, name: own?.name || 'Something Written', verb: 'Read', act: own?.act || (() => { X.say?.('Something Written', [line]) || X.toast?.(line); }) }); }
     if (ch === '^') { if (!put(gb, 'd_spikebase', { p: [x, 0, z] })) gb.box(3.6, .03, 3.6, { p: [x, .02, z], col: 0x2a2a30 }); things.spikes.push({ x, z, ph: (x + z) * .09 }); }
     if (ch === '~') things.blades.push({ x, z, ph: hash2(x, z, 4) * 6, hz: hash2(x, z, 3) < .5 });
@@ -155,6 +155,21 @@ function buildFloor(id, f) {
   for (const q of things.crumble) { const m = mk(g => g.box(3.9, 1.2, 3.9, { p: [0, -.62, 0], col: [0x0a0a0c, 0x1a1a1e] })); m.position.set(q.x, .1, q.z); m.visible = false; c.group.add(m); q.m = m; }
   for (const s of things.spikes) { const m = spikeMesh(); m.position.set(s.x, -1.1, s.z); c.group.add(m); s.m = m; }
   return c;
+}
+function restAtFire() {
+  if (G.threat || G.combatT > 0) {
+    X.toast?.('Not with something hunting you.', 'warn');
+    return;
+  }
+  // Keep the room intact and save after applying both time and recovery.
+  Gm.passTime(1, false, true);
+  const p = G.player;
+  p.hp = R.maxHp();
+  p.st = R.maxSt();
+  p.mp = R.maxMp();
+  X.sfx?.('quest');
+  X.toast?.('You sit an hour by the fire. Everything hurts less.', 'quest');
+  R.save();
 }
 const openGate = (c, k, line) => { const st = dv(c.dvId); st.g[k] = 1; for (const g of c.dv.gates) if (g.k === k) { g.open = true; g.col.off = true; g.rise = 0; } X.sfx?.('door'); if (line) X.toast?.(line, 'quest'); };
 const mk = fn => { const g = new GB(); fn(g); return g.mesh(M.worldIn); };

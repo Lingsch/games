@@ -1,0 +1,59 @@
+{
+  "url": "wayfarer/index.html",
+  "viewport": [
+    950,
+    700
+  ],
+  "ready": "!!window.wf && !!document.querySelector('#title button')",
+  "timeout": 100,
+  "steps": [
+    {
+      "js": "document.querySelector('#title [data-a=neu]').click()"
+    },
+    {
+      "js": "(async()=>{const click=(sel)=>{const e=document.querySelector(sel);if(!e)throw Error('Missing '+sel+' '+document.querySelector('#modal').innerText.slice(0,180));e.click()};for(let i=0;i<100&&!document.querySelector('#modal [data-a=next]');i++)await new Promise(r=>setTimeout(r,100));for(let i=0;i<3;i++)click('#modal [data-a=next]');document.querySelector('#crName').value='Rowan';document.querySelector('#crSeed').value='100042';click('#modal [data-a=wsize][data-id=small]');click('#modal [data-a=next]');return {name:wf.S.name,diff:wf.S.opts.diff,menu:wf.G.menu,cell:wf.S.cell,gold:wf.S.gold,items:wf.S.inv.map(i=>[i.id,i.n]),track:wf.S.track,slots:wf.R.SLOTS.map((_,i)=>wf.R.slotInfo(i))}})()",
+      "expect": "wf.G.menu==='tut' && wf.S.name==='Rowan' && (wf.S.opts.diff??1)===1 && wf.S.gold===30"
+    },
+    {
+      "reload": true
+    },
+    {
+      "js": "(async()=>{document.querySelector('#title [data-a=cont][data-id=\"0\"]').click();for(let i=0;i<40&&!wf.G.menu;i++)await new Promise(r=>setTimeout(r,50));return {menu:wf.G.menu,cell:wf.S.cell,track:wf.S.track}})()",
+      "expect": "wf.G.menu==='tut'"
+    },
+    {
+      "js": "document.querySelector('#modal [data-a=go]').click(); ({cell:wf.S.cell,stashed:!!wf.S.world.tutStash,gold:wf.S.gold,guide:wf.X.guideTest.goal(),objects:wf.G.cell.objs.filter(o=>o.kind==='touch').map(o=>[o.id,o.x,o.z])})",
+      "expect": "wf.S.cell==='toll_d1' && wf.S.gold===0 && wf.S.world.tutStash.gold===30 && !wf.S.world.flags.tutPending"
+    },
+    {
+      "js": "window.doorTest=(id)=>{const {G,Gm,step}=wf,c=G.cell,o=c.objs.find(o=>o.id?.endsWith(id));if(!o)throw Error(id);const p=G.player;let off=[[0,1.7],[0,-1.7],[1.7,0],[-1.7,0]].find(([x,z])=>!c.col.blocksBlow(p,{x:o.x+x,z:o.z+z,y:0}) && c.dv.floor(o.x+x,o.z+z))||[0,1.7];Object.assign(p,{x:o.x+off[0],z:o.z+off[1],y:0,yaw:Math.atan2(-off[0],-off[1])});for(let i=0;i<12&&p.act;i++)step();G.focus={ob:o};Gm.interact()};doorTest('_cell0');document.querySelector('#modal [data-a=force]').click(); ({force:wf.S.world.tutForce,st:wf.G.player.st,open:wf.G.cell.dv.gates[0].open})",
+      "expect": "wf.S.world.tutForce===1 && !wf.G.cell.dv.gates[0].open && JSON.parse(localStorage.getItem(wf.R.KEY)).world.tutForce===1"
+    },
+    {
+      "reload": true
+    },
+    {
+      "js": "(async()=>{document.querySelector('#title [data-a=cont][data-id=\"0\"]').click();for(let i=0;i<250&&wf.G.cell?.id!=='toll_d1';i++)await new Promise(r=>setTimeout(r,100));return {cell:wf.S.cell,push:wf.S.world.tutForce,goal:wf.X.guideTest.goal(),gold:wf.S.gold}})()",
+      "expect": "wf.S.cell==='toll_d1' && !wf.G.menu && wf.S.world.tutForce===1 && wf.S.gold===0"
+    },
+    {
+      "js": "(async()=>{const {G,R}=wf;const push=()=>{const o=G.cell.objs.find(o=>o.id==='toll_d1_cell0');G.focus={ob:o};wf.Gm.interact();document.querySelector('#modal [data-a=force]').click()};push();if(G.cell.dv.gates[0].open)throw Error('Opened after two');push();const kit=G.cell.objs.find(o=>o.id.endsWith('_kit'));Object.assign(G.player,{x:kit.x,z:kit.z+1.4,y:0,yaw:Math.PI});G.focus={ob:kit};wf.Gm.interact();return {gold:wf.S.gold,weapon:wf.S.eq.weapon,shield:wf.S.eq.shield,gate:G.cell.dv.gates[0].open,guide:wf.X.guideTest.goal().text,stored:JSON.parse(localStorage.getItem(R.KEY)).gold}})()",
+      "expect": "wf.S.gold===30 && wf.S.eq.weapon==='w_sword_iron' && wf.S.eq.shield==='sh_round' && wf.G.cell.dv.gates[0].open && !wf.S.world.tutForce && !wf.S.world.tutStash && JSON.parse(localStorage.getItem(wf.R.KEY)).gold===30"
+    },
+    {
+      "reload": true
+    },
+    {
+      "js": "(async()=>{document.querySelector('#title [data-a=cont][data-id=\"0\"]').click();for(let i=0;i<250&&wf.G.cell?.id!=='toll_d1';i++)await new Promise(r=>setTimeout(r,100));return {gold:wf.S.gold,weapon:wf.S.eq.weapon,gate:wf.G.cell.dv.gates[0].open,stash:!!wf.S.world.tutStash,kitPegs:wf.G.cell.objs.find(o=>o.id.endsWith('_kit')).r}})()",
+      "expect": "wf.S.gold===30 && wf.R.itemCount('w_sword_iron')===1 && wf.G.cell.dv.gates[0].open && !wf.S.world.tutStash && wf.G.cell.objs.find(o=>o.id.endsWith('_kit')).r===0 && !window.wfErrors?.length"
+    },
+    {
+      "js": "import('./js/screens.js').then(({title})=>{window.firstJourney=localStorage.getItem(wf.R.SLOTS[0]);title();})",
+      "expect": "!!document.querySelector('#title [data-a=neu]')"
+    },
+    {
+      "js": "(async()=>{const finish=(sel)=>{const e=document.querySelector(sel);if(!e)throw Error(sel);e.click()};\n finish('#title [data-a=neu]');\n for(let i=0;i<100&&!document.querySelector('#modal [data-a=next]');i++)await new Promise(r=>setTimeout(r,100));\n for(let i=0;i<3;i++)finish('#modal [data-a=next]');\n document.querySelector('#crName').value='Ash';\n finish('#modal [data-a=next]');\n finish('#modal [data-a=skip]');\n const first=localStorage.getItem(wf.R.SLOTS[0]),second=JSON.parse(localStorage.getItem(wf.R.SLOTS[1]));\n return {firstUntouched:first===firstJourney,name:second.name,quest:second.quests.first?.st,skip:second.world.flags.tutSkipped};\n })()",
+      "expect": "localStorage.getItem(wf.R.SLOTS[0])===firstJourney && wf.R.KEY===wf.R.SLOTS[1] && wf.S.name==='Ash' && JSON.parse(localStorage.getItem(wf.R.KEY)).quests.first.st===20 && !wf.S.world.flags.tutPending && !window.wfErrors?.length"
+    }
+  ]
+}

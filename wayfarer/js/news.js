@@ -3,6 +3,15 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.28.1",
+    "A new journey",
+    [
+      "Continue brings you back to the opening choice if you close the game before waking under the toll-house. Skipping the opening saves your decision and the way to Warden Ilse.",
+      "The cell door keeps each shove through a reload. Your sword, shield and purse are saved as soon as you take them back from the pegs.",
+      "An hour at a dungeon fire now counts toward hunger, food spoilage and events due that day. You still recover fully when the room is safe."
+    ]
+  ],
+  [
     "Build 18.28",
     "Coming home",
     [
