@@ -141,7 +141,7 @@ export const LIE = {
   // Gatekeepers and amulets that would do nothing on this deck stay away from it
   keeperFits(run, id) {
     const deck = DECKS[run.s.deck], silent = deck.trick.includes('silence');
-    if (id === 'farstrider') return COUNTING.includes(deck.claim) && run.s.deck !== 'faces';
+    if (id === 'farstrider') return COUNTING.includes(deck.claim) && orderOf('rank', run.s.cards).length > (deck.cursed ? 5 : 4);
     if (id === 'whiteteeth') return !silent;
     if (id === 'fortytwo') return run.s.cards.length >= 42;
     if (id === 'doorkeeper' || id === 'quiet') return deck.max !== 1;

@@ -38,6 +38,9 @@ def inspect(folder):
     require((b'../sync.js' in files['sw.js']) == (folder == 'site'), 'Wrong worker configuration')
     manifest = json.loads(files['manifest.webmanifest'])
     require(all(manifest[k] == './' for k in ('scope','id','start_url')), 'Broken installation scope')
+    files['apple-touch-icon.png'] = (base/'apple-touch-icon.png').read_bytes()
+    require(b'rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"' in data, 'Apple icon link missing')
+    require(files['apple-touch-icon.png']==(base/'icon-180.png').read_bytes(), 'Stale Apple touch icon')
     for key in [180,192,512,"maskable"]:
         size = 512 if key=="maskable" else key
         name = f'icon-{key}.png'
@@ -74,7 +77,7 @@ Use your own backup files only. Keep a copy before changing browsers, moving
 a standalone file or clearing data.
 
 Independent installation
-Serve all seven files in installable/ together at one HTTPS directory URL ending
+Serve all eight files in installable/ together at one HTTPS directory URL ending
 in a slash. Keep the filenames, serve sw.js as JavaScript and serve index.html
 as HTML without modifying its bytes. The worker verifies the page on install.
 Use a separate origin for independent testing. Paths on a single origin share

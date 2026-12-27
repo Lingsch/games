@@ -60,6 +60,9 @@ export class BaseTable {
   advance(ms) {
     const s = this.s;
     let left = ms, still = 0;
+    // Check only as the table advances, never while the screen is paused
+    // for an item, a target selection, a preview, or a save.
+    if (left > EPS) this.fireArmed();
     while (left > EPS && s.phase !== 'over') {
       const slow = s.slow, factor = slow ? slow.factor : 1;
       const span = slow ? Math.min(left, slow.left) : left;
@@ -71,6 +74,7 @@ export class BaseTable {
         still = real > EPS ? 0 : still + 1;
         if (still > 500) throw new Error('The table is going round in circles');
         this.happen(next);
+        this.fireArmed();
       } else {
         s.at = reach; s.real += span; left -= span;
         if (slow) { slow.left -= span; if (slow.left <= EPS) s.slow = null; }
@@ -109,6 +113,14 @@ export class BaseTable {
     this.emit('joker', { i, id: e.id, text: null, used: true, left: s.uses[e.key] });
     e.def.use.run(x, e);
     return true;
+  }
+
+  fireArmed() {
+    const s = this.s;
+    if (s.phase === 'over') return;
+    for (let i = 0; i < s.items.length; i++) {
+      if (s.items[i].armed && this.useItem(i)) i--;
+    }
   }
 
   // Use a table spell from your items
@@ -153,7 +165,7 @@ export class BaseTable {
   }
   itemsView() {
     const over = this.s.phase === 'over', spells = this.logic.spells;
-    return this.s.items.map((it, i) => ({ i, id: it.id, key: it.key, kind: it.kind, ready: !over && !!spells[it.id] && (!spells[it.id].ready || !!spells[it.id].ready(this)) }));
+    return this.s.items.map((it, i) => ({ i, id: it.id, key: it.key, kind: it.kind, ...(it.armed ? {armed:true} : {}), ready: !over && !!spells[it.id] && (!spells[it.id].ready || !!spells[it.id].ready(this)) }));
   }
 }
 

@@ -1,5 +1,4 @@
-import { canApplyLive } from '../core/live-cards.js';
-import { useUpgrade } from './live-upgrade.js';
+import { useHeldItem } from './live-upgrade.js';
 import { TableOrder } from './table-order.js';
 import { decorateScore } from './score-effects.js';
 import { rememberScore } from './recap-data.js';
@@ -170,16 +169,8 @@ export class CheatTable {
   showGood(g) {
     if (!this.ready()) return;
     if (g.kind === 'joker') return this.lineup.inspect(this.run.s.jokers[g.i]?.key);
-    if (canApplyLive(this.run,g.kind,g.id)) return useUpgrade(this,g.i);
-    const use = g.kind === 'god' && this.v.phase !== 'over' ? () => {
-      const r = this.run.useItem(g.i);
-      if (!r.ok) return toast('Save that one for the market.');
-      sfx('power');
-      for (const e of r.did || []) if (e.type === 'combo') toast(this.game.combos[e.id].name + ' is now level ' + e.level);
-      this.app.saveRun(true);
-      this.pump();
-    } : null;
-    return detail({ game: this.game, run: this.run, kind: g.kind, id: g.id, use });
+    if (this.v.phase==='over') return detail({game:this.game,run:this.run,kind:g.kind,id:g.id});
+    return useHeldItem(this,g.i);
   }
   meters(v) {
     roll(this.score, v.score, set.calm ? 0 : 360 / (set.speed || 1));

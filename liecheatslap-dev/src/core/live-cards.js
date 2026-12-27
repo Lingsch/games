@@ -2,12 +2,20 @@
 // Match them by stable card ID, including after loading a checkpoint.
 import { markSet } from './marks.js';
 
+import { SPELL_LOGIC } from './items.js';
+
+export function canCarry(game, kind, id) {
+  const list = kind === 'mark' ? markSet(game.id) : kind === 'spell' ? game.spells :
+    kind === 'curse' ? game.curses : kind === 'god' ? game.gods : null;
+  return !!list && Object.hasOwn(list,id);
+}
+
+// Items with a card picker. Untargeted effects use Run.useItem directly.
 export function isUpgrade(game, kind, id) {
-  if (kind === 'mark') return Object.hasOwn(markSet(game.id), id);
-  if (kind === 'curse') return id === 'c_ink' && !!game.curses[id];
-  if (kind !== 'spell') return false;
-  const def = game.spells[id];
-  return !!def?.targets && (id === 's_westbrand' || !!def.makes && Object.hasOwn(game.materials, def.makes));
+  if (!canCarry(game,kind,id)) return false;
+  if (kind === 'mark') return true;
+  if (kind === 'god') return false;
+  return !!(kind === 'spell' ? game.spells : game.curses)[id].targets;
 }
 
 function active(run) {
@@ -29,19 +37,35 @@ function dealt(run) {
   return [...(s.phase === 'play' ? s.hand : []), s.sleeve].filter(c => c && !c.temp);
 }
 
-function legalOpenPlay(run, cards, up) {
+function mandatoryTruth(run) {
   const t = run.table;
-  if (!up || run.s.game !== 'lie' || t.s.turn !== 0 || t.s.phase !== 'turn' || !t.openPlay()) return true;
+  return run.s.game === 'lie' && t.s.turn === 0 && t.s.phase === 'turn' && t.openPlay();
+}
+
+function legalOpenPlay(run, patches) {
+  if (!mandatoryTruth(run)) return true;
   // Confession passes a turn with no legal truth when that turn begins.
   // Never remove the last legal play after the decision has already begun.
-  const picked = new Set(cards.map(c => c.id)), {min} = t.limits(0);
+  const t = run.table, {min} = t.limits(0);
   return t.claims().some(q => t.you.hand.filter(c =>
-    t.trueFor(0, picked.has(c.id) ? {...c, up} : c, q)).length >= min);
+    t.trueFor(0, {...c,...patches.get(c.id)}, q)).length >= min);
+}
+
+function canChange(run, kind, id, cards) {
+  // Targeted spells have deterministic card edits. Preview the same edits
+  // without touching real cards, drawing random numbers or granting rewards.
+  if (kind !== 'spell' || !mandatoryTruth(run)) return true;
+  const patches = new Map();
+  SPELL_LOGIC[id].run({
+    changeCard(c,change) { patches.set(c.id,change); },
+    addCard() {}, removeCard() {},
+  },cards);
+  return legalOpenPlay(run,patches);
 }
 
 export function liveTargets(run, kind, id) {
   if (!canApplyLive(run, kind, id)) return [];
-  const up = kind === 'spell' && run.game.spells[id].makes;
+  const single = run.definition(kind,id).targets.min === 1;
   const live = dealt(run);
   let order;
   if (run.s.game === 'slap') {
@@ -53,8 +77,10 @@ export function liveTargets(run, kind, id) {
     for (const k of run.table.s.broken) cards.delete(k);
     order = live.map(c => cards.get(c.id)).filter(Boolean);
   }
-  return order.filter(c => (kind !== 'mark' || !c.mark) &&
-    (id !== 's_westbrand' || !c.seal) && legalOpenPlay(run, [c], up));
+  if (kind === 'mark') return order.filter(c => !c.mark);
+  // Leave order-sensitive pairs intact until both picks are known.
+  if (!single) return order;
+  return order.filter(c => run.check(kind,id,[c.id]).ok && canChange(run,kind,id,[c]));
 }
 
 export function checkLive(run, kind, id, targets = []) {
@@ -65,52 +91,48 @@ export function checkLive(run, kind, id, targets = []) {
   if (kind === 'mark') return targets.length === 1 ? {ok:true} : {ok:false, why:'targets'};
   const check = run.check(kind, id, targets);
   if (!check.ok) return check;
-  return legalOpenPlay(run, run.chosen(targets), run.definition(kind, id).makes)
-    ? check : {ok:false, why:'targets'};
+  return canChange(run,kind,id,run.chosen(targets)) ? check : {ok:false,why:'targets'};
 }
 
-export function applyLive(run, cards, property = null) {
-  if (!active(run)) return;
-  const t = run.table, changes = new Map(cards.map(c => [c.id, c]));
-  const pile = run.s.game === 'slap' && t.live().some(c => changes.has(c.id));
-  const couldSlap = pile && t.found().length > 0;
-  for (const copy of dealt(run)) {
-    const card = changes.get(copy.id);
-    if (!card || t.s.broken.includes(copy.id)) continue;
-    // Do not undo a gatekeeper's temporary changes to other attributes.
-    if (property) copy[property] = card[property];
-    else {
-      copy.up = card.up;
-      copy.seal = card.seal;
-      if (card.mark) copy.mark = card.mark;
+// Propagate only edited fields. A gatekeeper's temporary changes to other
+// properties survive. Already played cards and a settled deal stay final.
+function applyChanges(run, events) {
+  const t = run.table, patches = new Map();
+  for (const e of events) if (e.type === 'card') {
+    const patch = patches.get(e.card.id) || {};
+    for (const key of ['rank','suit','up','seal','mark']) {
+      if (e.card[key] !== e.was[key]) patch[key] = e.card[key];
     }
+    patches.set(e.card.id,patch);
+  }
+  if (!patches.size) return;
+  const pile = run.s.game === 'slap' && t.live().some(c => patches.has(c.id));
+  const couldSlap = pile && t.found().length > 0;
+  for (const c of dealt(run)) {
+    if (patches.has(c.id) && !t.s.broken.includes(c.id)) Object.assign(c,patches.get(c.id));
   }
   run.dirty();
-  // Changing a suit or turning a card to Basalt can create or end a combo.
-  // Keep existing reaction times when the pile is still slappable.
   if (pile && couldSlap !== (t.found().length > 0)) {
     for (const rival of t.rivals) rival.plan = null;
     t.planAll();
   }
 }
 
-// Run.useItem validates the targets and consumes the item exactly once.
+// New and removed cards enter or leave the permanent deck immediately.
+// Do not redeal a live pile, change a rival's hand or count a revealed card twice.
 export function castLive(run, kind, id, targets) {
-  const cards = run.chosen(targets), t = run.table;
-  if (kind === 'mark') {
-    run.changeCard(cards[0], {mark:id});
-    applyLive(run, cards, 'mark');
-    return;
-  }
-  // Fresh Ink takes up to five gold from the current purse. At settlement
-  // the table is authoritative, so mirror the existing curse charge there.
-  const ink = kind === 'curse' && id === 'c_ink';
-  if (ink) run.s.gold = t.s.gold;
-  run.cast(kind, id, targets);
-  if (ink && run.s.gold !== t.s.gold) {
-    const amount = run.s.gold - t.s.gold;
-    if (t.addGold) t.addGold(amount, 'curse');
+  const t = run.table, before = run.log.length;
+  run.s.gold = t.s.gold;
+  if (kind === 'mark') run.changeCard(run.chosen(targets)[0],{mark:id});
+  else run.cast(kind,id,targets);
+  const amount = run.s.gold - t.s.gold;
+  if (amount) {
+    if (t.addGold) t.addGold(amount,kind);
     else { t.s.earned += amount; t.s.gold = run.s.gold; }
   }
-  applyLive(run, cards, ink || id === 's_westbrand' ? 'seal' : 'up');
+  applyChanges(run,run.log.slice(before));
+  t.s.itemRoom = run.itemRoom();
+  // A random curse can change the only truthful rank or trade away the
+  // recruit making it legal. Confession passes such a turn automatically.
+  if (mandatoryTruth(run) && !t.numbers().length) t.turnTo(0);
 }

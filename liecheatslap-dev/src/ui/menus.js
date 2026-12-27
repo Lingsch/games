@@ -23,7 +23,7 @@ import { badge } from '../art/marks.js';
 // Title, new run, gates, collection, settings, how to play.
 import { h, tap, rich, num, mul, set, save, sfx, canBuzz, music, store, now, clamp, wait, roll, pop, onSetting, safe, zoom, onSize } from './core.js';
 import { pausePortraitPainting, livingPortrait, picture, goodPicture, CardEl, DPR } from './cards.js';
-import { overlay, btn, closeButton, detail, ask, toast, bigPortrait, RAR, TELL, cardName, cardText, ruleLine } from './sheets.js';
+import { overlay, btn, closeButton, heldAction, detail, ask, toast, bigPortrait, RAR, TELL, cardName, cardText, ruleLine } from './sheets.js';
 import { icon } from './icons.js';
 import { portrait, LOOKS } from '../art/looks.js';
 import { drawHall, modeArt } from '../art/hall.js';
@@ -253,7 +253,7 @@ export class Shelf {
   constructor(app, run, o = {}) { this.app = app; this.run = run; this.o = o; this.el = h('div.shelf'); this.build(); }
   build() {
     const { run } = this, G = run.game, s = run.s, nj = Math.max(s.jokers.length + Math.max(0, run.jokerSpace()), 1), ni = Math.max(s.items.length + Math.max(0, run.itemSpace()), 1), jw = Math.floor(Math.min(vh() * .115, 96, ((this.o.w || Math.min(vw(), 820)) - 26 - 14 - 5 * (nj - 1) - 5 * (ni - 1)) / (nj + .78 * ni))), iw = Math.floor(jw * .78); this.jw = jw; const J = this.row = h('div.sj'); s.jokers.forEach((j, i) => { const el = h('div.jk.st' + (G.jokers[j.id].use ? '.usable' : ''), { style: { width: jw + 'px', height: jw * 1.4 + 'px' } }, livingPortrait(G, j.id, jw, 'shelf')); if (j.finish) el.append(h('i.fin.' + j.finish)); this.drag(el, j, J); J.append(el); });
-    const free = run.jokerSpace ? run.jokerSpace() : 0; for (let k = 0; k < Math.min(free, 8); k++) J.append(h('i.slot', { style: { width: jw + 'px', height: jw * 1.4 + 'px' } })); const I = h('div.si'); s.items.forEach((it, i) => { const el = h('div.it', { style: { width: iw + 'px', height: iw * 1.4 + 'px' } }, goodPicture(G, it, iw)); tap(el, () => this.item(i)); I.append(el); }); const ir = run.itemSpace ? run.itemSpace() : 0; for (let k = 0; k < Math.min(ir, 4); k++) I.append(h('i.slot', { style: { width: iw + 'px', height: iw * 1.4 + 'px' } }));
+    const free = run.jokerSpace ? run.jokerSpace() : 0; for (let k = 0; k < Math.min(free, 8); k++) J.append(h('i.slot', { style: { width: jw + 'px', height: jw * 1.4 + 'px' } })); const I = h('div.si'); s.items.forEach((it, i) => { const el = h('div.it'+(it.armed?'.armed':''), { 'aria-label':run.name(it.kind,it.id)+(it.armed?', armed':''), style: { width: iw + 'px', height: iw * 1.4 + 'px' } }, goodPicture(G, it, iw)); tap(el, () => this.item(i)); I.append(el); }); const ir = run.itemSpace ? run.itemSpace() : 0; for (let k = 0; k < Math.min(ir, 4); k++) I.append(h('i.slot', { style: { width: iw + 'px', height: iw * 1.4 + 'px' } }));
     this.el.replaceChildren(h('div.lab', h('span', `${G.cast.group} · ${s.jokers.length} of ${run.jokerRoom()}`), h('span', `Items ${s.items.length} of ${run.itemRoom()}`)), h('div.rowz', J, I));
   }
   saleAction(kind, i) {
@@ -313,7 +313,24 @@ export class Shelf {
     this.app.saveRun(false, false, 115);
     sfx('deal');
   }
-  item(i) { const { run } = this, it = run.s.items[i], def = run.definition(it.kind,it.id); const acts = [this.saleAction('item', i)]; detail({ game: run.game, run, kind: it.kind, id: it.id, actions: acts, use: def.table ? null : async () => { let t = []; if (def.targets) { t = await pickCards(run, def, tt => run.canUse(i, tt)); if (!t) return; } const r = run.useItem(i, t); if (r.ok) { sfx('power'); showDid(run, r.did); } else { sfx('no'); toast(cant(it.id, r.why)); } this.changed(r.did); } }); }
+  item(i) {
+    const {run,app}=this, it=run.s.items[i];
+    if(!it)return;
+    const def=run.definition(it.kind,it.id);
+    const current=()=>app.run===run && run.s.items[i]===it;
+    detail({game:run.game,run,kind:it.kind,id:it.id,actions:[this.saleAction('item',i)],
+      ...heldAction(run,i),use:async()=>{
+        if(!current())return;
+        const targets=def.targets ? await pickCards(run,def,tt=>run.canUse(i,tt)) : [];
+        if(!targets || !current())return;
+        const r=run.useItem(i,targets);
+        if (!r.ok) {sfx('no');toast(cant(it.id,r.why));return;}
+        sfx('power');
+        if (r.armed!=null) toast(r.armed?'Armed for the next opportunity.':'Disarmed. Kept in Items.');
+        else showDid(run,r.did);
+        this.changed(r.did);
+      }});
+  }
   changed(did) { this.app.saveRun(true); (this.o.onChange || (() => this.app.screen.build?.()))(did); }
   drag(el, character, row) {
     el.style.touchAction = 'pan-y';
@@ -378,7 +395,7 @@ export class Shelf {
 }
 export const WHYNOT = { gold: 'Not enough gold.', room: 'No room for that.', targets: 'Pick the right number of cards.', phase: 'Not now.', sold: 'Already sold.' };
 
-const CANT = { s_names: 'No room for more items.', s_voices: 'No room for more items.', s_purse: 'You have no gold for this.', s_market: 'Recruit someone first.', s_company: 'Your row is full.', s_again: 'There is nothing to repeat yet, or no room for it.', s_shine: 'You need someone in your row without a finish.', s_forgetting: 'Your deck has to keep at least 14 cards.', s_becoming: 'Pick two different cards.', c_thin: 'Choose someone who still uses a slot.', c_jewels: 'Recruit someone first.', c_twin: 'Recruit someone first.', c_guest: 'Your row is full.', c_soul: 'Your row is full.' };
+const CANT = { s_names: 'No room for more items.', s_voices: 'No room for more items.', s_purse: 'You have no gold for this.', s_market: 'Recruit someone first.', s_company: 'Your row is full.', s_again: 'There is nothing to repeat yet, or no room for it.', s_shine: 'You need someone in your row without a finish.', s_forgetting: 'Your deck has to keep at least 14 cards.', s_becoming: 'Pick two different cards.', c_thin: 'Choose someone who still uses a slot.', c_jewels: 'Recruit someone first.', c_twin: 'Recruit someone first.', c_guest: 'Your row is full.', c_soul: 'No eligible Legendary is available.' };
 export const cant = (id, why) => why === 'targets' ? WHYNOT.targets : CANT[id] || WHYNOT[why] || 'That can’t be used now.';
 export function showDid(run, did = []) { // say what a spell or god did
   const G = run.game;

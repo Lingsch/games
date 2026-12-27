@@ -493,3 +493,7 @@ button.combo.down,.bosshelp.down{background:#f6e8b2}
   .live-upgrade .target-foot .btn{padding-inline:5px;font-size:16px}
   .live-upgrade .target-area h3{margin-top:0}
 }
+
+/* A carried spell can be queued from any screen that displays the tray. */
+.it.armed::after{content:"Armed";position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);padding:2px 4px;border-radius:5px;border:1px solid #f6d484;color:#fff2bd;background:#20513b;font:900 11px/1 Lintel;pointer-events:none}
+.sheet.card .item-note{margin-top:7px;border-top:1px solid #beaa7e;padding-top:6px;font-size:.97em}

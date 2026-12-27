@@ -18,13 +18,13 @@ function use(r, kind, id, ...targets) {
 }
 
 for (const [game,G] of Object.entries(GAMES)) {
-  test(game+' only allows card bonuses during an active run',()=>{
+  test(game+' allows every card-targeted effect during an active run',()=>{
     const r=Run.start({game, seed:'BONUS'});
     assert(!canApplyLive(r,'spell','s_iron'));
     r.sit();
     for(const [kind,list] of [['spell',G.spells],['curse',G.curses]]) {
       for (const d of Object.values(list)) {
-        const expected=!!d.makes || ['s_westbrand','c_ink'].includes(d.id);
+        const expected=!!d.targets;
         assert.equal(isUpgrade(G,kind,d.id),expected,d.id);
         assert.equal(canApplyLive(r,kind,d.id),expected,d.id);
       }

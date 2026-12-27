@@ -1,6 +1,5 @@
 import { earned } from '../core/scoring.js';
-import { canApplyLive } from '../core/live-cards.js';
-import { useUpgrade } from './live-upgrade.js';
+import { useHeldItem } from './live-upgrade.js';
 import { TableOrder } from './table-order.js';
 import { decorateScore } from './score-effects.js';
 import { scoreReceived } from './play-feedback.js';
@@ -23,7 +22,7 @@ export function boardCanvas(id, W, H) { const k = [id, W, H].join(); if (boardCa
 
 export class Rival {
   constructor(scr, s, cast) {
-    this.scr = scr; this.seat = s.seat; this.id = s.id; this.name = s.name; this.mood = {}; this.cv = h('canvas'); this.cnt = h('b.cnt', num(s.cards)); this.ring = h('i.turnring'); this.race = h('div.race', h('i')); this.say = h('div.say');
+    this.scr = scr; this.seat = s.seat; this.id = s.id; this.name = s.name; this.mood = {}; this.cv = h('canvas'); this.cnt = h('b.cnt', s.cards==null?'?':num(s.cards)); this.ring = h('i.turnring'); this.race = h('div.race', h('i')); this.say = h('div.say');
     this.nm = h('div.nm', s.name); this.face = h('div.face', this.cv, h('i.frost'), h('i.crackle')); this.el = h('div.rival', { 'aria-label': s.name }, this.ring, this.face, this.cnt, this.race, this.nm, this.say); tap(this.el, () => scr.showRival(this));
     this.blinkAt = now() + rand(1500, 5000); this.plain = cast === 'none'; this.el.classList.toggle('anon', cast === 'none');
   }
@@ -31,7 +30,7 @@ export class Rival {
   draw() { if (!this.w) return; const x = this.cv.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, this.cv.width, this.cv.height); (this.scr.game.id === 'lie' ? farmPortrait : portrait)(x, this.cv.width, this.cv.height, this.plain ? 'shades' : this.id, this.plain ? {} : this.mood, { name: this.name, flip: this.flip, lw: this.w < 74 ? 2.3 : 1.9 }); }
   set(m, ms) { this.mood = { ...m }; this.draw(); clearTimeout(this.tm); if (ms) this.tm = setTimeout(() => { if (this.el.isConnected) { this.mood = this.rest || {}; this.draw(); } }, ms); }
   tick(t) { if (t > this.blinkAt && !this.still && !this.out) { this.blinkAt = t + rand(1800, 6000); const m = this.mood; if (!Object.keys(m).length || m === this.rest) { this.mood = { ...m, eye: .08 }; this.draw(); this.blinkTimer = setTimeout(() => { if (this.el.isConnected && this.mood.eye === .08) { this.mood = m; this.draw(); } }, 110); } } }
-  count(n) { if (this.n === n) return; this.n = n; this.cnt.textContent = num(n); this.cnt.classList.toggle('low', n <= 3); }
+  count(n) { if (this.n === n) return; this.n = n; this.cnt.textContent = n==null?'?':num(n); this.cnt.classList.toggle('low', n!=null && n <= 3); }
   at() { return { x: this.cx, y: this.cy }; }
   nudge(dy = 8, r = 0) { this.sp.kick(0, r * 30, dy * 24); }
   words(t, ms = 1500, cls = '') { this.say.className = 'say on ' + cls; this.el.classList.add('talks'); this.say.replaceChildren(rich(t)); clearTimeout(this.st); this.st = setTimeout(() => { this.say.classList.remove('on'); this.el.classList.remove('talks'); }, ms); }
@@ -155,7 +154,7 @@ export class TableScreen {
     this.sync();
     if (!key || this.t.s.jokers[i]?.key!==key) { this.pump(); return; }
     if (!this.t.use(i)) { sfx('no'); this.jk[i].sp.kick(0, 200); return; } sfx('power'); this.jokerPop(i); this.pump(); }
-  buildItems(v) { this.items.replaceChildren(); const L = this.L, n = v.items.length, w = L ? Math.floor(clamp(Math.min(L.itemH ? L.itemH / 1.42 : L.dock.h * .5, ((L.itemRoom || 300) - 6 * (n - 1)) / Math.max(1, n)), 36, 74)) : 50; this.items.style.setProperty('--lap', L?.itemRoom ? Math.min(6, (L.itemRoom - w * n) / Math.max(1, n - 1)) + 'px' : '6px'); for (const it of v.items) { const el = h('div.it' + (it.ready || it.kind==='god' || canApplyLive(this.run,it.kind,it.id) ? '' : '.dim'), { 'aria-label':this.run.name(it.kind,it.id), style: { width: w + 'px', height: w * 1.4 + 'px' } }, goodPicture(this.game, it, w)); tap(el, () => this.showItem(it.i)); this.items.append(el); } }
+  buildItems(v) { releaseCanvases(this.items); this.items.replaceChildren(); const L = this.L, n = v.items.length, w = L ? Math.floor(clamp(Math.min(L.itemH ? L.itemH / 1.42 : L.dock.h * .5, ((L.itemRoom || 300) - 6 * (n - 1)) / Math.max(1, n)), 36, 74)) : 50; this.items.style.setProperty('--lap', L?.itemRoom ? Math.min(6, (L.itemRoom - w * n) / Math.max(1, n - 1)) + 'px' : '6px'); for (const it of v.items) { const el = h('div.it' + (it.armed ? '.armed' : ''), { 'aria-label':this.run.name(it.kind,it.id)+(it.armed?', armed':''), style: { width: w + 'px', height: w * 1.4 + 'px' } }, goodPicture(this.game, it, w)); tap(el, () => this.showItem(it.i)); this.items.append(el); } }
   // --- the words that jump out
   label(text, x, y, cls = '', ms = 760) { const el = h('div.lb.' + (cls || 'plain').replace(/ /g, '.'), rich(text)); el.style.top = clamp(y, 30, this.H - 20) + 'px'; el.style.animationDuration = ms + 'ms'; this.layer.append(el); const w = el.offsetWidth / 2 + 6; el.style.left = clamp(x, Math.min(w, this.W / 2), Math.max(this.W - w, this.W / 2)) + 'px'; setTimeout(() => el.remove(), ms); return el; }
   shout(text, cls = '', ms = 900, sub) { const el = h('div.shout.' + (cls || 'gold'), { style: { animationDuration: ms + 'ms' } }, h('span', text), sub ? h('small', rich(sub)) : null); this.words.replaceChildren(el); setTimeout(() => el.remove(), ms); return el; }
@@ -273,14 +272,7 @@ export class TableScreen {
   // --- details
   hold(p) { const was = this.paused; this.paused = true; p.then(() => { if (!was) this.resume(); }); return p; }
   showJoker(i) { this.lineup.inspect(this.run.s.jokers[i]?.key); }
-  showItem(i) {
-    const v = this.t.view().items[i];
-    if (!v) return;
-    if (canApplyLive(this.run,v.kind,v.id)) {
-      if (this.busy) return toast('Wait for the cards to settle.');
-      return useUpgrade(this,i);
-    }
-    this.hold(detail({ game: this.game, run: this.run, kind: v.kind, item: i, id: v.id, table: this, use: v.ready || v.kind === 'god' ? () => { const god = v.kind === 'god'; const r = god ? this.run.useItem(i, []) : { ok: this.t.useItem(i) }; if (r.ok) { sfx('power'); if (god) for (const d of r.did || []) if (d.type === 'combo') this.shout(this.game.combos[d.id].name, 'gold', 1100, 'now level ' + d.level); } else sfx('no'); this.buildItems(this.t.view()); this.resume(); this.pump(); } : null })); }
+  showItem(i) { return useHeldItem(this,i); }
   showRival(r) {
     const guide = this.game.gatekeepers[r.id] ? () => openGuide(this.game.id, 'boss-' + r.id, this.run.s) : null;
     this.hold(detail({ game: this.game, run: this.run, kind: 'rival', id: r.id, plain: r.plain, table: this, guide }));

@@ -25,9 +25,9 @@ export const SPELL_LOGIC = {
   s_voices: { can: run => run.itemSpace() > 0, run: run => { for (let i = 0; i < 2; i++) run.addItem('spell', null, ['s_voices']); } },
   s_purse: { can: run => run.s.gold > 0, run: run => run.pay(Math.min(20, Math.max(0, run.s.gold)), 'spell') },
   s_market: { can: run => run.s.jokers.length > 0, run: run => run.pay(Math.min(50, run.s.jokers.reduce((n, j) => n + run.sellPrice(j), 0)), 'spell') },
-  s_company: { can: run => run.jokerSpace() > 0, run: run => run.addJoker(null) },
+  s_company: { can: run => run.jokerSpace() > 0 && run.recruitPool().length > 0, run: run => run.addJoker(null) },
   s_again: {
-    can: run => run.s.used && run.s.used !== 's_again' && run.itemSpace() > 0,
+    can: run => run.s.used !== 's_again' && (Object.hasOwn(run.game.spells,run.s.used) || Object.hasOwn(run.game.gods,run.s.used)) && run.itemSpace() > 0,
     run: run => run.addItem(run.game.gods[run.s.used] ? 'god' : 'spell', run.s.used),
   },
   s_shine: {
@@ -64,7 +64,7 @@ export const CURSE_LOGIC = {
   c_grave: { can: run => run.canCut(5), run: run => { for (const c of run.rng.sample(run.s.cards, 5)) run.removeCard(c); run.pay(20, 'curse'); } },
   c_ennead: { run: run => { for (const id of run.game.levelIds(run)) run.raise(id, 1); run.pay(-Math.max(0, run.s.gold), 'curse'); } },
   c_soul: {
-    can: run => run.jokerSpace() > 0 || run.s.jokers.length > 0,
+    can: run => (run.jokerSpace() > 0 || run.s.jokers.length > 0) && run.recruitPool('L').length > 0,
     run: run => {
       const cheap = curseTradeIn(run);
       // Pick the reward before charging for it. If the row is full and the
@@ -76,7 +76,7 @@ export const CURSE_LOGIC = {
       run.pushJoker(gift);
     },
   },
-  c_guest: { can: run => run.jokerSpace() > 0, run: run => { run.addJoker(null, { rarity: 'R' }); run.pay(-Math.max(0, run.s.gold), 'curse'); } },
+  c_guest: { can: run => run.jokerSpace() > 0 && run.recruitPool('R').some(j => j.r === 'R' && !run.s.jokers.some(own => own.id === j.id)), run: run => { run.addJoker(null, { rarity: 'R' }); run.pay(-Math.max(0, run.s.gold), 'curse'); } },
   c_crypt: {
     can: run => run.s.cards.length >= 5,
     run: (run, [c]) => { const other = run.rng.pick(run.s.cards.filter(x => x !== c)); run.addCard(c); run.addCard(c); if (other) run.removeCard(other); },

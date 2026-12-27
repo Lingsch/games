@@ -66,8 +66,8 @@ export class Table extends BaseTable {
     const heart = o.heart || 1, rules = levelRules(heart, o.rules);
     const rng = Rng.from(seed, 'lie'), pick = Rng.from(seed, 'claims');
     const cards = (o.cards || deckCards(deck)).map(c => ({ ...bare(c), owner: 0 }));
-    const guests = o.rivals && o.rivals.length ? [...o.rivals] : [{ id: 'ipuy' }, { id: 'senu' }];
     const keeper = o.gatekeeper || null, sits = keeper && chairs(keeper);
+    const guests = o.rivals && o.rivals.length ? [...o.rivals] : [{ id: keeper || 'ipuy' }, { id: 'senu' }];
     if (sits) { const others = guests.filter(g => g.id !== keeper); guests.length = 0; guests.push(...sits, ...(sits.length > 5 ? [] : others)); }
 
     let mode = o.mode || def.claim || 'rank';
@@ -109,14 +109,21 @@ export class Table extends BaseTable {
     const theirs = Math.min(share + s.rules.rivalCards, Math.floor((total - mine) / Math.max(1, others)));
     for (const p of hands) p.hand = s.well.splice(0, p.seat ? theirs : mine);
     this.hide(this.you.hand);
-    this.emit('start', { bet: s.bet, seats: s.seats.map(p => ({ seat: p.seat, id: p.id, name: p.name, cards: this.hand(p).length })), hand: this.mine(), well: s.well.length });
+    for (const p of hands) this.limitHand(p);
+    this.emit('start', { bet: s.bet, seats: s.seats.map(p => ({ seat: p.seat, id: p.id, name: p.name, cards: this.countOf(p) })), hand: this.mine(), well: s.well.length });
     this.emit('rule', this.rule());
     this.fx.fire('start', { t: this });
     this.look();
     this.turnTo(0);
   }
 
-  static load(obj) { return new Table(copy(obj)); }
+  static load(obj) {
+    const t = new Table(copy(obj));
+    // Earlier saves can have excess cards after a draw or hand transfer.
+    if (t.s.phase !== 'over') for (const p of t.rivals) t.limitHand(p);
+    t.drain(); // Restoring a table does not replay its effects.
+    return t;
+  }
 
   sources() {
     const s = this.s, list = [];
@@ -224,7 +231,15 @@ export class Table extends BaseTable {
   // Is the coming play one of those that lie face up?
   openPlay() { return this.has('confession') && (this.s.plays + 1) % 5 === 0; }
 
-  rule() { const s = this.s, m = MODES[s.mode], every = (m.kind === 'rank' || m.kind === 'suit') && m.step && s.mode !== 'stuck' && this.stride().skip ? `. One is skipped each time round, so everybody gets every ${m.kind}` : ''; return { id: s.mode, name: m.name, text: m.text + every, cursed: s.cursed == null ? null : shown({ kind: m.kind, value: s.cursed }) }; }
+  rule() {
+    const s = this.s, m = MODES[s.mode];
+    const jump = s.keeper === 'farstrider' && m.kind === 'rank' && this.stepSize() === 2;
+    const every = (m.kind === 'rank' || m.kind === 'suit') && m.step && s.mode !== 'stuck' && this.stride().skip
+      ? `. One is skipped each time round, so everybody gets every ${m.kind}` : '';
+    return { id: jump ? 'farstrider' : s.mode, name: jump ? 'Two ranks' : m.name,
+      text: (jump ? 'Advance two ranks per play' : m.text) + every,
+      cursed: s.cursed == null ? null : shown({ kind: m.kind, value: s.cursed }) };
+  }
 
   // Blindfold: half of every batch of cards you get is face down, even to you
   hide(cards) { if (this.has('blindfold')) this.s.blind.push(...this.rng.sample(cards, Math.ceil(cards.length / 2)).map(c => c.id)); }
@@ -647,7 +662,8 @@ export class Table extends BaseTable {
     hand.push(...cards);
     if (me) { this.hide(cards); s.saw.push(...cards.map(c => c.id)); }
     else for (const c of cards) if (c.seal === 'violet') this.makeItem('spell');
-    this.emit('took', { seat, n: cards.length, cards: me ? this.mine(cards) : cards.map(c => ({ id: c.id })), hand: this.countOf(p), from: 'pile' });
+    const eaten = this.limitHand(p);
+    this.emit('took', { seat, n: cards.length, ...(eaten ? { eaten } : null), cards: me ? this.mine(cards) : cards.map(c => ({ id: c.id })), hand: this.countOf(p), from: 'pile' });
   }
   countOf(p) { return p.seat && this.has('blackout') ? null : this.hand(p).length; }
 
@@ -656,7 +672,8 @@ export class Table extends BaseTable {
     if (!cards.length) return 0;
     hand.push(...cards);
     if (seat === 0) this.hide(cards);
-    this.emit('drew', { seat, n: cards.length, cards: seat === 0 ? this.mine(cards) : null, hand: this.countOf(p), well: s.well.length, why });
+    const eaten = this.limitHand(p);
+    this.emit('drew', { seat, n: cards.length, ...(eaten ? { eaten } : null), cards: seat === 0 ? this.mine(cards) : null, hand: this.countOf(p), well: s.well.length, why });
     return cards.length;
   }
 
@@ -671,7 +688,9 @@ export class Table extends BaseTable {
     const hand = this.you.hand;
     if (!cards.length) return;
     for (const c of cards) hand.splice(hand.indexOf(c), 1);
-    this.hand(this.s.seats[seat]).push(...cards);
+    const p = this.s.seats[seat];
+    this.hand(p).push(...cards);
+    this.limitHand(p);
     this.emit('gave', { seat: 0, cards: this.mine(cards), hand: hand.length, to: 'thief', by: seat });
   }
   // Cards leave the round for good
@@ -730,8 +749,19 @@ export class Table extends BaseTable {
     this.you.hand.push(...into); this.hide(into);
     this.emit('drew', { seat: 0, n: into.length, cards: this.mine(into), hand: this.you.hand.length, well: this.s.well.length, why: 'effect' });
   }
-  // A hand that never holds more than so many: the rest vanish
-  cap(p, n) { const h = this.hand(p); if (h.length > n) this.vanish(p.seat, this.rng.sample(h, h.length - n), 'hand', 'swallowed'); }
+  // Enforce a boss's limit before publishing any hand count. A spell may
+  // add cards after a rival has picked the cards for its pending claim.
+  limitHand(p) {
+    if (!p.seat || p.id !== this.s.keeper) return 0;
+    const limit = KEEPER_LOGIC[p.id]?.handLimit;
+    const hand = this.hand(p);
+    if (limit == null || hand.length <= limit) return 0;
+    const planned = this.s.turn === p.seat && this.s.plan?.cards;
+    const available = planned ? hand.filter(c => !planned.includes(c.id)) : hand;
+    const lost = this.rng.sample(available, hand.length - limit);
+    this.vanish(p.seat, lost, 'hand', 'swallowed');
+    return lost.length;
+  }
 
   // Learn whether the claim that stands is a lie
   canLearn() { const s = this.s; return (s.phase === 'window' || s.phase === 'called') && !!s.play && s.play.seat !== 0 && s.play.learned == null; }

@@ -196,10 +196,10 @@ export const AMULETS = [
 ];
 
 export const SPELLS = [
-  { id: 's_lavender', name: 'Lavender Mist', text: 'On your turn, bring all rivals back to {calm}', table: true },
-  { id: 's_feral', name: 'Wild Clover', text: 'On your turn, add a {wild card} to your hand for this round. It matches any claim', table: true },
-  { id: 's_auctioneer', name: 'Loose Change', text: 'On your turn, earn {1 gold} per 2 cards on the pile, up to {6 gold}. The pile stays put', table: true },
-  { id: 's_crows', name: 'Startle the Crows', text: 'On your turn, the rival with the fewest cards draws {up to 3} from the well. Ties go to the first seat', table: true },
+  { id: 's_lavender', name: 'Lavender Mist', text: 'Bring all rivals back to {calm}', table: true },
+  { id: 's_feral', name: 'Wild Clover', text: 'Add a {wild card} to your hand for this round. It matches any claim', table: true },
+  { id: 's_auctioneer', name: 'Loose Change', text: 'Earn {1 gold} per 2 cards on the pile, up to {6 gold}. The pile stays put', table: true },
+  { id: 's_crows', name: 'Startle the Crows', text: 'The rival with the fewest cards draws {up to 3} from the well. Ties go to the first seat', table: true },
   { id: 's_mouth', name: 'Hush the Hens', text: 'At the table, your next play {cannot be called}', table: true },
   { id: 's_hearts', name: 'Sniff Out a Lie', text: 'During a claim, learn {whether it is a lie}', table: true },
   { id: 's_away', name: 'Weed the Garden', text: 'At the table, return up to {3 hard-to-play cards} to the well. You keep at least one card', table: true },

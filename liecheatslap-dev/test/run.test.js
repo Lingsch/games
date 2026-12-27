@@ -98,7 +98,7 @@ test('jokers that could never work on a deck are not offered', () => {
   const offered = deck => { const r = shopping({ deck }), out = new Set(); for (let i = 0; i < 1500; i++) out.add(r.make('joker').id); return out; };
   const nofaces = offered('nofaces'); for (const id of ['spear_bearer', 'old_king', 'side_door', 'face_thief', 'wedding_cup']) assert.ok(!nofaces.has(id), id); assert.ok(nofaces.has('capsized_boat'));
   const red = offered('red'); assert.ok(!red.has('obsidian_flake') && !red.has('black_land') && red.has('gold_ring')); const asc = offered('ascending'); assert.ok(!asc.has('twin_fish') && !asc.has('flood_marker') && asc.has('stone_stair'));
-  assert.ok(!offered('standard').has('osiris'), 'legends only come from a curse');
+  assert.ok(!offered('standard').has('osiris'), 'ordinary recruits exclude the separate Legendary pool');
   const gods = new Set(); const r = shopping({ deck: 'ascending' }); for (let i = 0; i < 300; i++) gods.add(r.make('god').id); assert.deepEqual([...gods].sort(), ['g_challenge', 'g_run']);
 });
 

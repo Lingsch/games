@@ -1,6 +1,18 @@
 # Lie, Cheat and Slap handoff
 
-26 December 2026, version 3.6.2.
+27 December 2026, version 3.6.3.
+
+## 3.6.3 Boss rules, market stock and item use
+
+Tin Can eats excess cards when dealt a hand, drawing or taking cards from a pile or another seat. His portrait shows the cards he kept. Resuming a table also enforces the limit. Hopscotch advances two ranks even on Leapfrog.
+
+After the first market's starter offers, each regular stock slot rolls 45% ordinary recruits, 20% spells, 20% move upgrades, 10% curses and 5% Legendary recruits. If a category has no legal offer the other categories share its weight. Services and gifts are separate. Keep the first recruitment service.
+
+Tap a held item to use it at the gate, in the market or during play. Arm a spell that needs a future event and tap it again to disarm it. Opening a picker stops the table clock. Card changes apply to eligible live targets. Adding or removing cards affects future deals without redealing a live hand.
+
+The installed site uses apple-touch-icon.png and caches it for offline use. The previous 180px file stays available. On iPhone, back up progress before making a new Home Screen shortcut if the old one still has the hand icon.
+
+Build with --qa and run node tools/check-rivals.mjs and node tools/check-items.mjs for the mobile scenarios. Run node --test test/*.test.js for rules, including test/bosses363.test.js, test/market363.test.js and test/anytime.test.js. After the site build, pass the previous hosted folder to node tools/check-offline.mjs to test upgrading a cached install.
 
 ## 3.6.2 Deck selection and app icon
 

@@ -26,7 +26,7 @@ for (const game of ['slap', 'lie']) {
             deckOffers.push(holds.filter(k => k === 'card' || k === 'mark'));
           }
           assert.equal(goods.length, 2);
-          assert.equal(goods[0].kind, 'joker');
+          if (gate===1 && round===0) assert.equal(goods[0].kind, 'joker');
           seconds.add(goods[1].kind);
           const before = r.shop(), recent = goods.filter(g => g.kind === 'joker').map(g => g.id);
           assert.ok(r.reroll().ok);
@@ -34,8 +34,7 @@ for (const game of ['slap', 'lie']) {
           assert.deepEqual(after.jars, before.jars);
           assert.deepEqual(after.amulet, before.amulet);
           assert.equal(after.goods.length, 2);
-          assert.equal(after.goods[0].kind, 'joker');
-          assert.ok(!recent.includes(after.goods[0].id));
+          for (const g of after.goods) if (g.kind==='joker') assert.ok(!recent.includes(g.id));
           assert.ok(!after.goods.some(x => goods.some(g => g.key === x.key)));
           assert.ok(r.leave().ok);
           r.openShop();
@@ -51,7 +50,7 @@ for (const game of ['slap', 'lie']) {
     }
     for (const k of ['joker', 'spell', 'god', 'card', 'mark', 'curse']) assert.ok(kinds.has(k), k);
     assert.ok(seconds.size > 1);
-    for (const k of seconds) assert.ok(['joker', 'god', 'spell', 'combo'].includes(k));
+    for (const k of seconds) assert.ok(['joker', 'god', 'spell', 'combo', 'curse'].includes(k));
   });
 
   test(game + ' card choices include two different usable marks and a plain card on every deck', () => {

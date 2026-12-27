@@ -6,7 +6,7 @@ import { Rng } from './rng.js';
 import { Effects, jokerSources, freshState } from './effects.js';
 import { SPELL_LOGIC, CURSE_LOGIC, AMULET_MODS, OMEN_LOGIC, worksOnDeck } from './items.js';
 import { markPool, markSet } from './marks.js';
-import { checkLive, castLive, isUpgrade } from './live-cards.js';
+import { checkLive, castLive, isUpgrade, canCarry } from './live-cards.js';
 
 const copy = o => (o == null ? o : JSON.parse(JSON.stringify(o)));
 const ok = { ok: true };
@@ -18,6 +18,8 @@ const starters = {
   cheat: ['spurs','lasso','saddle','colt'],
 };
 const KINDS = ['small', 'big', 'gatekeeper'];
+// Draw each regular stock slot from one pool. Services and omen gifts are separate.
+const MARKET_ODDS = [['joker',45], ['spell',20], ['god',20], ['curse',10], ['legend',5]];
 
 export const FINISH_PRICE = { gilded: 2, painted: 3, jeweled: 5, ka: 5 };
 const FINISH_CHANCE = [['gilded', 0.020], ['painted', 0.014], ['jeweled', 0.005], ['ka', 0.003]];
@@ -195,6 +197,7 @@ export class Run {
     this.link();
     s.phase = 'table';
     s.stats.tables++;
+    this.table.fireArmed?.();
     return this.table;
   }
 
@@ -330,15 +333,22 @@ export class Run {
     return rng.weighted(pool,x=>weights.get(x));
   }
 
+  // A curse must not consume its target if the promised recruit is locked.
+  recruitPool(rarity) {
+    const s = this.s;
+    return Object.values(this.game.jokers).filter(j => (rarity === 'L' ? j.r === 'L' : j.r !== 'L') && !s.locked.includes(j.id)
+      && (!j.minGate || s.gate >= j.minGate) && (!j.needsMark || (this.ownDeck() && s.cards.some(c => c.mark)))
+      && this.game.jokerFits(this, j.id));
+  }
+
   // A joker, god, spell or curse, by id or at random
   make(kind, id = null, { rarity = null, rng = this.rng, not = [], recent = [] } = {}) {
     const g = this.game, s = this.s;
     if (kind === 'joker') {
       const own = new Set([...s.jokers.map(j => j.id), ...not]);
       if (!id) {
-        const pool = Object.values(g.jokers).filter(j => (rarity === 'L' ? j.r === 'L' : j.r !== 'L') && !s.locked.includes(j.id)
-          && (!j.minGate || s.gate >= j.minGate) && (!j.needsMark || (this.ownDeck() && s.cards.some(c => c.mark)))
-          && this.game.jokerFits(this, j.id));
+        const pool = this.recruitPool(rarity);
+        if (!pool.length) return null;
         const free = pool.filter(j => !own.has(j.id)), weights = rarityAt(s.gate);
         const r = rarity || rng.weighted(Object.keys(weights), k => weights[k]);
         const list = free.filter(j => j.r === r), fresh = list.filter(j => !recent.includes(j.id));
@@ -537,45 +547,58 @@ export class Run {
   stockGoods(rng) {
     const s = this.s, shop = s.shop, n = this.val('shopSlots', 2);
     const unknown = this.game.combosToLearn(this);
-    const kinds = [['joker', 12], ['god', 4], ['spell', 4], ['combo', unknown.length ? 4 : 0]];
     shop.goods = shop.goods.filter(g => g.gift && !g.sold);
     const have = kind => shop.goods.filter(g => g.kind === kind).map(g => g.id);
-    const put = kind => {
-      const g = this.good(kind, rng, have(kind), unknown);
-      if (g) shop.goods.push(g);
-      else if (kind !== 'joker') shop.goods.push(this.good('joker', rng, have('joker')));
-    };
-    const opening = !s.firstMarket && !shop.rerolls;
-    const first = s.mode === 'run' && opening && s.gate === 1;
+    // Don't force another character into slot one after the tutorial offers.
+    const opening = !s.firstMarket && !shop.rerolls && s.gate === 1;
     s.firstMarket = true;
-    const candidates = first && starters[s.game]?.filter(id => this.game.jokers[id] && !s.locked.includes(id)
+    const candidates = opening && s.mode === 'run' && starters[s.game]?.filter(id => this.game.jokers[id] && !s.locked.includes(id)
       && !have('joker').includes(id) && !s.jokers.some(j => j.id === id) && this.game.jokerFits(this,id));
-    if (candidates?.length) {
-      const id = this.recruit(candidates, rng, id=>id);
-      shop.goods.push({key:this.key('g'),kind:'joker',id,finish:null,sold:false,price:this.priced(this.game.jokers[id].price)});
-    } else put('joker');
-    for (let i = 1; i < n; i++) {
-      const feature = i === 1 && !shop.rerolls && this.featuredKind();
-      put(feature && (opening || rng.chance(.38)) ? feature : rng.weighted(kinds, k => k[1])[0]);
-    }
-    // The permanent choice stays. On difficulties 3+ a stronger joker
-    // sometimes takes a second slot at a steep, clearly marked discount.
-    if (s.mode === 'run' && s.heart >= 3 && s.gate >= 2 && !shop.rerolls && rng.chance(.24)) {
-      const spare = shop.goods.filter(g => !g.gift)[1];
-      const temp = spare && this.make('joker',null,{rng,rarity:rng.chance(.28)?'R':'U',not:have('joker')});
-      if (temp && ['U','R'].includes(this.game.jokers[temp.id].r)) {
-        Object.assign(spare,{kind:'joker',id:temp.id,finish:null,tablesLeft:3,price:this.priced(Math.ceil(this.fullPrice(temp)/3))});
+    for (let i = 0; i < n; i++) {
+      if (i === 0 && candidates?.length) {
+        const id = this.recruit(candidates, rng, id=>id);
+        shop.goods.push({key:this.key('g'),kind:'joker',id,finish:null,sold:false,price:this.priced(this.game.jokers[id].price)});
+        continue;
       }
+      // The first recruitment and deck services leave no room for the
+      // featured item, so it stays on the counter for the opening visit.
+      const feature = opening && i === 1 && this.featuredKind();
+      let offer = feature && this.good(feature, rng, have(feature));
+      let choices = MARKET_ODDS;
+      while (!offer && choices.length) {
+        const [category] = rng.weighted(choices, x => x[1]);
+        const kind = category === 'legend' ? 'joker' : category;
+        // Learning a new Slap combo is one way to upgrade moves. If no
+        // unseen compatible pattern remains, offer a level card instead.
+        if (kind === 'god' && unknown.length && rng.chance(.2))
+          offer = this.good('combo', rng, have('combo'), unknown);
+        if (!offer) offer = this.good(kind, rng, have(kind), unknown, category === 'legend' ? 'L' : null);
+        // Never show a duplicate or a locked card if a pool is exhausted.
+        if (!offer) choices = choices.filter(x => x[0] !== category);
+      }
+      if (!offer) break;
+      // Preserve a 24% rental chance on higher difficulties, entirely
+      // within the second slot's 45% non-Legendary character allocation.
+      if (i === 1 && s.mode === 'run' && s.heart >= 3 && s.gate >= 2 && !shop.rerolls &&
+          offer.kind === 'joker' && this.game.jokers[offer.id].r !== 'L' && rng.chance(24/45)) {
+        const temp = this.make('joker',null,{rng, rarity:rng.chance(.28)?'R':'U', not:have('joker'), recent:s.recentJokers});
+        if (temp && ['U','R'].includes(this.game.jokers[temp.id].r) && !have('joker').includes(temp.id)
+            && !s.jokers.some(j => j.id === temp.id)) {
+          Object.assign(offer,{id:temp.id,finish:null,tablesLeft:3,price:this.priced(Math.ceil(this.fullPrice(temp)/3))});
+        }
+      }
+      shop.goods.push(offer);
     }
     s.recentJokers = [...(s.recentJokers || []), ...have('joker')].slice(-5);
   }
 
-  good(kind, rng, not, unknown = []) {
+  good(kind, rng, not = [], unknown = [], rarity = null) {
     const base = { key: this.key('g'), kind, sold: false };
     if (kind === 'combo') { const id = rng.pick(unknown.filter(x => !not.includes(x))); return id ? { ...base, id, price: this.priced(6) } : null; }
-    const it = this.make(kind, null, { rng, not, recent: this.s.recentJokers });
-    if (!it) return null;
+    const it = this.make(kind, null, { rng, not, rarity, recent: this.s.recentJokers });
+    if (!it || not.includes(it.id)) return null;
     if (kind !== 'joker') return { ...base, id: it.id, price: this.priced(3) };
+    if (this.s.jokers.some(j => j.id === it.id)) return null;
     const finish = this.rollFinish(rng);
     return { ...base, id: it.id, finish, price: this.priced(this.fullPrice({ id: it.id, finish })) };
   }
@@ -761,7 +784,7 @@ export class Run {
     if (c.taken) return no('sold');
     this.collect();
     if (carry) {
-      if (!isUpgrade(this.game,c.kind,c.id)) return no('phase');
+      if (!canCarry(this.game,c.kind,c.id)) return no('phase');
       if (targets.length) return no('targets');
       if (this.itemSpace()<=0) return no('room');
       const key = this.key('i');
@@ -836,25 +859,45 @@ export class Run {
 
   canUse(i, targets = []) {
     const s = this.s, it = s.items[i];
-    if (!it || s.phase === 'won' || s.phase === 'lost') return no('phase');
-    if (s.phase === 'table' && it.kind !== 'god') return checkLive(this,it.kind,it.id,targets);
+    if (!it || !canCarry(this.game,it.kind,it.id) || s.phase === 'won' || s.phase === 'lost' || s.mode === 'classic') return no('phase');
+    const live = s.phase === 'table';
+    if (live && (!this.table || this.table.s.phase === 'over')) return no('phase');
+    if (!Array.isArray(targets)) return no('targets');
+    const def = this.definition(it.kind,it.id);
+    if ((it.kind === 'god' || def.table) && targets.length) return no('targets');
+    if (def.table) return ok;
+    if (live && def.targets) return checkLive(this,it.kind,it.id,targets);
     if (it.kind === 'mark') {
       if (!isUpgrade(this.game,it.kind,it.id) || !Array.isArray(targets) || targets.length!==1) return no('targets');
       const [card] = this.chosen(targets);
       return card && !card.mark ? ok : no('targets');
     }
-    // the item's own space comes free when it is used
+    // An item's own slot is available to its effect. During play, the table
+    // holds the actual purse. Inspecting an item must leave both states intact.
+    const gold = s.gold;
+    if (live) s.gold = this.table.s.gold;
     s.items.splice(i, 1);
-    const r = this.check(it.kind, it.id, targets);
-    s.items.splice(i, 0, it);
-    return r;
+    try { return this.check(it.kind, it.id, targets); }
+    finally { s.items.splice(i, 0, it); s.gold = gold; }
   }
   useItem(i, targets = []) {
     const can = this.canUse(i, targets);
     if (!can.ok) return can;
     this.collect();
-    const [it] = this.s.items.splice(i, 1);
-    if (this.s.phase==='table' && it.kind!=='god') castLive(this,it.kind,it.id,targets);
+    const it = this.s.items[i];
+    if (this.definition(it.kind,it.id).table) {
+      // Armed spells keep their slot until a valid opportunity. Cancelling
+      // never spends the spell or fires a second time on the next deal.
+      if (it.armed) {
+        delete it.armed;
+        return {ok:true,armed:false,did:[]};
+      }
+      if (this.table?.useItem(i)) return {ok:true,did:this.collect()};
+      it.armed = true;
+      return {ok:true,armed:true,did:[]};
+    }
+    this.s.items.splice(i, 1);
+    if (this.s.phase==='table') castLive(this,it.kind,it.id,targets);
     else if (it.kind==='mark') this.changeCard(this.chosen(targets)[0],{mark:it.id});
     else this.cast(it.kind, it.id, targets);
     return { ok: true, did: this.collect() };

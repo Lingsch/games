@@ -46,9 +46,11 @@ it('s_lavender', () => {
 it('s_feral', () => {
   const t = sit({items:item('s_feral')});
   t.turnTo(1);
-  assert.equal(t.useItem(0), false);
+  const plan=structuredClone(t.s.plan);
+  assert.ok(t.useItem(0), 'usable while a rival plans a play');
+  assert.deepEqual(t.s.plan,plan);
   t.turnTo(0);
-  assert.ok(t.useItem(0));
+  assert.equal(t.useItem(0),false,'spent exactly once');
   const wild = t.you.hand.at(-1);
   assert.ok(wild.temp && t.read([wild.id]).lie === false);
   assert.equal(t.result().added.length, 0);

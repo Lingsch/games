@@ -11,9 +11,10 @@ import assert from 'node:assert/strict';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const mime = { js:'application/javascript', html:'text/html', webmanifest:'application/manifest+json', png:'image/png' };
 const root = fileURLToPath(new URL('../dist/', import.meta.url));
+const filesHaveAppleIcon = folder => readFileSync(resolve(folder,'index.html'),'utf8').includes('href="apple-touch-icon.png"');
 function build(folder) {
   const icons = JSON.parse(readFileSync(resolve(folder,'manifest.webmanifest'))).icons.map(x=>x.src.split('?')[0]);
-  return Object.fromEntries(['index.html','sw.js','manifest.webmanifest','icon-180.png',...icons]
+  return Object.fromEntries(['index.html','sw.js','manifest.webmanifest','icon-180.png',...(filesHaveAppleIcon(folder)?['apple-touch-icon.png']:[]),...icons]
     .map(file => [file, readFileSync(resolve(folder, file))]));
 }
 const game = build(resolve(root,'site')), portable = build(resolve(root,'portable'));
@@ -189,7 +190,7 @@ try {
   const icons = await p.evaluate(async () => {
     const savedManifest = await (await fetch(document.querySelector('link[rel=manifest]').href)).json();
     const urls = [document.querySelector('link[rel=apple-touch-icon]').href,
-      document.querySelector('link[rel=icon]').href, ...savedManifest.icons.map(i=>i.src)];
+      document.querySelector('link[rel=icon][sizes="192x192"]').href, ...savedManifest.icons.map(i=>i.src)];
     return Promise.all(urls.map(async url => {
       const img = new Image();
       img.src = url;

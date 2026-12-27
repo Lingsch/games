@@ -2,7 +2,7 @@
 // that copy with a login screen, truncated page or a different deployment.
 const HOME = self.registration.scope;
 const V = 'lcs-__MARK__', STORE = V + ':' + HOME;
-const EXTRA = ['manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable.png']
+const EXTRA = ['manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'apple-touch-icon.png']
   .map(file => new URL(file, HOME).href);
 const helper = '__SYNC_PATH__';
 const SYNC = helper && new URL(helper, HOME).href;

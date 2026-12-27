@@ -8,7 +8,7 @@ import { h, tap, rich, num, set, sfx, music, wait, clamp, roll, pop, safe, zoom 
 import { picture, goodPicture, DPR } from './cards.js';
 import { overlay, btn, detail, toast, ask, sheetHeading, closeButton, characterTag, cardName, cardText } from './sheets.js';
 import { icon } from './icons.js';
-import { isUpgrade } from '../core/live-cards.js';
+import { canCarry } from '../core/live-cards.js';
 import { MARKS } from '../core/marks.js';
 import { badge } from '../art/marks.js';
 import { Screen, trialOf, comingUp, unlockName, thumb, head, Shelf, WHYNOT, cant, showDid, pickCards, showDeck, showCombos, deckFan, skin } from './menus.js';
@@ -237,7 +237,7 @@ export function openJar(app) {
         return;
       }
       app.saveRun(true); sfx('power');
-      if (carry) toast(c.name + ' saved in Items. Tap it at the table.');
+      if (carry || def?.table) toast(c.name + ' saved in Items.');
       else if (c.kind === 'mark') toast(`${cardName(run.chosen(t)[0], G.id)} now has {${c.name}}`, badge(c.id, 36));
       else if (c.card) toast(`{${cardName(c.card, G.id)}} joins your deck`, picture('face', { ...c.card, game: G.id }, 36));
       else showDid(run, (r.did || []).filter(d => !['jokerNew', 'item'].includes(d.type) || c.kind === 'spell' || c.kind === 'curse'));
@@ -251,7 +251,7 @@ export function openJar(app) {
         const def = c.kind === 'mark' ? { ...MARKS[c.id], id: c.id, inscribe: true, targets: { min: 1, max: 1 } }
           : c.id ? { god: G.gods, spell: G.spells, curse: G.curses, joker: G.jokers }[c.kind]?.[c.id] : null;
         const swap = fullRow(run, c), label = swap ? 'Swap' : c.kind === 'mark' ? 'Apply' : c.card ? 'Add' : 'Take';
-        const carry = isUpgrade(G,c.kind,c.id);
+        const carry = !def?.table && canCarry(G,c.kind,c.id);
         const blocked = def?.table && itemsFull(run, c);
         const inspect = () => detail({ game: G, run, kind: c.kind, id: c.id, card: c.card, finish: c.finish,
           actions: [{ label: blocked ? 'Item slots full' : swap ? 'Compare and swap' : carry ? 'Apply now' : label,
@@ -265,8 +265,8 @@ export function openJar(app) {
           { duration: 180, delay: i * 40, fill: 'backwards' });
         return row;
       };
-      const note = j.cards.some(c=>!c.taken && isUpgrade(G,c.kind,c.id))
-        ? 'Apply a card bonus now or keep it in Items for a match.'
+      const note = j.cards.some(c=>!c.taken && canCarry(G,c.kind,c.id))
+        ? 'Tap a card to use it now or save it in Items.'
         : kind === 'card' ? 'Add your choices to this run’s deck.' : 'Tap a name to inspect it.';
       box.replaceChildren(sheetHeading(serviceName(G, service), leave), h('p.sub', h('b', j.picks + (j.picks === 1 ? ' pick left. ' : ' picks left. ')), note),
         h('div.orderlist', j.cards.map(choice)),

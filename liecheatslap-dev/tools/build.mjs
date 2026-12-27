@@ -16,7 +16,8 @@ const rev = crypto.createHash('sha256').update(read('src/icon-512.png')).digest(
 const art = n => 'icon-'+n+'.png?v='+rev;
 const links = site ? [
   '<link rel="manifest" href="manifest.webmanifest?v='+rev+'">',
-  '<link rel="apple-touch-icon" sizes="180x180" href="'+art(180)+'">',
+  '<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">',
+  '<link rel="icon" type="image/png" sizes="180x180" href="'+art(180)+'">',
   '<link rel="icon" type="image/png" sizes="192x192" href="'+art(192)+'">'
 ] : ['<link rel="icon" type="image/png" href="data:image/png;base64,'+read('src/icon-180.png').toString('base64')+'">'];
 html = put(html, '<!--SITE-->\n', links.join('\n')+'\n');
@@ -27,6 +28,8 @@ if (site) {
   const icon = (n, more = {}) => ({ src: art(n), sizes: `${n}x${n}`, type: 'image/png', ...more });
   const man = JSON.stringify({ name: 'Lie, Cheat and Slap', short_name: 'Lie Cheat Slap', id: './', start_url: './', scope: './', display: 'fullscreen', orientation: 'any', background_color: '#14110e', theme_color: '#14110e', icons: [icon(192), icon(512), icon(512, {src:art('maskable'), purpose:'maskable'})] }, null, 1);
   fs.writeFileSync(path.join(out, 'manifest.webmanifest'), man); for (const n of [180, 192, 512, 'maskable']) fs.copyFileSync(path.join(root, `src/icon-${n}.png`), path.join(out, `icon-${n}.png`));
+  // Give the iOS installer a dedicated URL, independent of older cached icon-N links.
+  fs.copyFileSync(path.join(root, 'src/icon-180.png'),path.join(out, 'apple-touch-icon.png'));
   const mark = crypto.createHash('sha256').update(html).digest('hex').slice(0, 12);
   const sw = put(read('src/sw.js').toString(), '__MARK__', mark);
   fs.writeFileSync(path.join(out, 'sw.js'), put(sw, '__SYNC_PATH__', portable ? '' : '../sync.js')); console.log('worker', mark);
