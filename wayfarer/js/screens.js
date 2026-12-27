@@ -16,7 +16,7 @@ import { tagMark, books } from './inscriptions.js';
 import { BUILDINGS } from './places.js';
 import { landPic } from './mappaint.js';
 
-const VERSION = 'Build 18.18';
+const VERSION = 'Build 18.19';
 const SCH = { blast: 'Blasting', touch: 'Touch', shaping: 'Shaping', druid: 'Druidry', necro: 'Necromancy', lamp: 'Lamplight', illusion: 'Illusion', binding: 'Binding', alter: 'Alteration', conj: 'Conjuration', myst: 'Mysticism', reck: 'Reckoning' }, SCH_IC = { blast: 'flame', touch: 'hand', shaping: 'rune', druid: 'paw', necro: 'skull', lamp: 'sun', illusion: 'eye', binding: 'knot', alter: 'alter', conj: 'conj', myst: 'myst', reck: 'reck' };
 const keepScroll = (c, fn) => { const b = c.querySelector('.body'), t = b ? b.scrollTop : 0; fn(); const nb = $('modal').querySelector('.body'); if (nb) nb.scrollTop = t; };
 const row = (ic, name, right, o = {}) => `<div class="row ${o.sel ? 'sel' : ''} ${o.off ? 'off' : ''}" data-a="${o.a || 'sel'}" data-id="${o.id ?? ''}" data-k="${o.k ?? ''}">${icon(ic, o.col ? `color:${o.col}` : '')}<span class="n">${esc(name)}${o.tags || ''}${o.sub ? `<small>${o.sub}</small>` : ''}</span><span class="v">${right || ''}</span></div>`;
@@ -165,8 +165,9 @@ function talk(e, page) {
   const n = e.npc, st = npcSt(e), disp = R.dispOf(n), qt = X.topics?.(e.key) || [], gated = X.gate?.(e.key); if (!page) { Gm.talkCam(e); e.greetLine = S.bounty > 0 && e.law && !n.guard ? 'I know what you did. Make it quick.' : X.greet?.(e.key) || pick(n.greet); st.met = 1; }
   let b = '', acts = {}, i = 0; const add = (label, fn, cls = '') => { const k = 'a' + (i++); acts[k] = fn; return `<button class="${cls}" data-a="${k}">${label}</button>`; };
   const lines = page ? page.lines : [e.greetLine]; if (page?.you) b += `<p class="say" style="opacity:.6;font-size:14px;margin-bottom:4px">You: ${esc(page.you)}</p>`; b += lines.map(l => `<p class="say">${esc(l).replace('{name}', esc(S.name))}</p>`).join(''); let bt = '';
-  const theft=st.sawTheft;
-  if (!page && theft && theft.day===dayOf() && ITEMS[theft.item])
+  const theft=st.sawTheft, recalled=!page && X.recalledLoss?.(e.key);
+  if (recalled) b += '<p class="say">'+esc(recalled)+'</p>';
+  else if (!page && theft && theft.day===dayOf() && ITEMS[theft.item])
     b += '<p class="dim">'+esc(n.name)+' saw you steal an item today ('+esc(ITEMS[theft.item].name)+').</p>';
   const lifeOn = !!X.lifeSay && !page?.opts, btns = () => [...document.querySelectorAll('#modal .chips button')], labels = () => btns().filter(x => !x.classList.contains('life')).map(x => x.textContent.trim());
   const runSay = (r, you) => { if (!r) return; const li = X.talkWhere?.logLine(e, you, r.lines || (r.click ? ['(did what the button does)'] : r.close ? ['(goodbye)'] : []), r.miss); if (r.close) { close(); if (r.toast) X.toast?.(r.toast, 'quest'); return; } if (r.click) { const x = btns().find(x => r.click.test(x.textContent.trim())); if (x) x.click(); return; } if (r.toast) X.toast?.(r.toast, 'quest'); talk(e, { lines: r.lines, said: 1, you, li }); };
@@ -298,8 +299,9 @@ function spellShop(e) {
 // ---------- chests, bodies, pockets ----------
 function transferLoot(a, all, own, owner, cid) {
   const n = all || a[0] === 'gold' || ITEMS[a[0]].type === 'ammo' ? a[1] : 1;
-  if (!R.takeRow(a, n, own && { owner, cid })) return;
-  if (own) Gm.commit('theft', ITEMS[a[0]].val * n, undefined, undefined, { owner, item: a[0] });
+  const source = own && { owner, cid, item:a[0] };
+  if (!R.takeRow(a, n, source)) return;
+  if (own) Gm.commit('theft', ITEMS[a[0]].val * n, undefined, undefined, source);
   emit('take', a[0]);
 }
 X.takeVisible = (ob,row) => {

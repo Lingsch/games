@@ -275,13 +275,20 @@ X.movedGoods = o => {
 };
 export function commit(type, val = 0, victim, except, goods) {
   // Inventory acquisition records each missing item. Witnesses judge the whole action once.
-  const p = G.player, W = []; for (const e of G.ents) if (e.t === 'npc' && !e.dead && e.law && !e.asleep && !e.sagaHelp && e !== except && (e === victim || C.perceives(e, p))) W.push(e);
-  // Record only first-hand recognition. Other witnesses still use normal law.
-  if (type==='theft' && goods?.item && goods.owner) {
-    const owner=W.find(w=>w.key===goods.owner && !w.gone);
-    if (owner) {
-      const st=S.npc[owner.key] ||= {};
-      st.sawTheft={item:goods.item,day:dayOf()};
+  const p = G.player, W = []; for (const e of G.ents) if (e.t === 'npc' && !e.dead && !e.gone && e.law && !e.asleep && !e.sagaHelp && e !== except && (e === victim || C.perceives(e, p))) W.push(e);
+  if (type === 'theft' && goods?.item && goods.owner) {
+    const ids = R.theftUnits(goods);
+    const witnesses = [...new Set(W.map(w=>w.key).filter(Boolean))];
+    const remote = R.hasFxP('farhand') &&
+      Math.hypot(goods.x-p.x, goods.z-p.z) > (goods.market ? 1.85 : goods.r || 1.5);
+    if (ids && witnesses.length) for (const m of S.world.missing || []) {
+      if (!ids.has(m.uid)) continue;
+      m.witnesses = witnesses;
+      if (remote) m.magic = true;
+    }
+    // Old encounters that have no inventory record still get a same-day note.
+    if (!ids && witnesses.includes(goods.owner)) {
+      (S.npc[goods.owner] ||= {}).sawTheft = {item:goods.item,day:dayOf()};
     }
   }
   if (!W.length) { X.unseen?.(type, val); return false; } const amt = type === 'theft' ? Math.max(1, Math.round(val)) : AMT[type] + (type === 'pickpocket' ? Math.round(val * .5) : type === 'livestock' ? val : 0);

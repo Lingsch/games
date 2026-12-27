@@ -3,6 +3,14 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.19",
+    "Who saw you take it?",
+    [
+      "A merchant who watched you steal can ask for the item back that day. A witness can remember a spell pulling goods off a shelf. Someone who slept through it has no story to tell.",
+      "Two losses of the same kind on the same day can have different witnesses. Returning one item settles only its own report."
+    ]
+  ],
+  [
     "Build 18.18",
     "At the smithy",
     [

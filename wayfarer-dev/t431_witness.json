@@ -1,0 +1,15 @@
+{
+  "url": "wayfarer/index.html",
+  "viewport": [
+    820,
+    530
+  ],
+  "ready": "!!window.wf && !!document.querySelector('#title button')",
+  "timeout": 180,
+  "steps": [
+    {
+      "js": "(async()=>{\n  const {G,S,X,R,Gm}=wf, {Q}=await import('./js/quests.js');\n  const {NPCS}=await import('./js/people.js'),{close}=await import('./js/ui.js');\n  const out=window.witnessTest={};\n  const check=(name,pass)=>{out[name]=!!pass;if(!pass)throw Error(name)};\n  const item='f_apple', owner='odda',claim=()=>Q.T.find(t=>t.npc===owner&&t.q==='Is something the matter?');\n  R.newGame({name:'Ell',people:'human',calling:'sellsword',look:{seed:'ell'}});\n  document.getElementById('title').classList.add('hide');G.titleCam=false;Gm.startGame();\n  S.world.flags.tutDone=1;S.quests.first={st:100};S.opts.hints=false;\n  close();\n  const p=G.player;\n  Gm.enterCell('in_store',{});\n  const person=key=>({t:'npc',key,law:true,npc:NPCS[key],name:NPCS[key].name,fx:[],\n    x:p.x,z:p.z+1,y:p.y,yaw:Math.PI,h:1.8,r:.4,ai:{},an:{speed:0}});\n  const odda=person(owner),marta=person('marta'),other=person('dunstan');\n  const act=(index,magic)=>{\n    const good={owner,item,id:'basket'+index,x:p.x,z:p.z+(magic?4.6:1),r:1.6};\n    R.addItem(item,1,good);Gm.commit('theft',2,undefined,undefined,good);\n    return S.world.missing.at(-1);\n  };\n  const original=G.ents;\n  try{\n    G.ents=[p,odda,marta,other];other.asleep=true;\n    R.applyFx(p,['farhand',1,120]);\n    const a=act(1,true);\n    check('firsthand',a.magic&&a.witnesses?.includes('odda')&&a.witnesses?.includes('marta')&&!a.witnesses?.includes('dunstan'));\n    check('direct',X.recalledLoss(owner)?.includes('my apple')&&X.recalledLoss('marta')?.includes('spell'));\n    check('uninvolved',!X.recalledLoss('dunstan')&&!S.npc.dunstan?.sawTheft);\n    check('response',claim().when()&&claim().a().join(' ').includes('back'));\n    odda.asleep=true;marta.gone=true;other.asleep=false;\n    const b=act(2,false);\n    check('separate',b.uid!==a.uid&&!b.magic&&b.witnesses.length===1&&b.witnesses[0]==='dunstan');\n    check('noRumor',!X.recalledLoss('dunstan').includes('spell'));\n    check('trust',S.npc[owner].disp<0&&S.npc.marta.disp<0);\n  }finally{G.ents=original}\n  Gm.clearCrime?.();\n  S.clock+=1440;check('reload',R.save()&&R.load());Gm.startGame();\n  check('nextDay',X.recalledLoss('marta')?.includes('spell')&&X.recalledLoss(owner)?.includes('apple'));\n  const e=G.ents.find(e=>e.key==='odda')||person(owner);\n  X.talk(e);\n  check('conversation',document.querySelector('#modal').textContent.includes(X.recalledLoss(owner)));close();\n  const gold=S.gold,found=claim().opts().find(o=>o.t.includes('road'));\n  check('cannotLie',found.then().lines.join(' ').includes('watched')&&gold===S.gold);\n  check('onlyOne',!X.recalledLoss(owner)&&!X.recalledLoss('marta')&&X.recalledLoss('dunstan')&&S.world.missing.length===1);\n  check('return',claim().opts().find(o=>o.t.includes('I took it')).then()&&!S.world.missing.length&&!X.recalledLoss('dunstan'));\n  return Object.assign(out,{ok:true});\n})()\n",
+      "expect": "window.witnessTest.ok && !(window.wfErrors||[]).length"
+    }
+  ]
+}

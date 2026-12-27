@@ -164,12 +164,27 @@ function held(m) {
   return S.inv.find(e => m.uid ? e.origins?.some(o => o?.uid === m.uid && o.owner === m.owner)
     : e.id === m.item && e.n > (e.s || 0));
 }
+// Only the particular loss a person saw can affect their conversation.
+const saw = (m, k) => m.witnesses?.includes(k) ||
+  (!m.witnesses && S.npc[k]?.sawTheft?.item === m.item && S.npc[k].sawTheft.day === m.day);
+X.recalledLoss = k => {
+  const rows = S.world.missing || [];
+  for (let i = rows.length - 1; i >= 0; i--) {
+    const m = rows[i];
+    if (!m.witnesses?.includes(k) || dayOf()-m.day >= 40 || !ITEMS[m.item]) continue;
+    const whose = m.owner === k ? 'my' : NPCS[m.owner]?.name ? NPCS[m.owner].name + '’s' : 'the';
+    const item = ITEMS[m.item].name.toLowerCase();
+    return m.magic ? 'I saw you pull ' + whose + ' ' + item + ' to you with a spell.' :
+      'I saw you take ' + whose + ' ' + item + '.';
+  }
+};
 const lost = k => {
-  const open = MISS().filter(m => m.owner === k && m.day < dayOf());
+  const open = MISS().filter(m => m.owner === k && (m.day < dayOf() || saw(m, k)));
   return open.find(m => m.uid && held(m)) || open.find(m => !m.told && !m.replaced);
 };
 for (const k in NPCS) if (k && NPCS[k].name) topic(k, BACK.q, () => !!lost(k), () => {
   const m = lost(k);
+  if (saw(m,k)) return ['I want my ' + (ITEMS[m.item]?.name || 'property').toLowerCase() + ' back.'];
   return GONE[hash(k, m.item) % GONE.length].map(t => say1(t, { i: (ITEMS[m.item]?.name || 'thing').toLowerCase(), w: m.where }));
 }, null, () => {
   const m = lost(k), n = S.npc[k] ||= {}, have = held(m), out = [];
@@ -182,21 +197,22 @@ for (const k in NPCS) if (k && NPCS[k].name) topic(k, BACK.q, () => !!lost(k), (
   if (have) {
     out.push({ t: BACK.give, then: () => {
       if (!giveBack()) return null;
-      const ok = !m.replaced && !n.sawTheft && random() * 100 < 46 + R.sk('speech') * .5 - (S.stats.soldBack || 0) * 4;
+      const ok = !m.replaced && !saw(m,k) && random() * 100 < 46 + R.sk('speech') * .5 - (S.stats.soldBack || 0) * 4;
       R.gain('speech', 4);
       if (ok) {
         const c = max(2, round((ITEMS[m.item]?.val || 5) * .3));
         pay(c); n.disp = (n.disp || 0) + 10; S.stats.broughtBack = (S.stats.broughtBack || 0) + 1;
         return { lines: BACK.yes };
       }
-      n.disp = (n.disp || 0) - 12; return { lines: BACK.hm };
+      n.disp = (n.disp || 0) - 12;
+      return { lines: saw(m,k) ? ['You found it? I watched you take it.'] : BACK.hm };
     } });
     out.push({ t: BACK.own, then: () => {
       if (!giveBack()) return null;
       n.disp = (n.disp || 0) - 4;
       if (n.sawTheft?.item === m.item && n.sawTheft.day === m.day) delete n.sawTheft;
       S.stats.owned = (S.stats.owned || 0) + 1;
-      return { lines: BACK.sorry };
+      return { lines: saw(m,k) ? ['Put it back where it was. Ask me next time.'] : BACK.sorry };
     } });
   }
   out.push({ t: BACK.no, then: () => {

@@ -84,13 +84,24 @@ function marked(e, a) {
   e.s = a.length;
   if (e.s) e.origins = a; else delete e.origins;
 }
+// Associate the perception check with this transfer only. Two identical
+// thefts on the same day can have entirely different witnesses.
+const reports = new WeakMap();
+export function theftUnits(source) {
+  const ids = reports.get(source);
+  reports.delete(source);
+  return ids;
+}
 function stolenUnits(id, n, source) {
   if (!source || !n || id === 'gold') return [];
   S.stats.stolen = (S.stats.stolen || 0) + n;
   if (!source.owner || source.owner === 'nobody') return Array(n).fill(null);
+  const ids = new Set();
+  reports.set(source, ids);
   return Array.from({ length: n }, () => {
     const uid = 'p' + (S.world.propertyN = (S.world.propertyN || 0) + 1);
     const unit = { uid, item: id, owner: source.owner, source: source.id || source.cid || null, cell: G.cell?.id || S.cell, day: dayOf() };
+    ids.add(uid);
     X.stolen?.(unit, ITEMS[id].val);
     return unit;
   });
