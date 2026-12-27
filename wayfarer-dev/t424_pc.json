@@ -1,0 +1,15 @@
+{
+  "url": "wayfarer/index.html",
+  "viewport": [
+    820,
+    530
+  ],
+  "ready": "!!window.wf && !!document.querySelector(\"#title button\") && document.getElementById(\"fade\").classList.contains(\"out\")",
+  "timeout": 180,
+  "steps": [
+    {
+      "js": "(async()=>{\n  const {G,S,X,R,Gm}=wf, draws=()=>G.renderer.info.render.frame;\n  const raf=()=>new Promise(done=>requestAnimationFrame(done));\n  const press=code=>{for(const type of ['keydown','keyup']) window.dispatchEvent(new KeyboardEvent(type,{code,bubbles:true}))};\n  const measure=async n=>{let before=draws(), start=performance.now();for(let i=0;i<n;i++)await raf();return {frames:draws()-before,ms:Math.round(performance.now()-start)}};\n  const waitFor=async fn=>{for(let i=0;i<24&&!fn();i++)await raf();if(!fn())throw Error('Timeout '+fn)};\n  const state=window.pcTest={};\n  R.newGame({name:'Thorn',people:'human',calling:'sellsword',look:{seed:'thorn'}});\n  document.getElementById('title').classList.add('hide');G.titleCam=false;Gm.startGame();\n  await waitFor(()=>!!G.player&&!G.paused);state.play=await measure(4);\n  press('KeyI');let time=S.clock;\n  await measure(4);state.pack=await measure(10);\n  state.tabs=[];\n  for(const code of ['KeyM','KeyL','KeyP','KeyU','KeyI']){\n    press(code);\n    state.tabs.push(document.querySelector('#modal [data-a=tab].on')?.dataset.id);\n  }\n  X.menu('system');await measure(3);\n  let before=draws();window.dispatchEvent(new Event('resize'));await waitFor(()=>draws()>before);\n  state.resize=draws()-before;\n  before=draws();document.querySelector('#modal [data-a=qual]').click();await waitFor(()=>draws()>before);\n  state.quality=draws()-before;\n  await measure(3);state.system=await measure(10);\n  state.time=S.clock-time;\n  press('Escape');await waitFor(()=>!G.paused&&S.clock>time);\n  state.resumed=await measure(4);\n  const {poll}=await import('./js/ui.js');\n  const cancel=how=>{\n    press('KeyQ');press('KeyR');press('Space');\n    if(how==='blur')window.dispatchEvent(new Event('blur'));\n    else {press('KeyI');press('Escape')}\n    poll();\n    return !(G.input.roll||G.input.cast||G.input.jumpTap||G.input.castHeld||G.input.jumpHeld);\n  };\n  state.cancelled=['blur','menu'].map(cancel);\n  state.ok=state.cancelled.every(Boolean)&&state.pack.frames===0&&state.system.frames===0&&state.tabs.join(',')==='map,journal,magic,skills,items'&&state.time===0&&state.resumed.frames>0;\n  return state;\n})()\n",
+      "expect": "window.pcTest.ok && !(window.wfErrors||[]).length"
+    }
+  ]
+}

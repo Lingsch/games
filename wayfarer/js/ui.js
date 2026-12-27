@@ -48,7 +48,7 @@ const atPath = (root, p) => { let e = root; for (const i of p) { e = e?.children
 function keepScroll(m, name, node) { const old = m.firstElementChild; if (!old || name === 'talk' || m.classList.contains('hide') || G.menu !== name || menuKey(name, old) !== menuKey(name, node)) return null;
   const out = []; for (const e of [old, ...old.querySelectorAll('*')]) if (e.scrollTop > 0 || e.scrollLeft > 0) { const p = pathOf(old, e); if (p) out.push([p, e.scrollTop, e.scrollLeft, e.className]); } return out.length ? out : null; }
 function putScroll(node, list) { if (!list) return; const go = () => { for (const [p, t, l, c] of list) { const e = atPath(node, p); if (e && e.className === c) { e.scrollTop = t; e.scrollLeft = l; } } }; go(); setTimeout(go, 0); requestAnimationFrame(go); }
-export function open(node, o = {}) { const m = $('modal'), prev = onCloseFn, kept = keepScroll(m, o.name || 'panel', node); onCloseFn = null; if (prev) prev(); m.innerHTML = ''; m.appendChild(node); putScroll(node, kept); m.classList.remove('hide'); m.classList.toggle('low', !!o.low); G.menu = o.name || 'panel'; G.paused = o.pause !== false; onCloseFn = o.onClose || null; if (document.pointerLockElement) { wasLocked = true; document.exitPointerLock(); } for (const k in keys) delete keys[k]; mouseAtk = mouseAlt = false; return node; }
+export function open(node, o = {}) { const m = $('modal'), prev = onCloseFn, kept = keepScroll(m, o.name || 'panel', node); onCloseFn = null; if (prev) prev(); m.innerHTML = ''; m.appendChild(node); putScroll(node, kept); m.classList.remove('hide'); m.classList.toggle('low', !!o.low); G.menu = o.name || 'panel'; G.paused = o.pause !== false; onCloseFn = o.onClose || null; if (document.pointerLockElement) { wasLocked = true; document.exitPointerLock(); } releaseKeys(); return node; }
 // Build 12.8: closing a menu gives the camera back at once (Rod: "you have to double click out of the menu to be able
 // to move the camera"). If the view was locked when the menu opened, it is locked again as the menu closes, unless
 // another menu opened in its place.
@@ -90,6 +90,14 @@ function updateBubbles(dt) {
 const keys = {}; let mouseAtk = false, mouseAlt = false, tAtk = false, tAlt = false, tJmp = false, tCast = false, stickId = null, sx = 0, sy = 0, camId = null, cmx = 0, cmy = 0, dragging = false;
 const tap = {};      // one-frame presses, read then cleared by poll()
 let eAt = 0;      // when E went down on something that can be lifted as well as used
+// Interrupted presses must not become a delayed lift, dodge or spell
+// when a menu closes or the game regains focus.
+function releaseKeys() {
+  for (const k in keys) delete keys[k];
+  for (const k in tap) delete tap[k];
+  eAt = 0;
+  mouseAtk = mouseAlt = false;
+}
 export function poll() {
   if (eAt && performance.now() - eAt > 330) { eAt = 0; X.useTwo?.(); }
   const I = G.input; let mx = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + sx, my = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) + sy;
@@ -111,7 +119,7 @@ export function initInput() {
     else if (c === 'Tab' || c === 'KeyI' || c === 'Escape') X.menu?.('items'); else if (c === 'KeyM') X.menu?.('map'); else if (c === 'KeyL') X.menu?.('journal'); else if (c === 'KeyP') X.menu?.('magic'); else if (c === 'KeyU') X.menu?.('skills'); else if (c === 'F5') { e.preventDefault(); R.save(); X.toast('Saved.'); }
     else if (/^Digit[1-8]$/.test(c)) hotUse(+c.slice(5) - 1); });
   addEventListener('keyup', e => { delete keys[e.code]; if (e.code === 'KeyE' && eAt) { eAt = 0; if (!isOpen()) Gm.interact(); } if (e.code === 'KeyZ') { endMove(); G.input.precise = false; } });
-  addEventListener('blur', () => { endMove(); G.input.precise = false; for (const k in keys) delete keys[k]; mouseAtk = mouseAlt = false; });
+  addEventListener('blur', () => { endMove(); G.input.precise = false; releaseKeys(); });
   cv.addEventListener('mousedown', e => { wake(); if (G.touch || isOpen() || G.creator) return; if (e.button === 0 && startMove()) return; if (document.pointerLockElement !== cv) { dragging = true; try { const pr = cv.requestPointerLock(); if (pr && pr.catch) pr.catch(() => {}); } catch (er) { /* fine */ } if (e.button === 0) return; } if (e.button === 0) mouseAtk = true; else if (e.button === 2) mouseAlt = true; else if (e.button === 1) Gm.toggleLock(); });
   addEventListener('mouseup', e => { if (e.button === 0) endMove(true); dragging = false; if (e.button === 0) mouseAtk = false; else if (e.button === 2) mouseAlt = false; });
   addEventListener('mousemove', e => { if (isOpen() || G.touch || moveCursor(e)) return; if (document.pointerLockElement === cv || dragging) { G.input.camDX += e.movementX; G.input.camDY += e.movementY; } });

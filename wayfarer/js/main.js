@@ -137,7 +137,7 @@ const playing = () => !!G.player && !G.creator && !G.titleCam && !G.player.dead;
 
 // Don't let an idle title queue several full landscape frames ahead of a
 // click on a busy GPU. Poll once without waiting. Never gate play or creation.
-let refreshBackdrop = false, titleFence = null, titleStarted = null, slowDraws = 0;
+let heldMenu = null, refreshBackdrop = false, titleFence = null, titleStarted = null, slowDraws = 0;
 function drawingTitle() {
   const title = G.titleCam;
   if (!title) slowDraws = 0;
@@ -163,9 +163,14 @@ function frame(now) {
   requestAnimationFrame(frame); if ((S.opts?.fps30 || (G.titleCam && up)) && now - last < 30) return;      // the 30-a-second setting skips every other screen refresh
   const real = Math.min(1, Math.max(0, (now - last) / 1000)), dt = Math.min(.05, real); last = now; if (!dt) return;
   try {
-    // The notes are a static overlay. Keep the last full-quality view until
-    // the window changes size, and let the title music continue while reading.
-    if (drawingTitle() || (up && G.menu === 'news' && G.paused && !refreshBackdrop && !G.snap)) {
+    // A tab change or an equipment / settings change replaces the card.
+    // Draw its backdrop once. Keep the DOM responsive while the player reads.
+    // Conversations, creation, inspection and other animated panels keep moving.
+    const page = up && G.player && !G.titleCam && !G.creator && G.paused && G.menu === 'menu'
+      ? $('modal').firstElementChild : null;
+    if (!page) heldMenu = null;
+    if (drawingTitle() || (up && G.paused && !refreshBackdrop && !G.snap &&
+      (G.menu === 'news' || (page && heldMenu === page)))) {
       if (G.titleCam) X.musicTick?.(dt, 0, true);
       return;
     }
@@ -179,6 +184,7 @@ function frame(now) {
     else if (G.player) { X.hud?.(dt); Gm.pausedFrame(dt); }
     if (G.titleCam || G.cell?.outdoor || G.cell?.far) X.meadow?.inView();
     Gm.render();
+    heldMenu = page;
     if (G.titleCam) {
       const gl = G.renderer.getContext();
       titleFence = gl.fenceSync?.(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);

@@ -3,6 +3,14 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.12",
+    "Reading your journal",
+    [
+      "The landscape holds still while your pack, map or journal is open. Change a setting or switch tabs and the view updates. Close the menu and the world moves again.",
+      "If you open the menu or leave the game window in the middle of a key press, you no longer come back to an unexpected dodge, spell or lifted object."
+    ]
+  ],
+  [
     "Build 18.11",
     "A quieter title screen",
     [
