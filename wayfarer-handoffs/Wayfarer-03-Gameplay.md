@@ -1,5 +1,9 @@
 # Wayfarer | 03 • Gameplay & Engineering
 
+## December 27, 2026 CT • Feature completion
+
+[Approved 18-build roadmap](Wayfarer-18-Feature-Completion.md) • 18.12 through 18.29. Start with PC controls and performance, ordinary-damage group fights and existing dungeon saves. Build 19.0 depends on passing the listed completion checks.
+
 ## Build 18.11 • December 25, 2026 CT
 
 **Published on main and gh-pages at [c61d5ad](https://github.com/Lingsch/games/commit/c61d5ad45aed55a75cd2c35f6ba75b55e7130423).** Verified both heads and all 42 changed file hashes. Pages deployed 18.8, 18.10 and 18.11. The public game title and Game Hub both showed 18.11. Full-art startup was slow in the cloud browser. Once loaded, What’s New opened, Show earlier builds included the entire cycle from 18.3 and Close returned to the title.
