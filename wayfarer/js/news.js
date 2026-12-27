@@ -3,6 +3,13 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.28.6",
+    "Half a day in recovery",
+    [
+      "The world now processes the half day you spend recovering after a defeat. Drink wears off, and shops and daily work advance before the recovery saves."
+    ]
+  ],
+  [
     "Build 18.28.5",
     "Produce on the Shrine Road",
     [

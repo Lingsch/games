@@ -660,8 +660,19 @@ export function northRecovery() {
 export function reviveAtTemple(lost) { const kept = X.carriedHome?.(); if (kept) lost = 0;
   const p = G.player; S.gold = Math.max(0, S.gold - lost); p.dead = false; p.deadT = 0; p.act = null; p.glide = false; p.barrel = false; p.boat = false; if (S.world.boat) S.world.boat.on = false; if (p.ride) getDown(true); p.fx = []; G.combatT = 0; G.threat = false; G.lockOn = null;
   for (const e of G.ents) if (e.ai?.tgt === p) { e.ai.tgt = null; e.ai.alertT = 0; if (e.t !== 'npc') e.hostilePC = false; }
-  S.clock += 12 * 60; S.stats.deaths = (S.stats.deaths || 0) + 1; p.hp = R.maxHp() * .5; p.mp = R.maxMp() * .5; p.st = R.maxSt(); const w = X.farWake?.(); if (w) enterCell(w.id, w.at); else { if (S.world.far?.cur) S.world.far.cur = null; } if (!w) enterCell(northRecovery() ? 'in_schapel' : BUILDINGS.temple ? 'in_temple' : 'vale');
-  X.toast?.(w ? w.toast : kept ? 'You wake up in the temple. Two people from the meeting carried you here, and have gone home again. Nothing is missing.' : `You wake up in the temple. ${lost} coin has gone to the Four.`); emit('revived'); R.save();
+  const recoveryHours = 12;
+  S.clock += recoveryHours * 60;
+  S.stats.deaths = (S.stats.deaths || 0) + 1;
+  p.hp = R.maxHp() * .5; p.mp = R.maxMp() * .5; p.st = R.maxSt();
+  const wake = X.farWake?.();
+  // Run the half-day world update before the destination saves the recovery.
+  emit('time', recoveryHours, false);
+  if (wake) enterCell(wake.id, wake.at);
+  else {
+    if (S.world.far?.cur) S.world.far.cur = null;
+    enterCell(northRecovery() ? 'in_schapel' : BUILDINGS.temple ? 'in_temple' : 'vale');
+  }
+  X.toast?.(wake ? wake.toast : kept ? 'You wake up in the temple. Two people from the meeting carried you here, and have gone home again. Nothing is missing.' : `You wake up in the temple. ${lost} coin has gone to the Four.`); emit('revived'); R.save();
 }
 export function refreshPlants() {
   for (const ch of chunks) if (ch.built) for (const pl of ch.plants) if (pl.mesh) pl.mesh.visible = !X.picked(pl.id);
