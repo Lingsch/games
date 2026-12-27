@@ -3,6 +3,14 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.13",
+    "Fighting in a crowd",
+    [
+      "A shield bash goes for the foe you marked first. A sweeping blow checks again before it lands, so a fighter can duck behind a wall.",
+      "Arrows and spells hit the first body or solid cover in their path. Thin walls stop shots even when the archer stands right against them. A touch spell leaves a friendly bystander alone."
+    ]
+  ],
+  [
     "Build 18.12",
     "Reading your journal",
     [
