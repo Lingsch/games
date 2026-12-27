@@ -3,6 +3,14 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.21",
+    "A bed for a new neighbor",
+    [
+      "Offer a home to someone at the market and a bed is kept for that person until tomorrow night. The person you met comes to live with you.",
+      "An apprentice, a schoolmaster and a farm worker each have different work to offer. A trip away or a save in between keeps the invitation intact."
+    ]
+  ],
+  [
     "Build 18.20",
     "A full night of sleep",
     [
