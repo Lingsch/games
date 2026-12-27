@@ -3,6 +3,14 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.22",
+    "After a treaty",
+    [
+      "A truce calls off the march. Former allies who become vassals no longer send the same help twice. A change of ruler clears obsolete orders and agreements.",
+      "If a ruler loses the capital, the court moves to a surviving town. You can still find it after saving and returning."
+    ]
+  ],
+  [
     "Build 18.21",
     "A bed for a new neighbor",
     [

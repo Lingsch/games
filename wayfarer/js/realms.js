@@ -58,10 +58,53 @@ export const say = (W, day, k, i, a = '', b = '') => { W.log.push([day, k, i, a,
 export const muscle = (W, n, c) => { let m = 0; for (const q in W.R) if (q === c || W.R[q].over === c) m += (n[q] || 0) * W.R[q].str * (q === c ? 1 : .6); return m; };
 export const atWar = (W, a, b) => !!W.R[a]?.wars?.[b], friends = (W, a, b) => (W.R[a]?.ally || '').includes(b) || W.R[a]?.over === b || W.R[b]?.over === a || !!W.R[a]?.over && W.R[a].over === W.R[b]?.over;
 export function declare(W, day, a, b, quiet) { if (a === b || atWar(W, a, b)) return; const A = W.R[a], B = W.R[b]; A.ally = A.ally.replace(b, ''); B.ally = B.ally.replace(a, ''); A.wars[b] = day; B.wars[a] = day; if (!quiet) say(W, day, 'war', B.seat, a, b); }
-export function truce(W, day, a, b) { delete W.R[a].wars[b]; delete W.R[b].wars[a]; (W.R[a].quiet = W.R[a].quiet || {})[b] = day + 60; (W.R[b].quiet = W.R[b].quiet || {})[a] = day + 60; say(W, day, 'truce', W.R[b].seat, a, b); }
+export function truce(W, day, a, b) { delete W.R[a].wars[b]; delete W.R[b].wars[a]; if (a === 'Y' || b === 'Y') reconcileOrders(W); (W.R[a].quiet = W.R[a].quiet || {})[b] = day + 60; (W.R[b].quiet = W.R[b].quiet || {})[a] = day + 60; say(W, day, 'truce', W.R[b].seat, a, b); }
 export function befriend(W, day, a, b) { if ((W.R[a].ally || '').includes(b)) return; W.R[a].ally += b; W.R[b].ally += a; say(W, day, 'ally', W.R[b].seat, a, b); }
 // c has nothing left, or bends the knee
-export function finish(W, day, c, by, bow) { const R = W.R[c]; for (const q in R.wars) { delete W.R[q].wars[c]; } R.wars = {}; for (const q of R.ally) if (W.R[q]) W.R[q].ally = W.R[q].ally.replace(c, ''); R.ally = ''; if (bow) { R.over = by; say(W, day, 'bow', R.seat, c, by); } else { R.end = day; for (const q in W.R) if (W.R[q].over === c) W.R[q].over = ''; say(W, day, 'end', R.seat, c, by); } }
+export function finish(W, day, c, by, bow) {
+  const R = W.R[c];
+  if (!R || R.end || c === by) return;
+  // Clear both sides, even if the defeated ruler's books were incomplete.
+  for (const q of Object.values(W.R)) {
+    delete q.wars[c];
+    if (q.ally.includes(c)) q.ally = q.ally.replaceAll(c, '');
+    if (!bow && q.over === c) q.over = '';
+  }
+  R.wars = {}; R.ally = ''; R.over = bow ? by : '';
+  if (!bow) R.end = day;
+  else if (W.R[by]?.over === c) W.R[by].over = '';
+  say(W, day, bow ? 'bow' : 'end', R.seat, c, by);
+  reconcileOrders(W);
+}
+// A march was ordered against one ruler, never against the next owner.
+function reconcileOrders(W) {
+  const y = W.R.Y;
+  if (!y) return;
+  const enemy = o => !!(W.R[o] && !W.R[o].end && y.wars[o]);
+  if (y.offer && !enemy(y.offer.o)) y.offer = null;
+  if (y.march) {
+    const owner = W.own[y.march.i];
+    if (!enemy(owner) || (y.march.o && y.march.o !== owner)) y.march = null;
+    else y.march.o = owner;
+  }
+  if (y.threats?.length) y.threats = y.threats.filter(t => W.own[t.i] === 'Y' && enemy(t.o));
+}
+// After a handover or a load, keep every surviving capital on its own land.
+// A subject contributes strength to its ruler already. It cannot also lend
+// that same army as an independent ally.
+export function reconcile(W) {
+  for (const [c, q] of Object.entries(W.R)) {
+    if (q.end) continue;
+    if (q.over && (!W.R[q.over] || W.R[q.over].end || q.over === c)) q.over = '';
+    if (q.ally) q.ally = [...new Set(q.ally)].filter(o => o !== c && W.R[o] && !W.R[o].end &&
+      W.R[o].ally.includes(c) && !q.over && !W.R[o].over && !q.wars[o]).join('');
+    if (!q.ruin && W.own[q.seat] !== c) {
+      const next = W.own.indexOf(c);
+      if (next >= 0) q.seat = next;
+    }
+  }
+  reconcileOrders(W);
+}
 export function step(W, day) { const n = W.n, q = sectors(n), own = W.own.split(''), r = F.rng(mix(seedOf(), day, 1771)), pc = W.pace ?? 1, far = S.world?.far, fr = far?.fronts || {}, lands = far?.lands || {}, id = i => `far_${i % n}_${(i / n) | 0}`;
   // the ruins: what lies behind each front is theirs, but for what somebody has set free, or holds against them. A realm that is strong enough can stand in the way for a month at a time
   const on = {}; let cnt = counts(own); for (const dir in fr) { const f = fr[dir], c = f && !f.over && RUIN[X.ruinOf?.(dir)]; if (!c) continue; on[c] = dir; if (!W.R[c] || W.R[c].end) W.R[c] = { name: '', ruin: RUINK[c], temper: 'cruel', str: 1, ex: 0, ally: '', over: '', you: 0, wars: {}, seat: 0, born: day };
@@ -89,14 +132,14 @@ export function step(W, day) { const n = W.n, q = sectors(n), own = W.own.split(
   // the wars
   if (pc > 0) for (const a of live) for (const b in W.R[a].wars) { if (a > b || W.R[a].end || W.R[b]?.end) continue; const A = W.R[a], B = W.R[b], since = day - A.wars[b], ma = pow(mu[a] + helpOf(W, mu, a, b), 1.4), mb = pow((mu[b] || .1) + helpOf(W, mu, b, a), 1.4), odds = ma / (ma + mb);
     const big = !!RUINK[a] && !!RUINK[b]; for (let go = pc * (big ? .16 : .10) * sqrt(min(cnt[a] || 1, cnt[b] || 1) + 1); go > 0; go--) if (r() < go) { const [w, l] = r() < odds ? [a, b] : [b, a], E = []; for (let i = 0; i < own.length; i++) if (own[i] === l && !safe(W, i) && q.nb[i].some(j => own[j] === w)) E.push(i); const P = E.filter(i => i !== W.R[l].seat), i = (P.length ? P : E)[(r() * (P.length || E.length)) | 0];
-      if (i !== undefined && !(l === 'Y' && Y_holds(W, i, day)) && !(w === 'Y' && !X.yoursWins?.())) { own[i] = w; cnt[w] = (cnt[w] || 0) + 1; cnt[l]--; say(W, day, 'won', i, w, l); if (!cnt[l]) finish(W, day, l, w, false); else if (cnt[l] <= max(1, cnt[w] * .12) && l !== 'Y' && r() < 1.1 - (TEMPER[W.R[w].temper]?.hard ?? .3)) finish(W, day, l, w, true); if (W.R[l].end || W.R[l].over) break; } else break; }
+      if (i !== undefined && !(l === 'Y' && Y_holds(W, i, day, w)) && !(w === 'Y' && !X.yoursWins?.())) { own[i] = w; cnt[w] = (cnt[w] || 0) + 1; cnt[l]--; say(W, day, 'won', i, w, l); if (!cnt[l]) finish(W, day, l, w, false); else if (cnt[l] <= max(1, cnt[w] * .12) && l !== 'Y' && r() < 1.1 - (TEMPER[W.R[w].temper]?.hard ?? .3)) finish(W, day, l, w, true); if (W.R[l].end || W.R[l].over) break; } else break; }
     if (atWar(W, a, b) && !big && since > 35 && r() < pc * .03 && !(a === 'Y' || b === 'Y')) truce(W, day, a, b); }
-  W.own = own.join(''); W.day = day;
+  W.own = own.join(''); W.day = day; reconcile(W);
   if (!W.last) for (const c of live) { if (W.R[c]?.end || W.R[c]?.over) continue; let s = 0; const B = W.R[c] ? bloc(c, W) : [c], k = counts(own); for (const o of B) s += k[o] || 0; if (s / (n * n - 2) >= .7) { W.last = { day, by: c, share: s / (n * n - 2) }; say(W, day, 'most', W.R[c]?.seat ?? 0, c); break; } } }
 const helpOf = (W, mu, a, b) => { let t = 0; for (const o of W.R[a].ally) if (!friends(W, o, b)) t += (mu[o] || 0) * .4; return t; };
-const Y_holds = (W, i, day) => X.yoursHolds?.(W, i, day) || false;
+const Y_holds = (W, i, day, winner) => X.yoursHolds?.(W, i, day, winner) || false;
 // ---------- keeping up with the calendar ----------
-export function catchUp(most = 400) { const today = dayOf(); if (!S.world) return; let W = S.world.realms; if (!W) W = S.world.realms = begin(today); if (W.n !== nOf()) return; let k = 0; const from = W.day; while (W.day < today && k++ < most) step(W, W.day + 1); if (W.day < today) W.day = today; if (from !== W.day) emit('realmDays', from, W.day); }
+export function catchUp(most = 400) { const today = dayOf(); if (!S.world) return; let W = S.world.realms; if (!W) W = S.world.realms = begin(today); if (W.n !== nOf()) return; reconcile(W); let k = 0; const from = W.day; while (W.day < today && k++ < most) step(W, W.day + 1); if (W.day < today) W.day = today; if (from !== W.day) emit('realmDays', from, W.day); }
 X.realmHold = L => { const W = RW(), t = W?.hold?.[idxOf(L)]; return t !== undefined && dayOf() - t < 30; };
 X.realmOf = realmOf;
 // the ruin that has a land: '' if it is known that none has it, undefined while there is nothing to go by (an older journey, on its first day)

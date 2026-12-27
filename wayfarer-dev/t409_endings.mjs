@@ -10,7 +10,7 @@ import * as LW from '../wayfarer/js/lastwords.js';
 const { S,G,X,dayOf }=C, inDir=new URL('../wayfarer/js/', import.meta.url);
 const script=(s,ctx,extra='')=>new Function(...Object.keys(ctx),'{'+s.replace(/^import .*/gm,'').replace(/export /g,'')+'\n'+extra+'}')(...Object.values(ctx));
 const source=read(new URL('realms.js',inDir),'utf8');
-const RL=script(source,{F,...C,seedOf:()=>S.seed,sizeOf:()=>S.worldSize,...Wd},'return {RW,begin,step,share,bloc,realmCounts,realm,ownerOf,ownerI,nOf,xy,landI,idxOf,at,RUIN,RUINK,EME:EMS,KEY:TEMPER,friends,truce,countOf,sectors};');
+const RL=script(source,{F,...C,seedOf:()=>S.seed,sizeOf:()=>S.worldSize,...Wd},'return {RW,begin,step,share,bloc,realmCounts,realm,ownerOf,ownerI,nOf,xy,landI,idxOf,at,RUIN,RUINK,EME:EMS,KEY:TEMPER,friends,truce,finish,countOf,sectors};');
 const Q={QD:{},set:(k,v)=>{S.quests[k]={st:v}},topic:()=>{}}, LS={}, saved=[],localStorage={setItem:(k,v)=>LS[k]=v,getItem:k=>LS[k]}, plus=()=>JSON.parse(LS.wf_plus||'{}'), R={gain(){},journal(){},save(){saved.push(structuredClone(S));},sk(){return 99},addItem(id){S.inv.push({id})}};
 const ctx={...C,...RL,F,RL,Q,R,localStorage,plus,leadOf:k=>'Leader-'+k,seatOf:k=>RL.landI(RL.realm(k).seat).town,nameR:k=>'Realm'+k,say1:(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]||''),RT:{distI:(a,b)=>Math.abs(a-b)},npcSpot(){},NPCS:{},COMP:{},TRAITS:{calling:{}},CALLINGS:{},ITEMS:{blade:{name:'Blade',type:'weapon',val:50}},SPELLS:{zap:{n:'Zap'}},card:()=>({}),bind(){},open(){},close(){},document:{getElementById:()=>null},setTimeout(){}};
 script(read(new URL('again.js',inDir),'utf8'),{...ctx,W:AW});
@@ -37,7 +37,9 @@ const rows=(i)=>X.farTalkRows({far:RL.landI(i)},-1).filter(o=>o.a==='last');
 const can=()=>{const w=RL.RW(),available=[];for(let i=1;i<w.own.length;i++)if(/[a-z]/.test(w.own[i])&&rows(i).length)available.push(i);return available};
 reset();sim();
 const W=S.world.realms, story=S.world.fin;
-assert.equal(W.day,78);assert.equal(W.R.c.seat,59);
+assert.equal(W.day,78);assert.equal(W.own[W.R.c.seat],'c');
+// Simulate a journey saved before a captured seat moved to a surviving town.
+W.R.c.seat=59;
 const avail=can();
 console.log('original no-front seed',W.day,W.last,'needed:',LT.want(),'found:',avail);
 {
