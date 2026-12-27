@@ -636,7 +636,11 @@ function haulUp() {
 export function passTime(hours, sleeping, quiet) {
   const p = G.player; if (p.ride) getDown(true); S.clock += hours * 60; const f = sleeping ? Math.min(1, hours / 6) : Math.min(1, hours / 24);
   p.hp = Math.min(R.maxHp(), p.hp + R.maxHp() * f); p.mp = Math.min(R.maxMp(), p.mp + R.maxMp() * Math.min(1, hours / 4)); p.st = R.maxSt(); p.fx = p.fx.filter(q => q.t > hours * 120);
-  if (!quiet) { for (const e of G.ents.slice()) if (e !== p) removeEnt(e); for (const s of SPAWNS) s.ents = null; populate(G.cell); refreshPlants(); syncPots(G.cell); R.save(); } emit('time', hours, sleeping);
+  if (!quiet) { for (const e of G.ents.slice()) if (e !== p) removeEnt(e); for (const s of SPAWNS) s.ents = null; populate(G.cell); refreshPlants(); syncPots(G.cell); }
+  // Persist the results of sleep, deliveries, daily work and travel together
+  // with the new clock. Quiet travel still saves at its destination.
+  emit('time', hours, sleeping);
+  if (!quiet) R.save();
 }
 // back from the dead: a cot in the Temple, half a day later, a donation lighter
 export function northRecovery() {

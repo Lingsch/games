@@ -3,6 +3,13 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.20",
+    "A full night of sleep",
+    [
+      "An autosave after sleeping or waiting now keeps the rest you earned and the hunger you woke up with. It also keeps the work done in town while you were away."
+    ]
+  ],
+  [
     "Build 18.19",
     "Who saw you take it?",
     [
