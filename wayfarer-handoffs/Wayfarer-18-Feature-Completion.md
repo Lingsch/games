@@ -48,6 +48,14 @@ Approved development queue, December 27, 2026 CT. [Gameplay handoff](Wayfarer-03
 
 **Following the milestone.** Finish Switch HD consistency, animation and clipping, writing and sound polish, native PC packaging, performance tuning, extended balance runs and release preparation. Any presentation problem that prevents play belongs in the earlier fixes.
 
+## Build 18.28.1 • December 27, 2026 CT
+
+[Release 09eb44d](https://github.com/Lingsch/games/commit/09eb44d9673c71b344dd7e69d2b9acf295ec8ccb) on main and gh-pages. [Pages deployed successfully](https://github.com/Lingsch/games/actions/runs/52089833300). Continue preserves the choice to Wake up or Skip. The cell door and recovered starter kit survive a browser reload. A dungeon fire processes the hour through the shared time system, then saves the recovered resources. [Tests and reproduction notes](https://github.com/Lingsch/games/blob/09eb44d9673c71b344dd7e69d2b9acf295ec8ccb/wayfarer-dev/campaign-18.28.1.md).
+
+The fresh human Sellsword finished the toll-house on Fair and earned 40 coins from Ilse. One attempt died near the dart-room lever. A repeat cleared the nearby rat and used the safe fire, beat the Gaoler with starter equipment and then finished the jam errand. That repeat had both healing draughts, Mend, 100 coins and level 1. Hetta quoted 130 for the steel sword and 133 for the kite shield. Scripted movement and targeting assisted the route. The ordinary campaign after these early quests and the full PC and controller checks remain open.
+
+**Next work.** Continue tracking earned resources past Halwick. 18.28.2 checks purchases of physical stock and deliveries. 18.28.3 checks existing saves, full-art performance and controls. 18.29 remains the feature-freeze review. Keep 19.0 pending.
+
 ## Test and publication log
 
 December 27, 2026 CT. Published through Build 18.28 on main and gh-pages. Reproducible tests live in [wayfarer-dev](https://github.com/Lingsch/games/tree/1af5c9c2014df9bc8d7c71c08ac7e74f833270a3/wayfarer-dev). Each result describes the tested portion of its row. Use isolated browser saves. Tests use targeted setup and time jumps unless stated. Browser logic checks often suppress idle drawing.
