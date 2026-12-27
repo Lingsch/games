@@ -423,6 +423,7 @@ export function pointDisplay() {
   G.focus = ob ? { ob, precise:true, tooFar:!ob.movable && !fixtureReach(ob) } : null;
 }
 function seller(o) {
+  if (X.shopClosed?.(NPCS[o.owner])) return null;
   return G.ents.find(e => e.key === o.owner && e.npc && !e.dead && !e.gone && (!o.market || Math.hypot(o.x-e.x,o.z-e.z)<5) &&
     !e.asleep && !e.hostilePC && npcAlive(o.owner));
 }
@@ -436,7 +437,7 @@ export function displayInfo(o) {
   return { name:d.name, verb, red, sub, val:d.val };
 }
 export function stockOnDisplay(e) {
-  if (S.world.allMine) return [];
+  if (S.world.allMine || X.shopClosed?.(e.npc)) return [];
   if (stall(G.cell) && S.opts.art!==false)
     return [...stall(G.cell).stock.values()].filter(o=>o.mesh.visible && seller(o)===e);
   if (!G.cell?.display || !G.cell.roomAsset?.visible || S.opts.art === false) return [];

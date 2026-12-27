@@ -16,7 +16,7 @@ import { tagMark, books } from './inscriptions.js';
 import { BUILDINGS } from './places.js';
 import { landPic } from './mappaint.js';
 
-const VERSION = 'Build 18.16';
+const VERSION = 'Build 18.17';
 const SCH = { blast: 'Blasting', touch: 'Touch', shaping: 'Shaping', druid: 'Druidry', necro: 'Necromancy', lamp: 'Lamplight', illusion: 'Illusion', binding: 'Binding', alter: 'Alteration', conj: 'Conjuration', myst: 'Mysticism', reck: 'Reckoning' }, SCH_IC = { blast: 'flame', touch: 'hand', shaping: 'rune', druid: 'paw', necro: 'skull', lamp: 'sun', illusion: 'eye', binding: 'knot', alter: 'alter', conj: 'conj', myst: 'myst', reck: 'reck' };
 const keepScroll = (c, fn) => { const b = c.querySelector('.body'), t = b ? b.scrollTop : 0; fn(); const nb = $('modal').querySelector('.body'); if (nb) nb.scrollTop = t; };
 const row = (ic, name, right, o = {}) => `<div class="row ${o.sel ? 'sel' : ''} ${o.off ? 'off' : ''}" data-a="${o.a || 'sel'}" data-id="${o.id ?? ''}" data-k="${o.k ?? ''}">${icon(ic, o.col ? `color:${o.col}` : '')}<span class="n">${esc(name)}${o.tags || ''}${o.sub ? `<small>${o.sub}</small>` : ''}</span><span class="v">${right || ''}</span></div>`;
@@ -174,7 +174,7 @@ function talk(e, page) {
   else if (page && !(page.said && X.lifeSay)) bt += add('Back', () => talk(e));
   else { for (const t of qt) bt += add(esc(t.q), () => { const lines2 = typeof t.a === 'function' ? t.a() : t.a; t.then?.(e); talk(e, { lines: lines2, opts: t.opts }); }, 'pri');
     if (!gated) { for (const t of n.topics || []) bt += add(esc(t.q), () => { if (t.pay) return absolve(e); talk(e, { lines: t.a }); });
-      if (n.sells) bt += add(`${icon('coin')} Trade`, () => barter(e)); if (n.trains) bt += add(`${icon('star')} Training`, () => train(e)); if (n.spells) bt += add(`${icon('spark')} Spells`, () => spellShop(e));
+      if (n.sells && !X.shopClosed?.(n)) bt += add(`${icon('coin')} Trade`, () => barter(e)); if (n.trains) bt += add(`${icon('star')} Training`, () => train(e)); if (n.spells) bt += add(`${icon('spark')} Spells`, () => spellShop(e));
       if (n.inn) bt += add(`${icon('bed')} A bed for the night (${n.inn})`, () => { if (S.world.flags.rent > S.clock) return talk(e, { lines: ['You have paid me already. Go on up. It is any of the beds with a red blanket.'] }); if (!R.removeItem('gold', n.inn)) return talk(e, { lines: ['It is ten coin. I am sorry, you have not got that.'] }); S.world.flags.rent = S.clock + 26 * 60; X.sfx?.('coin'); talk(e, { lines: ['It is any of the beds with a red blanket. If the cat is on it, then she was there first.'] }); });
       if (n.travel) bt += add(`${icon('map')} Ride along`, () => talk(e, { lines: ['Where would you like to go? Thursday knows the roads better than I do.'], opts: n.travel.map(([spot, label, fare]) => { const cost = S.world.flags.freeRides ? 0 : fare; return { t: cost ? `${label} (${cost})` : label, then: () => { if (cost && !R.removeItem('gold', cost)) { X.toast('Not enough coin.', 'warn'); return; } const s = G.cells.vale.spots[spot], q = Gm.safeSpot(s.x + (spot === 'dock' ? 3 : 6), s.z + (spot === 'graveyard' ? 24 : spot === 'dock' ? -12 : 8)); close(); Gm.passTime(1, false, true); Gm.enterCell('vale', q); X.sfx?.('door'); X.toast(`Dapple drops you at ${label}.`); } }; }).concat([{ t: 'Never mind', then: () => null }]) }));
       if (e.follower) bt += add(e.waitHere ? 'Follow me' : 'Wait here', () => { e.waitHere = !e.waitHere; talk(e, { lines: [e.waitHere ? pick(['All right. I will wait here. I will count the birds.', 'I can do that. I ought to say that it costs the same as walking.']) : pick(['Lead on.', 'About time.'])] }); });
@@ -202,7 +202,20 @@ function talk(e, page) {
 }
 X.talk = talk;
 function absolve(e) { const cost = Math.round(S.bounty * 1.2); if (!S.bounty) return talk(e, { lines: ['You do not owe the Watch anything. I am glad.'] }); talk(e, { lines: [`The Warden will take ${cost} from me, and ask fewer questions than her guards would.`], opts: [{ t: `Pay ${cost}`, then: () => { if (S.gold < cost) { X.toast('Not enough coin.', 'warn'); return; } S.gold -= cost; Gm.clearCrime(); X.sfx?.('bell'); return { lines: ['It is done. Go home. And think about who had to clear up after you.'] }; } }, { t: 'Not today', then: () => null }] }); }
-function stock(e) { const n = e.npc, st = npcSt(e); if (!st.stock || dayOf() - (st.stockDay || 0) >= 2) { st.stock = (n.sells || []).map(a => a.slice()); st.gold = (n.gold || 0) + (st.invest ? 400 : 0); st.stockDay = dayOf(); X.stockUp?.(n, st); } return st; }
+function stock(e) {
+  const n = e.npc, st = npcSt(e);
+  if (X.shopClosed?.(n)) return st;
+  const due = st.delivery?.day ?? (st.stockDay || 0) + 2;
+  if (!st.stock || st.stockDay < 0 || dayOf() >= due) {
+    const old = st.stock || [];
+    st.stock = (n.sells || []).map(a => a.slice());
+    st.gold = (n.gold || 0) + (st.invest ? 400 : 0);
+    st.stockDay = dayOf();
+    X.stockUp?.(n, st);
+    for (const [id, , marks] of old) if (marks?.length) R.putRow(st.stock, id, marks.length, marks);
+  }
+  return st;
+}
 const willBuy = (n, d) => !d.quest && d.val > 0 && (n.fence || n.buys === 'all' || (Array.isArray(n.buys) ? n.buys.includes(catOf(d)) || n.buys.includes(d.type) : (n.sells || []).some(([id]) => ITEMS[id].type === d.type)));
 X.payDisplay = (e, price) => {
   const st = stock(e);
@@ -216,6 +229,7 @@ document.addEventListener('click', e => { const b = e.target.closest?.('[data-si
 let qty = 1;
 X.barter = barter;      // the Far Lands' sellers are not in NPCS (armory.js)
 function barter(e) {
+  if (X.shopClosed?.(e.npc)) { X.toast?.('The shop is shut.', 'warn'); return; }
   if (G.menu !== 'barter') SIDE.shop = 0;
   const n = e.npc, st = stock(e), take = c => Math.min(qty, c);
   const display = stockOnDisplay(e);
@@ -224,13 +238,21 @@ function barter(e) {
     return row(itemIcon(id), ITEMS[id].name, price + 'c', { a:'display', id, off:S.gold < price, sub:'Counter · ×' + count });
   }).join('');
   const acceptsHot = n.fence || (R.hasPerk('merc', 2) && R.dispOf(n) >= 70);
+  // A specialist still needs replacements. Only clean items, and only
+  // as many as are missing, qualify outside the usual trade.
+  const saleLimit = i => {
+    const d = ITEMS[i.id], clean = i.n - (i.s || 0);
+    if (willBuy(n, d)) return take(acceptsHot ? i.n : clean);
+    return d.quest || !d.val ? 0 : take(Math.min(clean, X.replacements?.(n, i.id) || 0));
+  };
   const salePrice = (i, offset) => {
     const d = ITEMS[i.id], clean = i.n - (i.s || 0);
-    return Math.round(R.sellPrice(d, n) * (X.wantK?.(n, d, offset < clean ? offset : Infinity) || 1));
+    const amount = Math.round(R.sellPrice(d, n) * (X.wantK?.(n, d, offset < clean ? offset : Infinity) || 1));
+    return Math.min(amount, R.buyPrice(d, n));
   };
   const theirs = shelf + st.stock.filter(a => a[1] > 0).map(([id, c, marks]) => { const d = ITEMS[id], pr = R.buyPrice(d, n); return row(itemIcon(id), d.name, `${pr}c`, { a: 'buy', id, off: S.gold < pr, sub: `×${c}${marks?.length ? ' · ' + marks.length + ' stolen' : ''}${d.type === 'weapon' ? ` · harm ${d.dmg}` : d.ar ? ` · armor ${d.ar}` : d.fx && Array.isArray(d.fx) && d.type !== 'ingr' ? ' · ' + fxText(d.fx) : ''}${X.cmpShort?.(id) || ''}` }); }).join('');
   const mine = S.inv.filter(i => !R.isEquipped(i.id)).map(i => {
-    const d = ITEMS[i.id], ok = willBuy(n, d) && (acceptsHot || i.n > (i.s || 0)), pr = salePrice(i, 0);
+    const d = ITEMS[i.id], ok = saleLimit(i) > 0, pr = salePrice(i, 0);
     return row(itemIcon(i.id), d.name, ok ? `${pr}c` : '', { a: 'sell', id: i.id, off: !ok || st.gold < pr,
       sub: `×${i.n}`, tags: i.s ? '<span class="tag red">' + stolenLabel(i) + '</span>' : '' });
   }).join('');
@@ -240,11 +262,11 @@ function barter(e) {
     const available = stockOnDisplay(e).filter(o => o.item === d.id);
     for (const o of available.slice(-qty).reverse()) if (!transferDisplay(o,e)) break;
     re();
-  }, qty: d => { qty = +d.id; re(); }, back: () => e.farBack ? e.farBack() : talk(e), buy: d => { const a = st.stock.find(q => q[0] === d.id), pr = R.buyPrice(ITEMS[d.id], n); let k = take(a[1]); k = Math.min(k, Math.floor(S.gold / pr)); if (k <= 0) return; S.gold -= pr * k; st.gold += pr * k; R.takeRow(a, k, false, !!n.fence); R.gain('merc', .3 + pr * k / 60); X.sfx?.('coin'); markHot(); re(); },
+  }, qty: d => { qty = +d.id; re(); }, back: () => e.farBack ? e.farBack() : talk(e), buy: d => { const a = st.stock.find(q => q[0] === d.id); if (!a || X.shopClosed?.(n)) return; const pr = R.buyPrice(ITEMS[d.id], n); let k = take(a[1]); k = Math.min(k, Math.floor(S.gold / pr)); if (k <= 0) return; S.gold -= pr * k; st.gold += pr * k; R.takeRow(a, k, false, !!n.fence); R.gain('merc', .3 + pr * k / 60); X.sfx?.('coin'); markHot(); re(); },
     sell: d => {
       const i = S.inv.find(q => q.id === d.id);
-      if (!i || R.isEquipped(i.id) || !willBuy(n, ITEMS[d.id])) return;
-      const limit = take(acceptsHot ? i.n : i.n - (i.s || 0));
+      if (!i || R.isEquipped(i.id) || X.shopClosed?.(n)) return;
+      const limit = saleLimit(i);
       let k = 0, total = 0;
       while (k < limit) {
         const price = salePrice(i, k);

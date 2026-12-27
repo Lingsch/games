@@ -31,21 +31,58 @@ export function short(kind, L = here()) { if (!kind || !S.world) return 0; if (!
 const shortNow = L => KINDS.map(k => [k, short(k, L)]).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
 const whyOf = (k, L) => { if (!L && LOST[k] && fallen(LOST[k][0])) return LOST[k][1]; if (L && short(k, L) < .5) return `It is not us, it is the next town along. When they have none they come here, and buy ours.`; return WHY[k][hash(week(), k) % WHY[k].length]; };
 // a trader has been robbed, or things are scarce: there is less on the shelf, and it costs more
-X.stockUp = (n, st) => { const b = BZ()[n.id], L = String(n.id).startsWith('cshop_') ? here() : null, thin = b?.tight && dayOf() - b.tight < 7 ? .45 : 1; if (b?.shut) { st.stock = []; st.gold = 0; return; } for (const a of st.stock) { const s = short(KIND(ITEMS[a[0]]), L); a[1] = s >= .6 ? floor(a[1] * .3) : max(1, round(a[1] * thin * (1 - s * .5))); } if (thin < 1) st.gold = round(st.gold * .5); };
-{ const p0 = X.priceK; X.priceK = (n, d) => { let k = p0?.(n, d) || 0; if (!n) return k; const b = BZ()[n.id]; if (b?.tight && dayOf() - b.tight < 7) k -= .28; if (d && !n.fence && !n.sea) { const s = short(KIND(d), String(n.id).startsWith('cshop_') ? here() : null); if (s) k -= s * .8; } return k; }; }
+const localMarket = n => String(n.id).startsWith('cshop_') ? here() : null;
+const struggling = b => b?.tight && dayOf() - b.tight < 7;
+X.shopClosed = n => !!S.world?.biz?.[n?.id]?.shut;
+// Dispatch one order per delivery. Keep its arrival day fixed even if the
+// market changes while the goods are on the road or the player saves.
+const source = { metal:'the mine', fish:'the quay', food:'the farms', herbs:'the gatherers', physic:'the apothecary', cloth:'the weavers', wood:'the sawmill' };
+X.stockUp = (n, st) => {
+  const b = BZ()[n.id], L = localMarket(n);
+  if (b?.shut) { st.stock = []; st.gold = 0; return; }
+  const thin = struggling(b), size = (thin ? .45 : 1) * (1 + (b?.fund || 0) * .25);
+  let worst = -1, load = '';
+  for (const a of st.stock) {
+    const kind = KIND(ITEMS[a[0]]), scarcity = n.fence || n.sea ? 0 : short(kind, L);
+    if (kind && scarcity > worst) { worst = scarcity; load = kind; }
+    const amount = a[1] * size;
+    a[1] = scarcity >= .6 ? floor(amount * .3) : max(1, round(amount * (1 - scarcity * .5)));
+  }
+  if (thin) st.gold = round(st.gold * .5);
+  const days = worst >= .6 ? 4 : worst > 0 ? 3 : 2;
+  st.delivery = { day:thin ? b.tight + 7 : dayOf() + days, load };
+};
+// A shortage raises the asking price. The merchant's offer is calculated
+// separately so the same shortage does not first depress the offer.
+X.shopMarkup = (n, d) => {
+  if (!n || n.fence || n.sea) return 0;
+  const b = BZ()[n.id];
+  return (struggling(b) ? .28 : 0) + short(KIND(d), localMarket(n)) * .8 +
+    (b?.how === 'dear' ? .16 : b?.how === 'cheap' ? -.16 : 0);
+};
 // what somebody who has not got a thing will give you for it
 const wants = (m, n, id) => m.owner === n.id && m.item === id && !m.replaced && dayOf() - m.day < 30;
+X.replacements = (n, id) => !n || n.fence || n.sea ? 0 : MISS().filter(m => wants(m, n, id)).length;
 X.wantK = (n, d, offset = 0) => {
   if (!n || !d || n.fence || n.sea) return 1;
-  const miss = MISS().filter(m => wants(m, n, d.id)).length > offset;
+  const miss = X.replacements(n, d.id) > offset;
   return (miss ? 1.7 : 1) * (1 + short(KIND(d), String(n.id).startsWith('cshop_') ? here() : null) * .9);
 };
+function credit(m) {
+  const b = BZ()[m.owner];
+  if (!b || m.replaced) return;
+  b.loss = max(0, (b.loss || 0) - (m.v || ITEMS[m.item]?.val || 0));
+  if (b.tight && b.loss < TIGHT(NPCS[m.owner])) {
+    b.tight = 0;
+    const route = S.npc[m.owner]?.delivery;
+    if (route) route.day = min(route.day, dayOf() + 2);
+  }
+}
 function resolve(m) {
   const i = MISS().indexOf(m);
   if (i < 0) return;
   MISS().splice(i, 1);
-  const b = BZ()[m.owner];
-  if (b) b.loss = max(0, (b.loss || 0) - (m.v || ITEMS[m.item]?.val || 0));
+  credit(m);
 }
 // A clean replacement satisfies demand once. Only the original settles a tracked loss.
 // Other people's property keeps its mark even on the shelf of a fence.
@@ -59,18 +96,64 @@ X.soldTo = (n, id, k, origins = []) => {
   if (!n.fence) for (let i = 0; i < k - origins.length; i++) {
     const m = MISS().find(q => wants(q, n, id));
     if (!m) break;
-    if (m.uid) m.replaced = 1; else resolve(m);
+    if (m.uid) { credit(m); m.replaced = 1; } else resolve(m);
     S.stats.soldBack = (S.stats.soldBack || 0) + 1;
   }
   return stillHot;
 };
-X.shopLine = n => { if (n.sea) return ''; const b = BZ()[n.id], L = String(n.id).startsWith('cshop_') ? here() : null, A = shortNow(L), out = []; if (b?.tight && dayOf() - b.tight < 7) out.push('Somebody has robbed this shop. Until it has been made good, everything costs more.'); for (const [k, v] of A.slice(0, 2)) if ((n.sells || []).some(a => KIND(ITEMS[a[0]]) === k) || v >= .6) out.push(`There is ${v >= .6 ? 'hardly any' : 'not much'} ${WORD[k]} to be had here this week. Whoever brings some will be paid well for it.`); return out.join(' '); };
+X.shopLine = n => {
+  if (n.sea || n.fence) return '';
+  const b = BZ()[n.id], L = localMarket(n), route = S.npc[n.id]?.delivery, out = [];
+  if (b?.shut) return 'The shop is shut.';
+  if (struggling(b)) out.push('Somebody has robbed this shop. Until it has been made good, everything costs more.');
+  for (const [k, v] of shortNow(L).slice(0, 2)) {
+    if ((n.sells || []).some(a => KIND(ITEMS[a[0]]) === k) || v >= .6)
+      out.push(`There is ${v >= .6 ? 'hardly any' : 'not much'} ${WORD[k]} to be had here this week. Whoever brings some will be paid well for it.`);
+  }
+  if (route) {
+    const left = route.day - dayOf(), from = source[route.load];
+    out.push(`The next delivery${from ? ' from ' + from : ''} is due ${left <= 0 ? 'today' : left === 1 ? 'tomorrow' : 'in ' + left + ' days'}.`);
+  }
+  return out.join(' ');
+};
 
 // ---------- things that have gone ----------
 const place = c => { const b = c?.b; return b?.name ? `in ${/^(the|a) /i.test(b.name) ? b.name.replace(/^The /, 'the ') : b.name}` : c?.city ? `in ${c.city.land?.town || 'the town'}` : openAir(c) ? 'outside' : 'on the shelf'; };
 X.stolen = (g, val) => { if (!g?.item || !g.owner || g.owner === 'nobody') return; const L = MISS(); L.push({ item: g.item, owner: g.owner, uid: g.uid, day: dayOf(), where: place(G.cell), v: ITEMS[g.item]?.val || val || 1 }); if (L.length > 60) L.shift(); const k = g.owner; if (!trader(k)) return; const b = BZ()[k] = BZ()[k] || { loss: 0 }; b.loss = (b.loss || 0) + (ITEMS[g.item]?.val || 1); b.last = dayOf(); };
 const TIGHT = n => max(60, (n.gold || 100) * .45), RUIN = n => max(500, (n.gold || 100) * 4);
-function days() { const day = dayOf(); if (S.world.bizDay === day) return; S.world.bizDay = day; for (const k in BZ()) { const b = BZ()[k], n = NPCS[k]; if (!n || !npcAlive(k)) continue; if (b.shut || b.mine) continue; if (b.loss >= RUIN(n)) { b.shut = day; b.tight = 0; const st = S.npc[k] = S.npc[k] || {}; st.stock = []; st.gold = 0; X.toast?.(`${n.name} has shut up the shop. There is a board across the window.`, 'warn'); S.stats.shopsRuined = (S.stats.shopsRuined || 0) + 1; } else if (b.loss >= TIGHT(n) && !(b.tight && day - b.tight < 7) && day - (b.last ?? 0) <= 2) { b.tight = day; (S.npc[k] = S.npc[k] || {}).stockDay = -99; } if (!b.tight || day - b.tight >= 7) { if (day - (b.last ?? 0) > 9) b.loss = max(0, (b.loss || 0) - TIGHT(n) * .25); } } S.world.missing = MISS().filter(m => day - m.day < 40); }
+function days() {
+  const day = dayOf(), previous = S.world.bizDay ?? day - 1;
+  if (previous === day) return;
+  S.world.bizDay = day;
+  for (const k in BZ()) {
+    const b = BZ()[k], n = NPCS[k];
+    if (!n || !npcAlive(k) || b.shut || b.mine) continue;
+    const st = S.npc[k] ||= {};
+    if (b.loss >= RUIN(n)) {
+      b.shut = day; b.tight = 0;
+      // Keep marked property in storage while the counter is closed.
+      st.stock = (st.stock || []).filter(a => a[2]?.length).map(a => [a[0], a[2].length, a[2]]);
+      st.gold = 0; delete st.delivery;
+      X.toast?.(`${n.name} has shut up the shop. There is a board across the window.`, 'warn');
+      S.stats.shopsRuined = (S.stats.shopsRuined || 0) + 1;
+      continue;
+    }
+    if (b.tight && !struggling(b)) b.tight = 0;
+    if (b.loss >= TIGHT(n) && !b.tight && day - (b.last ?? 0) <= 2) {
+      b.tight = day;
+      // A loss cannot refill an empty purse or regenerate merchandise.
+      if (st.stock) {
+        st.gold = min(st.gold || 0, round(((n.gold || 0) + (st.invest ? 400 : 0)) * .5));
+        for (const a of st.stock) a[1] = max(a[2]?.length || 0, round(a[1] * .45));
+        st.delivery = { ...st.delivery, day:day + 7 };
+      }
+    }
+    // A fortnight away costs the same as fourteen separate nights.
+    const elapsed = day - max(previous, (b.last ?? 0) + 9);
+    if (!b.tight && elapsed > 0) b.loss = max(0, (b.loss || 0) - TIGHT(n) * .25 * elapsed);
+  }
+  S.world.missing = MISS().filter(m => day - m.day < 40);
+}
 on('time', () => S.world && days());
 const GONE = [['Somebody has had my {i}. It was {w}. I keep on looking at the place. I looked there four times this morning, as if it would have come back by itself.'], ['You have not seen a {i}, have you? It was {w}. It is not worth anything. It is only that I put my hand out for it, and my hand does not know yet.'], ['There is something missing. It is my {i}, that was {w}. I have asked everybody who came in. They were all very kind, and one of them was lying, and I do not know which.'], ['I have been robbed. I have never said that before. It sounds like something that has happened to somebody else. It was a {i}, and it was {w}.']];
 const BACK = { q: 'Is something the matter?', give: 'Here it is. I found it on the road.', own: 'I took it. I am sorry. Here.', no: 'I have not seen it.', x: 'I will keep my eyes open.',
@@ -140,16 +223,32 @@ const MGR = ['edwin', 'ada', 'tobin', 'jory', 'pim', 'tam', 'nell'];
 const OWN = { shutQ: 'You have shut?', shut: ['I sold the scales this morning. It is a strange thing, to sell the scales. I did not know how to price them.', 'It was one thing after another that went, and each time I thought, well, that is the last. I could not buy any more to put in the window. I am not angry. I would only like to have been asked.'], buyQ: 'Would you sell me the business?', buy: ['Sell it? To you? ...I would have to think about who I would be, on a Monday.', 'It would be {c} coin. I would stay on, if you wanted, and stand where I always stand. I would only stop lying awake.'], shutBuy: ['You would open it again? It would be {c} coin, that is for the shelves, and for what I owe. I would come back and stand behind the counter. I would like that. I have been standing behind the kitchen table.'], sold: ['Then it is yours. There is a trick to the lock. I will show you. ...You will want to know everything about it, I suppose. The left-hand drawer sticks.'], poor: ['You have not got that. It is all right. I only said yes because I was sure that you would not.'], asQ: 'How is the shop?' };
 for (const k in NPCS) { if (!trader(k)) continue; const n = NPCS[k];
   topic(k, OWN.shutQ, () => !!BZ()[k]?.shut && !BZ()[k].saidShut, OWN.shut, () => { BZ()[k].saidShut = 1; });
-  topic(k, OWN.buyQ, () => !BZ()[k]?.mine && (BZ()[k]?.shut || (S.npc[k]?.disp || 0) >= 30 && R.sk('merc') >= 20) && !fallen('vale'), () => (BZ()[k]?.shut ? OWN.shutBuy : OWN.buy).map(t => say1(t, { c: price(k) })), null, () => [{ t: `Buy it (${price(k)} coin)`, then: () => { const c = price(k); if (S.gold < c) return { lines: OWN.poor }; S.gold -= c; X.sfx?.('coin'); const b = BZ()[k] = BZ()[k] || { loss: 0 }; b.mine = dayOf(); b.shut = 0; b.loss = 0; b.tight = 0; b.paid = dayOf(); b.how = 'fair'; b.fund = 0; const st = S.npc[k] = S.npc[k] || {}; st.stockDay = -99; st.disp = (st.disp || 0) + 10; S.stats.shopsOwned = (S.stats.shopsOwned || 0) + 1; R.journal(`I have bought ${n.name}'s business.`); return { lines: OWN.sold }; } }, { t: 'Not today.', then: () => null }]);
+  topic(k, OWN.buyQ, () => !BZ()[k]?.mine && (BZ()[k]?.shut || (S.npc[k]?.disp || 0) >= 30 && R.sk('merc') >= 20) && !fallen('vale'), () => (BZ()[k]?.shut ? OWN.shutBuy : OWN.buy).map(t => say1(t, { c: price(k) })), null, () => [{ t: `Buy it (${price(k)} coin)`, then: () => { if (BZ()[k]?.mine) return null; const c = price(k); if (S.gold < c) return { lines: OWN.poor }; S.gold -= c; X.sfx?.('coin'); const b = BZ()[k] = BZ()[k] || { loss: 0 }; b.mine = dayOf(); b.shut = 0; b.loss = 0; b.tight = 0; b.paid = dayOf(); b.how = 'fair'; b.fund = 0; const st = S.npc[k] = S.npc[k] || {}; st.stockDay = -99; st.disp = (st.disp || 0) + 10; S.stats.shopsOwned = (S.stats.shopsOwned || 0) + 1; R.journal(`I have bought ${n.name}'s business.`); return { lines: OWN.sold }; } }, { t: 'Not today.', then: () => null }]);
   topic(k, OWN.asQ, () => !!BZ()[k]?.mine, () => [report(k)], null, () => shopRows(k)); }
 const price = k => { const b = BZ()[k]; return b?.shut ? round(COST(NPCS[k]) * .6 / 50) * 50 : COST(NPCS[k]); };
 // what it has made since you last took the money: by how you set the prices, by who looks after the book, and by what there is to sell
 const dayYield = (k, d) => { const b = BZ()[k], n = NPCS[k], h = hash(k, d) % 100, busy = d % 7 === 0 ? 1.8 : 1; return YIELD(n) * HOW[b.how || 'fair'][1] * busy * (h < 8 ? 0 : h < 30 ? .5 : h > 92 ? 2.2 : 1) * (b.mgr ? .85 : 1) * (1 + (b.fund || 0) * .25) * (b.how === 'dear' && hash(k, d + 9) % 3 === 0 ? .3 : 1); };
-const due = k => { const b = BZ()[k]; let t = 0; for (let d = max(b.paid, dayOf() - 60) + 1; d <= dayOf(); d++) t += dayYield(k, d); return round(t); };
+// Close the books before changing terms. Keep at most 60 daily figures,
+// including fractions, and round once when the player draws the proceeds.
+function balance(k, record = false) {
+  const b = BZ()[k], book = {};
+  let t = 0;
+  for (let d = max(b.paid, dayOf() - 60) + 1; d <= dayOf(); d++) {
+    book[d] = b.earned?.[d] ?? dayYield(k, d);
+    t += book[d];
+  }
+  if (record) b.earned = book;
+  return round(t);
+}
+const due = k => balance(k);
 function report(k) { const b = BZ()[k], d = due(k), h = hash(k, dayOf()) % 5; return `${['We had a queue this morning. It was only three people, but they stood one behind another.', 'It has been quiet. I have dusted everything twice, and I have begun on the ceiling.', 'Somebody brought a thing back, because it was the wrong colour. It was the same colour as when they bought it. I gave them their money. I did not know what else to do.', 'I sold the thing in the window that nobody would ever buy. I had got quite fond of it.', 'There was a child in here for an hour, choosing. He had one coin. In the end he asked if he could have the coin back, and come again tomorrow.'][h]} There are ${d} coin for you in the drawer. The prices are ${HOW[b.how || 'fair'][0].toLowerCase()}.${b.mgr && NPCS[b.mgr] ? ` ${NPCS[b.mgr].name} keeps the book.` : ''}`; }
-function shopRows(k) { const b = BZ()[k], d = due(k), out = []; if (d > 0) out.push({ t: `Take the money (${d} coin)`, then: () => { b.paid = dayOf(); pay(d); S.stats.shopCoin = (S.stats.shopCoin || 0) + d; return { lines: ['There. I counted it twice, and then I counted it once more because I like to.'] }; } }); for (const h in HOW) if (h !== (b.how || 'fair')) out.push({ t: `Make the prices ${HOW[h][0].toLowerCase()}`, then: () => { b.how = h; for (const q in S.npc) if (NPCS[q]?.home && hash(q, k) % 5 === 0) S.npc[q].disp = (S.npc[q].disp || 0) + HOW[h][2] * 3; return { lines: [h === 'cheap' ? 'They will be glad. I shall have to order more bags.' : h === 'dear' ? 'If you say so. I will write the new ones small.' : 'That is what I would have done.'] }; } });
-  if ((b.fund || 0) < 3) out.push({ t: `Put ${300 + (b.fund || 0) * 300} coin into the stock`, then: () => { const c = 300 + (b.fund || 0) * 300; if (S.gold < c) return { lines: ['You would have to have it first.'] }; S.gold -= c; X.sfx?.('coin'); b.fund = (b.fund || 0) + 1; (S.npc[k] = S.npc[k] || {}).stockDay = -99; return { lines: ['We could have the good kind, with that. I have always wanted to have the good kind.'] }; } });
-  if (!b.mgr) { const m = MGR.filter(q => NPCS[q] && npcAlive(q) && !Object.values(BZ()).some(z => z.mgr === q))[0]; if (m) out.push({ t: `Let ${NPCS[m].name} keep the book`, then: () => { b.mgr = m; b.loss = 0; const st = S.npc[m] = S.npc[m] || {}; st.disp = (st.disp || 0) + 15; return { lines: [`${NPCS[m].name}? Yes. I can add up, but I take it so much to heart. It would cost you a little out of every day. I think that I would sleep.`] }; } }); } out.push({ t: 'Go on as you are.', then: () => null }); return out; }
+function shopRows(k) { const b = BZ()[k], d = due(k), out = []; if (d > 0) out.push({ t: `Take the money (${d} coin)`, then: () => { if (!d || due(k) !== d) return null; b.paid = dayOf(); delete b.earned; pay(d); S.stats.shopCoin = (S.stats.shopCoin || 0) + d; return { lines: ['There. I counted it twice, and then I counted it once more because I like to.'] }; } }); for (const h in HOW) if (h !== (b.how || 'fair')) out.push({ t: `Make the prices ${HOW[h][0].toLowerCase()}`, then: () => {
+    const old = b.how || 'fair'; if (old === h) return null;
+    balance(k, true); b.how = h;
+    for (const q in S.npc) if (NPCS[q]?.home && hash(q, k) % 5 === 0) S.npc[q].disp = (S.npc[q].disp || 0) + (HOW[h][2] - HOW[old][2]) * 3;
+    return { lines: [h === 'cheap' ? 'They will be glad. I shall have to order more bags.' : h === 'dear' ? 'If you say so. I will write the new ones small.' : 'That is what I would have done.'] }; } });
+  if ((b.fund || 0) < 3) out.push({ t: `Put ${300 + (b.fund || 0) * 300} coin into the stock`, then: () => { if (b.fund >= 3) return null; const c = 300 + (b.fund || 0) * 300; if (S.gold < c) return { lines: ['You would have to have it first.'] }; S.gold -= c; X.sfx?.('coin'); balance(k, true); b.fund = (b.fund || 0) + 1; (S.npc[k] = S.npc[k] || {}).stockDay = -99; return { lines: ['We could have the good kind, with that. I have always wanted to have the good kind.'] }; } });
+  if (!b.mgr) { const m = MGR.filter(q => NPCS[q] && npcAlive(q) && !Object.values(BZ()).some(z => z.mgr === q))[0]; if (m) out.push({ t: `Let ${NPCS[m].name} keep the book`, then: () => { if (b.mgr || !npcAlive(m) || Object.values(BZ()).some(z => z.mgr === m)) return null; balance(k, true); b.mgr = m; const st = S.npc[m] = S.npc[m] || {}; st.disp = (st.disp || 0) + 15; return { lines: [`${NPCS[m].name}? Yes. I can add up, but I take it so much to heart. It would cost you a little out of every day. I think that I would sleep.`] }; } }); } out.push({ t: 'Go on as you are.', then: () => null }); return out; }
 
 { const t0 = X.questTick; X.questTick = dt => { t0?.(dt); if ((tW -= dt) > 0 || !S.world || !G.player) return; tW = 2.5; days(); bagStop(); }; }
 X.shopTest = { short, shortNow, KIND, MISS, BZ, days, bagStop, lost, due, COST, price, report, shopRows, week };

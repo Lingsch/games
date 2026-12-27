@@ -3,6 +3,14 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.17",
+    "When a shop runs short",
+    [
+      "A merchant can pay you for a missing plate or other replacement. Once the need is filled, the extra offer ends. Shops keep their own purse and remember marked goods across deliveries.",
+      "A shortage can slow a delivery. A closed shop stops selling from its counter too. If you own the business, changing its prices leaves past earnings alone."
+    ]
+  ],
+  [
     "Build 18.16",
     "Whose goods are these?",
     [
