@@ -42,6 +42,9 @@ function goal() { const c = G.cell, p = G.player; if (!c || !p) return null;
   if (c.dv && c.dvId) { const g = delveGoal(c); if (g) return { ...g, here: true }; }
   if (S.track === 'none') return null; const T = tasks(); let t = T.find(t => t.id === S.track) || T.find(t => t.mark) || T[0];
   if (!t) { if (!flag('tutDone') && !st('first')) return null; const b = nearBoard(); return b ? { text: 'Nothing in hand. Notice boards have work', x: b.x, z: b.z, here: c.outdoor } : null; }
+  // An indoor objective belongs to this room. The world map keeps the entrance.
+  const local = !c.outdoor && QD[t.id]?.localGoal?.(c, p);
+  if (local) return { ...local, here: true, id: t.id };
   const op = c.outdoor || abroad(); return { text: short(t.text) || t.name, x: t.mark?.x, z: t.mark?.z, here: op && !!t.mark, away: !op && !!t.mark, id: t.id }; }
 // ---------- the line under the compass ----------
 const css = document.createElement('style'); css.textContent = `#track{position:fixed;left:50%;top:calc(var(--st-top,10px) + 34px);transform:translateX(-50%);max-width:min(520px,80vw);display:flex;align-items:center;gap:7px;padding:3px 10px 3px 8px;border-radius:12px;background:rgba(20,30,36,.55);color:#fff;font-size:12.5px;font-weight:700;line-height:1.25;white-space:nowrap;z-index:6;cursor:pointer;transition:opacity .4s;text-shadow:0 1px 0 rgba(0,0,0,.4)}#track.hide{opacity:0;pointer-events:none}#track span{overflow:hidden;text-overflow:ellipsis}#track em{font-style:normal;color:#ffd45a;flex:none}#track i{flex:none;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:12px solid #ffd45a;transition:transform .15s}#track i.dot{border:0;width:9px;height:9px;border-radius:50%;background:#ffd45a}@media (max-width:700px){#track{top:calc(var(--st-top,10px) + 80px);font-size:11.5px;max-width:86vw}}`; document.head.appendChild(css);

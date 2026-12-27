@@ -3,6 +3,14 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.27",
+    "Through Rock-Mouth",
+    [
+      "The compass follows the remaining crawlers, the stair and the bends of the tunnel to the Ember Lord. It no longer sends you outside while the fight is still in the mine.",
+      "The people of Last Ember need ten portions of edible food. Something that has gone rotten stays in your pack. Waiting now saves the health, stamina and magicka you see when the screen clears."
+    ]
+  ],
+  [
     "Build 18.26",
     "Asking about the Vale",
     [

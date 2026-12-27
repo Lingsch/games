@@ -16,6 +16,7 @@ import { EXTRA, PH } from './places.js';
 import { flat, lavaMask, LAVA, TITAN } from './world.js';
 import { SPAWNS } from './people.js';
 import { Q } from './quests.js';
+import { ITEMS } from './data.js';
 import { COMP } from './companions.js';
 import { ROM, addCourt, addLater } from './marriage.js';
 import { card, bind, open, close } from './ui.js';
@@ -77,7 +78,7 @@ function build(cell) {
 EXTRA.push(build);
 
 // ---------- the way in: the floor that hums ----------
-QD.east1 = { name: 'The Floor That Hums', mark: () => null, stages: { 10: 'There is something under the floor of Harron\'s tower, and it hums. I asked him about it, and he began to talk about the weather. He has raised his hands. I had better stand clear and fight.', 100: 'I fought Harron in his own tower, and then the floor opened underneath me. I am somewhere else now. There is ash everywhere, and the sky is the colour of a bruise.' } };
+QD.east1 = { name: 'The Floor That Hums', mark: s => s === 10 ? spot('tower') : null, stages: { 10: 'There is something under the floor of Harron\'s tower, and it hums. I asked him about it, and he began to talk about the weather. He has raised his hands. I had better stand clear and fight.', 100: 'I fought Harron in his own tower, and then the floor opened underneath me. I am somewhere else now. There is ash everywhere, and the sky is the colour of a bruise.' } };
 const why = () => (S.world.thread && Object.keys(S.world.thread).length >= 2) || flag('harronDie') ? 'hum' : (S.fac.circle | 0) >= 2 ? 'test' : 'secret';
 topic('corwin', 'Your floor hums', () => (S.lvl || 1) >= 6 && !st('east1'), () => { const w = why(); EW().why = w;
   return w === 'hum' ? ['You can hear it? Yes. Yes, you would. It has been talking to me ever since you brought me that die. It does not use words. It says that you are going to find the others, and that I ought to stop you before you do. I have told it no. I have told it no every night this week.', 'I am so sorry. I do not think that I am going to be able to say it tonight. You should get back. My hands are not doing what I tell them.'] : w === 'test' ? ['It hums because of what is underneath it. I made a door there, sixty years ago, to a place that I should not have gone to. I will not send anybody through it who cannot look after themselves. I have done that once. You will have to show me. Get ready.'] : ['There is nothing under my floor. I would like you to go home now. ...You are not going to go. No. I did not think so. Then I shall have to make you, and I want you to know that I am not angry.']; }, null,
@@ -108,13 +109,34 @@ topic('corwin', 'You dropped me in the Cinderlands', () => flag('circleLit') && 
   () => { setFlag('harronBack'); disp('corwin', 10); });
 topic('gorrum', 'Where am I?', () => st('east2') === 10 && !st('east3'), ['This is the Cinderlands. You came out of the ring? The ring is dead. It has been dead since Gorrum\'s grandfather. To make it burn it must have a living ember, and there is only one of those, and the Ember Lord sits on it. That is very deep down, under where we eat.', 'Gorrum would show you the way. But there are crawlers now in the Rock-Mouth, hot ones, and nobody can go in to eat. The small ones have had nothing for four days. Gorrum gave them his door. If you will help with that, then Gorrum will help with the other.'], () => { set('east2', 20); set('east3', 10); });
 let crawl = null;
+// The compass should lead farther in while the work is in this room.
+const point = (o, text) => o && { x: o.x, z: o.z, text };
+QD.east1.localGoal = c => c.id === 'in_tower' && point(harron, 'Face Harron');
+QD.east3.localGoal = (c, p) => {
+  if (c.id !== 'in_cmine' || st('east3') !== 10) return null;
+  const live = crawl?.filter(e => !e.dead && !e.gone) || [];
+  const dist = e => Math.hypot(e.x - p.x, e.z - p.z);
+  const next = live.sort((a, b) => dist(a) - dist(b))[0];
+  return point(next, live.length === 1 ? 'Kill the last magma crawler' : `Clear the Rock-Mouth · ${live.length} left`);
+};
+// Bends of the central passage, starting at the far end of the Ember Lord's Deep.
+const emberTurns = [{ x: 4, z: -16 }, { x: 4, z: 0 }, { x: -4, z: 0 }, { x: -4, z: 16 }];
+QD.east6.localGoal = (c, p) => {
+  if (c.id === 'in_cmine') return point(c.objs.find(o => o.id === 'emberstair'), 'Take the stair down to the Ember Lord');
+  if (c.id !== 'emberdeep') return null;
+  const lord = G.ents.find(e => e.mk === 'emberlord' && !e.dead && !e.gone);
+  if (!lord) return null;
+  if (!c.col.blocksBlow(p, lord)) return point(lord, 'Defeat the Ember Lord');
+  return point(emberTurns.find(o => !c.col.blocksBlow(p, o)) || lord, 'Find the Ember Lord');
+};
 X.mineCrawlers = () => { if (G.cell?.id !== 'in_cmine' || st('east3') !== 10 || crawl) return; const p = G.player; crawl = [];
   for (const [x, z] of [[-2.5, .6], [-1.5, -.9], [-.1, -.6], [1.6, -1.5], [2.8, -.6]]) { const m = Gm.spawnMob('magmaling', x, z, {}); m.hostilePC = true; m.ai.tgt = p; crawl.push(m); } X.toast?.('You can hear clicking, and it gets hot. Five things come out of the walls. They are made of rock, and they are glowing.', 'warn'); };
 on('kill', e => { if (crawl?.includes(e) && crawl.every(m => m.dead)) { crawl = null; set('east3', 20); X.toast?.('The last of the crawlers is dead. It begins to get cooler.', 'quest'); } });
 topic('gorrum', 'The Rock-Mouth is clear', () => st('east3') === 20, ['They are gone? All of the five? Then we will eat. There is granite, from the good end. Sit! Sit here, next to Gorrum. You need not eat any. Only hold it, so that the small ones will not be shy.', 'You felt the ground shake? That is because of the two of them. The Titan King sits on his mountain, and the Lava Hydra lies in the Mere, and they fight. One of them dies. Then the mountain hums, and it gets up again. It has been like that for a thousand years. Every time, Gorrum\'s house falls down. Gorrum has built it forty times. There is a mark on the wall for every one of the children, and he puts that stone back first.', 'There are some more soft-skins, to the west, at Last Ember. Go and see them. They will be glad to look at a face like theirs. And there are the beards, in the north, under the mountain. They are making something. They have been making it for so long that nobody likes to ask.'], () => { set('east3', 100); set('east4', 10); set('east5', 10); set('east7', 10); disp('gorrum', 20); });
 topic('voss', 'Who are you people?', () => st('east4') === 10, ['I am Maera Voss. I am the captain here. There was a caravan, with three hundred people in it, and my father took it by the short way. That was thirty years ago. These are the ones who are left, and the ones who have been born. Some of them have never seen a tree.', 'We have not got anything to give you. I am sorry, that is a dreadful way to welcome somebody. We have had nothing since the day before yesterday. If you could find anything that people can eat, bread, or fish, or meat, then ten would get us through. The rock-folk are very good to us. They keep on bringing us gravel.'], () => set('east4', 20));
-const food = () => S.inv.filter(e => e.id.startsWith('f_')).reduce((t, e) => t + e.n, 0);
-topic('voss', 'Food for Last Ember', () => st('east4') === 20 && food() >= 10, ['Is that all for us? All ten? Children, come here. No, do not run. There is enough. There is enough. You can walk.', 'Sit down by me, and I will tell you something. They are both going to ask you to choose. The Titan will, and the Hydra will, and they will both sound as if they were right. I have buried two hundred and fifty-nine people in this ash, and I could not tell you which of the two of them did it. It was the war. Something wants it to go on. I would like you to remember that I said that.'], () => { let n = 10; for (const e of S.inv.slice()) { if (!e.id.startsWith('f_') || n <= 0) continue; const k = Math.min(n, e.n); R.removeItem(e.id, k); n -= k; } set('east4', 100); disp('voss', 30); setFlag('vossTrust'); });
+const provision = e => e.id.startsWith('f_') && ITEMS[e.id]?.type === 'food';
+const food = () => S.inv.filter(provision).reduce((t, e) => t + e.n, 0);
+topic('voss', 'Food for Last Ember', () => st('east4') === 20 && food() >= 10, ['Is that all for us? All ten? Children, come here. No, do not run. There is enough. There is enough. You can walk.', 'Sit down by me, and I will tell you something. They are both going to ask you to choose. The Titan will, and the Hydra will, and they will both sound as if they were right. I have buried two hundred and fifty-nine people in this ash, and I could not tell you which of the two of them did it. It was the war. Something wants it to go on. I would like you to remember that I said that.'], () => { let n = 10; for (const e of S.inv.slice()) { if (!provision(e) || n <= 0) continue; const k = Math.min(n, e.n); R.removeItem(e.id, k); n -= k; } set('east4', 100); disp('voss', 30); setFlag('vossTrust'); });
 X.forgeDoor = () => { if (st('east5') < 10) { X.toast?.('It is a bronze door, twice as high as you are. You knock. It is some time before you understand that nobody is going to come.'); return true; } const k = say('Deepforge', ['The door opens by about the width of a hand. A dwarf looks up at you. His beard goes all the way down to the floor. "You are from outside," he says. "You had better come in. Thrain will want to see you. Mind the chain, it goes across the doorway."']); bind(k, {}); open(k, { name: 'forge' }); return true; };
 topic('thrain', 'Your chain', () => st('east5') === 10, ['That is three hundred years, on the floor there. It is one chain. Every link of it was made to hold one thing. I made the first of them when I was still a boy, with my grandfather\'s hand over mine. It is long enough now to go round it three times.', 'I cannot close the last link. It has to be done with a living ember, and the Ember Lord has that. If you were to bring it to me, then it would be finished. We would bind the Hydra, and nobody would have to be afraid of it any more. And I would be able to go and sit down.', 'You have not said anything. No. They never do. My son did not, either. He said, "And what will you do then, father?" and I had not got an answer for him.'], () => { set('east6', 10); });
 // the Ember Lord's deep (under the Rock-Mouth)
