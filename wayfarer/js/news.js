@@ -3,6 +3,14 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.24",
+    "What you left at home",
+    [
+      "Your belongings stay in the chest you put them in, even when the world refreshes the room. Breaking a container spills everything it held. Goods on your floor are safe from the limit on loose clutter.",
+      "Plants and loose goods can return when you revisit the room. An old reward cannot be collected twice by repeating the same choice."
+    ]
+  ],
+  [
     "Build 18.23",
     "While you were away",
     [

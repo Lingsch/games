@@ -160,7 +160,15 @@ export function enterCell(id, at = {}, first) {
   populate(c); if (c.outdoor) updateChunks(c, p.x, p.z, true); c.trespass = !!at.trespass; c.tresT = 0; S.cell = id; emit('enter', id); if (!first) { X.toast?.(c.outdoor ? (X.landName?.(p.x, p.z) || c.name) : c.name, 'place', 'cell'); R.save(); }
 }
 function addDropOb(c, d) { const o = { kind: 'item', item: d.item, n: d.n, x: d.x, y: d.y, z: d.z, r: 1.6, id: d.id, drop: d }; o.mesh = itemMesh(d.item); o.mesh.position.set(d.x, d.y, d.z); o.mesh.rotation.y = (strSeed(d.id) % 628) / 100; c.group.add(o.mesh); c.objs.push(o); c.dropObs.push(o); return o; }
-export function dropItem(id, n, x, z, quiet, origins) { const c = G.cell, p = G.player, a = Math.random() * TAU; x = x ?? p.x + Math.sin(p.yaw + rnd(-.5, .5)) * .9; z = z ?? p.z + Math.cos(p.yaw + rnd(-.5, .5)) * .9; const d = { cell: c.id, item: id, n, x, y: c.hgt(x, z) + .02, z, id: 'd' + (S.world.dropN = (S.world.dropN || 0) + 1) }; if (origins?.length) d.origins = origins; S.world.drops.push(d); if (S.world.drops.length > 120) S.world.drops.shift(); addDropOb(c, d); if (!quiet) X.sfx?.('equip'); }
+export function dropItem(id, n, x, z, quiet, origins) { const c = G.cell, p = G.player, a = Math.random() * TAU; x = x ?? p.x + Math.sin(p.yaw + rnd(-.5, .5)) * .9; z = z ?? p.z + Math.cos(p.yaw + rnd(-.5, .5)) * .9; const d = { cell: c.id, item: id, n, x, y: c.hgt(x, z) + .02, z, id: 'd' + (S.world.dropN = (S.world.dropN || 0) + 1) }; if (origins?.length) d.origins = origins; S.world.drops.push(d); if (S.world.drops.length > 120) {
+    // Limit ordinary litter without deleting home placements or unique property.
+    const loose = S.world.drops.filter(q => !q.origins?.length && !ITEMS[q.item]?.quest && !ITEMS[q.item]?.unique && !ITEMS[q.item]?.key && !X.homeStorage?.(q.cell));
+    if (loose.length > 120) {
+      const old = loose[0], o = c.dropObs.find(o => o.drop === old);
+      S.world.drops.splice(S.world.drops.indexOf(old), 1);
+      if (o) { o.gone = true; if (o.mesh) o.mesh.visible = false; }
+    }
+  } addDropOb(c, d); if (!quiet) X.sfx?.('equip'); }
 
 // ---------- you ----------
 function updatePlayer(dt) {
@@ -467,9 +475,11 @@ export function interact() {
   }
   if (o.kind === 'container') { if (lk) return tryLock(o, lk, picked => { if (picked && owned(o)) commit('lockpick', 0); openStorage(o); }); X.sfx?.('open'); return openStorage(o); }
   if (o.kind === 'celldoor') { const pass = () => { X.sfx?.('door'); p.z = p.z < o.z ? o.z + 1.1 : o.z - 1.1; p.x = o.x; camT.set(p.x, p.y + 1.5, p.z); emit('pass', o.lockId || o.cid); }; if (lk) return tryLock(o, lk, picked => { if (picked) commit('lockpick', 0); pass(); }); return pass(); }
-  if (o.kind === 'item') { const sale = owned(o) && X.forSale?.(o, o.item, o.n); if (sale && !X.buyShelf(sale, o.item, o.n, o.id)) return; if (o.movable && S.world.displayPositions) delete S.world.displayPositions[o.id]; const own = owned(o) && !sale, it = ITEMS[o.item]; R.addItem(o.item, o.n, o.drop?.origins || (own && o)); o.gone = true; if (o.mesh) o.mesh.visible = false; if (o.drop) { const i = S.world.drops.indexOf(o.drop); if (i >= 0) S.world.drops.splice(i, 1); } else S.world.taken[o.id] = 1;
+  if (o.kind === 'item') {
+    if (o.gone || (o.drop ? !S.world.drops.includes(o.drop) : S.world.taken[o.id])) return;
+    const sale = owned(o) && X.forSale?.(o, o.item, o.n); if (sale && !X.buyShelf(sale, o.item, o.n, o.id)) return; if (o.movable && S.world.displayPositions) delete S.world.displayPositions[o.id]; const own = owned(o) && !sale, it = ITEMS[o.item]; R.addItem(o.item, o.n, o.drop?.origins || (own && o)); o.gone = true; if (o.mesh) o.mesh.visible = false; if (o.drop) { const i = S.world.drops.indexOf(o.drop); if (i >= 0) S.world.drops.splice(i, 1); } else S.world.taken[o.id] = 1;
     p.act = { name: 'pickup', t: 0, dur: .32, hitU: 2 }; X.sfx?.(o.item === 'gold' ? 'coin' : 'pick'); X.toast?.(`${it.name}${o.n > 1 ? ' ×' + o.n : ''}`, 'loot'); if (own) commit('theft', it.val * o.n,undefined,undefined,o); emit('take', o.item); return; }
-  if (o.kind === 'plant') { const pl = PLANTS[o.plant.kind]; if (pl.tool && !S.inv.some(e => ITEMS[e.id].tool === pl.tool)) { X.toast?.('You need a pickaxe.', 'warn'); return; }
+  if (o.kind === 'plant') { if (X.picked(o.id)) return; const pl = PLANTS[o.plant.kind]; if (pl.tool && !S.inv.some(e => ITEMS[e.id].tool === pl.tool)) { X.toast?.('You need a pickaxe.', 'warn'); return; }
     let n = pl.n2 ? pl.n2[0] + Math.floor(Math.random() * (pl.n2[1] - pl.n2[0] + 1)) : 1; if (R.hasPerk('forage', 4) || (R.hasPerk('forage', 1) && Math.random() < .35)) n *= 2; const own = owned(o); R.addItem(pl.give, n, own && o); S.world.picked[o.id] = dayOf(); if (o.plant.mesh) o.plant.mesh.visible = false;
     p.act = { name: pl.tool ? 'chop' : 'pickup', t: 0, dur: pl.tool ? .6 : .34, hitU: 2 }; X.sfx?.(pl.tool ? 'anvil' : 'pick'); X.toast?.(`${ITEMS[pl.give].name}${n > 1 ? ' ×' + n : ''}`, 'loot'); R.gain('forage', pl.tool ? 4 : 3); if (own) commit('theft', ITEMS[pl.give].val * n + 2); emit('take', pl.give); return; }
   if (o.kind === 'bed') { if (G.combatT > 0) { X.toast?.('Not while something is trying to kill you.', 'warn'); return; } if (o.rent && !(S.world.flags.rent > S.clock) && !S.world.flags.innRoom) { if (X.payBed) X.payBed(o); else X.toast?.('You have to pay for the bed first.', 'warn'); return; } return X.sleep?.(o); }
@@ -652,7 +662,10 @@ export function reviveAtTemple(lost) { const kept = X.carriedHome?.(); if (kept)
   S.clock += 12 * 60; S.stats.deaths = (S.stats.deaths || 0) + 1; p.hp = R.maxHp() * .5; p.mp = R.maxMp() * .5; p.st = R.maxSt(); const w = X.farWake?.(); if (w) enterCell(w.id, w.at); else { if (S.world.far?.cur) S.world.far.cur = null; } if (!w) enterCell(northRecovery() ? 'in_schapel' : BUILDINGS.temple ? 'in_temple' : 'vale');
   X.toast?.(w ? w.toast : kept ? 'You wake up in the temple. Two people from the meeting carried you here, and have gone home again. Nothing is missing.' : `You wake up in the temple. ${lost} coin has gone to the Four.`); emit('revived'); R.save();
 }
-export function refreshPlants() { for (const ch of chunks) if (ch.built) for (const pl of ch.plants) if (pl.mesh) pl.mesh.visible = !X.picked(pl.id); }
+export function refreshPlants() {
+  for (const ch of chunks) if (ch.built) for (const pl of ch.plants) if (pl.mesh) pl.mesh.visible = !X.picked(pl.id);
+  for (const o of G.cell?.objs || []) if (o.kind === 'plant' && o.plant?.mesh) o.plant.mesh.visible = !X.picked(o.id);
+}
 
 import { usesGiltGuard } from './gilt-guard.js';
 import { reactNow } from './react.js';

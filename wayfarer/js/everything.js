@@ -20,7 +20,7 @@ import { handReach } from './reach.js';
 import { visibleStock, displayReach, fixtureReach } from './objects.js';
 import * as C from './combat.js';
 import { V } from './vfx.js';
-import { ITEMS, LOOT } from './data.js';
+import { ITEMS } from './data.js';
 import { NPCS, whereIs, npcAlive } from './people.js';
 import { BUILDINGS } from './places.js';
 import { propsNear, PR, landOf } from './world.js';
@@ -35,7 +35,7 @@ let PARTS = null, asked = 0;
 const fetchParts = () => { if (asked) return; asked = 1; fetch(new URL('../art/things.json?v=1', import.meta.url)).then(r => r.ok ? r.json() : null).then(j => { PARTS = j || { kinds: [], at: {} }; }).catch(() => { asked = 0; }); };
 setTimeout(fetchParts, 1200);
 const recs = () => S.world.things || (S.world.things = {}), rec = t => S.world.things?.[t.id], note = t => recs()[t.id] || (recs()[t.id] = {});
-const BACK = 4, away = r => r && r.g != null && dayOf() - r.g < BACK, picked = r => r && r.p != null && dayOf() - r.p < BACK;
+const BACK = 4, away = r => r && r.g != null && (r.keep || dayOf() - r.g < BACK), picked = r => r && r.p != null && dayOf() - r.p < BACK;
 class Thing { constructor(c, k, x, y, z, yaw, hx, h, hz, src, id) { this.thing = 1; this.kind = 'thing'; this.c = c; this.k = k; this.d = KIND[k]; this.x = x; this.y = y; this.z = z; this.yaw = yaw; this.hx = hx; this.h = h; this.hz = hz; this.src = src; this.id = id; this.name = this.d[0]; }
   get r() { return 2; } get o() { return this.d[2] || {}; } get owner() { return ownerOf(this); } }
 function add(ix, t) { ix.all.push(t); const s = Math.max(t.hx, t.hz); if (s < CELL * .9) put(ix, t, sq(t.x, t.z)); else for (let i = Math.floor((t.x - s) / CELL); i <= Math.floor((t.x + s) / CELL); i++) for (let j = Math.floor((t.z - s) / CELL); j <= Math.floor((t.z + s) / CELL); j++) put(ix, t, i * 8191 + j); return t; }
@@ -108,10 +108,17 @@ function cut(g, T, a, b, kept) { const ix = [], at = new Map(), I = g.index?.arr
   n.setIndex(ix); n.computeBoundingSphere(); return n; }
 
 // ---------- whose it is ----------
-const mine = c => { const k = c.id?.startsWith('in_') && c.id.slice(3); return !!(k && HOMES[k]?.[2]()); };
+X.homeStorage = id => id === 'stead_in' || !!(id?.startsWith('in_') && HOMES[id.slice(3)]?.[2]());
+const mine = c => !!c?.steadRoom || X.homeStorage(c?.id);
+function taken(t, id) {
+  const r = note(t);
+  r.g = dayOf();
+  if (mine(t.c) || ITEMS[id]?.unique || ITEMS[id]?.quest || ITEMS[id]?.key) r.keep = 1;
+  return r;
+}
 let keepers = null; const keeperNear = (x, z) => { if (!keepers) { keepers = []; for (const k in NPCS) { const w = NPCS[k].work; if (w?.cell === 'vale' && w.x != null) keepers.push([k, w.x, w.z]); } } let b = null, bd = 4.5; for (const [k, a, e] of keepers) { const d = Math.hypot(a - x, e - z); if (d < bd) { bd = d; b = k; } } return b; };
-function ownerOf(t) { if (t.own !== undefined) return t.own; const c = t.c, s = t.src, use = t.d[1]; let o = null;
-  if (!c.outdoor && !c.far) o = c.dungeon ? null : mine(c) ? null : c.owner || null; else if (s.slot || s.whole) { const b = s.slot?.b || s.slot?.parent?.b; if (b && (use === 'take' || t.o.own)) o = b.owner || null; if (!o && t.o.own) o = keeperNear(t.x, t.z); }
+function ownerOf(t) { if (mine(t.c)) return null; if (t.own !== undefined) return t.own; const c = t.c, s = t.src, use = t.d[1]; let o = null;
+  if (!c.outdoor && !c.far) o = c.dungeon ? null : c.owner || null; else if (s.slot || s.whole) { const b = s.slot?.b || s.slot?.parent?.b; if (b && (use === 'take' || t.o.own)) o = b.owner || null; if (!o && t.o.own) o = keeperNear(t.x, t.z); }
   else if (t.o.own || s.br?.owner) { o = s.br?.owner || keeperNear(t.x, t.z); if (!o) { let bd = 9; for (const b of Object.values(BUILDINGS)) { if (!b.owner || !b.w) continue; const d = Math.hypot(b.x - t.x, b.z - t.z) - Math.max(b.w, b.d) / 2; if (d < bd) { bd = d; o = b.owner; } } } }
   if (c.far) o = null; if (use !== 'take' && use !== 'search' && use !== 'sleep' && use !== 'book') o = null; return t.own = o; }
 const red = t => Gm.owned({ owner: ownerOf(t) });
@@ -186,7 +193,7 @@ const VERB = { search: 'Search', take: 'Take', sit: 'Sit', sleep: 'Sleep', work:
 const lifts = t => !G.player.ride && ((t.o.lift || t.src.pot) && Math.max(t.hx, t.hz) < .8 && t.h < 1.5 || !!X.strong?.(t));
 export const canLift = lifts;
 X.thingInfo = t => { const o = t.o, r = rec(t), u = t.d[1], theirs = red(t); let verb = o.x || VERB[u] || 'Use', sub = '';
-  if (t.src.pot && !['search', 'sit'].includes(u)) verb = 'Lift'; else if (u === 'light') verb = t.dark ? 'Light' : 'Snuff'; else if (u === 'search' && r?.c && !(S.world.cont[r.c] || []).some(a => a[1] > 0) && S.world.cont[r.c]) sub = 'empty'; else if (o.stay && picked(r) || (u === 'bush' || u === 'shake' || u === 'stones') && picked(r)) sub = 'picked over';
+  if (t.src.pot && !['search', 'sit'].includes(u)) verb = 'Lift'; else if (u === 'light') verb = t.dark ? 'Light' : 'Snuff'; else if (u === 'search' && r?.c && !readyToRefill(t, r) && !(S.world.cont[r.c] || []).some(a => a[1] > 0) && S.world.cont[r.c]) sub = 'empty'; else if (o.stay && picked(r) || (u === 'bush' || u === 'shake' || u === 'stones') && picked(r)) sub = 'picked over';
   const sale = u === 'take' && theirs && !o.stay && !o.x && X.forSale?.(t, itemOf(t), o.n || 1);      // wares.js: whoever stands behind the counter would take the money for it
   if (u === 'take' && theirs && !o.x) verb = sale ? 'Buy' : 'Steal'; if (u === 'work' && o.st === 'cook') verb = 'Cook'; if (u === 'spoil') verb = 'Dig'; if (t.k === 'spoil') verb = 'Dig';
   const it = u === 'take' && !o.stay && !Array.isArray(o.it) && ITEMS[itemOf(t)]; const main2 = lifts(t) && verb !== 'Lift' && reachable(t, G.player, true);
@@ -199,12 +206,24 @@ const say = (s, cls = '') => X.toast?.(s, cls), of = (L, t, k = 0) => L[(strSeed
 const reachAct = (dur = .34) => { G.player.act = { name: 'pickup', t: 0, dur, hitU: 2 }; };
 // one line, or a page if there is more to it
 const NEW = () => (S.stats.things = (S.stats.things || 0) + 1);
-// what is inside: filled the first time you look, and again some days later, unless you have put something of your own in it
-function chest(t, loot, name) { const r = note(t), L = LOOT[loot] || [], ours = r.c && (S.world.cont[r.c] || []).some(a => a[1] > 0 && (a[2]?.length || !L.some(e => e[0] === a[0]))); if (!r.c || dayOf() - (r.d || 0) >= BACK && !ours) { if (r.c) delete S.world.cont[r.c]; r.d = dayOf(); r.c = 't_' + t.id + '@' + r.d; } return { kind: 'container', cid: r.c, loot, name: name || t.name, owner: ownerOf(t), x: t.x, y: t.y, z: t.z }; }
+// Old containers cannot distinguish a player's bread from bread rolled as loot.
+// Keep every nonempty container intact. Empty household storage stays empty.
+const readyToRefill = (t, r) => !mine(t.c) && !r.home && dayOf() - (r.d || 0) >= BACK
+  && !(S.world.cont[r.c] || []).some(a => a[1] > 0);
+function chest(t, loot, name) {
+  const r = note(t);
+  if (mine(t.c)) r.home = 1;
+  if (!r.c || readyToRefill(t, r)) {
+    if (r.c) delete S.world.cont[r.c];
+    r.d = dayOf();
+    r.c = 't_' + t.id + '@' + r.d;
+  }
+  return { kind: 'container', cid: r.c, loot, name: name || t.name, owner: ownerOf(t), x: t.x, y: t.y, z: t.z };
+}
 const USE = {
   search(t) { const P1 = /desk/i.test(t.k) && X.page?.(t); if (P1) { X.sfx?.('open'); return X.say?.(...P1); } reachAct(.3); shake(t); X.sfx?.(t.o.stuff === 'stone' ? 'equip' : 'open'); if (t.o.sting) { G.player.hp = Math.max(1, G.player.hp - 4); say('The bees come out at you.', 'warn'); } X.container?.(chest(t, t.o.loot)); },
   take(t) { const o = t.o, r = rec(t), id = itemOf(t); if (!ITEMS[id]) return USE.look(t); if (o.stay && picked(r)) return say('Nothing left on it for now. Give it a few days.'); const n = o.n || 1, sale = red(t) && !o.stay && X.forSale?.(t, id, n), own = red(t) && !sale; if (R.carried && R.carried() > R.carryMax() + 60) return say('You could not carry one more thing.', 'warn'); if (sale && !X.buyShelf(sale, id, n)) return;
-    const source = own && { owner: ownerOf(t), id: t.id, item:id, x:t.x, z:t.z, r:(HANDS[t.d[1]] || 1.5) + Math.max(t.hx,t.hz) }; R.addItem(id, n, source); if (o.stay) { note(t).p = dayOf(); shake(t); } else { note(t).g = dayOf(); hide(t, true); if (t.src.br) { (S.world.wrecked ||= {})[t.src.br.id] = dayOf(); } if (t.src.pot) { t.src.pot.gone = true; if (t.src.pot.mesh) t.src.pot.mesh.visible = false; } }
+    const source = own && { owner: ownerOf(t), id: t.id, item:id, x:t.x, z:t.z, r:(HANDS[t.d[1]] || 1.5) + Math.max(t.hx,t.hz) }; R.addItem(id, n, source); if (o.stay) { note(t).p = dayOf(); shake(t); } else { taken(t, id); hide(t, true); if (t.src.br) { (S.world.wrecked ||= {})[t.src.br.id] = dayOf(); } if (t.src.pot) { t.src.pot.gone = true; if (t.src.pot.mesh) t.src.pot.mesh.visible = false; } }
     if (o.hurt) { G.player.hp = Math.max(1, G.player.hp - o.hurt); X.sfx?.('hurt'); } reachAct(); X.sfx?.('pick'); X.toast?.(`${ITEMS[id].name}${n > 1 ? ' ×' + n : ''}`, 'loot'); if (t.k === 'flower' || t.k === 'flowers' || ITEMS[id].type === 'ingr') R.gain('forage', 1); if (own) Gm.commit('theft', ITEMS[id].val * n, undefined, undefined, source); emit('take', id); G.focus = null; },
   sit(t) { const p = G.player, cs = Math.cos(t.yaw), sn = Math.sin(t.yaw), long = Math.max(t.hx, t.hz) > .62, along = t.hx >= t.hz; let lx = 0, lz = 0, yaw = t.yaw; if (long) { const dx = p.x - t.x, dz = p.z - t.z, u = dx * cs - dz * sn, w = dx * sn + dz * cs; if (along) lx = clamp(u, -t.hx + .35, t.hx - .35); else lz = clamp(w, -t.hz + .35, t.hz - .35); }
     const back = backOf(t); if (back) yaw = Math.atan2(-back[0], -back[1]); else if (!t.src.inst && !t.src.log || t.k === 'stool' || t.k === 'log' || t.k === 'stump' || t.k === 'bollard') { yaw = Math.atan2(p.x - t.x, p.z - t.z); if (long) { const q = along ? t.yaw : t.yaw + Math.PI / 2; yaw = Math.abs(angDiff(q, yaw)) < Math.PI / 2 ? q : q + Math.PI; } }
@@ -242,7 +261,7 @@ const USE = {
 // what the game already knows how to do with one of its own objects
 function use(ob, t) { const f = G.focus; G.focus = { ob: { ...ob, x: t.x, y: t.y, z: t.z, r: 3, id: t.id } }; Gm.interact(); G.focus = f; }
 function dig(t) { const o = t.src.br; if (!S.inv.some(e => ITEMS[e.id]?.tool === 'shovel')) { X.toast?.('Soft, and turned not long ago. A shovel would open it.', 'warn'); X.sfx?.('deny'); return; } G.player.act = { name: 'chop', t: 0, dur: .8, hitU: 2 }; X.sfx?.('land'); if (o) X.wreckTest.smash(o, 'hit'); G.focus = null; }
-X.useThing = t => { const p = G.player; if (!t || p.act || G.menu || p.dead || !reachable(t, p)) return; face(t); NEW(); if (t.src.pot && t.d[1] !== 'search' && t.d[1] !== 'sit') return lift(t); (USE[t.d[1]] || USE.look)(t); emit('use', t.k, t); };
+X.useThing = t => { const p = G.player; if (!t || t.off || t.gone || away(rec(t)) || p.act || G.menu || p.dead || !reachable(t, p)) return; face(t); NEW(); if (t.src.pot && t.d[1] !== 'search' && t.d[1] !== 'sit') return lift(t); (USE[t.d[1]] || USE.look)(t); emit('use', t.k, t); };
 // ---------- a tap on the thing itself ----------
 // A quick tap on the view means "that one": whatever is under the finger is used, and if it is too far off you walk to it first.
 const O3 = new THREE.Vector3(), D3 = new THREE.Vector3();
@@ -288,7 +307,19 @@ function lift(t) { const p = G.player, c = G.cell; if (t.x0 === undefined) { t.x
 { const d0 = X.potDown; X.potDown = o => { d0?.(o); const t = o.T; if (!t) return; note(t).m = [+o.x.toFixed(2), +o.y.toFixed(2), +o.z.toFixed(2), +(o.mesh?.rotation.y || 0).toFixed(2)]; t.x = o.x; t.y = o.y; t.z = o.z; if (S.world.moved) delete S.world.moved[o.id]; }; }
 X.potBroke = o => { const t = o.T; if (!t) return false; if (S.world.pots) delete S.world.pots[o.id]; spill(t); return true; };
 // broken: what was in it is on the ground, and the pieces are firewood
-function spill(t) { const o = t.o, x = t.x, z = t.z; if (o.loot) { const L = R.contOf(chest(t, o.loot)).filter(a => a[1] > 0); for (const [i, a] of L.entries()) if (i < 4 || a[2]?.length) { Gm.dropItem(a[0], a[1], x + (Math.random() - .5) * 1.1, z + (Math.random() - .5) * 1.1, true, a[2]); a[1] = 0; } delete S.world.cont[note(t).c]; } if (o.stuff === 'wood') Gm.dropItem('m_wood', 1, x + (Math.random() - .5), z + (Math.random() - .5), true); const r = note(t); r.g = dayOf(); delete r.m; delete r.c; }
+function spill(t) {
+  const { o, x, z } = t;
+  if (away(rec(t))) return;
+  if (o.loot || rec(t)?.c) {
+    const rows = R.contOf(chest(t, o.loot));
+    for (const [id, n, origins] of rows) if (n > 0)
+      Gm.dropItem(id, n, x + (Math.random() - .5) * 1.1, z + (Math.random() - .5) * 1.1, true, origins);
+    delete S.world.cont[note(t).c];
+  }
+  if (o.stuff === 'wood') Gm.dropItem('m_wood', 1, x + (Math.random() - .5), z + (Math.random() - .5), true);
+  const r = taken(t);
+  delete r.m; delete r.c; delete r.d;
+}
 function burst(t) { V.burst(t.x, t.y + t.h * .5, t.z, t.o.dust || [.7, .55, .35], 14, 4.5); V.dust(t.x, t.y + .15, t.z, 8); X.hitSound?.(t.o.stuff || 'wood', true); X.sfx?.('land'); S.stats.wrecked = (S.stats.wrecked || 0) + 1; if (t.src.pot) { t.src.pot.gone = true; if (t.src.pot.mesh) t.src.pot.mesh.visible = false; } else hide(t, true); spill(t); if (red(t) && !(G.combatT > 0)) Gm.commit('theft', 4); }
 // any weapon breaks what is made to break: barrels, crates, jars, chairs
 { const s0 = X.swingWorld; X.swingWorld = (p, far, arc, w, mv) => { s0?.(p, far, arc, w, mv); const c = G.cell, ix = c && IX.get(c); if (!ix || p !== G.player) return; const gx = Math.floor(p.x / CELL), gz = Math.floor(p.z / CELL), hit = []; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const t of ix.g.get((gx + i) * 8191 + gz + j) || []) { if (!t.o.hits || t.off || t.cov || t.y > p.y + 1.6 || t.y + t.h < p.y - .3) continue; const [d, a] = reach(t, p); if (d < Math.min(far, 2.2) && (mv?.aoe || a < arc * .8 + .1)) hit.push([d, t]); }
@@ -323,7 +354,7 @@ function chartOf(t) { const p = G.player, c = G.cells.vale; if (!c || t.c.far) r
 function signText(t) { const b = t.src.slot?.b || t.src.slot?.parent?.b || t.c.b; if (b) { const c = G.cells.vale, d = c?.objs.find(o => o.kind === 'door' && o.to === 'in_' + b.key), h = d?.hours, hh = v => { const q = v % 24; return `${((q + 11) % 12) + 1} ${q < 12 ? 'in the morning' : q < 18 ? 'in the afternoon' : 'at night'}`; }; return `${b.name}.${h ? ` Open from ${hh(h[0])} until ${hh(h[1])}.` : ''}`; } const L = spotsNear(t.x, t.z, 0), c = G.cells.vale; let best = null, bd = 60; if (t.c === c) for (const k in MAPN) { const s = k === 'halwick' ? { x: 0, z: 0 } : c.spots[k]; if (s) { const q = Math.hypot(s.x - t.x, s.z - t.z); if (q < bd) { bd = q; best = k; } } } return best ? `${placeName(best)}.` : t.label ? `${t.label}.` : 'The paint has gone. You can feel the letters with a thumb, but not read them.'; }
 function grave(t) { const h = strSeed(t.id), f = h % 2 ? 'f' : 'm', nm = `${FIRST[f][(h >>> 1) % 20]} ${LAST[(h >>> 6) % 20]}`, age = 3 + (h >>> 11) % 80; X.say?.(nm, [`${age} years.`, EPITAPH[(h >>> 4) % EPITAPH.length]]); emit('look', t.id); }
 const SHELF = ['b_law', 'b_wars', 'b_peoples', 'b_luck', 'b_lamp', 'b_bestiary', 'b_cat', 'b_tusk', 'b_plumb', 'b_dice', 'b_socks', 'b_watch', 'b_alch', 'b_pearler'];
-function readBook(t) { const L = SHELF.filter(k => ITEMS[k]), id = L[strSeed(t.id) % L.length], d = ITEMS[id], own = red(t); S.books && (S.books[id] = 1); X.sfx?.('page'); const c = card({ title: esc(d.name), cls: 'sm', body: `<p class="say" style="white-space:pre-wrap">${esc(d.text)}</p>`, foot: `<button class="${own ? 'warn' : 'pri'}" data-a="take">${own ? 'Steal it' : 'Take it'}</button><button data-a="close">Put it back</button>` }); bind(c, { take: () => { close(); const source = own && { owner: ownerOf(t), id: t.id, item:id, x:t.x, z:t.z, r:(HANDS[t.d[1]] || 1.5) + Math.max(t.hx,t.hz) }; R.addItem(id, 1, source); note(t).g = dayOf(); hide(t, true); X.sfx?.('pick'); X.toast?.(d.name, 'loot'); if (own) Gm.commit('theft', d.val, undefined, undefined, source); emit('take', id); G.focus = null; } }); open(c, { name: 'book' }); }
+function readBook(t) { const L = SHELF.filter(k => ITEMS[k]), id = L[strSeed(t.id) % L.length], d = ITEMS[id], own = red(t); S.books && (S.books[id] = 1); X.sfx?.('page'); const c = card({ title: esc(d.name), cls: 'sm', body: `<p class="say" style="white-space:pre-wrap">${esc(d.text)}</p>`, foot: `<button class="${own ? 'warn' : 'pri'}" data-a="take">${own ? 'Steal it' : 'Take it'}</button><button data-a="close">Put it back</button>` }); bind(c, { take: () => { close(); const source = own && { owner: ownerOf(t), id: t.id, item:id, x:t.x, z:t.z, r:(HANDS[t.d[1]] || 1.5) + Math.max(t.hx,t.hz) }; R.addItem(id, 1, source); taken(t, id); hide(t, true); X.sfx?.('pick'); X.toast?.(d.name, 'loot'); if (own) Gm.commit('theft', d.val, undefined, undefined, source); emit('take', id); G.focus = null; } }); open(c, { name: 'book' }); }
 // through a window: who is in, and what they are doing
 X.lookIn = b => peek({ b });
 function peek(t) { const b = t.b || t.src.slot?.b || t.src.slot?.parent?.b; if (!b) return say(isNight() ? 'Dark inside, and a shape that may be a chair.' : 'Your own face, and a room behind it.'); const cell = 'in_' + b.key, h = hourOf(), L = []; for (const k in NPCS) { if (!npcAlive(k)) continue; const w = whereIs(NPCS[k], h); if (!w || w.gone || w.cell !== cell) continue; L.push([NPCS[k].name.split(',')[0], w.spot === 'bed' || w.sleep || w.pose?.sleep]); } const names = q => q.length === 1 ? q[0] : `${q.slice(0, -1).join(', ')} and ${q[q.length - 1]}`, up = L.filter(q => !q[1]).map(q => q[0]), abed = L.filter(q => q[1]).map(q => q[0]);
@@ -337,10 +368,12 @@ function putDown(t) { const L = S.inv.filter(i => !R.isEquipped(i.id) && !ITEMS[
 function apply(c, ix) { const T = S.world.things || {}; for (; ix.n < ix.all.length; ix.n++) { const t = ix.all[ix.n], r = T[t.id]; if (!r) continue; if (away(r)) hide(t, true); else if (r.m) { const m = solid(t); if (!m) { (ix.wait ||= []).push(t); continue; } bring(c, t, m, r.m); } } }
 function bring(c, t, m, at) { if (t.x0 === undefined) { t.x0 = t.x; t.y0 = t.y; t.z0 = t.z; } X.solidGone?.(c, t); c.group.add(m); hide(t, true); lose(t); const o = { kind: 'pot', id: 't:' + t.id, x: at[0], y: at[1], z: at[2], ry: at[3], owner: ownerOf(t), mesh: m, big: t.hx > .35, T: t, gone: false }; m.position.set(at[0], at[1], at[2]); m.rotation.y = at[3]; t.src = { pot: o, was: t.src }; t.x = at[0]; t.y = at[1]; t.z = at[2]; t.off = false; (c.pots ||= []).push(o); X.heapUp?.(c, o); }
 let tN = 0, dayN = -1;
-function prune() { const T = S.world.things; if (!T) return; for (const id in T) { const r = T[id]; if (r.g != null && !away(r)) { delete r.g; delete r.m; } if (r.p != null && !picked(r)) delete r.p; if (r.c && dayOf() - (r.d || 0) >= BACK * 3 && !(S.world.cont[r.c] || []).some(a => a[1] > 0)) { delete S.world.cont[r.c]; delete r.c; delete r.d; } if (!Object.keys(r).length) delete T[id]; } }
+function prune() { const T = S.world.things; if (!T) return; for (const id in T) { const r = T[id]; if (r.g != null && !away(r)) { delete r.g; delete r.m; } if (r.p != null && !picked(r)) delete r.p; if (r.c && !r.home && dayOf() - (r.d || 0) >= BACK * 3 && !(S.world.cont[r.c] || []).some(a => a[1] > 0)) { delete S.world.cont[r.c]; delete r.c; delete r.d; } if (!Object.keys(r).length) delete T[id]; } }
 function tick(dt) { const c = G.cell, p = G.player; if (!c || !p || !S?.world) return; if (live.length) animate(dt); if ((tN -= dt) > 0) return; tN = .3; let ix = IX.get(c); if (!ix) { if (c.id === 'vale' && !c._artSet) return; ix = build(c); } else more(c, ix); if (ix.n < ix.all.length) apply(c, ix); if (ix.wait?.length) { const W = ix.wait; ix.wait = null; for (const t of W) { const r = rec(t), m = r?.m && !t.src.pot && solid(t); if (m) bring(c, t, m, r.m); else if (r?.m && !t.src.pot) (ix.wait ||= []).push(t); } }
-  if (dayN !== dayOf()) { const first = dayN < 0; dayN = dayOf(); prune(); if (!first) for (const t of ix.all) if (t.off && !t.wob && !away(rec(t)) && !t.src.pot) hide(t, false); }
+  if (dayN !== dayOf()) { dayN = dayOf(); prune(); Gm.refreshPlants(); }
+  // Each cached room needs its own pass even if the new day began elsewhere.
+  if (ix.restoreDay !== dayOf()) { ix.restoreDay = dayOf(); for (const t of ix.all) if (t.off && !t.wob && !away(rec(t)) && !t.src.pot) hide(t, false); }
   if (c.outdoor) { const L = ix.near = []; for (const o of X.wreckTest?.BR || []) if (Math.abs(o.x - p.x) < 9 && Math.abs(o.z - p.z) < 9) L.push(o); } }
 { const t0 = X.questTick; X.questTick = dt => { t0?.(dt); try { tick(dt); } catch (e) { (window.wfArtErrors ||= []).push('things: ' + String(e?.stack || e)); } }; }
 on('enter', () => { goal = null; live.length = 0; tN = 0; });
-X.things = { under, inReach, goal: () => goal, IX, build, KIND, USE, hide, solid, reach, covered, lift, burst, ownerOf, itemOf, rec, note, find: (k, c = G.cell) => IX.get(c)?.all.filter(t => t.k === k) || [], count: (c = G.cell) => { const n = {}; for (const t of IX.get(c)?.all || []) n[t.k] = (n[t.k] || 0) + 1; return n; }, unknown: (c = G.cell) => [...(IX.get(c)?.unknown || [])] };
+X.things = { chest, prune, under, inReach, goal: () => goal, IX, build, KIND, USE, hide, solid, reach, covered, lift, burst, ownerOf, itemOf, rec, note, find: (k, c = G.cell) => IX.get(c)?.all.filter(t => t.k === k) || [], count: (c = G.cell) => { const n = {}; for (const t of IX.get(c)?.all || []) n[t.k] = (n[t.k] || 0) + 1; return n; }, unknown: (c = G.cell) => [...(IX.get(c)?.unknown || [])] };
