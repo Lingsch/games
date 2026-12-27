@@ -1,0 +1,15 @@
+{
+  "url": "wayfarer/index.html",
+  "viewport": [
+    870,
+    650
+  ],
+  "ready": "!!window.wf && document.getElementById('fade').classList.contains('out')",
+  "timeout": 90,
+  "steps": [
+    {
+      "js": "(async()=>{\n  window.testPad={index:0,mapping:'standard',connected:true,axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))};\n  const standard=Object.getOwnPropertyDescriptor(navigator,'getGamepads');\n  Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[window.testPad]});\n  const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));\n  const waitFor=async(check)=>{\n    const start=performance.now();\n    do{await frame();}while(!check()&&performance.now()-start<10000);\n    return check();\n  };\n  const press=(index,down)=>{testPad.buttons[index].pressed=down;testPad.buttons[index].value=down?1:0;};\n  const r={};\n  try {\n    await frame();\n    press(12,true);\n    r.newsSelected=await waitFor(()=>document.activeElement?.dataset.a==='news');\n    press(12,false);\n    await frame();await frame();\n    press(0,true);\n    r.opened=await waitFor(()=>wf.G.menu==='news');\n    press(0,false);\n    await frame();await frame();\n    press(1,true);\n    r.closed=await waitFor(()=>!wf.G.menu);\n    press(1,false);\n  } finally {\n    delete window.testPad;\n    if(standard)Object.defineProperty(navigator,'getGamepads',standard);else delete navigator.getGamepads;\n  }\n  window.padFrame=r;\n  return r;\n})()\n",
+      "expect": "window.padFrame?.newsSelected&&window.padFrame.opened&&window.padFrame.closed&&!window.wfErrors?.length"
+    }
+  ]
+}

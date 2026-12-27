@@ -3,7 +3,7 @@ import { G, S, X } from './core.js';
 import * as Gm from './game.js';
 import * as R from './rules.js';
 import * as C from './combat.js';
-import { $, initInput, poll, card, bind, open } from './ui.js';
+import { $, initInput, poll, pollPad, card, bind, open } from './ui.js';
 import { title } from './screens.js';
 import './errlog.js';
 import './quests.js';
@@ -163,6 +163,7 @@ function frame(now) {
   requestAnimationFrame(frame); if ((S.opts?.fps30 || (G.titleCam && up)) && now - last < 30) return;      // the 30-a-second setting skips every other screen refresh
   const real = Math.min(1, Math.max(0, (now - last) / 1000)), dt = Math.min(.05, real); last = now; if (!dt) return;
   try {
+    pollPad(dt);
     // A tab change or an equipment / settings change replaces the card.
     // Draw its backdrop once. Keep the DOM responsive while the player reads.
     // Conversations, creation, inspection and other animated panels keep moving.
@@ -200,6 +201,6 @@ try {
   addEventListener('pagehide', () => { if (playing()) R.save(); });
   // A phone that takes the picture away mostly gives it back when you return, and ground.js fills it again. If it does not, then say so, and open the game anew.
   { const cv = G.renderer.domElement; let t = 0; const look = () => { if (document.hidden) { t = setTimeout(look, 1500); return; } if (!G.renderer.getContext().isContextLost()) return; open(bind(card({ title: 'The picture is gone', cls: 'sm', noX: true, body: '<p class="say">Your phone has taken back the memory that the picture was drawn in. Nothing is lost. The game was saved when it happened.</p>', foot: '<button class="pri" data-a="anew">Open it again</button>' }), { anew: () => location.reload() }), { name: 'lost' }); }; cv.addEventListener('webglcontextlost', () => { if (playing()) R.save(); clearTimeout(t); t = setTimeout(look, 5000); }); cv.addEventListener('webglcontextrestored', () => { clearTimeout(t); titleFence = null; refreshBackdrop = true; }); }
-  window.wf = { G, S, X, Gm, R, C, step: (n = 1, dt = 1 / 30) => { for (let i = 0; i < n; i++) { poll(); Gm.update(dt); X.questTick?.(dt); } } };      // a handle for testing from the console
+  window.wf = { G, S, X, Gm, R, C, step: (n = 1, dt = 1 / 30) => { for (let i = 0; i < n; i++) { pollPad(dt); poll(); Gm.update(dt); X.questTick?.(dt); } } };      // a handle for testing from the console
   title(); requestAnimationFrame(frame);
 } catch (e) { console.error(e); fade.classList.remove('out'); fade.textContent = 'Wayfarer could not start: ' + (e?.message || e); (window.wfErrors = window.wfErrors || []).push(String(e?.stack || e)); }

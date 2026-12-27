@@ -98,12 +98,126 @@ function releaseKeys() {
   eAt = 0;
   mouseAtk = mouseAlt = false;
 }
+// Standard gamepads feed the same movement and combat paths as keyboard and touch.
+const padKeys = { confirm:0, back:1, use:2, cast:3, block:6, attack:7, nearby:5, menu:9,
+  run:10, target:11, up:12, down:13, left:14, right:15 };
+let padMotion = null, padIndex = -1, padButtons = 0, padContext = null, padNeedsRelease = true;
+const padStick = value => {
+  const v = Number.isFinite(value) ? clamp(value, -1, 1) : 0;
+  return Math.abs(v) <= .18 ? 0 : Math.sign(v) * (Math.abs(v) - .18) / .82;
+};
+function resetPad() {
+  padMotion = null;
+  padButtons = 0;
+  padNeedsRelease = true;
+}
+function focusPadOption(option) {
+  if (!option.matches('button, input, select, a[href], [tabindex]')) option.tabIndex = -1;
+  option.classList.add('pad-focus');
+  option.focus();
+}
+function padMenu(root, pressed) {
+  const options = [...root.querySelectorAll('button, [data-a], input, select, a[href]')].filter(el =>
+    !el.matches(':disabled, [aria-disabled="true"], .off') && !el.closest('[hidden], [inert]') && el.getClientRects().length);
+  const focus = document.activeElement;
+  const at = options.indexOf(focus);
+  const right = pressed(padKeys.right), left = pressed(padKeys.left);
+  const forward = pressed(padKeys.down) || right;
+  const previous = pressed(padKeys.up) || left;
+  if (pressed(padKeys.back) || pressed(padKeys.menu)) {
+    const exit = root.querySelector('header .x') || options.find(el => /^back$|^cancel$|^close$/i.test(el.textContent.trim()));
+    exit?.click();
+    return;
+  }
+  if ((left || right) && focus?.matches('input[type="range"]') && root.contains(focus)) {
+    if (right) focus.stepUp(); else focus.stepDown();
+    focus.dispatchEvent(new Event('input', { bubbles: true }));
+    focus.dispatchEvent(new Event('change', { bubbles: true }));
+    return;
+  }
+  if ((forward || previous) && options.length) {
+    const i = at < 0 ? (previous ? options.length - 1 : 0) : (at + (previous ? -1 : 1) + options.length) % options.length;
+    focusPadOption(options[i]);
+  } else if (pressed(padKeys.confirm) && options.length) {
+    if (at >= 0) focus.click();
+    else focusPadOption(options[0]);
+  }
+}
+export function pollPad(dt = 1 / 60) {
+  if (!navigator.getGamepads || document.hidden || !document.hasFocus()) {
+    resetPad();
+    return;
+  }
+  let pad;
+  try {
+    const pads = navigator.getGamepads();
+    const mapped = p => p?.connected && p.mapping === 'standard' && p.axes.length >= 4;
+    pad = pads && (mapped(pads[padIndex]) ? pads[padIndex] : Array.from(pads).find(mapped));
+  } catch {
+    resetPad();
+    return;
+  }
+  if (!pad) {
+    padIndex = -1;
+    resetPad();
+    return;
+  }
+  const title = $('title');
+  const root = isOpen() ? $('modal').firstElementChild : !title.classList.contains('hide') ? title : null;
+  const context = root || G.player;
+  if (padIndex !== pad.index || padContext !== context) resetPad();
+  padIndex = pad.index;
+  padContext = context;
+
+  const axes = [0, 1, 2, 3].map(i => padStick(pad.axes[i]));
+  let bits = 0;
+  for (let i = 0; i < Math.min(16, pad.buttons.length); i++) {
+    if (pad.buttons[i].pressed || pad.buttons[i].value > .55) bits |= 1 << i;
+  }
+  if (padNeedsRelease) {
+    if (!bits && axes.every(v => !v)) padNeedsRelease = false;
+    return;
+  }
+  const justPressed = bits & ~padButtons;
+  padButtons = bits;
+  const pressed = id => !!(justPressed & (1 << id)), held = id => !!(bits & (1 << id));
+  if (root) {
+    padMotion = null;
+    if (justPressed) {
+      wake();
+      padMenu(root, pressed);
+    }
+    return;
+  }
+  if (!G.player || G.creator || G.cut || G.player.dead) {
+    resetPad();
+    return;
+  }
+  if (justPressed) wake();
+  padMotion = { x: axes[0], y: -axes[1], sprint: held(padKeys.run), attack: held(padKeys.attack),
+    block: held(padKeys.block), jump: held(padKeys.confirm), cast: held(padKeys.cast) };
+  const lookStep = 330 * dt;
+  G.input.camDX += axes[2] * lookStep;
+  G.input.camDY += axes[3] * lookStep;
+  if (pressed(padKeys.menu)) { resetPad(); X.menu?.('items'); return; }
+  if (pressed(padKeys.nearby)) { X.nearby?.(); if (isOpen()) { resetPad(); return; } }
+  if (pressed(padKeys.confirm)) tap.jump = 1;
+  if (pressed(padKeys.back)) tap.roll = 1;
+  if (pressed(padKeys.cast)) tap.cast = 1;
+  if (pressed(padKeys.use)) Gm.interact();
+  if (pressed(padKeys.target)) Gm.toggleLock();
+  if (pressed(padKeys.up)) tap.sneak = 1;
+  if (pressed(padKeys.down)) hotUse(2);
+  if (pressed(padKeys.left)) X.menu?.('journal');
+  if (pressed(padKeys.right)) X.menu?.('map');
+}
+
 export function poll() {
   if (eAt && performance.now() - eAt > 330) { eAt = 0; X.useTwo?.(); }
-  const I = G.input; let mx = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + sx, my = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) + sy;
-  I.mx = clamp(mx, -1, 1); I.my = clamp(my, -1, 1); I.sprint = !!(keys.ShiftLeft || keys.ShiftRight) || (G.touch && Math.hypot(sx, sy) > .96 && !G.player?.sneak);
-  const atk = mouseAtk || tAtk || !!keys.KeyJ; I.atkDown = atk && !I.atk || !!tap.atk; I.atk = atk; I.alt = mouseAlt || tAlt || !!keys.KeyK;
-  I.jumpHeld = !!keys.Space || tJmp; I.castHeld = !!keys.KeyQ || tCast; I.jumpTap = !!tap.jump; I.sneakTap = !!tap.sneak; I.cast = !!tap.cast; I.roll = !!tap.roll; for (const k in tap) delete tap[k];
+  const I = G.input; let mx = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + sx + (padMotion?.x ?? 0), my = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) + sy + (padMotion?.y ?? 0);
+  I.mx = clamp(mx, -1, 1); I.my = clamp(my, -1, 1); I.sprint = !!(keys.ShiftLeft || keys.ShiftRight || padMotion?.sprint) || (G.touch && Math.hypot(sx, sy) > .96 && !G.player?.sneak);
+  const atk = mouseAtk || tAtk || !!(keys.KeyJ || padMotion?.attack); I.atkDown = atk && !I.atk || !!tap.atk; I.atk = atk; I.alt = mouseAlt || tAlt || !!(keys.KeyK || padMotion?.block);
+  I.jumpHeld = !!(keys.Space || tJmp || padMotion?.jump); I.castHeld = !!(keys.KeyQ || tCast || padMotion?.cast); I.jumpTap = !!tap.jump; I.sneakTap = !!tap.sneak; I.cast = !!tap.cast; I.roll = !!tap.roll; for (const k in tap) delete tap[k];
   X.walkStep?.(I, Math.hypot(mx, my) > .2);      // everything.js: on your way to what you tapped
 }
 function hotUse(i) { const h = S.hot[i]; if (!h) return; if (h.t === 'spell') { S.spell = h.id; tap.cast = 1; hotDirty = true; } else if (R.itemCount(h.id)) { R.useItem(h.id); hotDirty = true; } else X.toast('None left.', 'warn', 'none'); }
@@ -119,7 +233,7 @@ export function initInput() {
     else if (c === 'Tab' || c === 'KeyI' || c === 'Escape') X.menu?.('items'); else if (c === 'KeyM') X.menu?.('map'); else if (c === 'KeyL') X.menu?.('journal'); else if (c === 'KeyP') X.menu?.('magic'); else if (c === 'KeyU') X.menu?.('skills'); else if (c === 'F5') { e.preventDefault(); R.save(); X.toast('Saved.'); }
     else if (/^Digit[1-8]$/.test(c)) hotUse(+c.slice(5) - 1); });
   addEventListener('keyup', e => { delete keys[e.code]; if (e.code === 'KeyE' && eAt) { eAt = 0; if (!isOpen()) Gm.interact(); } if (e.code === 'KeyZ') { endMove(); G.input.precise = false; } });
-  addEventListener('blur', () => { endMove(); G.input.precise = false; releaseKeys(); });
+  addEventListener('blur', () => { endMove(); G.input.precise = false; releaseKeys(); resetPad(); });
   cv.addEventListener('mousedown', e => { wake(); if (G.touch || isOpen() || G.creator) return; if (e.button === 0 && startMove()) return; if (document.pointerLockElement !== cv) { dragging = true; try { const pr = cv.requestPointerLock(); if (pr && pr.catch) pr.catch(() => {}); } catch (er) { /* fine */ } if (e.button === 0) return; } if (e.button === 0) mouseAtk = true; else if (e.button === 2) mouseAlt = true; else if (e.button === 1) Gm.toggleLock(); });
   addEventListener('mouseup', e => { if (e.button === 0) endMove(true); dragging = false; if (e.button === 0) mouseAtk = false; else if (e.button === 2) mouseAlt = false; });
   addEventListener('mousemove', e => { if (isOpen() || G.touch || moveCursor(e)) return; if (document.pointerLockElement === cv || dragging) { G.input.camDX += e.movementX; G.input.camDY += e.movementY; } });

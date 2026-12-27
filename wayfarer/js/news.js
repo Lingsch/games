@@ -3,6 +3,14 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.28.3",
+    "Controller controls",
+    [
+      "A standard gamepad can move, look, attack, block, roll, use objects and navigate menus. See System for the controls.",
+      "If the game loses focus or the controller disconnects, release the controls before using them again."
+    ]
+  ],
+  [
     "Build 18.28.2",
     "At the counter",
     [
