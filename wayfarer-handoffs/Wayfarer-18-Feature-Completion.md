@@ -78,7 +78,15 @@ Twenty-four gamepad checks passed with an injected standard mapping. The title o
 
 **Fair combat check.** An isolated Sellsword used the starter iron sword, round shield and one healing draught to defeat Greymane at ordinary damage. The bounty brought the purse to 160. Ilse’s graveyard advance then brought it to 220. The Sellsword defeated the two guards in a separate Deacon chamber test and died with the Deacon still alive. The engine ran scripted movement and targeting, with assisted scene entry and dialogue. The test skipped the Catacombs approach and procedural floor, and it rendered no graphics. The complete creation-to-ending campaign, full-art PC performance and physical controller checks remain open.
 
-**Next work.** 18.28.6 continues the earned-gear campaign past the Catacombs, Vale fall and a regional ending. Record bought equipment, battle supplies, deaths and guidance. 18.28.7 broadens physical supplies and object checks in other settlements and follows up on mixed enemy groups. 18.29 verifies clean and upgraded saves and gathers physical PC and controller evidence. Bring in reviewed Writing and record the sign-off decision before 19.0.
+**Follow-up.** The 18.28.6 entry carries the latest campaign and sign-off queue.
+
+## Build 18.28.6 • December 27, 2026 CT
+
+The half-day after defeat now processes daily world changes and elapsed-time effects before the recovery saves. The new test reproduced intoxication stuck at 64 and verified it cleared on waking. It also checked the day rollover, one time event, daily shortages, Hardy needs, recovery fee and reload. A combat defeat followed by the actual Wake up action preserved the steel sword and graveyard quest and left 41 coins after care. The parcel and shipment regressions passed again. [Release 1ce622f](https://github.com/Lingsch/games/commit/1ce622f4a36ed32797f4577ec04a8e32c7d44443) · [Successful Pages deployment](https://github.com/Lingsch/games/actions/runs/52104377159) · [Recovery test notes](https://github.com/Lingsch/games/blob/1ce622f4a36ed32797f4577ec04a8e32c7d44443/wayfarer-dev/recovery-18.28.6.md)
+
+**Campaign checkpoint.** A repeat Fair Sellsword earned 220 coins from the opening and quest payments. Actual Trade actions spent 214 on a steel sword and two draughts, and Wait let the player enter the chamber at full health. The Deacon fell after three casts of Mend and five rolls, with four draughts still in the pack. The player looted his key, opened his coffer and handed its map to Ilse. The 250-coin reward brought the purse to 256 and added the Watch shield. Reload restored both rewards. This isolated engine scenario used scripted movement and targeting, direct dialogue and assisted scene entry. It skipped the dungeon approach and procedural floor and omitted graphics. It tested an affordable setup for the encounter. The full creation-to-ending run and physical PC and controller checks remain open.
+
+**Next work.** 18.28.7 picks up after the Catacombs and checks the Ossuary, Vale fall, escape and a regional ending with earned resources. 18.28.8 extends physical stock and object tests across more settlements and checks mixed enemy groups. 18.29 verifies clean and upgraded saves, full-art PC performance, physical controls and outstanding Writing review before the 19.0 decision.
 
 ## Test and publication log
 
