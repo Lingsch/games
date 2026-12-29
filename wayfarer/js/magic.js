@@ -34,7 +34,13 @@ export function enchant(id, fx, spirit) {
   const d = ITEMS[id], w = d?.type === 'weapon', T = w ? WEAPON_FX : ARMOUR_FX; if (!enchantable(d) || !T[fx] || !know()[w ? 'w' : 'a'].includes(fx) || !R.itemCount(spirit) || !SPIRIT[spirit] || !R.itemCount(id)) return null;
   const mag = Math.max(1, Math.round(T[fx][0] * SPIRIT[spirit][0] * (R.hasPerk('rune', 3) ? 1.33 : 1) * (.6 + R.sk('rune') / 125) * (T[fx][0] <= 1 ? 0 : 1) * 10) / 10) || 1, E = reg(), nid = `${id}~${++E.n}`, e = { base: id, fx, mag: T[fx][0] <= 1 ? 1 : mag, w };
   E.items[nid] = e; make(nid, e); const slot = Object.keys(S.eq).find(k => S.eq[k] === id);
-  R.removeItem(spirit, 1); R.addItem(nid, 1, R.takeItem(id)); R.moveRunes(id, nid); R.addItem('wicklamp', 1); if (slot) { S.eq[slot] = nid; X.regear?.(); }
+  const lamp = R.takeItem(spirit), paired = S.eq.weapon === id && S.eq.left === id;
+  R.addItem(nid, 1, R.takeItem(id));
+  R.moveRunes(id, nid);
+  R.addItem('wicklamp', 1, lamp);
+  if (paired) { S.eq.weapon = nid; S.eq.left = id; }
+  else if (slot) S.eq[slot] = nid;
+  if (slot) X.regear?.();
   R.gain('rune', 20); X.sfx?.('anvil'); S.stats.enchanted = (S.stats.enchanted || 0) + 1; return nid;
 }
 export function breakDown(id) {

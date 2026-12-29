@@ -3,6 +3,18 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.28.11",
+    "The ward and the road east",
+    [
+      "If Harron entrusted you with the ward after you recovered his notes, ask about the floor in his tower. You can take the challenge early or come back better prepared. At Deepforge, Thrain now sells a limited supply of fire wards, potions and arrows.",
+      "Spikes and blades can hit a companion only once per pass. The Watch no longer blames you for a companion killed by either trap.",
+      "A trader’s pocket and shop now draw from the same stock and till. Raising a fallen trader a second time won’t refill the pockets. Stolen goods keep their history when you improve them.",
+      "An alliance, an oath or a captured town can put a ruler over 70 percent immediately. The world remembers who got there first.",
+      "On a controller, hold LB and point with the right stick. Y examines, RT moves and B puts things back. View opens quick actions. Hold A to turn a lock.",
+      "Open System and choose Performance to check how smoothly towns, fights and menus run on your device."
+    ]
+  ],
+  [
     "Build 18.28.10",
     "Under the bedroll",
     [

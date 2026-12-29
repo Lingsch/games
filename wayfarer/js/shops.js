@@ -121,8 +121,10 @@ X.shopLine = n => {
 };
 
 // ---------- things that have gone ----------
+// Expire reports by age in days(). A quiver can contain more than sixty
+// arrows, and taking it must not clear another person's outstanding loss.
 const place = c => { const b = c?.b; return b?.name ? `in ${/^(the|a) /i.test(b.name) ? b.name.replace(/^The /, 'the ') : b.name}` : c?.city ? `in ${c.city.land?.town || 'the town'}` : openAir(c) ? 'outside' : 'on the shelf'; };
-X.stolen = (g, val) => { if (!g?.item || !g.owner || g.owner === 'nobody') return; const L = MISS(); L.push({ item: g.item, owner: g.owner, uid: g.uid, day: dayOf(), where: place(G.cell), v: ITEMS[g.item]?.val || val || 1 }); if (L.length > 60) L.shift(); const k = g.owner; if (!trader(k)) return; const b = BZ()[k] = BZ()[k] || { loss: 0 }; b.loss = (b.loss || 0) + (ITEMS[g.item]?.val || 1); b.last = dayOf(); };
+X.stolen = (g, val) => { if (!g?.item || !g.owner || g.owner === 'nobody') return; const L = MISS(); L.push({ item: g.item, owner: g.owner, uid: g.uid, day: dayOf(), where: place(G.cell), v: ITEMS[g.item]?.val || val || 1 }); const k = g.owner; if (!trader(k)) return; const b = BZ()[k] = BZ()[k] || { loss: 0 }; b.loss = (b.loss || 0) + (ITEMS[g.item]?.val || 1); b.last = dayOf(); };
 const TIGHT = n => max(60, (n.gold || 100) * .45), RUIN = n => max(500, (n.gold || 100) * 4);
 function days() {
   const day = dayOf(), previous = S.world.bizDay ?? day - 1;

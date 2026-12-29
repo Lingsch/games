@@ -93,6 +93,11 @@ export function examine(slot, selection) {
     camera.zoom=1;
     zoom(1);
   }
+  function turn(x,y) {
+    pivot.rotation.y+=x;
+    pivot.rotation.x+=y;
+    refresh();
+  }
   canvas.onpointerdown=e=>{
     if (e.button!==0) return;
     canvas.setPointerCapture(e.pointerId);
@@ -101,14 +106,12 @@ export function examine(slot, selection) {
   canvas.onlostpointercapture=()=>active=null;
   canvas.onpointermove=e=>{
     if (active?.pointerId!==e.pointerId) return;
-    pivot.rotation.y+=(e.clientX-active.clientX)*.013;
-    pivot.rotation.x+=(e.clientY-active.clientY)*.013;
+    turn((e.clientX-active.clientX)*.013,(e.clientY-active.clientY)*.013);
     active=e;
-    refresh();
   };
   canvas.onwheel=e=>{e.preventDefault();zoom(Math.exp(-.0015*e.deltaY));};
   reset();
-  return {reset,zoom,renderer,dispose(){
+  return {reset,zoom,turn,renderer,dispose(){
     cancelAnimationFrame(frame);
     canvas.onpointerdown=canvas.onpointermove=canvas.onlostpointercapture=canvas.onwheel=null;
     if (imprint) imprint.map.dispose();

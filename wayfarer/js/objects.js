@@ -203,6 +203,17 @@ function aiming() {
   return !!(((G.cell?.display && G.cell.roomAsset?.visible) || byOrchard(G.cell)) && S.opts.art !== false &&
     !G.menu && !G.creator && !G.titleCam && !G.player?.dead && !G.player?.carry);
 }
+// Travel at the same physical speed on each axis, independent of window size.
+export function steerCursor(x, y, dt, center = false) {
+  if (!aiming()) return false;
+  if (center) cursor.set(0, 0);
+  const box = G.renderer.domElement.getBoundingClientRect();
+  const speed = Math.min(box.height, box.width) * 1.8 * Math.min(dt, .05);
+  cursor.x += x * speed / Math.max(1, box.width);
+  cursor.y -= y * speed / Math.max(1, box.height);
+  cursor.clampScalar(-1, 1);
+  return true;
+}
 export function moveCursor(e) {
   if (!aiming() || !G.input.precise) return false;
   const cv = G.renderer.domElement, box = cv.getBoundingClientRect();
@@ -290,7 +301,8 @@ function pick() {
   }
 }
 let drag;
-export function startMove() {
+export function startMove(pad = false) {
+  const padHelp = 'D-pad left or right to rotate. Release RT on green to place. Release LB to cancel.';
   if (!G.input.precise || !aiming()) return false;
   const o = pick();
   if (!drag && o?.collider && fixtureReach(o) && !G.player.act) {
@@ -299,14 +311,14 @@ export function startMove() {
     else {
       drag = {o,turn:o.turn,cell:G.cell};
       o.collider.off = true;
-      X.toast('Wheel to rotate. Release on green to place, or release Z to cancel.');
+      X.toast(pad ? padHelp : 'Wheel to rotate. Release on green to place, or release Z to cancel.');
     }
     return true;
   }
   if (!drag && o?.movable && inRange(o) && !G.player.act) {
     drag = {o, turn:o.turn};
-    if (o.kind === 'item') X.toast('Drag to clear table space or the floor by the hearth. Release Z to return.');
-    else X.toast('Odda’s apple. Walk to carry, wheel to rotate. Green to place, release Z to return.');
+    if (o.kind === 'item') X.toast(pad ? padHelp : 'Drag to clear table space or the floor by the hearth. Release Z to return.');
+    else X.toast(pad ? padHelp : 'Odda’s apple. Walk to carry, wheel to rotate. Green to place, release Z to return.');
   }
   return true;
 }

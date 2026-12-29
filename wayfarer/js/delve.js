@@ -294,10 +294,31 @@ on('enter', () => { const c = G.cell; if (c?.dv && X._dvUp === c.id) { X._dvUp =
 function tick(dt) { const c = G.cell, T = c?.dv, p = G.player; if (!T || !p || p.dead) return; const st = dv(c.dvId), t = G.time, lv = S.lvl || 1;
   for (const g of T.gates) if (g.rise != null) { g.rise = Math.min(1, g.rise + dt * 1.4); g.m.position.y = g.rise * 4.2; if (g.rise >= 1) g.rise = null; }
   for (const s of T.spikes) { const ph = (t * .8 + s.ph) % 2.6, up = ph < 1.0, warn = ph > 2.2, y = up ? Math.min(0, -1.1 + ph * 11) : warn ? -.8 : -1.1; s.m.position.y = y; if (up && ph > .1 && !s.hit && Math.abs(p.x - s.x) < 1.9 && Math.abs(p.z - s.z) < 1.9 && p.grounded && !(p.iframe > 0)) { s.hit = 1; C.damage(null, p, 7 + lv * 1.2, { el: 'phys' }); X.toast?.('Spikes. They come in waves; watch one go round first.', 'warn', 'spiketip'); } if (!up) s.hit = 0;
-    if (up && ph > .1) for (const e of G.ents) if (e !== p && !e.dead && !e.spk && Math.abs(e.x - s.x) < 1.6 && Math.abs(e.z - s.z) < 1.6) { e.spk = 1; C.damage(p, e, 10 + lv, { el: 'phys', stagger: .4 }); } if (!up) for (const e of G.ents) e.spk = 0; }
+    // Each rising plate gets one hit per actor. Another plate falling must
+    // never reset this one, and the party didn't strike its own followers.
+    if (!up) s.struck = null;
+    else if (ph > .1) {
+      const struck = s.struck ??= new WeakSet();
+      for (const e of G.ents) {
+        if (e === p || e.dead || struck.has(e) || Math.abs(e.x - s.x) >= 1.6 || Math.abs(e.z - s.z) >= 1.6) continue;
+        struck.add(e);
+        C.damage(C.hostile(e, p) ? p : null, e, 10 + lv, { el: 'phys', stagger: .4 });
+      }
+    }
+  }
   for (const d of T.darts) { d.cd = Math.max(0, d.cd - dt); if (d.t > 0) { d.t -= dt; if (d.t <= 0) { X.sfx?.('arrow'); for (let i = -5; i <= 5; i++) V.magic?.(d.x + (d.hz ? i * 1.2 : 0), 1.1, d.z + (d.hz ? 0 : i * 1.2), [.8, .8, .7], 1, .25); const inRow = d.hz ? Math.abs(p.z - d.z) < 1.3 && Math.abs(p.x - d.x) < 8 : Math.abs(p.x - d.x) < 1.3 && Math.abs(p.z - d.z) < 8; if (inRow && !(p.iframe > 0) && !(p.blocking && S.eq.shield)) C.damage(null, p, 9 + lv * 1.4, { el: 'phys' }); else if (inRow && p.blocking) { V.block(p.x, p.y + 1.2, p.z); X.sfx?.('block'); } } }
     else if (d.cd <= 0 && Math.abs(p.x - d.x) < 1.2 && Math.abs(p.z - d.z) < 1.2 && p.grounded) { d.t = .45; d.cd = 2.5; X.sfx?.('ui'); X.toast?.('Click. Darts: step off the line, roll, or get a shield up.', 'warn', 'darttip'); } }
-  for (const b of T.blades) { const a = Math.sin(t * 2.1 + b.ph) * .95; b.m.rotation.z = a; const off = Math.sin(a) * 3.3, bx = b.x + (b.hz ? off : 0), bz = b.z + (b.hz ? 0 : off), low = Math.cos(a) > .82; if (low && !b.hit && Math.hypot(p.x - bx, p.z - bz) < 1.15 && !(p.iframe > 0)) { b.hit = 1; C.damage(null, p, 10 + lv * 1.5, { el: 'phys' }); p.vx += (b.hz ? Math.sign(Math.cos(t * 2.1 + b.ph)) : 0) * 5; p.vz += (b.hz ? 0 : Math.sign(Math.cos(t * 2.1 + b.ph))) * 5; X.toast?.('A blade on a chain. Count it, then go when it is at the top of its swing.', 'warn', 'bladetip'); } if (!low) b.hit = 0; if (low) for (const e of G.ents) if (e !== p && !e.dead && !e.bld && Math.hypot(e.x - bx, e.z - bz) < 1.1) { e.bld = 1; C.damage(p, e, 14 + lv, { el: 'phys', stagger: .5 }); } if (!low) for (const e of G.ents) e.bld = 0; }
+  for (const b of T.blades) { const a = Math.sin(t * 2.1 + b.ph) * .95; b.m.rotation.z = a; const off = Math.sin(a) * 3.3, bx = b.x + (b.hz ? off : 0), bz = b.z + (b.hz ? 0 : off), low = Math.cos(a) > .82; if (low && !b.hit && Math.hypot(p.x - bx, p.z - bz) < 1.15 && !(p.iframe > 0)) { b.hit = 1; C.damage(null, p, 10 + lv * 1.5, { el: 'phys' }); p.vx += (b.hz ? Math.sign(Math.cos(t * 2.1 + b.ph)) : 0) * 5; p.vz += (b.hz ? 0 : Math.sign(Math.cos(t * 2.1 + b.ph))) * 5; X.toast?.('A blade on a chain. Count it, then go when it is at the top of its swing.', 'warn', 'bladetip'); }
+    if (!low) { b.hit = 0; b.struck = null; }
+    else {
+      const struck = b.struck ??= new WeakSet();
+      for (const e of G.ents) {
+        if (e === p || e.dead || struck.has(e) || Math.hypot(e.x - bx, e.z - bz) >= 1.1) continue;
+        struck.add(e);
+        C.damage(C.hostile(e, p) ? p : null, e, 14 + lv, { el: 'phys', stagger: .5 });
+      }
+    }
+  }
   { let on = false; for (const q of T.crumble) { const here = Math.abs(p.x - q.x) < 1.9 && Math.abs(p.z - q.z) < 1.9; if (q.gone) { q.back = (q.back || 0) + dt; if (q.back > 9 && !here) { q.gone = 0; q.t = 0; q.back = 0; q.m.visible = false; } else if (here && p.grounded && !(p.iframe > 0) && !q.fell) { q.fell = 1; C.damage(null, p, 9 + lv * 1.3, { el: 'phys' }); const s2 = T.safe || c.spots.in; p.x = s2.x; p.z = s2.z; p.vx = p.vz = 0; X.toast?.('The floor is not there any more. You climb back out where you started.', 'warn', 'falltip'); } continue; } q.fell = 0;
       if (here && p.grounded) { on = true; q.t += dt; if (q.t > .15 && !q.cr) { q.cr = 1; X.sfx?.('ui'); V.dust(q.x, .1, q.z, 4); } if (q.t > .75) { q.gone = 1; q.cr = 0; q.back = 0; q.m.visible = true; V.dust(q.x, .2, q.z, 12); X.sfx?.('land'); X.toast?.('The floor gives way behind you. Keep moving.', 'warn', 'crumbletip'); } } }
     if (!on && p.grounded && !T.crumble.some(q => Math.abs(p.x - q.x) < 2.4 && Math.abs(p.z - q.z) < 2.4)) T.safe = { x: p.x, z: p.z }; }

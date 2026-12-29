@@ -59,9 +59,19 @@ export const muscle = (W, n, c) => { let m = 0; for (const q in W.R) if (q === c
 export const atWar = (W, a, b) => !!W.R[a]?.wars?.[b], friends = (W, a, b) => (W.R[a]?.ally || '').includes(b) || W.R[a]?.over === b || W.R[b]?.over === a || !!W.R[a]?.over && W.R[a].over === W.R[b]?.over;
 export function declare(W, day, a, b, quiet) { if (a === b || atWar(W, a, b)) return; const A = W.R[a], B = W.R[b]; A.ally = A.ally.replace(b, ''); B.ally = B.ally.replace(a, ''); A.wars[b] = day; B.wars[a] = day; if (!quiet) say(W, day, 'war', B.seat, a, b); }
 export function truce(W, day, a, b) { delete W.R[a].wars[b]; delete W.R[b].wars[a]; if (a === 'Y' || b === 'Y') reconcileOrders(W); (W.R[a].quiet = W.R[a].quiet || {})[b] = day + 60; (W.R[b].quiet = W.R[b].quiet || {})[a] = day + 60; say(W, day, 'truce', W.R[b].seat, a, b); }
-export function befriend(W, day, a, b) { if ((W.R[a].ally || '').includes(b)) return; W.R[a].ally += b; W.R[b].ally += a; say(W, day, 'ally', W.R[b].seat, a, b); }
+// A turn works on a private copy of the map. Check control when the new
+// borders are committed, or immediately for a treaty signed between turns.
+export function befriend(W, day, a, b) {
+  ally(W, day, a, b);
+  reconcile(W, day);
+}
+function ally(W, day, a, b) { if ((W.R[a].ally || '').includes(b)) return; W.R[a].ally += b; W.R[b].ally += a; say(W, day, 'ally', W.R[b].seat, a, b); }
 // c has nothing left, or bends the knee
 export function finish(W, day, c, by, bow) {
+  settle(W, day, c, by, bow);
+  reconcile(W, day);
+}
+function settle(W, day, c, by, bow) {
   const R = W.R[c];
   if (!R || R.end || c === by) return;
   // Clear both sides, even if the defeated ruler's books were incomplete.
@@ -92,7 +102,7 @@ function reconcileOrders(W) {
 // After a handover or a load, keep every surviving capital on its own land.
 // A subject contributes strength to its ruler already. It cannot also lend
 // that same army as an independent ally.
-export function reconcile(W) {
+export function reconcile(W, day = W.day) {
   for (const [c, q] of Object.entries(W.R)) {
     if (q.end) continue;
     if (q.over && (!W.R[q.over] || W.R[q.over].end || q.over === c)) q.over = '';
@@ -104,6 +114,21 @@ export function reconcile(W) {
     }
   }
   reconcileOrders(W);
+  if (W.last) return;
+  // Only sovereign powers can lead. Count a shared territory once, preserve
+  // the first qualifying day and leave the story itself to the quest.
+  const held = counts(W.own);
+  for (const [c, q] of Object.entries(W.R)) {
+    if (q.end || q.over) continue;
+    let lands = 0;
+    for (const member of bloc(c, W)) lands += held[member] || 0;
+    const fraction = lands / (W.n * W.n - 2);
+    if (fraction >= .7) {
+      W.last = { day, by: c, share: fraction };
+      say(W, day, 'most', q.seat ?? 0, c);
+      return;
+    }
+  }
 }
 export function step(W, day) { const n = W.n, q = sectors(n), own = W.own.split(''), r = F.rng(mix(seedOf(), day, 1771)), pc = W.pace ?? 1, far = S.world?.far, fr = far?.fronts || {}, lands = far?.lands || {}, id = i => `far_${i % n}_${(i / n) | 0}`;
   // the ruins: what lies behind each front is theirs, but for what somebody has set free, or holds against them. A realm that is strong enough can stand in the way for a month at a time
@@ -111,9 +136,9 @@ export function step(W, day) { const n = W.n, q = sectors(n), own = W.own.split(
     const reach = far.worldRav ? 99 : floor((day - f.day) / (f.pace || 6)) + 1 - (f.held || 0); for (let i = 1; i < own.length; i++) { if (own[i] === '#' || own[i] === c || q.dir[i] !== dir || q.dist[i] >= reach || RUINK[own[i]]) continue; const s = lands[id(i)]; if (s?.freed || s?.held && day - s.held < 30 || W.hold[i] && day - W.hold[i] < 30 || safe(W, i)) continue; const o = own[i];
       if (o !== '.' && W.R[o]) { const m = pow(muscle(W, cnt, o), 1.3); if (r() < m / (m + 4 + (cnt[c] || 0) * .35) * .92) { W.hold[i] = day; say(W, day, 'hold', i, o, c); continue; } say(W, day, 'lost', i, o, c); cnt[o]--; } own[i] = c; cnt[c] = (cnt[c] || 0) + 1; } }
   for (let i = 0; i < own.length; i++) { const c = own[i]; if (!RUINK[c]) continue; const s = lands[id(i)], dir = on[c]; if (!dir || s?.freed || s?.held && day - s.held < 30) { own[i] = '.'; continue; } if (q.dir[i] === dir && !far.worldRav) { const f = fr[dir]; if (q.dist[i] >= floor((day - f.day) / (f.pace || 6)) + 1 - (f.held || 0)) own[i] = '.'; } }      // set free, pushed back, or beaten
-  for (const c in RUINK) if (W.R[c] && !W.R[c].end && !on[c]) finish(W, day, c, '', false);
+  for (const c in RUINK) if (W.R[c] && !W.R[c].end && !on[c]) settle(W, day, c, '', false);
   for (const i in W.hold) if (day - W.hold[i] >= 30) delete W.hold[i];
-  cnt = counts(own); const mu = {}, live = Object.keys(W.R).filter(c => !W.R[c].end); for (const c of live) { mu[c] = muscle(W, cnt, c) + (RUINK[c] ? 5 : 0); if (!cnt[c] && c !== 'Y' && !RUINK[c]) finish(W, day, c, '', false); }
+  cnt = counts(own); const mu = {}, live = Object.keys(W.R).filter(c => !W.R[c].end); for (const c of live) { mu[c] = muscle(W, cnt, c) + (RUINK[c] ? 5 : 0); if (!cnt[c] && c !== 'Y' && !RUINK[c]) settle(W, day, c, '', false); }
   if (pc > 0) for (const c of live) { const R = W.R[c]; if (R.end || RUINK[c] || c === 'Y') continue; const t = TEMPER[R.temper] || TEMPER.careful, m = cnt[c] || 0;
     // it takes in what is free beside it
     R.ex = (R.ex || 0) + pc * t.grow * .045 * pow(m, .8); let stuck = false; while (R.ex >= 1) { R.ex -= 1; const j = grab(W, own, c, r); if (j < 0) { stuck = true; R.ex = 0; break; } cnt[c]++; say(W, day, 'take', j, c); }
@@ -121,7 +146,7 @@ export function step(W, day) { const n = W.n, q = sectors(n), own = W.own.split(
     R.edge = null;
     const nb = {}; for (let i = 0; i < own.length; i++) if (own[i] === c) for (const j of q.nb[i]) { const o = own[j]; if (o !== c && W.R[o]) { if (RUINK[o]) { (R.edge = R.edge || []).push(j); continue; } nb[o] = (nb[o] || 0) + 1; } } const wars = Object.keys(R.wars);
     if (!R.over && wars.length < 2) for (const o in nb) { const O = W.R[o]; if (friends(W, c, o) || R.wars[o] || (R.quiet?.[o] || 0) > day || o === 'Y' && O.shield > day) continue; const odds = mu[c] / (mu[c] + (mu[o] || .1)); if (r() < pc * t.war * (stuck ? .03 : .010) * max(0, odds - .28) * 2) { declare(W, day, c, o); break; } }
-    for (const o in nb) if (!friends(W, c, o) && !R.wars[o] && !R.over && !W.R[o].over && o !== 'Y' && c !== 'Y') { const foe = live.find(e => e !== c && e !== o && (R.wars[e] || W.R[o].wars[e]) && mu[e] > min(mu[c], mu[o])); if (r() < pc * (foe ? .02 : .0022) * (t.keep + .2) && R.ally.length < 2 && W.R[o].ally.length < 2) befriend(W, day, c, o); }
+    for (const o in nb) if (!friends(W, c, o) && !R.wars[o] && !R.over && !W.R[o].over && o !== 'Y' && c !== 'Y') { const foe = live.find(e => e !== c && e !== o && (R.wars[e] || W.R[o].wars[e]) && mu[e] > min(mu[c], mu[o])); if (r() < pc * (foe ? .02 : .0022) * (t.keep + .2) && R.ally.length < 2 && W.R[o].ally.length < 2) ally(W, day, c, o); }
     for (const o of R.ally) if (o !== 'Y' && r() < pc * .004 * (1 - t.keep)) { R.ally = R.ally.replace(o, ''); W.R[o].ally = W.R[o].ally.replace(c, ''); say(W, day, 'part', W.R[o].seat, c, o); }
     // now and then it takes a town back from a ruin
     if (R.edge) { const j = R.edge[(r() * R.edge.length) | 0], o = own[j], k = pow(mu[c], 1.2); if (o && RUINK[o] && r() < pc * .05 * k / (k + mu[o])) { own[j] = c; W.hold[j] = day; cnt[c]++; cnt[o]--; say(W, day, 'free', j, c, o); } delete R.edge; }
@@ -132,10 +157,10 @@ export function step(W, day) { const n = W.n, q = sectors(n), own = W.own.split(
   // the wars
   if (pc > 0) for (const a of live) for (const b in W.R[a].wars) { if (a > b || W.R[a].end || W.R[b]?.end) continue; const A = W.R[a], B = W.R[b], since = day - A.wars[b], ma = pow(mu[a] + helpOf(W, mu, a, b), 1.4), mb = pow((mu[b] || .1) + helpOf(W, mu, b, a), 1.4), odds = ma / (ma + mb);
     const big = !!RUINK[a] && !!RUINK[b]; for (let go = pc * (big ? .16 : .10) * sqrt(min(cnt[a] || 1, cnt[b] || 1) + 1); go > 0; go--) if (r() < go) { const [w, l] = r() < odds ? [a, b] : [b, a], E = []; for (let i = 0; i < own.length; i++) if (own[i] === l && !safe(W, i) && q.nb[i].some(j => own[j] === w)) E.push(i); const P = E.filter(i => i !== W.R[l].seat), i = (P.length ? P : E)[(r() * (P.length || E.length)) | 0];
-      if (i !== undefined && !(l === 'Y' && Y_holds(W, i, day, w)) && !(w === 'Y' && !X.yoursWins?.())) { own[i] = w; cnt[w] = (cnt[w] || 0) + 1; cnt[l]--; say(W, day, 'won', i, w, l); if (!cnt[l]) finish(W, day, l, w, false); else if (cnt[l] <= max(1, cnt[w] * .12) && l !== 'Y' && r() < 1.1 - (TEMPER[W.R[w].temper]?.hard ?? .3)) finish(W, day, l, w, true); if (W.R[l].end || W.R[l].over) break; } else break; }
+      if (i !== undefined && !(l === 'Y' && Y_holds(W, i, day, w)) && !(w === 'Y' && !X.yoursWins?.())) { own[i] = w; cnt[w] = (cnt[w] || 0) + 1; cnt[l]--; say(W, day, 'won', i, w, l); if (!cnt[l]) settle(W, day, l, w, false); else if (cnt[l] <= max(1, cnt[w] * .12) && l !== 'Y' && r() < 1.1 - (TEMPER[W.R[w].temper]?.hard ?? .3)) settle(W, day, l, w, true); if (W.R[l].end || W.R[l].over) break; } else break; }
     if (atWar(W, a, b) && !big && since > 35 && r() < pc * .03 && !(a === 'Y' || b === 'Y')) truce(W, day, a, b); }
   W.own = own.join(''); W.day = day; reconcile(W);
-  if (!W.last) for (const c of live) { if (W.R[c]?.end || W.R[c]?.over) continue; let s = 0; const B = W.R[c] ? bloc(c, W) : [c], k = counts(own); for (const o of B) s += k[o] || 0; if (s / (n * n - 2) >= .7) { W.last = { day, by: c, share: s / (n * n - 2) }; say(W, day, 'most', W.R[c]?.seat ?? 0, c); break; } } }
+}
 const helpOf = (W, mu, a, b) => { let t = 0; for (const o of W.R[a].ally) if (!friends(W, o, b)) t += (mu[o] || 0) * .4; return t; };
 const Y_holds = (W, i, day, winner) => X.yoursHolds?.(W, i, day, winner) || false;
 // ---------- keeping up with the calendar ----------

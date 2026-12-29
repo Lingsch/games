@@ -29,6 +29,8 @@ function release(p, I) {
   if (G.dualArm && !free2) X.toast?.('Both hands need to be free: no shield and no two-handed weapon.', 'warn'); G.dualArm = false; X.dualSync?.();
   C.castSpell(S.spell, o);
 }
+// Opening a menu or losing input must not release a charged spell.
+X.cancelCast = () => { ch = null; };
 X.castInput = (p, I, free) => {
   if (ch) { if (!I.castHeld) { if (free) release(p, I); else ch = null; } return; }
   if (I.cast && free) { if (I.castHeld) ch = { t0: performance.now() }; else release(p, I); }
@@ -61,14 +63,14 @@ X.castKinds = {
     if (t.t === 'npc' && t.law) Gm.commit('assault', 0, t); X.toast?.(`${t.name} fights for you, for now.`); return true; },
   dismiss: p => { let n = 0; for (const e of G.ents) if (e.team === 'summon' && !e.dead && !e.follower && (e.timer !== undefined || e.raised || e.cmdT > 0)) { if (e.cmdT > 0) endCommand(e); else e.timer = 0; n++; } X.toast?.(n ? 'They go back.' : 'Nothing of yours to send back.', n ? '' : 'warn'); return n > 0; },
   tend: (p, sp, mul) => { let n = 0; for (const e of G.ents) if (e.team === 'summon' && !e.dead && !e.follower && dist(e, p) < 30) { e.hp = Math.min(e.hpMax, e.hp + sp.amt * mul); if (e.timer !== undefined) e.timer += 20; V.heal(e.x, e.y, e.z, sp.col); n++; } X.sfx?.('heal'); if (!n) X.toast?.('Nothing of yours near to tend.', 'warn'); return n > 0; },
-  transmute: (p, sp) => { if (!R.itemCount(sp.from)) { X.toast?.(`You carry no ${ITEMS[sp.from]?.name || 'ore'}.`, 'warn'); return false; } R.removeItem(sp.from, 1); R.addItem(sp.to, 1); V.magic(p.x, p.y + 1.2, p.z, sp.col, 10, .5); X.toast?.(`${ITEMS[sp.from].name} becomes ${ITEMS[sp.to].name}.`, 'loot'); return true; },
+  transmute: (p, sp) => { if (!R.itemCount(sp.from)) { X.toast?.(`You carry no ${ITEMS[sp.from]?.name || 'ore'}.`, 'warn'); return false; } R.addItem(sp.to, 1, R.takeItem(sp.from)); V.magic(p.x, p.y + 1.2, p.z, sp.col, 10, .5); X.toast?.(`${ITEMS[sp.from].name} becomes ${ITEMS[sp.to].name}.`, 'loot'); return true; },
   mass: (p, sp, mul, sv) => { let n = 0; V.burst(p.x, p.y + .4, p.z, sp.col, 22, sp.area * 1.3); X.sfx?.('cast');
     for (const t of G.ents) { if (t === p || t.dead || t.team === 'summon' || t.follower || t.yielded || dist(t, p) > sp.area || !C.clearSight(p, t)) continue; if (sp.only === 'beast' && !t.def?.beast) continue; if (sp.only === 'undead' && !isUndead(t)) continue;
       if ((t.lvl || 1) > lvCap(sv) * mul * (sp.capK || 1) || (t.def?.named && sp.fx[0][0] !== 'blind')) continue; for (const f of sp.fx) { const cur = t.fx.find(q => q.id === f[0]); if (cur) cur.t = Math.max(cur.t, f[2]); else t.fx.push({ id: f[0], mag: f[1], t: f[2], a: 0 }); }
       if (sp.fx.some(f => f[0] === 'calm')) { t.hostilePC = false; if (t.ai) t.ai.tgt = null; } else if (t.t === 'npc' && t.law && !sp.illegal) Gm.commit('assault', 0, t); V.burst(t.x, t.y + 1.2, t.z, sp.col, 6, 1.5); n++; }
     if (!n) X.toast?.('Nobody near enough that it would work on.', 'warn'); return true; },
   host: (p, sp, mul) => { const list = G.ents.filter(e => e.dead && !e.raised && e.t !== 'pc' && !e.def?.ghostly && dist(e, p) < 12 && C.clearSight(p, e)).sort((a, b) => dist(a, p) - dist(b, p)).slice(0, sp.count || 3);      // Build 16.2: 'count', so the spell keeps its name (it showed as '3')
-    if (!list.length) { X.toast?.('Nobody here to ask.', 'warn'); return false; } for (const t of list) { t.dead = false; t.deadT = 0; t.hp = t.hpMax * .8 * Math.min(1.5, mul); t.team = 'summon'; t.hostilePC = false; t.raised = true; t.timer = sp.dur; t.loot = []; t.ai = { st: 'idle', t: 0 }; t.fx = []; X.spellAt?.(sp, t); V.poof(t.x, t.y + 1, t.z, sp.col); } X.sfx?.('poof'); return true; },
+    if (!list.length) { X.toast?.('Nobody here to ask.', 'warn'); return false; } for (const t of list) { t.dead = false; t.deadT = 0; t.hp = t.hpMax * .8 * Math.min(1.5, mul); t.team = 'summon'; t.hostilePC = false; t.raised = true; t.timer = sp.dur; t.ai = { st: 'idle', t: 0 }; t.fx = []; X.spellAt?.(sp, t); V.poof(t.x, t.y + 1, t.z, sp.col); } X.sfx?.('poof'); return true; },
 };
 // ---------- moving ----------
 X.floatLift = (p, I, held) => { p.float = has(p, 'flight') ? 2 : has(p, 'levitate') ? 1 : 0; if (p.float && p.grounded && I.jumpHeld && !held && !p.ride && !p.boat) { p.grounded = false; p.vy = 3; } };

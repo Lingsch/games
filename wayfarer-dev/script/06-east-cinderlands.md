@@ -87,7 +87,7 @@ In the order it sits in the code, file by file.
 - `people·fe3fae`: There have been bone coins in the tills. Odda had one. She bites every coin now, before she puts it away, and people have to wait.
 - `people·947034`: I looked at the seal on the Ossuary door. There is new wax on top of the old. Somebody has been in there, and shut it again behind them.
 
-### east.js (219 lines)
+### east.js (223 lines)
 - `east·af054d`: <button data-a="close">Go on</button>
 - `east·43f2be`: The Ash Circle
 - `east·d9ee20`: Ash Circle Waystone
@@ -101,10 +101,13 @@ In the order it sits in the code, file by file.
 - `east·428152` 10: There is something under the floor of Harron's tower, and it hums. I asked him about it, and he began to talk about the weather. He has raised his hands. I had better stand clear and fight.
 - `east·e79ff8` 100: I fought Harron in his own tower, and then the floor opened underneath me. I am somewhere else now. There is ash everywhere, and the sky is the colour of a bruise.
 - `east·a48470`: Your floor hums
+- `east·6cb9ca`: Open your book at the place where I spilt the tea. See those marks? Look at the floor.
+- `east·41974b`: If you mean to go through, you will have to get past me first. I shan’t go easy on you. Take food, and something for burns. I can open the door from here. I can’t open it from the other side.
 - `east·f75f70`: You can hear it? Yes. Yes, you would. It has been talking to me ever since you brought me that die. It does not use words. It says that you are going to find the others, and that I ought to stop you before you do. I have told it no. I have told it no every night this week.
 - `east·1da820`: I am so sorry. I do not think that I am going to be able to say it tonight. You should get back. My hands are not doing what I tell them.
 - `east·76884c`: It hums because of what is underneath it. I made a door there, sixty years ago, to a place that I should not have gone to. I will not send anybody through it who cannot look after themselves. I have done that once. You will have to show me. Get ready.
 - `east·ff546a`: There is nothing under my floor. I would like you to go home now. ...You are not going to go. No. I did not think so. Then I shall have to make you, and I want you to know that I am not angry.
+- `east·c0dce5`: Fight him (dangerous below level 6, no quick way back)
 - `east·2300ab`: I am sorry. I am sorry. Please keep still.
 - `east·08f0f2`: You put your foot down on one of the marks in the floor. It lights up. You are falling, and it goes on for a long time, and then it is hot.
 - `east·31a4a0`: The hum had got hold of Harron. He fought me, and then his floor swallowed me up. He was saying that he was sorry the whole time.
@@ -175,6 +178,7 @@ In the order it sits in the code, file by file.
 - `east·790496`: That is three hundred years, on the floor there. It is one chain. Every link of it was made to hold one thing. I made the first of them when I was still a boy, with my grandfather's hand over mine. It is long enough now to go round it three times.
 - `east·85144b`: I cannot close the last link. It has to be done with a living ember, and the Ember Lord has that. If you were to bring it to me, then it would be finished. We would bind the Hydra, and nobody would have to be afraid of it any more. And I would be able to go and sit down.
 - `east·f21e46`: You have not said anything. No. They never do. My son did not, either. He said, "And what will you do then, father?" and I had not got an answer for him.
+- `east·326832`: Here. The things on this shelf are for the men who work the furnace. I can sell you a little. Drink the fire-ward before the fire reaches you.
 - `east·e23df3`: The Ember Lord goes down, and down, until it is only a glow in the ash. When you kick the ash aside there is one coal, and it is still alight.
 - `east·6cd6c6`: I gave a piece of the living ember to the Ash Circle, and it has lit up again. It will take me home to Harron's tower, and it will bring me back.
 - `east·e32d5d`: The Ash Circle is alight.

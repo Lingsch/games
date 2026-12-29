@@ -53,7 +53,7 @@ import { TREES } from './perks.js';
 const tb = TREES.block; if (tb && !tb.some(q => q.id === 'bk_titan')) { tb.push({ id: 'bk_bulwark', n: 'Bulwark Arms', need: 0, str: 70, req: null, d: 'Carry a shield together with a two-handed weapon.' }, { id: 'bk_titan', n: 'Titan\'s Grip', need: 0, str: 80, req: null, d: 'A two-handed weapon in each hand.' });
   for (const q of tb.slice(-2)) X.perkDef[q.id] = { ...q, sk: 'block' }; }
 X.titanGrip = () => !!X.hasTree?.('bk_titan'); X.bulwark = () => !!X.hasTree?.('bk_bulwark');
-const canLeft = id => { const d = ITEMS[id]; if (!d || d.type !== 'weapon' || d.wtype === 'bow' || d.staff) return 'That cannot go in the off hand.'; if (S.eq.weapon === id && R.itemCount(id) < 2) return 'You have only the one.';
+const canLeft = id => { const d = ITEMS[id]; if (!d || !R.itemCount(id) || d.type !== 'weapon' || d.wtype === 'bow' || d.staff) return 'That cannot go in the off hand.'; if (S.eq.weapon === id && R.itemCount(id) < 2) return 'You have only the one.';
   if ((d.twoH || ITEMS[S.eq.weapon]?.twoH) && !X.titanGrip()) return 'Two-handed weapons need both hands. Titan\'s Grip (Block, Strength 80) changes that.'; return null; };
 X.equipLeft = id => { if (S.eq.left === id) { delete S.eq.left; X.regear?.(); return true; } const no = canLeft(id); if (no) { X.toast?.(no, 'warn'); return false; } delete S.eq.shield; delete S.eq.light; S.eq.left = id; X.regear?.(); X.sfx?.('equip'); return true; };
 X.dualOn = () => !!ITEMS[S.eq.left] && !!ITEMS[S.eq.weapon] && !P()?.bound;
@@ -91,4 +91,12 @@ X.moveList = mk => { const add = [], fin = []; for (const e of mine()) { if (e.c
 X.powerMove = mk => { let m = null; for (const e of mine()) if (e.power?.[mk]) m = e.power[mk]; return m; };
 X.dashMove = mk => { let m = null; for (const e of mine()) if (e.dash?.[mk]) m = e.dash[mk]; return m; };
 X.drawK = () => mine().reduce((k, e) => k * (e.draw || 1), 1);
-X.afterShot = (p, ammo, rel) => { if (!mine().some(e => e.twin) || !(p.aim > .95) || !R.removeItem(ammo, 1)) return; const y = p.yaw; p.yaw += .07; C.shoot(p, p.aim * .9, ammo, null, rel); p.yaw = y; };
+X.afterShot = (p, ammo, rel) => {
+  if (!mine().some(e => e.twin) || !(p.aim > .95)) return;
+  const origins = R.takeItem(ammo);
+  if (!origins) return;
+  const y = p.yaw;
+  p.yaw += .07;
+  C.shoot(p, p.aim * .9, ammo, null, rel, origins);
+  p.yaw = y;
+};

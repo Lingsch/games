@@ -119,19 +119,58 @@ function provoke(t) {
   if (t.def?.guards) { const m = G.ents.find(e => e.key === t.def.guards && !e.dead && dist(e, t) < 40); if (m && !m.hostilePC) { m.hostilePC = true; (S.npc[m.key] = S.npc[m.key] || {}).hostile = 1; Gm.bark(m, 'That is my dog! What are you doing?'); } }
   else if (t.def?.faction) for (const e of G.ents) if (e.def?.faction === t.def.faction && dist(e, t) < 30) { e.hostilePC = true; e.revealed = true; }
 }
+// An examined pocket or a shop with a live inventory is authoritative.
+// Rebuilding it from the templates would undo a theft or sale. Keep the
+// usual small sample of merchandise, plus all identifiable property.
+function personalEffects(e, st) {
+  const n = e.npc;
+  for (const [id, count, origins] of st.pocket || n.pocket || []) {
+    if (count > 0) R.putRow(e.loot, id, count, origins);
+  }
+  if (!st.pocket || st.pocketTrade) {
+    const coins = Math.min(st.gold ?? Infinity, Math.round((n.gold || 12) * (.3 + Math.random() * .4)));
+    if (coins > 0) R.putRow(e.loot, 'gold', coins);
+    if (st.gold != null) st.gold -= coins;
+  }
+  st.pocket = [];
+  delete st.pocketTrade;
+  st.hot = 0;
+  const stock = st.stock || (X.shopClosed?.(n) ? [] : n.sells || []);
+  for (const [i, row] of stock.entries()) {
+    const [id, count, origins] = row;
+    const take = Math.max(i < 4 ? Math.min(count, 2) : 0, origins?.length || 0);
+    if (!take) continue;
+    R.putRow(e.loot, id, take, origins);
+    if (st.stock) { row[1] -= take; row.length = 2; }
+  }
+}
 export function kill(e, src) {
   if (e.dead) return; const p = P(); e.dead = true; e.deadT = 0; e.hp = 0; e.act = null; e.an.speed = 0; X.sfx?.('die');
   if (e === p) { emit('died'); X.died?.(); return; }
+  // The original death already produced the loot and notified the world.
+  // A raised body can fall again without generating new goods or kills.
+  if (e.raised) { if (G.lockOn === e) G.lockOn = null; return; }
   const d = e.def || {}, byMe = src === p || src?.team === 'summon' || e.lastBy === p;
   // what it leaves behind: its table, plus what it was carrying and wearing
   e.loot = e.loot || []; if (d.loot && !e.robbed) for (const [id, ch, mx] of d.loot) if (Math.random() < ch * (id.startsWith('m_') && R.hasPerk('forage', 2) ? 1.3 : 1)) e.loot.push([id, mx ? 1 + Math.floor(Math.random() * mx) : 1]);
-  const gear = e.t === 'npc' ? e.npc.gear : d.model?.[0] === 'human' ? d.model[2] : null; if (gear) for (const k in gear) if (gear[k] && ITEMS[gear[k]] && !(k === 'chest' && X.chestWorn?.(e)) && (e.t === 'npc' || Math.random() < .45)) e.loot.push([gear[k], 1]); if (e.t !== 'npc' && !e.robbed) for (const q of X.dropGear?.(e) || []) e.loot.push(q);
-  if (e.t === 'npc') { const n = e.npc, st = S.npc[e.key] = S.npc[e.key] || {}; st.dead = dayOf(); if ((S.followers || []).includes(e.key)) { S.followers = S.followers.filter(k => k !== e.key); R.journal(`${e.name} is dead. They were travelling with me.`); } e.loot.push(['gold', Math.round((n.gold || 12) * (.3 + Math.random() * .4))]); for (const q of n.pocket || []) e.loot.push(q.slice()); if (n.sells) for (const [id, c] of n.sells.slice(0, 4)) e.loot.push([id, Math.min(c, 2)]);
+  const gear = e.t === 'npc' ? e.npc.gear : d.model?.[0] === 'human' ? d.model[2] : null;
+  const bare = e.t === 'npc' && S.npc[e.key]?.bare;
+  for (const k in gear) {
+    if (!ITEMS[gear[k]] || (bare && bare.includes(k)) || (k === 'weapon' && e.unarmed) ||
+        (k === 'chest' && X.chestWorn?.(e))) continue;
+    if (e.t === 'npc' || Math.random() < .45) R.putRow(e.loot, gear[k], 1);
+  }
+  if (e.t !== 'npc' && !e.robbed) for (const q of X.dropGear?.(e) || []) e.loot.push(q);
+  if (e.t === 'npc') {
+    const n = e.npc, st = S.npc[e.key] ||= {};
+    st.dead = dayOf();
+    if ((S.followers || []).includes(e.key)) { S.followers = S.followers.filter(k => k !== e.key); R.journal(`${e.name} is dead. They were travelling with me.`); }
+    personalEffects(e, st);
     if (byMe) { S.stats.murders++; if (!e.wasHostile && !(n.faction === 'gilded' && false)) Gm.commit('murder', 0, e); } emit('npcdead', e.key, byMe); }
   else { if (e.spawn) { e.spawn.left = (e.spawn.left || 1) - 1; if (e.spawn.left <= 0) S.world.dead[e.spawn.id] = dayOf(); } if (e.dkey) S.world.dead[e.dkey] = dayOf();
     if (d.undead || d.ghostly || d.model?.[0] === 'spirit' || e.team === 'summon') { V.poof(e.x, e.y + 1, e.z, d.ghostly ? [.6, .85, 1] : [.52, .42, .68]); if (d.model?.[1]?.kind === 'skeleton' && !d.model[1].body) V.bones(e.x, e.y, e.z); X.sfx?.('poof'); }
     if (d.owned && byMe) Gm.commit('livestock', 30, null); }
-  if (byMe) { S.stats.kills++; if (fxHas(e, 'bindspirit') && R.itemCount('wicklamp')) { R.removeItem('wicklamp'); R.addItem(X.spiritFor ? X.spiritFor(e) : 'wicklamp_lit'); X.toast?.('One of your wick-lamps has lit up. There is something burning in it.'); R.gain('binding', 8); } }
+  if (byMe) { S.stats.kills++; if (fxHas(e, 'bindspirit') && R.itemCount('wicklamp')) { R.addItem(X.spiritFor ? X.spiritFor(e) : 'wicklamp_lit', 1, R.takeItem('wicklamp')); X.toast?.('One of your wick-lamps has lit up. There is something burning in it.'); R.gain('binding', 8); } }
   if (G.lockOn === e) G.lockOn = null; emit('kill', e, byMe);
 }
 
@@ -594,7 +633,7 @@ export function castSpell(id, o = {}) {
         if (t.t === 'npc' && t.law && !sp.illegal && sp.fx[0][0] !== 'charm' && sp.fx[0][0] !== 'calm') Gm.commit('assault', 0, t); } X.sfx?.('cast'); }
     else if (sp.kind === 'summon') { const a = p.yaw + rnd(-.6, .6), at = summonSite(p, a, 2), e = Gm.spawnMob(sp.summon, at.x, at.z, { team: 'summon' }); e.timer = sp.dur * (sp.sch === 'druid' && R.hasPerk('druid', 4) ? 2 : sp.sch === 'necro' && R.hasPerk('necro', 4) ? 99 : 1) * (X.summonDurK?.(sp) ?? 1); e.lvl = Math.round(e.lvl * (.8 + sv * .006) * (sp.lvlK || 1)); X.onSummon?.(e, sp); X.spellAt?.(sp, e); V.poof(e.x, e.y + 1, e.z, sp.col); X.sfx?.('poof');
       if (G.ents.filter(q => q.team === 'summon' && !q.dead).length > 4) { X.toast?.('You have five bound already. The second article of the Law says four.', 'warn', 'horde'); Gm.commit('horde', 0); } }
-    else if (sp.kind === 'corpse') { let t = null, bd = 9; for (const e of G.ents) if (e.dead && !e.raised && e.t !== 'pc' && !e.def?.ghostly && dist(e, p) < bd && clearSight(p, e)) { bd = dist(e, p); t = e; } if (!t) { X.toast?.('There is nobody here to ask.', 'warn'); ok = false; } else { t.dead = false; t.deadT = 0; t.hp = t.hpMax * .7; t.team = 'summon'; t.hostilePC = false; t.raised = true; t.timer = sp.dur; t.loot = []; t.ai = { st: 'idle', t: 0 }; t.fx = []; X.spellAt?.(sp, t); V.poof(t.x, t.y + 1, t.z, sp.col); X.sfx?.('poof'); } }
+    else if (sp.kind === 'corpse') { let t = null, bd = 9; for (const e of G.ents) if (e.dead && !e.raised && e.t !== 'pc' && !e.def?.ghostly && dist(e, p) < bd && clearSight(p, e)) { bd = dist(e, p); t = e; } if (!t) { X.toast?.('There is nobody here to ask.', 'warn'); ok = false; } else { t.dead = false; t.deadT = 0; t.hp = t.hpMax * .7; t.team = 'summon'; t.hostilePC = false; t.raised = true; t.timer = sp.dur; t.ai = { st: 'idle', t: 0 }; t.fx = []; X.spellAt?.(sp, t); V.poof(t.x, t.y + 1, t.z, sp.col); X.sfx?.('poof'); } }
     else if (sp.kind === 'unlock') { const f = G.focus?.ob; if (f && f.lock && !S.world.unlocked[f.lockId || f.cid] && f.lock <= sp.lvl + (sv >= 75 ? 1 : 0)) { S.world.unlocked[f.lockId || f.cid] = 1; X.sfx?.('lock'); X.toast?.('The lock opens.'); if (f.owner) Gm.commit('lockpick', 0); } else { X.toast?.(f?.lock ? 'It is not strong enough for this lock.' : 'There is nothing locked in front of you.', 'warn'); ok = false; } }
     else if (sp.kind === 'mark') { S.mark = { cell: G.cell.id, x: p.x, z: p.z, back: G.cell.backTo }; X.toast?.('You will remember this place.'); }
     else if (sp.kind === 'return') { if (!S.mark) { X.toast?.('You have not marked anywhere.', 'warn'); ok = false; } else { V.poof(p.x, p.y + 1, p.z, sp.col); Gm.enterCell(S.mark.cell, { x: S.mark.x, z: S.mark.z, back: S.mark.back }); X.spellAt?.(sp, p); } }
@@ -644,7 +683,7 @@ function mobSwing(e, tgt, d) {
 export function updateAI(e, dt) {
   const A = e.ai, d = e.def || {}, p = P(), n = e.npc, hum = e.model.kind === 'human'; A.alertT = Math.max(0, (A.alertT || 0) - dt); e.cd = Math.max(0, e.cd - dt);
   if (e.ridden) return;      // somebody else is doing the thinking
-  if (e.timer !== undefined) { e.timer -= dt; if (e.timer <= 0 && !e.dead) { V.poof(e.x, e.y + 1, e.z); e.remove = true; return; } }
+  if (e.timer !== undefined) { e.timer -= dt; if (e.timer <= 0 && !e.dead) { V.poof(e.x, e.y + 1, e.z); if (e.raised) kill(e); else e.remove = true; return; } }
   if (e.stun > 0 || fxHas(e, 'hold')) { e.stun = Math.max(0, (e.stun || 0) - dt); e.an.speed = 0; return; }
   if (e.kbT > 0) { e.kbT -= dt; e.x += e.vx * dt; e.z += e.vz * dt; G.cell.col.resolve(e, e.r); e.vx *= .85; e.vz *= .85; }
   // a blow in progress

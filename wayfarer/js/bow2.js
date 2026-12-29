@@ -25,7 +25,7 @@ import { GB } from './geo.js';
 const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
 export const fp = () => !!S.opts?.fp && !G.creator && !G.titleCam;
 const bowOut = () => { const w = ITEMS[S.eq?.weapon]; return w?.wtype === 'bow'; };
-X.fpToggle = () => { S.opts = S.opts || {}; S.opts.fp = !S.opts.fp; R.keepOpts?.(); X.toast?.(S.opts.fp ? 'First person. Press B to go back.' : 'Third person.'); };
+X.fpToggle = () => { S.opts = S.opts || {}; S.opts.fp = !S.opts.fp; R.keepOpts?.(); X.toast?.(S.opts.fp ? 'First person. Switch view again to go back.' : 'Third person.'); };
 
 // ---------- the crosshair ----------
 let xh = null, hitT = 0, hitHead = false, cleanT = 0;

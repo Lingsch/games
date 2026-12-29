@@ -28,10 +28,20 @@ X.plant = (e, id) => {
 // ---------- telling the Warden ----------
 const framed = () => Object.keys(S.npc).filter(k => NPCS[k] && k !== 'ilse' && (S.npc[k].hot || 0) > 0 && !(S.npc[k].jail > dayOf()) && npcAlive(k));
 function report(k) {
-  const st = S.npc[k], n = NPCS[k], days = k === 'thorne' ? 1 : 3; st.jail = dayOf() + days;
-  for (const [id, , origins] of (st.pocket || [])) if (origins?.length)
+  if (!framed().includes(k)) return null;
+  const st = S.npc[k], n = NPCS[k], days = k === 'thorne' ? 1 : 3;
+  // A search seizes the marked copies, even in a mixed stack. Leave the
+  // owner's money, personal belongings and any clean copies in the pocket.
+  for (const row of st.pocket || []) {
+    const [id, , origins] = row;
+    if (!origins?.length) continue;
     R.putRow(S.world.cont.evidence ||= [], id, origins.length, origins);
-  st.hot = 0; st.pocket = (st.pocket || []).filter(a => a[0] === 'gold');      // the search takes everything
+    row[1] -= origins.length;
+    row.length = 2;
+  }
+  st.hot = 0;
+  st.pocket = (st.pocket || []).filter(a => a[1] > 0);
+  st.jail = dayOf() + days;
   S.stats.framed = (S.stats.framed || 0) + 1; Q.pay(10); window.__framed = k;
   return { lines: k === 'thorne' ? ['Aurelian Gharro? With stolen goods on him? I have been waiting for nine years for somebody to say that to me.', 'He will be out by supper tomorrow, he has a man for it. But he will have had to sit on that bench. Here is ten coin. You have sharp eyes.']
     : n.guard ? ['It is one of mine. I see.', 'I will see to it. It will be three days in the cells, and I shall have to talk to his wife. Here is ten coin. I do not like this, and I would like you to be very sure.']

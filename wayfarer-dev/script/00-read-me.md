@@ -11,11 +11,11 @@ Who says what, in the lives lines: *to a stranger* is a first meeting; *to someo
 | File | What is in it | Lines | Words |
 |---|---|---|---|
 | 01-lives.md | Lives: what anyone can have lived | 788 | 17948 |
-| 02-the-vale.md | The Vale | 17427 | 327761 |
+| 02-the-vale.md | The Vale | 17447 | 328035 |
 | 03-north-salt-coast.md | The north: the Salt Coast | 981 | 22048 |
 | 04-west-red-reach.md | The west: the Red Reach | 548 | 13267 |
 | 05-south-thornwild.md | The south: the Thornwild | 323 | 7572 |
-| 06-east-cinderlands.md | The east: the Cinderlands | 276 | 7171 |
+| 06-east-cinderlands.md | The east: the Cinderlands | 280 | 7268 |
 | 07-world.md | The whole world: the lands' fall, the long story, items, books and spells | 816 | 11106 |
 | 10-far-lands-shared.md | The Far Lands: shared by every zone | 1925 | 31855 |
 | 11-far-frost.md | The Far Lands: the Frozen Marches | 138 | 1255 |

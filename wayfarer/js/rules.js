@@ -37,7 +37,7 @@ function retireAppleClue(save){
   ]);
   if(save.journal)save.journal=save.journal.filter(entry=>!retired.has(entry.t));
 }
-export function load() { try { const t = localStorage.getItem(KEY); if (!t) return false; const o = JSON.parse(t); if (!o || !o.skills || (o.v || 1) < SAVE_V) return false; o.world.drops = o.world.drops || []; o.runed = o.runed || {}; { const sk = o.skills, cp = (to, from) => { if (!sk[to] && sk[from]) sk[to] = { ...sk[from] }; }; cp('axe', 'hafted'); cp('mace', 'hafted'); cp('blast', 'elem'); cp('touch', 'elem'); cp('shaping', 'elem'); for (const k of SKILL_KEYS) if (!sk[k]) sk[k] = { v: 5, xp: 0 }; o.maj = (o.maj || []).map(k => k === 'hafted' ? 'mace' : k === 'elem' ? 'blast' : k); } o.attr = o.attr || attrStart(o.people); o.opts = { ...(o.opts || {}), ...deviceOpts() }; retireAppleClue(o); X.settleWear?.(o.eq); setState(o); X.gradeScan?.(); X.enchScan?.(); X.spellScan?.(); return true; } catch (e) { console.warn('load failed', e); return false; } }
+export function load() { try { const t = localStorage.getItem(KEY); if (!t) return false; const o = JSON.parse(t); if (!o || !o.skills || (o.v || 1) < SAVE_V) return false; o.world.drops = o.world.drops || []; o.runed = o.runed || {}; { const sk = o.skills, cp = (to, from) => { if (!sk[to] && sk[from]) sk[to] = { ...sk[from] }; }; cp('axe', 'hafted'); cp('mace', 'hafted'); cp('blast', 'elem'); cp('touch', 'elem'); cp('shaping', 'elem'); for (const k of SKILL_KEYS) if (!sk[k]) sk[k] = { v: 5, xp: 0 }; o.maj = (o.maj || []).map(k => k === 'hafted' ? 'mace' : k === 'elem' ? 'blast' : k); } o.attr = o.attr || attrStart(o.people); o.opts = { ...(o.opts || {}), ...deviceOpts() }; retireAppleClue(o); X.settleWear?.(o.eq); setState(o); trimPair(); X.gradeScan?.(); X.enchScan?.(); X.spellScan?.(); return true; } catch (e) { console.warn('load failed', e); return false; } }
 const OPTS = 'wayfarer-opts';
 export const deviceOpts = () => { try { return JSON.parse(localStorage.getItem(OPTS) || '{}') || {}; } catch (e) { return {}; } };
 export const keepOpts = () => { try { localStorage.setItem(OPTS, JSON.stringify(S.opts || {})); } catch (e) { /* no storage: the setting lasts for this visit */ } };
@@ -136,6 +136,14 @@ export function takeRow(row, n, source = false, hotFirst = false) {
 }
 // whoever asks for fish does not mind which kind
 export const FISHES = ['f_fish', 'f_mack', 'f_cod', 'f_bream', 'f_carp', 'f_reef'], fishCount = () => FISHES.reduce((a, k) => a + itemCount(k), 0), takeFish = n => { for (const k of FISHES) { const m = Math.min(n, itemCount(k)); if (m > 0) { removeItem(k, m); n -= m; } } };
+// Two hands can share an item type, but they cannot share the last copy.
+// Also repair saves made after a partial seizure by an older build.
+function trimPair() {
+  const id = S.eq?.left;
+  if (!id || S.eq.weapon !== id || itemCount(id) >= 2) return false;
+  delete S.eq.left;
+  return true;
+}
 // Return the marks travelling with this quantity, or null on failure.
 // Everyday use spends clean stock first. Fences take stolen stock first.
 // An owner can instead request the exact unit by its mark.
@@ -152,6 +160,7 @@ export function takeItem(id, n = 1, prefer = false) {
   e.n -= n;
   marked(e, a);
   if (e.n <= 0) { S.inv.splice(S.inv.indexOf(e), 1); let ch = false; for (const k in S.eq) if (S.eq[k] === id) { delete S.eq[k]; ch = true; } if (ch) X.regear?.(); }
+  else if (e.n === 1 && trimPair()) X.regear?.();
   return moved;
 }
 export function removeItem(id, n = 1) { return !!takeItem(id, n); }

@@ -1,6 +1,6 @@
 import { readMark } from './inscriptions.js';
 import { examine } from './examine.js';
-import { returnTarget, canReturn, inspectTarget, moveCursor, startMove, rotateMove, endMove } from './objects.js';
+import { returnTarget, canReturn, inspectTarget, moveCursor, steerCursor, pointDisplay, startMove, rotateMove, endMove } from './objects.js';
 // Wayfarer: the screen. Pictographs drawn here (no emoji, no icon packs), controls for keys, mouse and thumbs,
 // the small HUD, speech bubbles, and the frame every panel opens in.
 import * as THREE from './three.js';
@@ -89,24 +89,46 @@ function updateBubbles(dt) {
 // ---------- controls ----------
 const keys = {}; let mouseAtk = false, mouseAlt = false, tAtk = false, tAlt = false, tJmp = false, tCast = false, stickId = null, sx = 0, sy = 0, camId = null, cmx = 0, cmy = 0, dragging = false;
 const tap = {};      // one-frame presses, read then cleared by poll()
-let eAt = 0;      // when E went down on something that can be lifted as well as used
+let eAt = null;      // when E went down on something that can be lifted as well as used
 // Interrupted presses must not become a delayed lift, dodge or spell
 // when a menu closes or the game regains focus.
+function cancelCharge(bow = true, spell = true) {
+  if (bow && G.player?.aim > 0) {
+    G.player.aim = 0;
+    X.bowRelease?.(G.player);
+  }
+  if (spell) X.cancelCast?.();
+}
 function releaseKeys() {
+  cancelCharge();
   for (const k in keys) delete keys[k];
   for (const k in tap) delete tap[k];
-  eAt = 0;
+  eAt = null;
   mouseAtk = mouseAlt = false;
 }
 // Standard gamepads feed the same movement and combat paths as keyboard and touch.
-const padKeys = { confirm:0, back:1, use:2, cast:3, block:6, attack:7, nearby:5, menu:9,
+const padKeys = { confirm:0, back:1, use:2, cast:3, block:6, attack:7, nearby:5, aim:4, shortcuts:8, menu:9,
   run:10, target:11, up:12, down:13, left:14, right:15 };
 let padMotion = null, padIndex = -1, padButtons = 0, padContext = null, padNeedsRelease = true;
+let padAiming = false, padPointing = false, padGrab = false, padUse = null, padActive = false, inspecting = null;
+let touchAim = false;
+function leavePadAim() {
+  if (!padPointing) return;
+  if (padGrab) endMove();
+  padGrab = padPointing = false;
+  G.input.precise = !!keys.KeyZ || touchAim;
+}
 const padStick = value => {
   const v = Number.isFinite(value) ? clamp(value, -1, 1) : 0;
   return Math.abs(v) <= .18 ? 0 : Math.sign(v) * (Math.abs(v) - .18) / .82;
 };
 function resetPad() {
+  if (padMotion?.attack || padMotion?.cast)
+    cancelCharge(padMotion.attack && !mouseAtk && !tAtk && !keys.KeyJ, padMotion.cast && !tCast && !keys.KeyQ);
+  padAiming = false;
+  leavePadAim();
+  X.padLock?.(0, false, false);
+  padUse = null;
   padMotion = null;
   padButtons = 0;
   padNeedsRelease = true;
@@ -129,6 +151,15 @@ function padMenu(root, pressed) {
     exit?.click();
     return;
   }
+  if ((left || right) && focus?.matches('select') && root.contains(focus)) {
+    let i = focus.selectedIndex;
+    do { i += right ? 1 : -1; } while (focus.options[i]?.disabled);
+    if (focus.options[i]) {
+      focus.selectedIndex = i;
+      focus.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    return;
+  }
   if ((left || right) && focus?.matches('input[type="range"]') && root.contains(focus)) {
     if (right) focus.stepUp(); else focus.stepDown();
     focus.dispatchEvent(new Event('input', { bubbles: true }));
@@ -139,9 +170,62 @@ function padMenu(root, pressed) {
     const i = at < 0 ? (previous ? options.length - 1 : 0) : (at + (previous ? -1 : 1) + options.length) % options.length;
     focusPadOption(options[i]);
   } else if (pressed(padKeys.confirm) && options.length) {
-    if (at >= 0) focus.click();
+    if (at >= 0) {
+      const name = G.menu, path = pathOf(root, focus);
+      focus.click();
+      // A setting or inventory selection can rebuild the current card.
+      // Restore only the same action and item. Never hop to its replacement.
+      const next = $('modal').firstElementChild;
+      if (path && next && root !== next && name === G.menu && name !== 'talk' &&
+          menuKey(name, root) === menuKey(name, next) && document.activeElement === document.body) {
+        const el = atPath(next, path);
+        if (el && !el.matches(':disabled,.off,[aria-disabled="true"]') && el.tagName === focus.tagName &&
+            (focus.id || focus.dataset.a) && el.id === focus.id &&
+            JSON.stringify(el.dataset) === JSON.stringify(focus.dataset) &&
+            el.getClientRects().length) focusPadOption(el);
+      }
+    }
     else focusPadOption(options[0]);
   }
+}
+// View pauses play while choosing. Activate only after closing so spell and
+// item handling use the ordinary hotbar, including ownership and cooldowns.
+function shortcuts() {
+  const slots = S.hot.map((h, i) => {
+    if (!h) return '';
+    const spell = h.t === 'spell', name = spell ? SPELLS[h.id]?.n : ITEMS[h.id]?.name;
+    if (!name) return '';
+    const n = spell ? null : R.itemCount(h.id);
+    return `<button data-a="slot" data-i="${i}" ${n === 0 ? 'disabled' : ''}>${i + 1} · ${esc(name)}${spell ? ' · Cast' : ' × ' + n}</button>`;
+  }).join('');
+  const actions = [
+    ['Switch view', () => X.fpToggle?.()], ['Draw or sheathe', () => X.sheath?.()],
+    ['Two-handed casting', () => X.dualToggle?.()], ['Wait', () => X.wait?.()],
+    ['Throw weapon', () => X.throwWeapon?.()], ['Use daily power', () => Gm.usePower()]
+  ];
+  const panel = card({ title:'Quick actions', sub:'A chooses · B goes back',
+    body:`<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${slots}
+    ${actions.map(([name],i)=>`<button data-a="act" data-i="${i}">${name}</button>`).join('')}</div>` });
+  bind(panel, {
+    slot: d => { close(); hotUse(+d.i); },
+    act: d => { close(); actions[+d.i][1](); }
+  });
+  open(panel, {name:'shortcuts'});
+  focusPadOption(panel.querySelector('button[data-i]:enabled'));
+}
+function canLift() {
+  return G.focus?.thing && !G.player.carry && X.thingInfo?.(G.focus.thing)?.two;
+}
+function usePad(pressed, held) {
+  if (pressed) {
+    if (!canLift()) return Gm.interact();
+    padUse = {thing:G.focus.thing, at:performance.now()};
+  }
+  if (!padUse) return;
+  // Never apply the release to a different item as the player walks past it.
+  if (padUse.thing !== G.focus?.thing || !canLift()) { padUse = null; return; }
+  if (performance.now() - padUse.at > 330) { padUse = null; X.useTwo?.(); }
+  else if (!held) { padUse = null; Gm.interact(); }
 }
 export function pollPad(dt = 1 / 60) {
   if (!navigator.getGamepads || document.hidden || !document.hasFocus()) {
@@ -158,6 +242,7 @@ export function pollPad(dt = 1 / 60) {
     return;
   }
   if (!pad) {
+    padActive = false;
     padIndex = -1;
     resetPad();
     return;
@@ -181,8 +266,22 @@ export function pollPad(dt = 1 / 60) {
   const justPressed = bits & ~padButtons;
   padButtons = bits;
   const pressed = id => !!(justPressed & (1 << id)), held = id => !!(bits & (1 << id));
+  if (justPressed || axes.some(Boolean)) padActive = true;
   if (root) {
     padMotion = null;
+    if (G.menu === 'lock' && X.padLock) {
+      const step = Number(pressed(padKeys.right)) - Number(pressed(padKeys.left));
+      const button = held(padKeys.confirm) || held(padKeys.attack);
+      if (pressed(padKeys.back) || pressed(padKeys.menu)) { close(); return; }
+      X.padLock(step * 3 + axes[0] * dt * 95, button,
+        pressed(padKeys.confirm) || pressed(padKeys.attack));
+      return;
+    }
+    if (inspecting && G.menu === 'examine') {
+      if (axes[2] || axes[3]) inspecting.turn(axes[2]*dt*3, axes[3]*dt*3);
+      if (pressed(padKeys.attack)) inspecting.zoom(1.25);
+      if (pressed(padKeys.block)) inspecting.zoom(.8);
+    }
     if (justPressed) {
       wake();
       padMenu(root, pressed);
@@ -196,15 +295,49 @@ export function pollPad(dt = 1 / 60) {
   if (justPressed) wake();
   padMotion = { x: axes[0], y: -axes[1], sprint: held(padKeys.run), attack: held(padKeys.attack),
     block: held(padKeys.block), jump: held(padKeys.confirm), cast: held(padKeys.cast) };
+  if (pressed(padKeys.menu)) { resetPad(); X.menu?.('items'); return; }
+  if (pressed(padKeys.shortcuts) && !G.fishing && !G.busk) { resetPad(); shortcuts(); return; }
+  if (pressed(padKeys.nearby)) { X.nearby?.(); if (isOpen()) { resetPad(); return; } }
+  // Releasing LB before RT cancels placement. Require neutral before
+  // returning to combat so the held trigger cannot strike the merchant.
+  if (held(padKeys.aim) && !G.fishing) {
+    if (!padAiming) cancelCharge();
+    padAiming = true;
+    padUse = null;
+    padMotion.attack = padMotion.block = padMotion.jump = padMotion.cast = false;
+    // Reserve chords even before art streams in, and in low-detail rooms.
+    if (!steerCursor(axes[2], axes[3], dt, !padPointing)) {
+      leavePadAim();
+      if (pressed(padKeys.aim)) X.toast?.('No detailed display here. Use RB for Nearby.', '', 'padAim');
+      return;
+    }
+    padPointing = G.input.precise = true;
+    if (pressed(padKeys.attack)) padGrab = startMove(true);
+    if (padGrab) {
+      if (pressed(padKeys.left)) rotateMove(-1);
+      if (pressed(padKeys.right)) rotateMove(1);
+      if (!held(padKeys.attack)) { endMove(true); padGrab = false; }
+    } else if (pressed(padKeys.cast)) showObject();
+    else if (pressed(padKeys.back)) returnTarget();
+    else if (pressed(padKeys.use)) {
+      pointDisplay();
+      if (G.focus?.precise) Gm.interact();
+    }
+    return;
+  }
+  if (padAiming) {
+    padAiming = false;
+    leavePadAim();
+    if (bits) { resetPad(); return; }
+  }
   const lookStep = 330 * dt;
   G.input.camDX += axes[2] * lookStep;
   G.input.camDY += axes[3] * lookStep;
-  if (pressed(padKeys.menu)) { resetPad(); X.menu?.('items'); return; }
-  if (pressed(padKeys.nearby)) { X.nearby?.(); if (isOpen()) { resetPad(); return; } }
   if (pressed(padKeys.confirm)) tap.jump = 1;
   if (pressed(padKeys.back)) tap.roll = 1;
   if (pressed(padKeys.cast)) tap.cast = 1;
-  if (pressed(padKeys.use)) Gm.interact();
+  usePad(pressed(padKeys.use), held(padKeys.use));
+  if (isOpen()) return;
   if (pressed(padKeys.target)) Gm.toggleLock();
   if (pressed(padKeys.up)) tap.sneak = 1;
   if (pressed(padKeys.down)) hotUse(2);
@@ -213,7 +346,8 @@ export function pollPad(dt = 1 / 60) {
 }
 
 export function poll() {
-  if (eAt && performance.now() - eAt > 330) { eAt = 0; X.useTwo?.(); }
+  if (eAt && eAt.thing !== G.focus?.thing) eAt = null;
+  if (eAt && performance.now() - eAt.at > 330) { eAt = null; X.useTwo?.(); }
   const I = G.input; let mx = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + sx + (padMotion?.x ?? 0), my = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) + sy + (padMotion?.y ?? 0);
   I.mx = clamp(mx, -1, 1); I.my = clamp(my, -1, 1); I.sprint = !!(keys.ShiftLeft || keys.ShiftRight || padMotion?.sprint) || (G.touch && Math.hypot(sx, sy) > .96 && !G.player?.sneak);
   const atk = mouseAtk || tAtk || !!(keys.KeyJ || padMotion?.attack); I.atkDown = atk && !I.atk || !!tap.atk; I.atk = atk; I.alt = mouseAlt || tAlt || !!(keys.KeyK || padMotion?.block);
@@ -223,27 +357,28 @@ export function poll() {
 function hotUse(i) { const h = S.hot[i]; if (!h) return; if (h.t === 'spell') { S.spell = h.id; tap.cast = 1; hotDirty = true; } else if (R.itemCount(h.id)) { R.useItem(h.id); hotDirty = true; } else X.toast('None left.', 'warn', 'none'); }
 export function initInput() {
   const cv = $('c');
-  addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; wake(); const c = e.code; if (c === 'Tab' || c === 'Space' || c.startsWith('Arrow')) e.preventDefault(); if (e.repeat) return;
+  addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; padActive = false; wake(); const c = e.code; if (c === 'Tab' || c === 'Space' || c.startsWith('Arrow')) e.preventDefault(); if (e.repeat) return;
     if (G.creator) return; if (isOpen()) { if (G.menu === 'nearby' && nearbyKey(c)) return; if (c === 'Escape' || c === 'Tab') { const m = $('modal'); if (!m.querySelector('.card') || m.querySelector('.card > header .x')) close(); } else X.menuKey?.(c); return; } if (!G.player || $('title') && !$('title').classList.contains('hide')) return; keys[c] = true;
     if (c === 'KeyN') X.nearby();
     else if (c === 'KeyZ') G.input.precise = true;
     else if (c === 'KeyR' && G.input.precise) returnTarget();
     else if (c === 'KeyI' && G.input.precise) showObject();
-    else if (c === 'Space') tap.jump = 1; else if (c === 'KeyC' || c === 'ControlLeft') tap.sneak = 1; else if (c === 'KeyQ') tap.cast = 1; else if (c === 'KeyR') tap.roll = 1; else if (c === 'KeyV') X.throwWeapon?.(); else if (c === 'KeyE') { if (G.focus?.thing && !G.player.carry && X.thingInfo?.(G.focus.thing)?.two) eAt = performance.now(); else Gm.interact(); } else if (c === 'KeyF') Gm.toggleLock(); else if (c === 'KeyG') Gm.usePower(); else if (c === 'KeyT') X.wait?.(); else if (c === 'KeyX') X.sheath?.(); else if (c === 'KeyB') X.fpToggle?.(); else if (c === 'KeyH') X.dualToggle?.();
+    else if (c === 'Space') tap.jump = 1; else if (c === 'KeyC' || c === 'ControlLeft') tap.sneak = 1; else if (c === 'KeyQ') tap.cast = 1; else if (c === 'KeyR') tap.roll = 1; else if (c === 'KeyV') X.throwWeapon?.(); else if (c === 'KeyE') { if (canLift()) eAt = {at:performance.now(), thing:G.focus.thing}; else Gm.interact(); } else if (c === 'KeyF') Gm.toggleLock(); else if (c === 'KeyG') Gm.usePower(); else if (c === 'KeyT') X.wait?.(); else if (c === 'KeyX') X.sheath?.(); else if (c === 'KeyB') X.fpToggle?.(); else if (c === 'KeyH') X.dualToggle?.();
     else if (c === 'Tab' || c === 'KeyI' || c === 'Escape') X.menu?.('items'); else if (c === 'KeyM') X.menu?.('map'); else if (c === 'KeyL') X.menu?.('journal'); else if (c === 'KeyP') X.menu?.('magic'); else if (c === 'KeyU') X.menu?.('skills'); else if (c === 'F5') { e.preventDefault(); R.save(); X.toast('Saved.'); }
     else if (/^Digit[1-8]$/.test(c)) hotUse(+c.slice(5) - 1); });
-  addEventListener('keyup', e => { delete keys[e.code]; if (e.code === 'KeyE' && eAt) { eAt = 0; if (!isOpen()) Gm.interact(); } if (e.code === 'KeyZ') { endMove(); G.input.precise = false; } });
+  addEventListener('keyup', e => { delete keys[e.code]; if (e.code === 'KeyE' && eAt) { const use = eAt.thing === G.focus?.thing; eAt = null; if (use && !isOpen()) Gm.interact(); } if (e.code === 'KeyZ' && !padPointing) { endMove(); G.input.precise = touchAim; } });
   addEventListener('blur', () => { endMove(); G.input.precise = false; releaseKeys(); resetPad(); });
-  cv.addEventListener('mousedown', e => { wake(); if (G.touch || isOpen() || G.creator) return; if (e.button === 0 && startMove()) return; if (document.pointerLockElement !== cv) { dragging = true; try { const pr = cv.requestPointerLock(); if (pr && pr.catch) pr.catch(() => {}); } catch (er) { /* fine */ } if (e.button === 0) return; } if (e.button === 0) mouseAtk = true; else if (e.button === 2) mouseAlt = true; else if (e.button === 1) Gm.toggleLock(); });
+  cv.addEventListener('mousedown', e => { padActive = false; wake(); if (G.touch || isOpen() || G.creator) return; if (e.button === 0 && startMove()) return; if (document.pointerLockElement !== cv) { dragging = true; try { const pr = cv.requestPointerLock(); if (pr && pr.catch) pr.catch(() => {}); } catch (er) { /* fine */ } if (e.button === 0) return; } if (e.button === 0) mouseAtk = true; else if (e.button === 2) mouseAlt = true; else if (e.button === 1) Gm.toggleLock(); });
   addEventListener('mouseup', e => { if (e.button === 0) endMove(true); dragging = false; if (e.button === 0) mouseAtk = false; else if (e.button === 2) mouseAlt = false; });
   addEventListener('mousemove', e => { if (isOpen() || G.touch || moveCursor(e)) return; if (document.pointerLockElement === cv || dragging) { G.input.camDX += e.movementX; G.input.camDY += e.movementY; } });
   cv.addEventListener('wheel', e => { if (!rotateMove(e.deltaY)) G.input.zoom += Math.sign(e.deltaY); e.preventDefault(); }, { passive: false }); cv.addEventListener('contextmenu', e => e.preventDefault());
   // thumbs
-  const setTouch = () => { if (!G.touch) { G.touch = true; document.body.classList.add('touch'); hotDirty = true; } };
+  const setTouch = () => { padActive = false; if (!G.touch) { G.touch = true; document.body.classList.add('touch'); hotDirty = true; } };
   if (matchMedia('(pointer: coarse)').matches) setTouch();
   const aim = $('bAim'), inspect = $('bInspect');
   const setTouchAim = active => {
-    G.input.precise = active;
+    touchAim = active;
+    G.input.precise = active || padPointing || !!keys.KeyZ;
     aim.setAttribute('aria-pressed', String(active));
     aim.classList.toggle('on', active);
     inspect.hidden = !active;
@@ -321,7 +456,7 @@ X.nearby = preferred => {
       <span class="n">${esc(v.name)}${sub ? '<small>' + esc(sub) + '</small>' : ''}</span>
       <b style="color:var(--${v.red ? 'red' : 'acc'})">${esc(verb)}</b></button>`;
   }).join('') + '</div>';
-  const panel = card({title:'Nearby', sub:G.touch ? 'Choose an action' : '↑ ↓ Choose · Enter · Esc', cls:'sm', body});
+  const panel = card({title:'Nearby', sub:G.touch ? 'Choose an action' : padActive ? 'D-pad chooses · A confirms · B goes back' : '↑ ↓ Choose · Enter · Esc', cls:'sm', body});
   bind(panel, { choose: d => {
     const row = rows[+d.id];
     if (!row || G.menu !== 'nearby') return;
@@ -335,7 +470,7 @@ X.nearby = preferred => {
     G.focus = live;
     Gm.interact();
   }});
-  eAt = 0;
+  eAt = null;
   open(panel, {name:'nearby'});
   if (!G.touch) panel.querySelector('[data-a="choose"]:enabled')?.focus();
 };
@@ -369,8 +504,9 @@ X.hud = dt => {
   const t = G.lockOn || (p.lastHit && !p.lastHit.dead && !p.lastHit.gone && G.combatT > 0 ? p.lastHit : null), tg = $('tgt'); if (t && !t.dead) { tg.classList.remove('hide'); const nm = (G.lockOn === t ? '◎ ' : '') + t.name; if (tg.dataset.n !== nm) { tg.dataset.n = nm; $('tgtN').textContent = nm; } setW('tgtB', t.hp / t.hpMax); } else tg.classList.add('hide');
   const f = G.focus, more = f?.more && !G.menu && !G.input.precise && !p.carry && !p.swim && !p.boat &&
     !p.ride && !p.glide && !p.climb && !G.cut && !(G.combatT > 0) && !G.lockOn && !G.busk && !G.fishing;
-  const fk = f ? (more ? 'more-' : '') + (f.ent ? f.ent.id + (f.ent.dead ? 'd' : '') + (p.sneak ? 's' : '') : (f.ob.id || f.ob.cid || f.ob.name) + (f.ob.kind === 'display' ? Gm.focusInfo(f).verb : '') + (f.ob.gone ? 'g' : '')) + '|' + (G.menu ? 1 : 0) : 'none' + (G.menu ? 1 : 0);
-  const pr = $('prompt'); if (fk !== lastFocus || (f && (G.time * 2 | 0) !== (lastW.pt | 0))) { lastFocus = fk; lastW.pt = G.time * 2; const info = !G.menu && Gm.focusInfo(f); if (!info) pr.classList.add('hide'); else { pr.classList.remove('hide'); pr.classList.toggle('red', !!info.red); pr.classList.toggle('two', !!(info.two && G.touch)); const html = `<b>${esc(info.name)}</b><span>${G.touch ? '' : '<kbd>E</kbd>'}<em>${esc(info.verb)}</em>${info.two && !G.touch ? ` · <kbd>hold E</kbd><em>${esc(info.two)}</em>` : ''}${f?.precise && !G.touch && !f.tooFar && info.verb!=='Move closer' ? ' · <kbd>I</kbd> Examine' : ''}${f?.precise && canReturn(f.ob) ? ' · <kbd>R</kbd> Put back' : ''}${info.sub ? ' · ' + esc(info.sub) : ''}${info.val ? ` · worth ${info.val}` : ''}${more ? ` <button class="flat" data-nearby style="font-size:12px;padding:3px 8px;min-height:${G.touch ? 36 : 24}px">${G.touch ? '' : '<kbd>N</kbd>'}Nearby</button>` : ''}</span>${info.two && G.touch ? `<button data-two>${esc(info.two)}</button>` : ''}`; if (html !== lastW.html || pr.dataset.k !== fk) { lastW.html = html; pr.dataset.k = fk; pr.innerHTML = html; } } } mark(f);
+  const pad = padActive && !G.touch;
+  const fk = f ? (pad ? 'pad-' : '') + (more ? 'more-' : '') + (f.ent ? f.ent.id + (f.ent.dead ? 'd' : '') + (p.sneak ? 's' : '') : (f.ob.id || f.ob.cid || f.ob.name) + (f.ob.kind === 'display' ? Gm.focusInfo(f).verb : '') + (f.ob.gone ? 'g' : '')) + '|' + (G.menu ? 1 : 0) : 'none' + (G.menu ? 1 : 0);
+  const pr = $('prompt'); if (fk !== lastFocus || (f && (G.time * 2 | 0) !== (lastW.pt | 0))) { lastFocus = fk; lastW.pt = G.time * 2; const info = !G.menu && Gm.focusInfo(f); if (!info) pr.classList.add('hide'); else { pr.classList.remove('hide'); pr.classList.toggle('red', !!info.red); pr.classList.toggle('two', !!(info.two && G.touch)); const html = `<b>${esc(info.name)}</b><span>${G.touch ? '' : pad ? '<kbd>X</kbd>' : '<kbd>E</kbd>'}<em>${esc(info.verb)}</em>${info.two && !G.touch ? ` · <kbd>hold ${pad ? 'X' : 'E'}</kbd><em>${esc(info.two)}</em>` : ''}${f?.precise && !G.touch && !f.tooFar && info.verb!=='Move closer' ? ` · <kbd>${pad ? 'Y' : 'I'}</kbd> Examine` : ''}${f?.precise && canReturn(f.ob) ? ` · <kbd>${pad ? 'B' : 'R'}</kbd> Put back` : ''}${info.sub ? ' · ' + esc(info.sub) : ''}${info.val ? ` · worth ${info.val}` : ''}${more ? ` <button class="flat" data-nearby style="font-size:12px;padding:3px 8px;min-height:${G.touch ? 36 : 24}px">${G.touch ? '' : pad ? '<kbd>RB</kbd>' : '<kbd>N</kbd>'}Nearby</button>` : ''}</span>${info.two && G.touch ? `<button data-two>${esc(info.two)}</button>` : ''}`; if (html !== lastW.html || pr.dataset.k !== fk) { lastW.html = html; pr.dataset.k = fk; pr.innerHTML = html; } } } mark(f);
   if (hotDirty) buildHot();
   fxT -= dt; if (fxT <= 0) { fxT = .5; const seen = {}; let h = ''; for (const q of p.fx) { if (seen[q.id]) continue; seen[q.id] = 1; const e = EFFECTS[q.id]; if (!e) continue; h += `<span class="${e.bad ? 'bad' : ''}">${e.n} ${q.t > 60 ? Math.round(q.t / 60) + 'm' : Math.ceil(q.t) + 's'}</span>`; } if (S.lvlReady) h += '<span>Level up ready</span>'; h += X.needChips?.() || ''; if (R.carried() > R.carryMax()) h += '<span class="bad">Overloaded</span>'; if (S.poisoned) h += '<span>Blade poisoned</span>'; $('fxrow').innerHTML = h; hotDirty = true; }
   drawCompass(); updateBubbles(dt);
@@ -382,7 +518,7 @@ export function showHud(on) { $('hud').classList.toggle('hide', !on); }
 function showObject() {
   const selection=inspectTarget();
   if (!selection) return;
-  const panel=card({title:esc(selection.name),sub:'Drag to turn · Scroll to zoom',
+  const panel=card({title:esc(selection.name),sub:padPointing ? 'Right stick turns · LT and RT zoom' : 'Drag to turn · Scroll to zoom',
     body:'<canvas width="512" height="512" style="display:block;width:min(100%,56vh);height:auto;margin:auto;cursor:grab;touch-action:none;border-radius:14px"></canvas>',
     foot:'<button data-a="out">Zoom out</button><button data-a="in">Zoom in</button><button data-a="reset">Reset</button><button data-a="close">Done</button>'});
   panel.style.width='min(540px,96vw)';
@@ -402,7 +538,8 @@ function showObject() {
   $('prompt').classList.add('hide');
   const cursor=$('objectCursor');
   if (cursor) cursor.hidden=true;
-  open(panel,{name:'examine',onClose:view.dispose});
+  inspecting = view;
+  open(panel,{name:'examine',onClose:()=>{ inspecting=null; view.dispose(); }});
 }
 
 // The normal key and lockpick routes remain available without the clues.

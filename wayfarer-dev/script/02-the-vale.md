@@ -4237,7 +4237,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `baskets·4a4ef4`: All right. I’ll tell Mum you’re still asking round.
 
 ### bow2.js (2 lines)
-- `bow2·441762`: First person. Press B to go back.
+- `bow2·3dcbeb`: First person. Switch view again to go back.
 - `bow2·b08215`: Third person.
 
 ### brawl.js (22 lines)
@@ -11804,7 +11804,14 @@ Gd groundHere(vec3 tint){
 - `need·82552d`: I count wrong about once a week. It is always one.
 - `need·c6653b`: About that loaf
 
-### news.js (583 lines)
+### news.js (590 lines)
+- `news·766735`: The ward and the road east
+- `news·46a94c`: If Harron entrusted you with the ward after you recovered his notes, ask about the floor in his tower. You can take the challenge early or come back better prepared. At Deepforge, Thrain now sells a limited supply of fire wards, potions and arrows.
+- `news·339e48`: Spikes and blades can hit a companion only once per pass. The Watch no longer blames you for a companion killed by either trap.
+- `news·4565c0`: A trader’s pocket and shop now draw from the same stock and till. Raising a fallen trader a second time won’t refill the pockets. Stolen goods keep their history when you improve them.
+- `news·5f6621`: An alliance, an oath or a captured town can put a ruler over 70 percent immediately. The world remembers who got there first.
+- `news·87fd57`: On a controller, hold LB and point with the right stick. Y examines, RT moves and B puts things back. View opens quick actions. Hold A to turn a lock.
+- `news·84c3d9`: Open System and choose Performance to check how smoothly towns, fights and menus run on your device.
 - `news·f2ef09`: Under the bedroll
 - `news·4e4ea2`: Rest at the turnkeys’ fire before you face the Gaoler. There’s a bundle under the bedroll. An archer finds arrows, a fire caster finds mana draughts and the rest find a stamina draught.
 - `news·fb81a7`: The Gate Sergeant at Fort Kell and the Shift-Captain in the War Shaft go down sooner. The Sexton and the Kiln-Father put up more of a fight. Watch for a charge and step aside near a pillar.
@@ -12389,17 +12396,18 @@ Gd groundHere(vec3 tint){
 - `news·9eb99c`: <button data-a="earlier">Show earlier builds</button>
 - `news·574e0f`: <button data-a="close">Close</button>
 
-### objects.js (21 lines)
+### objects.js (22 lines)
 - `objects·e4937a`: Manifest HTTP 
 - `objects·395a1f`: Incompatible room manifest
 - `objects·5f7302`: Bad placement 
 - `objects·baed85`: Using original room
 - `objects·742a37`: s one big mesh. Fold their old triangles away, keeping the buffer
+- `objects·a88168`: D-pad left or right to rotate. Release RT on green to place. Release LB to cancel.
 - `objects·8330ae`: Buy the cottage before rearranging its furniture.
 - `objects·18143b`: The chair is occupied.
-- `objects·4a0af2`: Wheel to rotate. Release on green to place, or release Z to cancel.
-- `objects·1c4490`: Drag to clear table space or the floor by the hearth. Release Z to return.
-- `objects·1f7359`: Odda’s apple. Walk to carry, wheel to rotate. Green to place, release Z to return.
+- `objects·4a0af2` padHelp: Wheel to rotate. Release on green to place, or release Z to cancel.
+- `objects·1c4490` padHelp: Drag to clear table space or the floor by the hearth. Release Z to return.
+- `objects·1f7359` padHelp: Odda’s apple. Walk to carry, wheel to rotate. Green to place, release Z to return.
 - `objects·a1256f`: No clear space in reach. Item returned.
 - `objects·848bbf`: Shop is shut
 - `objects·618545`: Seller unavailable
@@ -12866,6 +12874,9 @@ Gd groundHere(vec3 tint){
 
 ### pack.js (1 lines)
 - `pack·7d83b4`: <button data-a="pkfav" data-id="${sel}">${P.fav[sel] ? 'Unstar' : 'Star'}</button></div></div>
+
+### performance.js (1 lines)
+- `performance·643080`: Paused menus
 
 ### perks.js (109 lines)
 - `perks·907c42`: Fire you throw does a third more harm.
@@ -14405,7 +14416,7 @@ Gd groundHere(vec3 tint){
 - `sagawords·31f4e9` listReturned: The name crossed out
 - `sagawords·64d835`: I watched them cross {a} off the list of the dead. They wore a hole in the paper.
 
-### screens.js (162 lines)
+### screens.js (163 lines)
 - `screens·43dfe7`:  · will not open
 - `screens·5e5550`: One moment. It is a long way down.
 - `screens·1e4e2f`: That journey was started before Build 13.4. Magic, skills and levelling have changed, and it will not open. Start a new journey.
@@ -14438,6 +14449,7 @@ Gd groundHere(vec3 tint){
 - `screens·0b249f`: 800 ${Math.max(11, W / 46)}px ui-rounded,system-ui,sans-serif
 - `screens·e1c0df`:  (off this map)
 - `screens·6445f4`: 800 ${Math.max(11, W / 50)}px ui-rounded,system-ui,sans-serif
+- `screens·367a73` foot: <button data-a="clear">Clear samples</button><button data-a="back">Back to System</button>
 - `screens·796a3b`: stay in the cells
 - `screens·d54bf7`: stays in the cells
 - `screens·069cc8`: tuft of grass cut
@@ -14480,8 +14492,8 @@ Gd groundHere(vec3 tint){
 - `screens·6ff309`: , 'How far the view turns when you drag.')}${rw('inv', 'target', 
 - `screens·7039bb`: the other way round
 - `screens·a2b068`: , 'Bare hides the clock and the quick slots until there is a fight.')}${rw('aimring', 'sword', 
-- `screens·c5aa8a`: , 'It lies on the ground, round whoever your next blow will go to.')}
-    ${hd('The picture')}${rw('qual', 'eye', 
+- `screens·128ad6`: , 'It lies on the ground, round whoever your next blow will go to.')}
+    ${hd('The picture')}${rw('performance', 'clock', 'Performance', 'Check startup and frame times on this device.')}${rw('qual', 'eye',
 - `screens·59cd3a`: , 'A phone stays cooler if it is lower.')}${rw('fps', 'clock', 
 - `screens·dc8346`: , 'With 30 the battery lasts longer.')}${rw('shade', 'star', 
 - `screens·07e5d4`: , 'The sun, the moon and every lamp throw them, and clouds pull theirs across the land.')}${rw('art', 'eye', 
@@ -14558,7 +14570,7 @@ Gd groundHere(vec3 tint){
 - `screens·b25e6d` foot: <button data-a="close">Leave it</button>
 - `screens·123b59`: If you try that again then I will break your hand.
 - `screens·26792d`: You had one pick left, and it has snapped.
-- `screens·dc3510`: ${R.itemCount('lockpick')} picks · ${G.touch ? 'slide to set the pick, hold the button to turn' : 'A and D set the pick, hold Space to turn'}. If it sticks, ease off and move the pick.
+- `screens·de3ea8`: ${R.itemCount('lockpick')} picks · ${controller ? 'left stick or D-pad to set the pick, hold A or RT to turn, B to leave' : G.touch ? 'slide to set the pick, hold the button to turn' : 'A and D set the pick, hold Space to turn'}. If it sticks, ease off and move the pick.
 - `screens·27e0cf`: Somebody shakes you awake, and tells you to leave.
 - `screens·b95c23`: Time passes.
 - `screens·2dacdd`: ${h} hour${h > 1 ? 's' : ''}, until about ${((hh + 11) % 12) + 1} ${hh < 12 ? 'in the morning' : hh < 18 ? 'in the afternoon' : 'at night'}
@@ -17040,12 +17052,21 @@ Gd groundHere(vec3 tint){
 - `treasure·1fa50f`: Treasure maps
 - `treasure·a475c0`: The X is on your map screen, and the line under the compass can follow it. It marks a mound of soft earth. A shovel opens it.
 
-### ui.js (49 lines)
+### ui.js (59 lines)
 - `ui·1f4fa9`: Something Written
 - `ui·a9a28d` foot: <button data-a="close">Put it down</button>
+- `ui·258a01`: <button data-a="slot" data-i="${i}" ${n === 0 ? 'disabled' : ''}>${i + 1} · ${esc(name)}${spell ? ' · Cast' : ' × ' + n}</button>
+- `ui·e11cae`: Draw or sheathe
+- `ui·3ddc54`: Two-handed casting
+- `ui·99dc3e`: Throw weapon
+- `ui·128256`: Use daily power
+- `ui·e47e80` title: Quick actions
+- `ui·b7c418` sub: A chooses · B goes back
+- `ui·81b8a9`: No detailed display here. Use RB for Nearby.
 - `ui·849853`: Move closer to the goods.
 - `ui·75e961`: Nothing in reach.
 - `ui·e82323`: Choose an action
+- `ui·b427cc`: D-pad chooses · A confirms · B goes back
 - `ui·1eadeb`: That choice has changed. Look again.
 - `ui·7114c5` hollin: Little Hollin
 - `ui·770787` graveyard: The Old Graveyard
@@ -17075,10 +17096,11 @@ Gd groundHere(vec3 tint){
 - `ui·9bce0e` hydrashore: The Burning Mere
 - `ui·c65c8e` titanseat: The Titan's Seat
 - `ui·214c33`: 800 26px ui-rounded,system-ui,sans-serif
-- `ui·5390f5`:  : ''}${f?.precise && !G.touch && !f.tooFar && info.verb!=='Move closer' ? ' · <kbd>I</kbd> Examine' : ''}${f?.precise && canReturn(f.ob) ? ' · <kbd>R</kbd> Put back' : ''}${info.sub ? ' · ' + esc(info.sub) : ''}${info.val ? 
+- `ui·afd0e3`:  : ''}${f?.precise && !G.touch && !f.tooFar && info.verb!=='Move closer' ?
 - `ui·d4782b`: <span>Level up ready</span>
 - `ui·e1a5e6`: <span>Blade poisoned</span>
-- `ui·1233d1` sub: Drag to turn · Scroll to zoom
+- `ui·55d85a`: Right stick turns · LT and RT zoom
+- `ui·1233d1`: Drag to turn · Scroll to zoom
 - `ui·22da6c` foot: <button data-a="out">Zoom out</button><button data-a="in">Zoom in</button><button data-a="reset">Reset</button><button data-a="close">Done</button>
 - `ui·a7ca01`: header small
 - `ui·f62d91`: Turn it over and zoom in
