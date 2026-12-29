@@ -72,9 +72,8 @@ export function floorView(canvas){
         for(let j=l;j<right;j++,i++,z+=dx,u+=ux,v+=vx){
           if(z<=depth[i])continue;
           const scale=128/z;
-          const texel=tex[((u*scale|0)&127)|(((v*scale|0)&127)<<7)];
           depth[i]=z;
-          pixels[i]=0xff000000|((texel&255)*r>>8)|(((texel>>8&255)*g)&65280)|(((texel>>16&255)*bv&65280)<<8);
+          pixels[i]=tex[((u*scale|0)&127)|(((v*scale|0)&127)<<7)];
         }
       }
     }
@@ -166,19 +165,33 @@ export function floorView(canvas){
   function start(x,z,yaw=0,radius=2){
     batch={x,z,c:cos(yaw),s:sin(yaw),radius,faces:[]};groups.push(batch);
   }
-  function quad(color,tex,a,b,c,d,u=1,v=1){
+  // Tint repeated stone and wood during construction, once per material.
+  const finishes=new WeakMap();
+  function tinted(tex,color){
+    let colors=finishes.get(tex);
+    if(!colors){colors=new Map();finishes.set(tex,colors)}
+    if(colors.has(color))return colors.get(color);
+    const out=new Uint32Array(tex.length);
+    const r=color>>16&255,g=color>>8&255,b=color&255;
+    for(let i=0;i<tex.length;i++){
+      const c=tex[i];
+      out[i]=0xff000000|((c&255)*r>>8)|(((c>>8&255)*g)&65280)|(((c>>16&255)*b&65280)<<8);
+    }
+    colors.set(color,out);return out;
+  }
+  function quad(color,tex,a,b,c,d,u=1,v=1,side=0){
     const world=([x,y,z])=>[batch.x+batch.c*x+batch.s*z,y,batch.z-batch.s*x+batch.c*z];
-    batch.faces.push([color,tex,world(a),world(b),world(c),world(d),u,v]);
+    batch.faces.push([color,tex?tinted(tex,color):null,world(a),world(b),world(c),world(d),u,v,side,side?a[Math.abs(side)-1]:0]);
   }
   function shade(color,k){
     return ((color>>16)*k<<16)|((color>>8&255)*k<<8)|((color&255)*k|0);
   }
   function block(x,y,z,a,b,d,color,tex){
     const l=x-a*.5,r=x+a*.5,t=y+b*.5,k=y-b*.5,p=z+d*.5,n=z-d*.5;
-    for(const j of [n,p])quad(color,tex,[l,t,j],[r,t,j],[r,k,j],[l,k,j]);
-    for(const i of [l,r])quad(shade(color,.75),tex,[i,t,n],[i,t,p],[i,k,p],[i,k,n]);
-    quad(color,tex,[l,t,n],[r,t,n],[r,t,p],[l,t,p]);
-    quad(shade(color,.53),tex,[l,k,n],[r,k,n],[r,k,p],[l,k,p]);
+    for(const j of [n,p])quad(color,tex,[l,t,j],[r,t,j],[r,k,j],[l,k,j],1,1,j===n?-3:3);
+    for(const i of [l,r])quad(shade(color,.75),tex,[i,t,n],[i,t,p],[i,k,p],[i,k,n],1,1,i===l?-1:1);
+    quad(color,tex,[l,t,n],[r,t,n],[r,t,p],[l,t,p],1,1,2);
+    quad(shade(color,.53),tex,[l,k,n],[r,k,n],[r,k,p],[l,k,p],1,1,-2);
   }
   const brass=0xb17b43,iron=0x292427,light=0xffd992;
   function cabinet(s,target){
@@ -310,7 +323,6 @@ export function floorView(canvas){
     }
     shadeMap=new Uint8Array(stride*Math.ceil((room.far+10)*16));
     for(const s of room.stations){
-      cabinet(s,model.target);
       shadow(s.x,s.z,1.36,1.23);
       if(s.kind>=0){
         shadow(s.nx,s.nz,.79,.49);
@@ -318,6 +330,20 @@ export function floorView(canvas){
       }
     }
     for(const p of room.posts)shadow(p.x,p.z,1.24,1.19);
+    cabinetStart=groups.length;torchCount=flames.length;
+    setTarget(model.target);
+  }
+  let cabinetStart,torchCount;
+  function setTarget(target,previous){
+    // Keep the room and unchanged cabinets when a jackpot advances the marker.
+    flames.length=torchCount;
+    for(const s of room.stations){
+      if(previous!=null&&s.id!==previous&&s.id!==target&&
+        (s.id<previous)===(s.id<target))continue;
+      cabinet(s,target);
+      const group=groups.pop();
+      groups[cabinetStart+s.id-room.first]=group;
+    }
   }
   function visible(x,z,r){
     const a=x-eye.x,b=z-eye.z;
@@ -326,7 +352,8 @@ export function floorView(canvas){
   }
   function guest(s){
     if(s.kind<0||!visible(s.nx,s.nz,1.3))return;
-    const lod=(s.nx-eye.x)**2+(s.nz-eye.z)**2>36?1:0;
+    const limit=eye.moving?(eye.lowPower?2.8:4):6;
+    const lod=(s.nx-eye.x)**2+(s.nz-eye.z)**2>limit*limit?1:0;
     const cast=(s.id+eye.cast)%6,key=12*s.kind+2*cast+lod;
     if(!figures.has(key))figures.set(key,undead(s.kind,cast,lod));
     const facing=eye.talking===s.id?Math.atan2(eye.x-s.nx,eye.z-s.nz):s.nyaw;
@@ -340,26 +367,37 @@ export function floorView(canvas){
       triangle(scratch[0],scratch[1],scratch[2],color,null);
     }
   }
-  // Reconstruct the world position of just the visible samples for warm torch
-  // light and cool depth fog. No overdraw from lights behind a wall or column.
+  // Fog and torch falloff vary slowly across a surface. Share the light across
+  // a short span, breaking it at depth discontinuities to preserve silhouettes.
   function lighting(){
-    const d=image.data,inv=1/f;
+    const d=image.data,inv=1/f,step=eye.moving?4:2;
+    const nearWall=room.near,farWall=room.far,xx=eye.x,yy=eye.y,zz=eye.z;
+    const cx=cy*inv,sx=sy*inv,lossX=.6/(w*w);
     for(let y=0,i=0;y<h;y++){
       const dy=(h*.5-y)*inv,vertical=sp+cp*dy,fwd=cp-sp*dy;
-      const loss=.14*((y/h-.5)*2)**2;
-      for(let x=0;x<w;x++,i++){
-        if(!depth[i])continue;
-        const z=1/depth[i],dx=(x-w*.5)*inv;
-        const wx=eye.x+(cy*dx+sy*fwd)*z,wy=eye.y+vertical*z,wz=eye.z+(cy*fwd-sy*dx)*z;
-        const a=Math.abs(wx)-4.53,b=wy-2.32,c=((wz+10)%5)-2.5;
-        const edge=Math.min(wz-room.near,room.far-wz);
-        const heat=1/(.7+.9*(a*a+b*b+c*c))+(edge<3?1.5/(.8+edge*edge+b*b+(Math.abs(wx)-2.38)**2):0);
+      const gain=1-.14*((y/h-.5)*2)**2;
+      const rowX=sy*fwd,rowZ=cy*fwd;
+      for(let x=0;x<w;){
+        const q=depth[i];
+        if(!q){x++;i++;continue}
+        const length=x+step<=w&&Math.abs(q-depth[i+step-1])<q*.035?step:1;
+        const mid=(length-1)>>1,z=1/depth[i+mid],dx=x+mid-w*.5;
+        if(!Number.isFinite(z)){i++;x++;continue}
+        const wx=xx+(cx*dx+rowX)*z,wy=yy+vertical*z,wz=zz+(rowZ-sx*dx)*z;
+        const a=Math.abs(wx)-4.53,b=wy-2.32,c=wz+7.5-5*(((wz+10)*.2)|0);
+        const edge=Math.min(wz-nearWall,farWall-wz);
+        const heat=1/(.7+.9*(a*a+b*b+c*c))+(edge<3?1.5/(.8+edge*edge+b*b+(a+2.15)**2):0);
         const ao=wy<.03?shadeMap[((wz+8)*16|0)*stride+((wx+8)*16|0)]/256:0;
-        const falloff=(1-ao)*(1-loss-.15*((x/w-.5)*2)**2)/(1+.0045*z*z);
-        const j=i*4;
-        d[j]=21+(d[j]*(.99+heat*.78)-21)*falloff;
-        d[j+1]=19+(d[j+1]*(.965+heat*.31)-19)*falloff;
-        d[j+2]=22+(d[j+2]*(.94+heat*.046)-22)*falloff;
+        const k=(1-ao)*(gain-lossX*dx*dx)/(1+.0045*z*z);
+        const red=(.99+heat*.78)*k,green=(.965+heat*.31)*k,blue=(.94+heat*.046)*k;
+        const fr=21*(1-k),fg=19*(1-k),fb=22*(1-k);
+        const stop=i+length;x+=length;
+        for(;i<stop;i++){
+          const j=i*4;
+          d[j]=fr+d[j]*red;
+          d[j+1]=fg+d[j+1]*green;
+          d[j+2]=fb+d[j+2]*blue;
+        }
       }
     }
   }
@@ -375,13 +413,14 @@ export function floorView(canvas){
     ctx.fillStyle=g;ctx.fillRect(u-r,v-r,r*2,r*2);
   }
   function draw(model){
-    const aspect=(canvas.clientWidth||360)/(canvas.clientHeight||550);
-    const q=Math.max(.6,Math.min(1,model.quality||1));
+    const aspect=model.aspect||(canvas.clientWidth||360)/(canvas.clientHeight||550);
+    const q=Math.max(.38,Math.min(1,model.quality||1));
     const size=Math.min(670,Math.sqrt(220000/aspect))*q;
     const width=Math.max(2,Math.round(size*aspect)),height=Math.max(2,Math.round(size));
-    const key=[model.room.floor,model.x,model.y,model.z,model.yaw,model.pitch,model.target,model.talking,model.cast,width,height].join('/');
+    const key=[model.room.floor,model.x,model.y,model.z,model.yaw,model.pitch,model.target,model.talking,model.cast,model.moving,model.lowPower,width,height].join('/');
     if(key===stamp&&model.room===room)return;
-    if(model.room!==room||model.target!==eye?.target)architecture(model);
+    if(model.room!==room)architecture(model);
+    else if(model.target!==eye.target)setTarget(model.target,eye.target);
     stamp=key;
     eye={...model};sy=sin(eye.yaw);cy=cos(eye.yaw);sp=sin(eye.pitch);cp=cos(eye.pitch);
     if(w!==width||h!==height){
@@ -393,7 +432,15 @@ export function floorView(canvas){
     depth.fill(0);pixels.fill(0xff161315);
     for(const group of groups){
       if(!visible(group.x,group.z,group.radius))continue;
+      const relX=eye.x-group.x,relZ=eye.z-group.z;
+      const lx=group.c*relX-group.s*relZ,lz=group.s*relX+group.c*relZ;
       for(const face of group.faces){
+        // The faces of an opaque box can only be seen from its outer half-space.
+        const side=face[8];
+        if(side){
+          const axis=Math.abs(side),pos=axis===1?lx:axis===2?eye.y:lz;
+          if((pos-face[9])*side<=0)continue;
+        }
         const a=scratch[0],b=scratch[1],c=scratch[2];
         const x=face[2],y=face[3],z=face[4],t=face[5];
         vertex(a,x[0],x[1],x[2]);

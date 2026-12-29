@@ -9,7 +9,7 @@ window.GAMES = [
   {
     title: "Dead Man’s Luck",
     folder: "haunted-casino",
-    version: "Build 0.8",
+    version: "Build 0.9",
     updated: "December 2026",
     kind: "Haunted idle casino",
     blurb: "You wake up alone at a slot machine. Hit the jackpot and explore the vaulted halls on foot. Meet the dead at their machines. Free them and they’ll help you beat the Devil’s Bargain.",

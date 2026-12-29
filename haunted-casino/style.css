@@ -232,3 +232,18 @@ dialog small,.mini,label{color:#beb39e}
  #chart{max-height:93dvh}#mapHead h2{font-size:17px}
 }
 
+
+/* Keep the canvas and moving controls on independent layers. */
+#aisle{contain:strict;transform:translateZ(0)}
+#bearing,#nub{will-change:transform}
+#bearing{filter:none}
+#metres{font-variant-numeric:tabular-nums}
+#compass{contain:layout paint}
+#stick{contain:layout}
+.performance{padding:12px 14px 13px;border:1px solid #554d3b;background:#11130f;margin-bottom:18px}
+.performance>b{font:bold 17px Georgia;color:#ddcaa3}
+.performance>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+dialog .performance button:not(#close){padding:10px 0;text-align:center;margin:9px 0;font:600 15px system-ui}
+dialog .performance button[aria-pressed=true]:not(#close){color:#fff2d7;border-color:#c5a872;background:#513e2b}
+.performance small{display:block;color:#d7ceba}
+@media(pointer:coarse){button:hover:not(:disabled),#wallet i{filter:none}}
