@@ -1,8 +1,11 @@
-import * as E from './engine.js';
+import * as E from './engine.js?v=060';
+import * as B from './features.js';
+import {slotFeature} from './feature-art.js';
+import {tableFeature} from './feature-table.js';
 import {floors,trick} from './tricks.js';
-import {cabinet} from './cabinet.js';
+
 import {typeOf} from './mix.js';
-import {fruit} from './fruit.js';
+import {fruit} from './fruit.js?v=060';
 import {pinball} from './pinball.js';
 import {euro} from './euro.js';
 import {board} from './board.js';
@@ -36,6 +39,7 @@ try{
  }
 }catch{persistent=false}
 const s=state;
+B.init(s);
 function save(){if(persistent)try{localStorage.setItem(storage,JSON.stringify(s))}catch{persistent=false}}
 let timer,ctx;
 function toast(text){$('toast').textContent=text;$('toast').classList.add('on');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('on'),3000)}
@@ -58,7 +62,13 @@ function flat(){
  return {label:t=>$('flatname').textContent=t,readout:t=>$('flatmsg').textContent=t,pause(){},update(){},setReels(a){$('drums').innerHTML=a.map(n=>n===9?'<div>6</div>':`<div style="background-image:url(symbols.webp);background-position:${n%3*50}% ${Math.floor(n/3)*50}%"></div>`).join('')}}
 }
 let view;
-try{view=cabinet(stage)}catch{view=flat()}
+try{
+ const {cabinet}=await import('./cabinet.js');
+ view=cabinet(stage)
+}catch{
+ stage.querySelectorAll('canvas').forEach(el=>el.remove());
+ view=flat()
+}
 const pins=board(stage),dice=special(stage),cards=tabla(stage),multi=video(stage);
 const pub=fruit(stage),arcade=pinball(stage),eu=euro(stage);
 const inserts=[pins,dice,cards,multi,pub,arcade,eu];
@@ -94,6 +104,84 @@ function show(page,title,body,tag='Dead Man’s Luck'){
 function close(){const paid=modal==='won';if(panel.open)panel.close();modal='';if(paid)sync()}
 panel.addEventListener('cancel',e=>{e.preventDefault();close()});
 panel.addEventListener('click',e=>{if(e.target===panel){const b=panel.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close()}});
+const money=n=>'$'+n.toLocaleString('en-US',{maximumFractionDigits:2});
+const pct=n=>+(n*100).toFixed(2)+'%';
+const line=(title,value)=>`<div class="cashline"><span>${title}</span><b>${value}</b></div>`;
+function film(event){
+ if(!event)return '';
+ const prize=event.jackpot?`<p class="hint">Progressive jackpot  +${money(event.jackpot)}</p>`:'';
+ if(!event.round)return prize;
+ return `<div class="film">${event.name}<span id="running">+${money(event.cash-event.jackpot)}</span></div>
+  <canvas id="bonusfilm" width="960" height="330" role="img" aria-label="Bonus round"></canvas>`+prize;
+}
+let showing=null,filmRequest;
+function animate(event){
+ if(!event?.frames.length)return;
+ const canvas=$('bonusfilm');if(!canvas)return;
+ showing=event;
+ cancelAnimationFrame(filmRequest);
+ const target=$('running'),frames=event.frames,rate=fast?510:880;
+ const draw=frames[0].cells?slotFeature:tableFeature;
+ let started,prev=-1,paid=0;
+ function frame(ms){
+  if(!panel.open||!canvas.isConnected)return;
+  started??=ms;
+  const x=(ms-started)/rate,i=Math.min(frames.length-1,Math.floor(x));
+  const t=fast?1:Math.min(1,(x-i)*1.38);
+  draw(canvas,event.type,frames[i],t);
+  if(t===1&&i>prev){
+   while(prev<i)paid+=frames[++prev].cash;
+   target.textContent='+'+money(paid);
+   if(frames[i].cash&&!fast)clack(2,true)
+  }
+  if(t<1||i<frames.length-1)filmRequest=requestAnimationFrame(frame)
+ }
+ target.textContent='$0';
+ filmRequest=requestAnimationFrame(frame)
+}
+let replays=[];
+function bonuses(id=s.id){
+ const st=B.init(s),tot=st.totals,p=B.profile(s,id),seat=st.seats[id],f=E.floorFor(id);
+ const known=id<=s.won.length,base=known?Math.max(.01,Math.round(E.idle(s,f)[0]*300/E.count(s,f))/100):E.price(s);
+ const intro=id===1&&s.cycle===0&&!known;
+ const info=`<p>${p.rule}</p>`;
+ const pay=id===666?info:info+
+ (intro?'<p class="hint">Your first win guarantees free spins and three bells. The odds below apply afterward.</p>':'')+
+ `<div class="box">${line('Bonus round · '+p.plays+' plays',pct(p.chance))}${line('Extra try during a round',pct(p.extra))}${line('Progressive jackpot',pct(p.jackpot))}${line('Current pot',B.pot(s,id)+'×') }
+ <small>${known&&!s.controls[f-1].on?'Floor paused':(known?'Helper':'Your')+' stake '+money(base)+' · Pot '+money(Math.round(base*B.pot(s,id)*100)/100)}</small></div>`+
+ (seat?`<p class="mini">This seat earned ${money(seat.cash)} from ${num(seat.rounds)} rounds and ${num(seat.jackpots)} pots.</p>`:'');
+ replays=[st.last,...st.recent].filter(Boolean);
+ const list=replays.map((e,k)=>action('replay-'+k,'#'+pad(e.id)+' · '+e.name+'  +'+money(e.cash),
+   (e.source==='idle'?'Last helper bonus':e.source==='auto'?'Auto':'Manual')+(e.frames.length?' · Watch replay':' · View payout'))).join('');
+ show('bonuses',p.name,pay+action('odds','Upgrade bonus chances',s.credits+' credits available')+
+ '<h2>Casino bonus totals</h2>'+line('Cash earned',money(tot.cash))+line('Rounds / extra plays',num(tot.rounds)+' / '+num(tot.extras))+line('Cash jackpots',num(tot.jackpots))+
+ (list?'<h2>Recent bonuses</h2>'+list:'')+
+ `<details><summary>How bonuses work</summary><p>Each win on #1 through #665 gets a chance at a round and a separate chance at the pot. A missed pot grows by a quarter stake, up to 20 more stakes. A win resets it. Extra tries go unused if the round ends early.</p>
+ <p>Every 45 seconds each running floor gives all its helpers another chance, even while you’re away. Each uses three seconds of its own cash production as a free stake. Pausing the floor freezes this clock.</p>
+ <p>Bonus cash never opens a lock. Your own win at #666 opens the exit.</p></details>`+action('register','All cleared machines'),
+ `#${pad(id)} · ${names[p.type]} · ${p.style}`);
+}
+function watch(i){
+ const e=replays[i];if(!e)return;
+ show('replay',e.name,film(e)+line('Cash already paid',money(e.cash))+
+ (e.frames.length?action('again','Watch again'):'')+action('paytable-'+e.id,'View this paytable')+action('bonuses','Back to bonuses'),
+ 'Replay · #'+pad(e.id)+' · '+money(e.unit)+' stake');
+ animate(e)
+}
+function odds(){
+ const id=Math.min(665,s.id),p=B.profile(s,id),values=[p.chance,p.extra,p.jackpot];
+ const list=B.upgrades.map(([name,desc,points],k)=>{
+   const lv=s.features.levels[k],maxed=lv>=B.limit,cost=B.price(s,k);
+   const details=maxed?'Max level':cost+' credits · +'+points+' percentage points';
+   const sub=desc+'<br>'+pct(values[k])+(maxed?'':' → '+pct(values[k]+points/100))+' · '+details;
+   return action('bonusbuy-'+k,name+' · '+lv+'/'+B.limit,sub,'',s.ending||maxed||s.credits<cost)
+ }).join('');
+ show('odds','Bonus upgrades',`<p>These upgrades improve every machine through #665, including helpers and Auto. Here’s how they affect #${pad(id)}.</p>`+
+ list+'<p class="mini">Earn credits at Cash Out after three wins. Keep your levels through Cash Out and Reincarnation. Ascension clears them.</p>'+
+ action('bonuses','View bonuses and replays')+action('shop','Other upgrades')+action('prestige','Prestige'),s.credits+' credits available')
+}
+
+
 function balance(){
  $('cash').textContent='$'+short(s.cash);
  $('souls').textContent=short(s.souls);
@@ -185,11 +273,13 @@ async function answer(k){
  s.moves=0;locked=false;
  if(s.ending){sync();return ending()}
  const reward=id===5?'Floor Control unlocked. Give orders to any open floor, a wing or the entire casino.':id===3?'One demon favor. Cash Out is available.':id===2?'One extra life. Your helpers now earn souls.':id===1?'“What, and leave you here by yourself?” The ghost takes your stool. She’ll earn cash while you’re away.':id===9?'The Pallbearers have been penalized for too many men in the grave.':'';
- let text=`<p>${m.after}</p>`+(reward?`<p class="hint">${reward}</p>`:'')+(m.boss?`<p><em>${m.data.mechanic} · ${m.data.perk}</em><br>+1 soul and +1 demon favor</p>`:'');
+ let text=`<p>${m.after}</p>`+(reward?`<p class="hint">${reward}</p>`:'')+(m.boss?`<p><em>${m.data.mechanic} · ${m.data.perk}${B.award(m.floor)?'<br>'+B.award(m.floor):''}</em><br>+1 soul and +1 demon favor</p>`:'');
  if(receipt.extra)text+=`<p>Includes a ${fmt(receipt.extra)} aim bonus.</p>`;
  if(E.wingEnd.includes(id))text+='<p>Reincarnation is ready for this wing.</p>';
- show('won','Jackpot  +'+fmt(receipt.payout),text+`<p class="mini">${badge(id)}<br>This seat now plays for you.</p>`+big('next','Next machine · #'+pad(s.id)),`${m.title} · ${receipt.bonus===2?'Double payout':'Contract broken'}`);
- balance();save();
+ const event=receipt.feature;
+ const sheet=event?film(event)+line('Machine win',money(receipt.base))+line('Bonus paid',money(event.cash))+(event.frames.length?action('again','Replay round','','film-replay'):''):'';
+ show('won','Jackpot  +'+money(receipt.payout),sheet+text+`<p class="mini">${badge(id)}<br>This seat now plays for you.</p>`+big('next','Next machine · #'+pad(s.id)),`${m.title} · ${receipt.bonus===2?'Double payout':'Contract broken'}`);
+ animate(event);balance();save();
 }
 function help(){
  show('guide','You wake up in Hell',`<p>The exit has 666 locks. Each jackpot opens one. Someone at every machine has been trying to leave. Free them and they’ll play for you until the shift ends.</p>
@@ -197,8 +287,8 @@ function help(){
  <p>Use the arrows on special cabinets to match gold to mint before playing. In lotería, match the caller’s riddle to a picture. A good aim adds 20% to your jackpot, rounded up. A miss still lets you solve the trick.</p>
  <p>You risk one soul on a wrong boss answer. Favors are for demon bargains. The cashier can get you back on your feet.</p>
  <p>Clear #5 to command entire floors. Tap the balances above for earnings. Check Prestige after three wins. Only a paid win at #666 opens Ascension.</p>`+
- action('catalog','Cabinet guide')+action('income','Earnings and resources')+
- `<p class="mini">Playtest edition · Shorter progression · ${persistent?'Saves on this browser. Keep one tab open.':'Saving is unavailable here. Progress lasts this session.'} All currency is fictional.</p>`)
+ action('bonuses','Bonus rounds and paytables','Check the current odds and replay recent bonuses.')+action('catalog','Cabinet guide')+action('income','Earnings and resources')+
+ `<p class="mini">Build 0.6 · Shorter progression · ${persistent?'Saves on this browser. Keep one tab open.':'Saving is unavailable here. Progress lasts this session.'} All currency is fictional.</p>`)
 }
 const tips={
  fruit:'Hold the fruit over the mint button. The last reel needs a nudge.',
@@ -227,14 +317,14 @@ function income(){
  <p><b class="spirits">Souls · ${num(s.souls)}</b><br>+${(v*60).toFixed(2)} per minute. A wrong boss answer costs one life.</p>
  <p><b class="favors">Demon favors · ${num(s.favors)}</b><br>+${(f*60).toFixed(2)} per minute. Keep one to seal the last deal.</p>
  <p>Up to ${(8*(1+E.sum(s,'storage'))).toFixed(1)} hours of idle earnings while you’re away. Fractional resources carry over automatically.</p>`+
- (s.receipt?`<p class="hint">Receipt #${s.receipt.serial} · Machine ${pad(s.receipt.id)} paid ${fmt(s.receipt.payout)}.</p>`:'')+action('control','Floor Control')+action('help','Guide'),s.won.length+' helpers')
+ (s.receipt?`<p class="hint">Receipt #${s.receipt.serial} · Machine ${pad(s.receipt.id)} paid ${fmt(s.receipt.payout)}.</p>`:'')+action('bonuses','Bonuses and replays',money(s.features.totals.cash)+' in bonus cash')+action('control','Floor Control')+action('help','Guide'),s.won.length+' helpers')
 }
 function register(){
  const entries=E.all.map(f=>{
   const n=E.count(s,f),a=E.end[f-1]+1,b=E.end[f],data=floors[f-1];
   return `<details ${f===max()?'open':''}><summary>${f}. ${data.name} · ${n}/${b-a+1}</summary>
-  <small>#${a}–${b} · ${data.mechanic}</small><b>${data.boss}</b><small>${n===b-a+1?'Earned':'Boss reward'} · ${data.perk}</small>
-  ${f<=max()?E.series(a,Math.min(s.won.length,b)).map(id=>`<small>◆ ${pad(id)} · ${trick(id,f,id===b).title}<br>${s.ending?'Departed':badge(id)}</small>`).join(''):''}
+  <small>#${a}–${b} · ${data.mechanic}</small><b>${data.boss}</b><small>${n===b-a+1?'Earned':'Boss reward'} · ${data.perk}${B.award(f)?' · '+B.award(f):''}</small>
+  ${f<=max()?E.series(a,Math.min(s.won.length,b)).map(id=>`<button class="entry" data-do="paytable-${id}">◆ ${pad(id)} · ${trick(id,f,id===b).title}<small>${s.ending?'Departed':badge(id)}<br>${B.profile(s,id).name} · Paytable ›</small></button>`).join(''):''}
   ${f<=max()&&s.floorControl?action('floor-'+f,'Control this floor'):''}</details>`;
  }).join('');
  show('register','Jackpot register',`<p>${s.won.length} / 666 lights · ${s.history.length} escapes</p>`+entries,'Casino '+(s.cycle+1)+' · Shift change '+s.stamp)
@@ -298,7 +388,7 @@ function shop(){
   const bought=k==='chip'&&s.perks.includes(i);
   return action(k+'-'+i,x,bought?'Owned':(k==='chip'?'1 black chip':'Level '+lev+' · '+(k==='boost'?fmt(price):price+' credits')),'',bought||s.ending)
  }).join('');
- show('shop','Upgrades','<h2>Until Cash Out</h2>'+buttons(shifts,'boost')+'<h2>Until Ascension</h2>'+buttons(permanent,'credit')+'<h2>Permanent perks</h2>'+buttons(chips,'chip')+action('prestige','Prestige options'),fmt(s.cash)+' · '+s.credits+' credits · '+s.black+' black chips')
+ show('shop','Upgrades',action('odds','Bonus upgrades','Free rounds, extra plays and progressive jackpots')+'<h2>Until Cash Out</h2>'+buttons(shifts,'boost')+'<h2>Until Ascension</h2>'+buttons(permanent,'credit')+'<h2>Permanent perks</h2>'+buttons(chips,'chip')+action('prestige','Prestige options'),fmt(s.cash)+' · '+s.credits+' credits · '+s.black+' black chips')
 }
 function buy(k,i){
  if(s.ending)return;
@@ -332,7 +422,7 @@ function wing(i){
 }
 function ending(){
  if(!s.ending)return;
- show('ending','The exit opens',row(art(5),'<p>The Devil pulls. Three sixes. The coins tumble into your tray. Every lock on the door clicks open.</p>')+'<p>The casino goes quiet. The last guest holds the door for you like a stranger. You walk out together.</p>'+big('close','Leave with this ending','Keep your completed save')+action('ascend','Consider Ascension','Start another casino for one black chip.'),'666 / 666 · Paid in full')
+ show('ending','The exit opens',row(art(5),'<p>The Devil pulls. Three sixes. The coins tumble into your tray. Every lock on the door clicks open.</p>')+'<p>The casino goes quiet. The last guest holds the door for you like a stranger. You walk out together.</p>'+(s.receipt?.feature?'<p class="hint">The Devil’s share · Six extra stakes paid '+money(s.receipt.feature.cash)+'.</p>':'')+big('close','Leave with this ending','Keep your completed save')+action('ascend','Consider Ascension','Start another casino for one black chip.'),'666 / 666 · Paid in full')
 }
 function confirmAscend(){
  if(!s.ending)return;
@@ -368,6 +458,14 @@ function click(key){
    save();sync();return controlPanel('Tuned '+r.changed+' floors for '+fmt(r.spent)+'.')
  }
  case 'shop':return shop();
+ case 'bonuses':return bonuses();
+ case 'paytable':return bonuses(i);
+ case 'odds':return odds();
+ case 'again':return animate(showing);
+ case 'replay':return watch(i);
+ case 'bonusbuy':
+  if(B.purchase(s,i)){save();balance()}
+  return odds();
  case 'boost':case 'credit':case 'chip':return buy(code,i);
  case 'prestige':return prestige();
  case 'wing':return wing(i);
@@ -411,12 +509,12 @@ function tick(){
  }else balance();
  if(Date.now()-lastSave>3500){save();lastSave=Date.now()}
 }
-const away=(Date.now()-s.time)/1000,previous=s.cash;
+const away=(Date.now()-s.time)/1000,previous=s.cash,previousRounds=s.features.totals.rounds;
 const unattended=E.advance(s);
 save();sync();
 if(!persistent)toast('Saving unavailable. Keep this session open.');
 else if(s.ending)ending();
-else if(away>=60&&s.won.length)toast('Away · '+(s.cash>=previous?'+':'−')+fmt(Math.abs(s.cash-previous))+' · '+unattended+' automatic wins');
+else if(away>=60&&s.won.length)toast('Away · '+(s.cash>=previous?'+':'−')+fmt(Math.abs(s.cash-previous))+' · '+unattended+' automatic wins · '+(s.features.totals.rounds-previousRounds)+' bonus rounds');
 if(s.stage==='clue')investigate();
 setInterval(tick,500);
 document.addEventListener('visibilitychange',()=>{

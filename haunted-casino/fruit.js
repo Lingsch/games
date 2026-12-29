@@ -10,88 +10,7 @@ export function fruit(root) {
   const fruits=['cherry','lemon','plum','orange','melon','grapes'];
   const mod=(n,k)=>(n%k+k)%k, unit=n=>Math.min(1,Math.max(0,n));
   let mode,id,pick,target,request,stops;
-  function fade(y,h,...stops) {
-    const f=g.createLinearGradient(0,y,0,y+h);
-    stops.forEach((c,i)=>f.addColorStop(i/(stops.length-1),c));
-    return f;
-  }
-  const metal=(y,h)=>fade(y,h,'#fff1b9','#c78032','#fff5b1','#e79933','#844123');
-  function color(p,fill,outline,w=3) {
-    if(fill){g.fillStyle=fill;g.fill(p);}
-    if(outline){g.strokeStyle=outline;g.lineWidth=w;g.lineJoin='round';g.stroke(p);}
-  }
-  function shape(d,c,s=ink,w=3) {color(new Path2D(d),c,s,w);}
-  function rect(x,y,w,h,r,fill,stroke,n) {
-    const p=new Path2D();p.roundRect(x,y,w,h,r);color(p,fill,stroke,n);
-  }
-  function oval(x,y,a,b,fill,stroke,w) {
-    const p=new Path2D();p.ellipse(x,y,a,b,0,0,tau);color(p,fill,stroke,w);
-  }
-  function disc(x,y,r,c,s,w) {oval(x,y,r,r,c,s,w);}
-  function text(word,x,y,size,c,max=900) {
-    g.textAlign='center';g.textBaseline='middle';g.fillStyle=c;
-    g.font='bold '+size+'px Georgia,serif';g.fillText(word,x,y,max);
-  }
-  function star(x,y,size,c) {
-    g.save();g.translate(x,y);g.scale(size,size);
-    shape('M0 -1 L.23 -.25 L.84 0 L.23 .25 L0 1 L-.23 .25 L-.84 0 L-.23 -.25Z',c,null);
-    g.restore();
-  }
-  function leaf(x,y,angle) {
-    g.save();g.translate(x,y);g.rotate(angle);
-    shape('M0 0 Q13 -21 40 -8 Q30 14 0 0Z',fade(-14,24,'#93df26','#067a41'),ink,2.3);
-    shape('M0 0 L29 -6',null,'#114931',1.5);g.restore();
-  }
-  function shine(x,y,w) {
-    g.save();g.translate(x,y);g.rotate(.7);
-    oval(0,0,w*.49,w,'#fffce0');disc(w*.8,-w*1.35,w*.33,'#fffce0');
-    g.restore();
-  }
-  function drawFruit(n) {
-    const purple=fade(-22,61,'#d980fe','#9032cb','#470765');
-    switch(n) {
-      case 0:
-        shape('M-25 19 Q-3 -7 4 -43 L9 -43 Q13 -16 26 11 L21 16 Q10 0 5 -25 Q-1 -2 -19 20Z','#369326');
-        leaf(5,-36,0);leaf(5,-37,3.58);
-        for(const [x,y] of [[-19,24],[21,17]]) {
-          disc(x,y,25,fade(y-25,50,'#ff7652','#eb072a','#750326'),ink,3.4);
-          shape('M'+(x-10)+' '+(y-19)+'q10 6 18 0',null,'#880423',2.4);
-          shine(x-11,y-7,7);
-        }
-        break;
-      case 1:
-        leaf(-17,-28,-.1);
-        shape('M-35 -12 Q-21 -37 9 -31 Q33 -37 39 -25 Q41 -22 40 -16 Q54 5 35 23 Q20 41 -9 37 Q-30 48 -39 32 Q-51 29 -46 16 Q-46 2 -35 -12Z',fade(-32,70,'#fff894','#ffe31a','#f68406'),ink,4);
-        shape('M-24 30 Q-2 32 19 20 M34 -22 L29 -15',null,'#de771a',3);
-        shine(-16,-11,11);
-        break;
-      case 2:
-        shape('M2 -18 Q1 -40 13 -49',null,ink,6);
-        leaf(4,-34,3.56);
-        shape('M1 -23 C-39 -38 -48 19 -17 42 C14 64 45 20 35 -11 Q25 -35 1 -23Z',purple,ink,4);
-        shape('M6 -18 Q25 0 11 34',null,'#51096e',3);
-        shine(-19,-5,11);break;
-      case 3:
-        disc(0,8,39,fade(-32,80,'#ffdb48','#ff8918','#dc3306'),ink,4);
-        for(let j=0;j<6;j++)disc(9+Math.sin(2*j)*8,11+j*4,1.4,'#c84b07');
-        shape('M0 -23 L-6 -45',null,ink,5);leaf(-2,-34,.25);
-        shine(-21,-5,10);break;
-      case 4:
-        g.save();g.rotate(-.26);
-        shape('M-54 -18 H54 C52 63 -52 63 -54 -18Z',fade(-18,64,'#9bd43a','#07863b'),ink,4);
-        shape('M-48 -17 H48 C44 47 -44 47 -48 -17Z','#fff7ac',null);
-        shape('M-44 -16 H44 C36 33 -37 33 -44 -16Z','#ef2942',null);
-        for(let i=-2;i<=2;i++)oval(i*13,4-i*i*2.7,2.6,4,ink);
-        shape('M-52 -18 H52',null,ink,3);g.restore();break;
-      case 5:
-        shape('M0 -15 L8 -44',null,ink,6);leaf(3,-33,0);leaf(3,-36,3.4);
-        for(let j=3;j>=0;j--)for(let i=0;i<=j;i++) {
-          const x=(i-j/2)*20,y=39-j*17;
-          disc(x,y,13,fade(y-13,26,'#cb83ff','#8832bf','#46087a'),ink,2.6);
-          disc(x-4,y-5,3,cream);
-        }
-    }
-  }
+  const {fade,metal,color,shape,rect,oval,disc,text,star,drawFruit}=fruitShapes(g);
   function lock(x,y,scale) {
     g.save();g.translate(x,y);g.scale(scale,scale);
     shape('M-16 0 V-16 A16 16 0 0 1 16 -16 V0',null,ink,13);
@@ -267,4 +186,91 @@ export function fruit(root) {
     return pick===target;
   }
   return {show,adjust,setting,play};
+}
+
+export function fruitShapes(g){
+  const tau=Math.PI*2,ink='#211020',cream='#fff0b4';
+  function fade(y,h,...stops) {
+    const f=g.createLinearGradient(0,y,0,y+h);
+    stops.forEach((c,i)=>f.addColorStop(i/(stops.length-1),c));
+    return f;
+  }
+  const metal=(y,h)=>fade(y,h,'#fff1b9','#c78032','#fff5b1','#e79933','#844123');
+  function color(p,fill,outline,w=3) {
+    if(fill){g.fillStyle=fill;g.fill(p);}
+    if(outline){g.strokeStyle=outline;g.lineWidth=w;g.lineJoin='round';g.stroke(p);}
+  }
+  function shape(d,c,s=ink,w=3) {color(new Path2D(d),c,s,w);}
+  function rect(x,y,w,h,r,fill,stroke,n) {
+    const p=new Path2D();p.roundRect(x,y,w,h,r);color(p,fill,stroke,n);
+  }
+  function oval(x,y,a,b,fill,stroke,w) {
+    const p=new Path2D();p.ellipse(x,y,a,b,0,0,tau);color(p,fill,stroke,w);
+  }
+  function disc(x,y,r,c,s,w) {oval(x,y,r,r,c,s,w);}
+  function text(word,x,y,size,c,max=900) {
+    g.textAlign='center';g.textBaseline='middle';g.fillStyle=c;
+    g.font='bold '+size+'px Georgia,serif';g.fillText(word,x,y,max);
+  }
+  function star(x,y,size,c) {
+    g.save();g.translate(x,y);g.scale(size,size);
+    shape('M0 -1 L.23 -.25 L.84 0 L.23 .25 L0 1 L-.23 .25 L-.84 0 L-.23 -.25Z',c,null);
+    g.restore();
+  }
+  function leaf(x,y,angle) {
+    g.save();g.translate(x,y);g.rotate(angle);
+    shape('M0 0 Q13 -21 40 -8 Q30 14 0 0Z',fade(-14,24,'#93df26','#067a41'),ink,2.3);
+    shape('M0 0 L29 -6',null,'#114931',1.5);g.restore();
+  }
+  function shine(x,y,w) {
+    g.save();g.translate(x,y);g.rotate(.7);
+    oval(0,0,w*.49,w,'#fffce0');disc(w*.8,-w*1.35,w*.33,'#fffce0');
+    g.restore();
+  }
+  function drawFruit(n) {
+    const purple=fade(-22,61,'#d980fe','#9032cb','#470765');
+    switch(n) {
+      case 0:
+        shape('M-25 19 Q-3 -7 4 -43 L9 -43 Q13 -16 26 11 L21 16 Q10 0 5 -25 Q-1 -2 -19 20Z','#369326');
+        leaf(5,-36,0);leaf(5,-37,3.58);
+        for(const [x,y] of [[-19,24],[21,17]]) {
+          disc(x,y,25,fade(y-25,50,'#ff7652','#eb072a','#750326'),ink,3.4);
+          shape('M'+(x-10)+' '+(y-19)+'q10 6 18 0',null,'#880423',2.4);
+          shine(x-11,y-7,7);
+        }
+        break;
+      case 1:
+        leaf(-17,-28,-.1);
+        shape('M-35 -12 Q-21 -37 9 -31 Q33 -37 39 -25 Q41 -22 40 -16 Q54 5 35 23 Q20 41 -9 37 Q-30 48 -39 32 Q-51 29 -46 16 Q-46 2 -35 -12Z',fade(-32,70,'#fff894','#ffe31a','#f68406'),ink,4);
+        shape('M-24 30 Q-2 32 19 20 M34 -22 L29 -15',null,'#de771a',3);
+        shine(-16,-11,11);
+        break;
+      case 2:
+        shape('M2 -18 Q1 -40 13 -49',null,ink,6);
+        leaf(4,-34,3.56);
+        shape('M1 -23 C-39 -38 -48 19 -17 42 C14 64 45 20 35 -11 Q25 -35 1 -23Z',purple,ink,4);
+        shape('M6 -18 Q25 0 11 34',null,'#51096e',3);
+        shine(-19,-5,11);break;
+      case 3:
+        disc(0,8,39,fade(-32,80,'#ffdb48','#ff8918','#dc3306'),ink,4);
+        for(let j=0;j<6;j++)disc(9+Math.sin(2*j)*8,11+j*4,1.4,'#c84b07');
+        shape('M0 -23 L-6 -45',null,ink,5);leaf(-2,-34,.25);
+        shine(-21,-5,10);break;
+      case 4:
+        g.save();g.rotate(-.26);
+        shape('M-54 -18 H54 C52 63 -52 63 -54 -18Z',fade(-18,64,'#9bd43a','#07863b'),ink,4);
+        shape('M-48 -17 H48 C44 47 -44 47 -48 -17Z','#fff7ac',null);
+        shape('M-44 -16 H44 C36 33 -37 33 -44 -16Z','#ef2942',null);
+        for(let i=-2;i<=2;i++)oval(i*13,4-i*i*2.7,2.6,4,ink);
+        shape('M-52 -18 H52',null,ink,3);g.restore();break;
+      case 5:
+        shape('M0 -15 L8 -44',null,ink,6);leaf(3,-33,0);leaf(3,-36,3.4);
+        for(let j=3;j>=0;j--)for(let i=0;i<=j;i++) {
+          const x=(i-j/2)*20,y=39-j*17;
+          disc(x,y,13,fade(y-13,26,'#cb83ff','#8832bf','#46087a'),ink,2.6);
+          disc(x-4,y-5,3,cream);
+        }
+    }
+  }
+  return {fade,metal,color,shape,rect,oval,disc,text,star,drawFruit};
 }

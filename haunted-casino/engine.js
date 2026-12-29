@@ -1,3 +1,4 @@
+import * as B from './features.js';
 import {floors,trick} from './tricks.js';
 export const end=[0];
 for(let n=0;n<30;n++)end.push(end[n]+[5,6,7,8,10][n%5]+6*Math.floor(n/5));
@@ -10,9 +11,10 @@ export const series=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);
 export const all=series(1,30);
 export const cash=n=>n>=1e6?'$'+(n/1e6).toFixed(2)+'m':'$'+Math.floor(n).toLocaleString('en-US');
 export function fresh(){
- return {v:1,cash:24,souls:3,favors:0,cycle:0,id:1,stage:'ready',seen:0,won:[],receipt:null,credits:0,claimed:0,spin:0,crowd:0,
+ const s={v:1,fractionError:0,cash:24,souls:3,favors:0,cycle:0,id:1,stage:'ready',seen:0,won:[],receipt:null,credits:0,claimed:0,spin:0,crowd:0,
   floorControl:false,stamp:0,black:0,perks:[],wings:[],runLevels:[0,0,0],boosts:[0,0,0],controls:all.map(()=>({on:true,auto:false,budget:100,reserve:5,level:0,carry:0,mode:'cash'})),time:Date.now(),wins:0,
   serial:0,history:[],ending:false,price:0,muted:false,showHelp:false,high:0};
+ B.init(s);return s;
 }
 export const maxFloor=s=>Math.min(30, floorFor(Math.min(666,s.won.length+1)));
 export const count=(s,f)=>Math.min(end[f]-end[f-1],Math.max(0,s.won.length-end[f-1]));
@@ -62,11 +64,15 @@ function finish(s,auto){
  const bonus=((id*37+s.spin*17+s.cycle*11)%100)<100*(.06+sum(s,'critical'))?2:1;
  const payout=Math.ceil(s.price*(auto?.85:(id===end[f]?5:2.4))*(1+sum(s,'cash')+s.boosts[2]*.15)*bonus);
  const extra=!auto&&s.aimed?Math.ceil(.2*payout):0;
- s.cash+=payout+extra;s.won.push(id);s.wins++;s.high=Math.max(s.high,s.won.length);
+ s.cash+=payout+extra;
+ // Settle at the published odds. A new floor award takes effect on the following play.
+ const standard=id===666?null:B.settle(s,id,s.price,auto);
+ s.won.push(id);s.wins++;s.high=Math.max(s.high,s.won.length);
  if(id===5)s.floorControl=true;
  if(id===2||id===end[f])s.souls+=1;
  if(id===3||id===end[f])s.favors+=1;
- s.receipt={id,payout:payout+extra,extra,bonus,serial:++s.serial};
+ const feature=id===666?B.settle(s,id,s.price,auto):standard;
+ s.receipt={id,payout:Math.round(100*(payout+extra+(feature?.cash||0)))/100,base:payout+extra,extra,bonus,serial:++s.serial,feature};
  s.id=Math.min(666,id+1);s.stage='ready';s.seen=0;
  if(id===666){s.ending=true;s.history.push({cycle:s.cycle,serial:s.serial,time:Date.now()})}
  return s.receipt;
@@ -79,12 +85,25 @@ export function advance(s,now=Date.now()){
  const elapsed=Math.max(0,Math.min((now-s.time)/1000,3600*8*(1+sum(s,'storage'))));
  s.time=Math.max(s.time,now);if(!elapsed||s.ending)return 0;
  let left=elapsed,won=0;
- const earn=t=>{let r=income(s);s.cash+=t*r[0];s.souls+=t*r[1];s.favors+=t*r[2]};
+ const st=B.init(s);
+ const earn=t=>{
+  for(let f=1;f<=maxFloor(s);f++){
+   const n=count(s,f);if(!n||!s.controls[f-1].on)continue;
+   const r=idle(s,f);B.deposit(s,t*r[0]);s.souls+=t*r[1];s.favors+=t*r[2];
+   st.ticks[f-1]+=t;
+   if(st.ticks[f-1]+1e-8<B.seconds)continue;
+   const draws=Math.floor((st.ticks[f-1]+1e-8)/B.seconds);
+   st.ticks[f-1]=Math.max(0,st.ticks[f-1]-draws*B.seconds);
+   const unit=Math.max(.01,Math.round(300*r[0]/n)/100);
+   for(let j=0;j<draws;j++)for(let id=end[f-1]+1;id<=end[f-1]+n;id++)B.play(s,id,unit,'idle');
+  }
+ };
+ const waitToTick=()=>Math.min(...st.ticks.map((v,i)=>s.controls[i].on&&count(s,i+1)?B.seconds-v:Infinity));
  while(left>1e-8){
   const f=maxFloor(s),c=s.controls[f-1];
   if(!canAuto(s,f)){
    if(s.floorControl&&f>1&&s.id!==end[f]&&s.stage==='ready'&&count(s,f)>=1&&c.on&&c.auto&&c.budget>=price(s)&&s.cash<price(s)+c.reserve&&income(s)[0]>0){
-     const wait=Math.min(left,(price(s)+c.reserve-s.cash+.001)/income(s)[0]);earn(wait);left-=wait;continue;
+     const wait=Math.min(left,waitToTick(),(price(s)+c.reserve-s.cash)/income(s)[0]+1e-8);earn(wait);left-=wait;continue;
    }
    earn(left);break;
   }
@@ -98,7 +117,7 @@ export function advance(s,now=Date.now()){
 export function collect(s){
  if(s.ending||s.won.length<3)return false;
  const credits=pending(s);s.credits+=credits;s.claimed+=credits;
- s.cash=12+s.runLevels[2]*8+(s.wings.includes(0)?5*stake(s):0)+(s.perks.includes(1)?stake(s):0);
+ s.fractionError=0;s.cash=12+s.runLevels[2]*8+(s.wings.includes(0)?5*stake(s):0)+(s.perks.includes(1)?stake(s):0);
  s.boosts=[0,s.wings.includes(3)?Math.min(1,s.boosts[1]):0,0];s.crowd++;s.stamp++;
  return true;
 }

@@ -5,10 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#160b15">
 <title>Dead Man’s Luck</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=060">
+<link rel="icon" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dead Man’s Luck">
+<meta name="description" content="Break 666 rigged jackpots in a haunted casino. Free the guests, put them to work and beat the Devil’s Bargain.">
 </head>
 <body>
-<main id="stage" aria-label="Dead Man’s Luck">
+<section id="startup" role="status">
+ <img src="sign.webp" alt="Dead Man’s Luck">
+ <p id="status">Opening the casino…</p>
+ <noscript>This game needs JavaScript. Open the game in Safari or another browser.</noscript>
+ <a id="retry" href="https://lingsch.github.io/games/haunted-casino/">Open on GitHub Pages</a>
+</section>
+<main id="stage" inert aria-label="Dead Man’s Luck">
  <header>
   <button id="loc" data-do="register"><span id="floor"></span><b id="title"></b><span id="progress"></span></button>
   <button data-do="income" id="wallet" aria-label="Earnings and resources">
@@ -24,7 +35,7 @@
   <button id="play" data-do="play">Spin</button>
   <button id="right" data-do="right">Auto</button>
  </div>
- <div id="notice" role="status"></div>
+ <button id="notice" data-do="bonuses" aria-label="Machine bonuses and paytable"></button>
  <nav aria-label="Casino management">
   <button data-do="control" id="control"><i data-icon="lift"></i>Floor Control</button>
   <button data-do="shop"><i data-icon="arrow"></i>Upgrades</button>
@@ -35,6 +46,27 @@
  <div id="toast" role="status"></div>
 </main>
 <dialog id="panel" aria-labelledby="heading"><button aria-label="Close" id="close" data-do="close">×</button><div id="inner"></div></dialog>
-<script type="module" src="game.js"></script>
+<script type="module">
+const status=document.getElementById('status'),retry=document.getElementById('retry');
+const slow=setTimeout(()=>{status.textContent='Still loading the casino…';retry.textContent='Try again'},12000);
+try{
+ let sync=null;
+ try{
+  await import('../sync.js');
+  if(window.RodSync?.key()){
+   await window.RodSync.start({game:'haunted-casino',keys:['dead-mans-luck-1']});
+   sync=window.RodSync
+  }
+ }catch{}
+ await import('./game.js?v=060');
+ document.getElementById('startup').remove();
+ document.getElementById('stage').removeAttribute('inert');
+ try{sync?.arm()}catch{}
+}catch(error){
+ console.error(error);
+ status.textContent='The game couldn’t load. Check your connection and try again.';
+ retry.textContent='Reload the casino';
+}finally{clearTimeout(slow)}
+</script>
 </body>
 </html>
