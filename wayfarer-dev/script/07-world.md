@@ -7,7 +7,7 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 ## Everything written here
 In the order it sits in the code, file by file.
 
-### data.js (717 lines)
+### data.js (719 lines)
 - `data·4e3bb1` d: Swords and knives.
 - `data·1a079c` perks: Third strike in a chain hits harder
 - `data·6468a1`: Power attacks can disarm
@@ -273,6 +273,8 @@ In the order it sits in the code, file by file.
 - `data·fd3553`: One of Pip's Marbles
 - `data·c50584` d: Glass, with a twist of colour in it. Somebody small loved it very much, and named it.
 - `data·317044` d: A pinch of seed in a twist of paper. Put it on your head out of doors, in daylight, and stand still. Granny Wenlow says the crows know what it means. She will not say what it means.
+- `data·8cdb52`: Jam for Harron
+- `data·1b10af` d: A sealed jar from Sister Maren. Deliver it to Harron Ashlar at his tower.
 - `data·68fc79` d: Plain silver, worn thin on one side. The Watch wrote STOLEN? on the tag, with the question mark.
 - `data·83a05b` d: A crow. He is called Tuppence. He rides on your shoulder, and he puts his beak into your ear when he wants something.
 - `data·abc0f3`: Admiralty Token

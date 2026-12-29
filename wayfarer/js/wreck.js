@@ -93,7 +93,7 @@ EXTRA.push(cell => {
   cell.wreckN = BR.length; cell.moundN = nm; cell.slabN = ns;
 });
 // dropping in from above: you land in the middle of the first floor, and it hurts a little
-X.dropIn = o => { const id = o.delve, p = G.player; (S.world.dvIn = S.world.dvIn || {})[id] = { cell: 'vale', back: { x: o.x + 2.5, z: o.z, yaw: 0 } }; const L = X.delveTest.layout(id, 1), N = L.meta.N, rm = L.meta.rooms[Math.floor(L.meta.rooms.length / 2)], px = i => (i - N / 2) * 4 + 2; Gm.enterCell(id + '_d1', { x: px(rm.i0 + 4), z: px(rm.j0 + 4) + 4 }); C.damage(null, p, Math.min(p.hp - 1, 8 + (S.lvl || 1)), { el: 'phys' }); G.shake = .6; X.toast?.('You land badly, somewhere in the middle of it.', 'warn'); S.stats.droppedIn = (S.stats.droppedIn || 0) + 1; };
+X.dropIn = o => { const id = o.delve, p = G.player; (S.world.dvIn = S.world.dvIn || {})[id] = { cell: 'vale', back: { x: o.x + 2.5, z: o.z, yaw: 0 } }; const L = X.delveTest.layout(id, 1), N = L.meta.N, rm = L.meta.rooms[Math.floor(L.meta.rooms.length / 2)], px = i => (i - N / 2) * 4 + 2; const [i, j] = L.meta.landing || [rm.i0 + 4, rm.j0 + 5]; Gm.enterCell(id + '_d1', { x: px(i), z: px(j) }); C.damage(null, p, Math.min(p.hp - 1, 8 + (S.lvl || 1)), { el: 'phys' }); G.shake = .6; X.toast?.('You land badly, somewhere in the middle of it.', 'warn'); S.stats.droppedIn = (S.stats.droppedIn || 0) + 1; };
 // showing, burning and mending
 let tW = 0;
 { const t0 = X.fightTick; X.fightTick = dt => { t0?.(dt); if ((tW -= dt) > 0) return; tW = .7; const c = G.cell, p = G.player; { const b = S.world.bashed; if (b) for (const k in b) if (dayOf() - b[k] >= 3) { delete b[k]; delete S.world.unlocked[k]; } } if (!c?.outdoor) return;

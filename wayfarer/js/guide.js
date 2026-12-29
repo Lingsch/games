@@ -50,9 +50,39 @@ const short = t => { t = typeof t === 'function' ? t() : t || ''; const m = /^[^
 const abroad = () => !!(G.cell?.far || G.cell?.makers);      // in another land, where a place in the Vale is no mark at all
 function tasks() { const out = []; { const d = X.dirTask?.(); if (d) out.push(d); } for (const id in S.quests) { const d = QD[id], q = S.quests[id]; if (!d || !q.st || q.st >= 99) continue; out.push({ id, name: d.name, text: d.stages[q.st], mark: (d.mark && !(abroad() && !d.far && !id.startsWith('fq_')) ? d.mark(q.st) : null) || (abroad() ? null : X.autoMark?.(id)) || null }); } for (const j of X.jobTasks?.() || []) out.push(abroad() ? { ...j, mark: null } : j); return out; }
 const nearBoard = () => { const c = G.cells.vale, p = G.player; if (!c) return null; let b = null, bd = 1e9; for (const o of c.objs) if (o.kind === 'board') { const d = Math.hypot(o.x - (c === G.cell ? p.x : S.pos?.out?.x ?? 0), o.z - (c === G.cell ? p.z : S.pos?.out?.z ?? 0)); if (d < bd) { bd = d; b = o; } } return b; };
+// The tracked objective stays on the real lock or creature. When the direct
+// bearing hits rock, aim the compass at the next bend instead. Never include a
+// hidden room or closed return passage. Recalculate only on tile or gate changes.
+function bearing(c, p, target) {
+  const q = c.grid, t = c.dv;
+  if (!t?.discovery || !q || !target?.here || target.x == null || c.dvOf === 'toll') return target;
+  const n = q.cols, tile = (x, z) => Math.round((x - 2) / 4 + n / 2) + n * Math.round((z - 2) / 4 + q.rows / 2);
+  const start = tile(p.x, p.z), end = tile(target.x, target.z);
+  if (start === end || !c.col.blocksBlow(p, target)) return target;
+  const last = t.bearing;
+  if (last?.start === start && last.end === end && last.rev === t.revision) return last.point || target;
+  const memo = t.bearing = { start, end, rev: t.revision };
+  const closed = new Set(t.gates.filter(g => !g.open).map(g => tile(g.x, g.z)));
+  const dist = new Int32Array(n * q.rows).fill(-1), queue = [end];
+  dist[end] = 0;
+  for (let h = 0; h < queue.length && dist[start] < 0; h++) {
+    const i = queue[h];
+    for (const j of [i + 1, i - 1, i + n, i - n]) {
+      if (dist[j] !== -1 || closed.has(j) || q.at(j % n, Math.floor(j / n)) === '#') continue;
+      dist[j] = dist[i] + 1; queue.push(j);
+    }
+  }
+  if (dist[start] < 2) return target;
+  const step = [1, -1, n, -n].find(s => dist[start + s] === dist[start] - 1);
+  if (!step) return target;
+  let turn = start + step;
+  while (dist[turn] > 1 && dist[turn + step] === dist[turn] - 1) turn += step;
+  const x = q.px(turn % n), z = q.pz(Math.floor(turn / n));
+  return memo.point = { x, z, distance: dist[turn] * 4 + Math.hypot(x - p.x, z - p.z) };
+}
 // in a place that goes down: the next thing that opens the way on
 function delveGoal(c) { const id = c.dvId, D = c.dv, ob = k => c.objs.find(o => o.id === k); if (S.world.tutStash && c.dvOf === 'toll' && D.gates[0]?.open) { const o = ob(id + '_kit'); if (o) return { text: 'Take your things back from the pegs', x: o.x, z: o.z }; }
-  const g = D.gates.filter(g => !g.open).sort((a, b) => a.k - b.k)[0]; if (!g) {
+  const g = D.gates.filter(g => !g.optional && !g.open).sort((a, b) => a.k - b.k)[0]; if (!g) {
     const o = c.objs.find(o => o.delve);
     if (!o) return null;
     const boss = o.deep && G.ents.find(e => e.mini && !e.dead && !e.yielded);
@@ -63,7 +93,7 @@ function delveGoal(c) { const id = c.dvId, D = c.dv, ob = k => c.objs.find(o => 
   if (g.type === 'cell') return { text: 'Get the cell door open: pick it or force it', x: g.x, z: g.z };
   if (g.type === 'lever') { const o = ob(`${id}_lev${g.k}`); return { text: 'Pull the lever to raise the gate', x: (o || g).x, z: (o || g).z }; }
   if (g.type === 'key') { if (!stt.k[g.k]) { const o = ob(`${id}_key${g.k}`); return { text: 'Take the key from the plinth', x: (o || g).x, z: (o || g).z }; } return { text: 'Unlock the door', x: g.x, z: g.z }; }
-  if (g.type === 'brazier') { const b = D.braz.find(b => b.rk === g.k && !stt.b[b.key]); return { text: 'Light every brazier', x: (b || g).x, z: (b || g).z }; }
+  if (g.type === 'brazier') { const b = D.braz.find(b => b.rk === g.k && !stt.b[b.key]); const left = D.braz.filter(b => b.rk === g.k && !stt.b[b.key]).length; return { text: left === 1 ? 'Light the last brazier' : 'Light the remaining braziers (' + left + ')', x: (b || g).x, z: (b || g).z }; }
   if (g.type === 'block') { const b = D.blocks.find(b => b.rk === g.k), pl = D.plates.find(q => q.rk === g.k); const near = b && pl && Math.hypot(G.player.x - b.x, G.player.z - b.z) < 3.4; return { text: 'Push the block onto the brass plate', x: (near ? pl : b || g).x, z: (near ? pl : b || g).z }; }
   return { text: 'Find the way on', x: g.x, z: g.z }; }
 function goal() { const c = G.cell, p = G.player; if (!c || !p || S.track === 'none') return null;
@@ -83,13 +113,13 @@ function marker(c, g) { if (pilCell !== c) { pil = null; pilCell = c; } if (!g |
   const p = G.player, d = Math.hypot(g.x - p.x, g.z - p.z); const op = c.outdoor || abroad(); pil.visible = d > (op ? 7 : 1.2); pil.position.set(g.x, op ? c.hgt(g.x, g.z) : 2.7 + Math.sin(performance.now() / 400) * .15, g.z); if (!op) pil.rotation.y += .05; }
 { const t0 = X.questTick; X.questTick = dt => { t0?.(dt); const p = G.player, c = G.cell; if (!p || !c || !S.world) return;
   if (!box) { box = document.createElement('div'); box.id = 'track'; box.className = 'hide'; box.innerHTML = '<i></i><span></span><em></em>'; box.addEventListener('click', cycle); (document.getElementById('hud') || document.body).appendChild(box); }
-  const g = goal(); marker(c, g); if ((tU -= dt) > 0 && g) { if (g.here && g.x != null) { const rel = angDiff(-G.camYaw, Math.atan2(g.x - p.x, -(g.z - p.z))); box.firstChild.style.transform = `rotate(${rel.toFixed(2)}rad)`; } return; } tU = .3;
+  const g = goal(), direction = bearing(c, p, g); marker(c, g); if ((tU -= dt) > 0 && g) { if (g.here && g.x != null) { const rel = angDiff(-G.camYaw, Math.atan2(direction.x - p.x, -(direction.z - p.z))); box.firstChild.style.transform = `rotate(${rel.toFixed(2)}rad)`; } return; } tU = .3;
   if (!g || G.menu || G.cut || (G.lockOn && !G.lockOn.dead)) { box.classList.add('hide'); return; } box.classList.remove('hide');
-  const d = g.here && g.x != null ? Math.hypot(g.x - p.x, g.z - p.z) : null, key = g.text + '|' + (g.away ? 'a' : ''); if (key !== last) { last = key; box.children[1].textContent = g.text; }
+  const d = g.here && g.x != null ? direction.distance ?? Math.hypot(g.x - p.x, g.z - p.z) : null, key = g.text + '|' + (g.away ? 'a' : ''); if (key !== last) { last = key; box.children[1].textContent = g.text; }
   box.firstChild.className = d == null ? 'dot' : ''; box.children[2].textContent = g.away ? 'outside' : d == null ? '' : d < 6 ? 'here' : d < 1000 ? `${Math.round(d / 5) * 5} m` : `${(d / 1000).toFixed(1)} km`; }; }
 // the first task ends when any of the three leads is taken up
 on('enter', () => { if (st('first') === 50 && LEADS.some(([id]) => st(id) > 0)) set('first', 100); });
 { let tL = 0; const t0 = X.questTick; X.questTick = dt => { t0?.(dt); if ((tL -= dt) > 0) return; tL = 2; if (S.world && st('first') === 50 && LEADS.some(([id]) => st(id) > 0)) set('first', 100); if (S.world && st('first') === 10 && flag('tutDone')) set('first', 20); }; }
 X.follow = id => { S.track = S.track === id ? 'none' : id; tU = 0; X.sfx?.('ui'); };
 X.tracked = () => { if (!S.world || S.track === 'none') return null; const T = tasks(), t = T.find(t => t.id === S.track) || T.find(t => t.mark) || T[0]; return t ? { id: t.id, name: t.name, x: t.mark?.x, z: t.mark?.z } : null; };
-X.guideTest = { goal, tasks, cycle, delveGoal, npcAt };
+X.guideTest = { goal, tasks, cycle, delveGoal, bearing, npcAt };

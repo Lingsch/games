@@ -87,7 +87,7 @@ In the order it sits in the code, file by file.
 - `people·fe3fae`: There have been bone coins in the tills. Odda had one. She bites every coin now, before she puts it away, and people have to wait.
 - `people·947034`: I looked at the seal on the Ossuary door. There is new wax on top of the old. Somebody has been in there, and shut it again behind them.
 
-### east.js (217 lines)
+### east.js (219 lines)
 - `east·af054d`: <button data-a="close">Go on</button>
 - `east·43f2be`: The Ash Circle
 - `east·d9ee20`: Ash Circle Waystone
@@ -156,6 +156,8 @@ In the order it sits in the code, file by file.
 - `east·5c9cc0`: Take the stair down to the Ember Lord
 - `east·23ce0e`: Defeat the Ember Lord
 - `east·90bc69`: Find the Ember Lord
+- `east·688c30`: Defeat the War-Engine
+- `east·3512d2`: Find the War-Engine
 - `east·1df413`: You can hear clicking, and it gets hot. Five things come out of the walls. They are made of rock, and they are glowing.
 - `east·122e7c`: The last of the crawlers is dead. It begins to get cooler.
 - `east·0e8df6`: The Rock-Mouth is clear

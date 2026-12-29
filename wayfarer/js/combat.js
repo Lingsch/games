@@ -44,6 +44,8 @@ export function perceives(e, t) { if (S.cheat?.ghost && t === P() && !(e.ai?.tgt
     if (fxHas(t, 'invis')) k *= .1; if (t.barrel) k *= sp < .25 ? 0 : .45; const ak = R.armorKinds(); if (!R.hasPerk('sneak', 2)) k *= 1 + ak.heavy * .07; k *= (X.noiseK?.() ?? 1) * (X.seenBy?.(e) ?? 1); range *= k;      // nobody looks twice at a barrel standing still
     const noise = fxHas(t, 'muffle') || (t.sneak && R.hasPerk('sneak', 2)) ? 0 : sp > 5.6 ? 9 : sp > 1 ? (t.sneak ? 2 : 5) : t.act && !t.sneak ? 6 : 0; if (d < noise) return true; }
   if (d > range) return false; if ((d > 1.8 || (t === P() && t.sneak)) && Math.abs(angDiff(e.yaw, Math.atan2(dx, dz))) > 1.8) return false;      // a creeper behind you is not seen, however close
+  // Thin portcullises can fall between the usual sight samples.
+  if (G.cell.dv?.discovery) return !G.cell.col.blocksBlow(e, t);
   return !G.cell.col.blocked(e.x, e.z, t.x, t.z);
 }
 

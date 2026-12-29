@@ -3,6 +3,16 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.28.9",
+    "The gaoler’s second purse",
+    [
+      "The gaoler took more than his share. Look for his toll weights in the room with your gear. You’ll see the same copper work in other places underground.",
+      "Explore new paths through the Vale and the regions beyond it. A fire gives you room to plan. Archers watch the aisles and guards wait around corners. Draw them out one at a time.",
+      "The map remembers clues you’ve read. Brass releases open a shorter way back. In a deep dungeon, check the lights on the first lamp again before you leave.",
+      "The door outside still takes you to the heart once you reach it. Look for a stair back to the passages there. Floors you already visited keep their old layouts."
+    ]
+  ],
+  [
     "Build 18.28.8",
     "Markets and mixed fights",
     [

@@ -682,7 +682,7 @@ Each needs particular things done and particular people still in place. *The jou
 ## Everything else written for the Vale
 In the order it sits in the code, file by file. Some lines are joined to others in play, so a line may start or end in the middle of a thought.
 
-### guide.js (37 lines)
+### guide.js (39 lines)
 - `guide·bf5747` name: A Bad Night on the Kingsroad
 - `guide·15e838` 10: Break out of the cells under the old toll-house.
 - `guide·b26e83`: Halwick is through the gate. Find Warden Ilse, Captain of the Watch: she likes to know who is in her town.
@@ -709,13 +709,15 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `guide·3e9183`: Notice boards
 - `guide·512757`: Tap a notice to take it. Bounties pay on proof; the Watch-house pays out. Every town has a board, and they change.
 - `guide·582ee3` text: Take your things back from the pegs
-- `guide·8c2b39`: The way out is past the Gaoler
+- `guide·bfdfef` text: Get past ${boss.name.replace(/^The /, 'the ')}
+- `guide·312a8f`: Leave the toll-house
 - `guide·1987a9`: The way down
 - `guide·d23bf4` text: Get the cell door open: pick it or force it
 - `guide·3150ab` text: Pull the lever to raise the gate
 - `guide·aa839d` text: Take the key from the plinth
 - `guide·528075` text: Unlock the door
-- `guide·f12e2b` text: Light every brazier
+- `guide·a14343`: Light the last brazier
+- `guide·7672a6`: Light the remaining braziers (
 - `guide·7401c3` text: Push the block onto the brass plate
 - `guide·3d8354` text: Find the way on
 - `guide·cddbb7` text: Nothing in hand. Notice boards have work
@@ -739,7 +741,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `tut·08107e`: Watch the ring at his feet. Red means a heavy blow. When the ring draws tight and turns white, raise your shield or roll. Hit back while it’s green. If he yields, you can leave.
 - `tut·911eff`: Watch the ring at his feet. Red means a heavy blow. When it draws tight and turns white, block with K or the right mouse button, or roll with R. Hit back while it’s green. If he yields, the stairs are clear.
 - `tut·90da42`: Empty pegs. You have everything.
-- `tut·6d7bb8`: Your own gear, and your ${st.gold} coin. They had not even split it yet.
+- `tut·9cc132`: Your own gear, and your ${kit.gold} coin. They had not even split it yet.
 - `tut·d02a2c` title: The Cell Door
 - `tut·d73a21`: The frame shifts. That was loud. Again.
 - `tut·127536`: A hinge goes. Once more.
@@ -757,7 +759,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `tut·4c24a5`: Somebody saw. Guards will stop you: pay, go to the cells, or run. The Warden at the Watch-house takes payment; a fence does not ask where things came from.
 - `tut·5ae08d`: Too much to carry
 - `tut·b072e4`: Over your limit you cannot run. Sell it, store it in a chest you own, or give it to a companion.
-- `tut·fc3ce4`: Places that go down are a string of rooms with one way through: fights, traps, a locked way on, a quiet room with a fire, and a guardian before the bottom. The chamber at the bottom has a door straight back outside, and after that the entrance takes you straight there.
+- `tut·a3387b`: Search the side passages for keys and levers. A green lamp marks a clue. Brass bars open from the far side. Use a pillar to break an archer’s line of sight. When you reach the heart, the outside door remembers the way.
 - `tut·507341`: Three ways in: the key, a lockpick (use the door or chest and the lock comes up), or hit it until it gives. Breaking is quick with an axe or hammer, loud, and a crime if the thing is somebody's. Houses have a front window that breaks, too.
 - `tut·b64596`: Buying and selling
 - `tut·cdbfe2`: Tap a thing to buy or sell one; the buttons at the top change that to five or fifty. Green arrows mark what is better than what you wear. Stolen goods only sell to a fence.
@@ -859,8 +861,9 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `arrive·4fb964`: Would you go up to the old graves, when it is dark, and see who comes to fetch them? Be careful. I do not want to write that word in the book again.
 - `arrive·a72f7f`: Warden Ilse has read Sorrel's bill of sale. Somebody was selling the people in the cells to "the Deacon's people", at the old graveyard, after dark.
 
-### quests.js (875 lines)
+### quests.js (878 lines)
 - `quests·41ff94`: ${QD[id].name}: journal updated
+- `quests·9be862` text: Speak to ${e.name}
 - `quests·9a5e3a`: It is you again. Well, you had better come up. I was going to have some tea, and I have put out two cups, though I could not tell you why.
 - `quests·573ca9`: I have nothing to say to you. The rolls were in perfect order. I kept them for thirty years, and they were in perfect order.
 - `quests·396270`: Is it guild business? You may bring it to me. It is my name on the door now. I have not got used to seeing it there.
@@ -894,6 +897,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `quests·64000a`: Halwick is through the gate ahead.
 - `quests·40ca96`: Left thumb walks. Drag to look. Tap a name to use it.
 - `quests·1fa61c`: WASD to walk. Click the view to look. E to use. Tab for your pack.
+- `quests·a6c1e6` text: Take the Deacon’s key
 - `quests·3152d0` name: The Singing in the Graveyard
 - `quests·c3809a` 10: Wick Tallow hears singing in the Old Graveyard after dark and will not look. Be there between nine at night and four in the morning.
 - `quests·f6bddc` 20: Grey robes, shovels and a hymn. The Pale Choir is digging up the war dead. Stop them, rob them or hear them out: one of them, Brother Ansel, looks more frightened than devout. Wick, the Warden and Sister Maren would each want to know.
@@ -1024,7 +1028,8 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `quests·517c34` title: BY ORDER OF THE WARDEN
 - `quests·3e276c` text: The four passes are shut until I say otherwise. The Ossuary is sealed, under the third article of the Fourfold Law, and nobody is to go into it for any reason. I know that this is hard on those of you who trade. I would not ask it if I did not have to. Ilse, Warden.
 - `quests·ea13f4` name: Jam for a Hermit
-- `quests·fcc616` 10: Carry Sister Maren's jar of jam to the hermit Harron Ashlar, in the tower on the crag east of Halwick.
+- `quests·f52068`: Carry Sister Maren’s jar of jam to Harron Ashlar, in the tower on the crag east of Halwick.
+- `quests·152d3c`: The jar is missing. Ask Sister Maren at the temple for a replacement.
 - `quests·e675d7` 20: Harron took the jam, and said that it was adequate. Sister Maren will want to know.
 - `quests·867d46` 100: I took Harron his jam. He did not tell me to go away a second time.
 - `quests·c6dcf8`: Anything need carrying?
@@ -7681,7 +7686,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `deepwords·196693` seen: I have not been asked to go in here. I could go in all the same.
 - `deepwords·dd9635` done: There is nothing more down there for me.
 
-### delve.js (155 lines)
+### delve.js (159 lines)
 - `delve·7db957` name: The Cells under the Old Toll-House
 - `delve·70063e` name: The Catacombs
 - `delve·be5c34`: The Sexton Who Stayed
@@ -7804,8 +7809,6 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `delve·51cbad` name: Your Things, on the Pegs
 - `delve·690bec` verb: Take them back
 - `delve·89648a` name: A Fire Somebody Left
-- `delve·26c089`: Not with something hunting you.
-- `delve·159ed7`: You sit an hour by the fire. Everything hurts less.
 - `delve·1f4fa9`: Something Written
 - `delve·5acfa1` name: A Key on a Plinth
 - `delve·a5ec96`: An empty plinth.
@@ -7813,9 +7816,11 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `delve·fa82bf`: It has been pulled. It does not un-pull.
 - `delve·cc137a`: Somewhere near, a gate grinds up.
 - `delve·d7cead` name: A Cold Brazier
-- `delve·060d8d`: Cold. It wants a flame: a torch, flint and steel, or a fire spell.
+- `delve·b9aeba`: Bring a torch, flint or a fire spell. The green lamp also holds a slow match.
+- `delve·c2a450`: You need a torch, flint or a fire spell.
 - `delve·f8aca7`: The last one catches. A gate grinds up.
-- `delve·f56c60`: It catches. There are more.
+- `delve·8243fd`: One brazier left.
+- `delve·2a778b`:  braziers left.
 - `delve·2e08f8` name: A Cracked Wall
 - `delve·f0b1e8` verb: Break through
 - `delve·6f258b`: It was never much of a wall.
@@ -7823,11 +7828,15 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `delve·86f5af` verb: Try the lock
 - `delve·dba7b4`: The cell door swings out. Nobody comes. Yet.
 - `delve·627bf5` name: A Locked Door
-- `delve·7596f7`: Locked, and too heavy to force. The key will be in this room.
+- `delve·1e5cbc`: Locked. Look for a key on this side of the door.
 - `delve·47abdb`: The key turns. It has not turned in a long time.
 - `delve·08657d`: Down, to the heart of it
 - `delve·aebc53` name: A Barred Window
 - `delve·24ccce`: Rain, a strip of the Kingsroad, and the lights of Halwick a mile off. The bars are as thick as your wrist. Not that way.
+- `delve·26c089`: Not with something hunting you.
+- `delve·159ed7`: You sit an hour by the fire. Everything hurts less.
+- `delve·8425fc`:  A second click comes from the copper wall.
+- `delve·995032` name: Up to the passages
 - `delve·c9483f`: ${boss.name} stands between you and the stair.
 - `delve·65c0d3`: From now on, the door outside will bring you straight here.
 - `delve·02dfeb`: Spikes. They come in waves; watch one go round first.
@@ -7838,8 +7847,240 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `delve·7886ba`: The plate sinks. A gate grinds up.
 - `delve·61c1f4`: The plate dips under you and comes back up. It wants something heavier left on it.
 
+### delvefinds.js (23 lines)
+- `delvefinds·07d293`: Warm the catch
+- `delvefinds·505b53`: Bring a flame. The green lamp holds a slow match.
+- `delvefinds·191d48`: Slide the bolt
+- `delvefinds·18beff`: The chain is taut. Raise the main gate, then try again.
+- `delvefinds·e6a50a`: Turn the gate key
+- `delvefinds·d93733`: Two locks, one key. Find the plinth.
+- `delvefinds·c54b36`: Fit the missing piece
+- `delvefinds·b060c9`: A narrow slot. Look for a matching piece at the green lamp.
+- `delvefinds·e236fc`: Lift the catch
+- `delvefinds·b99292`: A brass chain runs to the shortcut. Open it from the other side.
+- `delvefinds·0c1baa` name: Three Copper Studs
+- `delvefinds·3701bb`: Examine the catch
+- `delvefinds·4ec9a3`: Press the middle stud
+- `delvefinds·96c70e`: The stones slide apart. There’s a room behind them.
+- `delvefinds·28f128`: You take a slow match from the lamp. It will burn until you leave these passages.
+- `delvefinds·2a4ddd`: The last light settles into the copper band. It slips off in your hand. You take the 
+- `delvefinds·368344`:  lights. Open the copper wall on each floor, then return to the first lamp for the rune.
+- `delvefinds·3e9633`: Take the rune
+- `delvefinds·0aaaed` name: A Barred Passage
+- `delvefinds·301937`: There’s a brass release on the far side. This will be a quicker way back.
+- `delvefinds·66bb50` name: Brass Release
+- `delvefinds·182cb6` verb: Open the shortcut
+- `delvefinds·893e73`: The bars lift. You can use the shortcut from either side now.
+
+### delvefrontiers.js (84 lines)
+- `delvefrontiers·1dfb2e` name: The Ferryman’s Due
+- `delvefrontiers·08859f` mark: A cairn of ferry tokens
+- `delvefrontiers·462905` clue: Someone scratched an arrow across the top coin. It points due west at three copper studs.
+- `delvefrontiers·0197b2` cache: The Ferryman’s Purse
+- `delvefrontiers·01aab4` hint: Go south to the quay and follow the water east. The lever stands at the far end.
+- `delvefrontiers·8474e5` name: The Bell Beneath the Tide
+- `delvefrontiers·df02bc` mark: The bell ringer’s stone
+- `delvefrontiers·78cd3e` clue: A bell rope lies in the dust. Follow it north from here to the three copper studs.
+- `delvefrontiers·1ad90e` cache: The Ringer’s Lockbox
+- `delvefrontiers·4655cc` hint: Head south past the fire, then east between the pillars. The key is in the room with the flooded steps.
+- `delvefrontiers·690414` name: The Court of Unclaimed Names
+- `delvefrontiers·a31ca3` mark: A stack of name stones
+- `delvefrontiers·1b8893` clue: One stone has a thumb worn hollow into it. Three copper studs face it across the passage to the east.
+- `delvefrontiers·0d4601` cache: The Unclaimed Effects
+- `delvefrontiers·4b7895` hint: Light the three braziers in the south court, the west chapel and the east chapel.
+- `delvefrontiers·b4755d` name: The Cage That Came Back Empty
+- `delvefrontiers·a3b6b1` mark: A pile of split pit props
+- `delvefrontiers·c43318` clue: A rescue party marked the north wall with three copper studs. Their picks are still here.
+- `delvefrontiers·eb56ee` cache: The Rescue Crew’s Kit
+- `delvefrontiers·bbfb26` hint: Take the west passage south. Look for the lever beyond the two spike plates to the east.
+- `delvefrontiers·679226` name: The Cold Exchange
+- `delvefrontiers·521945` mark: A cairn of numbered bricks
+- `delvefrontiers·219f81` clue: The numbers run backwards to the west. Three copper studs mark the end of the row.
+- `delvefrontiers·36c9f8` cache: The Night Clerk’s Till
+- `delvefrontiers·542f6b` hint: Light all three braziers on the west bank. Check both ends and the pool between them.
+- `delvefrontiers·bfc2fa` name: The Sluice at Third Gate
+- `delvefrontiers·e2a41e` mark: The sluice keeper’s gauge
+- `delvefrontiers·01f5e9` clue: Follow the old waterline east. It stops at three copper studs.
+- `delvefrontiers·af2ffd` cache: The Sluice Keeper’s Arrears
+- `delvefrontiers·0ee8ea` hint: Cross the water west, then follow the blade passage south. The lever is in the corner.
+- `delvefrontiers·d51808` name: The Powder Run
+- `delvefrontiers·64fb6a` mark: A stack of blasting weights
+- `delvefrontiers·fe4027` clue: Three of the round dents still hold copper. Look straight south for their mates in the wall.
+- `delvefrontiers·4d3293` cache: The Shotfirer’s Strongbox
+- `delvefrontiers·bcce62` hint: Go south, then east across either bridge. The key is in the far powder room.
+- `delvefrontiers·bbc0d0` name: The Weight of a Man
+- `delvefrontiers·91ca24` mark: A cairn of wage weights
+- `delvefrontiers·b0ced9` clue: A miner filed three nicks in his weight. The copper studs on the west wall line up with them.
+- `delvefrontiers·0bb140` cache: The Short Weights
+- `delvefrontiers·aadd6d` hint: Take the long gallery east. The lever is in the northeast booth above the pools.
+- `delvefrontiers·0bda67` name: The Crooked Causeway
+- `delvefrontiers·9e49c3` mark: A stack of river stones
+- `delvefrontiers·5f049b` clue: A crab is wedged under the top stone. Its claw points east across the water to three copper studs.
+- `delvefrontiers·758761` cache: The Boatman’s Dry Box
+- `delvefrontiers·4145a9` hint: Head south across the shallows. Look for a key on the west bank.
+- `delvefrontiers·8670d8` name: The Sunken Calendar
+- `delvefrontiers·8b7b86` mark: A crown of carved days
+- `delvefrontiers·7002bb` clue: The last three days are missing. Three copper studs fill their places on the wall to the north.
+- `delvefrontiers·5f7632` cache: The Missing Days
+- `delvefrontiers·1bc79e` hint: Light the braziers east and west of the round pool and the third by the south stair.
+- `delvefrontiers·114dee` name: The Rib Walk
+- `delvefrontiers·474820` mark: A mound of white bones
+- `delvefrontiers·3a06ee` clue: Each jaw points west. Look between the teeth of the wall for three copper studs.
+- `delvefrontiers·c8947a` cache: The Sisters’ Reliquary
+- `delvefrontiers·323263` hint: Go east past the spikes. The key lies in the northeast alcove.
+- `delvefrontiers·7715bc` name: The Rootbound Seat
+- `delvefrontiers·237fbf` mark: The seed bearer’s cairn
+- `delvefrontiers·8d1081` clue: There is a seed in every crack but one. Three copper studs keep the roots out of the wall to the south.
+- `delvefrontiers·579529` cache: The Seed Bearer’s Offering
+- `delvefrontiers·675f48` hint: Follow the west wall down to the water, then turn east to the lever beyond the roots.
+- `delvefrontiers·f63af7` name: The Tasting Pit
+- `delvefrontiers·95bfed` mark: The taster’s cairn
+- `delvefrontiers·497ab2` clue: A small bite is missing from each stone. Teeth have polished three copper studs on the east wall.
+- `delvefrontiers·4c5cad` cache: The Taster’s Choice
+- `delvefrontiers·12f8d1` hint: Head west, then south past the swinging blade. The lever sits between two rows of spikes.
+- `delvefrontiers·e3621c` mark: A cairn of cracked crucibles
+- `delvefrontiers·b7c10a` clue: Rainwater pools in the top cup. Its spout points north toward three copper studs.
+- `delvefrontiers·275582` cache: The Kiln Tender’s Savings
+- `delvefrontiers·60ba7d` hint: Light the three braziers. One stands southwest of this gate and two lie south of the cooling tank.
+- `delvefrontiers·9a0968` name: The Mountain’s Throat
+- `delvefrontiers·51001d` mark: A cairn of glassy slag
+- `delvefrontiers·f66e23` clue: A seam of blue glass runs west out of the slag. It ends under three copper studs.
+- `delvefrontiers·375ffb` cache: The Smelter’s Keepsakes
+- `delvefrontiers·ee1773` hint: Cross either bridge to the east. The key is beside the far pool.
+- `delvefrontiers·597438` name: The Chain of Deepforge
+- `delvefrontiers·11b589` mark: The chain smith’s cairn
+- `delvefrontiers·bdfaf0` clue: A broken link has left a groove in the stone. Trace it east to three copper studs.
+- `delvefrontiers·41848a` cache: The Spare Links
+- `delvefrontiers·c618bc` hint: Light three braziers on this side. Look north of the gate, beside the middle channel and by the south stair.
+- `delvefrontiers·78eeb0` name: The Hammer and the Anvil
+- `delvefrontiers·3286a7` mark: A cairn of anvil stones
+- `delvefrontiers·32b2ac` clue: The stone rings when you strike it. The answer comes from three copper studs in the wall to the south.
+- `delvefrontiers·bc3e22` cache: The Master Smith’s Tools
+- `delvefrontiers·b5af86` hint: Turn west along the row of pillars. Pull the lever in the far corner beyond the blades.
+
 ### delveplan.js (1 lines)
 - `delveplan·accafd`: cut off: ${ch}
+
+### delveroutes.js (25 lines)
+- `delveroutes·e9a05c`: The foreman sealed the catch in pitch. Soften it with a flame.
+- `delveroutes·c58754`: The gate and the wall share a counterweight. Raise the gate first.
+- `delveroutes·dcbc40`: You pocket a thin coin. Its clipped rim fits the gap under the three studs.
+- `delveroutes·b2ce92`: Dry strands fill the joint. A little flame should free the catch.
+- `delveroutes·831569`: You keep a wedge of glass. It fits the slot beneath the middle stud.
+- `delveroutes·6dfab0`: The armourer used the gate key on his own box too.
+- `delveroutes·4d7e48`: The customs clerk ran a chain from the short passage. Pull the brass release and come back.
+- `delveroutes·6eacc2`: You lift a ferry token from the pile. It fits the slot between the studs.
+- `delveroutes·d1682d`: The bell ringer kept one key for both locks. Take it from its plinth.
+- `delveroutes·6dad6e`: The lift chain runs behind the wall. Raise the gate to take the strain off it.
+- `delveroutes·0815b4`: Wax fills the seam. The lamp holds a slow match.
+- `delveroutes·418d80`: The sluice shares its catch with the short passage. Pull the brass release first.
+- `delveroutes·9652ea`: A single key fits the powder door and the shotfirer’s box.
+- `delveroutes·18e45c`: You take the lightest weight. Its flat edge will lift the catch.
+- `delveroutes·9d38d0`: A flat stone slips into your hand. One edge fits the slot in the wall.
+- `delveroutes·fa0db2`: The fire in all three bowls once lit the missing days. Light them again.
+- `delveroutes·0c265f`: The dry roots will burn. A slow match hangs inside the lamp.
+- `delveroutes·55695c`: The three braziers feed a single flue. Light them all to draw the bolt.
+- `delveroutes·db505b`: The smith set a plug of wax below the studs. Melt it.
+- `delveroutes·b20c11`: The other end of this chain runs to the brass release. Open the short passage.
+- `delveroutes·94b48c`: You take a small iron wedge from the groove. It fits under the middle stud.
+- `delveroutes·a253e4` name: The Gaoler’s Store
+- `delveroutes·be0aee` mark: A Stack of Toll Weights
+- `delveroutes·ee410c` clue: The gaoler kept the extra tolls for himself. Three copper studs on these weights match three more in the wall just north of you. Press the ones in the wall.
+- `delveroutes·2f9183` cache: The Gaoler’s Second Purse
+
+### delvevale.js (45 lines)
+- `delvevale·6e0637` name: The Sexton’s Walk
+- `delvevale·b43b71` mark: Cairn of Bell Weights
+- `delvevale·08c9e1` clue: Each weight has a name. The last reads, “Leave my bell due north of here, behind the three copper studs.”
+- `delvevale·c4103e` cache: The Bell Fund
+- `delvevale·e54698` hint: Follow the pillared aisle west of this gate to its north end. The key is in the little chapel beyond.
+- `delvevale·99043d` name: Three Shifts Below
+- `delvevale·0fbdb7` mark: Cairn of Split Hammers
+- `delvevale·cd39d6` clue: A pay chit is wedged between two hammer heads. “I hid our silver in the north wall of this room. Feel for three copper studs.”
+- `delvevale·8e2cc3` cache: The Night Shift’s Pay
+- `delvevale·5b785f` hint: Light the brazier east of the gate, the one in the south gallery, and the one up the west shaft.
+- `delvevale·2a38a8` name: The Counting Hall
+- `delvevale·9d3234` mark: Stack of Weighing Stones
+- `delvevale·c90929` clue: The bottom weight has scraped a groove in the floor. It runs east to a slab with three copper studs.
+- `delvevale·180266` cache: The Counter’s Shortfall
+- `delvevale·ea53bc` hint: Follow the aisle north. Cross the counting hall to the east and turn south for the lever.
+- `delvevale·f46652` name: The Bone Mint
+- `delvevale·cf7e21` mark: Cairn of Rejected Coins
+- `delvevale·16837f` clue: Someone tapped these teeth flat. Three copper studs in the north wall have the same hammer marks.
+- `delvevale·c7eaa1` cache: The Die Cutter’s Purse
+- `delvevale·edeb61` hint: One brazier is south of the gate. Cross the hall by the up stair and follow the western passage north for the other two.
+- `delvevale·1a81a2` name: The Bridle Root
+- `delvevale·1e9d9c` mark: Cairn with a Pony Shoe
+- `delvevale·8bd5b9` clue: A length of Dapple’s red cord trails west from the shoe. The loose end catches on three copper studs.
+- `delvevale·9f2e4c` cache: The Post Rider’s Tin
+- `delvevale·cbae16` hint: Go east and turn north. The key sits at the western tip of the top chamber.
+- `delvevale·413b75` name: The Lamp Well
+- `delvevale·53f733` mark: Cairn of Lamp Glass
+- `delvevale·d48931` clue: The keeper scratched an arrow on a shard. It points south, down the short passage to three copper studs.
+- `delvevale·4acae9` cache: The Spare Wick Box
+- `delvevale·5320ab` hint: Go west along the curve. The lever is beside a stone pillar above the western pool.
+- `delvevale·670a82` name: The Narrow Muster
+- `delvevale·afbf02` mark: Cairn of Broken Buckles
+- `delvevale·5fc972` clue: A strap still hangs from one buckle. Three dents in the leather match the copper studs in the south wall.
+- `delvevale·028288` cache: The Corporal’s Dice Box
+- `delvevale·6f2b65` hint: Take the north corridor east to the broad yard. Cross south and turn west for the key.
+- `delvevale·335514` name: The Customs Piers
+- `delvevale·b12cfb` mark: Cairn of Ballast Stones
+- `delvevale·0b6fd3` clue: The stones smell of spilled brandy. A chalk line runs east to three copper studs in the wall.
+- `delvevale·67c249` cache: The Unlisted Cargo
+- `delvevale·0dbabe` hint: Go south from the bars, then west. The lever is at the blind end of the passage.
+- `delvevale·45bcf6` name: The Singing Inlet
+- `delvevale·2816b8` mark: Cairn of Whistling Shells
+- `delvevale·7ff49c` clue: The shells hum when the tide turns. Three copper studs in the north wall hum back, one note higher.
+- `delvevale·e3ed8b` cache: The Pearl Divers’ Share
+- `delvevale·585fb9` hint: Head west to the pool. Circle the broad rock on its north side and look for the key by the far bank.
+
+### delvewild.js (45 lines)
+- `delvewild·cf29c5` halls: The Porters’ Turn
+- `delvewild·22c778`: Six loads went down. The clerk signed for five. Beside the sixth tally someone drew three copper studs and an arrow pointing SIDE.
+- `delvewild·9d5777`: The Sixth Load
+- `delvewild·112e0e` nave: The Last Offering
+- `delvewild·4420fe`: Votive Tablet
+- `delvewild·0da12a`: Under the prayer, a smaller hand has added “For the children, when the grain runs out. The SIDE wall, three copper studs.”
+- `delvewild·6c37a8` hub: The Long Watch
+- `delvewild·dab69c`: Watch Roster
+- `delvewild·1c7d58`: One name at dusk and the same again at noon. Under it, “Left your supper behind the three copper studs in the SIDE wall.”
+- `delvewild·355683`: Watch Rations
+- `delvewild·69e6fd` ring: The Second Circuit
+- `delvewild·834689`: On the last circuit the tally keeper drew a little door. It faces the three copper studs on the wall to the SIDE.
+- `delvewild·f54535`: Tally Keeper’s Purse
+- `delvewild·1b3b21` cave: The Dry Ledge
+- `delvewild·4744ba`: A line shows how high the water came. On the SIDE wall, three copper studs sit just above it.
+- `delvewild·69694b`: Spool of Red Thread
+- `delvewild·628b13`: A strand of red runs SIDE along the floor. It catches on the lowest of three copper studs in the wall.
+- `delvewild·8d6636`: Spindle Case
+- `delvewild·59d9cb`: Someone cut a little boat through the list of fares. Its prow points SIDE, straight at three copper studs in the stone.
+- `delvewild·ab4843`: Crossing Money
+- `delvewild·5f1526` cells: The Night Round
+- `delvewild·94c3b7`: “A penny from each of us, every night until we can buy her out. Hide it in the SIDE wall behind the three copper studs.”
+- `delvewild·535f4e`: The Prisoners’ Pool
+- `delvewild·6fa775` spiral: The Winding Stair
+- `delvewild·c7a3c2`: The mason counted the turns here. Beside the last mark he drew a pay chest, three copper studs and an arrow pointing SIDE.
+- `delvewild·b03ab8` mine: The Split Share
+- `delvewild·d486cb`: Assay Record
+- `delvewild·129f13`: “Give the company its half. Ours goes in the SIDE wall. Look for three copper studs.”
+- `delvewild·99611f`: The Crew’s Share
+- `delvewild·e3e3ae` flood: The High Water
+- `delvewild·a99d60`: The highest notch bears a date and a message. “Moved the strongbox today. Look on the SIDE wall for three copper studs.”
+- `delvewild·d36e32`: Sluice Keeper’s Box
+- `delvewild·c8f403`: Caravan Bill
+- `delvewild·c2ec7b`: Two drivers have signed for one bag of wages. A thumbprint marks the drop, SIDE of here, behind three copper studs.
+- `delvewild·3c2116` winding: The Spare Key
+- `delvewild·5d1a76`: “One false front in the SIDE wall. Three copper studs. Balance on collection.”
+- `delvewild·b40cf8` block: Look for a loose block and a plate in the floor. Push the block onto the plate.
+- `delvewild·74681d` lever: Look for a lever in the rooms on this side of the bars.
+- `delvewild·24c539` brazier: Light all the braziers on this side of the bars.
+- `delvewild·544a4a` key: The key is on this side of the lock. Check the side rooms.
+- `delvewild·34036f`: There is no gate on this floor.
+- `delvewild·b3f07e`: Check the side rooms before each gate.
+- `delvewild·ac0db9`:  Pitch seals the joint. A slow match from this lamp will melt it.
+- `delvewild·f0b156`:  Pull the brass release at the other end of the short passage to free the catch.
+- `delvewild·833f1a`:  You take a copper pin from the lamp. It fits the hole beneath the studs.
 
 ### districts.js (62 lines)
 - `districts·957481`: Basalt Exchange
@@ -8019,15 +8260,17 @@ vec3 paintedFace(vec3 base, vec2 pt, out float ink){ vec4 b = texture2D(uPb, pt)
 - `everyday·7fd436` lines: It is fifty-five. You can owe me for tonight, if it is raining. Come back when you have it.
 - `everyday·54611e` lines: That is paid, to the end of the week. It is up the stairs, and there is a hot brick in it.
 
-### everything.js (65 lines)
+### everything.js (67 lines)
 - `everything·feb70a`: s own model, the Vale
 - `everything·12f653`: s notes on a stand, a town
 - `everything·e21a00` put: Put something down
 - `everything·81f00e` time: Read the time
 - `everything·c1bf70` far: Look through
 - `everything·718cfb` stones: Pick up stones
+- `everything·848bbf`: Shop is shut
 - `everything·bc712a`: The bees come out at you.
 - `everything·58dd68`: Nothing left on it for now. Give it a few days.
+- `everything·deabe9`: The shop is shut.
 - `everything·3c3eb7`: You could not carry one more thing.
 - `everything·395f2b`: It goes out.
 - `everything·acac6c`: Cold water on your face. You feel more awake for it.
@@ -9131,7 +9374,7 @@ vec3 paintedFace(vec3 base, vec2 pt, out float ink){ vec4 b = texture2D(uPb, pt)
 - `forge·e7432f`: It could have been better than this, if you knew more about it.
 - `forge·84b0ae`: With more skill, work like this would come out better still.
 
-### game.js (99 lines)
+### game.js (101 lines)
 - `game·fb81b0`: ${e.name} travels with me now.
 - `game·c353a3`: Weapon put away.
 - `game·b980a1`: Weapon drawn.
@@ -9181,6 +9424,7 @@ vec3 paintedFace(vec3 base, vec2 pt, out float ink){ vec4 b = texture2D(uPb, pt)
 - `game·8d9fff` verb: Clear the fall
 - `game·6c57fd` verb: Burn the webs
 - `game·71f94d`: Try combination
+- `game·848bbf`: Shop is shut
 - `game·de4e95` name: Something on the bottom
 - `game·f960ee`: a small sailing boat
 - `game·ee700d`: Unlocked with the key.
@@ -9192,6 +9436,7 @@ vec3 paintedFace(vec3 base, vec2 pt, out float ink){ vec4 b = texture2D(uPb, pt)
 - `game·c7cd54`: The roof has come down here. You could clear it, with a pickaxe, and an hour.
 - `game·8463d3`: You dig for an hour, and there is a way through.
 - `game·1183e8`: The seal of the third article breaks.
+- `game·deabe9`: The shop is shut.
 - `game·786fd3`: You need a pickaxe.
 - `game·f164f7`: Not while something is trying to kill you.
 - `game·4dfcd6`: You have to pay for the bed first.
@@ -9917,12 +10162,16 @@ Gd groundHere(vec3 tint){
 - `kidtalk·4d4527` missTail: Is he coming? Did he say how long?
 - `kidtalk·8fc5c1` why: Because he told me to wait.
 
-### landmap.js (10 lines)
+### landmap.js (14 lines)
 - `landmap·e355e1` bank: Counting House
 - `landmap·38dca3`: 800 ${px}px ui-rounded,system-ui,sans-serif
 - `landmap·8fcf57`: ${a}: ${home ? 'home' : known ? cap(N.name) : 'not seen yet'}
 - `landmap·576ae1`: The First Machine
+- `landmap·d7cead`: A Cold Brazier
 - `landmap·826bcb`: The Tally Ground, on the far side of the world. A white dot is a stone of the inventory that you have not read. The gold pin is the task you follow.
+- `landmap·81dd9b`: <br>Passage open to 
+- `landmap·f8b2e3`:  Shortcut open.
+- `landmap·797af7`: North is up. Red bars block the way down. Brass bars open from the far side. Green bars are open. Teal marks a clue, gold squares mark chests and white dots mark notes. Orange dots mark levers or fire, yellow dots mark keys and blue dots mark cold braziers.
 - `landmap·0e223c`: This is as much of the floor as you have walked. A red bar is a gate that is shut. Gold is a chest you have not opened, white is something written, orange a lever, yellow a key.
 - `landmap·6052bf`: ${esc(L.town)}, in ${esc(L.name)}. Tap the map to change between the town and the whole land. ${held ? 
 - `landmap·37e46e` lich: the Dead Fleet
@@ -11551,7 +11800,40 @@ Gd groundHere(vec3 tint){
 - `need·82552d`: I count wrong about once a week. It is always one.
 - `need·c6653b`: About that loaf
 
-### news.js (546 lines)
+### news.js (578 lines)
+- `news·5c2497`: The gaoler’s second purse
+- `news·c22933`: The gaoler took more than his share. Look for his toll weights in the room with your gear. You’ll see the same copper work in other places underground.
+- `news·4b528e`: Explore new paths through the Vale and the regions beyond it. A fire gives you room to plan. Archers watch the aisles and guards wait around corners. Draw them out one at a time.
+- `news·55d2a3`: The map remembers clues you’ve read. Brass releases open a shorter way back. In a deep dungeon, check the lights on the first lamp again before you leave.
+- `news·acfb56`: The door outside still takes you to the heart once you reach it. Look for a stair back to the passages there. Floors you already visited keep their old layouts.
+- `news·018060`: Markets and mixed fights
+- `news·2a4ef5`: Paid goods return to open shop displays after five days. Stolen goods stay missing. The counter tells you when the shop is shut or the seller is away.
+- `news·65b914`: You can still buy a business in a surviving region after the Vale falls. Linnet stops carrying produce to an empty stall.
+- `news·57ad7c`: Gust sends incoming shots back through its forward arc. It leaves friendly shots and missiles behind walls alone.
+- `news·82caad`: When a locked target slips away during a swing, the blow can no longer land on a bystander instead.
+- `news·e0d0d6`: From the toll-house to the Cinderlands
+- `news·d71470`: Follow the compass to the Gaoler, then the exit. Indoor markers point to people, including delivery recipients and employers. They also lead to Tally’s desk and the coin die. The map points to entrances.
+- `news·d5f3c1`: If you reload before looting the Deacon, look for his key in his hall. The compass leads from the key to his coffer.
+- `news·0cc846`: Leaving the Vale keeps your escape objective selected. Follow Gorrum’s next task or choose another. Inside the Heart of the Mountain, the compass guides you around the wall to the War-Engine.
+- `news·8c1af1`: Repeat hand-ins no longer pay out again for the Watch, the ledger, the Choir’s map, the die or Gorrum’s final reward. Shortages after the fall now reflect where you are.
+- `news·579fd7`: Half a day in recovery
+- `news·876d8b`: The world now processes the half day you spend recovering after a defeat. Drink wears off, and shops and daily work advance before the recovery saves.
+- `news·637934`: Produce on the Shrine Road
+- `news·845aa2`: On delivery mornings, Linnet Ford carries apples and turnips from Little Hollin to Fenna in Halwick.
+- `news·25ace4`: Fenna waits for the shipment before replenishing her produce. Trade shows where the next load is coming from.
+- `news·f816a3`: A jar for Harron
+- `news·0f866e`: Maren gives you a sealed parcel for Harron. It stays in your pack until you deliver it.
+- `news·953d27`: If you lost the jar on an older journey, the journal sends you back to Maren for a replacement. Harron still accepts a jar you already had.
+- `news·742435`: Controller controls
+- `news·786f07`: A standard gamepad can move, look, attack, block, roll, use objects and navigate menus. See System for the controls.
+- `news·68c824`: If the game loses focus or the controller disconnects, release the controls before using them again.
+- `news·98b805`: At the counter
+- `news·667ba7`: Coins for loose goods go to the merchant’s till even if you have never opened the Trade panel.
+- `news·ffff46`: When a shop shuts, its loose goods stop offering purchases. Goods bought earlier stay off the shelf during the closure. Sneaking can still let you steal something, and the owner can still recognize it.
+- `news·d74854`: A new journey
+- `news·be5942`: Continue brings you back to the opening choice if you close the game before waking under the toll-house. Skipping the opening saves your decision and the way to Warden Ilse.
+- `news·7dc113`: The cell door keeps each shove through a reload. Your sword, shield and purse are saved as soon as you take them back from the pegs.
+- `news·eb0b05`: An hour at a dungeon fire now counts toward hunger, food spoilage and events due that day. You still recover fully when the room is safe.
 - `news·a57123`: Children no longer double up when a sibling arrives or vanish when you wait at home. Moving on ends a game of hide and seek, and a rented house stays off the list of homes you can offer your family.
 - `news·2c3840`: A short wait charges thirst once. Time spent travelling and asleep counts toward spoilage. Turning Hardcore off stops food going bad. Freezing stops at a quarter of your health.
 - `news·cd0b39`: Through Rock-Mouth
@@ -11560,7 +11842,6 @@ Gd groundHere(vec3 tint){
 - `news·aeea7e`: Asking about the Vale
 - `news·2692ed`: Ask in your own words about the flood bell, the ward, the timber or the coin die. The person who was there can answer the question you meant, even when you have several pieces of business together.
 - `news·0f836d`: Ask a witness what they saw you take or whether they saw you use a spell. The answer depends on what that person actually saw.
-- `news·d74854`: A new journey
 - `news·7885e2`: The Clerk now counts the threats that actually reached your world. A fight still to come can no longer be overlooked.
 - `news·7a16ec`: In New Game Plus you can adjust the pace of the kingdoms as soon as you start. Old wars and orders stay behind when they end.
 - `news·6e0055`: What you left at home
@@ -12111,6 +12392,7 @@ Gd groundHere(vec3 tint){
 - `objects·1c4490`: Drag to clear table space or the floor by the hearth. Release Z to return.
 - `objects·1f7359`: Odda’s apple. Walk to carry, wheel to rotate. Green to place, release Z to return.
 - `objects·a1256f`: No clear space in reach. Item returned.
+- `objects·848bbf`: Shop is shut
 - `objects·618545`: Seller unavailable
 - `objects·8a38d9` f_fish: noon to 3 pm
 - `objects·905415`: Not enough coin.
@@ -12118,7 +12400,6 @@ Gd groundHere(vec3 tint){
 - `objects·20cd46`: Item returned. Take it first to carry it outside.
 - `objects·0855f7`: Item returned. Take it before leaving.
 - `objects·2726cd`: Item returned. Buy it or take it while sneaking before leaving.
-- `objects·ddc5ae`:  · Seller unavailable.
 - `objects·998b24`: There’s something in the way.
 - `objects·2ed8b3`: Move closer to its original place.
 
@@ -14517,7 +14798,7 @@ Gd groundHere(vec3 tint){
 - `serve·9317b8`: Whatever is in the pot
 - `serve·68588e`: The innkeeper
 
-### shops.js (83 lines)
+### shops.js (85 lines)
 - `shops·86320d`: Owners remember possessions and where they last saw them. NPCs can search for missing property, recover it and report losses.
 - `shops·4293b2` food: bread and meat
 - `shops·90ca5c` cloth: cloth and leather
@@ -14540,6 +14821,7 @@ Gd groundHere(vec3 tint){
 - `shops·deabe9`: The shop is shut.
 - `shops·471c5b`: Somebody has robbed this shop. Until it has been made good, everything costs more.
 - `shops·da4790`: There is ${v >= .6 ? 'hardly any' : 'not much'} ${WORD[k]} to be had here this week. Whoever brings some will be paid well for it.
+- `shops·7114c5`: Little Hollin
 - `shops·b9c6d3`: The next delivery${from ? ' from ' + from : ''} is due ${left <= 0 ? 'today' : left === 1 ? 'tomorrow' : 'in ' + left + ' days'}.
 - `shops·1cf2bd`: in ${c.city.land?.town || 'the town'}
 - `shops·6a22b0`: on the shelf
@@ -14586,7 +14868,8 @@ Gd groundHere(vec3 tint){
 - `shops·5f33a5` sold: Then it is yours. There is a trick to the lock. I will show you. ...You will want to know everything about it, I suppose. The left-hand drawer sticks.
 - `shops·466c65` poor: You have not got that. It is all right. I only said yes because I was sure that you would not.
 - `shops·548180` asQ: How is the shop?
-- `shops·5ef613` t: Buy it (${price(k)} coin)
+- `shops·bccdee`: s location and the Vale
+- `shops·51c95e` t: Buy it (${c} coin)
 - `shops·dfcea8`: I have bought ${n.name}'s business.
 - `shops·601051`: ${['We had a queue this morning. It was only three people, but they stood one behind another.', 'It has been quiet. I have dusted everything twice, and I have begun on the ceiling.', 'Somebody brought a thing back, because it was the wrong colour. It was the same colour as when they bought it. I gave them their money. I did not know what else to do.', 'I sold the thing in the window that nobody would ever buy. I had got quite fond of it.', 'There was a child in here for an hour, choosing. He had one coin. In the end he asked if he could have the coin back, and come again tomorrow.'][h]} There are ${d} coin for you in the drawer. The prices are ${HOW[b.how || 'fair'][0].toLowerCase()}.${b.mgr && NPCS[b.mgr] ? 
 - `shops·9aafd2` t: Take the money (${d} coin)
@@ -15252,6 +15535,9 @@ Gd groundHere(vec3 tint){
 - `studio·1d0a84`: <p>Cosmetic only. This does not change your allegiance or the world.</p>
 - `studio·585aed`: Belt accessory
 - `studio·7a05ce`: <p>Cosmetic only. These items do not change gear stats.</p>
+
+### supplies.js (1 lines)
+- `supplies·cbeaa5`: The Shrine Road
 
 ### survive.js (89 lines)
 - `survive·183bec`: You need air.
@@ -16958,7 +17244,7 @@ Gd groundHere(vec3 tint){
 - `wardrobe·6da733`: Utility pouch
 - `wardrobe·f2edcb`: Herb bottles
 
-### wares.js (28 lines)
+### wares.js (29 lines)
 - `wares·2a2635`: Ledgers reflect actual accounts.
 - `wares·ffe0d2`: Read warrants and evidence records.
 - `wares·bbac5a`: That is {n}. Thank you.
@@ -16967,7 +17253,8 @@ Gd groundHere(vec3 tint){
 - `wares·acb0f5`: Yes, you can have that one. It is {n}.
 - `wares·0f3a3d`: I would have wrapped it for you. It is {n}.
 - `wares·6e7c87`: {n}. There is another one at the back, if you like it.
-- `wares·62afda`: It costs ${s.n} coin. You have ${S.gold}.
+- `wares·deabe9`: The shop is shut.
+- `wares·c54fe6`: It costs ${price} coin. You have ${S.gold}.
 - `wares·bcba2e`: ${f.name} takes the other end.
 - `wares·a0657c`: Somebody had carried my {x} away and left it standing about. I have brought it in again. It has not come to any harm.
 - `wares·2fc056`: I went and fetched my {x}. It was not where I keep it. I am not saying that it was you.

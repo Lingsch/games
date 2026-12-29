@@ -1,12 +1,7 @@
-// Wayfarer: real dungeons (Build 7.1). Every place you go down into now has a way in before the part you already
-// know: one, two or three floors of rooms strung along a single winding route, the way Skyrim does it, with the old
-// chamber (the boss, the thing you came for, and the door straight back outside) at the end as the loop out.
-//   each room is a beat: a fight, a trap run, an ambush, a quiet room with a fire and something to read, a vault
-//   behind a cracked wall, a puzzle. Each way on may be shut: a lever, a key somewhere in the room, braziers to light,
-//   a block to push onto a plate. The last room of the last floor holds a named guardian and the stair down.
-//   spikes rise and fall in waves; dart plates fire along their row a moment after you step on them.
-//   once you have reached the old chamber, the door outside takes you straight there next time.
-// Floors are made from the place's name, so they are the same every time, and different for every place.
+// The original rooms are the fallback for old saves and the starting point for
+// some Far Lands plans. delveroutes chooses a layout before dv creates a record.
+import { route } from './delveroutes.js';
+import { discoveryTile, hasFlame } from './delvefinds.js';
 import * as THREE from './three.js';
 import { G, S, X, on, hash2, dayOf, mulberry32, TAU } from './core.js';
 import { GB } from './geo.js';
@@ -95,7 +90,8 @@ function dv(id) {
   return st;
 }
 // ---------- lay a floor out ----------
-function layout(id, f) {
+function layout(id, f) { return route(id, f, DELVE[id], S.world, legacyLayout); }
+function legacyLayout(id, f) {
   { const r = DELVE[id].lay?.(f); if (r) return r; }      // the far lands' own ground plans (delveplan.js)
   const D = DELVE[id], Rn = D.R, n = Rn * Rn, N = Rn * 8 + 1, rnd = mulberry32(strSeed(id + ':' + f)), g = Array.from({ length: N }, () => Array(N).fill('#')), last = f === D.floors;
   const order = []; for (let ry = 0; ry < Rn; ry++) for (let a = 0; a < Rn; a++) order.push([ry % 2 ? Rn - 1 - a : a, ry]);
@@ -117,10 +113,14 @@ function buildFloor(id, f) {
   const D = DELVE[id], cid = `${id}_d${f}`, { map, meta } = layout(id, f), N = meta.N, ent = (S.world.dvIn || {})[id] || { cell: 'vale', back: { x: 2, z: 60, yaw: Math.PI } }, st = dv(cid);
   const px = i => (i - N / 2) * S4 + 2, pz = j => (j - N / 2) * S4 + 2, gateAt = new Map(meta.gates.map(g => [g.i + ',' + g.j, g])), roomOf = (x, z) => { let q = null; for (const r of meta.rooms) if (x > px(r.i0) && x < px(r.i0 + (r.w || 8)) && z > pz(r.j0) && z < pz(r.j0 + (r.h || 8))) { q = r; if (!r.w) break; } return q; };
   const lv = () => S.lvl || 1; let nNote = 0, nChest = 0;
-  const things = { gates: [], spikes: [], darts: [], blocks: [], plates: [], braz: [], blades: [], crumble: [], floor: (x, z) => { const i = Math.round((x - 2) / S4 + N / 2), j = Math.round((z - 2) / S4 + N / 2), ch = (map[j] || '')[i]; return !!ch && ch !== '#'; } };
-  const c = dungeon(cid, `${D.name}${D.floors > 1 ? ', ' + ['', 'the First Deep', 'the Second Deep', 'the Third Deep'][f] : ''}`, map, D.theme, ent.cell === 'vale' ? ent.back : { x: 2, z: 60, yaw: Math.PI }, (c, ch, x, z, { gb, sconce }) => {
+  if (meta.discovery) st.routeVersion = 1;
+  const things = { discovery: meta.discovery, revision: 0, gates: [], spikes: [], darts: [], blocks: [], plates: [], braz: [], blades: [], crumble: [], floor: (x, z) => { const i = Math.round((x - 2) / S4 + N / 2), j = Math.round((z - 2) / S4 + N / 2), ch = (map[j] || '')[i]; return !!ch && ch !== '#' && !(ch === 'S' && !st.s.seam && meta.discovery) && !(ch === 'D' && !st.g.return); } };
+  const title = meta.discovery && !D.tutorial ? D.name + ' · ' + meta.discovery.name : null;
+  const c = dungeon(cid, title || `${D.name}${D.floors > 1 ? ', ' + ['', 'the First Deep', 'the Second Deep', 'the Third Deep'][f] : ''}`, map, D.theme, ent.cell === 'vale' ? ent.back : { x: 2, z: 60, yaw: Math.PI }, (c, ch, x, z, { gb, sconce }) => {
     const room = roomOf(x, z), rk = room ? room.key ?? room.k : -1;
-    if (ch === 'm') { const ML = D.byBeat?.[room?.beat] || D.mobs, mk = ML[(hash2(x, z, 5) * ML.length) | 0]; if (MOBS[mk]) c.mobs.push({ mob: mk, x, z }); }
+    const i = Math.round((x - 2) / S4 + N / 2), j = Math.round((z - 2) / S4 + N / 2);
+    if (meta.discovery && '@$SD!'.includes(ch) && discoveryTile({ c, id, cid, st, T: things, map, D, f, gateMesh, openGate }, ch, i, j, x, z)) return;
+    if (ch === 'm') { const ML = D.byBeat?.[room?.beat] || D.mobs, mk = meta.placements?.[i + ',' + j] || ML[(hash2(x, z, 5) * ML.length) | 0]; if (MOBS[mk]) c.mobs.push({ mob: mk, x, z }); }
     if (ch === 'M') { if (MOBS[D.mini[0]]) c.mobs.push({ mob: D.mini[0], x, z, mini: D.mini[1] }); }
     if (ch === '#' ) return;
     if (ch === 'c' || ch === 'C') (q => { q.again = () => loot(lv(), ch === 'C'); })(PH.container('chest', ch === 'C' ? 'chestGood' : 'chest', x, z, 0, { cell: c, y: 0, name: ch === 'C' ? 'The Guardian\'s Hoard' : 'A Chest', id: `${cid}_c${nChest++}`, items: loot(lv(), ch === 'C') }));
@@ -137,20 +137,26 @@ function buildFloor(id, f) {
     if (ch === 'k') { if (!put(gb, 'd_plinth', { p: [x, 0, z], t: [0xa8a8b0] })) gb.cyl(.3, .4, .9, 8, { p: [x, .45, z], col: [0x4a4a52, 0x8a8a92] }); c.col.add({ x, z, r: .4, low: true }); const m = keyMesh(); m.position.set(x, 1.15, z); m.visible = !st.k[rk]; c.group.add(m); c.objs.push({ kind: 'touch', id: `${cid}_key${rk}`, x, y: 0, z, r: 1.7, name: 'A Key on a Plinth', verb: 'Take', act: () => { if (st.k[rk]) { X.toast?.('An empty plinth.'); return; } st.k[rk] = 1; m.visible = false; X.sfx?.('coin'); X.toast?.('An iron key. Something near here is locked.', 'loot'); } }); }
     if (ch === 'L') { if (!put(gb, 'd_leverbase', { p: [x, 0, z] })) gb.box(.3, .5, .3, { p: [x, .25, z], col: 0x3a3a40 }); const m = leverMesh(); m.position.set(x, .5, z); m.rotation.z = st.g[rk] ? -.7 : .7; c.group.add(m); c.col.add({ x, z, r: .35, low: true }); c.objs.push({ kind: 'touch', id: `${cid}_lev${rk}`, x, y: 0, z, r: 1.7, name: 'A Lever', verb: 'Pull', act: () => { if (st.g[rk]) { X.toast?.('It has been pulled. It does not un-pull.'); return; } m.rotation.z = -.7; X.sfx?.('door'); openGate(c, rk, 'Somewhere near, a gate grinds up.'); } }); }
     if (ch === 'F') { if (!put(gb, 'd_brazier0', { p: [x, 0, z] })) gb.cyl(.35, .25, 1, 8, { p: [x, .5, z], col: [0x3a3030, 0x6a5a50] }); c.col.add({ x, z, r: .4, low: true }); const bi = things.braz.length, key = rk + '_' + bi, fl = flameMesh(); fl.position.set(x, 1.15, z); fl.visible = !!st.b[key]; c.group.add(fl); const b = { x, z, rk, key, fl }; things.braz.push(b); if (st.b[key]) c.fires.push({ x, y: 1.4, z });
-      c.objs.push({ kind: 'touch', id: `${cid}_br${key}`, x, y: 0, z, r: 1.7, name: 'A Cold Brazier', verb: 'Light it', act: () => { if (st.b[key]) { X.toast?.('Burning.'); return; } const ok = R.isEquipped('torch') || R.isEquipped('lantern') || R.itemCount('x_flint') > 0 || R.itemCount('torch') > 0 || (S.spells || []).some(k => ['spark', 'firebolt', 'fireball', 'firespirit'].includes(k)); if (!ok) { X.toast?.('Cold. It wants a flame: a torch, flint and steel, or a fire spell.', 'warn'); X.sfx?.('deny'); return; } st.b[key] = 1; fl.visible = true; c.fires.push({ x, y: 1.4, z }); X.sfx?.('fire'); if (things.braz.filter(q => q.rk === rk).every(q => st.b[q.key])) openGate(c, rk, 'The last one catches. A gate grinds up.'); else X.toast?.('It catches. There are more.'); } }); }
+      c.objs.push({ kind: 'touch', id: `${cid}_br${key}`, x, y: 0, z, r: 1.7, name: 'A Cold Brazier', verb: 'Light it', act: () => { if (st.b[key]) { X.toast?.('Burning.'); return; } const ok = hasFlame(st); if (!ok) { X.toast?.(meta.discovery ? 'Bring a torch, flint or a fire spell. The green lamp also holds a slow match.' : 'You need a torch, flint or a fire spell.', 'warn'); X.sfx?.('deny'); return; } st.b[key] = 1; fl.visible = true; c.fires.push({ x, y: 1.4, z }); X.sfx?.('fire'); if (things.braz.filter(q => q.rk === rk).every(q => st.b[q.key])) openGate(c, rk, 'The last one catches. A gate grinds up.'); else { const left = things.braz.filter(q => q.rk === rk && !st.b[q.key]).length; X.toast?.(left === 1 ? 'One brazier left.' : left + ' braziers left.'); } } }); }
     if (ch === 'P') { if (!put(gb, 'd_plate', { p: [x, 0, z] })) gb.box(2.6, .08, 2.6, { p: [x, .04, z], col: [0x6a6a30, 0xc8b850] }); things.plates.push({ x, z, rk }); }
     if (ch === 'B') { const moved = st.s['b' + rk], bx = moved ? moved[0] : x, bz = moved ? moved[1] : z, m = blockMesh(); m.position.set(bx, 0, bz); c.group.add(m); things.blocks.push({ x: bx, z: bz, m, rk, col: c.col.add({ x: bx, z: bz, hw: 1.5, hd: 1.5, yaw: 0, low: true }), push: 0 }); }
     if (ch === 'S') { const key = 's' + rk; if (!st.s[key]) { const m = new GB(); m.box(4, 4.4, 4, { p: [0, 2.2, 0], col: [0x4a4a50, 0x7a7a82] }); m.box(.08, 2.6, .05, { p: [.4, 1.6, 2.02], r: [0, 0, .25], col: 0x1a1a1e }); m.box(.08, 1.6, .05, { p: [-.5, 1.2, 2.02], r: [0, 0, -.4], col: 0x1a1a1e }); put(m, 'w_crack', { p: [0, 0, 2.03], t: [0x8a8a92] }); const mesh = m.mesh(M.worldIn); mesh.position.set(x, 0, z); c.group.add(mesh); const col = c.col.add({ x, z, hw: 2, hd: 2, yaw: 0 });
         c.objs.push({ kind: 'touch', id: `${cid}_sec${rk}`, x, y: 0, z: z + 2.2, r: 1.8, name: 'A Cracked Wall', verb: 'Break through', act: o => { if (st.s[key]) return; st.s[key] = 1; mesh.visible = false; col.off = true; o.r = 0; V.burst(x, 1.5, z, [.7, .7, .7], 18, 6); V.dust(x, .5, z, 14); G.shake = .5; X.sfx?.('anvil'); X.toast?.('It was never much of a wall.', 'quest'); } }); } }
-    if (ch === 'G') { const g = gateAt.get(Math.round((x - 2) / S4 + N / 2) + ',' + Math.round((z - 2) / S4 + N / 2)); if (g) { const open = !!st.g[g.k], m = gateMesh(g.type, g.hz); m.position.set(x, open ? 4.2 : 0, z); c.group.add(m); const col = c.col.add({ x, z, hw: g.hz ? .4 : 2, hd: g.hz ? 2 : .4, yaw: 0 }); col.off = open; const G0 = { ...g, x, z, m, col, open }; things.gates.push(G0);
+    if (ch === 'G') { const g = gateAt.get(i + ',' + j); if (g) { const open = !!st.g[g.k], m = gateMesh(g.type, g.hz); m.position.set(x, open ? 4.2 : 0, z); c.group.add(m); const col = c.col.add({ x, z, hw: g.hz ? .4 : 2, hd: g.hz ? 2 : .4, yaw: 0 }); col.off = open; const G0 = { ...g, x, z, m, col, open }; things.gates.push(G0);
+        if (meta.discovery?.hint && g.type !== 'key') c.objs.push({ kind: 'touch', id: cid + '_read' + g.k, x, y: 0, z, r: 2.25, get gone() { return G0.open; },
+          name: 'The Gate', verb: 'Inspect', act: () => X.toast?.(meta.discovery.hint) });
         if (g.type === 'cell') c.objs.push({ kind: 'touch', id: `${cid}_cell${g.k}`, x, y: 0, z, r: 2.6, name: 'The Cell Door', verb: 'Try the lock', act: () => { if (st.g[g.k]) return; X.cellDoor?.(() => openGate(c, g.k, 'The cell door swings out. Nobody comes. Yet.')); } });
-        if (g.type === 'key') c.objs.push({ kind: 'touch', id: `${cid}_door${g.k}`, x, y: 0, z, r: 2.4, name: 'A Locked Door', verb: 'Unlock', act: () => { if (st.g[g.k]) return; if (!st.k[g.k]) { X.toast?.('Locked, and too heavy to force. The key will be in this room.', 'warn'); X.sfx?.('deny'); return; } openGate(c, g.k, 'The key turns. It has not turned in a long time.'); } }); } }
+        if (g.type === 'key') c.objs.push({ kind: 'touch', id: `${cid}_door${g.k}`, x, y: 0, z, r: 2.4, get gone() { return G0.open; }, name: 'A Locked Door', verb: 'Unlock', act: () => { if (st.g[g.k]) return; if (!st.k[g.k]) { X.toast?.(meta.discovery?.hint || 'Locked. Look for a key on this side of the door.', 'warn'); X.sfx?.('deny'); return; } openGate(c, g.k, 'The key turns. It has not turned in a long time.'); } }); } }
     if (ch === 'u') { c.spots.in = { x, z: z - 1.5 }; stairMesh(gb, x, z + 1.2, true, c); c.objs.push({ kind: 'door', x, y: 0, z: z + 1.2, r: 1.8, to: `${id}_d${f - 1}`, at: { up: 1 }, name: 'Up' }); c.fires.push({ x, y: 2, z: z + 1, day: 1 }); }
     if (ch === '>') { c.spots.down = { x, z: z + 1.6 }; if (!(D.tutorial && put(gb, 'd_up', { p: [x, 0, z - 2], t: [0xa8a8b0] }))) stairMesh(gb, x, z - 1.2, false); c.objs.push({ kind: 'door', x, y: 0, z: z - 1.2, r: 1.8, to: f === D.floors ? id : `${id}_d${f + 1}`, back: f === D.floors ? ent.back : undefined, name: f === D.floors ? 'Down, to the heart of it' : 'Down', delve: id, deep: f === D.floors }); c.fires.push({ x, y: 2, z: z - 1, c: [.7, .85, 1], day: 1 }); }
   });
   if (ent.cell !== 'vale') { const d = c.objs.find(o => o.kind === 'door' && o.name === 'Out'); if (d) { d.to = ent.cell; d.at = ent.back; } }
   if (D.tutorial) { const i = c.objs.findIndex(o => o.kind === 'door' && o.name === 'Out'); if (i >= 0) { const o = c.objs[i]; c.objs[i] = { kind: 'touch', id: 'tollhole', x: o.x, y: 0, z: o.z, r: 1.8, name: 'A Barred Window', verb: 'Look out', act: () => X.toast?.('Rain, a strip of the Kingsroad, and the lights of Halwick a mile off. The bars are as thick as your wrist. Not that way.') }; } const dn = c.objs.find(o => o.delve); if (dn) { dn.to = 'vale'; dn.out = { x: 2, z: 74, yaw: Math.PI }; dn.name = 'Daylight'; dn.deep = true; dn.tut = 1; } c.meta = meta; c.px = px; c.pz = pz; }
   c.dv = things; c.dvId = cid; c.dvOf = id; c.dvFloor = f;
+  if (things.seam) {
+    const at = c.grid.at;
+    c.grid.at = (i, j) => !things.seam.open && i === things.seam.i && j === things.seam.j ? '#' : at(i, j);
+  }
   for (const b of things.blades) { const m = bladeMesh(); m.position.set(b.x, 4.3, b.z); m.rotation.y = b.hz ? 0 : Math.PI / 2; c.group.add(m); b.m = m; }
   for (const q of things.crumble) { const m = mk(g => g.box(3.9, 1.2, 3.9, { p: [0, -.62, 0], col: [0x0a0a0c, 0x1a1a1e] })); m.position.set(q.x, .1, q.z); m.visible = false; c.group.add(m); q.m = m; }
   for (const s of things.spikes) { const m = spikeMesh(); m.position.set(s.x, -1.1, s.z); c.group.add(m); s.m = m; }
@@ -171,9 +177,11 @@ function restAtFire() {
   X.toast?.('You sit an hour by the fire. Everything hurts less.', 'quest');
   R.save();
 }
-const openGate = (c, k, line) => { const st = dv(c.dvId); st.g[k] = 1; for (const g of c.dv.gates) if (g.k === k) { g.open = true; g.col.off = true; g.rise = 0; } X.sfx?.('door'); if (line) X.toast?.(line, 'quest'); };
+const openGate = (c, k, line) => { const st = dv(c.dvId); st.g[k] = 1; c.dv.revision++; for (const g of c.dv.gates) if (g.k === k) { g.open = true; g.col.off = true; g.rise = 0; } X.sfx?.('door'); const d = c.dv.discovery;
+  if (!st.s.seam && st.s.read && (d?.lock === 'return' && k === 'return' || d?.lock === 'gate' && k === 0)) line += ' A second click comes from the copper wall.';
+  if (line) X.toast?.(line, 'quest'); };
 const mk = fn => { const g = new GB(); fn(g); return g.mesh(M.worldIn); };
-const gateMesh = (type, hz) => mk(g => { if (put(g, type === 'key' ? 'd_door' : 'd_gate', { ry: hz ? Math.PI / 2 : 0, t: [type === 'brazier' ? 0xc8743a : type === 'block' ? 0xc8b850 : 0x8a8f9e] })) return; const w = hz ? .3 : 3.9, d = hz ? 3.9 : .3; if (type === 'key') { g.box(w, 3.6, d, { p: [0, 1.8, 0], col: [0x4a3020, 0x7a5a3a] }); g.box(hz ? .4 : .5, .5, hz ? .5 : .4, { p: [0, 1.6, 0], col: 0xd9a441 }); } else for (let i = -3; i <= 3; i++) g.cyl(.09, .09, 3.8, 5, { p: [hz ? 0 : i * .58, 1.9, hz ? i * .58 : 0], col: type === 'brazier' ? [0x5a3020, 0xc86a30] : type === 'block' ? [0x5a5a20, 0xc8b850] : [0x3a3a44, 0x8a8a96] }); if (type !== 'key') g.box(hz ? .25 : 4, .25, hz ? 4 : .25, { p: [0, 3.7, 0], col: 0x2a2a30 }); });
+const gateMesh = (type, hz) => mk(g => { if (put(g, type === 'key' ? 'd_door' : 'd_gate', { ry: hz ? Math.PI / 2 : 0, t: [type === 'shortcut' ? 0xd5a45a : type === 'brazier' ? 0xc8743a : type === 'block' ? 0xc8b850 : 0x8a8f9e] })) return; const w = hz ? .3 : 3.9, d = hz ? 3.9 : .3; if (type === 'key') { g.box(w, 3.6, d, { p: [0, 1.8, 0], col: [0x4a3020, 0x7a5a3a] }); g.box(hz ? .4 : .5, .5, hz ? .5 : .4, { p: [0, 1.6, 0], col: 0xd9a441 }); } else for (let i = -3; i <= 3; i++) g.cyl(.09, .09, 3.8, 5, { p: [hz ? 0 : i * .58, 1.9, hz ? i * .58 : 0], col: type === 'shortcut' ? [0x79542e, 0xe7ad52] : type === 'brazier' ? [0x5a3020, 0xc86a30] : type === 'block' ? [0x5a5a20, 0xc8b850] : [0x3a3a44, 0x8a8a96] }); if (type !== 'key') g.box(hz ? .25 : 4, .25, hz ? 4 : .25, { p: [0, 3.7, 0], col: 0x2a2a30 }); });
 const keyMesh = () => mk(g => { if (put(g, 'd_key')) return; g.torus(.12, .035, 5, 10, { p: [0, .12, 0], col: 0xd9a441 }); g.box(.05, .3, .05, { p: [0, -.12, 0], col: 0xd9a441 }); g.box(.14, .05, .05, { p: [.06, -.22, 0], col: 0xd9a441 }); });
 const leverMesh = () => mk(g => { if (put(g, 'd_lever')) return; g.cyl(.05, .05, .8, 5, { p: [0, .4, 0], col: 0x8a6a3a }); g.sph(.11, 6, 5, { p: [0, .82, 0], col: 0xc84a3a }); });
 const flameMesh = () => mk(g => { if (put(g, 'd_flame')) return; g.cone(.28, .7, 6, { p: [0, .3, 0], col: 0xffa030, glow: 2 }); g.cone(.16, .45, 5, { p: [0, .25, 0], col: 0xffe060, glow: 2 }); });
@@ -201,13 +209,32 @@ X.cellRedirect = (id, at) => {
 };
 { const b0 = X.buildCell; X.buildCell = id => { const m = /^([a-z]+)_d(\d)$/.exec(id); return m && DELVE[m[1]] ? buildFloor(m[1], +m[2]) : b0?.(id) || null; }; }
 // arriving: stand at the right stair; make the guardian a guardian; nobody down here is weaker than you by much
-on('enter', () => { const c = G.cell, p = G.player; if (!c?.dv) return; if (c.cameUp && c.spots.down) { p.x = c.spots.down.x; p.z = c.spots.down.z; p.yaw = 0; } c.cameUp = false;
+// The outside door still goes straight to the heart. An optional stair there
+// lets you revisit overlooked rooms, including when the heart was loaded from a save.
+function returnStair(c) {
+  const D = DELVE[c?.id];
+  if (!D || D.tutorial || c.returnStair || !S.world.delved?.[c.id]) return;
+  const to = c.id + '_d' + D.floors;
+  if (!S.world.dv?.[to]?.routeVersion || !c.spots?.in) return;
+  const { x, z } = c.spots.in;
+  c.objs.push({ kind: 'door', x, z, y: 0, r: 1.4, to, at: { up: 1 }, name: 'Up to the passages' });
+  c.returnStair = true;
+}
+on('enter', () => { const c = G.cell, p = G.player; if (!c?.dv) return returnStair(c);
+  c.dv.syncMark?.(); if (c.cameUp && c.spots.down) { p.x = c.spots.down.x; p.z = c.spots.down.z; p.yaw = 0; } c.cameUp = false;
   for (const g of c.dv.gates) { g.m.position.y = g.open ? 4.2 : 0; g.rise = null; }
 });
 function fitFloorEnemies() {
   const c = G.cell;
   if (!c?.dv) return;
-  for (const e of G.ents) { if (!e.dkey || !e.dkey.startsWith(c.id + '_m')) continue; const i = +e.dkey.slice((c.id + '_m').length), m = c.mobs[i]; if (!m || e.dvDone) continue; e.dvDone = 1; const k = Math.max(1, 1 + ((S.lvl || 1) - (e.lvl || e.def?.lvl || 1)) * .08) * (m.mini ? (c.dvOf === 'toll' ? 1.75 : 2.6) : 1); e.hpMax = Math.round(e.hpMax * k); e.hp = e.hpMax; if (m.mini) { e.name = m.mini; e.mini = 1; } }
+  for (const e of G.ents) { if (!e.dkey || !e.dkey.startsWith(c.id + '_m')) continue; const i = +e.dkey.slice((c.id + '_m').length), m = c.mobs[i]; if (!m || e.dvDone) continue; e.dvDone = 1;
+    if (c.dv.discovery) {
+      // Keep the Web-Mother's quest drop in the original heart. Pirate guards
+      // fight as raiders here while their faction and disguises are preserved.
+      if (m.mob === 'bigspider') e.def = { ...e.def, loot: e.def.loot.filter(([id]) => id !== 'x_queensac') };
+      if (m.mob === 'pirate' || m.mob === 'piratebow') e.team = 'poach';
+    }
+    const k = Math.max(1, 1 + ((S.lvl || 1) - (e.lvl || e.def?.lvl || 1)) * .08) * (m.mini ? (c.dvOf === 'toll' ? 1.75 : 2.6) : 1); e.hpMax = Math.round(e.hpMax * k); e.hp = e.hpMax; if (m.mini) { e.name = m.mini; e.mini = 1; } }
 }
 on('enter', fitFloorEnemies);
 on('time', fitFloorEnemies);
@@ -234,4 +261,4 @@ function tick(dt) { const c = G.cell, T = c?.dv, p = G.player; if (!T || !p || p
   for (const pl of T.plates) if (!st.g[pl.rk] && Math.abs(p.x - pl.x) < 1.2 && Math.abs(p.z - pl.z) < 1.2 && !pl.told) { pl.told = 1; X.toast?.('The plate dips under you and comes back up. It wants something heavier left on it.', '', 'platetip'); }
 }
 { const t0 = X.questTick; X.questTick = dt => { t0?.(dt); tick(dt); }; }
-X.delveTest = { DELVE, layout, dv, openGate, tick };
+X.delveTest = { DELVE, layout, legacyLayout, dv, openGate, tick };
