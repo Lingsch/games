@@ -1,0 +1,131 @@
+import {floors,trick} from './tricks.js';
+export const end=[0];
+for(let n=0;n<30;n++)end.push(end[n]+[5,6,7,8,10][n%5]+6*Math.floor(n/5));
+export const wingEnd=[36,102,198,324,480,665];
+export const wings=['The Lobby','The Bone Works','The Black Archive','The Midnight Revue','The Sunken Palace','The House'];
+export const charms=['Five free stakes on cash-out','Free first tuning on each floor','Open clues with a hint','Keep one speed upgrade','Extra 25% idle income','Inspect the final wager early'];
+export const floorFor=id=>end.findIndex(n=>n>=id);
+export const wingFor=f=>Math.floor((f-1)/5);
+export const series=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);
+export const all=series(1,30);
+export const cash=n=>n>=1e6?'$'+(n/1e6).toFixed(2)+'m':'$'+Math.floor(n).toLocaleString('en-US');
+export function fresh(){
+ return {v:1,cash:24,souls:3,favors:0,cycle:0,id:1,stage:'ready',seen:0,won:[],receipt:null,credits:0,claimed:0,spin:0,crowd:0,
+  floorControl:false,stamp:0,black:0,perks:[],wings:[],runLevels:[0,0,0],boosts:[0,0,0],controls:all.map(()=>({on:true,auto:false,budget:100,reserve:5,level:0,carry:0,mode:'cash'})),time:Date.now(),wins:0,
+  serial:0,history:[],ending:false,price:0,muted:false,showHelp:false,high:0};
+}
+export const maxFloor=s=>Math.min(30, floorFor(Math.min(666,s.won.length+1)));
+export const count=(s,f)=>Math.min(end[f]-end[f-1],Math.max(0,s.won.length-end[f-1]));
+export const open=s=>s.won.length>=665&&s.won.every((id,i)=>id===i+1);
+export const menu=s=>{const f=floorFor(s.id);return {...trick(s.id,f,s.id===end[f],s.cycle),floor:f,boss:s.id===end[f],data:floors[f-1]}};
+export function sum(s,key){let x=0;for(let f=1;f<=30&&s.won.length>=end[f];f++)if(floors[f-1].bonus===key)x+=floors[f-1].rate;return x}
+export const stake=(s,f=maxFloor(s))=>Math.ceil((1+(f-1)**2*.48)*(1+.18*s.cycle));
+export function price(s){let pay=stake(s);return s.id===666?pay*3:pay}
+export function pending(s){return s.won.length+end.slice(1).filter(id=>id<=s.won.length).length*2-s.claimed}
+export function speed(s){return 1+sum(s,'speed')+s.runLevels[1]*.19+s.boosts[1]*.18}
+export function idle(s,f){
+ const n=count(s,f), c=s.controls[f-1];if(!n||!c.on)return [0,0,0];
+ const w=wingFor(f), k=(1+c.level*.3)*(1+.18*s.boosts[0]+.12*s.runLevels[0])*(s.wings.includes(4)?1.25:1);
+ const coeff=(c.mode==='cash'?1.5:.7)*k;
+ const souls=f===1?(n>=2?1:0):n/10, favors=f===1?(n>=3?1:0):n/14;
+ return [(.13*n*(1+w*.9)*coeff)*(1+sum(s,'passive')),souls*k*(c.mode==='souls'?2:1)*(1+sum(s,'souls'))/240,
+ favors*k*(c.mode==='favors'?2:1)*(1+sum(s,'favors'))/480];
+}
+export function income(s){const v=[0,0,0];for(let f=1;f<=maxFloor(s);f++)idle(s,f).forEach((a,i)=>v[i]+=a);return v}
+export function reason(s){
+ if(s.ending)return 'The exit is open';
+ if(s.id===666&&!open(s))return 'Missing jackpots';
+ if(s.id===666&&s.favors<1)return 'You need a demon favor';
+ if(s.id===end[maxFloor(s)]&&s.souls<1)return 'You need a soul';
+ if(s.cash<price(s))return 'You need '+cash(price(s));
+ return '';
+}
+export const symbols=id=>[2,0,4,5,6][id-1]??([0,2,3,4,5,6,7,8][id%8]);
+export function miss(s){if(s.id===666)return [9,9,9];let n=symbols(s.id);return [n,n,s.id===1?1:(n+1)%9]}
+export function begin(s){
+ if(s.stage!=='ready'||reason(s))return false;
+ s.price=price(s);s.cash-=s.price;s.spin++;s.aimed=false;s.stage='clue';return true;
+}
+export function choice(s,k){
+ if(s.stage!=='clue')return null;
+ const m=menu(s);
+ if(m.correct!==k){
+   if(m.boss){s.souls=Math.max(0,s.souls-1);s.stage='ready';}
+   s.seen++;return false;
+ }
+ if(s.id===666){if(!open(s)||s.favors<1)return null;s.favors-=1;}
+ return finish(s,false);
+}
+function finish(s,auto){
+ const f=maxFloor(s),id=s.id;
+ if(id!==s.won.length+1||s.ending||(auto&&id===end[f]))return null;
+ const bonus=((id*37+s.spin*17+s.cycle*11)%100)<100*(.06+sum(s,'critical'))?2:1;
+ const payout=Math.ceil(s.price*(auto?.85:(id===end[f]?5:2.4))*(1+sum(s,'cash')+s.boosts[2]*.15)*bonus);
+ const extra=!auto&&s.aimed?Math.ceil(.2*payout):0;
+ s.cash+=payout+extra;s.won.push(id);s.wins++;s.high=Math.max(s.high,s.won.length);
+ if(id===5)s.floorControl=true;
+ if(id===2||id===end[f])s.souls+=1;
+ if(id===3||id===end[f])s.favors+=1;
+ s.receipt={id,payout:payout+extra,extra,bonus,serial:++s.serial};
+ s.id=Math.min(666,id+1);s.stage='ready';s.seen=0;
+ if(id===666){s.ending=true;s.history.push({cycle:s.cycle,serial:s.serial,time:Date.now()})}
+ return s.receipt;
+}
+export function canAuto(s,f){
+ const c=s.controls[f-1];
+ return s.floorControl&&s.stage==='ready'&&f===maxFloor(s)&&s.id!==end[f]&&s.id!==666&&f>1&&count(s,f)>=1&&c.on&&c.auto&&s.cash-price(s)>=c.reserve&&c.budget>=price(s);
+}
+export function advance(s,now=Date.now()){
+ const elapsed=Math.max(0,Math.min((now-s.time)/1000,3600*8*(1+sum(s,'storage'))));
+ s.time=Math.max(s.time,now);if(!elapsed||s.ending)return 0;
+ let left=elapsed,won=0;
+ const earn=t=>{let r=income(s);s.cash+=t*r[0];s.souls+=t*r[1];s.favors+=t*r[2]};
+ while(left>1e-8){
+  const f=maxFloor(s),c=s.controls[f-1];
+  if(!canAuto(s,f)){
+   if(s.floorControl&&f>1&&s.id!==end[f]&&s.stage==='ready'&&count(s,f)>=1&&c.on&&c.auto&&c.budget>=price(s)&&s.cash<price(s)+c.reserve&&income(s)[0]>0){
+     const wait=Math.min(left,(price(s)+c.reserve-s.cash+.001)/income(s)[0]);earn(wait);left-=wait;continue;
+   }
+   earn(left);break;
+  }
+  const interval=period(s,f);
+  const step=Math.min(left,Math.max(0,interval-c.carry));earn(step);left-=step;c.carry+=step;
+  if(c.carry+1e-8<interval)break;
+  c.carry=0;s.price=price(s);s.cash-=s.price;c.budget-=s.price;s.spin++;finish(s,true);won++;
+ }
+ return won;
+}
+export function collect(s){
+ if(s.ending||s.won.length<3)return false;
+ const credits=pending(s);s.credits+=credits;s.claimed+=credits;
+ s.cash=12+s.runLevels[2]*8+(s.wings.includes(0)?5*stake(s):0)+(s.perks.includes(1)?stake(s):0);
+ s.boosts=[0,s.wings.includes(3)?Math.min(1,s.boosts[1]):0,0];s.crowd++;s.stamp++;
+ return true;
+}
+export function rebirth(s,w){
+ if(!Number.isInteger(w)||w<0||w>=6||s.won.length<wingEnd[w]||s.ending||s.stage!=='ready')return false;
+ if(!s.wings.includes(w))s.wings.push(w);
+ for(const f of all.slice(w*5,w*5+5)){
+   const c=s.controls[f-1];c.level=s.wings.includes(1)?1:0;c.carry=0;c.auto=false;c.on=true;c.turn=(c.turn||0)+1;
+ }
+ s.stamp++;return true;
+}
+export function ascend(s){
+ if(!s.ending||s.stage!=='ready'||s.won.length!==666||s.won.some((k,i)=>k!==i+1)||s.receipt?.id!==666||s.history.at(-1)?.cycle!==s.cycle)return false;
+ const {black,cycle,perks,wings,muted,history,high,serial,wins,crowd,stamp}=s;
+ const controls=s.controls.map(c=>({...c,on:true,auto:false,level:wings.includes(1)?1:0,carry:0,turn:0}));
+ Object.assign(s,fresh(),{black:black+1,cycle:cycle+1,perks,wings,muted,history,high,serial,wins,crowd:crowd+1,stamp:stamp+1,controls,floorControl:true});
+ s.paidSpin=0;s.moves=0;s.aimed=false;s.cash=Math.max(s.cash,price(s));
+ return true;
+}
+export function cost(s,f){return Math.ceil((8+f*4)*1.65**s.controls[f-1].level*(1-sum(s,'discount')))}
+export function upgrade(s,list,limit,reserve){
+ let spent=0,changed=0;
+ for(const f of list){if(f>maxFloor(s)||!count(s,f))continue;
+  const a=cost(s,f);
+  if(s.cash-a>=reserve&&spent+a<=limit){s.cash-=a;spent+=a;s.controls[f-1].level++;changed++}
+ }
+ return {spent,changed};
+}
+
+export const period=(s,f)=>Math.max(2,(8+f*1.75)*(1+s.cycle*.15)/speed(s));

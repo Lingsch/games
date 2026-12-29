@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#160b15">
+<title>Dead Man’s Luck</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="Dead Man’s Luck">
+ <header>
+  <button id="loc" data-do="register"><span id="floor"></span><b id="title"></b><span id="progress"></span></button>
+  <button data-do="income" id="wallet" aria-label="Earnings and resources">
+   <span class="coins"><i data-icon="cash"></i><strong id="cash">$24</strong></span>
+   <span class="spirits"><i data-icon="soul"></i><strong id="souls">3</strong></span>
+   <span class="favors"><i data-icon="favor"></i><strong id="favors">0</strong></span>
+  </button>
+  <button data-do="sound" id="volume" aria-label="Mute effects"></button>
+ </header>
+ <button id="handle" aria-label="Pull lever" data-do="play"></button>
+ <div class="deck">
+  <button id="left" data-do="left">Rules</button>
+  <button id="play" data-do="play">Spin</button>
+  <button id="right" data-do="right">Auto</button>
+ </div>
+ <div id="notice" role="status"></div>
+ <nav aria-label="Casino management">
+  <button data-do="control" id="control"><i data-icon="lift"></i>Floor Control</button>
+  <button data-do="shop"><i data-icon="arrow"></i>Upgrades</button>
+  <button data-do="prestige" id="prestige"><i data-icon="crown"></i>Prestige</button>
+  <button data-do="register"><i data-icon="book"></i>Register</button>
+  <button data-do="help" id="help"><i data-icon="help"></i>Guide</button>
+ </nav>
+ <div id="toast" role="status"></div>
+</main>
+<dialog id="panel" aria-labelledby="heading"><button aria-label="Close" id="close" data-do="close">×</button><div id="inner"></div></dialog>
+<script type="module" src="game.js"></script>
+</body>
+</html>
