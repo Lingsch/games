@@ -1,3 +1,5 @@
+import {verdict} from './board.js?v=130';
+
 export function fruit(root) {
   const canvas=document.createElement('canvas'), W=992, H=400;
   canvas.width=W;canvas.height=H;
@@ -10,6 +12,7 @@ export function fruit(root) {
   const fruits=['cherry','lemon','plum','orange','melon','grapes'];
   const mod=(n,k)=>(n%k+k)%k, unit=n=>Math.min(1,Math.max(0,n));
   let mode,id,pick,target,request,stops;
+  let result,spin=0;
   const {fade,metal,color,shape,rect,oval,disc,text,star,drawFruit}=fruitShapes(g);
   function lock(x,y,scale) {
     g.save();g.translate(x,y);g.scale(scale,scale);
@@ -19,7 +22,7 @@ export function fruit(root) {
     disc(0,9,6,ink);rect(-3,10,6,13,1,ink);g.restore();
   }
   const xReel=i=>172+i*324;
-  // A held drum stays still. The last of the other drums stops one click too far.
+  // A held drum stays still. Only the crooked draw stops a nudge short.
   function drum(i,position) {
     const x=xReel(i);
     g.save();g.translate(x,143);
@@ -49,12 +52,13 @@ export function fruit(root) {
       const held=i===pick, bonus=i===target, x=xReel(i);
       let pos=stops[i];
       if(!held&&t>=0) {
-        if(win) {
+        if(result.jackpot) {
           const u=unit((t-.09)/.65);
           pos=wanted+(i===last?1-u*u*(3-2*u)-.12*Math.sin(Math.PI*u*2):0);
         } else {
           const u=unit(t/(i===last?.88:.64));
-          const steps=12+mod(wanted-pos+(i===last?1:0),6);
+          const skip=result.miss?1+(spin+(i===last?2:0))%5:result.rig&&i===last?1:0;
+          const steps=12+mod(wanted-pos+skip,6);
           pos+=steps*(1-(1-u)**2.1);
         }
       }
@@ -65,7 +69,7 @@ export function fruit(root) {
       }
       const bg=bonus?fade(298,88,'#188f73','#04534a','#062732'):fade(298,88,'#ea483d','#a21128','#500c22');
       rect(x-145,296,290,91,21,bg,held?yellow:bonus?mint:'#d18137',held?9:5);
-      const nudge=t>=0&&i===last;
+      const nudge=t>=0&&i===last&&(result.rig||result.jackpot);
       const caption=nudge?'NUDGE':held?'HELD':'HOLD';
       text(caption,x,bonus?324:347,bonus?43:54,held?yellow:cream,237);
       if(bonus)text('+20%',x,366,43,mint);
@@ -102,7 +106,7 @@ export function fruit(root) {
     disc(0,0,58,'#160e1d',bonus?mint:ink,4);
     let face=1, value=i+1;
     if(t>=0&&!held) {
-      if(win) {
+      if(result.jackpot) {
         if(missing)face=unit((t-.11)/.58);
       } else {
         const k=unit(t/(missing?.94:.55+(i%4)*.085));
@@ -110,7 +114,7 @@ export function fruit(root) {
         face=Math.abs(Math.cos(Math.PI*phase));
         value=mod(i+Math.round(phase)*4,9)+1;
         if(k===1)value=i+1;
-        if(missing)face*=1-unit((k-.65)/.33);
+        if(missing&&!win)face*=1-unit((k-.65)/.33);
       }
     }
     if(face>.015) {
@@ -130,7 +134,7 @@ export function fruit(root) {
   }
   function bank(t,win) {
     rect(0,0,W,H,0,fade(0,H,'#1b0a18','#451a20','#1e0813'));
-    const missing=(pick+4+id%4)%9;
+    const missing=(pick+(t>=0&&result.miss?1+spin%3:4+id%4))%9;
     for(let i=0;i<9;i++)socket(i,t,win,i===missing);
     rect(658,8,322,384,23,metal(8,384),ink,5);
     rect(669,19,300,362,18,fade(19,362,'#06312f','#0e6c60','#051e28'),ink,5);
@@ -148,18 +152,18 @@ export function fruit(root) {
   function draw(t=-1,won=false) {
     if(mode==='fruit')fruitBoard(t,won);
     else bank(t,won);
-    if(t>.8)rect(5,5,W-10,H-10,19,null,won?mint:'#f93a44',10);
+    if(t>.8)rect(5,5,W-10,H-10,19,null,result.rim,10);
     if(t<0||t===1) {
       const hint=mode==='fruit'?fruits[stops[target]]:'coin '+(target+1);
-      const result=t<0?'':won?' • Jackpot':mode==='fruit'?' • One nudge short':' • A coin is missing';
-      canvas.setAttribute('aria-label',setting()+' • +20% for '+hint+result);
+      const stop=t<0?'':' • '+result.label+(result.rig?(mode==='fruit'?' • One nudge short':' • A coin is missing'):'');
+      canvas.setAttribute('aria-label',setting()+' • +20% for '+hint+stop);
     }
   }
   function show(type,machineId) {
     if(type!=='fruit'&&type!=='hold')type='reels';
     if(mode===type&&id===machineId)return;
     cancelAnimationFrame(request);
-    request=0;mode=type;id=machineId;
+    request=0;mode=type;id=machineId;spin=0;
     canvas.style.display=type==='reels'?'none':'block';
     if(type==='reels')return;
     const start=mod(id*5+Math.floor(id/6),6);
@@ -173,9 +177,10 @@ export function fruit(root) {
     pick=mod(pick+Math.sign(dir),mode==='fruit'?3:9);
     draw();
   }
-  function play(duration,won) {
+  function play(duration,won,outcome='',wager=spin+1) {
     if(mode==='reels')return false;
     cancelAnimationFrame(request);
+    result=verdict(won,outcome);spin=wager;
     const start=performance.now();
     function tick(now) {
       const t=duration>0?unit((now-start)/duration):1;
@@ -185,7 +190,7 @@ export function fruit(root) {
     tick(start);
     return pick===target;
   }
-  return {show,adjust,setting,play};
+  return {show,adjust,setting,play,aimed:()=>mode!=='reels'&&pick===target};
 }
 
 export function fruitShapes(g){

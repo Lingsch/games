@@ -4,6 +4,18 @@ export function variant(id, boss) {
   return ['wheel', 'reels', 'pachinko', 'pusher'][id % 4];
 }
 
+// Only the engine awards cash. The inserts use the saved wager number to
+// vary the animation without drawing again or changing the chosen target.
+const verdicts={
+  miss:{label:'MISS',rim:'#ff5360',miss:true},
+  rig:{label:'RIGGED',rim:'#ffae44',rig:true},
+  cash:{label:'HIT',rim:'#7fffd4'},
+  jackpot:{label:'JACKPOT',rim:'#ffe470',jackpot:true}
+};
+export const verdict=(won,outcome)=>won
+  ?outcome==='cash'?verdicts.cash:verdicts.jackpot
+  :outcome==='miss'?verdicts.miss:verdicts.rig;
+
 export function board(root) {
   const W = 992, H = 400, TAU = 2 * Math.PI;
   const dark = '#210c18', red = '#a32132', ivory = '#fff1bf', mint = '#8effdb';
@@ -19,6 +31,7 @@ export function board(root) {
   canvas.setAttribute('role', 'img');
   root.append(canvas);
   let g = canvas.getContext('2d'), type = 'reels', id, aim, goal, frame, wheelAt = 0;
+  let spin=0,result;
   const ctx = g;
   function gradient(x,y,a,b,...colors) {
     const paint = g.createLinearGradient(x,y,a,b);
@@ -140,6 +153,14 @@ export function board(root) {
   function ball(t,win) {
     const x=pocket(aim);
     if(t<0)glow(x,74,51,'#ffda7080');
+    if(t>.57&&result.rig){
+      const drop=Math.min(1,(t-.57)/.27);
+      const pinX=x+(aim===4||aim&&spin%2===0?1:-1)*42*drop;
+      const pinY=274+28*drop*drop;
+      dot(x,274,11,'#03121c','#d7ac5f',3);
+      path([pinX+15*drop,pinY-29*drop,pinX,pinY],null,'#b99566',9);
+      pin(pinX,pinY);
+    }
     // Tuck the launch into the left rail before crossing to the selected lane.
     function point(u) {
       if(u<.13) return [50,303-241*u/.13];
@@ -148,8 +169,12 @@ export function board(root) {
         return [50+(x-90)*v,62+9*v-84*v*(1-v)];
       }
       const v=(u-.32)/.68*6,j=Math.min(5,Math.floor(v)),k=v-j;
-      const here=x+(j%2?0:-40);
-      const next=j===5?x+(win?0:(aim===4?-89:89)):x+(j%2?-40:0);
+      const side=aim===4?-1:aim===0?1:spin%2?1:-1;
+      // A loose ball veers into the next lane. On a rig the ball jams
+      // against the brass divider instead, ready for inspection.
+      const drift=t>=0&&result?.miss?side*40:0;
+      const here=x+(j%2?0:-40)+Math.max(0,j-2)*drift;
+      const next=j===5?x+(win?0:drift?4*drift:side*80):x+(j%2?-40:0)+Math.max(0,j-1)*drift;
       return [here+(next-here)*k,71+j*36+k*(j===5?47:36)-81*k*(1-k)];
     }
     if(t<0)t=0;
@@ -211,11 +236,12 @@ export function board(root) {
       for(const s of [-1,1])pin(a+s*54,top+3,7);
       path([a-17,top-5,a,top+9,a+17,top-5],null,dark,6);
     }
-    if(t>=0&&!win&&u>.5)rect(lane(aim,328)-83,322,166,22,5,ruby(322,22),dark,4);
+    if(t>=0&&result.rig&&u>.5)rect(lane(aim,328)-83,322,166,22,5,ruby(322,22),dark,4);
     for(let row=0;row<4;row++)for(let j=0;j<5;j++) {
       const f=19*row+id*13+j*7;
       const shift=j===aim?Math.min(1,Math.max(0,(u-.26)*3)):push;
-      const y=157+row*45+(j===aim?52:39)*shift+Math.cos(f)*5;
+      const reach=t>=0&&result.miss?15+spin%3*6:52;
+      const y=157+row*45+(j===aim?reach:39)*shift+Math.cos(f)*5;
       for(const side of [-1,1]) {
         const x=lane(j,y)+side*(31+row*1.6)+7*Math.sin(f+side);
         if(row===3&&j===aim&&win&&u>.52) {
@@ -229,6 +255,20 @@ export function board(root) {
     glow(lane(aim,y),y,70,'#fff22b9a');
     coin(lane(aim,y),y,39,1-.36*drop);
     if(drop>.66)pointer(lane(aim,65),y-33);
+    if(t>.52&&result.rig){
+      // Fingers reach up through the slot and hold the last stack back.
+      const reach=Math.min(1,(t-.52)/.19);
+      g.save();g.translate(lane(aim,328),436-65*reach);
+      for(let i=0;i<4;i++){
+        const x=(i-1.5)*29,tip=[-40,-65,-60,-42][i];
+        for(const [a,b] of [[20,-10],[-10,tip]]){
+          path([x*.8,a,x,b],null,dark,22);
+          path([x*.8,a,x,b],null,ivory,11);
+          dot(x,b,10,ivory,dark,3);
+        }
+      }
+      g.restore();
+    }
   }
 
   const wedge=TAU/12;
@@ -272,8 +312,11 @@ export function board(root) {
     g.restore();
     pointer(496,38);
   }
+  function label(stop='') {
+    canvas.setAttribute('aria-label',type+' • '+setting()+' • +20% on '+(type==='pachinko'?force(goal):goal+1)+stop);
+  }
   function redraw() {
-    canvas.setAttribute('aria-label',type+' • '+setting()+' • +20% on '+(type==='pachinko'?force(goal):goal+1));
+    label();
     g=back.getContext('2d');
     velvet();
     if(type==='pachinko')pegboard();
@@ -288,15 +331,15 @@ export function board(root) {
     if(type==='pusher')pusher(t,win);
     if(type==='wheel')wheel(angle);
     if(t>.8) {
-      const color=win?'#ffff98':'#ff2838';
       g.save();g.globalAlpha=Math.min(1,(t-.8)*6);
-      rect(5,5,W-10,H-10,22,null,color,10);
+      rect(5,5,W-10,H-10,22,null,result.rim,10);
       if(win)for(let j=0;j<16;j++){
         const a=(j+1)*TAU/16;
         star(496+Math.cos(a)*449,200+Math.sin(a)*171,9+9*Math.sin(j*7+t*36),ivory);
       }
       g.restore();
     }
+    if(t===1)label(' • '+result.label);
   }
   function setting() {
     if(type==='pachinko')return 'Launch '+force(aim);
@@ -315,7 +358,7 @@ export function board(root) {
     if(type==='reels')return;
     aim=type==='wheel'?0:2;
     goal=({2:3,3:1,4:5})[id]??((id*17+Math.floor(id/4)*3)%(type==='wheel'?8:5));
-    wheelAt=0;
+    wheelAt=spin=0;
     redraw();
   }
   function adjust(dir) {
@@ -324,20 +367,23 @@ export function board(root) {
     aim=(aim+count+Math.sign(dir))%count;
     redraw();
   }
-  function play(duration,won) {
+  function play(duration,won,outcome='',wager=spin+1) {
     if(type==='reels') return false;
     cancelAnimationFrame(frame);
+    result=verdict(won,outcome);spin=wager;
     const start=performance.now(),from=wheelAt;
-    const stop=-wedge*(won?sector(aim):2+3*Math.floor(aim/2));
+    const skull=(Math.floor(aim/2)+(result.miss?1+spin%3:0))%4;
+    const stop=-wedge*(won?sector(aim):2+3*skull);
     const turn=2*TAU+(stop-from+TAU)%TAU;
     function tick(now) {
       const t=duration>0?Math.min(1,Math.max(0,(now-start)/duration)):1;
-      render(t,won,from+turn*(1-(1-t)**3));
+      const slip=result.rig?wedge*Math.max(0,Math.min(1,(t-.45)*4,(.96-t)*10)):0;
+      render(t,won,from+turn*(1-(1-t)**3)-slip);
       if(t<1) frame=requestAnimationFrame(tick);
       else {wheelAt=stop;frame=0;}
     }
     tick(start);
     return aim===goal;
   }
-  return {show,play,adjust,setting};
+  return {show,play,adjust,setting,aimed:()=>type!=='reels'&&aim===goal};
 }

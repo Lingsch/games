@@ -1,4 +1,4 @@
-import {foley} from './foley.js?v=110';
+import {foley} from './foley.js?v=130';
 
 const $=id=>document.getElementById(id);
 const pad=id=>String(id).padStart(3,'0');
@@ -42,7 +42,10 @@ export function theatre({state:s,audio,odds,format,trial,refill}){
    const lines=['“I thought I was already dead.”<br>“You are. You still owe us.”',
      '“Same machine?”<br>“Same chair.”','“How long have I been here?”<br>“It’s still your first night.”',
      '“Can I at least get a drink?”<br>“You’re sitting at Last Call.”'];
-   $('dealer').innerHTML=first?lines[0]:gate?lines[1+(number-2)%3]:'“I’ll keep your seat warm.”';
+   $('dealer').innerHTML=first?lines[0]:gate?lines[1+(number-2)%3]:
+     ['“I’ll keep your seat warm.”','“You said I could leave when I died.”<br>“I said you could leave the chair.”',
+      '“I never put a dollar in one of these when I was alive.”<br>“We checked.”',
+      '“Do the doors even open?”<br>“Once. Keep playing.”'][number%4];
    $('blessed').textContent=count===1?'1 active machine':count+' active machines';
    const current=odds(id);
    $('oddsChange').textContent=(gate?'Last Call · Match three':id===666?'Double base pay':'#'+pad(id)+' · Bonus round')+
@@ -54,8 +57,9 @@ export function theatre({state:s,audio,odds,format,trial,refill}){
    $('respawn').textContent='Respawn · +'+grant;
    scene(true)
  }
- function reveal(entry){
-   curtain.close();cue(entry?'entry':'respawn');
+ function reveal(entry,silent=false){
+   if(curtain.open)curtain.close();
+   if(!silent)cue(entry?'entry':'respawn');
    if(reduce.matches||!stage.animate)return;
    fadeOut=stage.animate([
     {opacity:0,transform:'scale(1.16)',filter:'brightness(.2)'},
@@ -81,7 +85,7 @@ export function theatre({state:s,audio,odds,format,trial,refill}){
    gate.animate([{opacity:1,offset:.75},{opacity:0}],{duration:1480,fill:'both'}).onfinish=()=>gate.remove()
  }
  function stopShow(){
-   stage.classList.remove('celebrating');
+   stage.classList.remove('celebrating','smallWin');
    $('winnings').hidden=true;
    $('debtDue').textContent='';
    sparks.replaceChildren();armedAt=0
@@ -114,9 +118,11 @@ export function theatre({state:s,audio,odds,format,trial,refill}){
  function celebrate(ticket,resumed=false){
    const {id,event,gross,r,history}=ticket;
    if(history||!gross)return;
-   const key=id!==1||r.win;
-   if(!key&&!event?.jackpot&&event?.cash<=0)return;
-   const title=id===666?'Paid in full':key?'Jackpot':event?.jackpot?'Cash jackpot':'Bonus win';
+   const key=id===1?r.win:!ticket.wager;
+   if(!key&&!ticket.wager&&!event?.jackpot&&event?.cash<=0)return;
+   const title=id===666?'Paid in full':key?'Jackpot':event?.jackpot?'Cash jackpot':
+     ticket.wager&&ticket.base?(gross===r.stake?'Bet back':'Cash hit'):'Bonus win';
+   stage.classList.toggle('smallWin',!key&&!event?.jackpot);
    $('awardTitle').textContent=title;
    if(key)$('debtDue').textContent=id===666?'Debt cleared':'Debt  '+(667-id)+' → '+(666-id);
    const prize=format(gross);
@@ -126,8 +132,14 @@ export function theatre({state:s,audio,odds,format,trial,refill}){
    $('winnings').hidden=false;
    if(!resumed){
      armedAt=performance.now()+460;
-     if(key||event?.jackpot){cue('jackpot');shower()}
+     if(key||event?.jackpot){cue('jackpot');shower()}else cue('coins')
    }
  }
- return {intro:()=>scene(false),death,reveal,celebrate,openGate,stopShow,silence,armed:()=>performance.now()>=armedAt}
+ function caught(){
+   cue('latch');
+   if(reduce.matches||!stage.animate)return;
+   $('play').animate([{filter:'brightness(2.3)'},{filter:'brightness(1)'}],{duration:550});
+   $('bankroll').animate([{transform:'translate(-50%,-50%) scale(1.12)'},{transform:'translate(-50%,-50%)'}],{duration:400})
+ }
+ return {intro:()=>scene(false),death,reveal,celebrate,caught,openGate,stopShow,silence,armed:()=>performance.now()>=armedAt}
 }

@@ -168,3 +168,52 @@ linear-gradient(0deg,#030402bf,transparent 23%)}
 @media(prefers-reduced-motion:no-preference){#debtDue:not(:empty){animation:liftIn .35s .42s ease-out both}}
 #awardTitle{white-space:nowrap}
 #curtain button.embossed:focus-visible{outline:2px solid #e5b56588;outline-offset:5px}
+
+/* Painted brass placard above a portrait cabinet, or hung beside a wide one. */
+#bill{pointer-events:none;position:absolute;z-index:2;display:grid;align-content:center;justify-items:center;gap:.27em;
+ text-align:center;text-wrap:balance;width:min(95vw,460px);left:50%;bottom:calc(50% + 1.78 * var(--u));transform:translateX(-50%);
+ color:#f1dfbe;font:clamp(14px,4.4vw,19px)/1.18 Georgia,serif;text-shadow:0 2px 4px #000,1px 1px 8px #000;
+ background:radial-gradient(ellipse,#0e0d09dd 23%,#0e0d0977 55%,transparent 73%);padding:.25em .35em}
+#billType{font-size:.72em;text-transform:uppercase;color:#ffd485;letter-spacing:.16em}
+#billType:before,#billType:after{content:"◆";text-shadow:0 0 .5em #e88732;font-size:.7em;margin:0 1em;vertical-align:middle}
+#billLine{font-style:italic}
+#billHint{font-size:.8em;color:#b9dac9}
+#luckValue{white-space:nowrap}
+#audition{position:absolute;z-index:5;right:2.5vw;top:calc(env(safe-area-inset-top) + max(85px,14%));font:16px Georgia;color:#ffdc98;background:#19170ef5;border:1px solid #ad8755;min-height:36px;padding:5px 12px}
+#bill[hidden],#audition[hidden],.inplay #bill,.inplay #audition,.walking #bill,.walking #audition{display:none}
+#stage.caught:not(.inplay) #play{background:linear-gradient(#915b1d,#643411 56%,#70380a);border-color:#ffc75a;box-shadow:inset 0 0 0 2px #301c0e,0 0 .8em #f2a24080;color:#fff0ca}
+#stage.caught #billType{color:#ffd95a}
+#stage.smallWin .winged{background:radial-gradient(ellipse,#185d48,#122f2c 77%);box-shadow:inset 0 0 0 2px #113f34,inset 0 0 0 3px #a97729,0 0 0 2px #342d19}
+#stage.smallWin #awardTitle{color:#b5ffcf;text-shadow:0 2px 2px #001d13}
+#stage.smallWin #winnings{filter:drop-shadow(0 3px 2px #100602) drop-shadow(0 0 calc(.1*var(--u)) #41c69955)}
+#stage.smallWin #prizeCash{text-shadow:0 2px 2px #162e22,0 0 .3em #bcb93e}
+#stage.inplay .deck #play{white-space:nowrap}
+@media(max-aspect-ratio:7/10){
+ #stand,#audition{top:calc(env(safe-area-inset-top) + 9.9dvh);font-size:14px;min-height:32px}
+}
+@media(min-aspect-ratio:3/5) and (max-aspect-ratio:13/10), (max-height:693px) and (max-aspect-ratio:13/10){
+ #stage #bill{display:none}
+ #stand,#audition{top:calc(env(safe-area-inset-top) + max(66px,11.4dvh));font-size:13px;min-height:31px;padding:4px 7px}
+}
+@media(min-aspect-ratio:13/10){
+ #bill{left:calc(50% + 1.88 * var(--u));right:2.2vw;top:var(--cy);bottom:auto;margin:auto;width:auto;max-width:340px;transform:translateY(-50%);gap:.8em;font-size:clamp(13px,min(1.79vw,2.6vh),21px);padding:1.2em .35em;border-block:1px solid #a98451;background:linear-gradient(90deg,transparent,#0e0d09bf 15% 85%,transparent)}
+ #billType{letter-spacing:.1em}
+ #billLine{font-size:1.1em}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #stand,#audition{top:18%;font-size:13px;padding:5px 8px;min-height:30px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #bill,#billType{animation:liftIn .48s ease-out both}
+ .caught #billType{animation:stampIn .3s ease-out both}
+}
+#stage.aimed #notice{color:#c5ffdb}
+#stage.aimed:not(.inplay) #play{box-shadow:0 0 9px #a8facf55,inset 0 0 0 2px #253422;border-color:#b4d2a0}
+#stage:not(.inplay) #play{white-space:nowrap}
+@media(min-aspect-ratio:3/5) and (max-aspect-ratio:13/10) and (min-height:800px){
+ #stage:not(.walking):not(.inplay) #bill:not([hidden]){display:grid;bottom:calc(50% + 1.70 * var(--u));font-size:clamp(13px,1.8vh,18px);width:min(57vw,440px);gap:.12em}
+ #stage.walking #bill,#stage.inplay #bill,#stage #billHint{display:none}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #stage #notice{bottom:11.9dvh}
+}

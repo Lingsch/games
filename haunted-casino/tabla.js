@@ -1,3 +1,5 @@
+import {verdict} from './board.js?v=130';
+
 // The caller's pictures are drawn at 100 units square, then printed onto the tabla.
 const cards = [
   ['La luna', '#215884', ['I borrow', 'my light', 'from the sun.']],
@@ -21,6 +23,7 @@ export function tabla(root) {
   const front=el.getContext('2d'), back=print.getContext('2d');
   const tau=Math.PI*2, ink='#260f1b', cream='#ffe8a9', mint='#7affd7', red='#cd2c35', amber='#ffc638';
   let g=front, type='reels', aim=0, goal=0, id, frame=0;
+  let result,spin=0,turned;
   const mod=(n,k)=>((n%k)+k)%k;
   function gradient(y,h,...colors) {
     const p=g.createLinearGradient(0,y,0,y+h);
@@ -152,9 +155,9 @@ export function tabla(root) {
     sparkle(18,18,13,ink);
     g.restore();
     if(t<0)return;
-    if(t<.7) {
-      const reveal=mod(Math.floor(t*15)+id,8);
-      const scale=.08+.92*Math.abs(Math.cos(t*15*Math.PI));
+    if(t<.7 || (!win && t<.91)) {
+      const reveal=t<.7?mod(Math.floor(t*15)+id,8):turned;
+      const scale=t<.7?.08+.92*Math.abs(Math.cos(t*15*Math.PI)):1;
       g.save();g.translate(780,200);g.scale(scale,1);
       box(-167,-172,334,344,18,cream,ink,6);
       box(-149,-154,298,308,5,cards[reveal][1],ink,3);
@@ -166,6 +169,15 @@ export function tabla(root) {
       text('¡LOTERÍA!',780,167,59,cream,320);
       text(cards[goal][0],780,244,53,'white',315,true);
       if(aim!==goal)box(660,295,240,64,1,'#073538');
+    } else if(result.rig) {
+      g.save();g.translate(782,208);g.rotate(-.15);
+      box(-161,-72,322,144,12,'#7a1b1d',amber,7);
+      box(-149,-61,298,122,6,null,cream,3);
+      text('VOID',0,5,80,cream,256);
+      g.restore();
+    } else {
+      box(619,45,322,59,5,'#073538');
+      text('MISS · '+cards[turned][0],780,74,43,cream,309);
     }
   }
 
@@ -218,10 +230,13 @@ export function tabla(root) {
     for(const i of [-1,0,1]) {
       const from=i?goal:aim;
       const u=Math.max(0,Math.min(1,(t-.045*(1+i))/(.8+.055*(1+i))));
-      const to=!i&&!win?(goal+1)%12:goal;
-      const turns=(i===0?36:24)+mod(to-from,12);
+      const slip=result?.miss?2+((spin*5+id)%9):1;
+      const to=!i&&!win?(goal+slip)%12:goal;
+      const trick=!i&&result?.rig&&t>=0;
+      const turns=(i===0?36:24)+mod((trick?goal:to)-from,12);
       // Ease into a detent at every hour, then settle on the final click.
-      const h=from+turns*(1-(1-u)**2.4);
+      const skip=trick?Math.min(1,Math.max(0,(t-.9)*14)):0;
+      const h=from+turns*(1-(1-u)**2.4)+skip;
       hand(i,h-Math.sin(h*tau)*.1);
     }
   }
@@ -251,7 +266,8 @@ export function tabla(root) {
     g.drawImage(print,0,0);
     if(type==='spinner')spinner(t,win);
     else loteria(t,win);
-    if(t>.8)box(6,6,980,388,19,null,win?mint:'#ff433e',10);
+    if(t>.8)box(6,6,980,388,19,null,result.rim,10);
+    if(t===1)label(' • '+(type==='loteria'?cards[turned][0]+' • ':'')+result.label);
   }
   function setting() {
     if(type==='spinner')return 'Hour '+(aim||12);
@@ -259,22 +275,24 @@ export function tabla(root) {
     return '';
   }
   let marked=[];
-  function label() {
+  function label(stop='') {
     const hint=type==='spinner'?'Match hour '+(goal||12):cards[goal][2].join(' ');
-    el.setAttribute('aria-label',type+' • '+hint+' • '+setting());
+    el.setAttribute('aria-label',type+' • '+hint+' • '+setting()+stop);
   }
   function show(next,machineId) {
     if(next!=='loteria'&&next!=='spinner')next='reels';
     if(type===next&&id===machineId)return;
     cancelAnimationFrame(frame);
     frame=0;
-    type=next;id=machineId;
+    type=next;id=machineId;spin=0;
     el.style.display=type==='reels'?'none':'block';
     if(type==='reels')return;
     if(type==='loteria') {
       goal=mod(id*5+Math.floor(id/8)-1,8);
       marked=[(goal+2)%8,(goal+5)%8];
-      aim=(goal+1+id%3*3)%8;
+      // Six available pictures. Start on an uncovered card other than the
+      // answer. Preserve the old starting position for saved selections.
+      aim=(goal+[1,4,7][id%3])%8;
     } else {
       goal=mod(id*5+Math.floor(id/6),12);
       aim=(goal+5)%12;
@@ -289,9 +307,11 @@ export function tabla(root) {
     label();
     render(-1,false);
   }
-  function play(duration,won) {
+  function play(duration,won,outcome='',wager=spin+1) {
     if(type==='reels')return false;
     cancelAnimationFrame(frame);
+    result=verdict(won,outcome);spin=wager;
+    if(type==='loteria')turned=(goal+(result.miss?[1,3,4,6,7][spin%5]:0))%8;
     const start=performance.now();
     function tick(now) {
       const t=duration>0?Math.max(0,Math.min(1,(now-start)/duration)):1;
@@ -302,5 +322,5 @@ export function tabla(root) {
     tick(start);
     return aim===goal;
   }
-  return {show,adjust,setting,play};
+  return {show,adjust,setting,play,aimed:()=>type!=='reels'&&aim===goal};
 }

@@ -1,3 +1,5 @@
+import {verdict} from './board.js?v=130';
+
 // The mint lane scores the aim bonus. The crooked gate is a separate puzzle.
 export function pinball(root) {
   const canvas=document.createElement('canvas');
@@ -13,6 +15,7 @@ export function pinball(root) {
   const gold='#ffda54',mint='#70ffcd',dark='#150b22',cream='#fff3ce';
   const lanes=['Left rail','Center rail','Right rail'];
   let active=false,id,pick=1,target=0,frame=0;
+  let result,spin=0;
   const clamp=x=>Math.min(1,Math.max(0,x));
   function ease(x) {
     x=clamp(x);
@@ -104,7 +107,7 @@ export function pinball(root) {
   }
   function gate(i,t,win) {
     const x=(i-1)*194,selected=i===pick,bonus=i===target;
-    const scored=selected&&win&&t>.91,closed=selected&&!win?ease((t-.64)/.105):0;
+    const scored=selected&&win&&t>.91,closed=selected&&t>=0&&result.rig?ease((t-.64)/.105):0;
     const trim=selected?gold:bonus?mint:'#cb8450';
     if(selected||bonus)shine(x,72,129,bonus?'#04b683':'#c96513');
     box(x-89,21,178,86,20,bonus?gradient(25,110,'#127860','#002328'):gradient(25,110,'#92173a','#320823'),trim,selected?10:5);
@@ -151,7 +154,8 @@ export function pinball(root) {
   // Ballistic arcs between impulse events. The selected gate can only close
   // on the exposed trick, never after a successful challenge.
   function flight(t,win) {
-    const x=(pick-1)*194;
+    const miss=result?.miss;
+    const x=(pick-1)*194+(miss?(spin%2?1:-1)*96:0),y=miss?173:144;
     const arc=(a,b,x1,y1,x2,y2)=>{
       const q=(t-a)/(b-a);
       return [x1+(x2-x1)*q,y1+(y2-y1)*q-930*(t-a)*(b-t)];
@@ -162,8 +166,8 @@ export function pinball(root) {
     }
     if(t<.355)return arc(.09,.355,-99,269,274,161);
     if(t<.57)return arc(.355,.57,274,161,99,269);
-    if(t<.78)return arc(.57,.78,99,269,x,144);
-    if(!win)return arc(.78,1,x,144,0,434);
+    if(t<.78)return arc(.57,.78,99,269,x,y);
+    if(!win)return arc(.78,1,x,y,0,434);
     return [x,144-78*Math.sin(clamp((t-.78)/.12)*pi/2)];
   }
   function draw(t=-1,win=false) {
@@ -174,7 +178,7 @@ export function pinball(root) {
       const a=i*pi/9;
       poly([0,340,760*Math.cos(a),340+760*Math.sin(a),760*Math.cos(a+.14),340+760*Math.sin(a+.14)],'#fce8dc0b');
     }
-    box(-563,12,1126,440,27,null,flash?(win?mint:'#ff4b48'):brass(0,H),13);
+    box(-563,12,1126,440,27,null,flash?result.rim:brass(0,H),13);
     for(const k of [-1,1]){
       g.save();g.scale(k,1);side(t,win);g.restore();
       star(k*172,247,22,cream);star(k*220,215,12,'#fabb5e');
@@ -182,7 +186,7 @@ export function pinball(root) {
     }
     for(let i=0;i<3;i++)gate(i,t,win);
     box(-118,382,236,67,21,dark,brass(380,450),5);
-    label(flash?(win?'JACKPOT':'RIGGED'):'PINBALL',0,418,47,flash?(win?mint:'#ff796d'):cream,214);
+    label(flash?result.label:'PINBALL',0,418,47,flash?result.rim:cream,214);
     const flip=start=>.32-.62*(ease((t-start)/.105)-ease((t-start-.125)/.14));
     flipper(-1,flip(.028));flipper(1,flip(.508));
     if(t>0&&t<.92){
@@ -202,14 +206,14 @@ export function pinball(root) {
         star(x+r*Math.cos(a),y+r*Math.sin(a),10+5*Math.cos(t*33+i),i%2?mint:cream);
       }
     }
-    if(t===1||t<0)canvas.setAttribute('aria-label','Pinball • '+setting()+' • +20% on '+lanes[target]+(t<0?'':win?' • Jackpot':' • Gate slammed shut'));
+    if(t===1||t<0)canvas.setAttribute('aria-label','Pinball • '+setting()+' • +20% on '+lanes[target]+(t<0?'':' • '+result.label));
   }
   function setting(){return active?lanes[pick]:''}
   function show(next,machineId) {
     const visible=next==='pinball';
     if(active===visible&&machineId===id)return;
     cancelAnimationFrame(frame);frame=0;
-    active=visible;id=machineId;
+    active=visible;id=machineId;spin=0;
     canvas.style.display=active?'block':'none';
     if(!active)return;
     pick=1;target=Math.floor((id*.61803398875%1)*3);
@@ -219,9 +223,10 @@ export function pinball(root) {
     if(!active||frame)return;
     pick=(pick+3+Math.sign(dir))%3;draw();
   }
-  function play(duration,won) {
+  function play(duration,won,outcome='',wager=spin+1) {
     if(!active)return false;
     cancelAnimationFrame(frame);
+    result=verdict(won,outcome);spin=wager;
     const start=performance.now();
     function tick(now){
       const t=duration>0?clamp((now-start)/duration):1;
@@ -231,5 +236,5 @@ export function pinball(root) {
     tick(start);
     return pick===target;
   }
-  return {show,adjust,setting,play};
+  return {show,adjust,setting,play,aimed:()=>active&&pick===target};
 }

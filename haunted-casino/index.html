@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#151612">
 <title>Dead Man’s Luck</title>
-<link rel="modulepreload" href="game.js?v=120">
+<link rel="modulepreload" href="game.js?v=130">
 <link rel="modulepreload" href="iron.js?v=100">
-<link rel="modulepreload" href="engine.js?v=120">
+<link rel="modulepreload" href="engine.js?v=130">
 <link rel="modulepreload" href="walk.js?v=090">
 <link rel="preload" as="image" href="symbols.webp">
 <link rel="stylesheet" href="style.css?v=120">
-<link rel="stylesheet" href="showtime.css?v=120">
+<link rel="stylesheet" href="showtime.css?v=130">
 <link rel="icon" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -23,7 +23,7 @@
  <div>Dead Man’s Luck</div>
  <p id="status">Opening the casino…</p>
  <noscript>This game needs JavaScript. Open the game in Safari or another browser.</noscript>
- <a id="retry" href="https://lingsch.github.io/games/haunted-casino/?v=120">Open on GitHub Pages</a>
+ <a id="retry" href="https://lingsch.github.io/games/haunted-casino/?v=130">Open on GitHub Pages</a>
 </section>
 <main id="stage" inert aria-label="Dead Man’s Luck">
  <header>
@@ -35,6 +35,11 @@
   </button>
   <button data-do="sound" id="volume" aria-label="Mute effects"></button>
  </header>
+ <aside id="bill" hidden>
+   <strong id="billType"></strong>
+   <span id="billLine"></span>
+   <small id="billHint"></small>
+ </aside>
  <div id="bankroll" hidden>
    <div id="bankPlate"><span>Bankroll</span><strong id="funds"></strong></div>
    <span id="luckValue"></span>
@@ -68,6 +73,7 @@
   <button id="right" data-do="right">Auto</button>
  </div>
  <button id="notice" data-do="bonuses" aria-label="Machine bonuses and paytable"></button>
+ <button id="audition" data-do="catalog" hidden>Try another ›</button>
  <button id="stand" data-do="stand" hidden>‹ Aisle</button>
  <section id="walkway" hidden aria-label="Explore the floor">
   <canvas id="aisle" aria-label="Drag to look around. Use the stick or WASD to walk."></canvas>
@@ -148,7 +154,7 @@ try{
    sync=window.RodSync
   }
  }catch{}
- await import('./game.js?v=120');
+ await import('./game.js?v=130');
  document.getElementById('startup').remove();
  document.getElementById('stage').removeAttribute('inert');
  try{sync?.arm()}catch{}

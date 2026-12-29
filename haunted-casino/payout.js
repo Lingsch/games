@@ -109,7 +109,7 @@ export function presentation({ticket,view,fast,quick,clack,onPaid,onExit,onDetai
    i=count;remaining=0;
    if(hold)stamp(plays.at(-1).label);
    else if(count)spots();
-   else stamp(id===666?'666':pot?'Progressive':'Jackpot');
+   else stamp(id===666?'666':pot?'Progressive':ticket.wager?'Cash hit':'Jackpot');
    if(count)label(trigger?count+' free spins':e.name);
    else label(id===666?'Paid in full':pot?'Pot awarded':ticket.title);
    const left=count?bonus:pot||base;
@@ -126,7 +126,7 @@ export function presentation({ticket,view,fast,quick,clack,onPaid,onExit,onDetai
    put('breakdown',breakdown(ticket));
    put('credit',preview?'Your balance is unchanged':history?money(gross)+' credited earlier':cashLine);
    if(!paid){paid=true;onPaid()}
-   button('left',count?'Replay':history||id===1?'Rules':'Story');
+   button('left',count?'Replay':history||id===1||ticket.wager?'Rules':'Story');
    button('play',ticket.exit,true);
    button('right',count?'Details':'Payout');
    onTotal?.(replay);

@@ -1,4 +1,6 @@
-// These side games share a cabinet insert. The clue decides the outcome.
+import {verdict} from './board.js?v=130';
+
+// These side games share a cabinet insert. The wager decides the outcome.
 // Matching the mint mark is an independent skill bonus, even on a solved machine.
 export function special(root) {
   const canvas=document.createElement('canvas');
@@ -13,6 +15,7 @@ export function special(root) {
   const points=[4,5,6,8,9,10], routes=['Left run','Pass','Right run'];
   const toys=['Bat','Skull','Ghost','Devil','Cat'];
   let type, id, choices=[], pick, target, frame=0;
+  let spin=0,result;
   const clamp=t=>Math.min(1,Math.max(0,t));
   const smooth=t=>clamp(t)**2*(3-2*clamp(t));
   const lane=i=>mid+(i-(choices.length-1)/2)*(1038/choices.length);
@@ -111,7 +114,7 @@ export function special(root) {
   function craps(t,win,done) {
     const point=points[pick], total=win?point:7;
     const low=Math.max(1,total-6), high=Math.min(6,total-1);
-    const left=low+(id+pick*3)%(high-low+1);
+    const left=low+(id+pick*3+spin)%(high-low+1);
     box(0,0,W,H,22,fade(0,H,'#071d20','#076950','#005045','#03242c'));
     box(19,18,W-38,425,36,null,'#efd698',4);
     box(36,32,W-72,397,27,null,'#efd69880',3);
@@ -131,7 +134,8 @@ export function special(root) {
     for(const k of [-1,1]){
       const roll=t<0?1:clamp(t/(k<0?.73:.83));
       const speed=(1-roll)**1.5;
-      const x=mid+k*(117+speed*242), y=201+speed*42;
+      const twitch=t>.8&&result.rig?Math.sin((t-.8)*10*TAU)*(1-t)*108:0;
+      const x=mid+k*(117+speed*242+twitch), y=201+speed*42;
       const h=Math.abs(Math.sin(roll*Math.PI*3))*(1-roll)*77;
       oval(x+8,y+68,91,32,'#16091888');
       die(x,y-h,76-h*.15,t<0?(k<0?5:6):(k<0?left:total-left),k*speed,.10*k);
@@ -179,9 +183,10 @@ export function special(root) {
   function football(t,win,done) {
     box(0,0,W,H,0,'#101324');
     for(let i=0;i<5;i++)box(21,90+i*54,W-42,54,0,i%2?'#126150':'#115342');
-    box(21,90,W-42,49,0,'#84213b');
-    for(let i=0;i<22;i++)box(39+i*50,96,23,37,0,'#bd4350');
-    box(21,139,W-42,7,0,cream);
+    const line=t>=0&&result.rig?40*(1-smooth((t-.7)/.14)):0;
+    box(21,90,W-42,49+line,0,'#84213b');
+    for(let i=0;i<22;i++)box(39+i*50,96,23,37+line,0,'#bd4350');
+    box(21,139+line,W-42,7,0,cream);
     for(const x of [21,W-31])box(x,89,10,271,0,cream);
     for(const y of [242,335]){
       box(31,y,W-62,4,0,'#98c7ab');
@@ -196,7 +201,8 @@ export function special(root) {
     text('+20%',gx,121,54,mint,211);
     const u=clamp(t/.84),run=smooth(u), phase=t<0||done?0:Math.round(Math.sin(t*41)*2);
     const x=mid+(px-mid)*smooth(u*1.5);
-    const y=302-(win?171:123)*run;
+    const short=t>=0&&result.miss?92+spin%3*8:123;
+    const y=302-(win?171:short)*run;
     // Draw the play call behind the players so the open lane stays visible.
     g.save();g.strokeStyle=gold;g.lineWidth=11;g.setLineDash([24,12]);
     g.beginPath();g.moveTo(mid,307);g.lineTo(px,198);g.lineTo(px,166);g.stroke();g.restore();
@@ -214,7 +220,7 @@ export function special(root) {
     // The quarterback keeps on a run. On a pass the receiver crosses the line.
     if(pick===1) {
       player(mid,304,true,0);
-      player(mid+97*(1-run),221-(win?90:42)*run,true,phase);
+      player(mid+97*(1-run),221-(win?90:short-81)*run,true,phase);
       const air=smooth(u*1.2), arc=68*Math.sin(air*Math.PI);
       ball(mid-34+(75+97*(1-run))*air,291+(y-300)*air-arc,air*9);
     } else {
@@ -229,7 +235,7 @@ export function special(root) {
       text(k<0?'COFFIN BAY':'DALLAS',a,32,38,k<0?gold:cream,326);
       text(k<0?'PACKERS':'PALLBEARERS',a,65,38,cream,330);
     }
-    text(done?(win?'TOUCHDOWN':'1″ SHORT'):'4TH & GOAL',mid,51,55,done?(win?mint:'#ffa387'):gold,342);
+    text(done?(win?'TOUCHDOWN':result.rig?'1″ SHORT':'TACKLED'):'4TH & GOAL',mid,51,55,done?(win?mint:'#ffa387'):gold,342);
     choices.forEach((_,i)=>bar(i));
   }
   function plush(i,x,y,tilt) {
@@ -279,8 +285,9 @@ export function special(root) {
       oval(x,y,44,39,['#de5874','#6954bf','#f7a342','#4dccae'][i%4],ink,5);
       oval(x-12,y-16,11,7,'#fff5df99');
     }
-    const down=smooth(t/.36), lift=smooth((t-.45)/.46), drop=win?0:smooth((t-.68)/.2);
-    const closed=smooth((t-.32)/.13)-smooth((t-.63)/.08)*(win?0:1);
+    const slip=t>=0&&result.miss?.51+.045*(spin%3):.68;
+    const down=smooth(t/.36), lift=smooth((t-.45)/.46), drop=win?0:smooth((t-slip)/.2);
+    const closed=smooth((t-.32)/.13)-smooth((t-slip+.05)/.08)*(win?0:1);
     const a=lane(pick), b=57+118*(down-lift), gap=103-34*closed;
     const toyY=267-118*lift*(1-drop)-(win?0:Math.sin(clamp((t-.88)/.12)*Math.PI)*16);
     for(let i=0;i<toys.length;i++){
@@ -312,11 +319,11 @@ export function special(root) {
     if(type==='craps')craps(t,win,done);
     else if(type==='claw')claw(t,win);
     else football(t,win,done);
-    box(6,6,W-12,H-12,30,null,done?(win?gold:'#ff3c45'):brass(0,H),10);
+    box(6,6,W-12,H-12,30,null,done?result.rim:brass(0,H),10);
     if(t<0||t===1){
-      const result=t<0?'':type==='craps'?(win?' • Point hit':' • Seven out'):type==='claw'?(win?' • Prize caught':' • Prize dropped'):(win?' • Touchdown':' • One inch short');
+      const detail=t<0?'':type==='craps'?(win?' • Point hit':' • Seven out'):type==='claw'?(win?' • Prize caught':' • Prize dropped'):(win?' • Touchdown':result.rig?' • One inch short':' • Tackled');
       const name=type==='craps'?'Craps':type==='claw'?'Claw':'Graveyard Gridiron, Coffin Bay Packers vs Dallas Pallbearers';
-      canvas.setAttribute('aria-label',name+' • '+setting()+' • +20% on '+choices[target]+result);
+      canvas.setAttribute('aria-label',name+' • '+setting()+' • +20% on '+choices[target]+detail+(t<0?'':' • '+result.label));
     }
   }
   function setting() {
@@ -324,7 +331,7 @@ export function special(root) {
   }
   function show(next,machineId) {
     if(next===type && machineId===id)return;
-    cancelAnimationFrame(frame);frame=0;type=next;id=machineId;
+    cancelAnimationFrame(frame);frame=0;type=next;id=machineId;spin=0;
     choices=type==='craps'?points:type==='football'?routes:type==='claw'?toys:[];
     canvas.style.display=choices.length?'block':'none';
     if(!choices.length)return;
@@ -337,9 +344,10 @@ export function special(root) {
     pick=(pick+choices.length+Math.sign(dir))%choices.length;
     draw();
   }
-  function play(duration,won) {
+  function play(duration,won,outcome='',wager=spin+1) {
     if(!choices.length)return false;
     cancelAnimationFrame(frame);
+    result=verdict(won,outcome);spin=wager;
     const start=performance.now();
     function tick(now) {
       const t=duration>0?clamp((now-start)/duration):1;
@@ -349,5 +357,5 @@ export function special(root) {
     tick(start);
     return pick===target;
   }
-  return {show,adjust,setting,play};
+  return {show,adjust,setting,play,aimed:()=>!!choices.length&&pick===target};
 }

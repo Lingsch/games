@@ -1,3 +1,5 @@
+import {verdict} from './board.js?v=130';
+
 // A single-zero automatic roulette table and a six-step Risiko cabinet.
 export function euro(root) {
   const canvas=document.createElement('canvas');
@@ -12,6 +14,7 @@ export function euro(root) {
   const mod=(n,m)=>(n%m+m)%m, clamp=t=>Math.min(1,Math.max(0,t));
   let g=display, type, id, count=0, pick=0, target=0, frame=0, rotor;
   let angle=0, marble=0, resting=false;
+  let spin=0,stopResult;
   function grad(y,h,...palette){
     const p=g.createLinearGradient(0,y,0,y+h);
     palette.forEach((c,i)=>p.addColorStop(i/(palette.length-1),c));return p;
@@ -128,7 +131,8 @@ export function euro(root) {
     word(footer,x,381,51,c,233);
   }
   function ladder(t,win){
-    const risk=pick+1, climb=Math.floor(clamp(t/.62)*risk);
+    const risk=pick+1, reached=t>=0&&stopResult.miss?1+spin%Math.max(1,risk-1):risk;
+    const climb=Math.floor(clamp(t/.62)*reached);
     const level=t<0?0:win?climb:Math.round(climb*(1-clamp((t-.68)/.2)));
     const done=t>=.87;
     panel(0,0,W,H,0,grad(0,H,'#180c20','#751528','#260a1e'));
@@ -166,10 +170,10 @@ export function euro(root) {
   function draw(t=-1,win=false,result=pick,turn=angle,ballAngle=marble){
     if(type==='roulette')roulette(t,win,result,turn,ballAngle);
     else ladder(t,win);
-    panel(6,6,W-12,H-12,29,null,t>=.87?(win?gold:'#ff4149'):brass(0,H),10);
+    panel(6,6,W-12,H-12,29,null,t>=.87?stopResult.rim:brass(0,H),10);
     if(t<0||t===1){
       const outcome=t<0?'':type==='roulette'?' • Landed on '+result:win?' • Banked':' • Dropped to zero';
-      canvas.setAttribute('aria-label',type+' • '+setting()+' • +20% on '+(type==='roulette'?target:target+1)+outcome);
+      canvas.setAttribute('aria-label',type+' • '+setting()+' • +20% on '+(type==='roulette'?target:target+1)+outcome+(t<0?'':' • '+stopResult.label));
     }
   }
   function show(next,machineId){
@@ -180,7 +184,7 @@ export function euro(root) {
     if(!count)return;
     target=Math.floor((id*.61803398875%1)*count);
     pick=type==='roulette'?mod(target+(id%2?1:-1)*(2+Math.floor(id/2)%4),37):2;
-    angle=marble=0;resting=false;
+    angle=marble=spin=0;resting=false;
     draw();
   }
   function adjust(dir){
@@ -188,17 +192,22 @@ export function euro(root) {
     pick=mod(pick+Math.sign(dir),count);
     draw();
   }
-  function play(duration,won){
+  function play(duration,won,outcome='',wager=spin+1){
     if(!count)return false;
     cancelAnimationFrame(frame);
+    stopResult=verdict(won,outcome);spin=wager;
     const start=performance.now();
-    const slot=mod(order.indexOf(pick)+(won?0:id%2?-1:1),37);
+    // A crooked spin slips one fret. An ordinary loss can finish anywhere
+    // else on the wheel except the chosen pocket and its neighbors.
+    const offset=won?0:stopResult.rig?(id%2?-1:1):2+(spin*13+id)%34;
+    const slot=mod(order.indexOf(pick)+offset,37);
     const stop=mod(-pitch*slot-angle,tau)+tau*2;
     function tick(now){
       const t=duration>0?clamp((now-start)/duration):1;
       const u=clamp(t/.84);
       const turn=angle+stop*(1-(1-u)**2);
-      const ball=marble-(marble+tau*3)*(1-(1-u)**2)+.17*Math.sin(u*10*tau)*u*(1-u);
+      const hop=stopResult.rig?offset*pitch*clamp((t-.62)/.14)*clamp((.91-t)/.08):0;
+      const ball=marble-(marble+tau*3)*(1-(1-u)**2)+.17*Math.sin(u*10*tau)*u*(1-u)-hop;
       draw(t,won,order[slot],turn,ball);
       if(t<1)frame=requestAnimationFrame(tick);
       else {angle=mod(turn,tau);marble=0;resting=true;frame=0}
@@ -206,5 +215,5 @@ export function euro(root) {
     tick(start);
     return pick===target;
   }
-  return {show,adjust,setting,play};
+  return {show,adjust,setting,play,aimed:()=>!!count&&pick===target};
 }

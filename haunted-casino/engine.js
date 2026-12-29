@@ -1,3 +1,4 @@
+import {terms} from './contracts.js?v=130';
 import * as B from './features.js?v=110';
 import {floors,trick} from './tricks.js?v=070';
 export const end=[0];
@@ -44,6 +45,7 @@ export function respawn(s){
  if(!s.fate?.death)return false;
  // Keep any passive income that arrived while the receipt was visible.
  B.deposit(s,respawnCash(s));
+ delete s.hand;
  s.fate.death=null;
  return true
 }
@@ -142,24 +144,62 @@ export function normalSpin(s){
 }
 export function begin(s){
  if(s.id===1||s.stage!=='ready'||checkBankroll(s)||reason(s))return false;
+ delete s.hand;
  s.price=price(s);s.cash-=s.price;s.spin++;s.aimed=false;s.stage='clue';return true;
+}
+// Each manual play owns one stake and one chance at the feature. A
+// discovered rig keeps that stake open through hints, retries and reloads.
+export function wager(s,aimed=false){
+ if(s.pendingWin||s.id!==s.won.length+1||!begin(s))return null;
+ const id=s.id,p=terms(id,aimed);
+ s.aimed=aimed&&p.type!=='reels';
+ const roll=id===666?0:Math.random()*100;
+ const rig=roll<p.rig,hit=!rig&&roll<p.rig+p.hit;
+ const outcome=rig?'rig':hit?'cash':'miss';
+ const n=symbols(id),other=(n+1+s.spin%8)%9;
+ const last=(other+1)%9;
+ const reels=rig?miss(s):hit?[n,other,n]:[n,other,last===n?(last+1)%9:last];
+ const hand=s.hand={id,spin:s.spin,stake:s.price,outcome,base:hit?s.price*p.multiplier:0,
+   label:rig?p.tell:hit?p.win:p.loss,reels,payout:0,feature:null};
+ if(!rig)settleHand(s);
+ return hand
+}
+function settleHand(s){
+ const hand=s.hand;
+ s.stage='ready';
+ if(hand.base)B.deposit(s,hand.base);
+ hand.feature=B.settle(s,hand.id,hand.stake,false);
+ hand.payout=Math.round((hand.base+(hand.feature?.cash||0))*100)/100;
+ checkBankroll(s);
 }
 export function choice(s,k){
  if(s.id===1||s.stage!=='clue')return null;
  const m=menu(s);
  if(m.correct!==k){
-   if(m.boss){s.souls=Math.max(0,s.souls-1);s.stage='ready';checkBankroll(s);}
+   if(m.boss){
+     s.souls=Math.max(0,s.souls-1);
+     if(s.id!==666&&s.hand?.outcome==='rig'){
+       s.hand.outcome='miss';s.hand.label='Lost one soul';s.hand.forfeit=true;
+       settleHand(s)
+     }else{delete s.hand;s.stage='ready';checkBankroll(s)}
+   }
    s.seen++;return false;
  }
  if(s.id===666){if(!open(s)||s.favors<1)return null;s.favors-=1;}
  return finish(s,false);
+}
+// Before doubling and the separate aim premium. Cash hits stay below this
+// amount, even at the first $1 stake. Bonus games have their own paytables.
+export function jackpotBase(s,id,unit,bonus=1,auto=false){
+ const multiple=auto?.85:id===end[floorFor(id)]?5:2.4;
+ return Math.ceil(unit*multiple*(1+sum(s,'cash')+s.boosts[2]*.15)*bonus)
 }
 function finish(s,auto){
  const f=maxFloor(s),id=s.id;
  if(id!==s.won.length+1||s.ending||(auto&&id===end[f]))return null;
  const threshold=id===666?doubleOdds(s):100*(.06+sum(s,'critical'));
  const bonus=((id*37+s.spin*17+s.cycle*11)%100)<threshold?2:1;
- const payout=Math.ceil(s.price*(auto?.85:(id===end[f]?5:2.4))*(1+sum(s,'cash')+s.boosts[2]*.15)*bonus);
+ const payout=jackpotBase(s,id,s.price,bonus,auto);
  const extra=!auto&&s.aimed?Math.ceil(.2*payout):0;
  s.cash+=payout+extra;
  // Settle at the published odds. A new floor award takes effect on the following play.
@@ -167,9 +207,10 @@ function finish(s,auto){
  s.won.push(id);s.wins++;s.high=Math.max(s.high,s.won.length);
  if(id===5)s.floorControl=true;
  if(id===2||id===end[f])s.souls+=1;
- if(id===3||id===end[f])s.favors+=1;
+ if(id===3||(id===end[f]&&id!==666))s.favors+=1;
  const feature=id===666?B.settle(s,id,s.price,auto):standard;
  s.receipt={id,payout:Math.round(100*(payout+extra+(feature?.cash||0)))/100,base:payout+extra,extra,bonus,serial:++s.serial,feature};
+ delete s.hand;
  s.id=Math.min(666,id+1);s.stage='ready';s.seen=0;
  if(id===666){s.ending=true;s.history.push({cycle:s.cycle,serial:s.serial,time:Date.now()})}
  checkBankroll(s);
@@ -177,7 +218,7 @@ function finish(s,auto){
 }
 export function canAuto(s,f){
  const c=s.controls[f-1];
- return !s.fate?.death&&s.floorControl&&s.stage==='ready'&&f===maxFloor(s)&&s.id!==end[f]&&s.id!==666&&f>1&&count(s,f)>=1&&c.on&&c.auto&&s.cash-price(s)>=c.reserve&&c.budget>=price(s);
+ return !s.pendingWin&&!s.fate?.death&&s.floorControl&&s.stage==='ready'&&f===maxFloor(s)&&s.id!==end[f]&&s.id!==666&&f>1&&count(s,f)>=1&&c.on&&c.auto&&s.cash-price(s)>=c.reserve&&c.budget>=price(s);
 }
 export function advance(s,now=Date.now()){
  const elapsed=Math.max(0,Math.min((now-s.time)/1000,3600*8*(1+sum(s,'storage'))));
@@ -201,7 +242,7 @@ export function advance(s,now=Date.now()){
  while(left>1e-8){
   const f=maxFloor(s),c=s.controls[f-1];
   if(!canAuto(s,f)){
-   if(!s.fate?.death&&s.floorControl&&f>1&&s.id!==end[f]&&s.stage==='ready'&&count(s,f)>=1&&c.on&&c.auto&&c.budget>=price(s)&&s.cash<price(s)+c.reserve&&income(s)[0]>0){
+   if(!s.pendingWin&&!s.fate?.death&&s.floorControl&&f>1&&s.id!==end[f]&&s.stage==='ready'&&count(s,f)>=1&&c.on&&c.auto&&c.budget>=price(s)&&s.cash<price(s)+c.reserve&&income(s)[0]>0){
      const wait=Math.min(left,waitToTick(),(price(s)+c.reserve-s.cash)/income(s)[0]+1e-8);earn(wait);left-=wait;continue;
    }
    earn(left);break;
