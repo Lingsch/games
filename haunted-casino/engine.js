@@ -10,22 +10,26 @@ export const wingFor=f=>Math.floor((f-1)/5);
 export const series=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);
 export const all=series(1,30);
 export const cash=n=>n>=1e6?'$'+(n/1e6).toFixed(2)+'m':'$'+Math.floor(n).toLocaleString('en-US');
-// Five paid pulls constitute one life at the gate. Free play never visits
-// normalSpin. Store luck by cabinet number, independent of the crew on duty.
-export const pulls=5;
-const newFate=()=>({arrived:false,left:pulls,deaths:0,luck:{},death:null});
+// A life is a bankroll. Only check for bankruptcy at a settled balance.
+export const startingCash=30,gateBase=.2;
+const newFate=()=>({arrived:false,deaths:0,luck:{},death:null});
+export const openingBet=s=>Math.max(0,Math.min(s.cash,price(s)));
+export const respawnCash=s=>Math.max(startingCash,price(s));
 export const luck=(s,id=s.id)=>s.fate?.luck[id]||0;
 // Uncapped percentage points also let the death slip show both odds.
 export function luckOdds(s,id){
- if(id===1)return 2+luck(s,1);
+ if(id===1)return gateBase+luck(s,1);
  if(id===666)return Math.ceil(100*(.06+sum(s,'critical'))-1e-9)+luck(s,666);
  return B.profile(s,id).chancePoints
 }
 export const gateOdds=s=>Math.min(100,luckOdds(s,1));
 export const doubleOdds=s=>Math.min(100,luckOdds(s,666));
-function die(s,id){
- const fate=s.fate;
- if(fate.death||s.ending)return;
+export const pairOdds=s=>Math.min(20,100-gateOdds(s));
+export function checkBankroll(s){
+ const {fate,id}=s;
+ // A paid clue can show an empty wallet while the wager is still live.
+ if(s.ending||s.stage!=='ready'||s.cash>0||fate.death)return false;
+ s.cash=0;s.fractionError=0;
  let count=0;
  const bless=k=>{fate.luck[k]=luck(s,k)+1;count++};
  bless(id); // The cabinet being played is active even with its crew paused.
@@ -34,15 +38,17 @@ function die(s,id){
   for(let k=Math.max(2,end[f-1]+1);k<=Math.min(s.won.length,end[f]);k++)bless(k)
  }
  fate.death={id,count,number:++fate.deaths};
+ return true;
 }
 export function respawn(s){
  if(!s.fate?.death)return false;
- if(s.id===1)s.fate.left=pulls;
+ // Keep any passive income that arrived while the receipt was visible.
+ B.deposit(s,respawnCash(s));
  s.fate.death=null;
  return true
 }
 export function fresh(){
- const s={v:1,fate:newFate(),fractionError:0,cash:24,souls:3,favors:0,cycle:0,id:1,stage:'ready',seen:0,won:[],receipt:null,opening:null,credits:0,claimed:0,spin:0,crowd:0,
+ const s={v:1,fate:newFate(),fractionError:0,cash:startingCash,souls:3,favors:0,cycle:0,id:1,stage:'ready',seen:0,won:[],receipt:null,opening:null,credits:0,claimed:0,spin:0,crowd:0,
   floorControl:false,stamp:0,black:0,perks:[],wings:[],runLevels:[0,0,0],boosts:[0,0,0],controls:all.map(()=>({on:true,auto:false,budget:100,reserve:5,level:0,carry:0,mode:'cash'})),time:Date.now(),wins:0,
   serial:0,history:[],ending:false,price:0,muted:false,showHelp:false,high:0};
  B.init(s);return s;
@@ -50,9 +56,13 @@ export function fresh(){
 export function migrate(s){
  B.init(s);
  s.opening??=null;
- // Previous releases had no life counter. Start a full set on old saves,
- // and never force a player out of a wager or an already unlocked aisle.
+ // Retire the old counter. A 0.11 death with funds still available has
+ // already awarded its luck, so dismiss it without paying a second time.
  if(!s.fate)s.fate={...newFate(),arrived:!!(s.spin||s.won.length||s.pendingWin||s.cycle)};
+ if('left' in s.fate){
+   delete s.fate.left;
+   if(s.cash>0)s.fate.death=null;
+ }
  s.fractionError??=0;
  // Old saves could have a paid, unresolved puzzle at the entrance.
  if(s.id===1&&!s.won.length&&s.stage==='clue'){
@@ -60,6 +70,9 @@ export function migrate(s){
    s.price=0;s.spin=Math.max(0,s.spin-1);
    s.stage='ready';s.seen=0;s.aimed=false;s.moves=0;s.paidSpin=0;
  }
+ if(s.id===1&&s.stage==='ready'&&!s.spin&&!s.fate.deaths&&s.cash===24)s.cash=startingCash;
+ if(s.id===1&&s.stage==='ready')s.cash=Math.round(100*s.cash)/100;
+ checkBankroll(s);
  return s;
 }
 export const maxFloor=s=>Math.min(30, floorFor(Math.min(666,s.won.length+1)));
@@ -70,7 +83,7 @@ export const open=s=>s.won.length>=665&&s.won.every((id,i)=>id===i+1);
 export const menu=s=>{const f=floorFor(s.id);return {...trick(s.id,f,s.id===end[f],s.cycle),floor:f,boss:s.id===end[f],data:floors[f-1]}};
 export function sum(s,key){let x=0;for(let f=1;f<=30&&s.won.length>=end[f];f++)if(floors[f-1].bonus===key)x+=floors[f-1].rate;return x}
 export const stake=(s,f=maxFloor(s))=>Math.ceil((1+(f-1)**2*.48)*(1+.18*s.cycle));
-export function price(s){let pay=stake(s);return s.id===666?pay*3:pay}
+export function price(s){if(s.id===1)return 1;let pay=stake(s);return s.id===666?pay*3:pay}
 export function pending(s){return s.won.length+end.slice(1).filter(id=>id<=s.won.length).length*2-s.claimed}
 export function speed(s){return 1+sum(s,'speed')+s.runLevels[1]*.19+s.boosts[1]*.18}
 export function idle(s,f){
@@ -85,7 +98,7 @@ export function income(s){const v=[0,0,0];for(let f=1;f<=maxFloor(s);f++)idle(s,
 export function reason(s){
  if(s.ending)return 'The exit is open';
  if(s.fate?.death)return 'Respawn to play';
- if(s.id===1)return '';
+ if(s.id===1)return s.cash>0?'':'Out of cash';
  if(s.id===666&&!open(s))return 'Missing jackpots';
  if(s.id===666&&s.favors<1)return 'You need a demon favor';
  if(s.id===end[maxFloor(s)]&&s.souls<1)return 'You need a soul';
@@ -94,42 +107,48 @@ export function reason(s){
 }
 export const symbols=id=>[2,0,4,5,6][id-1]??([0,2,3,4,5,6,7,8][id%8]);
 export function miss(s){if(s.id===666)return [9,9,9];let n=symbols(s.id);return [n,n,(n+1)%9]}
+// Pick the payout first and then a uniform visible stop in that group.
+const stops=[[],[],[],[]];
+for(let i=0;i<27;i++){
+ const reels=[Math.floor(i/9),Math.floor(i/3)%3,i%3];
+ stops[new Set(reels).size].push(reels)
+}
 export function normalSpin(s){
- if(s.id!==1||s.won.length||s.ending||s.stage!=='ready'||s.fate.death)return null;
- const stake=price(s),house=s.cash<stake;
- if(!house)B.deposit(s,-stake);
- s.price=stake;s.spin++;s.aimed=false;
- // Weighted drum strips. First pick a paytable outcome, then draw uniformly
- // within that group. All 24 non-triples and all three triples are possible.
- const win=Math.random()*100<gateOdds(s);
- const stop=Math.floor(Math.random()*(win?3:24));
- const code=stop+1+(stop>=12?1:0); // omit 000, 111 and 222 in base three
- const reels=win?[stop,stop,stop]:[Math.floor(code/9),Math.floor(code/3)%3,code%3];
- const distinct=new Set(reels).size;
- s.fate.arrived=true;s.fate.left--;
- const factor=win?[5,8,12][reels[0]]:distinct===2?1:0;
- const label=win?['Skull jackpot','Cherry jackpot','Bell jackpot'][reels[0]]:factor?'Pair':'No match';
- const base=stake*factor;
- B.deposit(s,base);
+ if(s.id!==1||s.won.length||s.ending||s.stage!=='ready'||s.fate.death||checkBankroll(s))return null;
+ // Progressive pots can leave change. The final bet uses exactly that
+ // change and scales all awards, including free games, to the actual bet.
+ const stake=openingBet(s);
+ s.price=stake;s.spin++;s.aimed=false;s.fate.arrived=true;
+ const draw=Math.random()*100,odds=gateOdds(s);
+ const win=draw<odds,pair=!win&&draw<odds+pairOdds(s);
+ const group=stops[win?1:pair?2:3];
+ const reels=group[Math.floor(Math.random()*group.length)].slice();
+ const factor=win?[5,8,12][reels[0]]:pair?1:0;
+ const label=win?['Skull jackpot','Cherry jackpot','Bell jackpot'][reels[0]]:pair?'Pair':'No match';
+ const base=Math.round(stake*factor*100)/100;
+ // The entrance never earns passive cash. Keep all its balances in cents.
+ s.cash=(Math.round(s.cash*100)-Math.round(stake*100)+Math.round(base*100))/100;
+ s.fractionError=0;
  const feature=B.settle(s,1,stake,false);
+ s.cash=Math.round(s.cash*100)/100;s.fractionError=0;
  const cash=Math.round((base+(feature?.cash||0))*100)/100;
- s.opening={reels,win,cash,feature,label,stake,house};
+ s.opening={reels,win,cash,feature,label,stake};
  if(win){
    s.won.push(1);s.wins++;s.high=Math.max(1,s.high);s.id=2;s.seen=0;
    s.receipt={id:1,payout:cash,base,extra:0,bonus:1,serial:++s.serial,feature};
  }
- if(!win&&s.fate.left===0)die(s,1);
+ checkBankroll(s);
  return s.opening;
 }
 export function begin(s){
- if(s.id===1||s.stage!=='ready'||reason(s))return false;
+ if(s.id===1||s.stage!=='ready'||checkBankroll(s)||reason(s))return false;
  s.price=price(s);s.cash-=s.price;s.spin++;s.aimed=false;s.stage='clue';return true;
 }
 export function choice(s,k){
  if(s.id===1||s.stage!=='clue')return null;
  const m=menu(s);
  if(m.correct!==k){
-   if(m.boss){s.souls=Math.max(0,s.souls-1);s.stage='ready';die(s,s.id);}
+   if(m.boss){s.souls=Math.max(0,s.souls-1);s.stage='ready';checkBankroll(s);}
    s.seen++;return false;
  }
  if(s.id===666){if(!open(s)||s.favors<1)return null;s.favors-=1;}
@@ -153,6 +172,7 @@ function finish(s,auto){
  s.receipt={id,payout:Math.round(100*(payout+extra+(feature?.cash||0)))/100,base:payout+extra,extra,bonus,serial:++s.serial,feature};
  s.id=Math.min(666,id+1);s.stage='ready';s.seen=0;
  if(id===666){s.ending=true;s.history.push({cycle:s.cycle,serial:s.serial,time:Date.now()})}
+ checkBankroll(s);
  return s.receipt;
 }
 export function canAuto(s,f){
@@ -224,6 +244,7 @@ export function upgrade(s,list,limit,reserve){
   const a=cost(s,f);
   if(s.cash-a>=reserve&&spent+a<=limit){s.cash-=a;spent+=a;s.controls[f-1].level++;changed++}
  }
+ if(changed)checkBankroll(s);
  return {spent,changed};
 }
 

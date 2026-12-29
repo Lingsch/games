@@ -6,7 +6,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 
 // Effects are downstream of settlement. Decorative variation never consumes
 // the random sequence used to choose a stop, and replays never pay again.
-export function theatre({state:s,audio,odds,format,trial}){
+export function theatre({state:s,audio,odds,format,trial,refill}){
  const stage=$('stage'),curtain=$('curtain'),sparks=$('sparks');
  let stop,fadeOut,armedAt=0;
  function silence(){ stop?.();stop=null }
@@ -27,7 +27,7 @@ export function theatre({state:s,audio,odds,format,trial}){
    $('obituary').hidden=!death;
    curtain.classList.toggle('fallen',!!death);
    curtain.setAttribute('aria-labelledby',death?'deathTitle':'sceneHeading');
-   if(trial)$('firstBet').textContent='Trial · Your regular save is safe';
+   if(trial)$('firstBet').textContent='Trial  ◆  $30 in hand  ◆  $1 a spin';
    if(!curtain.open)curtain.showModal();
    curtain.scrollTop=0;
    $(death?'respawn':'arrive').focus({preventScroll:true});
@@ -38,7 +38,7 @@ export function theatre({state:s,audio,odds,format,trial}){
    const {id,count,number}=s.fate.death;
    const gate=id===1,first=number===1;
    $('number').textContent='Death '+pad(number)+'  ·  '+(666-s.won.length)+(s.won.length===665?' jackpot owed':' jackpots owed');
-   $('reason').textContent=gate?'Five spins. The gate stayed shut.':'The house took one soul at #'+pad(id)+'.';
+   $('reason').textContent='Bankroll $0  ·  '+(gate?'Last Call':'Machine #'+pad(id));
    const lines=['“I thought I was already dead.”<br>“You are. You still owe us.”',
      '“Same machine?”<br>“Same chair.”','“How long have I been here?”<br>“It’s still your first night.”',
      '“Can I at least get a drink?”<br>“You’re sitting at Last Call.”'];
@@ -47,10 +47,11 @@ export function theatre({state:s,audio,odds,format,trial}){
    const current=odds(id);
    $('oddsChange').textContent=(gate?'Last Call · Match three':id===666?'Double base pay':'#'+pad(id)+' · Bonus round')+
       '  '+Math.min(100,+(current-1).toFixed(2))+'% → '+Math.min(100,current)+'%';
-   $('lesson').textContent=gate?
-    (first?'Respawn here with five fresh spins. You keep your cash. Every death adds 1% luck to each active machine. The boosts stack.':'Five fresh spins. You keep your cash and all the luck you’ve earned.'):
-    'Respawn at this machine. Your jackpots are safe. You and every helper on a running floor gain 1% luck at your machines.';
-   $('respawn').textContent=gate?'Respawn · 5 spins':'Respawn at #'+pad(id);
+   const grant=format(refill());
+   $('lesson').textContent=first?
+    'At $0, you die. Respawn here with '+grant+'. Each death adds 1% luck to your machine and every working helper’s machine. You keep your jackpots.':
+    'The house gives you '+grant+' to play again. Your jackpots and all the luck you’ve earned stay with you.';
+   $('respawn').textContent='Respawn · +'+grant;
    scene(true)
  }
  function reveal(entry){

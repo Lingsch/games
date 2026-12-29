@@ -1,6 +1,6 @@
 import {passage} from './passage.js?v=090';
-import {theatre} from './showtime.js?v=110';
-import * as E from './engine.js?v=110';
+import {theatre} from './showtime.js?v=120';
+import * as E from './engine.js?v=120';
 import * as B from './features.js?v=110';
 import {presentation,stops,sample} from './payout.js?v=110';
 import {floors,trick} from './tricks.js?v=070';
@@ -31,7 +31,7 @@ const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=svg(el.dataset.icon));
 // A separate, tab-only opening lets returning players try Last Call safely.
 const trial=new URLSearchParams(location.search).has('trial');
-const storage=trial?'dead-mans-luck-trial-11':'dead-mans-luck-1';
+const storage=trial?'dead-mans-luck-trial-12':'dead-mans-luck-1';
 const store=()=>trial?sessionStorage:localStorage;
 let state=E.fresh(),persistent=true;
 try{
@@ -155,19 +155,17 @@ function wallet(){
  setText('favors',short(s.favors))
 }
 let player=null,tableId=1;
-const house=theatre({state:s,audio,trial,format:money,odds:id=>E.luckOdds(s,id)});
-function lifeMeter(){
- const left=s.fate.left;
- $('lives').hidden=s.id!==1;
+const house=theatre({state:s,audio,trial,format:money,odds:id=>E.luckOdds(s,id),refill:()=>E.respawnCash(s)});
+function bankMeter(){
+ $('bankroll').hidden=s.id!==1;
  if(s.id!==1)return;
- if($('lifeDots').childElementCount!==E.pulls)
-    $('lifeDots').innerHTML='<span></span>'.repeat(E.pulls);
- Array.from($('lifeDots').children).forEach((dot,i)=>dot.classList.toggle('burn',i<left));
- $('lives').classList.toggle('last',left===1);
- setText('slotsLeft',left===1?'Last spin':left+' spins left');
+ $('bankroll').classList.toggle('low',s.cash<=3);
+ setText('funds',money(s.cash));
  setText('luckValue','Luck +'+E.luck(s,1)+'%  ·  Match '+E.gateOdds(s)+'%')
 }
 function showDeath(){
+ if(panel.open)close();
+ if(walk.active())walk.hide();
  toggled(false);locked=true;soundIcon();house.death()
 }
 function enterGame(key){
@@ -175,7 +173,8 @@ function enterGame(key){
  if(key==='sceneaudio')return mute();
  const respawn=key==='respawn';
  if(respawn){
-   if(!E.respawn(s))return
+   if(!E.respawn(s))return;
+   if(s.route)s.route.seated=true
  }else if(key!=='arrive'||s.fate.arrived)return;
  s.fate.arrived=true;
  locked=false;save();sync();house.reveal(!respawn);
@@ -211,7 +210,7 @@ function makeTicket(replay){
  const event=replay||r.feature,gross=history?event.cash:entry?r.cash:r.payout;
  const base=history?0:entry?Math.round((gross-(event?.cash||0))*100)/100:r.base;
  const reels=entry&&!history?r.reels:entry?[1,0,2]:Array(3).fill(id===666?9:E.symbols(id));
- const result=history?'Replay':entry?r.win?'Gate open · '+r.label:s.fate.death?'Gate closed · No spins left':'Gate closed · Keep spinning':
+ const result=history?'Replay':entry?r.win?'Gate open · '+r.label:s.fate.death?'Gate closed · Out of cash':'Gate closed · Keep spinning':
    prizes[id]||(m.boss?'Floor cleared · +1 soul and favor':badge(id).split(' · ')[0]+' joins your crew');
  const exit=history?'Back':entry?!r.win?s.fate.death?'Continue':'Return':'To aisle':id===666?'Exit':m.boss?'Take lift':'Stand up';
  const baseLabel=history?'Replay':entry?'Base spin · '+r.label:r.bonus===2?'Machine win · Doubled':'Machine win';
@@ -221,7 +220,7 @@ function details(ticket,story){
  const {id,m,event:e,r,base,history,baseLabel,gross,after}=ticket;
  const preview=e?.source==='preview';
  const list=stops(e),word=list[0]?.cells?'Spin':'Play';
- const prize=id===5?'Floor Control unlocked. Give orders to any open floor, a wing or the entire casino.':id===3?'One demon favor. Cash Out is available.':id===2?'The chain falls away. “Go on. I’ll play this one for you.” You gain a life. Your first helper now earns cash and souls.':id===9?'The Pallbearers have been penalized for too many men in the grave.':'';
+ const prize=id===5?'Floor Control unlocked. Give orders to any open floor, a wing or the entire casino.':id===3?'One demon favor. Cash Out is available.':id===2?'The chain falls away. “Go on. I’ll play this one for you.” You gain a soul. Your first helper now earns cash and souls.':id===9?'The Pallbearers have been penalized for too many men in the grave.':'';
  const notes=history||id===1?'':('<p>'+m.after+'</p>'+(prize?'<p class="hint">'+prize+'</p>':'')+
    (m.boss&&id!==666?'<p><em>'+m.data.mechanic+' · '+m.data.perk+(B.award(m.floor)?'<br>'+B.award(m.floor):'')+'</em><br>+1 soul and +1 demon favor</p>':'')+
    (E.wingEnd.includes(id)?'<p>Reincarnation is ready for this wing.</p>':'')+
@@ -236,7 +235,7 @@ function details(ticket,story){
   (history?'':line('Net after stake',(gross>=charge?'+':'−')+money(Math.abs(gross-charge)))+
    line('Balance after payout',money(after)))+
   (id===1&&!history?'<p>'+(r.win?'You matched three on the original spin. The gate opens.':'Only three matching symbols on the original spin open the gate.')+'</p>':'');
- const rules=(id===1?'<p>Match three on a regular spin to open the gate. Three skulls pay 5×, cherries 8× and bells 12×. A pair returns your stake. Free spins don’t use any of your five pulls.</p>':'')+'<p>'+B.profile(s,id).rule+'</p>';
+ const rules=(id===1?'<p>Match three on a regular spin to open the gate. Three skulls pay 5×, cherries 8× and bells 12×. A pair returns your stake. Free spins cost nothing. You die only if your bankroll is $0 after all payouts.</p>':'')+'<p>'+B.profile(s,id).rule+'</p>';
  show('slip',story?(notes?m.title:'Machine rules'):'Payout details',(story?notes||rules:receipt+notes)+big('close','Back to cabinet'),'#'+pad(id)+' · '+(preview?'Preview':history?'Replay':m.title))
 }
 function soundIcon(){
@@ -300,11 +299,11 @@ let replays=[];
 function bonuses(id=s.id){
  tableId=id;
  const st=B.init(s),tot=st.totals,p=B.profile(s,id),seat=st.seats[id],f=E.floorFor(id);
- const known=id<=s.won.length,base=id===1?s.opening?.stake??E.stake(s,1):known?Math.max(.01,Math.round(E.idle(s,f)[0]*300/E.helpers(s,f))/100):E.price(s);
+ const known=id<=s.won.length,base=id===1?(known?s.opening?.stake??1:E.openingBet(s)):known?Math.max(.01,Math.round(E.idle(s,f)[0]*300/E.helpers(s,f))/100):E.price(s);
  const intro=id===1;
  const info=intro?'':`<p>${p.rule}</p>`+(id===666?'':p.type==='reels'||p.type==='pachislot'?'<p>Three matching symbols pay 3× the stake. W is wild.</p>':p.type==='video'?'<p>Three, four or five in a row from the left pay 3×, 6× or 12×. W is wild and doubles that line.</p>':p.type==='fruit'?'<p>A matching trio pays 3× the stake.</p>':p.type==='hold'?'<p>Each new star pays one stake. Fill all nine to add 15 stakes.</p>':'');
  const pay=id===666?info:info+
- (intro?'<p>Match three on one of five spins to open the gate. A pair returns your stake, but uses one spin. If you run out of cash the house covers your next spin.</p><div class="box"><b>Three of a kind · '+E.gateOdds(s)+'% per spin</b><br>Skulls 5× · Cherries 8× · Bells 12×</div><p class="mini">Three brass stars on the glass start free spins at no extra cost. Your original win stays yours, even if every free spin misses. Match three in a row for 3× your stake. A W stands in for any symbol. Only the original spin opens the gate. Free spins never use a life or take a turn off the counter. This seat has no helper.</p>'+action('preview','Preview free spins','Try a sample round with no bet or payout.'):'')+
+ (intro?'<p>Match three on a regular spin to open the gate. Each spin costs $1. If you have less, you bet the remaining change and wins scale with that bet. A pair refunds your bet.</p><div class="box"><b>Three of a kind · '+E.gateOdds(s)+'% per spin</b><br>Skulls 5× · Cherries 8× · Bells 12×<br>Pair · '+E.pairOdds(s)+'% per spin</div><p class="mini">Three brass stars on the glass start free spins at no extra cost. Your original win stays yours, even if every free spin misses. Match three in a row for 3× your stake. A W stands in for any symbol. Only the original spin opens the gate. The house checks for $0 after every payout, including your free spins. This seat has no helper.</p>'+action('preview','Preview free spins','Try a sample round with no bet or payout.'):'')+
  `<div class="box">${line('Bonus round · '+p.plays+' plays',pct(p.chance))}${line('Extra try during a round',pct(p.extra))}${line('Progressive jackpot',pct(p.jackpot))}${line('Current pot',B.pot(s,id)+'×') }
  <small>${known&&!intro&&!s.controls[f-1].on?'Floor paused':(known&&!intro?'Helper':'Your')+' stake '+money(base)+' · Pot '+money(Math.round(base*B.pot(s,id)*100)/100)}</small></div>`+
  (seat?`<p class="mini">This seat earned ${money(seat.cash)} from ${num(seat.rounds)} rounds and ${num(seat.jackpots)} pots.</p>`:'');
@@ -382,12 +381,15 @@ function locationSync(){
 function quick(){return walk.mode()==='fast'}
 function openingStatus(){
  const r=s.opening;
- return !r?'THREE OF A KIND':r.feature?'TOTAL PAID '+money(r.cash):r.house?'HOUSE SPIN  ·  '+r.label.toUpperCase():r.label.toUpperCase()+(r.cash?'  +'+money(r.cash):'  ·  SPIN AGAIN')
+ return !r?'THREE OF A KIND':r.feature?'TOTAL PAID '+money(r.cash):r.label.toUpperCase()+(r.cash?'  +'+money(r.cash):'  ·  SPIN AGAIN')
 }
 async function natural(){
  if(locked||panel.open||s.id!==1)return;
  const r=E.normalSpin(s);
- if(!r)return;
+ if(!r){
+   if(s.fate.death){save();showDeath()}
+   return
+ }
  if(r.win||r.feature)remember(1);
  locked=true;save();
  $('cash').textContent=walletText(s.cash-r.cash);
@@ -398,7 +400,7 @@ async function natural(){
  if(r.win||r.feature||s.fate.death||document.hidden)toggled(false);
  const base=Math.round((r.cash-(r.feature?.cash||0))*100)/100;
  view.readout(r.label.toUpperCase()+'  ·  '+money(base),r.win);
- lifeMeter();
+ bankMeter();
  if(base&&!r.win)clack(2,true);
  if(r.win||r.feature){
    await delay(fast?220:quick()?340:620);
@@ -423,7 +425,8 @@ function balance(){
  $('prestige').classList.toggle('flag',s.ending||s.won.length>=3&&E.pending(s)>0);
  if(walk.active())return;
  const blocked=E.reason(s),clue=s.stage==='clue';
- const command=s.id===1&&s.cash<E.price(s)?'Spin free':s.ending?'Exit':clue?'Inspect':blocked?'Refill':verbs[type]+' <small>'+fmt(E.price(s))+'</small>';
+ const bet=s.id===1?E.openingBet(s):E.price(s);
+ const command=s.ending?'Exit':clue?'Inspect':blocked?'Refill':verbs[type]+' <small>'+money(bet)+'</small>';
  if($('play').innerHTML!==command)$('play').innerHTML=command;
  const auto=E.canAuto(s,max()),c=control();
  const next=auto?'Auto in '+Math.ceil(E.period(s,max())-c.carry)+'s':cur.boss?'Boss wager':insert?'Aim for +20%':s.perks.includes(2)?(E.end[max()]-s.id)+' to boss':s.won.length?'+'+E.income(s)[0].toFixed(1)+'/s':'Win all 666 jackpots to escape';
@@ -431,7 +434,7 @@ function balance(){
 }
 function sync(){
  const current=s.id;
- lifeMeter();
+ bankMeter();
  cur=E.menu(s);type=typeOf(current,cur.boss);
  const f=max(),c=control();
  $('floor').textContent='Floor '+String(f).padStart(2,'0')+'  /  30';$('title').textContent=cur.data.name;
@@ -466,7 +469,7 @@ async function play(){
  if(s.id===1)return natural();
  if(s.ending)return ending();
  if(s.stage==='clue')return investigate();
- if(!E.begin(s))return rescue();
+ if(!E.begin(s)){if(s.fate.death){save();return showDeath()}return rescue()}
  locked=true;
  const ms=fast?0:quick()?410:insert?1350:1050;
  clack(9);view.readout('BET PLACED');
@@ -479,7 +482,7 @@ async function play(){
 function investigate(hint=false){
  if(s.stage!=='clue')return;
  const help=hint||s.seen||s.wings.includes(2)||s.perks.includes(0);
- const risk=cur.boss?'A wrong call costs one soul. You die and respawn here.':'Retry free on this stake.';
+ const risk=cur.boss?'A wrong call costs your bet and one soul. You die only at $0.':'Retry free on this stake.';
  const detail=s.aimed?' · Aim bonus secured':s.id===666?' · Costs one favor to win':'';
  show('clue',cur.title,`<p>${cur.clue}</p>`+
  `<p class="mini">${risk}${detail}</p>`+
@@ -500,7 +503,9 @@ async function answer(k){
  if(!receipt){
    clack(2);
    if(!m.boss){investigate(true);inner.querySelector('.hint').prepend('Caught you. Try again. ');return}
-   close();sync();return showDeath()
+   close();sync();
+   if(s.fate.death)return showDeath();
+   return toast('Lost '+money(s.price)+' and one soul. '+money(s.cash)+' left.')
  }
  close();locked=true;
  const ms=fast?0:quick()?270:850;
@@ -518,12 +523,13 @@ function help(){
  <div role="group" aria-label="Performance">${Object.keys(modes).map(k=>`<button data-do="display-${k}" aria-pressed="${active===k}">${modes[k]}</button>`).join('')}</div>
  <small>${tips[active]}${status?'<br>'+status:''}</small></div>`;
  show('guide','Your eternal debt',controls+
- (trial?'<p class="hint">Trial run · Saved in this tab only. <a href="./?v=110">Return to your regular game</a></p>':'')+
+ (trial?'<p class="hint">Trial run · Saved in this tab only. <a href="./?v=120">Return to your regular game</a></p>':'')+
  `<p>Hell has a machine for every jackpot you owe. Win all 666 to get out. You still owe <em>${666-s.won.length}</em>.</p>
- <p>At Last Call, match three in five pulls. A pair returns your stake. Tap Auto to play until you win, trigger a bonus or die. Free spins never touch the counter.</p>
- <p>Run out of pulls and you die. Respawn with five more pulls. You keep your cash and jackpots. Later, a wrong boss answer costs a soul and you respawn at that machine.</p>
+ <p>You start with $30. At Last Call each spin costs $1, and a pair returns your bet. Match three to leave. Auto stops for a win, a bonus or an empty wallet. Free spins cost nothing.</p>
+ <p>Keep playing as long as you have money. If you have less than $1 at Last Call, your remaining change becomes your bet. Elsewhere the cashier can help cover a higher stake.</p>
+ <p>You die at $0 once every payout is in. Respawn with $30 or the price of one wager if it costs more. Your jackpots stay lit. A wrong boss answer costs your wager and a soul.</p>
  <p><em>Each death adds 1% luck</em> to your machine and to every working helper’s machine. Paused helpers and locked machines miss out. The bonus stays with the machine, even after Ascension.</p>
- <p>Each 1% adds one percentage point to the chance of matching three at Last Call, starting at 2%. At #2 through #665, it raises the bonus round chance. At #666, it raises the chance of double base pay. Odds stop at 100%.</p><p>Three brass stars start free spins on the same reels. A lit line pays cash. No win adds $0. The upper windows keep each result. Check Total paid for the full credit, including the original spin. Only the original spin can open the gate.</p>
+ <p>Each 1% adds one percentage point to the chance of matching three at Last Call, starting at ${E.gateBase}%. At #2 through #665, it raises the bonus round chance. At #666, it raises the chance of double base pay. Odds stop at 100%.</p><p>Three brass stars start free spins on the same reels. A lit line pays cash. No win adds $0. The upper windows keep each result. Check Total paid for the full credit, including the original spin. Only the original spin can open the gate.</p>
  <p><em>Explore the floor.</em> Drag the left stick to walk or sidestep. Swipe the view to turn and look up or down. On a keyboard, use WASD to move, Shift to run, the arrow keys or a mouse drag to turn and E to talk.</p>
  <p>Visit anyone you like. The brass arrow points to the next jackpot. Tap it or press F to face that machine. Tap Map or press M to find yourself. Get close, face the player and choose Talk to take a seat.</p>
  <p>From #2 onward the house cheats. Play, inspect the result and choose a way around the trick. People you free keep playing for you until the shift ends.</p>
@@ -531,7 +537,7 @@ function help(){
  <p>Favors are for demon bargains. The cashier can get you back on your feet.</p>
  <p>Clear #5 to command entire floors. Tap the balances above for earnings. Check Prestige after three wins. Only a paid win at #666 opens Ascension.</p>`+
  action('bonuses','Bonus rounds and paytables','Check the current odds and replay recent bonuses.')+action('catalog','Cabinet guide')+action('income','Earnings and resources')+
- `<p class="mini">Build 0.11 · ${persistent?trial?'Trial in this tab only.':'Saves on this browser. Keep one tab open.':'Saving is unavailable here. Progress lasts this session.'} All currency is fictional.</p>`)
+ `<p class="mini">Build 0.12 · ${persistent?trial?'Trial in this tab only.':'Saves on this browser. Keep one tab open.':'Saving is unavailable here. Progress lasts this session.'} All currency is fictional.</p>`)
 }
 const tips={
  fruit:'Hold the fruit over the mint button. The last reel needs a nudge.',
@@ -556,8 +562,8 @@ function catalog(){
 }
 function income(){
  const [c,v,f]=E.income(s);
- show('income','Earnings',`<p><b class="coins">Cash · ${fmt(s.cash)}</b><br>+${c.toFixed(2)} per second for bets and upgrades.</p>
- <p><b class="spirits">Souls · ${num(s.souls)}</b><br>+${(v*60).toFixed(2)} per minute. A wrong boss answer costs one life.</p>
+ show('income','Earnings',`<p><b class="coins">Cash · ${money(s.cash)}</b><br>+${c.toFixed(2)} per second for bets and upgrades.</p>
+ <p><b class="spirits">Souls · ${num(s.souls)}</b><br>+${(v*60).toFixed(2)} per minute. A wrong boss answer costs one soul.</p>
  <p><b class="favors">Demon favors · ${num(s.favors)}</b><br>+${(f*60).toFixed(2)} per minute. Keep one to seal the last deal.</p>
  <p>Up to ${(8*(1+E.sum(s,'storage'))).toFixed(1)} hours of idle earnings while you’re away. Fractional resources carry over automatically.</p>`+
  (s.receipt?`<p class="hint">Receipt #${s.receipt.serial} · Machine ${pad(s.receipt.id)} paid ${money(s.receipt.payout)}.</p>`:'')+action('bonuses','Bonuses and replays',money(s.features.totals.cash)+' in bonus cash')+action('control','Floor Control')+action('help','Guide'),E.helpers(s)+' helpers')
@@ -595,7 +601,7 @@ function controlPanel(msg=''){
  <div class="mini" id="cap"></div>
  ${big('auto','Apply and run Auto')}
  ${row(action('set','Save limits only'),action('manual','Stop Auto'))}
- <p class="mini">The first machine of each floor teaches the trick. Auto handles the other ordinary seats at a reduced payout. It stops at the boss. It never spends lives or favors. A new order replaces the selected budgets.</p>
+ <p class="mini">The first machine of each floor teaches the trick. Auto handles the other ordinary seats at a reduced payout. It stops at the boss. It never spends souls or favors. A new order replaces the selected budgets.</p>
  ${action('tune','Tune selected floors','One level per floor using the combined budget and wallet minimum.')}
  <h2>Needs attention</h2>${action('close','#'+pad(s.id)+' · '+cur.title,status)}
  ${list.map(i=>{const k=s.controls[i-1];return `<small>${i} · ${floors[i-1].name} · Lv ${k.level} · ${k.on?(k.auto?'Auto':'Manual'):'Paused'} · ${k.mode} · ${fmt(k.budget)} left</small>`}).join('')}`,fmt(s.cash)+' available');
@@ -640,6 +646,7 @@ function buy(k,i){
  if(k==='chip'&&s.perks.includes(i))return;
  s[wallet]-=price;
  if(k==='chip')s.perks.push(i);else(k==='boost'?s.boosts:s.runLevels)[i]++;
+ if(wallet==='cash'&&E.checkBankroll(s)){save();return showDeath()}
  save();shop();sync()
 }
 function prestige(){
@@ -717,7 +724,8 @@ function click(key){
  case 'resume':case 'pause':case 'auto':case 'manual':case 'set':case 'tune':return command(code);
  case 'buytune':{
    const r=E.upgrade(s,scope(),i,Number(other));
-   save();sync();return controlPanel('Tuned '+r.changed+' floors for '+fmt(r.spent)+'.')
+   save();if(s.fate.death)return showDeath();
+   sync();return controlPanel('Tuned '+r.changed+' floors for '+fmt(r.spent)+'.')
  }
  case 'shop':return shop();
  case 'bonuses':return bonuses();
