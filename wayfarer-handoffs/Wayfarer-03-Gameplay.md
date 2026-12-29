@@ -1,5 +1,19 @@
 # Wayfarer | 03 • Gameplay & Engineering
 
+## Build 18.28.9 • December 28, 2026 CT
+
+[Dungeon redesign 71e69d6](https://github.com/Lingsch/games/commit/71e69d6880ea9de56754ca2810f738322d7cc575) is on main and gh-pages. All 21 changed files matched the staged Git objects. [Pages deployed the build](https://github.com/Lingsch/games/actions/runs/52424127698) and the public title displayed 18.28.9. The 18.29 release check remains separate.
+
+**Design.** Rod asked to use the supplied Queen’s Domain guide for exploration and combat principles. Keep Wayfarer’s own geography and story. A quiet approach gives players room to read a threat. Pillars break sightlines, ranged enemies watch open lanes and a retreat can split a group. A clue belongs to the place. Revisiting a landmark can pay off. Shortcuts open from the far side and must never be required to reach an exit.
+
+**Coverage.** Twenty-six authored approaches across the Vale and four regions plus the extended toll-house tutorial. See delvevale.js, delvefrontiers.js, delveroutes.js and delvefinds.js. The original quest chambers remain in place. The twelve Far Lands plans get the same rules in delvewild.js after layout. Add a return passage only if it saves at least six squares within a connected region with all main gates closed. New maps show read clues and no unopened cache. The compass can follow a bend when the target lies behind a wall.
+
+**Continuity and spoilers.** Each new floor records routeVersion 1 in world.dv. Old floor entries retain the previous algorithm, coordinates, puzzle keys and enemy indices. Keep both algorithms for existing journeys. First-floor lamps give one rune for all eligible walls in a multi-floor dungeon. Cache, lamp, trigger, loot and enemy data appear in the optional spoiler atlas supplied to Rod. The gameplay script was regenerated from the shipped source.
+
+**Verification.** The new t450_delves.mjs exercised all 27 floors, 226 enemies, seven rune awards, closed and open map states, guardian checks, a return stair, mixed saves, and 650 seeded examples including fallback plans. Separate generation checks covered 6,000 procedural and 500 fallback maps. The creator-to-opening run, crypt, regional quick scenarios, groups, routes and save tests passed. Syntax passed. Static reports were byte-identical to the 18.28.8 baseline. Local Chromium rendered the clue lamp, copper wall and release with the dungeon prop packs. Most floor checks use the scene fixture with staged positions. They do not establish combat balance for every build.
+
+**Next check.** Run complete combat routes with melee, bow and magic characters on a physical PC, including heavy armour and a low-level visit to Grimhold. Check for accidental pulls and views obscured by full art. Preserve existing routeVersion 1 maps when tuning. The previous revision was 75bba3e0fc7b19b5ed02bfb79ffea6b41c1581a8. A direct rollback can strand new saves on changed coordinates. Prefer a compatibility fix.
+
 ## Build 18.28.6 • December 27, 2026 CT
 
 The half-day after defeat now processes daily world changes and elapsed-time effects before the recovery saves. The new test reproduced intoxication stuck at 64 and verified it cleared on waking. It also checked the day rollover, one time event, daily shortages, Hardy needs, recovery fee and reload. A combat defeat followed by the actual Wake up action preserved the steel sword and graveyard quest and left 41 coins after care. The parcel and shipment regressions passed again. [Release 1ce622f](https://github.com/Lingsch/games/commit/1ce622f4a36ed32797f4577ec04a8e32c7d44443) · [Successful Pages deployment](https://github.com/Lingsch/games/actions/runs/52104377159) · [Recovery test notes](https://github.com/Lingsch/games/blob/1ce622f4a36ed32797f4577ec04a8e32c7d44443/wayfarer-dev/recovery-18.28.6.md)
@@ -151,6 +165,10 @@ The Ossuary guardian is still the named 208-HP wraith after Wait, blocks descent
 > This is Wayfarer 03 | Gameplay & Engineering in Jon’s Games. Use the GitHub connector for Lingsch/games. Read wayfarer-handoffs/Wayfarer-Start-Here.md and wayfarer-handoffs/Wayfarer-03-Gameplay.md on the wayfarer-handoffs branch, then check current source and relevant handoffs. Follow the December 18 priorities above. Complete pending integration, test a campaign route and prioritize combat. Stay within this role and the current request. Before finishing, update only your handoff with verified changes, open questions and the next step. If GitHub is unavailable, use the attached copy and give me the update to save. End replies with the three project links.
 
 ## Current status
+
+**December 28, 2026 CT.** Build 18.28.9 is live on both release branches. See the dungeon redesign and compatibility notes above.
+
+### Previous status through 18.11
 
 **December 25, 2026 CT.** Build 18.11 at [c61d5ad](https://github.com/Lingsch/games/commit/c61d5ad45aed55a75cd2c35f6ba75b55e7130423) is the latest Wayfarer release on main and gh-pages. All six builds from 18.3 through 18.8 are complete. Two campaign repair builds and a title-screen fix followed. Earlier entries below record previous cycles.
 
@@ -351,5 +369,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-18 | Director recorded Rod’s approved roadmap on wayfarer-handoffs at the 16.27 baseline. Planning only. | Complete pending integration, test a campaign route and prioritize combat. |
 | 2026-12-25 | 18.3 at [907b13d](https://github.com/Lingsch/games/commit/907b13d6ae93d560491d74770fd3c10ab9d5c800) on main and gh-pages. Two accelerated finishes on the north and List route. [Campaign notes and script changes](https://github.com/Lingsch/games/blob/907b13d6ae93d560491d74770fd3c10ab9d5c800/wayfarer-dev/campaign-18.3.md) | Gameplay and Art take 18.4 combat. Writing has the route and changed lines. |
 | 2026-12-25 | 18.4 through 18.11 live at [c61d5ad](https://github.com/Lingsch/games/commit/c61d5ad45aed55a75cd2c35f6ba75b55e7130423). Four regional storylines and all final choices checked across accelerated runs. [Regional tests and script changes](https://github.com/Lingsch/games/blob/9378840740cc273ee3d942f59e92f35d42559af5/wayfarer-dev/cycle-18.9-18.10.md) | Gameplay and Art own the next PC check. Writing has the changed lines. |
+| 2026-12-28 | [18.28.9](https://github.com/Lingsch/games/commit/71e69d6880ea9de56754ca2810f738322d7cc575) published and verified on the live title screen. All 27 named approaches, Far Lands generator, saves and in-game map checked. | Gameplay checks complete PC combat routes, Art reviews sightlines and Writing has the regenerated script. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
