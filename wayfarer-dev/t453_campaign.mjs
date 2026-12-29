@@ -1,4 +1,6 @@
 // Run node wayfarer-dev/t453_campaign.mjs. Creator through the Cinderlands.
+// Default: Hydra. Use --titan or --neutral for one alternate ending, or
+// --all for all three from the same unmodified pre-decision slot.
 // The navigator knows the layout, quest choices and recipes. The headless
 // scene fixture replaces storage and rendering. No character grants, quest
 // edits, direct cell changes or clock manipulation.
@@ -11,7 +13,10 @@ import {planPath} from './delve-walk.mjs';
 import './scene-fixture.mjs';
 // One continuous character. Hand only the serialized slot between processes,
 // so old scene objects, enemies and module closures cannot survive a reload.
-const phase=process.argv[2];
+const routes = {'--titan':['titan'], '--neutral':['neutral'], '--all':['war','titan','neutral']};
+const exportHydra=process.argv.includes('--export-hydra');
+const requested=process.argv.slice(2).find(a=>a!=='--export-hydra');
+const phase=Object.hasOwn(routes,requested) ? null : requested;
 if(!phase){
   const opening=fileURLToPath(new URL('t447_opening.mjs',import.meta.url));
   function child(args,input){
@@ -23,10 +28,23 @@ if(!phase){
     return lines.find(s=>/^(OPENING|CAMPAIGN)_SAVE /.test(s))?.split(/^[A-Z_]+ /)[1];
   }
   let slot=child([opening,'--from-creator','--export']);
-  for(const stage of ['vale','east','forge','deep','war']){
+  for(const stage of ['vale','east','forge','deep']){
     assert.ok(slot,stage+' needs a prior save');
     slot=child([fileURLToPath(import.meta.url),stage],slot);
   }
+  assert.ok(slot,'missing audience save');
+  for(const route of routes[requested] || ['war']) {
+    const result=child([fileURLToPath(import.meta.url),route,...(exportHydra&&route==='war'?['--export-hydra']:[])],slot);
+    if (exportHydra && route==='war') {
+      assert.ok(result);
+      process.stdout.write('CAMPAIGN_SAVE '+result+'\n');
+    }
+    if (route==='neutral') {
+      assert.ok(result,'missing heart entrance save');
+      child([fileURLToPath(import.meta.url),'heart'],result);
+    }
+  }
+  await new Promise(resolve=>process.stdout.write('',resolve));
   process.exit(0);
 }
 const elem=document.createElement;
@@ -136,7 +154,7 @@ function encounter(foe,foes) {
   })){I.roll=true;I.my=1;step(I);return;}
   const threat=foes.map(e=>e.act).filter(a=>a?.tgt===p&&!a.done&&!a.shot).map(a=>a.hitU*a.dur-a.t);
   const imminent=threat.some(t=>t>=0&&t<.3);
-  if(foe.mk==='titanking'){
+  if(['titanking','lavahydra','warengine'].includes(foe.mk)){
     if(frames%25===0)trace('titan',round(foe.hp),round(p.st),round(d),G.ents.filter(e=>e.follower).map(e=>[e.key,round(e.hp),round(range(p,e))]));
     if(threat.some(t=>t>=0&&t<.22)&&p.st>16&&(free||p.act?.swing&&(p.act.done||p.act.t/p.act.dur<.22))){I.roll=true;I.mx=1;step(I);return;}
   }
@@ -493,11 +511,49 @@ if(phase==='deep'){
   assert.equal(G.menu,'hydra');press('close');
   assert.equal(Q.st('east7'),100);
   const seat=G.cell.objs.find(o=>o.id==='titanseat');
+  assert.deepEqual(Q.QD.east8.mark(10),{x:seat.x,z:seat.z});
   use(seat);
   assert.equal(G.menu,'titan');press('close');
   assert.equal(Q.st('east8'),100);
   checkpoint('audiences');
   save();
+}
+if(phase==='titan'){
+  step();
+  assert.equal(Q.st('east9'),10);
+  talk('gorrum','I have chosen','The Titan. Bind the Hydra.');
+  assert.equal(Q.st('east10'),10);
+  assert.equal(R.itemCount('x_hydrachain'),1);
+  assert.equal(R.itemCount('x_livingember'),0);
+  while(S.lvlReady)R.levelUp(['str','end','agi']);
+  walk(G.cell.spots.hydrashore,5,false,()=>G.ents.some(e=>e.mk==='lavahydra'));
+  const hydra=G.ents.find(e=>e.mk==='lavahydra');
+  assert.ok(hydra);
+  walk(hydra,1.6,false,()=>Q.st('east10')===100);
+  assert.ok(hydra.dead);
+  assert.equal(R.itemCount('x_hydrachain'),0);
+  checkpoint('hydra defeated');
+  finish('Titan-Friend');
+}
+if(phase==='neutral'){
+  step();
+  assert.equal(Q.st('east9'),10);
+  talk('gorrum','I have chosen','Neither. End what brings them back.');
+  assert.equal(Q.st('east10'),10);
+  while(S.lvlReady)R.levelUp(['str','end','agi']);
+  const crack=G.cell.objs.find(o=>o.id==='heartdoor');
+  assert.deepEqual(Q.QD.east10.mark(10),{x:crack.x,z:crack.z});
+  use(crack);
+  assert.equal(G.cell.id,'titanheart_d1');
+  save();
+}
+if(phase==='heart'){
+  step();
+  assert.equal(Q.st('east10'),10);
+  assert.equal(S.world.east.side,'neither');
+  assert.equal(D.titanheart.floors,3);
+  delve('titanheart','warengine','east10');
+  finish('Breaker of Chains');
 }
 if(phase==='war'){
   step();
@@ -516,14 +572,20 @@ if(phase==='war'){
   walk(king,1.6,false,()=>Q.st('east10')===100);
   assert.ok(king.dead);
   checkpoint('titan defeated');
+  finish('Hydra-Speaker');
+}
+function finish(title){
   assert.equal(Q.st('east11'),10);
   const gold=S.gold;
   talk('gorrum','It is over');
   assert.equal(S.gold,gold+800);
   assert.ok(!X.topics('gorrum').some(t=>t.q==='It is over'));
-  checkpoint('Hydra-Speaker');
+  checkpoint(title);
   assert.ok(R.save()&&R.load());
-  assert.equal(S.world.eastTitle,'Hydra-Speaker');
+  assert.equal(S.world.eastTitle,title);
+  assert.equal(R.itemCount('x_hydrachain'),0);
+  assert.equal(R.itemCount('x_livingember'),title==='Titan-Friend'?0:1);
+  if(title==='Breaker of Chains')assert.equal(S.world.delved.titanheart,1);
   assert.ok(Q.flag('eastDone'));
   for(let n=1;n<=11;n++)assert.equal(Q.st('east'+n),100,'east'+n);
   assert.equal(R.itemCount('a_basaltplate'),1);
@@ -531,5 +593,7 @@ if(phase==='war'){
   assert.equal(S.gold,gold+800);
   assert.equal(S.world.delved.emberdeep,1);
   assert.equal(S.npc.thrain.stock.find(([id])=>id==='p_fire')[1],1);
-  console.log('Fair campaign passed from character creation through the Cinderlands reward and reload.');
+  console.log('Fair campaign passed through the Cinderlands reward and reload.',title);
+  if(phase==='war' && exportHydra)
+    process.stdout.write('CAMPAIGN_SAVE '+localStorage.getItem(R.KEY)+'\n',()=>process.exit(0));
 }

@@ -103,6 +103,21 @@ function reconcileOrders(W) {
 // A subject contributes strength to its ruler already. It cannot also lend
 // that same army as an independent ally.
 export function reconcile(W, day = W.day) {
+  // Close only the expeditions already marching when their lord fell. This
+  // also repairs saves made between the defeat and the following morning.
+  const fronts = S.world?.far?.fronts;
+  for (const dir in fronts) {
+    const f = fronts[dir];
+    if (!f || f.over) continue;
+    const c = RUIN[X.ruinOf?.(dir)], lord = W.R[c];
+    if (!lord?.end || f.day > lord.end) continue;
+    // Never undo a story ending chosen by the player.
+    if (campaign(c) && W.log.some(([d, event, , who, by]) =>
+        d === lord.end && event === 'end' && who === c && RUINK[by])) {
+      recoverTown(W, c, lord.end);
+      delete lord.end;
+    } else f.over = lord.end;
+  }
   for (const [c, q] of Object.entries(W.R)) {
     if (q.end) continue;
     if (q.over && (!W.R[q.over] || W.R[q.over].end || q.over === c)) q.over = '';
@@ -129,6 +144,29 @@ export function reconcile(W, day = W.day) {
       return;
     }
   }
+}
+// An older save can have a job to turn in and no envoy left. Restore the
+// exact last town only if the same rival still holds it and nothing has
+// been built or liberated there since.
+function recoverTown(W, c, day) {
+  if (W.own.includes(c)) return;
+  const loss = [...W.log].reverse().find(([d, event, i, by, who]) =>
+    d === day && event === 'won' && who === c && RUINK[by]);
+  if (!loss) return;
+  const [, , i, by] = loss, [x, y] = xy(i, W.n), town = S.world.far.lands?.[`far_${x}_${y}`];
+  if (W.own[i] !== by || town?.freed || town?.guild || safe(W, i)) return;
+  W.own = W.own.slice(0, i) + c + W.own.slice(i + 1);
+}
+// A player serving a lord or fighting the Long War still needs that front.
+function campaign(c) {
+  const k = RUINK[c], far = S.world?.far, stage = S.quests?.['war_' + k]?.st;
+  return far?.rav?.id === k || far?.worldRav === k || (stage > 0 && stage < 99);
+}
+// Keep the beaten army to face a larger power, or to keep its subjects
+// under the same banner. Otherwise losing the last town ends the invasion.
+function retain(W, cnt, winner, loser) {
+  if (Object.values(W.R).some(q => q.over === loser)) return true;
+  return Object.keys(RUINK).some(k => !W.R[k]?.end && !W.R[k]?.over && cnt[k] > cnt[winner]);
 }
 export function step(W, day) { const n = W.n, q = sectors(n), own = W.own.split(''), r = F.rng(mix(seedOf(), day, 1771)), pc = W.pace ?? 1, far = S.world?.far, fr = far?.fronts || {}, lands = far?.lands || {}, id = i => `far_${i % n}_${(i / n) | 0}`;
   // the ruins: what lies behind each front is theirs, but for what somebody has set free, or holds against them. A realm that is strong enough can stand in the way for a month at a time
@@ -157,7 +195,15 @@ export function step(W, day) { const n = W.n, q = sectors(n), own = W.own.split(
   // the wars
   if (pc > 0) for (const a of live) for (const b in W.R[a].wars) { if (a > b || W.R[a].end || W.R[b]?.end) continue; const A = W.R[a], B = W.R[b], since = day - A.wars[b], ma = pow(mu[a] + helpOf(W, mu, a, b), 1.4), mb = pow((mu[b] || .1) + helpOf(W, mu, b, a), 1.4), odds = ma / (ma + mb);
     const big = !!RUINK[a] && !!RUINK[b]; for (let go = pc * (big ? .16 : .10) * sqrt(min(cnt[a] || 1, cnt[b] || 1) + 1); go > 0; go--) if (r() < go) { const [w, l] = r() < odds ? [a, b] : [b, a], E = []; for (let i = 0; i < own.length; i++) if (own[i] === l && !safe(W, i) && q.nb[i].some(j => own[j] === w)) E.push(i); const P = E.filter(i => i !== W.R[l].seat), i = (P.length ? P : E)[(r() * (P.length || E.length)) | 0];
-      if (i !== undefined && !(l === 'Y' && Y_holds(W, i, day, w)) && !(w === 'Y' && !X.yoursWins?.())) { own[i] = w; cnt[w] = (cnt[w] || 0) + 1; cnt[l]--; say(W, day, 'won', i, w, l); if (!cnt[l]) settle(W, day, l, w, false); else if (cnt[l] <= max(1, cnt[w] * .12) && l !== 'Y' && r() < 1.1 - (TEMPER[W.R[w].temper]?.hard ?? .3)) settle(W, day, l, w, true); if (W.R[l].end || W.R[l].over) break; } else break; }
+      if (i !== undefined && big && campaign(l)) {
+        const k = RUINK[l], quest = S.world.war?.[k], stage = S.quests?.['war_' + k]?.st;
+        if (cnt[l] === 1 || (stage === 10 && quest?.first === id(i)) ||
+            ((stage === 70 || stage === 80) && quest?.lordAt === id(i))) {
+          truce(W, day, w, l);
+          break;
+        }
+      }
+      if (i !== undefined && !(l === 'Y' && Y_holds(W, i, day, w)) && !(w === 'Y' && !X.yoursWins?.())) { own[i] = w; cnt[w] = (cnt[w] || 0) + 1; cnt[l]--; say(W, day, 'won', i, w, l); if (!cnt[l]) settle(W, day, l, w, big && retain(W, cnt, w, l)); else if (cnt[l] <= max(1, cnt[w] * .12) && l !== 'Y' && r() < 1.1 - (TEMPER[W.R[w].temper]?.hard ?? .3)) settle(W, day, l, w, true); if (W.R[l].end || W.R[l].over) break; } else break; }
     if (atWar(W, a, b) && !big && since > 35 && r() < pc * .03 && !(a === 'Y' || b === 'Y')) truce(W, day, a, b); }
   W.own = own.join(''); W.day = day; reconcile(W);
 }

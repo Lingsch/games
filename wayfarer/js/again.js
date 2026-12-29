@@ -4,7 +4,7 @@
 // spells and one friend, and it may begin on the coast, in the desert, in the jungle, in the ash, in a town of the far lands, or in a town that one of
 // the four already holds, as somebody who was born there. Six professions are found by doing what they do. What is kept lies outside every save, in
 // 'wf_plus': {n, ends, hero, calls}. S.plus says what this journey began with. The makers' school is in reckon.js; the words in againwords.js.
-import { G, S, X, dayOf, esc } from './core.js';
+import { G, S, X, dayOf, esc, on } from './core.js';
 import * as Gm from './game.js';
 import * as R from './rules.js';
 import * as F from './farscript.js';
@@ -30,10 +30,30 @@ const BYEND = { names: 'lister', broken: 'breaker', count: 'minder', alone: 'und
 
 // ---------- keeping who you were ----------
 const worth = d => (d.val || 0) + (d.unique ? 400 : 0) + (d.ench ? 200 : 0), keepable = id => { const d = ITEMS[id]; return !!d && !d.quest && (d.type === 'weapon' || d.type === 'armor' || d.type === 'shield' || !!d.wear); };
-export function keep(finished = false) { const e = S.world?.fin; if (!e?.end || !S.stats?.lastDone) return; const p = plus(), worn = new Set(Object.values(S.eq || {})); const gear = S.inv.filter(i => keepable(i.id)).map(i => ({ id: i.id, n: ITEMS[i.id].name, v: worth(ITEMS[i.id]) + (worn.has(i.id) ? 5000 : 0), e: S.ench?.items?.[i.id], r: S.runed?.[i.id] })).sort((a, b) => b.v - a.v).slice(0, 24);
+// Save the completion number with the journey before either storage write.
+// Replaying an autosave can recover its unlock but cannot count a second win
+// or replace the equipment of a more recent winner.
+X.plusMark = () => {
+  const e = S.world.fin, p = plus();
+  if (!e.legacy) e.legacy = {
+    at: Math.max(Date.now(), (Number(p.at) || 0) + 1),
+    n: (Number(p.n) || 0) + 1, calls: p.calls || [], ends: p.ends || []
+  };
+};
+export function keep(finished = false) {
+  const e = S.world?.fin;
+  if (!e?.end || !S.stats?.lastDone) return;
+  const p = plus(), mark = e.legacy;
+  if (p.hero && (p.at || 0) > (mark?.at || 0)) return true;
+  if (mark) {
+    p.at = mark.at;
+    p.calls = [...new Set([...(p.calls || []), ...mark.calls])];
+    p.ends = [...new Set([...(p.ends || []), ...mark.ends])];
+  }
+  const worn = new Set(Object.values(S.eq || {})); const gear = S.inv.filter(i => keepable(i.id)).map(i => ({ id: i.id, n: ITEMS[i.id].name, v: worth(ITEMS[i.id]) + (worn.has(i.id) ? 5000 : 0), e: S.ench?.items?.[i.id], r: S.runed?.[i.id] })).sort((a, b) => b.v - a.v).slice(0, 24);
   const friends = [...new Set([...(S.followers || []), S.world.spouse?.k, ...Object.keys(S.world.approve || {}).filter(k => S.world.approve[k] >= 15)])].filter(k => k && COMP[k] && NPCS[k] && npcAlive(k)).map(k => ({ k, n: NPCS[k].name })); const y = S.world.realms?.R?.Y;
   const calling = e.end === 'alone' && e.signed === 'them' ? null : BYEND[e.end];
-  p.n = Math.max(1, (Number(p.n) || 0) + (finished ? 1 : 0));
+  p.n = Math.max(1, Number(p.n) || 0, mark?.n || 0);
   p.ends = [...new Set([...(p.ends || []), e.end])];
   const unlocked = calling && !(p.calls || []).includes(calling);
   if (unlocked) p.calls = [...(p.calls || []), calling];
@@ -41,10 +61,19 @@ export function keep(finished = false) { const e = S.world?.fin; if (!e?.end || 
   // A spell made by the player is defined by this save, not by the game's spellbook.
   p.hero.custom = Object.fromEntries(p.hero.spells.filter(k => /^cs_\d+$/.test(k) && S.custom?.sp?.[k]).map(k => [k, S.custom.sp[k]]));
   if (!write(p)) { if (finished) X.toast?.('The next journey could not be saved. Check available browser storage.', 'warn'); return false; }
-  if (unlocked) { have(calling); X.toast?.(say1(W.FOUND, { n: W.CALL[calling].n }), 'quest'); X.sfx?.('quest'); }
+  for (const k of p.calls || []) have(k);
+  if (unlocked) { X.toast?.(say1(W.FOUND, { n: W.CALL[calling].n }), 'quest'); X.sfx?.('quest'); }
   return true;
 }
 X.plusKeep = keep;
+on('enter', id => {
+  const e = S.world?.fin, p = S.plus;
+  if (p?.arriving === id) delete p.arriving;
+  if (e?.end && S.stats?.lastDone) {
+    const old = plus();
+    if (!old.hero || (e.legacy?.at || 0) > (old.at || 0)) keep();
+  }
+});
 
 // ---------- before a new journey ----------
 const lands = (seed, size) => { const n = F.SIZES[size] || 16, w = v => ((v % n) + n + (n >> 1)) % n - (n >> 1), L = []; for (let x = -3; x <= 3; x++) for (let y = -3; y <= 3; y++) { const d = max(abs(x), abs(y)); if (!d) continue; const l = F.landAt(seed, ((x % n) + n) % n, ((y % n) + n) % n, size); if (l.makers) continue; L.push({ l, d, x: w(l.gx), y: w(l.gy) }); } return L.sort((a, b) => a.l.level - b.l.level); };
@@ -91,11 +120,14 @@ const THERE = {
   south: () => { if (!S.look?.female && !R.itemCount('c_veil')) give('c_veil'); if (X.riverDown) X.riverDown(); else at('landing'); S.track = 'south1'; },
   east: () => { set('east1', 100); set('east2', 10); if (!at('lastember', 0, 7)) at('ashcircle', 0, 2); S.track = 'east2'; } };
 function there(p) { setFlag('tutDone', 1); setFlag('tutSkipped', 1); S.quests.first = { st: 100, day: dayOf() }; const T = p.at ? F.landAt(S.seed, p.at[0], p.at[1], S.worldSize || 'medium') : null, o = { T: T?.town || '', L: T?.name || '' };
-  if (THERE[p.start]) THERE[p.start](); else if (T) { const fs = X.farLandTest.FS(); fs.open = 1; RL.catchUp(); if (DIR[p.start]) held(p.start, T, fs); X.farGo(T.gx, T.gy); }
-  R.journal(p.at ? `I live in ${T.town}, in ${T.name}. ${DIR[p.start] ? 'It has been theirs for as long as I can remember.' : 'I have a room over a shop.'} I dream about a valley that I have never seen.` : `I have come to ${W.START[p.start][0].replace(/,.*/, '')}. I dream about a valley that I have never seen.`); const say = () => { if (G.menu) return setTimeout(say, 500); X.say?.(p.at ? T.town : W.START[p.start][0].replace(/,.*/, ''), W.WAKE[p.start].map(t => say1(t, o))); R.save?.(); }; setTimeout(say, p.at ? 2600 : 900); }
+  if (THERE[p.start]) THERE[p.start](); else if (T) { const fs = X.farLandTest.FS(); fs.open = 1; RL.catchUp(); if (DIR[p.start]) held(p.start, T, fs); p.arriving = T.id; X.farGo(T.gx, T.gy); }
+  R.journal(p.at ? `I live in ${T.town}, in ${T.name}. ${DIR[p.start] ? 'It has been theirs for as long as I can remember.' : 'I have a room over a shop.'} I dream about a valley that I have never seen.` : `I have come to ${W.START[p.start][0].replace(/,.*/, '')}. I dream about a valley that I have never seen.`); const say = () => { if (S.plus !== p) return; if (G.menu) return setTimeout(say, 500); X.say?.(p.at ? T.town : W.START[p.start][0].replace(/,.*/, ''), W.WAKE[p.start].map(t => say1(t, o))); R.save?.(); }; setTimeout(say, p.at ? 2600 : 900); }
 // a town that has been held since before you were born, and two of its neighbours with it. You are down as one of theirs
-function held(k, T, fs) { const w = S.world.realms, c = RL.RUIN[k], n = RL.nOf(), i = RL.at(T.gx, T.gy, n), nb = RL.sectors(n).nb[i] || [], own = w.own.split(''), day = dayOf(); fs.fronts = fs.fronts || {}; const dir = DIR[k]; if (!fs.fronts[dir]) fs.fronts[dir] = { day: day - 12, pace: 7, held: 0 }; if (!w.R[c] || w.R[c].end) w.R[c] = { name: '', ruin: k, temper: 'cruel', str: 1, ex: 0, ally: '', over: '', you: 20, wars: {}, seat: 0, born: day }; own[i] = c; let m = 0; for (const j of nb) if (m < 2 && own[j] === '.') { own[j] = c; m++; } w.own = own.join(''); fs.rav = { id: k, rank: 0, done: 0 }; S.world.born = k; }
-{ const i0 = X.intro; X.intro = () => { const p = S.plus; if (!p || p.start === 'vale') return i0?.(); there(p); }; }
+function held(k, T, fs) { const w = S.world.realms, c = RL.RUIN[k], n = RL.nOf(), i = RL.at(T.gx, T.gy, n), nb = RL.sectors(n).nb[i] || [], own = w.own.split(''), day = dayOf(); fs.fronts = fs.fronts || {}; const dir = DIR[k]; if (!fs.fronts[dir]) fs.fronts[dir] = { day: day - 12, pace: 7, held: 0 }; if (!w.R[c] || w.R[c].end) w.R[c] = { name: '', ruin: k, temper: 'cruel', str: 1, ex: 0, ally: '', over: '', you: 20, wars: {}, seat: 0, born: day }; own[i] = c; let m = 0; for (const j of nb) if (m < 2 && own[j] === '.') { own[j] = c; m++; } w.own = own.join(''); fs.rav = { id: k, rank: 0, done: 0 }; S.world.born = k; S.track = 'envoy'; }
+{ const i0 = X.intro; X.intro = () => { const p = S.plus; if (!p || p.start === 'vale') return i0?.();
+  // The first save can precede the travel fade. Resume the trip only.
+  if (p.arriving && p.at) return X.farGo(...p.at);
+  there(p); }; }
 
 // ---------- people who have a feeling about you ----------
 for (const k in W.MET) if (k !== 'q' && NPCS[k]) topic(k, W.MET.q, () => !!S.plus && !(S.plus.met || []).includes(k), W.MET[k], () => { (S.plus.met = S.plus.met || []).push(k); const n = S.npc[k] = S.npc[k] || {}; n.disp = (n.disp || 0) + 8; });

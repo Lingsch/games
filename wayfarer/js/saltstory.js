@@ -40,7 +40,11 @@ topic('ilse', 'A letter from Saltmarrow', () => st('salt1') === 10 && has('x_ros
 X.northGate = () => { if (flag('northOpen')) return X.toast?.('The North Gate is open. The road goes down on the other side of it, all the way to the sea.'); X.toast?.('It is shut, by the Warden\'s order. The bar across it is as thick as you are.'); return true; };
 { const w0 = X.whereOver; X.whereOver = (n, h) => { if (n.id === 'corvin' && st('salt1') >= 10) return { gone: true }; if (n.id === 'terrothy') return { gone: true }; return w0?.(n, h) ?? null; }; }
 // ---------- 2: Rose ----------
-const meetRose = () => { set('salt2', 100); set('salt3', 10); disp('rose', 10); };
+const meetRose = () => {
+  set('salt2', 100); set('salt3', 10); disp('rose', 10);
+  // Follow Rose's lead to Brina without overriding a player-selected errand.
+  if (S.track === 'salt2') S.track = 'salt3';
+};
 const byBoat = () => S.plus?.start === 'north';
 { const greet = X.greet; X.greet = k => greet?.(k) || (k === 'rose' && byBoat() ? NPCS.rose.greet[0] : null); }
 topic('rose', 'I came in on a fishing boat. Did you get my name?', () => st('salt2') === 10 && byBoat(),

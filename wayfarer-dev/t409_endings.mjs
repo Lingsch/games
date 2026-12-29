@@ -54,6 +54,7 @@ console.log('original no-front seed',W.day,W.last,'needed:',LT.want(),'found:',a
  S.world.far.worldRav='lich';S.world.far.worldDay=2;assert.equal(LT.want(),0);
  console.log('old-save recovery, held seats, quest mark, journal, three talk actions, phase 40 and world occupation checks passed');
 }
+let earlier;
 for (const [ending,calling] of [['names','lister'],['alone','undersigned'],['count','minder'],['broken','breaker'],['alone',null]]) {
  reset();sim();S.world.fin.way=ending;LT.go(60);if(!calling)S.world.fin.signed='them';
  const previous=plus().n||0;
@@ -61,6 +62,19 @@ for (const [ending,calling] of [['names','lister'],['alone','undersigned'],['cou
  assert.equal(saved.at(-1).world.fin.st,100); assert.equal(plus().n, previous+1); assert(X.plusTest.plusOpen());
  if(calling)assert(plus().calls.includes(calling));
  LT.finale(ending);assert.equal(plus().n,previous+1);
+ const winner = structuredClone(S), profile = plus();
+ assert.ok(winner.world.fin.legacy.at);
+ if (earlier) {
+   C.setState(structuredClone(earlier));
+   X.plusKeep();assert.deepEqual(plus(),profile,'old save displaced the latest winner');
+   C.setState(structuredClone(winner));
+ }
+ // Lost the separate profile during the fade. The ending slot is still intact.
+ delete LS.wf_plus;
+ C.emit('enter','far_4_4');
+ assert.deepEqual(plus(),profile,'failed to recover winner');
+ X.plusKeep(true);assert.deepEqual(plus(),profile,'duplicate victory');
+ earlier = winner;
  X.plusKeep();assert.equal(plus().n,previous+1);assert.equal(plus().hero.gear[0].id,'blade');
  if(!calling)assert.equal(plus().hero.end,'other');
  assert(plus().ends.includes(ending));

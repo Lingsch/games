@@ -54,7 +54,7 @@ function spotOf(c, me, E) { if (E.at !== 'wild' || !c.far.spots?.length) return 
 function clearErr(c, keepMesh) { c.objs = c.objs.filter(o => o.id !== c.id + '_err'); c.errOb = null; if (!keepMesh && c.errMesh) { c.group.remove(c.errMesh); c.errMesh.geometry?.dispose?.(); c.errMesh = null; } }
 function banner(c, at, k) { const y = c.hgt(at.x, at.z), g = new GB(), [dk, lt] = COL[k] || COL.lich; g.push(at.x, y, at.z); g.cyl(.07, .1, 3.4, 6, { p: [0, 1.7, 0], col: [0x3a2a1a, 0x6a5030] }); g.box(1.1, 1.5, .06, { p: [.6, 2.6, 0], col: [dk, lt] }); g.sph(.14, 6, 5, { p: [0, 3.5, 0], col: lt, glow: 1.2 }); g.pop(); const m = g.mesh(M.worldIn); c.group.add(m); return m; }
 function finish(c, quiet) { const me = mine(), E = errOf(me), k = me.id; c.errand = null; clearErr(c, true); me.task.done = 1; me.task.quiet = quiet ? 1 : 0;
-  if (!quiet) { LS(c.id).saw = k; known().n++; known().k = k; } S.stats.ravErrands = (S.stats.ravErrands || 0) + 1;
+  if (!quiet) { LS(c.id).saw = k; known().n++; known().k = k; } S.stats.ravErrands = (S.stats.ravErrands || 0) + 1; R.save();
   X.toast?.(`${E.done} You can report to any envoy.${quiet ? '' : ` ${cap(c.far.town)} will remember your face.`}`, 'quest'); X.sfx?.('quest'); }
 function begin(c, quiet) { const me = mine(), E = errOf(me), p = G.player, at = c.errAt, L = c.far; if (c.errand) return;
   if (quiet) { X.toast?.(E.alt?.say || E.act, 'quest'); return finish(c, true); } if (E.act) X.toast?.(E.act, 'warn');
@@ -67,8 +67,8 @@ function useErr(c) { const me = mine(); if (!me?.task || me.task.done || c.erran
 // called from farrav.js every frame in a land with a front
 X.farErrand = c => { const me = mine(); if (!me?.task || me.task.done || c.id !== me.task.land) return; const E = errOf(me), p = G.player;
   if (c.errSeen !== c.entered) { c.errSeen = c.entered; c.errand = null; clearErr(c);
-    if (c.rav?.state === 'ruined') { me.task.done = 1; me.task.quiet = 1; X.toast?.(`${cap(c.far.town)} had fallen before you got here. There is nothing left to do. You can report to any envoy.`, 'quest'); return; }
-    const at = c.errAt = spotOf(c, me, E); if (!E.storm) { c.errMesh = banner(c, { x: at.x + 1.2, z: at.z }, me.id); const ob = c.errOb = { kind: 'touch', id: c.id + '_err', x: at.x, y: c.hgt(at.x, at.z), z: at.z, r: 2.6, name: E.thing, verb: E.verb, act: () => useErr(c) }; c.objs.push(ob); X.toast?.(`What you have to do here: ${E.how}${E.at === 'wild' ? `. The place is called ${at.name}` : ''}.`, 'quest'); } }
+    if (c.rav?.state === 'ruined') { me.task.done = 1; me.task.quiet = 1; R.save(); X.toast?.(`${cap(c.far.town)} had fallen before you got here. There is nothing left to do. You can report to any envoy.`, 'quest'); return; }
+    const at = c.errAt = E.storm ? { x: 4, z: 7, name: c.far.town } : spotOf(c, me, E); if (!E.storm) { c.errMesh = banner(c, { x: at.x + 1.2, z: at.z }, me.id); const ob = c.errOb = { kind: 'touch', id: c.id + '_err', x: at.x, y: c.hgt(at.x, at.z), z: at.z, r: 2.6, name: E.thing, verb: E.verb, act: () => useErr(c) }; c.objs.push(ob); X.toast?.(`What you have to do here: ${E.how}${E.at === 'wild' ? `. The place is called ${at.name}` : ''}.`, 'quest'); } }
   if (E.storm && !c.errand) { if (Math.hypot(p.x - 4, p.z - 7) > 5) return; begin(c, false); X.toast?.(E.see, 'warn'); return; }
   if (c.errand && c.errand.every(e => e.dead)) finish(c, false); };
 { const m0 = X.questMarks; X.questMarks = () => { const out = m0 ? m0() : []; const c = G.cell, me = S.world?.far?.rav; if (c?.far && me?.task && !me.task.done && c.id === me.task.land && c.errAt) out.push({ x: c.errAt.x, z: c.errAt.z }); return out; }; }

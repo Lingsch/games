@@ -114,7 +114,7 @@ function finale(w) { const e = E(); if (!e || e.st >= 100) return; const W0 = RW
   if (w === 'alone') { const own = W0.own.split(''), to = e.signed === 'them' ? topIs() : realm('Y') && !realm('Y').end ? 'Y' : null; if (to && W0.R[to]) { for (let i = 0; i < own.length; i++) if (own[i] === '.') own[i] = to; W0.own = own.join(''); if (e.signed !== 'them') for (const k in W0.R) if (k !== 'Y' && !W0.R[k].ruin && !W0.R[k].end && !W0.R[k].over) { W0.R[k].over = 'Y'; if (W0.R[k].wars.Y) truce(W0, day, 'Y', k); } } if (e.signed === 'them') S.gold += 8000; for (const k in W0.R) if (!W0.R[k].ruin && k !== to) W0.R[k].you = max(-100, (W0.R[k].you || 0) - 30); }
   go(100); S.stats.lastDone = 1; S.stats['end_' + w] = 1; R.gain?.('speech', 12); X.sfx?.('quest'); R.journal(out.join(' ')); e.off = 1;
   // The ending and the next journey must survive closing the tab during the fade.
-  R.save?.(); X.plusKeep?.(true);
+  X.plusMark?.(); R.save?.(); X.plusKeep?.(true);
   curtain(() => { if (E() !== e) return; tableDown(); threeDown(); const p = G.player, id = ground(); if (G.cell?.id === id) { const at = { x: p.x, z: p.z, yaw: p.yaw, back: G.cell.backTo || { x: 0, z: 26, yaw: 0 } }; delete G.cells[id]; Gm.enterCell(id, at); } }); setTimeout(() => { if (E() === e) X.say?.('It is over', out); }, 1600); }
 function curtain(fn) { const f = document.getElementById('fade'); if (f) { f.textContent = ''; f.classList.remove('out'); } setTimeout(() => { try { fn(); } finally { setTimeout(() => f?.classList.add('out'), 400); } }, 500); }
 // the list itself, in the hall of things returned: everybody, with a small mark beside those who have gone

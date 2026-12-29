@@ -221,7 +221,7 @@ In the order it sits in the code, file by file.
 - `farmap·ec9c4e` sub: Seed ${seed()} · ${n} lands round
 - `farmap·25dcdc`: .chips button
 
-### farrav.js (24 lines)
+### farrav.js (27 lines)
 - `farrav·ebd4c6`: ${cap(RAVAGES[KEY[dir]].name)} is moving out across the world, ${dir}ward.
 - `farrav·7c4fc3`: ${cap(L.town)} has fallen to ${V.name}: ${V.look}.
 - `farrav·d062fe`: ${cap(V.name)} is at the gates of ${L.town}. They know you, and they make way.
@@ -230,6 +230,9 @@ In the order it sits in the code, file by file.
 - `farrav·c966f8`: Envoy of ${V.name}
 - `farrav·b91065`: ${cap(L.town)} holds. ${cap(RAVAGES[k].name)} is stopped here for thirty days. ${pay} coin.
 - `farrav·920de4`: I held ${L.town} against ${RAVAGES[k].name}. It buys thirty days.
+- `farrav·6b3a28`: The envoy sent new directions.
+- `farrav·a8e0b1`: Report to the
+- `farrav·7c10f6`: Speak to the
 - `farrav·e3fe4f`: You are a ${V.ranks[0]}.
 - `farrav·753c0a`: The envoy is gone before the blade is out. The rest are not so quick.
 - `farrav·57fd92`: It quickens.
@@ -237,7 +240,7 @@ In the order it sits in the code, file by file.
 - `farrav·ad6c1c`: It lets go of the world, slowly, the way a hand lets go of a rope.
 - `farrav·722cf9`: It falls back a land.
 - `farrav·7a400c`: ${pay} coin. You are now ${V.ranks[me.rank]}. The front moves on a land.
-- `farrav·1032e8`: ${me.task.text} The place: ${me.task.town}.
+- `farrav·e33472`:  The place is
 - `farrav·4a6ae3`: ${cap(V.lord)} has been waiting for somebody to ask.
 - `farrav·5797f7`: You do not belong to anybody. They have noticed that.
 - `farrav·625109`: s square, raise the mark at the notice board while the town

@@ -154,7 +154,7 @@ Object.assign(SINCE, {
 // ---------- the clock ----------
 const fallOn = () => !!S.world?.fallOn;
 const pending = () => { const v = VF(); return v.due && !v.fall; };
-const lastDay = () => (VF().start ?? 1) + LAST;
+const lastDay = () => (VF().start ?? 1) + LAST - 1; // Day one counts. A recorded due date still takes precedence.
 const late = () => { const v = VF(); return !v.fall && !v.due && dayOf() >= lastDay() - DAYS; };      // the tower's last week, with nothing else under way
 function checkEnds() { const v = VF();
   for (const k of KEYS) { if (v.ends.some(e => e.line === k) || !LINES[k].ended()) continue;
@@ -209,8 +209,8 @@ function endQuests() { const n = { lost: 0 };
     if (q && q.st > 0) { q.st = 99; q.fall = 'The Vale fell before this was finished.'; n.lost++; } else S.quests[id] = { st: 99, fall: 'x', hide: 1 }; }
   return n.lost; }
 
-function story(line, f, sc) { const F = FALLS[line];
-  return [F.text, ...f.mods.map(m => m.t), SEV_WORD[f.sev], sc.dead.length ? `Among the dead: ${sc.dead.slice(0, 6).map(nm).join(', ')}${sc.dead.length > 6 ? `, and ${sc.dead.length - 6} more` : ''}.` : 'Nobody you knew by name was among the dead.'].join(' '); }
+function story({ line, mods, sev, dead }) { const F = FALLS[line];
+  return [F.text, ...mods, SEV_WORD[sev], dead.length ? `Among the dead: ${dead.slice(0, 6).map(nm).join(', ')}${dead.length > 6 ? `, and ${dead.length - 6} more` : ''}.` : 'Nobody you knew by name was among the dead.'].join(' '); }
 
 function fall() { const v = VF(), line = doomed(), ex = exitLine(), exit = LINES[ex].exit, f = shape(line), seed = String(v.seed || 1);
   const sc = scatter(line, f.sev, seed), lost = endQuests();
@@ -218,11 +218,29 @@ function fall() { const v = VF(), line = doomed(), ex = exitLine(), exit = LINES
   v.regionalDue = v.fall.day + REGIONAL_DAYS;
   setFlag('valeFell', line);
   for (const e of G.ents.slice()) if (e.t === 'npc' && e.key && (sc.dead.includes(e.key) || sc.moved[e.key])) Gm.removeEnt(e);
-  const inVale = X.playerLand?.() === 'vale', text = story(line, f, sc), ends = v.ends.some(e => !e.after), EX = ends ? EXIT : EXIT_LATE;
+  const inVale = X.playerLand?.() === 'vale', text = story(v.fall), ends = v.ends.some(e => !e.after), EX = ends ? EXIT : EXIT_LATE;
   v.fall.late = ends ? 0 : 1;
+  if (inVale) v.fall.escapePending = true;
   R.journal(`${FALLS[line].title}. ${text}${inVale ? ' ' + EX[exit] : ''}`);
+  showFall(v.fall);
+  R.save();
+  return v.fall; }
+
+// Restore only the decision after loading or dismissing the panel. Deaths,
+// refugee destinations, failed quests and the journal entry are already final.
+function showFall(record) {
+  const { line, exit, escapePending: inVale } = record, EX = record.late ? EXIT_LATE : EXIT, text = story(record);
   const k = card({ title: FALLS[line].title, cls: 'sm', noX: true, body: `<p class="say">${text}</p>${inVale ? `<p class="say">${EX[exit]}</p>` : `<p class="say">Word reaches you from the Vale. You were not there.</p>`}`, foot: `<button data-a="go">${inVale ? 'Go' : 'Go on'}</button>` });
-  bind(k, { go: () => { close(); if (inVale) leave(exit); } }); open(k, { name: 'vfall' }); X.sfx?.('quest'); return v.fall; }
+  bind(k, { go: () => {
+    if (G.menu !== 'vfall' || VF().fall !== record || (inVale && !record.escapePending)) return;
+    close();
+    if (inVale) {
+      delete record.escapePending; // arrival autosaves must not offer the trip again
+      leave(exit);
+    }
+  } });
+  open(k, { name: 'vfall' }); X.sfx?.('quest');
+}
 
 // ---------- sending you out ----------
 function leave(exit) { const p = G.player; if (!p) return;
@@ -270,9 +288,13 @@ function tick(dt) {
   if (!S.world || !fallOn()) return;
   const v = VF();
   if (v.fall) {
+    if (v.fall.escapePending) {
+      if (!G.menu && !G.player?.dead) showFall(v.fall);
+      return;
+    }
     // Old saves already record the day the player actually experienced the fall.
     v.regionalDue ??= v.fall.day + REGIONAL_DAYS;
-    if (v.regionalWaveDay == null && dayOf() >= v.regionalDue) resolveRegionalDeadline(v);
+    if (v.regionalWaveDay == null && dayOf() >= v.regionalDue) { resolveRegionalDeadline(v); R.save(); }
     return ruin(dt);
   }
   v.start ??= 1; // The starting calendar day is day one.

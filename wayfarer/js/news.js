@@ -3,6 +3,17 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.28.12",
+    "The road out of the Vale",
+    [
+      "If you close the game while deciding how to escape, the choice will be waiting when you return. The wizard now comes on day 37 if no earlier event sets the date.",
+      "On the coast, Rose passes the trail to Brina. In the east, the compass leads to the right opening, and a spent chain no longer weighs down your pack.",
+      "When you start in an occupied town, the compass points to your envoy. Accept a job to follow it out of town and back for payment.",
+      "Defeated invasions stay defeated. A surviving army can serve its conqueror, and a lord you still need to meet can hold a last town.",
+      "New Game Plus remembers your most recent winner when you revisit an older save. An interrupted trip to a new starting town resumes on reload."
+    ]
+  ],
+  [
     "Build 18.28.11",
     "The ward and the road east",
     [

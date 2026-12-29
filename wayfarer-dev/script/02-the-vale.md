@@ -11804,7 +11804,13 @@ Gd groundHere(vec3 tint){
 - `need·82552d`: I count wrong about once a week. It is always one.
 - `need·c6653b`: About that loaf
 
-### news.js (590 lines)
+### news.js (596 lines)
+- `news·7eaff9`: The road out of the Vale
+- `news·886367`: If you close the game while deciding how to escape, the choice will be waiting when you return. The wizard now comes on day 37 if no earlier event sets the date.
+- `news·85b9ff`: On the coast, Rose passes the trail to Brina. In the east, the compass leads to the right opening, and a spent chain no longer weighs down your pack.
+- `news·11d0b4`: When you start in an occupied town, the compass points to your envoy. Accept a job to follow it out of town and back for payment.
+- `news·080e86`: Defeated invasions stay defeated. A surviving army can serve its conqueror, and a lord you still need to meet can hold a last town.
+- `news·8d9f60`: New Game Plus remembers your most recent winner when you revisit an older save. An interrupted trip to a new starting town resumes on reload.
 - `news·766735`: The ward and the road east
 - `news·46a94c`: If Harron entrusted you with the ward after you recovered his notes, ask about the floor in his tower. You can take the challenge early or come back better prepared. At Deepforge, Thrain now sells a limited supply of fire wards, potions and arrows.
 - `news·339e48`: Spikes and blades can hit a companion only once per pass. The Watch no longer blames you for a companion killed by either trap.

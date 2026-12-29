@@ -48,7 +48,10 @@ topic('marta', 'What is going on round here?', () => st('first') === 40, ['Sit d
 // ---------- what is tracked ----------
 const short = t => { t = typeof t === 'function' ? t() : t || ''; const m = /^[^.!?:]*[.!?:]/.exec(t); t = (m ? m[0] : t).replace(/[.:]$/, ''); return t.length > 74 ? t.slice(0, 72) + '…' : t; };
 const abroad = () => !!(G.cell?.far || G.cell?.makers);      // in another land, where a place in the Vale is no mark at all
-function tasks() { const out = []; { const d = X.dirTask?.(); if (d) out.push(d); } for (const id in S.quests) { const d = QD[id], q = S.quests[id]; if (!d || !q.st || q.st >= 99) continue; out.push({ id, name: d.name, text: d.stages[q.st], mark: (d.mark && !(abroad() && !d.far && !id.startsWith('fq_')) ? d.mark(q.st) : null) || (abroad() ? null : X.autoMark?.(id)) || null }); } for (const j of X.jobTasks?.() || []) out.push(abroad() ? { ...j, mark: null } : j); return out; }
+function tasks() { const out = [];
+  const orders = X.envoyTask?.();
+  if (orders) out.push(orders);
+  { const d = X.dirTask?.(); if (d) out.push(d); } for (const id in S.quests) { const d = QD[id], q = S.quests[id]; if (!d || !q.st || q.st >= 99) continue; out.push({ id, name: d.name, text: d.stages[q.st], mark: (d.mark && !(abroad() && !d.far && !id.startsWith('fq_')) ? d.mark(q.st) : null) || (abroad() ? null : X.autoMark?.(id)) || null }); } for (const j of X.jobTasks?.() || []) out.push(abroad() ? { ...j, mark: null } : j); return out; }
 const nearBoard = () => { const c = G.cells.vale, p = G.player; if (!c) return null; let b = null, bd = 1e9; for (const o of c.objs) if (o.kind === 'board') { const d = Math.hypot(o.x - (c === G.cell ? p.x : S.pos?.out?.x ?? 0), o.z - (c === G.cell ? p.z : S.pos?.out?.z ?? 0)); if (d < bd) { bd = d; b = o; } } return b; };
 // The tracked objective stays on the real lock or creature. When the direct
 // bearing hits rock, aim the compass at the next bend instead. Never include a

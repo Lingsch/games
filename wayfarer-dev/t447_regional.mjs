@@ -241,6 +241,8 @@ Gm.enterCell('vale',G.cells.vale.spots.hydrashore);
 X.eastTest.mereTick();
 UI.close();
 tracked('east8');
+const throne=G.cells.vale.objs.find(o=>o.id==='titanseat');
+assert.deepEqual([X.tracked().x,X.tracked().z],[throne.x,throne.z]);
 X.titanSeat();
 UI.close();
 tracked('east9');
@@ -353,6 +355,7 @@ for(const choice of ['none','arr_east']){
   assert.equal(S.track,choice);
 }
 // Visit the Titan first, then pursue the two alternate endings.
+let titanEnding;
 for(const [choice,place] of [['The Titan.','hydrashore'],['Neither.','titanseat']]){
   branch(beforeAudiences);
   Gm.enterCell('vale',G.cells.vale.spots.titanseat);
@@ -363,17 +366,24 @@ for(const [choice,place] of [['The Titan.','hydrashore'],['Neither.','titanseat'
   X.eastTest.mereTick();
   UI.close();
   tracked('east9');
-  topic('gorrum','I have chosen').opts.find(o=>o.t.startsWith(choice)).then();
+  const options=topic('gorrum','I have chosen').opts;
+  options.find(o=>o.t.startsWith(choice)).then();
+  const side=choice==='The Titan.'?'titan':'neither';
+  for(const stale of options)stale.then();
+  assert.equal(S.world.east.side,side);
+  assert.equal(R.itemCount('x_hydrachain'),side==='titan'?1:0);
   tracked('east10');
-  assert.equal(X.tracked().x,G.cells.vale.spots[place].x);
-  assert.equal(X.tracked().z,G.cells.vale.spots[place].z);
+  const dest=side==='neither'?G.cells.vale.objs.find(o=>o.id==='heartdoor'):G.cells.vale.spots[place];
+  assert.deepEqual([X.tracked().x,X.tracked().z],[dest.x,dest.z]);
   Gm.passTime(24,false,true);
   Gm.enterCell('vale',G.cells.vale.spots[place]);
   if(choice==='The Titan.'){
     assert.equal(R.itemCount('x_hydrachain'),1);
     X.eastTest.warTick();
     fight(['lavahydra','hydrahead'],()=>Q.st('east10')===100,36);
+    assert.equal(R.itemCount('x_hydrachain'),0);
     finishEast('Titan-Friend');
+    titanEnding=localStorage.getItem(R.KEY);
   }else{
     assert.equal(Q.QD.east10.localGoal({id:'titanheart_d1'},G.player),null);
     X.heartDoor();
@@ -384,5 +394,15 @@ for(const [choice,place] of [['The Titan.','hydrashore'],['Neither.','titanseat'
     finishEast('Breaker of Chains');
   }
 }
+// Restore a pre-fix save after the combat checks so this extra world load
+// does not consume the next fight's seeded random numbers.
+branch(titanEnding);
+R.addItem('x_hydrachain',1);
+assert.equal(R.itemCount('x_hydrachain'),1);
+assert.ok(R.save() && R.load());
+Gm.startGame();
+assert.equal(R.itemCount('x_hydrachain'),0);
+assert.ok(Q.flag('circleLit'));
+assert.equal(S.world.eastTitle,'Titan-Friend');
 assert.equal(localStorage.getItem(R.SLOTS[0]),ending);
 console.log(creator?'From character creation.':linked?'From on-foot opening.':'Quick scenario.','PASS: four escapes, regional clock, ordinary arrival, all three Cinderlands endings, three isolated slots.');
