@@ -128,3 +128,66 @@ input,select{font-size:16px;color:#fff0cf;padding:9px}
 @media(max-height:520px) and (orientation:landscape){nav button{padding:0 8px}#notice{font-size:10px;bottom:12.8dvh;padding:0 4px}}
 dialog button:disabled{opacity:.75}
 @media(min-height:750px) and (max-aspect-ratio: 3/5){#notice{min-height:42px;bottom:calc(env(safe-area-inset-bottom) + 13.8dvh)}}
+/* The entrance has one light above the reels. Out in the aisle the player can lower the controls. */
+:root{--gold:#c3ad80;--cream:#e0d8c5;--mint:#b6c3ab;--brass:#6b604c;--ink:#121411;--red:#853b27}
+body,#startup{background:radial-gradient(ellipse at center,#313128,#0e100e);color:var(--cream)}
+#startup div{font:small-caps bold clamp(32px,8vw,62px) Georgia,serif;color:#c4b38d;letter-spacing:.04em}
+#startup p{color:#9a927e;font:italic 18px Georgia}
+#startup a{color:#b2a68c}
+#title,#progress{color:#d1c8b2}
+header{background:linear-gradient(#0d0f0dd9,#11120e60 58%,transparent);z-index:6}
+#wallet,#volume{background:linear-gradient(#303028f5,#151612f5);border:1px solid #7f745c;box-shadow:0 2px 3px #0707059c,inset 0 0 0 2px #141510,inset 0 0 0 3px #494536;border-radius:2px}
+#volume{border-radius:50%}
+#wallet i{filter:saturate(.4)}
+#wallet span{border-color:#544e3d}
+.favors{color:#bfafaa}
+.deck button,.deck #play,.deck #right.lit{
+ background:linear-gradient(#49473c,#35362e 40%,#282922 80%,#1a1d19);
+ border:1px solid #776f5a;box-shadow:inset 0 1px #b5a77c88,0 3px #0a0a08,0 0 0 3px #10100de8,inset 0 0 0 2px #24241e;
+ border-radius:2px;color:var(--cream);text-shadow:1px 1px 1px #000;font-weight:bold;letter-spacing:.045em
+}
+.deck #play{background:linear-gradient(#684b34,#503a28 47%,#452f20 55%,#2f211b);border-color:#a78f63;color:#eee0c5}
+.deck #play small{color:#ccb88f}
+.deck #right.lit{color:#bac998;border-color:#7d835a}
+nav{background:linear-gradient(transparent,#0b0d0bf2 25%,#0c0e0c);z-index:5}
+nav button,nav i{color:#c6baa1}nav button+button{border-color:#6a624858}
+nav:before{background:linear-gradient(90deg,transparent,#7e735a,#aea07d,#7e735a,transparent)}
+nav button.flag:after{box-shadow:0 0 6px #a6ba8e}
+#notice{color:#dbcdb4;text-shadow:0 1px 3px #000;background:#0c0e0bd9;border-radius:2px;font-family:Georgia,serif;font-weight:normal}
+#toast{z-index:9;top:max(16%,100px);border-radius:2px;background:#151712f7;color:#e1d2af;font:600 17px/1.35 Georgia}
+#inner{background:linear-gradient(165deg,#49423844,transparent 200px)}
+dialog{background:#171913;border-radius:3px;border:1px solid #948260;box-shadow:0 12px 65px #030402a8,0 0 0 3px #1b1a16,inset 0 0 0 4px #0c0f0c,inset 0 0 0 5px #635942}
+dialog::backdrop{background:#050704c4}
+dialog button:not(#close),select,input,#close{background:#262820;color:#dfd5bf;border-color:#655d49;border-radius:2px}
+dialog button:not(#close):hover{background:#36382e}
+dialog button.major:not(#close){background:linear-gradient(#604932,#3a2d22);color:#efe0c4;border-color:#978063}
+dialog small,.mini,label{color:#beb39e}
+.box,details{background:#10120f;border-color:#514e3c;border-radius:2px}
+.hint{background:#262f25;color:#d6dec8}
+.portrait{filter:saturate(.34) sepia(.16) brightness(.86);border-radius:2px}
+#bonusfilm,.playfield,main>canvas:not(.iron){filter:saturate(.48) sepia(.15) brightness(.91)}
+#stage.flat{background:radial-gradient(ellipse,#433f32,#10110f 80%)}
+#flat{background:linear-gradient(#554f3f,#21221b);border-radius:4px;border-color:#887a5c}
+#flat:before{content:'Dead Man’s Luck';height:calc(var(--u)*.94);display:grid;place-items:center;background:none;transform:none;letter-spacing:.05em;font-variant:small-caps}
+#drums{filter:saturate(.45) brightness(.8)}
+#stand{position:absolute;z-index:5;left:2.5vw;top:calc(env(safe-area-inset-top) + max(85px,14%));font:16px Georgia;min-height:36px;color:#cfbea0;text-shadow:1px 2px #000;background:#10120cd9;border:1px solid #675c48;padding:5px 14px}
+#walkway,#aisle{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#walkway{z-index:2;background:radial-gradient(ellipse,#514838,#161715 70%);isolation:isolate}
+#aisle{display:block;touch-action:none;cursor:pointer;image-rendering:pixelated}
+#walkway.darkroom{background:radial-gradient(ellipse,#776143,#111410 70%)}
+#walkway.darkroom:before{content:'◆';position:absolute;left:50%;top:47%;font-size:34px;color:#ccae71}
+.walking .deck,.walking #handle,.walking #notice,.walking #stand,.walking #flat,.walking>canvas{visibility:hidden;pointer-events:none}
+#waypoint{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 10.8dvh);left:50%;width:min(510px,96vw);transform:translateX(-50%);padding:32px 16px 10px;text-align:center;background:linear-gradient(transparent,#0a0c09cb 33%,#0e0f0ded 75%,#0c0e0bc9);text-shadow:0 1px 2px #000;pointer-events:none}
+#traveller{font:bold 11px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.18em;color:#c4ae85}
+#destination{font:600 clamp(20px,3dvh,30px)/1.16 Georgia,serif;color:#e6dac1;letter-spacing:.01em;margin:4px auto}
+#line{color:#c6bba4;font:16px/1.2 Georgia,serif}
+.talking #line{color:#e4d9bf;font-size:18px;padding:5px 0}
+.groove{width:76%;height:2px;margin:12px auto;background:#56524488}
+#distance{height:100%;width:100%;transform-origin:left;background:#b49c6a}
+#steps{display:grid;grid-template-columns:1fr 2fr;gap:10px;max-width:370px;margin:auto;pointer-events:auto}
+#steps button{font:600 18px Georgia;color:#e2d5bb;min-height:46px;border:1px solid #776c50;box-shadow:inset 0 0 0 2px #14150e;background:linear-gradient(#343328,#1c1d18);letter-spacing:.025em}
+#steps #go{border-color:#b19a71;background:linear-gradient(#5e472e,#31241b)}
+#steps button:disabled{opacity:.55}
+@media(min-aspect-ratio:11/10){#waypoint{background:radial-gradient(ellipse closest-side,#0b0b09f0,#0a0b09bc 80%,transparent);bottom:10dvh;padding:24px 28px 18px}#line{text-shadow:0 2px 2px black,0 0 8px black}}
+@media(max-aspect-ratio:11/10){#waypoint{bottom:calc(env(safe-area-inset-bottom) + 11.6dvh)}#stand{top:calc(env(safe-area-inset-top) + 84px)}}
+@media(max-height:550px){#waypoint{bottom:13dvh;width:50vw;padding:6px 8px 0;background:#11130fe6}#line,#walkway.talking #line{font-size:14px}#steps button{min-height:34px;font-size:16px}.groove{margin:4px auto}#destination{font-size:16px}#stand{top:60px}}

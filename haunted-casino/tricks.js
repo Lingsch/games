@@ -41,10 +41,7 @@ export const floors = [
 }));
 
 const opening = [
-  ['Last Call','Three bells ring. A pale hand nudges the right reel to a cherry. Your brass catch fits one reel.',
-    'Pin the right reel','Pin the middle reel','Pin the left reel',
-    'The hand moves after the final chime. Stop only the reel it touches.',
-    'A chain drops. The ghost slides a coin into the slot for you.'],
+  ['Last Call'],
   ['Bone Orchard','The skull gate is missing a pin. Something bone white sticks out of the skeleton’s cuff.',
     'Search his cuff','Tilt the pinboard','Paint the skull black',
     'Take a closer look at the dealer’s sleeve.',
@@ -318,6 +315,7 @@ function regular(f,x,v,n){
 }
 
 export function trick(id,floor,boss,cycle=0) {
+  if(id===1)return {title:'Last Call',clue:'',options:[],correct:-1,hint:'Match three symbols',after:'A gate opens in the dark.'};
   const k=floor-1, step=(id+cycle)%3;
   const v=(id*7+floor*13+cycle*17)%37;
   const n=2+(id*11+floor+cycle*7)%8;

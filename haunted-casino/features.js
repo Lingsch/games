@@ -1,6 +1,6 @@
 import {typeOf} from './mix.js';
 
-// Each contract has its own paytable. A cleared seat also plays for its owner every 45 seconds.
+// Each contract has its own paytable. Staffed seats play every 45 seconds.
 export const seconds=45, limit=5;
 export const upgrades=[
  ['Encore','Free spins and cabinet rounds',2],
@@ -39,7 +39,7 @@ const definitions=[];
 for(let id=1;id<=666;id++){
  const type=typeOf(id),[name,rule]=table[type],kind=(id*11+Math.floor(id/7))%4;
  definitions[id]={id,type,name,rule,kind,style:patterns[kind],
-   chance:16+(id*23%8)+(kind===1?7:0),
+   chance:id===1?3:16+(id*23%8)+(kind===1?7:0),
    extra:9+id*13%6+(kind===3?7:0),jackpot:.45+(id*17%11)*.05+(kind===2?.35:0),
    minimum:8+id*29%6+(kind===2?5:0),plays:type==='football'?4:type==='hold'?3:3+(id*17%2)+(kind===3?1:0)};
 }
@@ -173,13 +173,13 @@ export function deposit(s,amount){
 }
 export function play(s,id,unit,source){
  if(s.ending||!Number.isInteger(id)||id<1||id>=666||!Number.isFinite(unit)||unit<=0)return null;
+ if(id===1&&source!=='manual')return null;
  const st=init(s),p=profile(s,id),tot=st.totals;
  const seat=st.seats[id]??(st.seats[id]={plays:0,rounds:0,dry:0,jackpots:0,cash:0});
  const key=mix(st.seed^Math.imul(id,0x27d4eb2d)^Math.imul(++seat.plays,0x9e3779b1));
  let seed=key;
  const rng=()=>{seed=(seed+0x9e3779b9)>>>0;return mix(seed)/4294967296};
- const taught=id===1&&source==='manual'&&s.cycle===0&&seat.plays===1;
- const round=rng()<p.chance||taught,jackpot=rng()<p.jackpot,extra=rng()<p.extra;
+ const round=rng()<p.chance,jackpot=rng()<p.jackpot,extra=rng()<p.extra;
  const mult=p.minimum+Math.min(20,seat.dry*.25);
  seat.dry=jackpot?0:seat.dry+1;tot.plays++;
  if(!round&&!jackpot)return null;
@@ -188,7 +188,6 @@ export function play(s,id,unit,source){
    seat.rounds++;tot.rounds++;
    const slot=['reels','hold','fruit','video','pachislot'].includes(p.type);
    frames=(slot?reels:actionGame)(p,rng,unit,extra);
-   if(taught)Object.assign(frames[1],{cells:[2,2,2],lines:[0,1,2],cash:asCash(3*unit)});
    if(extra&&((p.type==='hold'&&frames.length>=4)||frames.length>=p.plays+1+(p.type==='reels'||p.type==='video'?1:0)))tot.extras++;
    for(const frame of frames)award+=frame.cash;
  }

@@ -3,18 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#160b15">
+<meta name="theme-color" content="#151612">
 <title>Dead Man’s Luck</title>
-<link rel="stylesheet" href="style.css?v=060">
+<link rel="modulepreload" href="game.js?v=070">
+<link rel="modulepreload" href="iron.js?v=070">
+<link rel="modulepreload" href="engine.js?v=070">
+<link rel="preload" as="image" href="symbols.webp">
+<link rel="stylesheet" href="style.css?v=070">
 <link rel="icon" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dead Man’s Luck">
-<meta name="description" content="Break 666 rigged jackpots in a haunted casino. Free the guests, put them to work and beat the Devil’s Bargain.">
+<meta name="description" content="Win 666 jackpots in a haunted casino. Free the guests, put them to work and beat the Devil’s Bargain.">
 </head>
 <body>
 <section id="startup" role="status">
- <img src="sign.webp" alt="Dead Man’s Luck">
+ <div>Dead Man’s Luck</div>
  <p id="status">Opening the casino…</p>
  <noscript>This game needs JavaScript. Open the game in Safari or another browser.</noscript>
  <a id="retry" href="https://lingsch.github.io/games/haunted-casino/">Open on GitHub Pages</a>
@@ -36,6 +40,15 @@
   <button id="right" data-do="right">Auto</button>
  </div>
  <button id="notice" data-do="bonuses" aria-label="Machine bonuses and paytable"></button>
+ <button id="stand" data-do="stand" hidden>‹ Aisle</button>
+ <section id="walkway" hidden aria-label="Walk the floor">
+  <canvas id="aisle" aria-label="Walk up to the waiting player. Drag vertically to walk and horizontally to look around."></canvas>
+  <div id="waypoint">
+   <div id="traveller"></div><h2 id="destination"></h2>
+   <div id="line"></div><div class="groove"><div id="distance"></div></div>
+   <div id="steps"><button id="stepback">Back</button><button id="go">Walk</button></div>
+  </div>
+ </section>
  <nav aria-label="Casino management">
   <button data-do="control" id="control"><i data-icon="lift"></i>Floor Control</button>
   <button data-do="shop"><i data-icon="arrow"></i>Upgrades</button>
@@ -58,7 +71,7 @@ try{
    sync=window.RodSync
   }
  }catch{}
- await import('./game.js?v=060');
+ await import('./game.js?v=070');
  document.getElementById('startup').remove();
  document.getElementById('stage').removeAttribute('inert');
  try{sync?.arm()}catch{}

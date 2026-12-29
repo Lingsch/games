@@ -9,10 +9,10 @@ window.GAMES = [
   {
     title: "Dead Man’s Luck",
     folder: "haunted-casino",
-    version: "Build 0.6",
+    version: "Build 0.7",
     updated: "December 2026",
     kind: "Haunted idle casino",
-    blurb: "The house cheats. Catch it in the act and the ghost you free will take your seat. Put the whole floor to work while you climb toward the Devil’s Bargain, a machine that always lands on 666.",
+    blurb: "You wake up alone at a slot machine. Hit the jackpot and follow the sound of coins through a vaulted hall. The dead are still playing. Free them and they’ll help you beat the Devil’s Bargain.",
     facts: ["666 machines", "30 floors", "16 cabinet types"],
     accent: "#e2ab50"
   },
