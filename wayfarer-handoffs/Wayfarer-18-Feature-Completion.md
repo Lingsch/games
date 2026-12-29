@@ -48,6 +48,20 @@ Approved development queue, December 27, 2026 CT. [Gameplay handoff](Wayfarer-03
 
 **Following the milestone.** Finish Switch HD consistency, animation and clipping, writing and sound polish, native PC packaging, performance tuning, extended balance runs and release preparation. Any presentation problem that prevents play belongs in the earlier fixes.
 
+## Build 18.28.12 • December 29, 2026 CT
+
+[Release 9a6e25f](https://github.com/Lingsch/games/commit/9a6e25fa3cd09be5ebd9f9dd0fedbaa0d4cbc84c) · [Test instructions, results and rollback](https://github.com/Lingsch/games/blob/9a6e25fa3cd09be5ebd9f9dd0fedbaa0d4cbc84c/wayfarer-dev/feature-18.28.12.md) · [Pages deployment](https://github.com/Lingsch/games/actions/runs/52469512686)
+
+**Campaign.** A Fair Sellsword followed the ward route from creation through both Emberdeep floors. Three continuations from the same earned decision completed all eleven eastern quests and preserved the one-time 800 coin payment. The neutral route went through the three Titanheart floors and the War-Engine. The compass distinguishes the throne from the opening. Binding the Hydra consumes the chain and corrects older victories. No damage or health changes were needed.
+
+**The Vale.** A separate creator run left all storylines open. The wizard came on day 37, the escape was saved and reloaded, and 18 displaced residents arrived in Saltmarrow. Rose passed tracking to Brina. Regional consequences and the pace unlock arrived on day 67 and persisted on day 68. Keep existing due dates. Only escapes saved with the new pending flag can be restored reliably.
+
+**World and next life.** Seed 100042 reached 178 of 254 lands on day 433. The Makers story began through the usual threshold. The personal signature on day 436 unlocked The Undersigned. Both dates repeated. Each of the ten new starts preserved the original slot. All four occupied starts took envoy work. One completed the well purchase and a repeated report paid once. Interrupted arrivals resume, duplicate finishes cannot increase the victory count and older victors cannot replace the latest carryover. Reopen a victorious save to restore a missing carryover profile.
+
+**Regression.** Ninety world scenarios, 16 rival checks, eight persistence checks, 176 assignment destinations and 32 old assignment repairs passed. A defeated front closes or serves its conqueror. Protect the last foothold needed for active service and specific Long War objectives. Do not override a liberated town. The 36,000-day contested world still had no false victory. Structural coverage includes 27 named dungeon floors and 650 generated samples. Chromium passed 58 simulated controls checks. The registry test checked 8,652 references with zero invalid. The script index, Vale and shared Far Lands extracts changed. Writing review stays open.
+
+**Next.** Start with the rest of the Salt Coast from Rose, then the Red Reach and Thornwild branches. Track all four Vale decisions and combat paths through the Makers separately. These runs used automated inputs, accelerated time, disposable saves and shortcuts between late-game destinations. No human elapsed time or hardware results are implied. Original player save samples, full-art PC frame timing, physical controllers, Writing and Director sign-off remain open. Keep 18.29 and 19.0 reserved.
+
 ## Build 18.28.11 • December 28, 2026 CT
 
 [Release 3e761fc](https://github.com/Lingsch/games/commit/3e761fcc906cf7d40f1d8e862e37909957cb83cc) · [Reproduction and remaining checks](https://github.com/Lingsch/games/blob/3e761fcc906cf7d40f1d8e862e37909957cb83cc/wayfarer-dev/feature-18.28.11.md) · [Pages deployment](https://github.com/Lingsch/games/actions/runs/52437598334)
@@ -138,6 +152,6 @@ In 155 realm simulations, 154 reached a finale trigger by day 600 and one on day
 
 The new index reflects existing answers. The Writing ledger still has four batches closed with gaps, four without reports and one awaiting retest. No pending writing was approved. The new tests use disposable profiles. The art checkout was partial, and software rendering does not establish PC performance.
 
-**Open sign-off.** See 18.28.11 above for current results and unresolved checks. Reserve 19.0 for the completed audit.
+**Open sign-off.** See 18.28.12 above for current results and unresolved checks. Reserve 19.0 for the completed audit.
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
