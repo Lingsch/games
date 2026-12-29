@@ -38,7 +38,7 @@ const ROOM = [
   ['Spikes, and a key', () => K('The spikes come in waves: watch one go round, then cross. The roll button gets you through a gap. The key on the plinth opens the door.', 'The spikes come in waves: watch one go round, then cross. R rolls. The key on the plinth opens the door.')],
   ['Fire', () => 'Three cold braziers. There is flint and steel in your pack, and a fire spell works too. Walk up to each and light it; the gate opens when all three burn.'],
   ['Weight', () => 'A stone block and a brass plate. Walk into the block and keep walking: it slides one pace at a time. Put it on the plate.'],
-  ['Rest', () => 'The turnkeys\' fire. Sitting by one mends you and passes an hour. The game saves by itself; System has "Save now". Read what is on the stand.'],
+  ['Rest', () => 'Sit by the fire for an hour to recover and save. Check under the bedroll for supplies. Read what is on the stand.'],
   ['Darts', () => K('Plates in the floor fire darts along their row a moment after you step on them. Step off the line, roll, or hold the shield button.', 'Plates in the floor fire darts along their row a moment after you step on them. Step off the line, roll (R), or hold block (right mouse or K).')],
   ['The Gaoler', () => K('Watch the ring at his feet. Red means a heavy blow. When the ring draws tight and turns white, raise your shield or roll. Hit back while it’s green. If he yields, you can leave.', 'Watch the ring at his feet. Red means a heavy blow. When it draws tight and turns white, block with K or the right mouse button, or roll with R. Hit back while it’s green. If he yields, the stairs are clear.')],
 ];

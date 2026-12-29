@@ -174,7 +174,25 @@ function restAtFire() {
   p.st = R.maxSt();
   p.mp = R.maxMp();
   X.sfx?.('quest');
-  X.toast?.('You sit an hour by the fire. Everything hurts less.', 'quest');
+  let note = 'You sit an hour by the fire. Everything hurts less.';
+  if (G.cell.dvOf === 'toll' && G.cell.dv.discovery) {
+    const st = dv(G.cell.dvId);
+    if (!st.s.bedroll) {
+      st.s.bedroll = 1;
+      // One cache in the tutorial. Going back to sleep cannot farm supplies.
+      if (ITEMS[S.eq.weapon]?.wtype === 'bow') {
+        R.addItem('arrow_iron', 8);
+        note = 'You rest an hour. Somebody left eight iron arrows under the bedroll.';
+      } else if (S.spells?.some(k => k === 'spark' || k === 'firebolt')) {
+        R.addItem('p_mana', 2);
+        note = 'You rest an hour. You find two mana draughts under the bedroll.';
+      } else {
+        R.addItem('p_stam', 1);
+        note = 'You rest an hour. You find a stamina draught under the bedroll.';
+      }
+    }
+  }
+  X.toast?.(note, 'quest');
   R.save();
 }
 const openGate = (c, k, line) => { const st = dv(c.dvId); st.g[k] = 1; c.dv.revision++; for (const g of c.dv.gates) if (g.k === k) { g.open = true; g.col.off = true; g.rise = 0; } X.sfx?.('door'); const d = c.dv.discovery;
@@ -224,6 +242,24 @@ on('enter', () => { const c = G.cell, p = G.player; if (!c?.dv) return returnSta
   c.dv.syncMark?.(); if (c.cameUp && c.spots.down) { p.x = c.spots.down.x; p.z = c.spots.down.z; p.yaw = 0; } c.cameUp = false;
   for (const g of c.dv.gates) { g.m.position.y = g.open ? 4.2 : 0; g.rise = null; }
 });
+// A stair guardian is a separate encounter from the quest boss below it.
+// Multipliers apply before the usual level adjustment. Never change the mob
+// template, previously visited layouts or generated Far Lands.
+const stairFights = {
+  catacombs: { hp: 4.6 },                           // The Sexton, a 44 HP skeleton
+  mines: { hp: 2.3, poison: 3 }, oak: { hp: 2.3, poison: 3 },
+  ossuary: { hp: 2.8, retreat: 3.3 },
+  lighthouse: { hp: 2.6, charge: true },
+  kell: { hp: 1.4, advance: 1.14 }, grim: { hp: 2, advance: 1.14 },
+  seacave: { hp: 4.2, charge: true },
+  mournkeep: { hp: 2.25, advance: 1.14 },
+  warshaft: { hp: 1.85 }, undercity: { hp: 2.25 },
+  deepcut: { hp: 2, retreat: 3.8 },
+  steps: { hp: 2.6, charge: true },
+  thronedeep: { hp: 4.15, charge: true },
+  emberdeep: { hp: 4.3, charge: true },
+  titanheart: { hp: 2.6 }
+};
 function fitFloorEnemies() {
   const c = G.cell;
   if (!c?.dv) return;
@@ -231,10 +267,24 @@ function fitFloorEnemies() {
     if (c.dv.discovery) {
       // Keep the Web-Mother's quest drop in the original heart. Pirate guards
       // fight as raiders here while their faction and disguises are preserved.
-      if (m.mob === 'bigspider') e.def = { ...e.def, loot: e.def.loot.filter(([id]) => id !== 'x_queensac') };
+      if (stairFights[c.dvOf] && e.def.ai === 'caster') e.delveStep = true;
+      if (m.mob === 'bigspider') {
+        e.def = { ...e.def, loot: e.def.loot.filter(([id]) => id !== 'x_queensac') };
+        if (stairFights[c.dvOf] && !m.mini) { e.def.named = 0; e.def.poison = 2; }
+      }
       if (m.mob === 'pirate' || m.mob === 'piratebow') e.team = 'poach';
     }
-    const k = Math.max(1, 1 + ((S.lvl || 1) - (e.lvl || e.def?.lvl || 1)) * .08) * (m.mini ? (c.dvOf === 'toll' ? 1.75 : 2.6) : 1); e.hpMax = Math.round(e.hpMax * k); e.hp = e.hpMax; if (m.mini) { e.name = m.mini; e.mini = 1; } }
+    const fight = m.mini && c.dv.discovery && stairFights[c.dvOf];
+    const level = Math.max(1, 1 + ((S.lvl || 1) - (e.lvl || e.def?.lvl || 1)) * .08);
+    const factor = !m.mini ? 1 : c.dvOf === 'toll' ? (c.dv.discovery ? 1.35 : 1.75) : fight?.hp ?? 2.6;
+    e.hpMax = Math.round(e.hpMax * level * factor);
+    e.hp = e.hpMax;
+    if (m.mini) { e.name = m.mini; e.mini = 1; }
+    if (fight) {
+      e.stairFight = fight;
+      if (fight.poison) e.def = { ...e.def, poison: fight.poison };
+    }
+  }
 }
 on('enter', fitFloorEnemies);
 on('time', fitFloorEnemies);

@@ -3,6 +3,16 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.28.10",
+    "Under the bedroll",
+    [
+      "Rest at the turnkeys’ fire before you face the Gaoler. There’s a bundle under the bedroll. An archer finds arrows, a fire caster finds mana draughts and the rest find a stamina draught.",
+      "The Gate Sergeant at Fort Kell and the Shift-Captain in the War Shaft go down sooner. The Sexton and the Kiln-Father put up more of a fight. Watch for a charge and step aside near a pillar.",
+      "A silver bow can strike a ghost with a plain arrow. Weapon runes travel with the shot. If your target ducks behind a closed gate, the lock breaks.",
+      "With the third Block perk, face the archer and raise your guard just as the arrow reaches you. Keep some stamina in reserve. Use Gust to send a spell back."
+    ]
+  ],
+  [
     "Build 18.28.9",
     "The gaoler’s second purse",
     [

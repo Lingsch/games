@@ -14,7 +14,11 @@ import * as Gm from './game.js';
 import { isChild, kid } from './kidtalk.js';
 
 const P = () => G.player;
-const openBlow = (a, b) => !b.gone && Math.abs((a.y || 0) - (b.y || 0)) <= 2.2 && !G.cell?.col?.blocksBlow?.(a, b);
+export const clearSight = (a, b) => !b.gone && !G.cell?.col?.blocksBlow?.(a, b);
+const openBlow = (a, b) => Math.abs((a.y || 0) - (b.y || 0)) <= 2.2 && clearSight(a, b);
+export const canAim = (p, e, range, allowSummons = false) =>
+  e !== p && !e.dead && !e.yielded && (allowSummons || (e.team !== 'summon' && !e.follower && !e.dog)) &&
+  dist(p, e) <= range && clearSight(p, e);
 const fxHas = (e, id) => e.fx.some(f => f.id === id);
 const fxMag = (e, id) => R.fxSum(e.fx, id);
 const AGGRO = { beast: 1, undead: 1, gilt: 1, choir: 1, poach: 1 };
@@ -74,12 +78,12 @@ export function damage(src, tgt, amt, o = {}) { if (tgt.kid) return 0;      // a
       if ((R.hasPerk('light', 3) && ak.light >= 3 && Math.random() < .1) || X.slipBlow?.(ak)) { X.toast?.('You slip the blow.', '', 'slip'); return 0; } }
     else if (el === 'fire') amt *= 1 - Math.min(.8, R.fxP('resFire') / 100); else if (el === 'frost') amt *= 1 - Math.min(.8, R.fxP('resFrost') / 100);
     if (fxHas(p, 'stoneform')) amt *= .6; if (el === 'phys' && amt > 0) X.wearUse?.('armor', 1);
-    if (p.blocking && p.st > 0 && src && (o.melee || (o.ranged && R.hasPerk('block', 3))) && Math.abs(angDiff(p.yaw, Math.atan2(src.x - p.x, src.z - p.z))) < 1.25) {
+    if (p.blocking && p.st > 0 && src && (o.melee || (o.ranged && R.hasPerk('block', 3))) && Math.abs(angDiff(p.yaw, o.incoming ?? Math.atan2(src.x - p.x, src.z - p.z))) < 1.25) {
       const sh = ITEMS[S.eq.shield], red = clamp(.42 + R.sk('block') * .0042 + (sh ? sh.ar * .012 : 0), 0, .92), cost = amt * (R.hasPerk('block', 1) ? .4 : .62);
       // A red blow costs twice the stamina and gets through half the guard.
       const stamina = p.st;
       amt *= 1 - red * (o.heavy ? .5 : 1); p.st = Math.max(0, stamina - cost * (o.heavy ? 2 : 1)); R.gain('block', 1.6 + amt * .05); V.block(p.x + Math.sin(p.yaw) * .5, p.y + 1.2, p.z + Math.cos(p.yaw) * .5); react(p, 'hit'); X.impact?.('guard', src, p); X.sfx?.('block');
-      if (p.blockT < (R.hasPerk('block', 2) ? .32 : .22) && src.ai) { src.stun = src.def?.named ? .7 : 1.6; src.act = null; react(src, 'parry'); X.impact?.('parry', src, p); p.st = Math.min(R.maxSt(), stamina + 8); G.hitStop = .1; V.burst(p.x + Math.sin(p.yaw) * .6, p.y + 1.2, p.z + Math.cos(p.yaw) * .6, [1, 1, .7], 14, 6); X.toast?.('Parried.', 'skill', 'parry'); X.sfx?.('anvil'); R.gain('block', 5); S.stats.parries = (S.stats.parries || 0) + 1;
+      if (o.melee && p.blockT < (R.hasPerk('block', 2) ? .32 : .22) && src.ai) { src.stun = src.def?.named ? .7 : 1.6; src.act = null; react(src, 'parry'); X.impact?.('parry', src, p); p.st = Math.min(R.maxSt(), stamina + 8); G.hitStop = .1; V.burst(p.x + Math.sin(p.yaw) * .6, p.y + 1.2, p.z + Math.cos(p.yaw) * .6, [1, 1, .7], 14, 6); X.toast?.('Parried.', 'skill', 'parry'); X.sfx?.('anvil'); R.gain('block', 5); S.stats.parries = (S.stats.parries || 0) + 1;
         G.combatT = 8;
         return 0; // The blade never touched us, including any poison on it.
       }
@@ -89,7 +93,7 @@ export function damage(src, tgt, amt, o = {}) { if (tgt.kid) return 0;      // a
     if (R.hasPerk('heavy', 4) && o.melee && src && src !== p) damage(null, src, amt * .1, { el: 'phys' });
     G.combatT = 8;
   }
-  if (src === p && tgt !== p && o.melee && !o.power && !o.sneak && !o.stagger && el === 'phys' && (tgt.def?.hp || 0) >= 140 && !tgt.def?.named && !(tgt.stun > 0)) { amt *= .55; X.toast?.('Thick hide. Stagger it with a finisher or a held blow, then hit it.', '', 'hidetip'); }
+  if (src === p && tgt !== p && o.melee && !o.power && !o.sneak && !o.stagger && el === 'phys' && (tgt.def?.hp || 0) >= 140 && !tgt.def?.named && !(tgt.stun > 0)) { amt *= tgt.stairFight ? .76 : .55; X.toast?.('Thick hide. Stagger it with a finisher or a held blow, then hit it.', '', 'hidetip'); }
   amt = X.elemHit?.(src, tgt, amt, el, o) ?? amt;
   amt = Math.max(0, amt); if (src?.brawl && tgt === p) amt = Math.min(amt, Math.max(0, p.hp - 1)); if (tgt.brawl && src === p) amt = Math.min(amt, Math.max(0, tgt.hp - 1)); if (tgt.dog && tgt.hp - amt < 1) { X.dogBolt?.(tgt); return 0; }      // Muddle does not die; he goes home
   tgt.hp -= amt; if (tgt === p && amt > 0) G.shake = Math.max(G.shake || 0, Math.min(1, .3 + amt / R.maxHp() * 3)); tgt.hurt = Math.min(1, .5 + amt / tgt.hpMax * 2); tgt.flashT = .09; if (tgt.ai) tgt.ai.alertT = 8;
@@ -194,9 +198,25 @@ export function aimYaw(p) { const I = G.input, L = G.lockOn; if (L && !L.dead) r
 export function foeAhead(p, maxD = 4.6, want = aimYaw(p)) { const L = G.lockOn; if (L && !L.dead && !L.gone && !L.yielded && dist(p, L) <= maxD + (L.r || .4)) return openBlow(p, L) ? L : null; const look = G.camYaw + Math.PI, hard = G.input.aim != null; let best = null, bs = 1e9;
   for (const e of G.ents) { if (e === p || e.dead || e.gone || e.team === 'summon' || !(e.hostilePC || hostile(e, p)) || Math.abs((e.y || 0) - p.y) > 2.2) continue; const d = dist(e, p) - (e.r || .4); if (d > maxD) continue; const b = Math.atan2(e.x - p.x, e.z - p.z), a = Math.min(Math.abs(angDiff(want, b)), hard ? 9 : Math.abs(angDiff(look, b)) + .5), lim = hard ? .7 : d < 1 ? 1.75 : 1.2; if (a > lim) continue; const q = a * 1.5 + Math.max(0, d) * .32; if (q < bs && openBlow(p, e)) { bs = q; best = e; } } return best; }
 function faceFoe(p, maxD = 4.6) { const t = foeAhead(p, maxD); p.yaw = t ? Math.atan2(t.x - p.x, t.z - p.z) : aimYaw(p); return t; }
+function weaponSpeed(w) {
+  const swift = R.weaponRunes().find(q => q[0] === 'runeSwift');
+  return (w?.spd || 1.35) * (swift ? 1 + swift[1] / 100 : 1);
+}
+function runeHit(runes, target, o) {
+  let bonus = 0;
+  for (const [id, mag] of runes) {
+    if (id === 'runeFire') o.fx = (o.fx || []).concat([['burn', Math.round(mag * .4), 4]]);
+    if (id === 'runeHoly' && target.def?.undead) bonus += mag * 2;
+    if (id === 'runeStagger' && Math.random() < mag / 100) o.stagger = Math.max(o.stagger || 0, .8);
+  }
+  return bonus;
+}
+function drainHealth(p, runes, done) {
+  for (const [id, mag] of runes) if (id === 'runeLeech' && done > 0) p.hp = Math.min(R.maxHp(), p.hp + done * mag / 100);
+}
 function startSwing(p, power) {
   if (S.sheathed && S.eq.weapon && !p.bound) { p.act = null; X.sheath?.(true); }      // the first press draws it, and strikes
-  const w = curWeapon(), mk = moveKey(w), rune = R.weaponRunes().find(q => q[0] === 'runeSwift'), fl = p.flurry > 0, sp = (w?.spd || 1.35) * (rune ? 1 + rune[1] / 100 : 1) * (fl ? 2 : 1), cost = fl ? 0 : (4 + (w?.wt || 1) * .3) * (power ? 2.3 : 1), weak = p.st < cost;
+  const w = curWeapon(), mk = moveKey(w), fl = p.flurry > 0, sp = weaponSpeed(w) * (fl ? 2 : 1), cost = fl ? 0 : (4 + (w?.wt || 1) * .3) * (power ? 2.3 : 1), weak = p.st < cost;
   const list = X.moveList?.(mk) || MOVES[mk]; let mv;      // Build 14.5: perks add moves (fight.js)
   if (power) mv = X.powerMove?.(mk) || CHARGED[mk]; else if (!p.grounded && !p.swim && !p.glide) { mv = PLUNGE; p.vy = Math.min(p.vy, -11); p.comboT = 0; }
   else if (!(p.comboT > 0) && G.input.sprint && (p.an?.speed || 0) > 5.5) mv = X.dashMove?.(mk) || DASHES[mk] || DASH;
@@ -235,9 +255,9 @@ function playerHit(p) {
     if (skill === 'axe') { if ((mv.all || mv.aoe) && R.hasPerk('axe', 1)) dmg *= 1.3; if (R.hasPerk('axe', 2)) o.fx = (o.fx || []).concat([['poison', 3, 5]]); if (R.hasPerk('axe', 3)) o.brk = 1; if (e.stun > 0 && R.hasPerk('axe', 4)) dmg *= 1.5; }
     if (skill === 'spear' && e.ai?.charge && R.hasPerk('spear', 3)) dmg *= 2; if (skill === 'spear' && R.hasPerk('spear', 4)) o.unblock = 1;
     if (mv.plunge && R.hasPerk('acrobatics', 3)) { dmg *= 1.5; o.stagger = Math.max(o.stagger || 0, 1.1); }
-    for (const rune of runes) { if (rune[0] === 'runeFire') o.fx = (o.fx || []).concat([['burn', Math.round(rune[1] * .4), 4]]); if (rune[0] === 'runeHoly' && e.def?.undead) dmg += rune[1] * 2; if (rune[0] === 'runeStagger' && Math.random() < rune[1] / 100) o.stagger = .8; }
+    dmg += runeHit(runes, e, o);
     { const pz = X.coatHit?.('blade'); if (pz) o.fx = (o.fx || []).concat(pz); else if (S.poisoned) { o.fx = (o.fx || []).concat(ITEMS[S.poisoned].fx); S.poisoned = null; } }
-    const done = damage(p, e, dmg, o); if (done > 0 && power && skill === 'blade' && !e.dead && R.hasPerk('blade', 2) && Math.random() < .4) X.disarm?.(e); if (done > 0) X.impact?.(o.sneak ? 'crit' : power || mv.fin ? 'heavy' : ['mace', 'hammer', 'staff', 'fist'].includes(t) ? 'blunt' : 'cut', p, e); for (const q of runes) if (q[0] === 'runeLeech' && done > 0) p.hp = Math.min(R.maxHp(), p.hp + done * q[1] / 100);
+    const done = damage(p, e, dmg, o); if (done > 0 && power && skill === 'blade' && !e.dead && R.hasPerk('blade', 2) && Math.random() < .4) X.disarm?.(e); if (done > 0) X.impact?.(o.sneak ? 'crit' : power || mv.fin ? 'heavy' : ['mace', 'hammer', 'staff', 'fist'].includes(t) ? 'blunt' : 'cut', p, e); drainHealth(p, runes, done);
     if (done > 0 || o.sneak) { any = true; R.gain(skill, 1.2 + Math.min(12, done * .11)); } n++; return !(mv.all || mv.aoe) && !(skill === 'spear' && R.hasPerk('spear', 2) && n < 2) && t !== 'hammer'; };
   // a wide blow goes through them one after another, in the order the edge comes to them; a slam reaches the near ones first
   { const wide = !!(mv.all || mv.aoe), hitList = list.filter(([e, d]) => within(e, d)); if (wide && !mv.aoe) { const back = /back|return/.test(a.clip || a.name) || a.name === 'slash2' ? -1 : 1; hitList.sort((x, y) => (side(x[0]) - side(y[0])) * back); } let k = 0;
@@ -267,7 +287,7 @@ export function playerCombat(dt) {
   const wasB = p.blocking; p.blocking = !!(I.alt && free && !bow); p.blockT = p.blocking ? (wasB ? p.blockT + dt : 0) : 9;
   p.bashT = Math.max(0, (p.bashT || 0) - dt); if (p.blocking && I.atkDown && !(p.bashT > 0) && p.st > 12) { bash(p); p.buf = 0; }
   if (bow) { const ammo = S.eq.ammo && R.itemCount(S.eq.ammo) ? S.eq.ammo : R.itemCount('arrow_iron') ? 'arrow_iron' : R.itemCount('arrow_crow') ? 'arrow_crow' : R.itemCount('arrow_silver') ? 'arrow_silver' : null;
-    if (I.atk && free) { if (S.sheathed && I.atkDown) X.sheath?.(true); if (!ammo) { if (I.atkDown) X.toast?.('No arrows.', 'warn'); } else { p.aim = Math.min(1, (p.aim || 0) + dt * 1.15 * w.spd * (R.hasPerk('archery', 1) ? 1.2 : 1) * (X.drawK?.() ?? 1)); p.yaw += angDiff(p.yaw, G.lockOn ? Math.atan2(G.lockOn.x - p.x, G.lockOn.z - p.z) : G.camYaw + Math.PI) * Math.min(1, dt * 18); X.bowTick?.(p, dt, I, true); } }
+    if (I.atk && free) { if (S.sheathed && I.atkDown) X.sheath?.(true); if (!ammo) { if (I.atkDown) X.toast?.('No arrows.', 'warn'); } else { p.aim = Math.min(1, (p.aim || 0) + dt * 1.15 * weaponSpeed(w) * (R.hasPerk('archery', 1) ? 1.2 : 1) * (X.drawK?.() ?? 1)); p.yaw += angDiff(p.yaw, G.lockOn ? Math.atan2(G.lockOn.x - p.x, G.lockOn.z - p.z) : G.camYaw + Math.PI) * Math.min(1, dt * 18); X.bowTick?.(p, dt, I, true); } }
     else { if (p.aim > 0) { const rel = X.bowRelease?.(p) || {}; if (p.aim > .2 && ammo) { const origins = R.takeItem(ammo); shoot(p, p.aim, ammo, null, rel, origins); X.afterShot?.(p, ammo, rel); const full = p.aim > .95; p.act = { name: 'loose', t: 0, dur: .3, hitU: 2, clip: full ? 'bow.loose' : 'bow.snap' }; p.follow = { c: p.act.clip, t: 0, dur: full ? 1.05 : .6 }; } p.aim = 0; } else X.bowTick?.(p, dt, I, false); } }
   else if (!p.act?.bash) { p.aim = 0; if (I.atkDown && free && !p.swim && X.staffStrike?.(p)) { /* a staff with charges casts its spell (arcana.js) */ }
     // a press during a blow is kept for a third of a second and answered as soon as the blow has landed, so a string of taps is a string of blows
@@ -339,7 +359,7 @@ function aimDir(e, tgt, spd, from) {
   if (tgt) { const d = Math.hypot(tgt.x - from.x, tgt.z - from.z), lead = e === P() ? 0 : .35, tx = tgt.x + (tgt.vx || 0) * d / spd * lead, tz = tgt.z + (tgt.vz || 0) * d / spd * lead, ty = tgt.y + (tgt.h || 1.6) * .6; const v = new THREE.Vector3(tx - from.x, ty - from.y + d * d * .0016 * (spd < 30 ? 1 : 0), tz - from.z); return v.normalize(); }
   const c = G.cam, f = new THREE.Vector3(); c.getWorldDirection(f); const aim = c.position.clone().addScaledVector(f, 60); return aim.sub(from).normalize();
 }
-function autoTarget(p, maxD = 38, cone = .32) { if (G.lockOn && !G.lockOn.dead && !G.lockOn.gone && !G.lockOn.yielded) return G.lockOn; if (!G.touch) return null; let best = null, bs = 1e9; const yaw = G.camYaw + Math.PI;
+function autoTarget(p, maxD = 38, cone = .32) { if (G.lockOn) return canAim(p, G.lockOn, maxD) ? G.lockOn : null; if (!G.touch) return null; let best = null, bs = 1e9; const yaw = G.camYaw + Math.PI;
   for (const e of G.ents) { if (e === p || e.dead || e.gone || e.yielded || !(e.hostilePC || hostile(e, p))) continue; const d = dist(e, p), a = Math.abs(angDiff(yaw, Math.atan2(e.x - p.x, e.z - p.z))); if (d < maxD && a < cone && d + a * 30 < bs && !G.cell.col.blocksBlow(p, e)) { bs = d + a * 30; best = e; } } return best; }
 export function shoot(e, power, ammoId, tgt, rel = {}, origins) {
   // Build 11.6: your own arrows fly to what is under the crosshair, fast and nearly flat, and scatter by how steady you were
@@ -349,9 +369,11 @@ export function shoot(e, power, ammoId, tgt, rel = {}, origins) {
   else dir = aimDir(e, tgt, spd, from); if (!me && tgt) dir.x += rnd(-.04, .04), dir.z += rnd(-.04, .04);
   const dmg = me ? (w.dmg + am.dmg) * (.5 + R.sk('archery') * .01) * (.35 + power * .65) * (1 + (R.at('agi') - 40) * .006) * (me ? X.treeDmg?.('archery', power > .95) ?? 1 : 1) * (rel.perfect ? 1.3 : 1) : (e.def?.dmg || 8) * rnd(.85, 1.1);
   if (me && rel.perfect) X.sfx?.('bowfull');
+  // Capture the bow at release. A weapon change in flight cannot alter the arrow.
+  const runes = me ? R.weaponRunes() : [];
   if (!arrowGeo) { arrowGeo = new THREE.CylinderGeometry(.014, .014, .8, 4).rotateX(Math.PI / 2); const n = arrowGeo.attributes.position.count, c = new Float32Array(n * 3); for (let i = 0; i < n; i++) { c[i * 3] = .82; c[i * 3 + 1] = .7; c[i * 3 + 2] = .5; } arrowGeo.setAttribute('color', new THREE.BufferAttribute(c, 3)); }
   const mesh = new THREE.Mesh(arrowGeo, M.char); mesh.position.copy(from); G.cell.group.add(mesh);
-  shots.push({ x: from.x, y: from.y, z: from.z, vx: dir.x * spd, vy: dir.y * spd, vz: dir.z * spd, grav: me ? (am.flat ? 3.2 : 4.5) : am.flat ? 5.2 : 7, owner: e, dmg, el: 'phys', ranged: true, silver: am.silver, mesh, life: 3, ammo: ammoId, origins, power, sneak: me && !G.detected, arrow: true, fx: me ? X.coatHit?.('arrow') || undefined : undefined }); X.sfx?.('bow');
+  shots.push({ x: from.x, y: from.y, z: from.z, vx: dir.x * spd, vy: dir.y * spd, vz: dir.z * spd, grav: me ? (am.flat ? 3.2 : 4.5) : am.flat ? 5.2 : 7, owner: e, dmg, el: 'phys', ranged: true, silver: am.silver || w?.silver, runes, magic: runes.length > 0, mesh, life: 3, ammo: ammoId, origins, power, sneak: me && !G.detected, arrow: true, fx: me ? X.coatHit?.('arrow') || undefined : undefined }); X.sfx?.('bow');
 }
 export function bolt(e, sp, tgt, mul = 1) {
   const me = e === P(), from = launchPoint(e, .6, .68); if (me) tgt = autoTarget(e);
@@ -408,12 +430,54 @@ function stopAtWall(s, a) {
   s.x = a.x + dx * lo; s.y = a.y + dy * lo; s.z = a.z + dz * lo;
   return true;
 }
+// Guard turns an arrow from the front with Block III. Gust can turn bolts too.
+// Use the incoming flight path, even if the archer moved after releasing it.
+function parryArrow(p, s, incoming) {
+  if (!s.arrow || s.area || !p.blocking || p.st <= 0 || p.blockT >= .3 ||
+      Math.abs(angDiff(p.yaw, incoming)) >= 1.25 || !R.hasPerk('block', 3)) return false;
+  const old = s.owner;
+  s.owner = p;
+  s.vx *= -1.15; s.vz *= -1.15; s.vy = Math.abs(s.vy) * .3 + 1;
+  s.life = 3; s.dmg *= 1.5;
+  if (old && !old.dead) {
+    const d = Math.hypot(old.x - s.x, old.z - s.z) || 1, speed = Math.hypot(s.vx, s.vz);
+    s.vx = (old.x - s.x) / d * speed;
+    s.vz = (old.z - s.z) / d * speed;
+  }
+  X.toast?.('Sent back.', 'skill', 'parry'); X.sfx?.('anvil');
+  V.burst(p.x, p.y + 1.2, p.z, [1, 1, .7], 10, 5);
+  return true;
+}
+function arrowHit(p, s, hit, o) {
+  const sneak = s.sneak && hit.ai && !hit.ai.tgt;
+  const mult = sneak ? (R.hasPerk('archery', 4) && s.power > .95 ? 3.5 : 2.5) : 1;
+  const head = s.y > hit.y + (hit.h || 1.6) * .8 && hit.ai;
+  if (sneak) o.sneak = true;
+  if (s.power > .95 && R.hasPerk('archery', 3)) o.stagger = .7;
+  if (head) o.stagger = 1;
+  const runes = s.runes || [];
+  const done = damage(p, hit, s.dmg * mult * (head ? 2 : 1) + runeHit(runes, hit, o), o);
+  if (!(done > 0)) return;
+  drainHealth(p, runes, done);
+  if (sneak) {
+    X.toast?.(`Sneak attack, ${mult} times the harm`, 'skill', 'sneakhit');
+    R.gain('sneak', 7); X.sneakFlash?.(hit, mult);
+  }
+  if (head) {
+    X.toast?.('Headshot.', 'skill', 'headshot');
+    S.stats.headshots = (S.stats.headshots || 0) + 1; s.head = 1;
+  }
+  X.hitMark?.(s.head);
+  R.gain('archery', 2 + Math.min(12, done * .12));
+}
 export function updateShots(dt) {
   const c = G.cell, p = P();
   for (let i = shots.length - 1; i >= 0; i--) {
     const s = shots[i];
     // A bird or straw target may already have taken this shot after the last tick.
-    if (s.life <= 0) {
+    // Discard an invalid trajectory before the intersection tests. NaN
+    // comparisons would otherwise match unrelated actors across the map.
+    if (s.life <= 0 || !Number.isFinite(s.x + s.y + s.z + s.vx + s.vy + s.vz + s.grav)) {
       if (s.mesh) c.group.remove(s.mesh);
       if (s.art) X.boltHit?.(s.mesh, s.x, s.y, s.z, null);
       shots.splice(i, 1);
@@ -427,10 +491,13 @@ export function updateShots(dt) {
     const end = wall || s.life <= 0 || s.y < c.hgt(s.x, s.z) + .05;
     if (s.mesh) { s.mesh.position.set(s.x, s.y, s.z); s.mesh.lookAt(s.x + s.vx, s.y + s.vy, s.z + s.vz); if (s.art) { X.boltFly?.(s.mesh, dt); V.magic(s.x, s.y, s.z, s.col, 1, .26); } } else V.magic(s.x, s.y, s.z, s.col, 2, s.area ? .55 : .38);
     if (hit || end) { X.shotEnd?.(s, hit);
-      if (hit === p && s.owner !== p && p.blocking && p.blockT < .3 && !s.area) { const old = s.owner; s.owner = p; s.vx *= -1.15; s.vz *= -1.15; s.vy = Math.abs(s.vy) * .3 + 1; s.life = 3; s.dmg *= 1.5; if (old && !old.dead) { const dd = Math.hypot(old.x - s.x, old.z - s.z) || 1, sp2 = Math.hypot(s.vx, s.vz); s.vx = (old.x - s.x) / dd * sp2; s.vz = (old.z - s.z) / dd * sp2; } X.toast?.('Sent back.', 'skill', 'parry'); X.sfx?.('anvil'); V.burst(p.x, p.y + 1.2, p.z, [1, 1, .7], 10, 5); continue; }
-      if (hit) { let dmg = s.dmg; const o = { el: s.el, ranged: s.ranged, magic: s.magic, silver: s.silver, fx: s.fx, kb: .3, only: s.only };
-        if (s.owner === p && s.arrow) { if (s.sneak && hit.ai && !hit.ai.tgt) { const m = R.hasPerk('archery', 4) && s.power > .95 ? 3.5 : 2.5; dmg *= m; o.sneak = true; X.toast?.(`Sneak attack, ${m} times the harm`, 'skill', 'sneakhit'); R.gain('sneak', 7); X.sneakFlash?.(hit, m); } if (s.power > .95 && R.hasPerk('archery', 3)) o.stagger = .7; if (s.y > hit.y + (hit.h || 1.6) * .8 && hit.ai) { dmg *= 2; o.stagger = Math.max(o.stagger || 0, 1); X.toast?.('Headshot.', 'skill', 'headshot'); S.stats.headshots = (S.stats.headshots || 0) + 1; s.head = 1; } X.hitMark?.(s.head); }
-        const done = damage(s.owner, hit, dmg, o); if (s.owner === p && s.arrow && done > 0) R.gain('archery', 2 + Math.min(12, done * .12)); }
+      if (hit) {
+        const incoming = hit === p ? Math.atan2(-s.vx, -s.vz) : undefined;
+        if (hit === p && parryArrow(p, s, incoming)) continue;
+        const o = { el: s.el, ranged: s.ranged, magic: s.magic, silver: s.silver, fx: s.fx, kb: .3, only: s.only, incoming };
+        if (s.owner === p && s.arrow) arrowHit(p, s, hit, o);
+        else damage(s.owner, hit, s.dmg, o);
+      }
       if (s.area) {
         V.burst(s.x, s.y, s.z, s.col, 18, 6); X.sfx?.('fire');
         for (const e of G.ents) {
@@ -446,6 +513,7 @@ export function updateShots(dt) {
         c.group.remove(s.mesh);
         // The shaft sticks in the body, not in the extra margin used for aiming.
         if (hit) {
+          if (hit.def?.ghostly && !s.silver && !s.magic) { shots.splice(i, 1); continue; }
           const k = shotMargin / (Math.hypot(s.vx, s.vy, s.vz) || 1);
           X.arrowStick?.({ ...s, x: s.x + s.vx * k, y: s.y + s.vy * k, z: s.z + s.vz * k }, hit);
           if (s.owner === p && s.ammo && Math.random() < .3) R.putRow(hit.loot ||= [], s.ammo, 1, s.origins);
@@ -457,6 +525,31 @@ export function updateShots(dt) {
 }
 
 // ---------- spells ----------
+// If the locked foe ducks behind cover during a cast, do not switch to a bystander.
+export function aimedSpell(p, range = 20, allowSummons = false) {
+  const locked = p.act?.locked || G.lockOn;
+  if (locked) return canAim(p, locked, range, allowSummons) ? locked : null;
+  let best = null, score = Infinity;
+  for (const e of G.ents) {
+    const d = dist(p, e);
+    if (d > range) continue;
+    const a = Math.abs(angDiff(G.camYaw + Math.PI, Math.atan2(e.x - p.x, e.z - p.z)));
+    if (a < .5 && d + a * 20 < score && canAim(p, e, range, allowSummons)) {
+      best = e;
+      score = d + a * 20;
+    }
+  }
+  return best;
+}
+// A summon needs room on the caster's side of a gate. Try the flanks if the
+// first spot is blocked. Use the same clearance as spawnMob.
+function summonSite(caster, angle, radius) {
+  for (const offset of [0, Math.PI / 2, -Math.PI / 2, Math.PI]) {
+    const point = { x: caster.x + Math.sin(angle + offset) * radius, z: caster.z + Math.cos(angle + offset) * radius, y: caster.y };
+    if (!G.cell.col.resolve(point, .5) && clearSight(caster, point)) return point;
+  }
+  return caster;
+}
 export const overRank = sp => R.sk(sp.sch) < (TIER_NEED[sp.tier] ?? 0);      // Build 13.3: a spell above your rank works, at four times the mana
 export const spellCost = sp => Math.max(1, Math.round(sp.cost * (1.35 - (R.sk(sp.sch) || 0) * .007) * (overRank(sp) ? 4 : 1) * (X.costK?.(sp) ?? 1)));
 export function castSpell(id, o = {}) {
@@ -466,8 +559,8 @@ export function castSpell(id, o = {}) {
   const cost = o.free ? 0 : Math.round(spellCost(sp) * (o.k || 1)); if (p.mp < cost) { X.toast?.('Not enough mana.', 'warn', 'mana'); X.sfx?.('deny'); return; }
   const self = sp.kind === 'self' || sp.kind === 'summon' || sp.kind === 'area' || sp.kind === 'mark' || sp.kind === 'return' || !!X.selfKinds?.[sp.kind]; if (!self) faceFoe(p, 20);
   X.spellFx?.(p, sp);
-  p.act = { name: self ? 'castSelf' : 'cast', clip: castClip(sp), hk: [.6], t: 0, dur: .55, hitU: 2, slow: .4, cast: () => {
-    p.mp -= cost; R.gain(sp.sch, 1.5 + cost * .22); V.magic(p.x, p.y + 1.4, p.z, sp.col, 8, .4); let ok = true;
+  p.act = { name: self ? 'castSelf' : 'cast', locked: G.lockOn, clip: castClip(sp), hk: [.6], t: 0, dur: .55, hitU: 2, slow: .4, cast: () => {
+    p.mp -= cost; V.magic(p.x, p.y + 1.4, p.z, sp.col, 8, .4); let ok = true;
     const sv = R.sk(sp.sch), mul = (.7 + sv * .008) * (1 + (R.at('wil') - 40) * .004) * (o.pow || 1) * (X.spellMul?.(sp) ?? 1);
     if (X.castKinds?.[sp.kind]) ok = X.castKinds[sp.kind](p, sp, mul, sv) !== false;
     else if (sp.kind === 'bolt') bolt(p, sp, null, mul);
@@ -495,17 +588,18 @@ export function castSpell(id, o = {}) {
     }
     else if (sp.kind === 'self') { if (sp.bound) { p.bound = { id: sp.bound, t: sp.dur }; X.regear?.(); } for (const f of sp.fx || []) R.applyFx(p, f[0] === 'heal' || f[0] === 'armor' || f[0] === 'ward' ? [f[0], Math.round(f[1] * mul), f[2]] : f); V.heal(p.x, p.y, p.z, sp.col); X.sfx?.(sp.fx?.[0]?.[0] === 'heal' ? 'heal' : 'cast'); }
     else if (sp.kind === 'area') { V.burst(p.x, p.y + .3, p.z, sp.col, 22, sp.area * 1.4); X.sfx?.('cast'); for (const e of G.ents) { if (e === p || e.dead || e.team === 'summon' || dist(e, p) > sp.area || !openBlow(p, e)) continue; if (sp.only === 'undead' && !e.def?.undead) continue; if (sp.grip) { e.chill = (e.chillT > 0 ? e.chill || 0 : 0) + sp.grip - 1; e.chillT = 6; } damage(p, e, (sp.dmg || 0) * mul, { el: sp.el || 'nature', magic: true, fx: sp.fx, kb: sp.quake ? 1 : .6, stagger: sp.quake }); } if (sp.quake) G.shake = .6; }
-    else if (sp.kind === 'target') { let t = G.lockOn && !G.lockOn.dead ? G.lockOn : null, bs = 1e9; if (!t) for (const e of G.ents) { if (e === p || e.dead) continue; const d = dist(e, p), a = Math.abs(angDiff(G.camYaw + Math.PI, Math.atan2(e.x - p.x, e.z - p.z))); if (d < 20 && a < .5 && d + a * 20 < bs) { bs = d + a * 20; t = e; } }
+    else if (sp.kind === 'target') { const t = aimedSpell(p);
       if (!t || (sp.only === 'beast' && !t.def?.beast) || (sp.only === 'person' && t.t !== 'npc')) { X.toast?.('It will not work on anything here.', 'warn'); ok = false; }
       else { const lv = t.lvl || 1, cap = (4 + sv * .22) * (sp.capK || 1); if (lv > cap && sp.fx[0][0] !== 'bindspirit') X.toast?.(`${t.name} shrugs it off.`, 'warn'); else { X.spellAt?.(sp, t); for (const f of sp.fx) { if (f[0] === 'charm' && t.t === 'npc') { (S.npc[t.key] = S.npc[t.key] || {}).disp = Math.min(40, (S.npc[t.key].disp || 0) + 12); } t.fx.push({ id: f[0], mag: f[1], t: f[2], a: 0 }); if (f[0] === 'calm') { t.hostilePC = false; t.ai.tgt = null; } } V.burst(t.x, t.y + 1.2, t.z, sp.col, 10, 2); }
         if (t.t === 'npc' && t.law && !sp.illegal && sp.fx[0][0] !== 'charm' && sp.fx[0][0] !== 'calm') Gm.commit('assault', 0, t); } X.sfx?.('cast'); }
-    else if (sp.kind === 'summon') { const a = p.yaw + rnd(-.6, .6), e = Gm.spawnMob(sp.summon, p.x + Math.sin(a) * 2, p.z + Math.cos(a) * 2, { team: 'summon' }); e.timer = sp.dur * (sp.sch === 'druid' && R.hasPerk('druid', 4) ? 2 : sp.sch === 'necro' && R.hasPerk('necro', 4) ? 99 : 1) * (X.summonDurK?.(sp) ?? 1); e.lvl = Math.round(e.lvl * (.8 + sv * .006) * (sp.lvlK || 1)); X.onSummon?.(e, sp); X.spellAt?.(sp, e); V.poof(e.x, e.y + 1, e.z, sp.col); X.sfx?.('poof');
+    else if (sp.kind === 'summon') { const a = p.yaw + rnd(-.6, .6), at = summonSite(p, a, 2), e = Gm.spawnMob(sp.summon, at.x, at.z, { team: 'summon' }); e.timer = sp.dur * (sp.sch === 'druid' && R.hasPerk('druid', 4) ? 2 : sp.sch === 'necro' && R.hasPerk('necro', 4) ? 99 : 1) * (X.summonDurK?.(sp) ?? 1); e.lvl = Math.round(e.lvl * (.8 + sv * .006) * (sp.lvlK || 1)); X.onSummon?.(e, sp); X.spellAt?.(sp, e); V.poof(e.x, e.y + 1, e.z, sp.col); X.sfx?.('poof');
       if (G.ents.filter(q => q.team === 'summon' && !q.dead).length > 4) { X.toast?.('You have five bound already. The second article of the Law says four.', 'warn', 'horde'); Gm.commit('horde', 0); } }
-    else if (sp.kind === 'corpse') { let t = null, bd = 9; for (const e of G.ents) if (e.dead && !e.raised && e.t !== 'pc' && !e.def?.ghostly && dist(e, p) < bd) { bd = dist(e, p); t = e; } if (!t) { X.toast?.('There is nobody here to ask.', 'warn'); ok = false; } else { t.dead = false; t.deadT = 0; t.hp = t.hpMax * .7; t.team = 'summon'; t.hostilePC = false; t.raised = true; t.timer = sp.dur; t.loot = []; t.ai = { st: 'idle', t: 0 }; t.fx = []; X.spellAt?.(sp, t); V.poof(t.x, t.y + 1, t.z, sp.col); X.sfx?.('poof'); } }
+    else if (sp.kind === 'corpse') { let t = null, bd = 9; for (const e of G.ents) if (e.dead && !e.raised && e.t !== 'pc' && !e.def?.ghostly && dist(e, p) < bd && clearSight(p, e)) { bd = dist(e, p); t = e; } if (!t) { X.toast?.('There is nobody here to ask.', 'warn'); ok = false; } else { t.dead = false; t.deadT = 0; t.hp = t.hpMax * .7; t.team = 'summon'; t.hostilePC = false; t.raised = true; t.timer = sp.dur; t.loot = []; t.ai = { st: 'idle', t: 0 }; t.fx = []; X.spellAt?.(sp, t); V.poof(t.x, t.y + 1, t.z, sp.col); X.sfx?.('poof'); } }
     else if (sp.kind === 'unlock') { const f = G.focus?.ob; if (f && f.lock && !S.world.unlocked[f.lockId || f.cid] && f.lock <= sp.lvl + (sv >= 75 ? 1 : 0)) { S.world.unlocked[f.lockId || f.cid] = 1; X.sfx?.('lock'); X.toast?.('The lock opens.'); if (f.owner) Gm.commit('lockpick', 0); } else { X.toast?.(f?.lock ? 'It is not strong enough for this lock.' : 'There is nothing locked in front of you.', 'warn'); ok = false; } }
     else if (sp.kind === 'mark') { S.mark = { cell: G.cell.id, x: p.x, z: p.z, back: G.cell.backTo }; X.toast?.('You will remember this place.'); }
     else if (sp.kind === 'return') { if (!S.mark) { X.toast?.('You have not marked anywhere.', 'warn'); ok = false; } else { V.poof(p.x, p.y + 1, p.z, sp.col); Gm.enterCell(S.mark.cell, { x: S.mark.x, z: S.mark.z, back: S.mark.back }); X.spellAt?.(sp, p); } }
-    if (!ok) { p.mp += cost; } else if (sp.illegal) Gm.commit('necromancy', 0);
+    if (!ok) p.mp += cost;
+    else { R.gain(sp.sch, 1.5 + cost * .22); if (sp.illegal) Gm.commit('necromancy', 0); }
     if (fxHas(p, 'invis') && sp.kind !== 'self') p.fx = p.fx.filter(f => f.id !== 'invis');
   } };
 }
@@ -524,7 +618,7 @@ export function moveToward(e, tx, tz, spd, dt, stop = .3) {
 function pickTarget(e) {
   const p = P(); let best = null, bd = 1e9;
   if (e.team !== 'summon' && (e.hostilePC || hostile(e, p)) && (perceives(e, p) || e.ai.alertT > 0)) { best = p; bd = dist(e, p); }
-  for (const o of G.ents) { if (o === e || o === p || o.dead || !hostile(e, o)) continue; const d = dist(e, o); if (d < bd && d < 20 && !G.cell.col.blocked(e.x, e.z, o.x, o.z)) { bd = d; best = o; } }
+  for (const o of G.ents) { if (o === e || o === p || o.dead || !hostile(e, o)) continue; const d = dist(e, o); if (d < bd && d < 20 && clearSight(e, o)) { bd = d; best = o; } }
   return best;
 }
 const packN = e => { let n = 0; for (const o of G.ents) if (o !== e && !o.dead && o.mk === e.mk && o.ai?.tgt === e.ai.tgt && Math.abs(o.x - e.x) < 10 && Math.abs(o.z - e.z) < 10) n++; return n; };
@@ -577,18 +671,21 @@ export function updateAI(e, dt) {
     if (d.yield && tgt === p && e.hp < e.hpMax * .18 && !e.yieldDone) { e.yieldDone = true; if (Math.random() < .7) { e.yielded = true; e.hostilePC = false; A.tgt = null; if (G.lockOn === e) G.lockOn = null; Gm.bark(e, pick(['I yield! I yield!', 'That is enough! Take it, take all of it!'])); return; } }
     if (d.ai === 'pack' && e.hp < e.hpMax * .2 && !e.fled) { e.fled = true; e.fx.push({ id: 'fear', mag: 1, t: 5, a: 0 }); return; }
     if (d.summons) A.sumT = (A.sumT ?? 5) - dt;
-    if (d.summons && A.sumT <= 0 && G.ents.filter(q => q.owner === e && !q.dead).length < 4) { A.sumT = 13; if (d.say) Gm.bark(e, d.say[1]); for (let i = 0; i < 2; i++) { const a = Math.random() * TAU, m = Gm.spawnMob(d.summons, e.x + Math.sin(a) * 3, e.z + Math.cos(a) * 3, {}); m.owner = e; m.hostilePC = e.hostilePC; m.ai.tgt = tgt; V.poof(m.x, m.y + 1, m.z, [.6, 1, .8]); } X.sfx?.('poof'); e.act = { name: 'castSelf', t: 0, dur: .8, hitU: 2 }; return; }
+    if (d.summons && A.sumT <= 0 && G.ents.filter(q => q.owner === e && !q.dead).length < 4) { A.sumT = 13; if (d.say) Gm.bark(e, d.say[1]); for (let i = 0; i < 2; i++) { const a = Math.random() * TAU, at = summonSite(e, a, 3), m = Gm.spawnMob(d.summons, at.x, at.z, {}); m.owner = e; m.hostilePC = e.hostilePC; m.ai.tgt = tgt; V.poof(m.x, m.y + 1, m.z, [.6, 1, .8]); } X.sfx?.('poof'); e.act = { name: 'castSelf', t: 0, dur: .8, hitU: 2 }; return; }
     if (ai === 'archer' || ai === 'caster') { const los = !G.cell.col.blocksBlow(e, tgt);
-      // One retreat step per frame. Face the target while backing away.
-      if (los && dt2 < 5.5) {
+      // An underground caster gets one short retreat per cast. Otherwise
+      // repeated frost hits can keep a pursuer just outside sword reach.
+      const stepLeft = !e.delveStep || (A.backTime || 0) < .48;
+      if (los && stepLeft && dt2 < (e.stairFight?.retreat ?? 5.5)) {
+        if (e.delveStep) A.backTime = (A.backTime || 0) + dt;
         const a = Math.atan2(e.x - tgt.x, e.z - tgt.z);
-        moveToward(e, e.x + Math.sin(a) * 4, e.z + Math.cos(a) * 4, spd * .9, dt);
+        moveToward(e, e.x + Math.sin(a) * 4, e.z + Math.cos(a) * 4, spd * (e.delveStep ? .62 : .9), dt);
         e.yaw = Math.atan2(tgt.x - e.x, tgt.z - e.z);
       } else if (dt2 > 17 || !los) moveToward(e, tgt.x, tgt.z, spd, dt, los ? 6 : .2); else { e.an.speed = 0; e.yaw += angDiff(e.yaw, Math.atan2(tgt.x - e.x, tgt.z - e.z)) * Math.min(1, dt * 8); }
-      if (e.cd <= 0 && los && dt2 < 24 && !(ai === 'caster' && fxHas(e, 'silence'))) { e.cd = rnd(1.8, 2.8); const sp = SPELLS[(ai === 'caster' && X.foeSpell?.(e, tgt)) || d.spell]; e.act = { name: ai === 'archer' ? 'shoot' : 'cast', t: 0, dur: ai === 'archer' ? .9 : .7, hitU: .6, tgt, shot: () => { if (tgt.dead) return; if (ai === 'archer') shoot(e, .8, 'arrow_iron', tgt); else bolt(e, { ...sp, dmg: d.dmg * (X.foeSpellK?.(e, sp) ?? 1) }, tgt); } }; if (ai === 'archer') e.aimT = .5; }
+      if (e.cd <= 0 && los && dt2 < 24 && !(ai === 'caster' && fxHas(e, 'silence'))) { if (e.delveStep) A.backTime = 0; e.cd = rnd(1.8, 2.8); const sp = SPELLS[(ai === 'caster' && X.foeSpell?.(e, tgt)) || d.spell]; e.act = { name: ai === 'archer' ? 'shoot' : 'cast', t: 0, dur: ai === 'archer' ? .9 : .7, hitU: .6, tgt, shot: () => { if (tgt.dead) return; if (ai === 'archer') shoot(e, .8, 'arrow_iron', tgt); else bolt(e, { ...sp, dmg: d.dmg * (X.foeSpellK?.(e, sp) ?? 1) }, tgt); } }; if (ai === 'archer') e.aimT = .5; }
       return; }
     // charge: a boar lowers its head from a way off
-    if (d.charge && !A.charge && dt2 > 5 && dt2 < 13 && e.cd <= 0 && Math.random() < dt * 1.2) { A.charge = { t: -.55, a: Math.atan2(tgt.x - e.x, tgt.z - e.z) }; V.mark(e.x, e.y + e.h + .3, e.z); X.sfx?.('growl'); }
+    if ((d.charge || e.stairFight?.charge) && !A.charge && dt2 > 5 && dt2 < 13 && e.cd <= 0 && clearSight(e, tgt) && Math.random() < dt * 1.2) { A.charge = { t: -.55, a: Math.atan2(tgt.x - e.x, tgt.z - e.z) }; V.mark(e.x, e.y + e.h + .3, e.z); X.sfx?.('growl'); }
     if (A.charge) { const c = A.charge; c.t += dt; if (c.t < 0) { e.an.speed = 0; e.yaw += angDiff(e.yaw, Math.atan2(tgt.x - e.x, tgt.z - e.z)) * Math.min(1, dt * 6); c.a = e.yaw; return; }
       const sp2 = spd * 2.3; e.x += Math.sin(c.a) * sp2 * dt; e.z += Math.cos(c.a) * sp2 * dt; const hitWall = G.cell.col.resolve(e, e.r); e.an.speed = sp2; e.yaw = c.a; if (Math.random() < dt * 20) V.dust(e.x, e.y, e.z, 1);
       if (!c.hit && dist(e, tgt) < e.r + tgt.r + .5 && openBlow(e, tgt)) {
@@ -599,7 +696,7 @@ export function updateAI(e, dt) {
       }
       if (c.t > .95 || hitWall) { A.charge = null; e.cd = 1.4; if (hitWall) e.stun = .8; } return; }
     if (!hum && e.cd > .5 && dt2 < reach * 3.2 && tgt === p && packN(e) >= 2) { e.circ = e.circ || (Math.random() < .5 ? 1 : -1); const ca = Math.atan2(e.x - tgt.x, e.z - tgt.z) + e.circ * .8; moveToward(e, tgt.x + Math.sin(ca) * reach * 2.3, tgt.z + Math.cos(ca) * reach * 2.3, spd * .8, dt, .3); e.yaw = Math.atan2(tgt.x - e.x, tgt.z - e.z); }      // a pack goes round you while it waits its turn
-    else if (dt2 > reach || !openBlow(e, tgt)) moveToward(e, tgt.x, tgt.z, spd * (d.ai === 'undead' ? 1 : 1.05), dt, dt2 > reach ? reach * .8 : .2); else { e.an.speed = 0; e.yaw += angDiff(e.yaw, Math.atan2(tgt.x - e.x, tgt.z - e.z)) * Math.min(1, dt * 8); if (e.cd <= 0) mobSwing(e, tgt, d); }
+    else if (dt2 > reach || !openBlow(e, tgt)) moveToward(e, tgt.x, tgt.z, spd * (dt2 > 9 && e.stairFight?.advance ? e.stairFight.advance : (d.ai === 'undead' ? 1 : 1.05)), dt, dt2 > reach ? reach * .8 : .2); else { e.an.speed = 0; e.yaw += angDiff(e.yaw, Math.atan2(tgt.x - e.x, tgt.z - e.z)) * Math.min(1, dt * 8); if (e.cd <= 0) mobSwing(e, tgt, d); }
     return;
   }
   if (n) return Gm.npcIdle(e, dt, spd);

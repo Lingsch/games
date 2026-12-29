@@ -6,7 +6,7 @@
 //   - Levitate, flight, slow fall, jump and water walking move you; detect life, the dead and treasure mark them
 //     through walls; reflect, absorb and resist magic turn spells; silence, frenzy, blind and sunder work on foes.
 import * as THREE from './three.js';
-import { G, S, X, dist, damp, rnd, clamp, angDiff } from './core.js';
+import { G, S, X, dist, damp, rnd, clamp } from './core.js';
 import { SPELLS, EFFECTS, ITEMS, TIER_NEED } from './data.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
@@ -36,7 +36,7 @@ X.castInput = (p, I, free) => {
 // ---------- the new kinds ----------
 X.selfKinds = { mass: 1, cleanse: 1, intervene: 1, dismiss: 1, tend: 1, transmute: 1, host: 1 };
 const lvCap = sv => 4 + sv * .22;
-function aimed(p, range = 22) { let t = G.lockOn && !G.lockOn.dead ? G.lockOn : null, bs = 1e9; if (!t) for (const e of G.ents) { if (e === p || e.dead) continue; const d = dist(e, p), a = Math.abs(angDiff(G.camYaw + Math.PI, Math.atan2(e.x - p.x, e.z - p.z))); if (d < range && a < .5 && d + a * 20 < bs) { bs = d + a * 20; t = e; } } return t; }
+
 const isUndead = e => !!(e.def?.undead || e.raised || e.def?.model?.[0] === 'spirit');
 function strip(t, power, src, dmg) {      // dispel one thing: its good effects, and it, if it was summoned and weaker than the spell
   let n = 0; t.fx = (t.fx || []).filter(f => { const good = EFFECTS[f.id]?.good; if (good && power > 0) { power -= Math.max(5, f.mag || 5); n++; return false; } return true; });
@@ -50,12 +50,12 @@ function endCommand(e) { e.cmdT = 0; e.team = e.cmdFrom || e.team; e.cmdFrom = n
 X.castKinds = {
   cleanse: (p, sp, mul) => { const cap = sp.mag * mul; let n = 0; p.fx = p.fx.filter(f => { const bad = EFFECTS[f.id]?.bad; if (bad && (f.mag <= cap || f.mag <= 1)) { n++; return false; } return true; }); V.heal(p.x, p.y, p.z, sp.col); X.sfx?.('heal'); X.toast?.(n ? `Lifted ${n} ${n === 1 ? 'thing' : 'things'} from you.` : 'Nothing on you to lift.', n ? '' : 'warn'); return n > 0; },
   dispel: (p, sp, mul) => { const pw = sp.mag * mul; X.sfx?.('cast');
-    if (sp.area) { let n = 0; for (const e of G.ents.slice()) if (e !== p && !e.dead && dist(e, p) < sp.area && e.team !== 'summon' && (e.hostilePC || C.hostile(e, p) || e.ai?.tgt === p)) n += strip(e, pw, p, sp.dmg); V.burst(p.x, p.y + 1, p.z, sp.col, 26, sp.area); return true; }
-    const t = aimed(p); if (!t) { X.toast?.('Nothing in front of you to dispel.', 'warn'); return false; } X.spellAt?.(sp, t); const n = strip(t, pw, p, sp.dmg); X.toast?.(n ? `${t.name || 'It'} loses ${n} ${n === 1 ? 'spell' : 'spells'}.` : `Nothing on ${t.name || 'it'} to dispel.`); if (t.t === 'npc' && t.law) Gm.commit('assault', 0, t); return true; },
+    if (sp.area) { let n = 0; for (const e of G.ents.slice()) if (e !== p && !e.dead && dist(e, p) < sp.area && e.team !== 'summon' && C.clearSight(p, e) && (e.hostilePC || C.hostile(e, p) || e.ai?.tgt === p)) n += strip(e, pw, p, sp.dmg); V.burst(p.x, p.y + 1, p.z, sp.col, 26, sp.area); return true; }
+    const t = C.aimedSpell(p, 22, true); if (!t) { X.toast?.('Nothing in front of you to dispel.', 'warn'); return false; } X.spellAt?.(sp, t); const n = strip(t, pw, p, sp.dmg); X.toast?.(n ? `${t.name || 'It'} loses ${n} ${n === 1 ? 'spell' : 'spells'}.` : `Nothing on ${t.name || 'it'} to dispel.`); if (t.t === 'npc' && t.law) Gm.commit('assault', 0, t); return true; },
   intervene: (p, sp) => { const d = doorTo(sp.dest === 'temple' ? 'in_temple' : 'in_registrar'); if (!d) { X.toast?.('Nothing answers here.', 'warn'); return false; }
     const b = d.b, ox = b ? d.x - b.x : 0, oz = b ? d.z - b.z : 1, L = Math.hypot(ox, oz) || 1; V.poof(p.x, p.y + 1, p.z, sp.col); X.sfx?.('poof');
     Gm.enterCell('vale', { x: d.x + ox / L * 2.4, z: d.z + oz / L * 2.4, yaw: Math.atan2(ox, oz) }); X.spellAt?.(sp, p); X.toast?.(sp.dest === 'temple' ? 'The Four bring you to their door.' : 'You stand at the Registrar\'s door.'); return true; },
-  command: (p, sp, mul, sv) => { const t = aimed(p, 20); const ok = t && (sp.cmd === 'beast' ? t.def?.beast : sp.cmd === 'undead' ? isUndead(t) : (t.t === 'npc' || t.def?.person || t.model?.kind === 'human') && !isUndead(t));
+  command: (p, sp, mul, sv) => { const t = C.aimedSpell(p); const ok = t && (sp.cmd === 'beast' ? t.def?.beast : sp.cmd === 'undead' ? isUndead(t) : (t.t === 'npc' || t.def?.person || t.model?.kind === 'human') && !isUndead(t));
     if (!ok) { X.toast?.('Nothing here it will work on.', 'warn'); return false; } if ((t.lvl || 1) > lvCap(sv) * mul * (sp.capK || 1) || t.def?.named) { X.toast?.(`${t.name} shrugs it off.`, 'warn'); return true; }
     if (!t.cmdT) { t.cmdFrom = t.team; t.cmdAngry = sp.cmd === 'person' || !!t.hostilePC; } t.team = 'summon'; t.cmdT = sp.dur * mul; t.hostilePC = false; if (t.ai) t.ai.tgt = null; X.spellAt?.(sp, t); V.burst(t.x, t.y + 1.2, t.z, sp.col, 12, 2.5); X.sfx?.('cast');
     if (t.t === 'npc' && t.law) Gm.commit('assault', 0, t); X.toast?.(`${t.name} fights for you, for now.`); return true; },
@@ -63,11 +63,11 @@ X.castKinds = {
   tend: (p, sp, mul) => { let n = 0; for (const e of G.ents) if (e.team === 'summon' && !e.dead && !e.follower && dist(e, p) < 30) { e.hp = Math.min(e.hpMax, e.hp + sp.amt * mul); if (e.timer !== undefined) e.timer += 20; V.heal(e.x, e.y, e.z, sp.col); n++; } X.sfx?.('heal'); if (!n) X.toast?.('Nothing of yours near to tend.', 'warn'); return n > 0; },
   transmute: (p, sp) => { if (!R.itemCount(sp.from)) { X.toast?.(`You carry no ${ITEMS[sp.from]?.name || 'ore'}.`, 'warn'); return false; } R.removeItem(sp.from, 1); R.addItem(sp.to, 1); V.magic(p.x, p.y + 1.2, p.z, sp.col, 10, .5); X.toast?.(`${ITEMS[sp.from].name} becomes ${ITEMS[sp.to].name}.`, 'loot'); return true; },
   mass: (p, sp, mul, sv) => { let n = 0; V.burst(p.x, p.y + .4, p.z, sp.col, 22, sp.area * 1.3); X.sfx?.('cast');
-    for (const t of G.ents) { if (t === p || t.dead || t.team === 'summon' || t.follower || dist(t, p) > sp.area * 1) continue; if (sp.only === 'beast' && !t.def?.beast) continue; if (sp.only === 'undead' && !isUndead(t)) continue;
+    for (const t of G.ents) { if (t === p || t.dead || t.team === 'summon' || t.follower || t.yielded || dist(t, p) > sp.area || !C.clearSight(p, t)) continue; if (sp.only === 'beast' && !t.def?.beast) continue; if (sp.only === 'undead' && !isUndead(t)) continue;
       if ((t.lvl || 1) > lvCap(sv) * mul * (sp.capK || 1) || (t.def?.named && sp.fx[0][0] !== 'blind')) continue; for (const f of sp.fx) { const cur = t.fx.find(q => q.id === f[0]); if (cur) cur.t = Math.max(cur.t, f[2]); else t.fx.push({ id: f[0], mag: f[1], t: f[2], a: 0 }); }
       if (sp.fx.some(f => f[0] === 'calm')) { t.hostilePC = false; if (t.ai) t.ai.tgt = null; } else if (t.t === 'npc' && t.law && !sp.illegal) Gm.commit('assault', 0, t); V.burst(t.x, t.y + 1.2, t.z, sp.col, 6, 1.5); n++; }
     if (!n) X.toast?.('Nobody near enough that it would work on.', 'warn'); return true; },
-  host: (p, sp, mul) => { const list = G.ents.filter(e => e.dead && !e.raised && e.t !== 'pc' && !e.def?.ghostly && dist(e, p) < 12).sort((a, b) => dist(a, p) - dist(b, p)).slice(0, sp.count || 3);      // Build 16.2: 'count', so the spell keeps its name (it showed as '3')
+  host: (p, sp, mul) => { const list = G.ents.filter(e => e.dead && !e.raised && e.t !== 'pc' && !e.def?.ghostly && dist(e, p) < 12 && C.clearSight(p, e)).sort((a, b) => dist(a, p) - dist(b, p)).slice(0, sp.count || 3);      // Build 16.2: 'count', so the spell keeps its name (it showed as '3')
     if (!list.length) { X.toast?.('Nobody here to ask.', 'warn'); return false; } for (const t of list) { t.dead = false; t.deadT = 0; t.hp = t.hpMax * .8 * Math.min(1.5, mul); t.team = 'summon'; t.hostilePC = false; t.raised = true; t.timer = sp.dur; t.loot = []; t.ai = { st: 'idle', t: 0 }; t.fx = []; X.spellAt?.(sp, t); V.poof(t.x, t.y + 1, t.z, sp.col); } X.sfx?.('poof'); return true; },
 };
 // ---------- moving ----------

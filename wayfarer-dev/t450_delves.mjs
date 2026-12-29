@@ -113,6 +113,10 @@ for (const [id,D,f,plan] of floors) {
     if(e.mk==='bigspider') assert.ok(e.def.loot.every(([id])=>id!=='x_queensac'));
     if(e.mk==='pirate' || e.mk==='piratebow') assert.ok(C.hostile(e,G.player));
   }
+  const mini=G.ents.find(e=>e.mini);
+  if(mini && id==='kell') assert.equal(mini.hpMax,448);
+  if(mini && id==='warshaft') assert.equal(mini.hpMax,407);
+  if(mini && id==='catacombs') assert.equal(mini.hpMax,202);
   if (process.env.WF_ATLAS) console.log('FLOOR '+JSON.stringify({id,cid,f,total:D.floors,title:D.name,theme:D.theme,name:d.name,
     map:plan.map,clue:d.clue,lock:d.lock,cache:d.cache,mark:d.mark,hint:d.hint,
     items:T.cache.items.map(([id,n])=>[ITEMS[id].name,n]),
@@ -159,6 +163,16 @@ for (const [id,D,f,plan] of floors) {
     const was=count(); use(lamp); use(lamp); assert.equal(count(),was+1); runes++;
   }
 }
+// The rest supply is a single grant, including after a save and reload.
+Gm.enterCell('toll_d1');
+const countStamina=()=>R.itemCount('p_stam');
+const beforeRest=countStamina();
+const fire=()=>G.cell.objs.find(o=>o.name==='A Fire Somebody Left');
+assert.equal(G.ents.find(e=>e.mini).hpMax,108);
+use(fire());
+assert.equal(countStamina(),beforeRest+1);
+saveAndLoad();use(fire());
+assert.equal(countStamina(),beforeRest+1);
 assert.ok(MOBS.bigspider.loot.some(([id])=>id==='x_queensac'));
 Gm.enterCell('catacombs_d1'); saveAndLoad();
 assert.ok(G.cell.dv.seam.open && G.cell.dv.gates.every(g=>g.open && g.col.off));

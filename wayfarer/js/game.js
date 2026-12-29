@@ -238,7 +238,13 @@ export function usePower() {
 }
 export function toggleLock() {
   const p = G.player; if (G.lockOn) { G.lockOn = null; return; } let best = null, bs = 1e9; const yaw = G.camYaw + Math.PI;
-  for (const e of G.ents) { if (e === p || e.dead || e.team === 'summon') continue; const d = dist(e, p), a = Math.abs(angDiff(yaw, Math.atan2(e.x - p.x, e.z - p.z))); if (d > 24 || a > 1.1) continue; const s = d + a * 12 - (e.hostilePC || C.hostile(e, p) ? 14 : 0); if (s < bs) { bs = s; best = e; } }
+  for (const e of G.ents) {
+    if (!C.canAim(p, e, 24)) continue;
+    const a = Math.abs(angDiff(yaw, Math.atan2(e.x - p.x, e.z - p.z)));
+    if (a > 1.1) continue;
+    const score = dist(e, p) + a * 12 - (e.hostilePC || C.hostile(e, p) ? 14 : 0);
+    if (score < bs) { bs = score; best = e; }
+  }
   G.lockOn = best; if (best) X.sfx?.('ui');
 }
 
@@ -714,10 +720,10 @@ function animEnt(e, dt) {
   const gy = e === p && (p.swim || p.boat) ? -50 : G.cell.hgt(e.x, e.z); e.shadow.position.set(e.x, gy + .06, e.z); lean(e); const s = (e.r || .4) * 3.1 * (e.dead ? 1.4 : 1); e.shadow.scale.set(s, 1, s);
 }
 function updateCamera(dt) {
-  const p = G.player, I = G.input, c = G.cell, cam = G.cam; const ls = [.6, 1, 1.5][S.opts?.look ?? 1]; G.camYaw -= I.camDX * .0055 * ls; G.lookT = (G.lookT || 0) + Math.abs(I.camDX) * .0055 * ls; G.camPitch = clamp(G.camPitch + I.camDY * .0042 * ls * (S.opts?.invY ? -1 : 1), X.fpPitch?.() ? -1.35 : c.dungeon ? .3 : -.3, X.fpPitch?.() ? 1.35 : 1.3); I.camDX = I.camDY = 0; G.camDist = clamp(G.camDist * (1 + I.zoom * .12), 2.2, c.outdoor ? 12 : 15); I.zoom = 0;
+  const p = G.player, I = G.input, c = G.cell, cam = G.cam; const ls = [.6, 1, 1.5][S.opts?.look ?? 1]; G.camYaw -= I.camDX * .0055 * ls; G.lookT = (G.lookT || 0) + Math.abs(I.camDX) * .0055 * ls; G.camPitch = clamp(G.camPitch + I.camDY * .0042 * ls * (S.opts?.invY ? -1 : 1), X.fpPitch?.() ? -1.35 : c.dungeon ? .3 : -.3, X.fpPitch?.() ? 1.35 : 1.3); I.camDX = I.camDY = 0; G.camDist = clamp(G.camDist * (1 + (I.zoom || 0) * .12), 2.2, c.outdoor ? 12 : 15); I.zoom = 0;
   X.bowFrame?.(dt); if (X.camMode?.(dt, cam)) { U.uCamPos.value.copy(cam.position); U.uSee.value.set(cam.position.x, cam.position.y, cam.position.z, 0); X.cutCam?.(cam); return; }
   const ak = X.aimK?.(dt) || 0, fk = X.fightView?.(dt) || 0, [fvx, fvz] = X.fightAt?.() || [0, 0];      // a foe close ahead: the view lifts, and looks between the two of you (melee.js)
-  const t = G.lockOn; if (t) { if (t.dead || t.gone || dist(t, p) > 34) G.lockOn = null; else G.camYaw += angDiff(G.camYaw, Math.atan2(p.x - t.x, p.z - t.z) + (X.fightSide?.(t) || 0)) * (1 - Math.exp(-4.5 * dt)); }
+  const t = G.lockOn; if (t) { if (!C.canAim(p, t, 34)) G.lockOn = null; else G.camYaw += angDiff(G.camYaw, Math.atan2(p.x - t.x, p.z - t.z) + (X.fightSide?.(t) || 0)) * (1 - Math.exp(-4.5 * dt)); }
   const ca = X.camAt?.(); if (ca) { camT.x = damp(camT.x, ca.x, 9, dt); camT.z = damp(camT.z, ca.z, 9, dt); camT.y = damp(camT.y, ca.y, 9, dt); } else { camT.x = damp(camT.x, p.x + fvx, 16, dt); camT.z = damp(camT.z, p.z + fvz, 16, dt); camT.y = damp(camT.y, p.y - fk * .25 + (p.sneak ? 1.2 : 1.55) * p.model.L.h + (p.swim ? .5 - 1.2 * Math.min(1, (p.diveD || 0) / 1.2) : p.ride ? .45 : p.glide ? .45 : 0), 10, dt); }
   const pit = G.camPitch + Math.max(0, (X.fightPitch?.() ?? .54) - G.camPitch) * fk, cp = Math.cos(pit), dx = Math.sin(G.camYaw) * cp, dy = Math.sin(pit), dz = Math.cos(G.camYaw) * cp; let d = G.camDist + (4.1 - G.camDist) * ak;      // Build 12.3: further back while aiming, so the archer and the bow both read
   let lift = 0, wall = false;       // outdoors a wall behind you pulls the view in, and lifts it so your own head is not all you see; underground the view stays high, over the walls

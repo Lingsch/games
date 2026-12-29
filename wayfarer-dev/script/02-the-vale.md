@@ -735,7 +735,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `tut·38abdb`: The spikes come in waves: watch one go round, then cross. R rolls. The key on the plinth opens the door.
 - `tut·e4a5e1`: Three cold braziers. There is flint and steel in your pack, and a fire spell works too. Walk up to each and light it; the gate opens when all three burn.
 - `tut·beaf2a`: A stone block and a brass plate. Walk into the block and keep walking: it slides one pace at a time. Put it on the plate.
-- `tut·c10b51`: The turnkeys' fire. Sitting by one mends you and passes an hour. The game saves by itself; System has "Save now". Read what is on the stand.
+- `tut·534c25`: Sit by the fire for an hour to recover and save. Check under the bedroll for supplies. Read what is on the stand.
 - `tut·7db02c`: Plates in the floor fire darts along their row a moment after you step on them. Step off the line, roll, or hold the shield button.
 - `tut·6973f9`: Plates in the floor fire darts along their row a moment after you step on them. Step off the line, roll (R), or hold block (right mouse or K).
 - `tut·08107e`: Watch the ring at his feet. Red means a heavy blow. When the ring draws tight and turns white, raise your shield or roll. Hit back while it’s green. If he yields, you can leave.
@@ -6046,7 +6046,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `college·057d8b`: Edda Fenwick took me as a student at the Vale house of the Ashlar College, in Harron's place.
 - `college·ee86e2`: Sit down. It works for me as well, only that it is slower. First you choose how it is to leave you, and then what it is to do. He used to hum while they were choosing. I will not do that.
 
-### combat.js (38 lines)
+### combat.js (39 lines)
 - `combat·641a52`: It goes straight through. You need silver, or else magic.
 - `combat·6427a1`: Guard broken.
 - `combat·3554fd`: A shield-bearer. Nothing gets past the front: break the guard with a held blow, stagger them, or get round the side.
@@ -6071,6 +6071,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `combat·5ff6a2`: A side-hop. The blow goes wide. Now hit back!
 - `combat·79cc3b`: You have nothing in your hand to throw.
 - `combat·26412b`: There is no room for the throw.
+- `combat·70ffa9`: Sneak attack, ${mult} times the harm
 - `combat·f9378b`: No spell readied.
 - `combat·96f29e`: ${sp.n} is above your ${SKILLS[sp.sch]?.n || sp.sch} rank: four times the mana.
 - `combat·8c82eb`: Not enough mana.
@@ -7686,7 +7687,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `deepwords·196693` seen: I have not been asked to go in here. I could go in all the same.
 - `deepwords·dd9635` done: There is nothing more down there for me.
 
-### delve.js (159 lines)
+### delve.js (162 lines)
 - `delve·7db957` name: The Cells under the Old Toll-House
 - `delve·70063e` name: The Catacombs
 - `delve·be5c34`: The Sexton Who Stayed
@@ -7835,6 +7836,9 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `delve·24ccce`: Rain, a strip of the Kingsroad, and the lights of Halwick a mile off. The bars are as thick as your wrist. Not that way.
 - `delve·26c089`: Not with something hunting you.
 - `delve·159ed7`: You sit an hour by the fire. Everything hurts less.
+- `delve·f7a1d5`: You rest an hour. Somebody left eight iron arrows under the bedroll.
+- `delve·879e54`: You rest an hour. You find two mana draughts under the bedroll.
+- `delve·9f2b82`: You rest an hour. You find a stamina draught under the bedroll.
 - `delve·8425fc`:  A second click comes from the copper wall.
 - `delve·995032` name: Up to the passages
 - `delve·c9483f`: ${boss.name} stands between you and the stair.
@@ -11800,7 +11804,12 @@ Gd groundHere(vec3 tint){
 - `need·82552d`: I count wrong about once a week. It is always one.
 - `need·c6653b`: About that loaf
 
-### news.js (578 lines)
+### news.js (583 lines)
+- `news·f2ef09`: Under the bedroll
+- `news·4e4ea2`: Rest at the turnkeys’ fire before you face the Gaoler. There’s a bundle under the bedroll. An archer finds arrows, a fire caster finds mana draughts and the rest find a stamina draught.
+- `news·fb81a7`: The Gate Sergeant at Fort Kell and the Shift-Captain in the War Shaft go down sooner. The Sexton and the Kiln-Father put up more of a fight. Watch for a charge and step aside near a pillar.
+- `news·b606a5`: A silver bow can strike a ghost with a plain arrow. Weapon runes travel with the shot. If your target ducks behind a closed gate, the lock breaks.
+- `news·7d4d56`: With the third Block perk, face the archer and raise your guard just as the arrow reaches you. Keep some stamina in reserve. Use Gust to send a spell back.
 - `news·5c2497`: The gaoler’s second purse
 - `news·c22933`: The gaoler took more than his share. Look for his toll weights in the room with your gear. You’ll see the same copper work in other places underground.
 - `news·4b528e`: Explore new paths through the Vale and the regions beyond it. A fire gives you room to plan. Archers watch the aisles and guards wait around corners. Draw them out one at a time.
