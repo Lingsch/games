@@ -49,7 +49,7 @@ function button(id,text,hot=false){
 
 // The only inputs are snapshots of earlier payments. Replaying or advancing
 // the glass has no access to the player's cash or to the settlement function.
-export function presentation({ticket,view,fast,quick,clack,onPaid,onExit,onDetails}){
+export function presentation({ticket,view,fast,quick,clack,onPaid,onExit,onDetails,onTotal,onReplay}){
  const {id,event:e,base,gross,history,after}=ticket,preview=e?.source==='preview';
  const kind=e?.type,hold=kind==='hold';
  const plays=stops(e).map(f=>hold?{...f,unit:e.unit}:f),count=plays.length;
@@ -116,7 +116,12 @@ export function presentation({ticket,view,fast,quick,clack,onPaid,onExit,onDetai
    meter('play',count?(trigger?'Free spins':'Bonus'):pot?(id===666?'Extra':'Pot'):'Machine',money(left),left>0);
    meter('sum',preview?'Example win':replay?'Already paid':'Total paid',money(gross),gross>0);
    const lost=count&&bonus===0;
-   const message=id===1&&!ticket.r?.win?(lost?(gross?'Free spins paid $0':'No win · $0 paid'):money(gross)+' paid to balance'):ticket.result;
+   const message=id===1&&!ticket.r?.win&&lost&&!pot?(gross?'Free spins paid $0':'No win · $0 paid'):ticket.result;
+   // After the final free game, put the three winning symbols back under
+   // the jackpot banner. The original round remains available via Replay.
+   if(id===1&&ticket.r?.win&&count&&!replay){
+     glass.hidden=true;view.setReels(ticket.reels,0)
+   }
    put('caption',preview?'Preview · No money added':history?'Replay · Already paid':message);
    put('breakdown',breakdown(ticket));
    put('credit',preview?'Your balance is unchanged':history?money(gross)+' credited earlier':cashLine);
@@ -124,9 +129,11 @@ export function presentation({ticket,view,fast,quick,clack,onPaid,onExit,onDetai
    button('left',count?'Replay':history||id===1?'Rules':'Story');
    button('play',ticket.exit,true);
    button('right',count?'Details':'Payout');
+   onTotal?.(replay);
    speak()
  }
  function start(again=false){
+   if(again)onReplay?.();
    clear();replay=history||again;finished=paused=false;
    i=running=0;remaining=ticket.plays+(e?.extra?1:0);
    awarded=ticket.plays;

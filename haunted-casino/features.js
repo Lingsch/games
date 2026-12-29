@@ -54,7 +54,7 @@ const asCash=n=>Math.round(n*100)/100;
 const lookup=new WeakMap();
 export function profile(s,id){
  if(id===666)return {id,type:'reels',name:'The Devil’s share',style:'Final contract',rule:'Every spin shows 666. Win the contract to collect six additional stakes once.',chance:0,extra:0,jackpot:0,plays:0,minimum:6};
- const st=init(s),lv=st.levels,tag=s.won.length+'-'+lv[0]+'-'+lv[1]+'-'+lv[2];
+ const st=init(s),lv=st.levels,tag=s.won.length+'-'+lv[0]+'-'+lv[1]+'-'+lv[2]+'-'+(s.fate?.deaths||0);
  let cache=lookup.get(st);
  if(!cache||cache.tag!==tag){
    const inc=lv.map((n,k)=>Math.min(limit,n)*upgrades[k][2]);
@@ -65,8 +65,11 @@ export function profile(s,id){
    }
    cache={tag,inc,profiles:[]};lookup.set(st,cache);
  }
- const d=definitions[id];
- return cache.profiles[id]??(cache.profiles[id]={...d,chance:(d.chance+cache.inc[0])/100,extra:(d.extra+cache.inc[1])/100,jackpot:(d.jackpot+cache.inc[2])/100})
+ // At Last Call luck opens the gate. Puzzle cabinets already pay on
+ // a correct solution, so their luck affects the bonus-round roll instead.
+ const d=definitions[id],luck=id===1?0:s.fate?.luck[id]||0;
+ const chancePoints=d.chance+cache.inc[0]+luck;
+ return cache.profiles[id]??(cache.profiles[id]={...d,chancePoints,chance:Math.min(100,chancePoints)/100,extra:(d.extra+cache.inc[1])/100,jackpot:(d.jackpot+cache.inc[2])/100})
 }
 export function pot(s,id){
  const n=init(s).seats[id]?.dry||0;

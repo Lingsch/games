@@ -5,24 +5,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#151612">
 <title>Dead Man’s Luck</title>
-<link rel="modulepreload" href="game.js?v=100">
+<link rel="modulepreload" href="game.js?v=110">
 <link rel="modulepreload" href="iron.js?v=100">
-<link rel="modulepreload" href="engine.js?v=070">
+<link rel="modulepreload" href="engine.js?v=110">
 <link rel="modulepreload" href="walk.js?v=090">
 <link rel="preload" as="image" href="symbols.webp">
-<link rel="stylesheet" href="style.css?v=100">
+<link rel="stylesheet" href="style.css?v=110">
+<link rel="stylesheet" href="showtime.css?v=110">
 <link rel="icon" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dead Man’s Luck">
-<meta name="description" content="Win 666 jackpots in a haunted casino. Free the guests, put them to work and beat the Devil’s Bargain.">
+<meta name="description" content="Pay your eternal debt in Hell, one jackpot at a time. Free the guests, put them to work and beat the Devil’s Bargain.">
 </head>
 <body>
 <section id="startup" role="status">
  <div>Dead Man’s Luck</div>
  <p id="status">Opening the casino…</p>
  <noscript>This game needs JavaScript. Open the game in Safari or another browser.</noscript>
- <a id="retry" href="https://lingsch.github.io/games/haunted-casino/?v=100">Open on GitHub Pages</a>
+ <a id="retry" href="https://lingsch.github.io/games/haunted-casino/?v=110">Open on GitHub Pages</a>
 </section>
 <main id="stage" inert aria-label="Dead Man’s Luck">
  <header>
@@ -34,8 +35,22 @@
   </button>
   <button data-do="sound" id="volume" aria-label="Mute effects"></button>
  </header>
+ <div id="lives" hidden>
+   <div id="lifeMeter"><span id="slotsLeft"></span><div id="lifeDots" aria-hidden="true"></div></div>
+   <span id="luckValue"></span>
+ </div>
+ <div id="sparks" aria-hidden="true"></div>
  <button id="handle" aria-label="Pull lever" data-do="play"></button>
  <section id="feature" hidden aria-label="Cabinet payout">
+   <div id="winnings" hidden role="status" aria-live="polite">
+     <div class="winged">
+       <div class="showLights" aria-hidden="true"></div>
+       <div id="awardTitle"></div>
+       <div id="yourPrize">You win <strong id="prizeCash"></strong></div>
+       <div class="showLights" aria-hidden="true"></div>
+     </div>
+   </div>
+   <div id="debtDue"></div>
    <div id="rack" aria-hidden="true"></div>
    <div id="roundName"></div>
    <canvas id="glass" hidden width="1" height="1" role="img" aria-label="Bonus play"></canvas>
@@ -89,6 +104,36 @@
  </nav>
  <div id="toast" role="status"></div>
 </main>
+<dialog id="curtain" aria-labelledby="sceneHeading">
+  <div class="backcloth" aria-hidden="true"></div>
+  <div id="embers" aria-hidden="true"></div>
+  <article id="arrival">
+    <img id="sign" src="sign.webp" alt="Dead Man’s Luck" width="1152" height="384">
+    <div id="conversation">
+      <div class="engraving">Hell’s gaming hall</div>
+      <h1 id="sceneHeading">“I hate slot machines.”</h1>
+      <p>“We know,” says the dealer.<br>“That’s why you’re here.”</p>
+      <div class="contract">Your eternal debt <b>666 jackpots</b></div>
+      <p class="terms">Win one at every machine to get out of Hell.</p>
+      <button class="embossed" data-do="arrive" id="arrive">Take a seat</button>
+      <div class="smallprint" id="firstBet">Last Call &nbsp; ◆ &nbsp; Five spins</div>
+    </div>
+  </article>
+  <article id="obituary" hidden>
+    <div class="medallion" aria-hidden="true"></div>
+    <div id="certificate">
+      <div class="engraving" id="number"></div>
+      <h1 id="deathTitle">You died</h1>
+      <div id="reason"></div>
+      <p id="dealer"></p>
+      <div class="seal"><strong>+1% Luck</strong><span id="blessed"></span></div>
+      <div id="oddsChange"></div>
+      <p id="lesson"></p>
+      <button class="embossed" data-do="respawn" id="respawn">Respawn</button>
+    </div>
+  </article>
+  <button id="sceneAudio" data-do="sceneaudio" aria-label="Mute effects"></button>
+</dialog>
 <dialog id="panel" aria-labelledby="heading"><button aria-label="Close" id="close" data-do="close">×</button><div id="inner"></div></dialog>
 <script type="module">
 const status=document.getElementById('status'),retry=document.getElementById('retry');
@@ -96,13 +141,14 @@ const slow=setTimeout(()=>{status.textContent='Still loading the casino…';retr
 try{
  let sync=null;
  try{
-  await import('../sync.js');
-  if(window.RodSync?.key()){
+  const trial=new URLSearchParams(location.search).has('trial');
+  if(!trial)await import('../sync.js');
+  if(!trial&&window.RodSync?.key()){
    await window.RodSync.start({game:'haunted-casino',keys:['dead-mans-luck-1']});
    sync=window.RodSync
   }
  }catch{}
- await import('./game.js?v=100');
+ await import('./game.js?v=110');
  document.getElementById('startup').remove();
  document.getElementById('stage').removeAttribute('inert');
  try{sync?.arm()}catch{}
