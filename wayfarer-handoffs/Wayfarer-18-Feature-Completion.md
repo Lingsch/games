@@ -48,6 +48,22 @@ Approved development queue, December 27, 2026 CT. [Gameplay handoff](Wayfarer-03
 
 **Following the milestone.** Finish Switch HD consistency, animation and clipping, writing and sound polish, native PC packaging, performance tuning, extended balance runs and release preparation. Any presentation problem that prevents play belongs in the earlier fixes.
 
+## Build 18.28.11 • December 28, 2026 CT
+
+[Release 3e761fc](https://github.com/Lingsch/games/commit/3e761fcc906cf7d40f1d8e862e37909957cb83cc) · [Reproduction and remaining checks](https://github.com/Lingsch/games/blob/3e761fcc906cf7d40f1d8e862e37909957cb83cc/wayfarer-dev/feature-18.28.11.md) · [Pages deployment](https://github.com/Lingsch/games/actions/runs/52437598334)
+
+**Campaign.** One Fair Sellsword went from the creator to a regional ending through the actual toll-house, returning the notes, keeping the ward, taking Harron’s challenge, walking the Cinderlands and clearing both Emberdeep floors. A clean repeat produced identical checkpoint logs. The run spent the last supplies and finished all eleven eastern quests. The saved title, equipment, depleted stock and one-time payment were verified after reload. The route used scripted movement, game actions, accelerated travel and disposable saves. No level, item, clock or quest grants were used. Early attempts died at Sorrel, the Ember Lord and the Titan. The other branches and the world ending remain open.
+
+**Release checks.** The new controller and timing suite passed 58 checks in software Chromium. Sixteen tests cover ownership and merchant inventory. Eight cover same-day world events and the 70 percent threshold. The long world suite passed all 90 scenarios. An additional runtime audit checked 8,651 references after loading the game modules. Spikes and blades now have independent hit cycles. A trap killing a companion no longer creates a false murder charge.
+
+**Next work.** Verify the other eastern branch and a continuous Vale fall and escape, carry an earned world victory through New Game Plus, and resolve rival calamity succession. Check the new System performance readout on hardware with full art and a physical controller. Finish the outstanding Writing reviews. 18.29 and 19.0 stay open. No percentage is inferred from the count of tests.
+
+### Intervening releases
+
+* [18.28.7 and 18.28.8](https://github.com/Lingsch/games/commit/75bba3e0fc7b19b5ed02bfb79ffea6b41c1581a8) improved quest directions and exits, protected one-time payments, restored paid stock and checked mixed combat.
+* [18.28.9](https://github.com/Lingsch/games/commit/71e69d6880ea9de56754ca2810f738322d7cc575) changed all 27 named dungeon approaches and the Far Lands generator. It added clues, hidden paths, encounter placement and persistent shortcuts.
+* [18.28.10](https://github.com/Lingsch/games/commit/c72d0b00507be451832f5fb57fdf35c950e822a2) addressed supply budgets, guardians, cover and weapon properties. The 243 scripted floor checks used separate dungeon starts. The 18.28.11 campaign checks one character’s resource budget across the regions instead.
+
 ## Build 18.28.1 • December 27, 2026 CT
 
 [Release 09eb44d](https://github.com/Lingsch/games/commit/09eb44d9673c71b344dd7e69d2b9acf295ec8ccb) on main and gh-pages. [Pages deployed successfully](https://github.com/Lingsch/games/actions/runs/52089833300). Continue preserves the choice to Wake up or Skip. The cell door and recovered starter kit survive a browser reload. A dungeon fire processes the hour through the shared time system, then saves the recovered resources. [Tests and reproduction notes](https://github.com/Lingsch/games/blob/09eb44d9673c71b344dd7e69d2b9acf295ec8ccb/wayfarer-dev/campaign-18.28.1.md).
@@ -122,6 +138,6 @@ In 155 realm simulations, 154 reached a finale trigger by day 600 and one on day
 
 The new index reflects existing answers. The Writing ledger still has four batches closed with gaps, four without reports and one awaiting retest. No pending writing was approved. The new tests use disposable profiles. The art checkout was partial, and software rendering does not establish PC performance.
 
-**Open sign-off.** The current build queue is listed above. Reserve 19.0 for the completed audit.
+**Open sign-off.** See 18.28.11 above for current results and unresolved checks. Reserve 19.0 for the completed audit.
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
