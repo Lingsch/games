@@ -1,5 +1,17 @@
 # Wayfarer | 03 • Gameplay & Engineering
 
+## Build 18.28.11 • December 28, 2026 CT
+
+[Release 3e761fc](https://github.com/Lingsch/games/commit/3e761fcc906cf7d40f1d8e862e37909957cb83cc) covers 36 verified files on main and gh-pages. [Pages deployment](https://github.com/Lingsch/games/actions/runs/52437598334) · [Test commands, results and rollback](https://github.com/Lingsch/games/blob/3e761fcc906cf7d40f1d8e862e37909957cb83cc/wayfarer-dev/feature-18.28.11.md) · [Current roadmap](Wayfarer-18-Feature-Completion.md)
+
+**Playthrough.** Rowan, a Fair Sellsword on seed 100042, completed all eleven Cinderlands quests after starting in the creator. Recovering the notes and personally taking custody of the ward allows an early challenge with a warning and a refusal. Keep the level-six route. Sorrel exhausted the pack. The Ash Circle arrival left 14 HP. Thrain’s new Deepforge inventory let Rowan sell the original sword and buy a fire ward and two healing draughts. Both floors, the Kiln-Father, Ember Lord and Titan fell. The Hydra-Speaker title, basalt armor, Cinderblade and 805 coins survived reload. The campaign uses scripted targeting and dialogue, accelerated travel and serialized saves between processes. A second run produced an identical log for this regional route. Run node wayfarer-dev/t453_campaign.mjs from the repository root for a repeat.
+
+**Other repairs.** Preserve ownership through paired equipment, confiscation, lamp changes, transmutation and both arrows. Pickpocket and corpse loot use existing goods. A raised body cannot roll another reward. Dungeon trap hits are per plate or blade per pass. Witnesses no longer blame the player for a companion’s death by these traps. Alliances, oaths and town transfers record the first 70 percent crossing without waiting overnight. Combat can still delay the introduction. Existing save version remains 2.
+
+**Controls.** Controller View opens quick actions. LB and the right stick point at detailed objects. Y examines, B returns, RT moves, and the directional pad rotates. Hold X to lift where offered. At a lock hold A or RT. System now shows startup and recent frame intervals by context. Menu timing is for input updates. Local Chromium passed 58 input, viewer, lock and timing checks with simulated pad states. Physical controls, frame pacing and a complete art checkout still need PC verification.
+
+**Follow-up.** Revisit the Titan branch, a full Vale loss and escape, the world ending and second life. A defeated calamity with an active front can return. Closing or transferring that front changed established outcomes, and forced submission extended one small-world result to day 35,608. Keep these experiments out of production until succession and active Long War objectives agree. The script index is current. New text awaits Writing review. Keep 18.29 and 19.0 open.
+
 ## Build 18.28.10 • December 28, 2026 CT
 
 [Dungeon combat and supplies c72d0b0](https://github.com/Lingsch/games/commit/c72d0b00507be451832f5fb57fdf35c950e822a2) is on main and gh-pages. The commit matched all 16 staged files. [Pages deployed the build](https://github.com/Lingsch/games/actions/runs/52428478594). The public title and What’s new both showed 18.28.10. The full 18.29 release check remains separate. A rollback can revert this commit on both branches without a save migration.
@@ -180,7 +192,7 @@ The Ossuary guardian is still the named 208-HP wraith after Wait, blocks descent
 
 ## Current status
 
-**December 28, 2026 CT.** Build 18.28.10 is live on both release branches. See the dungeon combat tests and compatibility notes above.
+**December 28, 2026 CT.** Build 18.28.11 is live on both release branches. See the repeated Fair campaign and remaining release checks above.
 
 ### Previous status through 18.11
 
@@ -385,5 +397,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-25 | 18.4 through 18.11 live at [c61d5ad](https://github.com/Lingsch/games/commit/c61d5ad45aed55a75cd2c35f6ba75b55e7130423). Four regional storylines and all final choices checked across accelerated runs. [Regional tests and script changes](https://github.com/Lingsch/games/blob/9378840740cc273ee3d942f59e92f35d42559af5/wayfarer-dev/cycle-18.9-18.10.md) | Gameplay and Art own the next PC check. Writing has the changed lines. |
 | 2026-12-28 | [18.28.9](https://github.com/Lingsch/games/commit/71e69d6880ea9de56754ca2810f738322d7cc575) published and verified on the live title screen. All 27 named approaches, Far Lands generator, saves and in-game map checked. | Gameplay checks complete PC combat routes, Art reviews sightlines and Writing has the regenerated script. |
 | 2026-12-28 | [18.28.10](https://github.com/Lingsch/games/commit/c72d0b00507be451832f5fb57fdf35c950e822a2) published. All 243 final scripted floor attempts cleared across three builds. | Gameplay checks PC combat feel and blind discovery in the 18.29 release pass. |
+| 2026-12-28 | [18.28.11](https://github.com/Lingsch/games/commit/3e761fcc906cf7d40f1d8e862e37909957cb83cc) published. Earned eastern ending and restored rewards repeated from creation. | Hardware, other campaign routes, rival succession, world finale and Writing remain open. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
