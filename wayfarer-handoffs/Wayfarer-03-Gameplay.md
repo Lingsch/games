@@ -1,5 +1,19 @@
 # Wayfarer | 03 • Gameplay & Engineering
 
+## Build 18.28.12 • December 29, 2026 CT
+
+[Release 9a6e25f](https://github.com/Lingsch/games/commit/9a6e25fa3cd09be5ebd9f9dd0fedbaa0d4cbc84c) · [Test instructions, results and rollback](https://github.com/Lingsch/games/blob/9a6e25fa3cd09be5ebd9f9dd0fedbaa0d4cbc84c/wayfarer-dev/feature-18.28.12.md) · [Pages deployment](https://github.com/Lingsch/games/actions/runs/52469512686)
+
+**Campaign.** A Fair Sellsword followed the ward route from creation through both Emberdeep floors. Three continuations from the same earned decision completed all eleven eastern quests and preserved the one-time 800 coin payment. The neutral route went through the three Titanheart floors and the War-Engine. The compass distinguishes the throne from the opening. Binding the Hydra consumes the chain and corrects older victories. No damage or health changes were needed.
+
+**The Vale.** A separate creator run left all storylines open. The wizard came on day 37, the escape was saved and reloaded, and 18 displaced residents arrived in Saltmarrow. Rose passed tracking to Brina. Regional consequences and the pace unlock arrived on day 67 and persisted on day 68. Keep existing due dates. Only escapes saved with the new pending flag can be restored reliably.
+
+**World and next life.** Seed 100042 reached 178 of 254 lands on day 433. The Makers story began through the usual threshold. The personal signature on day 436 unlocked The Undersigned. Both dates repeated. Each of the ten new starts preserved the original slot. All four occupied starts took envoy work. One completed the well purchase and a repeated report paid once. Interrupted arrivals resume, duplicate finishes cannot increase the victory count and older victors cannot replace the latest carryover. Reopen a victorious save to restore a missing carryover profile.
+
+**Regression.** Ninety world scenarios, 16 rival checks, eight persistence checks, 176 assignment destinations and 32 old assignment repairs passed. A defeated front closes or serves its conqueror. Protect the last foothold needed for active service and specific Long War objectives. Do not override a liberated town. The 36,000-day contested world still had no false victory. Structural coverage includes 27 named dungeon floors and 650 generated samples. Chromium passed 58 simulated controls checks. The registry test checked 8,652 references with zero invalid. The script index, Vale and shared Far Lands extracts changed. Writing review stays open.
+
+**Next.** Start with the rest of the Salt Coast from Rose, then the Red Reach and Thornwild branches. Track all four Vale decisions and combat paths through the Makers separately. These runs used automated inputs, accelerated time, disposable saves and shortcuts between late-game destinations. No human elapsed time or hardware results are implied. Original player save samples, full-art PC frame timing, physical controllers, Writing and Director sign-off remain open. Keep 18.29 and 19.0 reserved.
+
 ## Build 18.28.11 • December 28, 2026 CT
 
 [Release 3e761fc](https://github.com/Lingsch/games/commit/3e761fcc906cf7d40f1d8e862e37909957cb83cc) covers 36 verified files on main and gh-pages. [Pages deployment](https://github.com/Lingsch/games/actions/runs/52437598334) · [Test commands, results and rollback](https://github.com/Lingsch/games/blob/3e761fcc906cf7d40f1d8e862e37909957cb83cc/wayfarer-dev/feature-18.28.11.md) · [Current roadmap](Wayfarer-18-Feature-Completion.md)
@@ -192,7 +206,7 @@ The Ossuary guardian is still the named 208-HP wraith after Wait, blocks descent
 
 ## Current status
 
-**December 28, 2026 CT.** Build 18.28.11 is live on both release branches. See the repeated Fair campaign and remaining release checks above.
+**December 29, 2026 CT.** Build 18.28.12 is live on both release branches. See the three eastern outcomes, day 37 escape, world ending, ten new starts and remaining checks above.
 
 ### Previous status through 18.11
 
@@ -398,5 +412,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-28 | [18.28.9](https://github.com/Lingsch/games/commit/71e69d6880ea9de56754ca2810f738322d7cc575) published and verified on the live title screen. All 27 named approaches, Far Lands generator, saves and in-game map checked. | Gameplay checks complete PC combat routes, Art reviews sightlines and Writing has the regenerated script. |
 | 2026-12-28 | [18.28.10](https://github.com/Lingsch/games/commit/c72d0b00507be451832f5fb57fdf35c950e822a2) published. All 243 final scripted floor attempts cleared across three builds. | Gameplay checks PC combat feel and blind discovery in the 18.29 release pass. |
 | 2026-12-28 | [18.28.11](https://github.com/Lingsch/games/commit/3e761fcc906cf7d40f1d8e862e37909957cb83cc) published. Earned eastern ending and restored rewards repeated from creation. | Hardware, other campaign routes, rival succession, world finale and Writing remain open. |
+| 2026-12-29 | [18.28.12](https://github.com/Lingsch/games/commit/9a6e25fa3cd09be5ebd9f9dd0fedbaa0d4cbc84c) published. Three eastern outcomes, the Vale fallback, a world finale and all ten starts passed. | Continue the Salt Coast, Red Reach, Thornwild, Vale choices and combat finales. Hardware, original saves and Writing remain open. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
