@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#151612">
 <title>Dead Man’s Luck</title>
-<link rel="modulepreload" href="game.js?v=090">
-<link rel="modulepreload" href="iron.js?v=090">
+<link rel="modulepreload" href="game.js?v=100">
+<link rel="modulepreload" href="iron.js?v=100">
 <link rel="modulepreload" href="engine.js?v=070">
 <link rel="modulepreload" href="walk.js?v=090">
 <link rel="preload" as="image" href="symbols.webp">
-<link rel="stylesheet" href="style.css?v=090">
+<link rel="stylesheet" href="style.css?v=100">
 <link rel="icon" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -22,7 +22,7 @@
  <div>Dead Man’s Luck</div>
  <p id="status">Opening the casino…</p>
  <noscript>This game needs JavaScript. Open the game in Safari or another browser.</noscript>
- <a id="retry" href="https://lingsch.github.io/games/haunted-casino/?v=090">Open on GitHub Pages</a>
+ <a id="retry" href="https://lingsch.github.io/games/haunted-casino/?v=100">Open on GitHub Pages</a>
 </section>
 <main id="stage" inert aria-label="Dead Man’s Luck">
  <header>
@@ -35,6 +35,18 @@
   <button data-do="sound" id="volume" aria-label="Mute effects"></button>
  </header>
  <button id="handle" aria-label="Pull lever" data-do="play"></button>
+ <section id="feature" hidden aria-label="Cabinet payout">
+   <div id="rack" aria-hidden="true"></div>
+   <div id="roundName"></div>
+   <canvas id="glass" hidden width="1" height="1" role="img" aria-label="Bonus play"></canvas>
+   <div id="awardMark"></div>
+   <div id="meters">
+     <div><span id="playLabel"></span><b id="playWin"></b></div>
+     <div><span id="sumLabel"></span><b id="sumWin"></b></div>
+   </div>
+   <div id="slip"><div id="caption"></div><div id="breakdown"></div><div id="credit"></div></div>
+   <span id="resultVoice" role="status" aria-live="polite" aria-atomic="true"></span>
+ </section>
  <div class="deck">
   <button id="left" data-do="left">Rules</button>
   <button id="play" data-do="play">Spin</button>
@@ -90,7 +102,7 @@ try{
    sync=window.RodSync
   }
  }catch{}
- await import('./game.js?v=090');
+ await import('./game.js?v=100');
  document.getElementById('startup').remove();
  document.getElementById('stage').removeAttribute('inert');
  try{sync?.arm()}catch{}

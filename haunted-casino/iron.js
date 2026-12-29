@@ -13,6 +13,7 @@ export function cabinet(stage) {
   const black='#090b0b', tau=2*Math.PI;
   const state={floor:1,won:false,type:'reels'};
   let title='',status='',paid=false,visible=true,icons=[1,0,2],old=icons;
+  let base=icons,feature=null,stars=false,wild;
   let began=0,duration=0,task=0,last=0,scale=1,wide=0,tall=0,dirty=true;
   let full=true, sign=true, info=true, rolling=true, pulling=true;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -279,17 +280,76 @@ export function cabinet(stage) {
       poly([126,-9,112,0,126,9],brass(-9,18),black);
     });
   }
+  // Cut the wild die once. Its scrolling edges use the same crop as the ink
+  // atlas, so the medallion never escapes the physical window of the reel.
+  function wildStamp() {
+    const surface=g;
+    wild=make();wild.width=wild.height=side;
+    g=wild.getContext('2d');
+    g.scale(side/68,side/68);g.translate(34,34);
+    oval(0,1,31,31,'#432c16',black,1.6);
+    oval(0,0,31,31,brass(-31,62),'#2c1c10',1.1);
+    oval(0,0,26,26,grad(0,-26,0,26,'#3c6459','#122521','#0e1d1b','#34534c'),black,1.6);
+    for(let k=0;k<32;k++){
+      g.rotate(tau/32);
+      box(-.65,27,1.3,2.6,'#ffdb96');
+    }
+    for(const y of [18,-18])poly([0,y-3,3,y,0,y+3,-3,y],'#f5d486');
+    g.font='bold 37px Georgia,serif';g.textAlign='center';
+    g.fillStyle=black;g.fillText('W',0,14);
+    g.fillStyle=grad(0,-15,0,12,'#ffefb6','#e6be71','#ffefb6');g.fillText('W',0,12);
+    g=surface;
+    return wild;
+  }
+  function seal(x,t) {
+    // A brass star appears on the glass over the original result. Keep
+    // enough of the underlying symbol visible to read both outcomes.
+    g.save();g.translate(x+12,19);
+    const a=Math.min(1,t*2);
+    g.globalAlpha=a;g.scale(.6+.4*a,.6+.4*a);g.lineJoin='round';
+    const p=[];
+    for(let k=0;k<10;k++){
+      const r=k%2?10.5:22;
+      p.push(r*Math.sin(k*tau/10),-r*Math.cos(k*tau/10));
+    }
+    poly(p,'#442908a0','#2b1a0e',4);
+    for(let k=0;k<20;k+=2){
+      const j=(k+2)%20;
+      poly([0,0,p[k],p[k+1],p[j],p[j+1]],k%4?'#b57620e3':'#ffe597f0');
+    }
+    poly(p,'#e4ba5210','#fff0b9',1.1);
+    oval(0,0,4.4,4.4,'#81271c','#5a330c',1.3);
+    oval(-1,-1.5,1.7,1.7,'#ffc586');
+    g.restore();
+  }
+  function payline() {
+    for(const col of feature.lines){
+      const x=(col-1)*79.6;
+      panel(x-34,-44,68,88,6,'#ffde670d','#3b230d',3.6);
+      panel(x-34,-44,68,88,6,'transparent','#ffe99a',2);
+      for(const y of [-39,39]){
+        poly([x-15,y,x+15,y],null,'#edc067',1);
+        poly([x-5,y,x,y-3.8,x+5,y,x,y+3.8],'#fff4b8','#704819',.8);
+      }
+    }
+    poly([-115,0,115,0],null,'#46250db5',3.4);
+    poly([-115,0,115,0],null,'#fff6bcde',1.5);
+    mirror(()=>poly([115,-6,107,0,115,6],'#fff3ac','#563113',1));
+  }
   function drums(t) {
     if(!sheet.naturalWidth)return;
     for(let i=0;i<3;i++) {
       const x=(i-1)*79.6,n=8+i*2,u=Math.min(t/(.66+i*.17),1);
-      const offset=icons[0]===9?0:n*(1-u)**1.45,j=Math.floor(offset);
+      const offset=stars||icons[0]===9?0:n*(1-u)**1.45,j=Math.floor(offset);
       for(let k=j;k<=j+1;k++){
         const idx=k===0?icons[i]:k===n?old[i]:(k*5+i)%9;
         const y=(k-offset)*92-34,from=Math.max(0,-48-y),h=Math.min(68,48-y)-from;
-        if(h>0)g.drawImage(stamps,idx%5*side,(idx<5?0:side)+from*side/68,side,h*side/68,x-34,y+from,68,h);
+        if(h>0)g.drawImage(idx===10?(wild||wildStamp()):stamps,idx%5*side,
+            (idx>=5&&idx<10?side:0)+from*side/68,side,h*side/68,x-34,y+from,68,h);
       }
+      if(stars)seal(x,t);
     }
+    if(t===1&&!stars&&feature?.cash>0&&feature.lines.length)payline();
   }
   function words(txt,y,size,c) {
     g.font='bold '+size+'px Georgia,serif';g.textAlign='center';g.textBaseline='middle';
@@ -334,12 +394,12 @@ export function cabinet(stage) {
       words(status,75,13.4,paid?'#fada94':'#aecbb3');
     }
     const reels=state.type==='reels';
-    if(rolling&&reels){restore(-116,-49,232,98);drums(t);}
+    if(rolling&&reels){restore(-118,-49,236,98);drums(t);}
     if(full&&!reels)box(-120,-49,240,98,'#080b0b');
-    if(pulling&&(reels||state.type==='wheel')){restore(139,-72,44,136);lever(t);}
+    if(pulling&&(reels||state.type==='wheel')){restore(139,-72,44,136);lever(feature?1:t);}
     full=sign=info=false;
     rolling=reels&&t<1&&icons[0]!==9;
-    pulling=(reels||state.type==='wheel')&&t<1/1.65;
+    pulling=!feature&&(reels||state.type==='wheel')&&t<1/1.65;
     if(rolling||pulling)invalidate();
   }
   function invalidate() {
@@ -370,9 +430,18 @@ export function cabinet(stage) {
       Object.assign(state,s);
     },
     setReels(a,ms=0){
-      old=icons;icons=a.slice();duration=reduced?0:ms;began=performance.now();
+      feature=null;stars=false;
+      old=icons;base=icons=a.slice();duration=reduced?0:ms;began=performance.now();
       rolling=state.type==='reels';pulling=rolling||state.type==='wheel';
       if(pulling)invalidate();
+    },
+    bonus(frame,ms=0){
+      // The scatter code 9 belongs to the feature glass alone. Ordinary
+      // symbol 9 still prints a six for the Devil's Bargain.
+      feature=frame;stars=frame.cells.every(n=>n===9);
+      old=icons;icons=stars?base:frame.cells.slice();
+      duration=reduced?0:ms;began=performance.now();
+      rolling=true;invalidate();
     },
     pause(flag){
       if(visible===!flag)return;

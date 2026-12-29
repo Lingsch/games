@@ -1,11 +1,19 @@
 import {fruitShapes} from './fruit.js?v=060';
-// Bonus spins are scrubbable. Only the caller's outcome fixes the final stops.
-let sheet;
+
+// The cabinet owns the meters. This layer fits only the original reel glass.
+const W=992,H=400,tile=192,tau=2*Math.PI;
+const ink='#0c110f',gold='#ffda79',mint='#99f6c9';
+const names=['skull','cherries','bell','ghost','hand','fangs','crown','gem','spade','brass star','wild'];
+const fruits=['cherries','lemon','plum','orange'];
+const clamp=x=>Math.max(0,Math.min(1,x));
+let sheet,atlas;
 const pending=new Map();
-function loadSymbols(canvas,type,frame,t) {
+
+function prepare(canvas,type,frame,t) {
   if(!sheet) {
     sheet=new Image();
     sheet.onload=()=>{
+      buildAtlas();
       for(const [target,args] of pending)slotFeature(target,...args);
       pending.clear();
     };
@@ -14,195 +22,173 @@ function loadSymbols(canvas,type,frame,t) {
   }
   if(!sheet.complete)pending.set(canvas,[type,frame,t]);
   else pending.delete(canvas);
+  if(!atlas)buildAtlas();
 }
 
-const tau=Math.PI*2, ink='#200e1a', cream='#fff1c1', mint='#79ffdc';
-const themes={
-  reels:['#811d37','#230e1b'],
-  fruit:['#a82927','#390914'],
-  hold:['#56204e','#210f28'],
-  video:['#09555a','#031921'],
-  pachislot:['#8d1632','#170f1a']
-};
-const clamp=x=>Math.max(0,Math.min(1,x));
+// Bake the ink and all the fruit, star and wild artwork once. Scrolling
+// a drum thereafter needs just a pair of transparent image blits per cell.
+function buildAtlas() {
+  atlas??=document.createElement('canvas');
+  atlas.width=atlas.height=tile*4;
+  const g=atlas.getContext('2d',{willReadFrequently:true});
+  const {drawFruit,disc,fade,shape,text}=fruitShapes(g);
+  const a=sheet.naturalWidth/3;
+  for(let n=0;n<15;n++){
+    const x=n%4*tile,y=Math.floor(n/4)*tile;
+    if(n<9&&a){g.drawImage(sheet,n%3*a,Math.floor(n/3)*a,a,a,x,y,tile,tile);continue}
+    g.save();g.translate(x+tile/2,y+tile/2);g.scale(tile/124,tile/124);
+    if(n<9)text(names[n][0].toUpperCase(),0,3,73,ink,96);
+    else if(n===9){
+      const p=[];
+      for(let j=0;j<10;j++){
+        const r=j%2?27:57;
+        p.push([r*Math.sin(j*tau/10),-r*Math.cos(j*tau/10)+4]);
+      }
+      shape('M'+p.join('L')+'Z',gold,'#38250d',9);
+      for(let j=0;j<10;j++){
+        shape('M0 4L'+p[j]+'L'+p[(j+1)%10]+'Z',j%2?'#aa651c':'#ffe398',null);
+      }
+      disc(0,4,14,'#6c2218',gold,3);
+      disc(-3,0,4,'#ffe5bb');
+    }else if(n===10){
+      disc(0,0,54,fade(-54,108,gold,'#806334','#ffdf8e'),ink,5);
+      disc(0,0,43,fade(-43,86,'#2e6350','#0d302b','#224539'),ink,3);
+      text('W',0,6,75,'#fff0ba',80);
+    }else drawFruit(n-11);
+    g.restore();
+  }
+  if(!a)return;
+  // Remove the paper from the same symbol sheet used on the main drums.
+  const data=g.getImageData(0,0,atlas.width,atlas.height),p=data.data;
+  const rowBytes=atlas.width*tile*4;
+  for(let i=0;i<p.length;i+=4){
+    if(!p[i+3])continue;
+    const r=p[i],g=p[i+1],b=p[i+2],v=r*.3+g*.55+b*.15;
+    // The first nine tiles occupy two entire rows and one more cell.
+    if(i<2*rowBytes||(i<3*rowBytes&&i/4%atlas.width<tile)){
+      const m=Math.min(r,g,b),alpha=255-v*.45-m*.55;
+      p[i+3]=alpha;
+      if(alpha<1)continue;
+      const tint=.55/alpha;
+      p[i]=(r-m)*tint*229;p[i+1]=(g-m)*tint*192;p[i+2]=(b-m)*tint*136;
+    }else{
+      p[i]=r*.8+v*.2;p[i+1]=g*.78+v*.18;p[i+2]=b*.72+v*.14;
+    }
+  }
+  g.putImageData(data,0,0);
+}
 
 export function slotFeature(canvas,type,frame,t) {
   const {cols,rows,cells,lines=[],lock=[],label='',cash=0}=frame;
-  const g=canvas.getContext('2d');
-  const hits=new Set(lines.flat()),held=new Set(lock);
-  t=clamp(t);
-  loadSymbols(canvas,type,frame,t);
-  const done=t===1, win=done&&hits.size>0;
-  const w=912/cols,h=231/rows,top=83;
-  const colors=themes[type]||themes.reels;
+  const g=canvas.getContext('2d'),hold=type==='hold',fruit=type==='fruit';
+  t=clamp(t);prepare(canvas,type,frame,t);
+  const done=t===1,win=done&&cash>0&&lines.length>0;
+  const trigger=done&&!cash&&(type==='video'||type==='reels')&&lines.length===3&&lines.every(i=>cells[i]===9);
+  const w=W/cols,h=H/rows;
   g.save();
-  g.setTransform(canvas.width/960,0,0,canvas.height/330,0,0);
-  g.clearRect(0,0,960,330);
+  g.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
   g.lineJoin='round';
-  g.textBaseline='middle';g.textAlign='center';
-  g.imageSmoothingEnabled=true;
+  g.fillStyle=ink;
+  g.fillRect(0,0,W,H);
   function fade(y,height,...colors) {
     const p=g.createLinearGradient(0,y,0,y+height);
     colors.forEach((c,i)=>p.addColorStop(i/(colors.length-1),c));
     return p;
   }
-  const brass=(y,height)=>fade(y,height,'#fff4bb','#d9892f','#8d3919','#fff099','#e38f2a','#743115');
-  function paint(fill,stroke,width=2) {
-    if(fill){g.fillStyle=fill;g.fill();}
-    if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke();}
+  function edge(x,y,width,height,color,weight) {
+    g.beginPath();g.roundRect(x,y,width,height,7);
+    g.strokeStyle=color;g.lineWidth=weight;g.stroke();
   }
-  function box(x,y,w,h,r,color,line,n) {
-    g.beginPath();g.roundRect(x,y,w,h,r);paint(color,line,n);
+  function diamond(x,y,r,color) {
+    g.beginPath();g.moveTo(x,y-r);g.lineTo(x+r,y);g.lineTo(x,y+r);g.lineTo(x-r,y);g.closePath();
+    g.fillStyle=color;g.fill();g.strokeStyle=ink;g.lineWidth=3;g.stroke();
   }
-  function disc(x,y,r,fill,line,n) {
-    g.beginPath();g.arc(x,y,r,0,tau);paint(fill,line,n);
-  }
-  function poly(points,fill,stroke,n) {
-    g.beginPath();
-    for(let i=0;i<points.length;i+=2)g.lineTo(points[i],points[i+1]);
-    g.closePath();paint(fill,stroke,n);
-  }
-  function text(word,x,y,size,tint,max) {
-    g.font='bold '+size+'px Georgia,serif';
-    g.fillStyle=ink;g.fillText(word,x,y+3,max);
-    g.fillStyle=tint;g.fillText(word,x,y,max);
-  }
-  function sparkle(x,y,size) {
-    poly([x,y-size,x+size*.25,y-size*.23,x+size*.92,y,x+size*.24,y+size*.2,x,y+size,x-size*.24,y+size*.2,x-size*.92,y,x-size*.25,y-size*.23],cream);
-  }
-  function star() {
-    const pts=[];
-    for(let j=0;j<10;j++){
-      const a=j*tau/10, r=j%2?23:49;
-      pts.push(r*Math.sin(a),-r*Math.cos(a)+3);
-    }
-    poly(pts,'#ffcf37','#4a1d15',6);
-    for(let i=0;i<10;i++){
-      const next=(i*2+2)%20;
-      poly([0,4,pts[2*i],pts[2*i+1],pts[next],pts[next+1]],i%2?'#c55f12':'#ffed8b');
-    }
-    disc(0,4,12,'#74131d','#fff1a8',3);
-    disc(0,4,8,'#f82330');disc(-2,1,3,cream);
-  }
-  function wild() {
-    disc(0,0,48,brass(-48,96),ink,3);
-    disc(0,0,40,fade(-40,80,'#158076','#053034','#0c6351'),ink,2);
-    text('W',0,4,72,'#fff1a4',72);
-  }
-  const fruit=type==='fruit'?fruitShapes(g):null;
-  function icon(n,x,y,size) {
-    if(fruit){
-      g.save();g.translate(x,y);g.scale(size/124,size/124);
-      fruit.drawFruit(n%4);g.restore();return;
-    }
-    if(n===9||n===10) {
-      g.save();g.translate(x,y);g.scale(size/100,size/100);
-      if(n===9)star();else wild();
-      g.restore();
-    } else if(sheet.naturalWidth) {
-      const a=sheet.naturalWidth/3;
-      g.globalCompositeOperation='multiply';
-      g.drawImage(sheet,a*(n%3),a*Math.floor(n/3),a,a,x-size/2,y-size/2,size,size);
-      g.globalCompositeOperation='source-over';
-    } else {
-      disc(x,y,size*.31,ink);
-      text(['S','C','B','G','H','F','K','D','♠'][n],x,y,size*.4,cream,size*.6);
-    }
-  }
-  function padlock(x,y,s) {
-    g.save();g.translate(x,y);g.scale(s,s);
-    disc(0,0,26,ink,'#ffcf54',3);
-    g.beginPath();g.arc(0,-4,9,Math.PI,tau);paint(null,cream,5);
-    box(-15,-5,30,21,4,brass(-5,21));
-    disc(0,2,3.7,ink);box(-1.8,3,3.6,8,1,ink);
+  function padlock(x,y,size) {
+    g.save();g.translate(x,y);g.scale(size,size);
+    g.fillStyle=ink;g.beginPath();g.arc(0,0,27,0,tau);g.fill();
+    g.beginPath();g.arc(0,-5,10,Math.PI,tau);g.strokeStyle=gold;g.lineWidth=5;g.stroke();
+    g.fillStyle=gold;g.fillRect(-15,-5,30,21);
+    g.fillStyle=ink;g.beginPath();g.arc(0,2,4,0,tau);g.fill();g.fillRect(-2,3,4,8);
     g.restore();
   }
-
-  // Enamel nameplate and separate payout window.
-  box(2,2,956,326,24,brass(0,330),ink,4);
-  box(9,9,942,312,17,fade(9,310,...colors),ink,4);
-  box(15,14,930,58,11,null,'#ecb757',2);
-  box(573,14,372,58,11,'#061d22','#ecb757',2);
-  for(const x of [39,550]) {
-    poly([x,24,x+13,43,x,62,x-13,43],brass(24,38),ink);
-    poly([x,33,x+6,43,x,54,x-6,43],mint);
-  }
-  text(label,295,45,48,cream,466);
-  const amount=(cash>0?'+':cash<0?'−':'')+'$'+Math.abs(cash).toLocaleString('en-US',{maximumFractionDigits:20});
-  if(done)text(amount,759,45,52,cash>0?mint:cream,337);
-  else {
-    for(let j=-2;j<=2;j++) {
-      const pulse=.5+.5*Math.cos(t*tau*3-j*1.1);
-      disc(759+j*43,43,7+pulse*6,pulse>.57?mint:'#16635e',ink);
-    }
-  }
-  box(20,79,920,239,10,ink,'#ffd47e',2);
-
-  // A moving strip passes behind each locked window. At the stop, source
-  // row zero is exactly flush with the top edge, regardless of the frame rate.
+  // Held drums never turn, including during a nudge or a respin.
   function scroll(col) {
-    const stop=.58+.42*col/Math.max(1,cols-1), u=clamp(t/stop);
-    const run=clamp(u/.91);
+    const u=clamp(t/(.58+.42*col/(cols-1)));
     const travel=(rows===1?6:9)+2*col;
-    if(run<1)return travel*(1-run)**1.45;
+    if(u<.91)return travel*(1-u/.91)**1.45;
     return u===1?0:-.068*Math.sin((u-.91)/.09*Math.PI);
   }
-  const paper=fade(top,231,'#aa6842','#ffd99a','#fff1cc','#fff5d7','#ffe9ba','#f1c082','#914c30');
+  const brass=fade(0,H,'#c6a471','#6c5133','#e4c07d','#805c33','#372a1e');
+  const paper=fade(0,H,'#4d331d','#c79d63','#f5dca5','#dbb578','#51391e');
+  const size=Math.min(w*.83,h*(rows===1?.77:.86));
   for(let c=0;c<cols;c++) {
-    const x=24+w*c;
-    const remaining=scroll(c);
+    const x=w*c,remaining=scroll(c);
+    if(c){g.fillStyle=brass;g.fillRect(x-2,0,4,H)}
     for(let r=0;r<rows;r++) {
-      const y=top+r*h, index=r*cols+c, fixed=held.has(index), hit=win&&hits.has(index);
-      const offset=fixed?0:remaining;
-      const base=Math.floor(offset), frac=offset-base;
+      const y=r*h,index=r*cols+c,fixed=lock.includes(index),hit=win&&lines.includes(index);
+      const star=trigger&&lines.includes(index),offset=fixed?0:remaining;
+      const base=Math.floor(offset),frac=offset-base;
       g.save();
-      g.beginPath();g.roundRect(x+3,y+2,w-6,h-4,6);g.clip();
-      g.fillStyle=rows===1?paper:fade(y,h,'#dcad6f','#fff0c3','#fff5d8','#ffe3a5','#cb9858');
-      g.fillRect(x,y,w,h);
-      if(hit||fixed) {
-        const edge=hit?'#48e6ad':'#ffae31';
-        g.fillStyle=fade(y,h,edge,hit?'#defff0':'#fff3c0',hit?'#ebfff7':'#fff5c7',edge);
-        g.fillRect(x,y,w,h);
+      g.beginPath();g.roundRect(x+5,y+3,w-10,h-6,6);g.clip();
+      g.fillStyle=hold||star?'#17221e':hit?'#cdf2cd':paper;g.fillRect(x,y,w,h);
+      // A hold board pays only on new stars. Empty sockets have no reel
+      // symbols which might suggest a separate line win.
+      if(hold){
+        g.beginPath();g.arc(x+w/2,y+h/2,h*.41,0,tau);g.fillStyle='#080d0b';g.fill();
+        g.lineWidth=5;g.strokeStyle=hit?mint:fixed?gold:'#534b38';g.stroke();
       }
       for(let k=0;k<2;k++) {
-        const source=r+base+k, pos=y+h*(.5-frac+k);
+        const source=r+base+k,pos=y+h*(.5-frac+k);
         if(pos<y-h*.5||pos>=y+h*1.5)continue;
-        const n=source>=0&&source<rows?cells[source*cols+c]:(source*5+c*7+cells[c]+99)%11;
-        icon(n,x+w/2,pos,Math.min(w-16,h*(rows===1?.9:.88)));
+        const n=source>=0&&source<rows?cells[source*cols+c]:
+          hold?(source%2?9:0):(source*5+c*7+cells[c]+99)%11;
+        if(hold&&n!==9)continue;
+        const ix=fruit?11+n%4:n;
+        g.drawImage(atlas,ix%4*tile,Math.floor(ix/4)*tile,tile,tile,x+w/2-size/2,pos-size/2,size,size);
       }
-      if(win&&!hit) {
-        g.fillStyle='rgba(45,14,22,.34)';g.fillRect(x,y,w,h);
+      if((win||trigger)&&!hit&&!star&&!fixed) {
+        g.fillStyle='#14151070';g.fillRect(x,y,w,h);
       }
-      if(rows===1) {
-        for(const side of [-1,1]) {
-          g.save();g.translate(x+w/2,y+h/2);g.scale(side,1);
-          poly([w/2-2,-22,w/2-26,0,w/2-2,22],hit?'#008c6d':'#af162f',ink,2);
-          g.restore();
-        }
+      if(rows===1){
+        for(const dx of [19,w-19])diamond(x+dx,y+h/2,16,hit?mint:'#8a472c');
       }
       g.restore();
-      if(hit||fixed) {
-        box(x+6,y+5,w-12,h-10,8,null,hit?'#006246':'#89450d',8);
-        box(x+7,y+6,w-14,h-12,7,null,hit?mint:'#ffd74c',5);
-        if(hit) {
-          sparkle(x+w-23,y+17,rows===1?16:10);
-          if(!fixed)sparkle(x+23,y+h-17,rows===1?16:10);
-        }
+      if(hit||star||fixed) {
+        const light=hit?mint:star?gold:'#b39258';
+        edge(x+10,y+9,w-20,h-18,ink,15);
+        edge(x+10,y+9,w-20,h-18,light,8);
       }
-      if(fixed)padlock(x+(rows===1?39:29),y+(rows===1?39:28),rows===1?1.03:.78);
+      // The opening locks carry no cash. Only a new star stamps its prize
+      // onto the glass, where it stays for every subsequent respin.
+      if(hold&&frame.unit&&![0,4,8].includes(index)&&(fixed||hit)){
+        const v='$'+frame.unit.toLocaleString('en-US',{maximumFractionDigits:2});
+        g.textAlign='center';g.textBaseline='middle';g.font='bold 52px Georgia';
+        g.fillStyle=ink;g.fillRect(x+66,y+h/2-29,w-132,62);
+        g.fillStyle=hit?mint:gold;g.fillText(v,x+w/2,y+h/2+3,w-140);
+      }
+      if(fixed||hold&&hit)padlock(x+(rows===1?45:42),y+(rows===1?44:40),rows===1?1.1:.93);
     }
   }
-  for(let c=1;c<cols;c++)box(24+c*w-2,top+1,4,229,2,brass(top,229));
-  for(const x of [14,946])for(let j=0;j<8;j++) {
-    const bright=done?win:(Math.floor(t*26)+j)%4===0;
-    disc(x,93+j*30,5,bright?mint:'#e0a140',ink,1);
-    disc(x-1,92+j*30,2,cream);
+  // Mark just the paying run in each row. A scatter trigger and isolated
+  // hold awards never draw a payline.
+  if(win&&!hold)for(let r=0;r<rows;r++){
+    let count=0;
+    while(count<cols&&lines.includes(r*cols+count))count++;
+    if(count<3)continue;
+    const y=h*(r+1)-(rows===1?33:14),left=30,right=w*count-30;
+    g.fillStyle=ink;g.fillRect(left,y-8,right-left,16);
+    g.fillStyle=mint;g.fillRect(left,y-4,right-left,8);
+    for(let c=0;c<=count;c++)diamond(c===0?left:c===count?right:c*w,y,13,mint);
   }
   g.restore();
   if(done||t===0) {
-    const names=fruit?['cherries','lemon','plum','orange']:['skull','cherries','bell','ghost','hand','fangs','crown','gem','spade','scatter','wild'];
-    const results=cells.map((v,i)=>names[v]+(held.has(i)?' held':'')+(hits.has(i)?' winning':'')).join(', ');
+    const results=cells.map((v,i)=>{
+      if(hold&&v!==9)return 'empty';
+      const symbol=(fruit?fruits:names)[v];
+      return symbol+(lock.includes(i)?' held':'')+(win&&lines.includes(i)?' winning':'');
+    });
+    const outcome=trigger?'Free spins triggered':win?'Won $'+cash.toFixed(2):'No win';
     canvas.setAttribute('role','img');
-    canvas.setAttribute('aria-label',label+' • '+(done?amount+' • '+results:'Spinning'));
+    canvas.setAttribute('aria-label',label+' • '+(done?outcome+' • '+results.join(', '):'Spinning'));
   }
 }
