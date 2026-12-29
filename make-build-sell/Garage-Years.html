@@ -1,0 +1,2077 @@
+<!doctype html>
+<html lang="en" data-portable="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Make, Build, Sell • Garage Years</title>
+<meta name="description" content="You have $2,400, a garage and a dream. Build your first arcade cabinet and grow your own studio.">
+<meta name="theme-color" content="#152949">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAgMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj4KPHJlY3Qgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiByeD0iNCIgZmlsbD0iI2RjOGYzMiIvPjxyZWN0IHdpZHRoPSIyMCIgaGVpZ2h0PSIxOCIgcng9IjQiIGZpbGw9IiNmZmNjNGEiLz4KPHBhdGggZmlsbD0iIzE1Mjk0OSIgZD0iTTEwIDFoOHYzaC0ydjJoLTJ2Mmg0djJoLTJ2MmgtMnYyaC0ydjJoLTJ2Mkg3di0zaDF2LTNIM1Y5aDJWN2gyVjVoMlYzaDF6Ii8+CjxwYXRoIGZpbGw9IiNmZmY2ZDkiIGQ9Ik0xMSAyaDV2MWgtMnYzaC0ydjJoLTF2MWg1djFoLTJ2MWgtMnYyaC0ydjJIOXYtM2gxdi0xSDV2LTFoMlY4aDFWNmgyVjRoMXoiLz4KPC9zdmc+Cg==">
+<style>
+@font-face{font-family:Relay;src:url("data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMkVW5k4AAAEoAAAAYGNtYXAo7yMAAAACcAAAAKxnbHlmT8smkgAAA5QAAB8aaGVhZC+9hGwAAACsAAAANmhoZWEFUgJXAAAA5AAAACRobXR4gbAETAAAAYgAAADobG9jYQf9/+oAAAMcAAAAdm1heHAATwBSAAABCAAAACBuYW1lNf1L1wAAIrAAAABacG9zdASmBboAACMMAAAAlgABAAAAAQAANhYcoV8PPPUAAwPoAAAAAOdZoGgAAAAA51mgaAAAAAAB9AK8AAAAAwACAAAAAAAAAAEAAANc/2AAAAJYAAAAZAH0AAEAAAAAAAAAAAAAAAAAAAA6AAEAAAA6AFAAFAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwI8AZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAADAAAAQAAAAAAAAAAAPz8/PwAAACAiEgNc/2AAAANcAKAAAAAAAAAAAAAAAAAAAAAgAAACWAAAAlgAAAJYAAACWAAAAlgAAAJYAAACWAAAAlgAAAJYAAACWABkAlgAAAJYAAACWAAAAlgAAAJYAAACWAAAAlgAAAJYAAACWAAAAlgAAAJYAAACWAAAAlgAAAJYAAACWAAAAlgAAAJYAAACWAAAAlgAZAJYAAACWAAAAlgAAAJYAAACWAAAAlgAAAJYAAACWAAAAZAAAAJYAAABkAAAAZAAZAJYAAACWAAAAlgAAAJYAAACWAAAAZAAZAJYAAACWADIAZAAAAGQAAABkABkAlgAAAJYAGQCWABkAlgAZAGQAGQCWAAAAAAAAgAAAAMAAAAUAAMAAQAAABQABACYAAAAGgAQAAMACgAhACkALwA5ADsAPwBaAHoAtwDXIBkiEv//AAAAIAAjACsAMAA6AD8AQQBhALcA1yAZIhL//wAAAAAAAP/rAAD/8P/A/6D/gf9d4BneJQABABoAHAAoAAAALgAAAAAAAAAAAAAAAAAAAAAAJQAwADkAJgAsAC0AMwA1ADYAKgAnACkAKAArAC4AMQAAAAAAZwDVAR0BgwHiAi8CkgL1AzQDegPNBAwEdATfBT0FkgX0BlkGqgbpB0MHkwf7CEoIiAjZCUMJfgnMCh0KbQrHCyELYAvBDBsMGwx3DJQMpQzDDPgNJg1mDcIN1A4LDjMOSg5cDm4Opg7TDv8PFA8gD40AAAASAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwA3ADsAPwBDAEcAABM1MxUxNTMVMTUzFQU1MxUhNTMVBTUzFSE1MxUFNTMVMTUzFTE1MxUxNTMVMTUzFQU1MxUhNTMVBTUzFSE1MxUFNTMVITUzFWRkZGT+cGQBLGT+DGQBLGT+DGRkZGRk/gxkASxk/gxkASxk/gxkASxkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAABQAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsALwAzADcAOwA/AEMARwBLAE8AABE1MxUxNTMVMTUzFTE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFTE1MxUxNTMVMTUzFQU1MxUhNTMVBTUzFSE1MxUFNTMVMTUzFTE1MxUxNTMVZGRkZP5wZAEsZP4MZAEsZP4MZGRkZP5wZAEsZP4MZAEsZP4MZGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAANAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwAAEzUzFTE1MxUxNTMVMTUzFQU1MxUHNTMVBzUzFQc1MxUHNTMVFTUzFTE1MxUxNTMVMTUzFWRkZGRk/gxkZGRkZGRkZGRkZGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAASAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwA3ADsAPwBDAEcAABE1MxUxNTMVMTUzFTE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFTE1MxUxNTMVMTUzFWRkZGT+cGQBLGT+DGQBLGT+DGQBLGT+DGQBLGT+DGQBLGT+DGRkZGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAASAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwA3ADsAPwBDAEcAABE1MxUxNTMVMTUzFTE1MxUxNTMVBTUzFQc1MxUHNTMVMTUzFTE1MxUxNTMVBTUzFQc1MxUHNTMVMTUzFTE1MxUxNTMVMTUzFWRkZGRk/gxkZGRkZGRkZP5wZGRkZGRkZGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQADgAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMANwAAETUzFTE1MxUxNTMVMTUzFTE1MxUFNTMVBzUzFQc1MxUxNTMVMTUzFTE1MxUFNTMVBzUzFQc1MxVkZGRkZP4MZGRkZGRkZGT+cGRkZGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkABIAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsALwAzADcAOwA/AEMARwAAEzUzFTE1MxUxNTMVMTUzFQU1MxUHNTMVBzUzFTM1MxUxNTMVMTUzFQU1MxUhNTMVBTUzFSE1MxUFNTMVMTUzFTE1MxUxNTMVZGRkZGT+DGRkZGRkZGRkZP4MZAEsZP4MZAEsZP5wZGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkABEAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsALwAzADcAOwA/AEMAABE1MxUhNTMVBTUzFSE1MxUFNTMVITUzFQU1MxUxNTMVMTUzFTE1MxUxNTMVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVZAEsZP4MZAEsZP4MZAEsZP4MZGRkZGT+DGQBLGT+DGQBLGT+DGQBLGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAAAsAZAAAAZACvAADAAcACwAPABMAFwAbAB8AIwAnACsAABM1MxUxNTMVMTUzFQc1MxUHNTMVBzUzFQc1MxUHNTMVBzUzFTE1MxUxNTMVZGRkZMhkZGRkZGRkZGTIZGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAwAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsALwAAEzUzFTE1MxUxNTMVBzUzFQc1MxUHNTMVBTUzFTM1MxUFNTMVMzUzFQU1MxUxNTMVyGRkZMhkZGRkZP5wZMhk/nBkyGT+1GRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQADgAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMANwAAETUzFSE1MxUFNTMVMzUzFQU1MxUzNTMVBTUzFTE1MxUHNTMVMzUzFQU1MxUzNTMVBTUzFSE1MxVkASxk/gxkyGT+cGRkZP7UZGTIZGRk/tRkyGT+cGQBLGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAAAsAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsAABE1MxUHNTMVBzUzFQc1MxUHNTMVBzUzFQc1MxUxNTMVMTUzFTE1MxUxNTMVZGRkZGRkZGRkZGRkZGRkZGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAABIAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsALwAzADcAOwA/AEMARwAAETUzFSE1MxUFNTMVMTUzFTM1MxUxNTMVBTUzFTM1MxUzNTMVBTUzFTM1MxUzNTMVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVZAEsZP4MZGRkZGT+DGRkZGRk/gxkZGRkZP4MZAEsZP4MZAEsZP4MZAEsZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAATAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwA3ADsAPwBDAEcASwAAETUzFSE1MxUFNTMVMTUzFTM1MxUFNTMVMTUzFTM1MxUFNTMVMzUzFTM1MxUFNTMVMzUzFTE1MxUFNTMVMzUzFTE1MxUFNTMVITUzFWQBLGT+DGRkyGT+DGRkyGT+DGRkZGRk/gxkyGRk/gxkyGRk/gxkASxkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAAEAAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMANwA7AD8AABM1MxUxNTMVMTUzFQU1MxUhNTMVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxUFNTMVMTUzFTE1MxVkZGRk/nBkASxk/gxkASxk/gxkASxk/gxkASxk/gxkASxk/nBkZGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAPAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwA3ADsAABE1MxUxNTMVMTUzFTE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFTE1MxUxNTMVMTUzFQU1MxUHNTMVBzUzFWRkZGT+cGQBLGT+DGQBLGT+DGRkZGT+cGRkZGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAABEAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsALwAzADcAOwA/AEMAABM1MxUxNTMVMTUzFQU1MxUhNTMVBTUzFSE1MxUFNTMVITUzFQU1MxUzNTMVMzUzFQU1MxUzNTMVBTUzFTE1MxUzNTMVZGRkZP5wZAEsZP4MZAEsZP4MZAEsZP4MZGRkZGT+DGTIZP7UZGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAASAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwA3ADsAPwBDAEcAABE1MxUxNTMVMTUzFTE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFTE1MxUxNTMVMTUzFQU1MxUzNTMVBTUzFTM1MxUFNTMVITUzFWRkZGT+cGQBLGT+DGQBLGT+DGRkZGT+cGRkZP7UZMhk/nBkASxkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQADwAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMANwA7AAATNTMVMTUzFTE1MxUxNTMVBTUzFQc1MxUVNTMVMTUzFTE1MxUVNTMVBzUzFQU1MxUxNTMVMTUzFTE1MxVkZGRkZP4MZGRkZGRkZGRk/gxkZGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQACwAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAAETUzFTE1MxUxNTMVMTUzFTE1MxUFNTMVBzUzFQc1MxUHNTMVBzUzFQc1MxVkZGRkZP7UZGRkZGRkZGRkZGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQADwAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMANwA7AAARNTMVITUzFQU1MxUhNTMVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxUFNTMVMTUzFTE1MxVkASxk/gxkASxk/gxkASxk/gxkASxk/gxkASxk/gxkASxk/nBkZGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAADQAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMAABE1MxUhNTMVBTUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFSE1MxUFNTMVMzUzFQc1MxVkASxk/gxkASxk/gxkASxk/gxkASxk/gxkASxk/nBkZGTIZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAABIAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsALwAzADcAOwA/AEMARwAAETUzFSE1MxUFNTMVITUzFQU1MxUhNTMVBTUzFTM1MxUzNTMVBTUzFTM1MxUzNTMVBTUzFTE1MxUzNTMVMTUzFQU1MxUhNTMVZAEsZP4MZAEsZP4MZAEsZP4MZGRkZGT+DGRkZGRk/gxkZGRkZP4MZAEsZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAANAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwAAETUzFSE1MxUFNTMVITUzFQU1MxUzNTMVBzUzFQc1MxUzNTMVBTUzFSE1MxUFNTMVITUzFWQBLGT+DGQBLGT+cGRkZMhkyGRkZP5wZAEsZP4MZAEsZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAAAoAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnAAARNTMVITUzFQU1MxUhNTMVBTUzFTM1MxUHNTMVBzUzFQc1MxUHNTMVZAEsZP4MZAEsZP5wZGRkyGRkZGRkZGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAPAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwA3ADsAABE1MxUxNTMVMTUzFTE1MxUxNTMVBzUzFQc1MxUHNTMVBzUzFQc1MxUHNTMVMTUzFTE1MxUxNTMVMTUzFWRkZGRkZGTIZMhkyGTIZGRkZGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAATAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwA3ADsAPwBDAEcASwAAEzUzFTE1MxUxNTMVBTUzFSE1MxUFNTMVMzUzFTE1MxUFNTMVMzUzFTM1MxUFNTMVMTUzFTM1MxUFNTMVITUzFQU1MxUxNTMVMTUzFWRkZGT+cGQBLGT+DGTIZGT+DGRkZGRk/gxkZMhk/gxkASxk/nBkZGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAoAZAAAAZACvAADAAcACwAPABMAFwAbAB8AIwAnAAATNTMVBzUzFTE1MxUHNTMVBzUzFQc1MxUHNTMVBzUzFTE1MxUxNTMVyGTIZGRkZGRkZGRkZMhkZGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAOAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwA3AAATNTMVMTUzFTE1MxUFNTMVITUzFQc1MxUHNTMVBzUzFQc1MxUHNTMVMTUzFTE1MxUxNTMVMTUzFWRkZGT+cGQBLGRkZMhkyGTIZMhkZGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAPAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwA3ADsAABE1MxUxNTMVMTUzFTE1MxUVNTMVBzUzFQU1MxUxNTMVMTUzFRU1MxUHNTMVBTUzFTE1MxUxNTMVMTUzFWRkZGRkZGT+cGRkZGRkZP4MZGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAOAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwA3AAABNTMVBzUzFTE1MxUFNTMVMzUzFQU1MxUzNTMVBTUzFTE1MxUxNTMVMTUzFTE1MxUHNTMVBzUzFQEsZMhkZP7UZGRk/nBkyGT+cGRkZGRkyGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAAEQAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMANwA7AD8AQwAAETUzFTE1MxUxNTMVMTUzFTE1MxUFNTMVBzUzFTE1MxUxNTMVMTUzFRU1MxUHNTMVBzUzFQU1MxUxNTMVMTUzFTE1MxVkZGRkZP4MZGRkZGRkZGRkZGT+DGRkZGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAEAAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMANwA7AD8AABM1MxUxNTMVMTUzFQU1MxUHNTMVBzUzFTE1MxUxNTMVMTUzFQU1MxUhNTMVBTUzFSE1MxUFNTMVMTUzFTE1MxVkZGRk/nBkZGRkZGRkZP5wZAEsZP4MZAEsZP5wZGRkAlhkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAACwAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAAETUzFTE1MxUxNTMVMTUzFTE1MxUHNTMVBzUzFQc1MxUHNTMVBzUzFQc1MxVkZGRkZGRkyGTIZMhkZGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAAEQAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMANwA7AD8AQwAAEzUzFTE1MxUxNTMVBTUzFSE1MxUFNTMVITUzFQU1MxUxNTMVMTUzFQU1MxUhNTMVBTUzFSE1MxUFNTMVMTUzFTE1MxVkZGRk/nBkASxk/gxkASxk/nBkZGT+cGQBLGT+DGQBLGT+cGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAQAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwA3ADsAPwAAEzUzFTE1MxUxNTMVBTUzFSE1MxUFNTMVITUzFQU1MxUxNTMVMTUzFTE1MxUHNTMVBzUzFQU1MxUxNTMVMTUzFWRkZGT+cGQBLGT+DGQBLGT+cGRkZGRkZGRk/nBkZGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAARAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAC8AMwA3ADsAPwBDAAATNTMVBzUzFTE1MxUxNTMVMTUzFQU1MxUzNTMVBzUzFTE1MxUxNTMVBzUzFTM1MxUFNTMVMTUzFTE1MxUxNTMVBzUzFchkyGRkZGT+DGRkZMhkZGTIZGRk/gxkZGRkyGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQABAAAAGQAyAH0AAMABwALAA8AABM1MxUHNTMVBzUzFQc1MxVkZGRkZGTIZAGQZGRkZGRkZGRkZGQAAAIAZAAAAMgAyAADAAcAADc1MxUHNTMVZGRkZGRkZGRkZAAFAAABLAH0AZAAAwAHAAsADwATAAARNTMVMTUzFTE1MxUxNTMVMTUzFWRkZGRkASxkZGRkZGRkZGRkAAAJAAAAZAH0AlgAAwAHAAsADwATABcAGwAfACMAABM1MxUHNTMVBTUzFTE1MxUxNTMVMTUzFTE1MxUFNTMVBzUzFchkZGT+1GRkZGRk/tRkZGQB9GRkZGRkZGRkZGRkZGRkZGRkZGRkZGQABwAAAAAB9AK8AAMABwALAA8AEwAXABsAAAE1MxUHNTMVBzUzFQc1MxUHNTMVBzUzFQc1MxUBkGRkZMhkyGTIZMhkZGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkAAALAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAJwArAAATNTMVMTUzFQc1MxUxNTMVFzUzFQc1MxUHNTMVBTUzFTE1MxUHNTMVMTUzFWRkZMhkZGRkyGTIZP7UZGTIZGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQAABAAAAAAAfQCvAADAAcACwAPABMAFwAbAB8AIwAnACsALwAzADcAOwA/AAATNTMVMTUzFQU1MxUzNTMVBTUzFTE1MxUFNTMVMzUzFTM1MxUFNTMVMzUzFQU1MxUzNTMVBTUzFTM1MxUxNTMVZGRk/tRkyGT+1GRk/tRkZGRkZP4MZMhk/tRkyGT+DGRkZGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAACAGQAyADIAlgAAwAHAAATNTMVAzUzFWRkZGQB9GRk/tRkZAAJAAAAAAH0ArwAAwAHAAsADwATABcAGwAfACMAABM1MxUxNTMVMTUzFQU1MxUhNTMVBzUzFQc1MxUHNTMVBzUzFWRkZGT+cGQBLGRkZMhkyGRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGTIZGQAAAYAyAAAASwCvAADAAcACwAPABMAFwAAEzUzFQc1MxUHNTMVBzUzFQc1MxUHNTMVyGRkZGRkZGRkZGRkAlhkZGRkZGRkZGRkZGRkZMhkZAAAAwAAAAAAyAEsAAMABwALAAA3NTMVBzUzFQc1MxVkZGRkyGTIZGRkZGRkZGQAAAIAAAH0AMgCvAADAAcAABM1MxUHNTMVZGTIZAJYZGRkZGQAAAIAZAH0AMgCvAADAAcAABM1MxUHNTMVZGRkZAJYZGRkZGQAAAkAAAAAAfQB9AADAAcACwAPABMAFwAbAB8AIwAAETUzFSE1MxUFNTMVMzUzFQc1MxUHNTMVMzUzFQU1MxUhNTMVZAEsZP5wZGRkyGTIZGRk/nBkASxkAZBkZGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAHAGQAAAGQArwAAwAHAAsADwATABcAGwAAATUzFQc1MxUHNTMVBzUzFQc1MxUVNTMVFTUzFQEsZMhkyGRkZGRkZGQCWGRkZGRkZGRkZGRkZGRkZGRkZGRkAAAHAGQAAAGQArwAAwAHAAsADwATABcAGwAAEzUzFRU1MxUVNTMVBzUzFQc1MxUHNTMVBzUzFWRkZGRkZGRkyGTIZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGQAAwBkASwBkAGQAAMABwALAAATNTMVMTUzFTE1MxVkZGRkASxkZGRkZGQAAQBkASwAyAGQAAMAABM1MxVkZAEsZGQAFAAAAAAB9AK8AAMABwALAA8AEwAXABsAHwAjACcAKwAvADMANwA7AD8AQwBHAEsATwAAEzUzFTM1MxUFNTMVMzUzFQU1MxUxNTMVMTUzFTE1MxUxNTMVBTUzFTM1MxUFNTMVMTUzFTE1MxUxNTMVMTUzFQU1MxUzNTMVBTUzFTM1MxVkZGRk/tRkZGT+cGRkZGRk/nBkZGT+cGRkZGRk/nBkZGT+1GRkZAJYZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZAAAAAAABAA2AAEAAAAAAAEABQAAAAEAAAAAAAIABwAFAAMAAQQJAAEACgAMAAMAAQQJAAIADgAWUmVsYXlSZWd1bGFyAFIAZQBsAGEAeQBSAGUAZwB1AGwAYQByAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6AAAAJAAlACYAJwAoACkAKgArACwALQAuAC8AMAAxADIAMwA0ADUANgA3ADgAOQA6ADsAPAA9ABMAFAAVABYAFwAYABkAGgAbABwAAwAHAA8AEQAQAA4AEgAIAAkAHQAiAAQAHgC3AAoA8AALAAwA7wDDAAYAAA==") format("truetype");font-display:swap}
+:root{--ink:#152949;--navy:#142843;--mut:#425470;--cream:#fff8e7;--white:#fffdf6;--sun:#ffca47;--pine:#096858;--line:#d8cfb9;--red:#a93732;--pixel:Relay,'Courier New',monospace;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;background:#13253f}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:repeating-linear-gradient(135deg,transparent 0 24px,#fff2 25px 26px,transparent 27px 48px),radial-gradient(ellipse at top,#386577,#13253f 76%);background-blend-mode:soft-light;display:flex;align-items:center;justify-content:center}button,input,select,textarea{font:inherit;color:inherit}button{border:none;cursor:pointer;background:none;font-weight:700;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:disabled{cursor:default;filter:grayscale(.65);opacity:.62}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #098ab8;outline-offset:2px}button:active:not(:disabled){transform:translateY(2px)}img,canvas{image-rendering:pixelated}h1,h2,h3,p{margin:0}h1,h2,h3{font:400 1.35rem/1.23 var(--pixel);letter-spacing:-.01em}h1{font-size:1.72rem}h3{font-size:1.08rem}p{line-height:1.4}b{font-weight:750}
+#game{width:min(1080px,96vw);margin:14px 0;border:4px solid #09182e;background:var(--cream);box-shadow:0 8px #081627,0 18px 55px #05082755;position:relative;border-radius:14px;overflow:hidden}header>*,#top,nav,nav button,.row,.btn,.bar,#strip,.line,.tag,.flat{display:flex;align-items:center}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;color:var(--cream);background:var(--navy);padding:10px 15px;gap:16px;border-bottom:3px solid var(--ink)}
+#brand{gap:10px;min-width:0;height:44px}#name{font:400 1.25rem/1.1 var(--pixel);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+#top{gap:6px}#top button{display:grid;place-items:center;width:40px;height:40px;color:var(--cream);border:2px solid #48617c;background:#223b5c;border-radius:7px}.icon{width:24px;height:24px;display:inline-block;flex-shrink:0;vertical-align:middle;shape-rendering:crispEdges}#date,#cash,#fans{gap:8px;padding:4px 10px;font:400 1.12rem/1.2 var(--pixel);white-space:nowrap}#cash{color:#a4f4ad}#fans{color:#ffbe77}
+.playarea{display:grid;grid-template-columns:56% 44%}#place{background:#152949;display:flex;justify-content:space-between;flex-direction:column;border-right:3px solid var(--ink)}.scene{position:relative;flex:auto;aspect-ratio:400/340;background:#b2c88c}.scene canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}#location{pointer-events:none;position:absolute;top:12px;left:12px;background:#152949ed;color:var(--cream);padding:7px 10px;font:400 .85rem var(--pixel);border-radius:4px;box-shadow:0 2px #0003}
+.hot{position:absolute;z-index:1;min-height:44px;min-width:44px;border-radius:6px}.hot[data-act=desk]{width:26%;height:22%;left:36%;top:48%}.hot[data-act=games]{width:15%;height:26%;left:18%;top:32%}.hot[data-act=build]{top:22%;left:50%;width:20%;height:19%}.hot:hover{box-shadow:inset 0 0 0 3px #fff8ab}
+#strip{justify-content:space-between;gap:8px;background:#213958;color:#fff8e7;font-size:.95rem;padding:5px 16px;border-top:3px solid var(--ink);min-height:51px}#strip button{display:flex;gap:6px;align-items:center;min-height:38px;font-size:inherit;color:inherit}
+#home,#body{padding:20px;display:flex;flex-direction:column;gap:14px;overflow-wrap:anywhere}#home{padding:clamp(18px,2.25vw,32px);justify-content:center;background:linear-gradient(#fffdf6,#fff5dd);min-width:0}.line,.row,.bar{justify-content:space-between;gap:10px}.row{min-height:28px;line-height:1.3}.row b{text-align:right}.line{font:bold .875rem/1.2 'Courier New',monospace;letter-spacing:.045em;text-transform:uppercase;color:var(--pine)}.line span{display:flex;align-items:center;gap:6px}.line span+span{color:var(--mut);text-align:right}.small{color:var(--mut);font-size:.925rem;line-height:1.4}.bad{color:var(--red)}.good{color:var(--pine)}.score{font:400 1.3rem var(--pixel);color:var(--pine)}
+nav{justify-content:space-around;border-top:3px solid var(--ink);gap:5px;padding:6px 8px 9px;background:var(--navy);color:var(--cream)}
+nav button{flex:1;justify-content:center;gap:12px;font:400 1.08rem/1 var(--pixel);padding:9px 5px;border-radius:6px;border:2px solid transparent}
+nav button.active{background:var(--sun);box-shadow:inset 0 -4px #e69521;color:var(--ink);border-color:#ffda78}nav .icon{width:30px;height:30px}
+.btn{min-height:48px;gap:8px;justify-content:center;background:var(--white);border:2px solid var(--ink);box-shadow:inset 0 -4px #0001,0 3px 0 var(--ink);padding:10px 14px 12px;border-radius:7px;line-height:1.18;font-size:1rem;color:var(--ink);font-weight:700;text-decoration:none;text-align:center}
+.btn.main{background:var(--sun);box-shadow:inset 0 -4px #ed9b24,0 3px var(--ink);font:400 1.14rem/1.16 var(--pixel);min-height:56px}.btn.dark{background:#174e50;color:white;box-shadow:inset 0 -4px #083f42,0 3px var(--ink)}
+.btn.slim{font-size:.92rem;padding:7px;min-height:44px}.btn.sel,.choice.sel{border-color:#0b665a;background:#cdf1dc;color:#10483e;box-shadow:0 3px #126255}
+@media(hover:hover){.btn:not(:disabled):hover,.choice:hover{filter:brightness(1.045);outline:2px solid #0e766633}.flat:hover,nav button:not(.active):hover{background:#7cb6b328}}
+.flat{justify-content:center;min-height:41px;gap:7px;font-size:.96rem;font-weight:700;color:var(--pine)}
+.two,.three{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.three .btn{font-size:.93rem;padding:8px 4px;line-height:1.2}
+.box,.choice,.ticket{background:var(--white);border:2px solid var(--line);border-radius:7px;padding:13px;display:flex;flex-direction:column;gap:7px;font-weight:400;text-align:left}
+.ticket{border:2px solid #bdac84;background:#fff3d0}.box.positive{background:#e5f5e3;border-color:#9bc9ac}.choice{gap:4px;padding:10px;border-color:var(--ink);box-shadow:0 3px var(--ink)}
+.three .choice{padding:5px;font-size:.9rem}.choice p,.choice small{font-size:.9rem;line-height:1.3}
+.split{display:flex;align-items:center;gap:12px;text-align:left}.split img{width:28%;border-radius:4px;border:2px solid var(--ink)}.split>div{flex:1;min-width:0}
+.meter{height:14px;background:#dddbcb;border:2px solid var(--ink);border-radius:3px;overflow:hidden}.meter i{display:block;height:100%;background:repeating-linear-gradient(90deg,#1ba989 0 15px,#168971 15px 18px)}.working{height:22px}.working i{background:repeating-linear-gradient(120deg,#ffbc32 0 12px,#ffdb65 12px 20px)}
+#panel{width:min(530px,96vw);max-width:100%;border:3px solid var(--ink);border-radius:12px;box-shadow:0 6px 0 #08162c,0 16px 70px #08162c88;max-height:94dvh;overflow:hidden;padding:0;background:var(--cream);color:var(--ink);margin:auto}
+#panel[open]{display:flex;flex-direction:column}#panel::backdrop{background:#091729b8}.bar{padding:10px 15px;gap:8px;color:var(--cream);background:var(--navy);flex-shrink:0;overflow-wrap:anywhere}.bar h2{font-size:1.2rem}#close{width:42px;height:40px;flex-shrink:0;line-height:1;font-size:1.7rem;font-weight:600;background:#294667;color:white;border-radius:5px}
+#body{overflow-y:auto;overscroll-behavior:contain;padding:18px 19px 22px}#body>*{flex-shrink:0}label{display:flex;flex-direction:column;gap:6px;font-size:.96rem;font-weight:700}
+input[type=text],select,textarea{min-width:0;min-height:46px;width:100%;padding:10px 11px;border:2px solid var(--ink);border-radius:6px;box-shadow:inset 0 3px 0 #15294915;background:var(--white);font-size:1rem}input[type=range]{width:100%;accent-color:#087365;margin:0;height:30px;cursor:pointer}
+select{appearance:none;padding-right:36px;background-image:linear-gradient(45deg,transparent 50%,#152949 50%),linear-gradient(135deg,#152949 50%,transparent 50%);background-position:calc(100% - 19px) center,calc(100% - 13px) center;background-size:6px 6px;background-repeat:no-repeat;text-overflow:ellipsis}
+textarea{min-height:130px;font:400 1rem monospace}
+#toast{visibility:hidden;position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:12px 16px;max-width:92vw;width:max-content;text-align:center;background:var(--ink);color:white;border:2px solid #fff8e7;border-radius:8px;font-weight:700;z-index:99;pointer-events:none}#toast.up{visibility:visible}
+.hero{position:relative;border-radius:6px;overflow:hidden;min-height:105px;display:flex;align-items:center;color:#fff;border:2px solid var(--ink);background:#152949}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero div{position:relative;width:100%;padding:16px;background:linear-gradient(90deg,#101531fa,#10153199 68%,#10153122);align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:8px}.hero span{font:700 .875rem monospace;color:#ffe282;text-transform:uppercase}
+.cover{width:100%;border:2px solid var(--ink);border-radius:4px;aspect-ratio:4/3}.critic{animation:drop .28s ease-out both;border-bottom:2px solid #caba9b;padding-bottom:9px;margin-bottom:9px}@keyframes drop{from{transform:translateY(-7px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(max-width:945px){#game{width:99vw}header{gap:8px}#date,#cash,#fans{font-size:1rem;padding:3px 0}.playarea{grid-template-columns:53% 47%}#home{gap:12px}}
+@media(max-width:760px){
+body{align-items:flex-start;background:var(--navy)}#game{margin:0 auto;width:100%;max-width:560px;min-height:100svh;border:none;box-shadow:none;border-radius:0;display:flex;flex-direction:column;padding-bottom:calc(74px + env(safe-area-inset-bottom));background:var(--cream)}
+header{padding:calc(6px + env(safe-area-inset-top)) 12px 8px;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;gap:6px 5px;border-bottom-width:2px}
+#brand{grid-column:1/3;gap:8px;height:36px}#brand img{height:30px;width:30px}#name{font-size:1.04rem;max-width:55vw}#top{grid-row:1;grid-column:3;justify-content:flex-end}#top button{width:38px;height:36px}#top .icon{height:22px;width:22px}
+#date,#cash,#fans{gap:5px;font-size:clamp(.86rem,3.75vw,1.06rem)}header .icon{width:20px;height:20px}#fans{justify-content:flex-end}#cash{justify-content:center}
+.playarea{display:flex;flex-direction:column;flex:1}#place{border-right:none;min-height:0;flex-shrink:0}.scene{aspect-ratio:auto;height:clamp(235px,37.8svh,105vw);max-height:calc(min(100vw,560px)*.85)}.scene canvas{object-position:center 52%}#location{font-size:.8rem;top:9px;left:9px;padding:6px 8px}
+#strip{min-height:44px;padding:3px 12px;font-size:.875rem}#strip .icon{width:20px;height:20px}#strip button{min-height:36px}
+#home{flex:1;padding:16px 16px 20px;gap:12px}h1{font-size:1.38rem}#home p{font-size:.97rem}.btn.main{min-height:51px;font-size:1.06rem}.hero{min-height:84px}.hero div{padding:10px}
+nav{position:fixed;bottom:0;width:min(100vw,560px);z-index:10;padding:4px 5px calc(6px + env(safe-area-inset-bottom));gap:2px}
+nav button{flex-direction:column;gap:5px;font-size:.875rem;padding:6px 3px 8px}nav .icon{width:25px;height:25px}
+#panel{max-height:calc(100dvh - 14px - env(safe-area-inset-top) - env(safe-area-inset-bottom));width:min(100%,540px);border-bottom-left-radius:0;border-bottom-right-radius:0;margin:auto auto 0}.bar{padding:6px 12px}.bar h2{font-size:1.125rem}#body{padding:16px 15px calc(20px + env(safe-area-inset-bottom));gap:12px}.btn{padding-left:10px;padding-right:10px}#toast{bottom:calc(80px + env(safe-area-inset-bottom))}}
+@media(max-height:735px) and (max-width:760px){.scene{height:33svh;min-height:205px}#home{padding:10px 14px 16px;gap:9px}#home .extra{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+</style>
+</head>
+<body>
+<main id="game">
+<header>
+<button data-act="profile" aria-label="Edit studio" id="brand"><img width="42" height="42" alt="" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAgMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj4KPHJlY3Qgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiByeD0iNCIgZmlsbD0iI2RjOGYzMiIvPjxyZWN0IHdpZHRoPSIyMCIgaGVpZ2h0PSIxOCIgcng9IjQiIGZpbGw9IiNmZmNjNGEiLz4KPHBhdGggZmlsbD0iIzE1Mjk0OSIgZD0iTTEwIDFoOHYzaC0ydjJoLTJ2Mmg0djJoLTJ2MmgtMnYyaC0ydjJoLTJ2Mkg3di0zaDF2LTNIM1Y5aDJWN2gyVjVoMlYzaDF6Ii8+CjxwYXRoIGZpbGw9IiNmZmY2ZDkiIGQ9Ik0xMSAyaDV2MWgtMnYzaC0ydjJoLTF2MWg1djFoLTJ2MWgtMnYyaC0ydjJIOXYtM2gxdi0xSDV2LTFoMlY4aDFWNmgyVjRoMXoiLz4KPC9zdmc+Cg=="><span id="name"></span></button>
+<div id="date"></div><div id="cash"></div><div id="fans"></div><div id="top"></div>
+</header>
+<div class="playarea">
+<section id="place">
+<div class="scene">
+<canvas width="400" height="340" id="garage" aria-label="Your animated arcade development garage"></canvas>
+<button class="hot" data-act="desk" aria-label="Work on game"></button>
+<button class="hot" data-act="games" aria-label="Your games"></button>
+<button class="hot" data-act="build" aria-label="Upgrade workbench"></button>
+<span id="location"></span>
+</div>
+<div id="strip"></div>
+</section>
+<section id="home"></section>
+</div>
+<nav id="nav" aria-label="Main"></nav>
+</main>
+<dialog id="panel" aria-labelledby="head"><div class="bar"><h2 id="head"></h2><button data-act="close" id="close" aria-label="Close">×</button></div><div id="body"></div><input type="file" id="upload" accept=".json,application/json" hidden></dialog>
+<div role="status" id="toast"></div>
+<script>
+/* Make, Build, Sell. All money is integer dollars. Dates count days since Jan 1 1977.
+   A production ticket advances only once, so resuming an interrupted shift is safe. */
+globalThis.Sim=(()=>{
+ const briefs=[
+ {id:'shooter',title:'Ricochet',label:'Space shooter',features:['Bank shots','Rapid fire','Gravity wells'], pitch:['Double the score for each wall bounce.','Clear the screen with a burst of shots.','Curve shots around moving targets.'],fault:'The first shield stops direct shots without explaining the trick.',repair:'Repaint the shield and demonstrate a bank shot.',alarm:'The dive warning is buried by gunfire.',moment:'lining up a double bounce',hard:'group enemy movement'},
+ {id:'racer',title:'Switchback',label:'Road racer',features:['Drift chains','Coastal cruise','Split tracks'],pitch:['Chain tight turns for a time bonus.','Learn the bends on a gentle seaside course.','Risk a narrow shortcut to steal the lead.'],fault:'The sharpest bend has no warning before the turn.',repair:'Add distance markers before the hairpin.',alarm:'The engine drowns out the skid warning.',moment:'slipping through the last hairpin',hard:'reuse roadside tiles'},
+ {id:'puzzle',title:'Gem Vault',label:'Block puzzle',features:['Chain clears','Color match','Shifting gravity'],pitch:['Stack clears for a rising multiplier.','Connect gems by matching their colors.','Rotate the board to reveal new paths.'],fault:'Two gems look identical on darker screens.',repair:'Give each gem a different outline.',alarm:'Chain sounds smother the last-move warning.',moment:'setting up a three-step cascade',hard:'share tile patterns'}
+ ];
+ const issues=[
+  [null,['It is hard to tell when the cannon will overheat.','Mark the danger zone on the heat gauge.'],['The first planet bends shots with no path indicator.','Draw a short preview of the curve.']],
+  [null,['The first lane change comes without a clear signal.','Paint arrows before the parked van.'],['The shortcut looks like a dead end.','Add a sign at the first fork.']],
+  [null,['Color pairs blur together on a dim screen.','Give each color a distinct shape.'],['Players miss the first gravity shift.','Show a direction arrow before the turn.']]
+ ];
+ function issue(p){return issues[p.genre][p.feature]||[briefs[p.genre].fault,briefs[p.genre].repair]}
+ const target=['Score chasers','Families','Enthusiasts'];
+ const roles=['Design','Programming','Art','Sound','Testing','Business'];
+ const ambitions=[{name:'Breakout hit',goal:500,desc:'Win 500 fans',unit:'fans'},{name:'Independent',goal:8500,desc:'Hold $8,500 after debt',unit:'cash'},{name:'Arcade legend',goal:4,desc:'Ship four games rated 8+',unit:'hits'}];
+ const upgrades=[
+ ['bench','Workbench',['Layout tools','Drafting table'],[480,940],'Cut two days from future projects per level and boost design quality.'],
+ ['lab','Test lab',['Spare monitor','Test station'],[460,900],'Improve engineering quality. The first level catches audio issues. The second also fixes readability.'],
+ ['line','Assembly',['Parts station','Assembly line'],[600,1450],'Cut unit cost by $55 and add room for two more cabinets per level.'],
+ ['staff','Crew',['Designer','Engineer','Producer'],[520,750,1050],'Hire in order. Each employee costs $2 a day and improves their specialty.']
+ ];
+ const limit=(x,a=0,b=100)=>Math.max(a,Math.min(x,b));
+ const roll=(z)=>{let x=Math.sin(z*123.4567+3.21)*45255.69;return x-Math.floor(x)};
+ const fresh=(seed=77)=>({v:1,seed:Math.floor(seed),name:'Bolt Arcade',owner:'Alex',started:false,day:0,cash:2400,fans:0,debt:0,bench:0,lab:0,line:0,staff:0,goal:0,met:false,marks:[],roles:[100,100,50,50,50,100],hard:1,speed:1,clock:0,muted:false,books:[],library:[],skills:{},p:null,t:null,bankrupt:false,job:0,report:null,badge:null,lastSale:null});
+ const date=s=>new Date(Date.UTC(1977,0,1+s.day)).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+ const cost=s=>5+2*s.staff+(s.debt?3:0);
+ const unit=s=>450-55*s.line, cap=s=>2+s.line*2;
+ function market(s){
+  const turn=Math.floor(s.day/45),hot=turn%3;
+  return {hot,turn,days:(turn+1)*45-s.day,rival:['Comet Works','Ribbon Soft','Apex Games'][turn%3],rivalGenre:(turn+1)%3,
+  headline:['Space shooters fill the arcades','Drivers want a new time to beat','Puzzle cabinets are drawing crowds'][hot]};
+ }
+ const overdraft=180;
+ function check(s){
+  if(s.cash < -overdraft){s.bankrupt=true;s.t=null;return}
+  const n=progress(s);
+  if(n>=ambitions[s.goal].goal&&!s.met){s.met=true;s.badge=ambitions[s.goal].name}
+  for(const [text,v] of [['First release',s.library.length],['100 fans',s.fans>=100],['Staff of two',s.staff],['In production',s.line],['Four titles',s.library.length>=4],['Licensed hit',s.library.some(x=>x.route==='license'&&x.rating>=8)],['Five figures',s.cash-s.debt>=10000],['A perfect 10',s.library.some(x=>x.rating>=10)]]){
+    if(v&&!s.marks.includes(text))s.marks.push(text)
+  }
+ }
+ function progress(s){return [s.fans,Math.max(0,s.cash-s.debt),s.library.filter(x=>x.rating>=8).length][s.goal]}
+ function pay(s,n,why){s.cash+=n;s.books.unshift({why,n,day:s.day,bal:s.cash});s.books=s.books.slice(0,60)}
+ function job(s,title,total,next,extra={}){s.t={title,total,days:total,next,...extra}}
+ function base(s,board=0){return 1050-40*Math.min(3,s.library.length)+(board===1?120:0)}
+ function begin(s,b){
+  const board=b.board??0, deposit=base(s,board);
+  if(s.p||s.t||s.cash<deposit||s.bankrupt||![0,1].includes(board))return false;
+  let m=market(s);
+  s.p={...b,board,no:s.library.length+1,seed:s.seed+103*s.library.length+9*s.day,start:s.day,stage:'design',briefMarket:m.hot,expense:deposit,steps:[],scores:[],records:[],art:0,audio:0,fix:-1};
+  pay(s,-deposit,'Development · '+b.title);s.report=null;return true
+ }
+ function delegated(s,i){let p=s.p,skill=(i===0&&s.staff>=1||i===1&&s.staff>=2||i>=2&&s.staff>=3)?11:0;return limit(66+skill+Math.min(14,s.library.length*3)+Math.floor(roll(p.seed+7*i)*22))}
+ const skillKey=(s,i)=>briefs[s.p.genre].id+'-'+i;
+ function runTask(s,i,result){
+  let p=s.p;if(!p||s.t||p.stage!==['design','tech'][i])return false;
+  let k=skillKey(s,i), memo=s.skills[k],q=result?.quality??delegated(s,i),uses=result?.reuse&&memo;
+  if(uses)q=memo.quality;
+  q=limit(Math.round(q));
+  const label=uses?memo.technique:result?.technique||[target[p.audience]+' introduction','Shared hardware routines'][i];
+  if(!memo||q>memo.quality)s.skills[k]={quality:q,technique:label};
+  const duration=(i?9:7)-(i?0:s.bench*2)-(uses?2:0);
+  p.scores[i]=limit(q+(i?s.lab:s.bench)*4+(i===1&&p.board===1?5:0));p.steps.push((uses?'Reused':result?'Made':'Delegated')+' · '+label);
+  p.records.push(result?.detail||label);
+  job(s,i?'Wiring the board':'Mapping the opening',duration,i?'style':'tech');return true
+ }
+ function style(s,art,audio){
+  if(!s.p||s.t||s.p.stage!=='style')return false;
+  let p=s.p;p.art=art;p.audio=audio;
+  p.scores[2]=limit(67+(art===p.genre?13:4)+(art===p.audience?7:0)+s.bench*3+Math.floor(roll(p.seed+13)*11));
+  p.scores[3]=limit(68+(audio===p.audience?14:4)+s.lab*4+Math.floor(roll(p.seed+15)*14));
+  p.steps.push(['Neon','Orchard','Voltage'][art]+' art · '+['Pulse','Chime','Crunch'][audio]+' sound');
+  job(s,'Drawing the marquee',6,'testing');return true
+ }
+ function fix(s,id){
+  const p=s.p;if(!p||s.t||p.stage!=='testing')return false;
+  if(id===-1)id=p.scores[1]<70?1:s.lab<2?0:p.scores[1]<82?1:3;
+  let price=[80,100,65,0][id];
+  pay(s,-price,['Readability pass','Board optimization','Audio mix','Test sign-off'][id]);p.expense+=price;
+  p.fix=id;p.steps.push(['Visual tutorial','Optimized timing','Remixed alerts','Launch build'][id]);
+  job(s,'Testing the cabinet',id===3?1:4,'deal');check(s);return true
+ }
+ function assess(s,p){
+  const b=briefs[p.genre],aligned=p.feature===p.audience;
+  const [d,t,a,u]=p.scores;
+  const clear=p.fix===0||s.lab===2, stable=p.fix===1||t>=82, audible=p.fix===2||s.lab>0||p.audio===p.audience;
+  const fatigue=s.library[0]?.genre===p.genre&&s.library[0]?.feature===p.feature&&!p.parent;
+  const mod=(aligned?5:-3)-(fatigue?9:0)+(p.parent?2:0);
+  const finish=.875+.02*(s.bench+s.lab);
+  const grade=x=>Math.round(limit((x+mod)*finish,18,100))/10;
+  const rev=[
+    ['Coin Journal',grade(.64*d+.18*t+.18*a+(aligned?3:0)),d<60?'The big trick arrives before the basics make sense.':fatigue?'This feels an awful lot like the last release.':(aligned?'A perfect fit for '+target[p.audience].toLowerCase()+'. ':'A tough sell to '+target[p.audience].toLowerCase()+'. ')+'The '+b.features[p.feature].toLowerCase()+' mechanic gives each round its own rhythm.'],
+    ['Arcade Desk',grade(.4*d+.4*t+.2*a+(clear?6:-9)+(stable?2:-9)),(clear?'Newcomers can read the first challenge immediately.':issue(p)[0])+(stable?' The controls stay sharp.':' Crowded stages start to drag.')],
+    ['Sound Circuit',grade(.44*a+.42*u+.14*t+(audible?4:-9)),(audible?'Warnings cut cleanly through the action.':b.alarm)+(a>82?' The marquee deserves a second look.':' The cabinet could use a bolder identity.')]
+  ];
+  let rating=Math.round(rev.reduce((sum,r)=>sum+r[1],0)/3*10)/10;
+  return {rating,rev,clear,stable,audible,fatigue,aligned};
+ }
+ function forecast(s,p,price=900){
+  const {rating,fatigue,aligned}=assess(s,p),m=market(s);
+  const demand=Math.max(.15,(rating-5.5)*1.35+(m.hot===p.genre?.85:0)-(m.rivalGenre===p.genre?.5:0)+Math.log(1+s.fans/90)*1.6+(p.parent?.6:0)+(aligned?.2:0)-(fatigue?.45:0));
+  const predicted=demand*Math.pow(900/price,2.7);
+  const reach=roll(p.seed+19),sales= Math.max(0,Math.round(predicted*(.64+reach*.72)));
+  return {lo:Math.floor(predicted*.64),hi:Math.ceil(predicted*1.36),sales};
+ }
+ function terms(s){return {up:450+Math.min(1500,Math.floor(s.fans*.8)),royalty:100+(s.staff>=3?40:0)}}
+ function launch(s,route,num,price){
+  const p=s.p;if(!p||s.t||p.stage!=='deal')return false;
+  const lic=route==='license';
+  if(!lic&&(route!=='make'||!Number.isInteger(num)||num>cap(s)||num<1||num*unit(s)>s.cash||![700,900,1100].includes(price)))return false;
+  Object.assign(p,assess(s,p),{route,qty:lic?0:num,price:lic?900:price,unit:unit(s),market:market(s),...terms(s)});
+  p.demand=forecast(s,p,p.price).sales;
+  if(lic)pay(s,p.up,'License fee · '+p.title);else pay(s,-num*p.unit,'Parts · '+p.title);
+  job(s,lic?'Signing the license':'Shipping cabinets',4,'sales');return true;
+ }
+ function sell(s){
+  let p=s.p,lic=p.route==='license';
+  p.sold=lic?p.demand:Math.min(p.qty,p.demand);p.stock=lic?0:p.qty-p.sold;p.backlog=lic?0:p.demand-p.sold;
+  p.receipts=lic?p.sold*p.royalty+p.up:p.sold*p.price;
+  p.fans=Math.max(0,Math.round((p.rating-3)*p.sold*4));s.fans+=p.fans;
+  pay(s,lic?p.receipts-p.up:p.receipts,(lic?'Royalties':'Shipments')+' · '+p.title);
+  p.end=s.day;p.net=p.receipts-p.expense-p.unit*p.qty;p.stage='released';s.library.unshift(p);s.report=p.no;s.p=null;
+ }
+ function restock(s,num,clearance=false){
+  let p=s.library[0];if(!p||s.t||s.p||p.route!=='make')return false;
+  if(clearance){
+    if(!p.stock)return false;
+    const n=p.stock,inc=n*Math.floor(p.unit*.7);pay(s,inc,'Clearance · '+p.title);p.stock=0;p.sold+=n;p.receipts+=inc;p.net+=inc;return true;
+  }
+  if(!Number.isInteger(num)||num<1||num>Math.min(cap(s),p.backlog)||s.cash<num*unit(s))return false;
+  pay(s,-num*unit(s),'Extra parts · '+p.title);job(s,'Filling orders',3,'restock',{num,spent:num*unit(s)});return true
+ }
+ function advance(s,n=1){
+  let t=s.t;if(!t||s.bankrupt)return;
+  const daily=cost(s);
+  if(s.cash < -overdraft){check(s);return}
+  n=Math.min(Math.floor(n),t.days,Math.floor((s.cash+overdraft)/daily)+1);
+  if(!(n>0))return;
+  t.days-=n;s.day+=n;
+  let v=n*daily;pay(s,-v,'Overhead · '+n+'d');if(s.p)s.p.expense+=v;
+  if(s.cash < -overdraft){check(s);return}
+  if(!t.days){
+    s.t=null;
+    if(t.next==='sales')sell(s);
+    else if(t.next==='job'){s.job++;pay(s,t.reward,'Contract paid');s.lastSale='Contract complete. You collected $'+t.reward+'.'}
+    else if(t.next==='restock'){
+      let p=s.library[0],n=t.num,inc=n*p.price;p.qty+=n;p.sold+=n;p.backlog-=n;p.receipts+=inc;p.net+=inc-t.spent-3*cost(s);p.expense+=3*cost(s);
+      let earned=Math.round(n*p.rating*2);p.fans+=earned;s.fans+=earned;pay(s,inc,'Backorders · '+p.title);s.lastSale=n+' more shipped. $'+inc+' collected.'
+    }else s.p.stage=t.next
+  }
+  check(s)
+ }
+ function contract(s,long=false){if(s.t||s.p)return false;job(s,long?'Wiring the arcade':'Repairing a cabinet',long?16:6,'job',{reward:long?610:260});return true}
+ function upgradeCost(s,i){let [k,,names,prices]=upgrades[i];return prices[s[k]]??0}
+ function upgrade(s,i){
+  let a=upgrades[i],price=upgradeCost(s,i);if(!price||s.cash<price||s.t)return false;
+  let name=a[2][s[a[0]]];pay(s,-price,name);s[a[0]]++;check(s);return true
+ }
+ function loan(s){if(s.t||s.debt&&s.cash<900)return false;let amt=s.debt?-900:900;pay(s,amt,s.debt?'Repaid loan':'Bridge loan');s.debt+=amt;check(s);return true}
+ function restart(s){
+  const a=fresh(s.seed+1);
+  if(s.bankrupt)Object.assign(a,{started:true,name:s.name,owner:s.owner,day:s.day+30,roles:s.roles,goal:s.goal,hard:s.hard,muted:s.muted,skills:s.skills,job:s.job,lastSale:'A new garage. You kept your techniques and lost the previous company.'});
+  return a
+ }
+ return {briefs,issue,target,roles,ambitions,upgrades,fresh,date,cost,unit,cap,market,check,progress,pay,base,begin,delegated,skillKey,runTask,style,fix,assess,forecast,terms,launch,restock,advance,contract,upgradeCost,upgrade,loan,restart}
+})();
+
+</script>
+<script>
+/* Little garage, 1977. Integer scan lines keep the diagonal edges crisp at 1x. */
+(function () {
+'use strict';
+const W=400,H=340,I='#202d49',INK='#182741',white='#fff8e7';
+let g,cache,cached,seed=1;
+function rand(){ seed = (Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296 }
+function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)}
+function lin(x,y,a,b,c,r=1){
+  let n=Math.max(1,Math.round(Math.max(Math.abs(a-x),Math.abs(b-y))));
+  g.fillStyle=c;
+  for(let i=0;i<=n;i++) g.fillRect(Math.round(x+(a-x)*i/n),Math.round(y+(b-y)*i/n),r,r)
+}
+function poly(pts,c,o){
+ let xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),m=pts.length;
+ let lo=Math.max(0,Math.ceil(Math.min(...ys))),hi=Math.min(H,Math.ceil(Math.max(...ys)));
+ g.fillStyle=c;
+ for(let y=lo;y<hi;y++){
+  let cuts=[];
+  for(let i=0;i<m;i++){
+    const j=(i+1)%m;if((ys[i]<=y)!=(ys[j]<=y))cuts.push(xs[i]+(y-ys[i])*(xs[j]-xs[i])/(ys[j]-ys[i]))
+  }
+  cuts.sort((a,b)=>a-b);
+  for(let i=0;i<cuts.length;i+=2)g.fillRect(Math.round(cuts[i]),y,Math.round(cuts[i+1])-Math.round(cuts[i]),1)
+ }
+ if(o)for(let i=0;i<m;i++)lin(...pts[i],...pts[(i+1)%m],o)
+}
+function oval(x,y,w,h,c){
+ g.fillStyle=c;
+ for(let a=-h;a<=h;a++){let d=Math.round(Math.sqrt(1-a*a/h/h)*w);g.fillRect(x-d,y+a,2*d+1,1)}
+}
+const P=(x,y,z=0)=>[212+x-y,107+(x+y)/2-z];
+function L(x,y,z,u,v,t,c,r){lin(...P(x,y,z),...P(u,v,t),c,r)}
+function xy(x,y,z,w,d,c,o){poly([P(x,y,z),P(x+w,y,z),P(x+w,y+d,z),P(x,y+d,z)],c,o)}
+function faceX(x,y,z,w,h,c,o){poly([P(x,y,z),P(x+w,y,z),P(x+w,y,z+h),P(x,y,z+h)],c,o)}
+function faceY(x,y,z,d,h,c,o){poly([P(x,y,z),P(x,y+d,z),P(x,y+d,z+h),P(x,y,z+h)],c,o)}
+function box(x,y,z,w,d,h,a,b,c,o=I){
+ faceX(x,y+d,z,w,h,b,o);faceY(x+w,y,z,d,h,c,o);xy(x,y,z+h,w,d,a,o)
+}
+function shadow(x,y,w,d){xy(x+1,y+2,0,w+3,d+1,'#b99384')}
+function tree(x,y,s){
+ const dc='#244945',shade='#297152',mid='#48a84c',light='#92cf43',high='#bbe555';
+ oval(x+3,y-1,Math.round(s*.87),Math.round(s*.23),'#72b153');
+ poly([[x-3,y],[x-4,y-22],[x+3,y-21],[x+3,y-3],[x+7,y],[x+1,y+1],[x-7,y+1]],'#985840',I);
+ rect(x-2,y-20,2,19,'#df9650');
+ let dots=[[-.37,.49,.59],[.43,.47,.58],[.04,.57,.52],[.35,-.02,.55],[-.3,-.07,.57],[0,-.47,.5]];
+ for(let outline=1;outline>=0;outline--)for(let [a,b,k] of dots){
+  const cx=Math.round(x+a*s),cy=Math.round(y-s*1.47+b*s),r=Math.round(s*k);
+  if(outline){oval(cx,cy,r+2,r+2,dc);continue}
+  oval(cx,cy,r,r,shade);oval(cx-1,cy-3,r-1,r-2,mid);
+  oval(cx-2,cy-4,r-2,r-5,light);rect(cx-Math.floor(r*.58),cy-r+3,Math.ceil(.44*r),2,high)
+  rect(cx+2,cy-2,3,2,mid);rect(cx-r+5,cy+1,4,2,light);
+  for(let j=0;j<6;j++){let u=Math.round(cx+Math.sin(j*4+cy)*r*.65),v=Math.round(cy+Math.cos(j*3+cx)*r*.65);rect(u,v,3,2,j%3===1?mid:light);rect(u+2,v-1,2,2,j%3===1?mid:light)}
+ }
+}
+function outside(){
+ rect(0,0,W,H,'#9ed55b');
+ for(let i=0;i<340;i++){
+ let x=Math.floor(rand()*400),y=Math.floor(rand()*315);
+ let col=rand()<.67?'#81be54':'#bde664';
+ rect(x,y,2,3,col);rect(x+4,y+1,1,2,col);
+ }
+ // Neighbor's bungalow and garden fence
+ poly([[217,-6],[410,-6],[410,111],[217,18]],'#d49c7c','#55475b');
+ poly([[218,-6],[410,-6],[410,101],[218,9]],'#ffdda9',I);
+ for(let x=268;x<400;x+=65){
+ let y=(x-218)/2-17;
+ poly([[x,y-7],[x+34,y+10],[x+34,y+36],[x,y+19]],white,I);
+ poly([[x+3,y-3],[x+31,y+11],[x+31,y+32],[x+3,y+18]],'#76a4cb','#48567a');
+ lin(x+17,y+5,x+17,y+25,white,2);
+ }
+ poly([[171,-1],[404,-1],[404,64],[270,0]],'#ad8280','#463248');
+ for(let y=-32;y<4;y+=6)lin(265,y,405,y+66,'#946e74');
+ lin(268,0,400,63,white,3);lin(268,3,400,66,I,2);
+ tree(385,108,27);tree(287,63,19);tree(36,54,33);tree(153,27,23);tree(111,57,26);
+ for(let x=-5;x<410;x+=10){
+ let y=8+x*.22;
+ poly([[x,y],[x+9,y+2],[x+9,y+34],[x,y+32]],'#d89b63','#945f4d');
+ lin(x+1,y+1,x+8,y+3,'#ffe197',2);rect(x+1,y+3,2,28,'#f5c27b')
+ }
+ tree(14,102,31);tree(78,102,22);
+ // Driveway, road and curb
+ poly([[30,191],[191,270],[52,349],[-2,349],[-2,205]],'#ddd5cd','#9694a0');
+ for(let a=-2;a<100;a+=45)lin(a,241-a/2,a+78,280-a/2,'#c0b7b7');
+ lin(120,237,-4,299,'#c3bcbf');
+ poly([[-2,310],[401,265],[401,347],[-2,347]],'#858da4');
+ poly([[-2,313],[401,268],[401,289],[-2,334]],'#b9b1b8','#625f70');
+ poly([[-2,310],[401,265],[401,284],[-2,329]],'#f0e6d9','#9e8f93');
+ for(let x=0;x<=396;x+=32)lin(x,310-x*.112,x+9,328-x*.112,'#c6b6b3');
+ for(let x=0;x<444;x+=69)lin(x,354-x*.112,x+41,349-x*.112,white,3);
+ // Mailbox
+ rect(143,264,5,25,I);rect(144,265,2,23,'#c78546');
+ box(102,171,-23,8,12,9,'#fffef3','#97adc4','#e5e8e1');lin(145,268,151,265,'#e74637',2);lin(151,265,151,261,'#e74637',2);rect(151,261,5,3,'#e74637');
+ for(let i=0;i<28;i++){let x=Math.round(243+Math.cos(i*2.9)*7),y=Math.round(274+Math.sin(i)*6);rect(x,y,2,3,'#4f9c47');if(i%3===1)rect(x,y-1,2,2,['#ffe26a','#fff1d8','#fc8e47'][i%5%3])}
+}
+function wheels(u,v){
+ for(let i=0;i<2;i++){
+  let x=u+i*40,y=v-i*20;oval(x-3,y-2,7,10,I);oval(x,y,7,10,INK);oval(x,y,5,7,'#415574');oval(x,y,3,5,'#d8d4c3');rect(x-1,y-3,2,3,white)
+ }
+}
+function car(){
+ // Two-door hatchback
+ poly([[9,277],[83,241],[128,263],[51,302]],'#8e8790');
+ const a='#e3d75d',b='#c8ac41',c='#978137',d='#f9e987';
+ poly([[9,278],[11,264],[77,232],[115,249],[114,263],[46,295]],b,I);
+ poly([[11,264],[77,232],[115,249],[47,282]],a,I);
+ poly([[47,282],[115,249],[114,264],[110,266],[109,258],[104,254],[98,255],[93,259],[91,273],[70,283],[68,276],[64,273],[57,274],[52,281],[51,291],[47,294]],c,I);
+ poly([[9,278],[10,264],[47,282],[47,296]],b,I);
+ poly([[29,256],[43,235],[66,224],[101,241],[96,258],[68,274]],d,I);
+ poly([[33,255],[44,238],[76,254],[66,271]],'#354762',I);
+ poly([[35,254],[45,239],[52,243],[42,258]],'#596f8c');
+ poly([[57,248],[61,249],[50,263],[47,261]],'#94b7cb');
+ poly([[70,269],[79,253],[98,244],[98,257]],'#354762',I);
+ lin(86,251,86,261,b,2);lin(90,265,90,273,'#695b3d');lin(74,276,74,282,'#695b3d');
+ lin(82,267,86,265,I,2);lin(45,236,65,226,white);
+ lin(15,265,30,258,d,2);lin(42,279,61,270,d,2);lin(11,269,44,285,INK,4);
+ lin(12,269,17,272,'#fff5ad',3);lin(38,282,43,285,'#fff5ad',3);
+ wheels(62,285);lin(9,275,45,293,I,4);lin(10,275,45,293,'#e1e4ea',2);
+}
+function room(){
+ // Slab and floor tiles
+ box(-4,-4,-5,174,186,5,'#efd3ad','#ab8c79','#856f6e');
+ xy(0,0,0,166,178,'#efd3b9');
+ for(let x=0;x<166;x+=22)L(x,0,0,x,178,0,'#dfbea6');
+ for(let y=0;y<178;y+=22)L(0,y,0,166,y,0,'#dfbea6');
+ xy(0,0,0,166,9,'#deb8a0');xy(0,8,0,6,170,'#d5ac97');
+ box(-5,-5,0,5,183,71,'#d6d2cc','#f7efcf','#ffda89');
+ box(0,-5,0,171,5,71,'#d9d4cb','#ffe9a9','#f0e7d6');
+ faceX(0,0,0,166,4,'#af7761','#865445');faceY(0,0,0,178,4,'#bc8265','#8c5b46');
+ // High glass panes
+ faceY(0,27,31,64,22,'#ffefc3','#ae824e');
+ faceY(0,29,33,60,18,'#68b6ef',I);
+ faceY(0,30,34,58,13,'#96d7fa');
+ for(let y of [37,45,66])L(0,y,35,0,y-5,49,'#d5effa',2);
+ for(let y of [48,69])L(0,y,33,0,y,51,I,2);
+ L(0,25,30,0,92,30,'#fff9da',2);
+ // Tool board
+ faceX(13,0,29,59,24,'#d49358','#683e37');
+ for(let x=15;x<72;x+=4)for(let z=31;z<52;z+=4)rect(...P(x,0,z),1,1,'#ad6948');
+ for(let x=19;x<70;x+=11){
+ let [a,b]=P(x,0,43);
+ rect(a-1,b,3,8,I);rect(a,b,1,7,'#9195a0');
+ if(x%2){rect(a-3,b-4,7,6,I);rect(a,b+1,2,6,'#e44731');rect(a-1,b-3,3,3,'#d49358')}
+ else {rect(a-4,b-3,10,4,I);rect(a-3,b-2,7,2,'#a6afb4')}
+ }
+ // Faded race poster and stripes
+ faceX(132,0,23,20,26,white,'#9f754e');
+ faceX(134,0,25,16,22,'#285e8a');
+ for(let z=0;z<3;z++)L(134,0,30+z*3,149,0,44+z,'#ffb545',2);
+ faceX(135,0,26,11,1,white);
+ // Eaves, roof and trim
+ faceX(-2,0,62,174,10,'#eeebdb',I);faceY(0,0,62,183,10,'#e6e1dc',I);
+ faceX(-2,0,68,174,4,'#77829c');faceY(0,0,68,183,4,'#7888a6');
+ L(0,0,63,170,0,63,I);L(0,0,63,0,181,63,I);
+ poly([[213,33],[386,119],[390,114],[217,28]],'#51627c',I);
+ poly([[213,33],[27,126],[-8,111],[179,18]],'#637392',I);
+ for(let i=0;i<5;i++)lin(208-i*6,31-i*3,22-i*6,124-i*3,'#51617c',2);
+ poly([[176,17],[216,28],[213,34]],'#637392',I);lin(180,19,216,28,'#a6adb8',2);lin(216,28,389,114,'#9faec1');
+ // Exterior clapboard exposed on left
+ poly([[26,126],[26,201],[-4,188],[-4,113]],'#e5e2df',I);
+ for(let i=0;i<8;i++)lin(-2,120+i*9,25,133+i*9,'#b5b3bb');
+ faceY(2,174,0,8,64,'#fff9e5',I);faceX(-5,182,0,7,64,'#bebaca',I);
+ faceX(164,0,0,8,65,'#f5edcf',I);faceY(172,-5,0,5,65,'#bab4ac',I);
+}
+function desk(x,y,w,d,h=23){
+ shadow(x,y,w,d);
+ for(let p of [[x+2,y+2],[x+2,y+d-5],[x+w-5,y+2],[x+w-5,y+d-5]])box(...p,0,3,3,h-3,'#9f6e4b','#825347','#61423f');
+ box(x,y,h-4,w,d,4,'#ecaa61','#be7742','#aa6a40');
+ L(x+1,y+d-1,h,x+w-2,y+d-1,h,'#ffd898')
+}
+function toolbox(x,y){
+ shadow(x,y,23,16);
+ box(x,y,1,24,16,20,'#ff7050','#d3442b','#ae332c');
+ for(let k=0;k<3;k++){
+  L(x+2,y+16,4+k*6,x+21,y+16,4+k*6,'#812e2e',2);
+  L(x+2,y+16,5+k*6,x+21,y+16,5+k*6,white,2)
+ }
+ faceX(x+6,y+9,21,12,3,'#f76146',I);L(x+6,y+9,24,x+18,y+9,24,I,2)
+}
+function carton(x,y,w=15,d=15,h=15){
+ shadow(x,y,w,d);
+ box(x,y,1,w,d,h,'#ffda86','#ecad60','#bd7948');
+ xy(x+w/2-2,y,h+1,4,d,'#fff4b9');
+ faceX(x+w/2-2,y+d,h-4,4,5,'#ffcf8c');
+ faceY(x+w,y+3,4,5,4,'#f0cb8c')
+}
+function arcade(x,y){
+ shadow(x,y,33,24);
+ box(x,y,0,33,24,5,'#444d6c','#445073','#293550');
+ box(x,y,4,33,24,24,'#95d9ee','#2878c1','#245289');
+ box(x,y,29,24,24,31,'#50abf0','#2878c1','#224477');
+ faceX(x+1,y+24,6,1,50,'#65acdf');faceY(x+24,y+1,31,22,24,'#8798a5',I);
+ faceY(x+24,y+3,33,18,20,'#13263e',I);
+ faceY(x+24,y+4,36,16,16,'#163650');
+ L(x+24,y+4,51,x+24,y+14,51,'#2d586f');
+ box(x,y,56,30,24,11,'#4cacfc','#2878c1','#85d1ff');
+ faceY(x+30,y+2,57,20,8,'#ffad20',I);faceY(x+30,y+4,60,16,3,'#ffe279');
+ L(x+1,y+22,67,x+29,y+22,67,'#a9e6ff');
+ // joystick and fire keys
+ box(x+24,y,26,12,24,4,'#d3e4ed','#4b658e','#8dacca');
+ const [m,n]=P(x+30,y+18,30);rect(m-2,n-2,5,3,I);rect(m,n-5,1,4,I);
+ oval(m,n-6,3,3,I);oval(m,n-7,2,2,'#f25024');rect(m-1,n-8,2,1,white);
+ for(let k=0;k<2;k++){const [a,b]=P(x+30,y+5+5*k,31);rect(a-2,b,4,2,I);rect(a-2,b-1,4,2,'#f53527')}
+ faceY(x+33,y+8,9,9,10,I);L(x+33,y+12,14,x+33,y+12,17,'#ff3933',2);
+ let [u,v]=P(x+4,y+24,36);
+ const points=[[7,-13],[17,-9],[11,0],[18,1],[5,17],[7,5],[1,4]];
+ poly(points.map(([i,j])=>[u+i,v+j]),'#ffac1a','#d8761e');
+ lin(u+8,v-12,u+3,v+2,'#ffe448',2);lin(u+5,v+3,u+10,v+4,'#ffe448',2);
+}
+function cabinetScreen(x,y,t){
+ for(let i=0;i<3;i++){
+  let [a,b]=P(x+24,y+6+i*5,47+2*Math.sin(t*3+i));
+  rect(a,b,3,2,['#f7655e','#ffda5f','#f86881'][i]);rect(a+1,b-1,1,1,'#fee5ba');
+ }
+ let [a,b]=P(x+24,y+Math.round(9+Math.sin(t*2)*5),37);
+ rect(a,b,4,1,'#7fe1fd');rect(a+1,b-2,2,2,white);rect(a+1,b-4-Math.floor((t*11)%5),1,1,'#ffef9e')
+}
+function scope(x,y,z,w=20,d=13,h=13){
+ box(x,y,z,w,d,h,'#f7f6e8','#b0bfc4','#747e96');
+ faceX(x+2,y+d,z+3,w-9,h-5,'#163846',I);
+ for(let a=0;a<w-10;a++)rect(...P(x+3+a,y+d,z+h*.55+2*Math.sin(a*.64)),1,1,'#78ffe2');
+ for(let i=0;i<2;i++)rect(...P(x+w-5,y+d,z+h-5-i*5),3,2,I)
+}
+function workstation(bench){
+ desk(6,4,78,27,23);
+ // articulated lamp
+ let [x,y]=P(17,16,23);
+ oval(x,y,6,3,I);oval(x,y-1,5,2,'#737a92');
+ lin(x,y-2,x-2,y-11,I,2);lin(x-2,y-11,x+6,y-18,I,2);
+ poly([[x+6,y-18],[x+10,y-18],[x+13,y-15],[x+13,y-11],[x+6,y-11],[x+4,y-14]],'#df513e',I);
+ rect(x+6,y-11,7,2,'#ffffbc');
+ if(bench){
+   box(44,6,23,30,17,2,'#cc8b41','#9e673e','#724339');
+   poly([P(45,6,38),P(73,6,38),P(73,22,25),P(45,22,25)],'#fff4d2','#95552b');
+   poly([P(47,7,37),P(60,7,37),P(60,19,28),P(47,19,28)],'#77bcdd');
+   for(let k=0;k<4;k++)L(62,9+3*k,36-2*k,69,9+3*k,36-2*k,'#9baeb5');
+   L(48,13,33,60,13,33,'#d6fcff');
+   L(54,7,37,54,18,28,'#d6fcff')
+ }else scope(51,9,23);
+ if(bench>=2){
+  box(27,5,23,10,10,21,'#f9b545','#4979b1','#355488');
+  for(let i=0;i<4;i++)L(29,15,27+i*4,35,15,27+i*4,white)
+ }
+ xy(24,13,23,17,13,'#558447','#35604a');
+ for(let i=0;i<5;i++)xy(26+2*i,19,23,1,4,'#d4c462');
+ if(bench)xy(46,26,23,26,4,'#f8e4c1',I)
+}
+function assembly(l){
+ if(!l){toolbox(103,6);carton(139,7,15,12);return}
+ desk(90,5,68,26);
+ box(91,9,22,66,16,4,'#636d89','#3c5262','#354461');
+ for(let i=0;i<16;i++)L(93+i*4,9,26,93+i*4,24,26,'#adbac4',2);
+ for(let x of [96,138]){
+  box(x,10,26,13,13,7,'#f7ce7b','#b46634','#cb8b4d');
+  xy(x+5,10,33,3,13,white)
+ }
+ if(l===2){
+  box(115,4,23,10,8,25,'#ffdf69','#f28d36','#9e4336');
+  box(115,5,47,10,20,4,'#fffbd4','#f28d36','#d3523d');
+  box(118,15,34,4,4,15,'#99a7c0','#687792','#495874');
+  box(115,13,32,10,7,5,'#ffdf69','#f28d36','#9e4336');
+ }
+}
+function monitor(x,y,z){
+ box(x,y,z,19,15,17,'#fff5dd','#d2c7af','#999098');
+ faceX(x+1,y+15,z+4,16,12,'#244168',I);
+ faceX(x+2,y+15,z+5,14,7,'#55ace0');
+ faceX(x+3,y+15,z+1,10,1,'#565664');
+ rect(...P(x+15,y+15,z+3),2,1,'#ffb66e');
+}
+function tester(l){
+ if(!l)return;
+ desk(22,62,24,34,20);
+ if(l>1){scope(26,69,20);monitor(26,69,33)}else monitor(26,69,20);
+ xy(26,85,20,18,9,'#faf1d5',I);L(30,90,20,40,90,20,'#526377',2)
+}
+function person(x,y,a,b,hair,dark,frame,back=false,glasses=false){
+ // 26px worker with feet just inside the chair
+ const skin='#ffd393',shadow='#d88359';
+ function q(i,j,w,h,c){rect(x+i,y+j,w,h,c)}
+ q(-7,20,7,8,I);q(2,21,8,8,I);q(-7,26,8,3,INK);
+ q(-8,6,16,14,I);q(-9,9,18,9,I);q(-7,8,14,10,a);q(-6,16,15,4,b);q(-6,20,13,1,I);
+ let n=frame%2;
+ if(back){
+  q(5,9,6,8,b);q(-11,10,5,7,b);q(-10,5-n,4,6,skin);
+ }else{
+  q(6,10,9,6,I);q(7,11,6,3,b);q(13,10+n,4,4,skin);
+  q(-5,12,7,9,I);q(-4,12,5,8,b);q(-4,13,5,4,a);q(0,15-n,8,5,I);q(0,16-n,5,3,a);q(5,16-n,6,3,skin);
+ }
+ y-=frame===3?1:0;
+ q(-11,-9,21,17,I);q(-13,-6,2,11,I);q(-8,-12,16,3,I);q(-5,-13,10,1,I);q(9,-7,3,11,I);q(-8,6,15,4,I);q(5,5,5,3,I);
+ q(-10,-7,19,14,hair);q(-8,-10,16,4,hair);q(-11,-4,3,8,hair);
+ q(-5,-11,8,1,hair);q(0,-8,11,4,hair);
+ q(-9,-4,2,9,dark);q(-6,0,4,8,dark);
+ if(back){q(-7,4,15,4,dark);q(-11,-2,2,6,skin);q(-5,-7,13,2,dark);return}
+ q(-2,-2,12,8,skin);q(1,-4,8,6,skin);q(-2,4,10,4,skin);q(-4,0,3,5,shadow);q(-5,1,4,3,skin);
+ q(-1,-3,3,3,hair);q(3,-5,2,2,hair);q(2,0,2,3,I);q(9,-1,1,3,I);q(3,4,3,1,'#f9a06a');
+ if(glasses){q(-1,-1,12,1,I);q(-1,0,1,3,I);q(-1,3,7,1,I);q(6,0,1,4,I)}
+}
+function pc(){
+ // Wood desk with a beige terminal turned toward the founder.
+ desk(117,100,36,59,20);
+ box(122,103,20,24,28,3,'#f2ead8','#b3a18e','#7a7181');
+ box(124,105,23,21,24,21,'#fff8e1','#c6b8a5','#e2d5b7');
+ faceX(125,129,24,2,18,'#fffbe9');
+ for(let i=0;i<4;i++)L(133+i*2,129,35,133+i*2,129,39,'#766e72');
+ for(let i=0;i<3;i++)L(145,108,28+i*3,145,122,28+i*3,'#948579');
+ L(145,108,39,145,126,39,'#fff2da',2);
+ xy(119,136,20,12,19,'#fff7e3',I);
+ for(let i=0;i<4;i++)L(122,139+i*4,20,128,139+i*4,20,'#bca995');
+ box(141,144,20,5,6,6,'#fcfcf2','#bc4233','#992c24');
+ xy(142,145,26,3,4,'#814437');
+}
+function base(s){
+ seed=703;
+ outside();car();room();
+ workstation(s.bench);assembly(s.line);tester(s.lab);
+ arcade(10,119);carton(10,150,20,17,20);carton(33,156);
+ if(s.releases)carton(145,77,17,16,13);
+ if(s.releases>2)carton(148,58,13,13,13);
+ if(s.releases>4)carton(124,56,12,11,11);
+ // Release jackets
+ for(let i=0;i<Math.min(s.releases||0,3);i++){
+  let u=82+i*14;
+  faceX(u,0,31,11,16,'#fff3ca','#a67340');
+  faceX(u+1,0,34,9,12,['#1b3976','#b84538','#367747'][i]);
+  let [a,b]=P(u+5,0,40);
+  if(!i){rect(a-2,b,5,2,'#82f4f2');rect(a,b-3,1,4,'#fff4ac');rect(a,b+2,1,2,'#f18330')}
+  else if(i===1){lin(a-2,b+2,a+1,b-2,white,2);lin(a-1,b+3,a+1,b+2,'#fcbc49',2)}
+  else {poly([[a-3,b],[a,b-3],[a+3,b],[a,b+3]],'#eede70')}
+ }
+ tree(368,253,28);
+}
+function butterfly(t){
+ // A single wandering monarch stays over the front lawn.
+ const x=Math.round(272+26*Math.sin(t*.92)),y=Math.round(252+11*Math.cos(1.1*t)+3*Math.cos(2*t));
+ const spread=Math.floor(t*6)%2;
+ rect(x,y,1,3,'#663437');
+ rect(x-1-spread,y-1,2+spread,2,'#e97722');rect(x+1,y-1,1+spread,2,'#ffe355');
+ if(spread)rect(x-2,y-1,1,1,'#863638');
+}
+function live(s,t){
+ let frame=Math.floor(t*(s.working?7:2))%4;
+ butterfly(t);
+ if(s.staff>=1){
+  oval(211,154,12,4,'#ba9781');person(210,125,'#ec6546','#bf3431','#98573e','#653537',frame,true);
+ }
+ if(s.staff>=2){
+  oval(277,183,12,4,'#ba9781');person(275,153,'#69933f','#487144','#f9b432','#d77e35',frame,true);
+ }
+ if(s.staff>=3){
+  oval(157,173,12,4,'#ba9781');person(155,143,'#9d74ce','#75449e','#633948','#412e42',frame,true,true);
+ }
+ cabinetScreen(10,119,t);
+ oval(185,231,19,7,'#b49686');
+ rect(179,216,4,15,I);rect(170,229,22,3,I);rect(174,226,13,2,I);
+ lin(170,231,189,225,I,2);rect(170,232,3,2,I);rect(189,232,3,2,I);
+ rect(170,199,15,20,I);rect(172,201,13,16,'#627b9b');rect(171,217,17,4,I);
+ person(182,198,'#299ddd','#186abb','#30344c','#242739',frame);
+ pc();
+ const eye=frame===3?197:198;
+ if(t%4.75<.15){
+   rect(184,eye,2,2,'#ffd393');rect(191,eye-1,1,2,'#ffd393')
+ }
+ if(s.working){
+   // Fingers move over the keys in short bursts
+   rect(190,213+(frame%2),8,4,I);
+   rect(190,214+(frame%2),7,2,'#ffd393');
+   rect(182,213+(frame%2),9,5,I);
+   rect(183,214+(frame%2),7,3,'#299ddd');
+   rect(194,208-(frame%2),6,3,'#ffd393');
+ }
+ rect(241,210,2,1,s.working&&frame%2?'#fbef70':'#659671');
+ if(s.working){
+  const d=1+Math.round((Math.sin(t*2)+1)*2);
+  rect(210,190+d,1,4,'#f1ffff');
+  if(s.staff>=1&&s.bench===2)rect(217+frame,128,4,3,'#ffd393');
+  if(s.staff>=2&&s.line===2)rect(286,157+frame,2,4,'#ffd393');
+ }
+ if(s.line>1&&s.working)rect(318,147,2,2,frame%2?'#81ffb0':'#346979');
+}
+window.drawGarage=function(canvas,s={},t=0){
+ if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
+ const key=[s.bench,s.lab,s.line,Math.min(s.releases||0,6)].join('/');
+ if(!cache||key!==cached){
+  if(!cache){cache=document.createElement('canvas');cache.width=W;cache.height=H}
+  g=cache.getContext('2d');base(s);cached=key
+ }
+ g=canvas.getContext('2d');
+ g.drawImage(cache,0,0);live(s,t);
+};
+})();
+
+</script>
+<script>
+/* Original cover illustrations. Every edge snaps to the 160 × 120 pixel grid. */
+(() => {
+  'use strict';
+  const covers = new Map();
+  const colors = [
+    '100e31 29205e 583188 9c4699 f23288 ff735e ffc54d fffda7 1347a5 168ddd 17edec b9fff9 fff8e9',
+    '0d1631 18344a 174c59 3c746a ff871e ffac25 ffde52 fffda9 126154 00ae78 35efac c9fff1 fffff0',
+    '0d0b26 1f1757 423498 6848cb c1104c fe313d ff873c ffd57b 2d35ae 655cff 8996ff c2edff fff8ea'
+  ].map(row => row.split(' ').map(color => '#' + color));
+
+  window.poster = function poster(genre = 'shooter', palette = 0) {
+    const key = genre + palette;
+    if (covers.has(key)) return covers.get(key);
+    const canvas = document.createElement('canvas');
+    canvas.width = 160;
+    canvas.height = 120;
+    const ctx = canvas.getContext('2d');
+    const col = colors[palette] || colors[0];
+    let seed = 129;
+    const rand = count => ((seed = (seed * 16807) % 2147483647) % count);
+    function box(c, x, y, w = 1, h = 1) {
+      ctx.fillStyle = col[c] || c;
+      ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+    }
+    function line(c, x, y, a, b, width = 1) {
+      const n = Math.max(1, Math.ceil(Math.max(Math.abs(x - a), Math.abs(y - b))));
+      const r = Math.floor(width / 2);
+      for (let i = 0; i <= n; i++) box(c, x - r + (a - x) * i / n, y - r + (b - y) * i / n, width, width);
+    }
+    function poly(c, ...points) {
+      const ys = points.filter((_, i) => i % 2);
+      for (let y = Math.min(...ys); y < Math.max(...ys); y++) {
+        const xs = [];
+        for (let j = points.length - 2, i = 0; i < points.length; j = i, i += 2) {
+          const a = points[j + 1], b = points[i + 1];
+          if ((a > y) !== (b > y)) xs.push(Math.round(points[i] + (points[j] - points[i]) * (y - b) / (a - b)));
+        }
+        xs.sort((a, b) => a - b);
+        for (let i = 1; i < xs.length; i += 2) box(c, xs[i - 1], y, xs[i] - xs[i - 1]);
+      }
+    }
+    function disk(c, x, y, r, h = r) {
+      for (let i = -h; i <= h; i++) {
+        const dx = Math.round(r * Math.sqrt(1 - i * i / (h * h)));
+        box(c, x - dx, y + i, dx * 2 + 1);
+      }
+    }
+    function sparkle(x, y, r = 3, c = 7) {
+      line(c, x - r, y, x + r, y);
+      line(c, x, y - r - 1, x, y + r + 1);
+      if (r > 3) box(c, x - 1, y - 1, 3, 3);
+      box(12, x, y);
+    }
+    function stripes(steps) {
+      let start = 0;
+      for (const [y, c] of steps) {
+        box(c, 0, start, 160, y - start);
+        start = y;
+      }
+    }
+    function space() {
+      stripes([[43,0],[71,1],[95,2],[120,3]]);
+      for (let i = 0; i < 100; i++) {
+        const x = rand(170), y = 116 - x * 0.41 - rand(28);
+        disk(2 + rand(2), x, y, 3 + rand(15), 2 + rand(5));
+      }
+      for (let i = 0; i < 145; i++) box([2,3,9,11,12][rand(5)], rand(160), rand(120), rand(9) ? 1 : 2);
+      // A striped gas giant and its tilted ring.
+      disk(3, 24, 28, 25);
+      for (let y = -24; y <= 24; y++) {
+        const d = Math.round(Math.sqrt(576 - y*y));
+        const c = y < -16 ? 7 : y < -12 || y === -7 ? 6 : y < 2 ? 5 : y < 5 || y > 17 ? 3 : 4;
+        box(c, 24 - d, 28 + y, 2*d + 1);
+        const shadow = Math.round(d * (y + 24) / 41);
+        box(y < 0 ? 4 : 2, 25 - d, 28 + y, shadow);
+      }
+      for (let x = -39; x <= 39; x++) {
+        const y = 27 - x * .33 + Math.sqrt(39*39 - x*x) / 4;
+        box(1, 24 + x, y, 1, 4);
+        box(6, 24 + x, y - 2, 1, 3);
+        box(7, 24 + x, y - 2);
+        box(4, 24 + x, y + 4);
+      }
+      disk(8, 148, 95, 16); disk(9, 151, 93, 13); disk(10, 154, 89, 9);
+      for (const [x,y] of [[53,6],[75,25],[16,65],[124,90],[152,11],[140,110]]) sparkle(x,y,2,11);
+      for (let i = 0; i < 17; i++) {
+        let x = rand(115), y = 86 + rand(44);
+        line(i%2 ? 4 : 6, x, y, x + 12, y - 13);
+      }
+      // Shot from the fighter banks off a deflector into the drone.
+      line(0, 151, 43, 142, 80, 6);
+      line(9, 151, 43, 142, 80, 4);
+      line(11, 149, 44, 140, 79, 2);
+      for (const [c, w] of [[4,7],[5,5],[7,3],[12,1]]) {
+        line(c, 82, 43, 145, 60, w);
+        line(c, 145, 60, 112, 22, w);
+      }
+      for (let i = 0; i < 14; i++) line(i%2 ? 6 : 12, 145,60,134+rand(22),46+rand(26));
+      sparkle(145,60,8);
+      const shape = (x, y, dx, dy, sign, c, ...p) => {
+        let out = [];
+        for (let i = 0; i < p.length; i += 2) {
+          const a = p[i] * sign, b = p[i+1];
+          out.push(Math.round(x + a*dx - b*dy), Math.round(y + a*dy + b*dx));
+        }
+        poly(c,...out);
+      };
+      for (const sign of [-1,1]) {
+        const drone = (c,...p) => shape(111,23,.97,-.23,sign,c,...p);
+        drone(0,-1,-7,10,-8,23,-14,21,-1,12,8,18,13,6,12,0,7);
+        drone(4,-1,-5,10,-6,21,-11,19,-2,10,5,6,10,-1,5);
+        drone(5,4,-4,20,-10,13,-3,10,1);
+        drone(6,10,-5,20,-10,15,-5);
+        drone(2,7,4,18,0,13,5,8,7);
+      }
+      disk(0,111,23,10,9); disk(4,111,22,8,6); disk(6,112,23,6,4); disk(12,113,23,3);
+      // Broad swept wings, twin engine plumes and dark glass canopy.
+      for (const sign of [-1,1]) {
+        const ship = (c,...p) => shape(61,70,.8,.6,sign,c,...p);
+        ship(4,5,13,20,12,11,61);
+        ship(6,7,16,18,12,11,52);
+        ship(12,10,15,16,16,12,36);
+        ship(0,-1,-39,5,-25,10,-7,28,7,36,-3,40,24,15,19,13,25,-1,19);
+        ship(8,3,-9,30,10,35,2,38,21,15,16,4,12);
+        ship(9,6,-6,30,10,34,4,36,16,25,12,14,10);
+        ship(11,6,-7,30,10,26,10,10,2);
+        ship(12,33,7,35,3,36,14);
+        ship(5,30,13,36,15,37,19,31,18);
+        ship(0,6,-9,13,-10,19,10,17,23,6,23);
+        ship(9,8,-6,12,-8,17,10,15,20,7,20);
+        ship(11,10,-6,12,-8,14,8,10,10);
+        ship(8,9,13,17,9,15,18,7,18);
+        ship(10,8,18,16,17,15,20,8,21);
+        ship(sign === 1 ? 10 : 12,-1,-35,4,-23,10,5,7,16,-1,21);
+        ship(9,3,-19,9,8,5,14,3,10);
+        ship(0,-1,-19,5,-8,6,4,-1,10);
+        ship(8,-1,-16,3,-9,4,4,-1,7);
+        ship(5,-1,9,6,12,0,20);
+      }
+      line(10,65,59,59,66,2);line(12,65,59,63,61);
+      sparkle(85,40,5,11);
+    }
+    function race() {
+      stripes([[8,1],[17,2],[26,3],[42,4],[57,5],[65,6],[120,0]]);
+      for (let i = 0; i < 38; i++) box(rand(2) ? 4 : 3, rand(160),rand(27),2 + rand(19));
+      disk(7,88,39,35);
+      for (let i = 0; i < 8; i++) box(4,52,27+i*5,72,1+Math.floor(i/3));
+      for (let j = 0; j < 2; j++) {
+        for (let x = -3; x < 160; ) {
+          const y = Math.round(27 + Math.min(x, 160-x)*.38 + rand(16) - rand(8));
+          const w = 6 + rand(10);
+          const c = j ? 0 : 2;
+          box(c,x,y,w,66-y);
+          box(j ? 8 : 3,x+w-2,y,2,66-y);
+          if (y<41) {
+            box(c,x+3,y-5,w-5,5);
+            box(c,x+4,y-17,1,14);
+            box(5,x+4,y-18,1,2);
+          }
+          for(let k = y+2; k<64;k+=4)
+            for(let a=x+1;a<x+w-2;a+=3) if(rand(3)) box(rand(3)?9:6,a,k,2,1);
+          x+=w+1;
+        }
+      }
+      box(9,0,65,160,2);
+      for(let i=0;i<17;i++) {
+        const x=i*16-50;
+        line(i%2?2:3,79,64,2*x,120);
+      }
+      for(let i = 0;i<8;i++) box(2,0,67+i*i,160,1);
+      for(let y=68;y<120;y++) {
+        const d=y-66;
+        for (const sign of [-1,1]){
+          let x = 80 + sign*d*1.25;
+          let step = 1 + d * .14;
+          for (let s = 0;s<4;s++)
+            box((Math.floor(Math.sqrt(d)*2)+s)%2 ? 12:0,x+sign*s*step,y,Math.ceil(step));
+          box(4,x - sign*step,y, Math.ceil(step*.65));
+        }
+      }
+      for (let i=0;i<14;i++) box([4,6,10][rand(3)],rand(44)-19,62+rand(37),26+rand(45),1+rand(2));
+      disk(0,78,97,64,8);
+      // Low sports coupé, viewed just above the front bumper.
+      function wheel(x,y,r) {
+        disk(0,x,y,r,r+2); disk(8,x,y,r-3,r-1);disk(0,x,y,r-4,r-2);
+        disk(9,x,y,r-6,r-3);
+        for(let i=0;i<5;i++){
+          const a= i*1.257;
+          line(11,x,y,x+(r-5)*Math.sin(a),y+(r-3)*Math.cos(a),2);
+        }
+        disk(0,x,y,2);
+      }
+      wheel(119,91,10);
+      poly(0,19,63,38,59,61,44,93,43,111,60,140,71,143,90,138,98,78,104,19,88);
+      poly(4,21,64,39,60,61,46,92,45,108,61,138,72,140,90,79,99,22,85);
+      poly(5,21,64,43,59,70,65,79,80,22,71);
+      poly(6,22,64,43,59,69,66,68,68,41,62);
+      poly(6,40,60,61,45,92,44,109,61,106,62,90,47,63,48,45,61);
+      poly(0,45,60,62,48,91,47,106,62,69,66);
+      poly(8,50,59,61,50,59,61);
+      poly(9,65,50,90,48,102,60,70,63);
+      poly(10,65,50,90,48,96,54,75,56);
+      poly(12,67,50,89,48,78,51);
+      poly(8,76,62,96,55,101,60);
+      poly(5,69,66,108,62,138,72,78,79);
+      poly(6,69,66,108,62,117,65,74,69);
+      poly(4,84,69,110,66,121,70,96,72);
+      poly(0,79,79,139,72,140,81,80,89);
+      poly(6,80,89,140,81,140,84,80,92);
+      poly(0,85,93,137,86,136,92,85,98);
+      poly(2,22,75,78,87,78,94,22,82);
+      line(6,22,71,76,82,2);line(10,82,100,139,93);
+      for(const x of [82,122]) {
+        const y=x===82 ? 81:76;
+        poly(7,x,y,x+15,y-2,x+16,y+3,x+1,y+5);
+        line(12,x+2,y+2,x+14,y,3);
+      }
+      for(let i = 0;i<3;i++)line(8,100,81+i*2,119,79+i*2);
+      box(7,20,69,4,4);
+      wheel(35,83,9);wheel(64,91,13);
+      line(0,27,60,27,53,3);line(0,16,53,40,56,4);line(6,16,51,40,54);
+      line(0,65,67,69,68,4);box(4,60,64,8,4);
+      sparkle(91,81,7,7);sparkle(133,77,4,7);sparkle(50,19,3);
+    }
+    function jungle() {
+      stripes([[10,1],[23,2],[50,8],[95,9],[120,0]]);
+      disk(10,80,52,41);disk(11,80,52,33);
+      for(let x=4;x<160;x+=14){
+        const y=rand(22)+8;
+        box(8,x,y,6,74);
+        for(let j=0;j<8;j++)disk(8,x+rand(14)-6,y+rand(15),9,7);
+      }
+      disk(10,80,50,35); disk(11,80,54,26);
+      for (let i=0;i<15;i++){
+        const a=i*.419;
+        poly(7,80,52,Math.round(80+Math.sin(a)*38),Math.round(52+Math.cos(a)*38),
+          Math.round(80+Math.sin(a+.08)*38),Math.round(52+Math.cos(a+.08)*38));
+      }
+      // Stairs and ancient masonry.
+      box(1,0,81,160,39);
+      for(let i=0;i<8;i++) {
+        let w=15+i*4;
+        box(2,80-w,81+i*5,w*2,5);
+        box(9,80-w,81+i*5,w*2,2);
+        box(10,80-w+rand(7),81+i*5,w,1);
+      }
+      for(const side of [-1,1]) {
+        const x=80+side*54;
+        for(let i=0;i<7;i++){
+          box(0,x-13,9+14*i,26,15);
+          box(2,x-11,10+14*i,22,12);
+          box(8,x-9,10+14*i,17,12);
+          box(9,x+side*-8,10+14*i,3,11);
+          box(1,x-4,13+14*i,8,5);
+        }
+        for(let i=0;i<3;i++){
+          box(0,x-17-i*4,23-i*7,34+i*8,8);
+          box(2,x-16-i*4,23-i*7,32+i*8,5);
+          box(9,x-16-i*4,23-i*7,32+i*8,2);
+        }
+        for(let i=0;i<6;i++) {
+          let a=80+side*(31+i*6);
+          box(0,a-10,80+i*7,20,9);box(8,a-9,80+i*7,18,5);
+          box(10,a-9,80+i*7,18,2);
+        }
+      }
+      box(0,0,0,160,10);box(2,0,7,160,6);
+      for(let x=0;x<160;x+=13){
+        box(0,x,1,14,9);box(8,x,1,12,6);box(10,x+1,6,10,1);
+        const h=7+rand(19);
+        box(0,x,0,1,h);
+        for(let y=4;y<h;y+=3) {
+          const side=rand(2)?-1:1;
+          line(1,x,y,x+side*4,y+3,3);line(9,x,y,x+side*3,y+2);
+        }
+      }
+      function leaf(x,y,sign,scale){
+        poly(0,x,y,x+sign*5,y-scale,x+sign*19,y-scale-4,x+sign*11,y-7,x+sign*14,y-2);
+        line(8,x,y,x+sign*15,y-scale,2);
+        line(9,x,y,x+sign*8,y-scale/2);
+      }
+      for(let y=20;y<=120;y+=7) {
+        leaf(rand(7)-3,y,1,7+rand(11));leaf(160-rand(7),y,-1,7+rand(11));
+      }
+      for(let x=0;x<=55;x+=7) {
+        leaf(x,121,1,rand(20)+5);leaf(160-x,121,-1,rand(20)+5);
+      }
+      // Each gem has a bright bevel and a deep, asymmetric facet.
+      function gem(x,y,s,a,b,c,d){
+        function face(color,...coords){
+          poly(color,...coords.map((n,i)=>Math.round(n*s/20)+(i%2?y:x)));
+        }
+        face(0,-23,-8,-12,-21,12,-21,23,-8,22,0,0,25,-22,0);
+        face(c,-21,-8,-11,-19,11,-19,21,-8,20,-1,0,22,-20,-1);
+        face(d,-20,-7,-10,-18,0,-18,-9,-6);
+        face(b,-9,-6,0,-18,9,-6);
+        face(d,0,-18,10,-18,9,-6);
+        face(a,10,-18,20,-7,9,-6);
+        face(d,-20,-6,9,-6,20,-7,20,-4,-20,-3);
+        face(b,-20,-3,-9,-3,0,21);
+        face(a,9,-4,20,-4,0,21);
+        face(c,-9,-3,9,-4,0,19);
+        face(b,9,-4,0,19,0,1);
+        face(12,-9,-3,0,-3,-6,0);
+        sparkle(x-Math.round(s/2),y-Math.round(s*.87),Math.round(s*.25),12);
+      }
+      for (const [x,y] of [[43,81],[116,82],[80,89]]) {
+        box(0,x-13,y,26,9);box(5,x-12,y,24,4);box(7,x-11,y,22,1);
+      }
+      gem(41,61,14,3,4,5,7);gem(119,61,14,4,5,6,7);
+      gem(80,45,27,8,9,10,11);
+      for (const [x,y] of [[19,44],[56,77],[103,35],[84,81],[137,79],[62,32]])sparkle(x,y,3);
+    }
+    if (genre === 'puzzle') jungle();
+    else if (genre === 'racer') race();
+    else space();
+    const png = canvas.toDataURL('image/png');
+    covers.set(key,png);
+    return png;
+  };
+})();
+
+</script>
+<script>
+/* Optional untimed design and programming assignments. All input is via native buttons. */
+(()=>{
+ const lessons={
+  shooter:[
+   ['Bank shots','Trace a bounce off the wall','Hit a stationary target','Bank around a shield','Bank twice to hit a dive bomber','Pay out the bounce bonus','Bounce paths','Shield collisions'],
+   ['Rapid fire','Flash the fire button','Burst through a row of scouts','Introduce a short cooldown','Time two bursts against a swarm','Award the swarm bonus','Shot pooling','Cooldown lights'],
+   ['Gravity wells','Trace a curved shot','Bend a shot past a rock','Add a second gravity well','Thread a shot between both wells','Count the slingshot bonus','Orbit tables','Curved trails']
+  ],
+  racer:[
+   ['Drift chains','Mark the drift entry point','Slide around a wide curve','Link two gentle turns','Chain three hairpins on the clock','Add the chain time bonus','Slide physics','Skid marks'],
+   ['Coastal cruise','Mark the coast road','Follow a wide seaside bend','Add a cliffside tunnel','Keep pace through a blind curve','Unlock the sunset overlook','Coast tiles','Tunnel lighting'],
+   ['Split tracks','Show both routes on a map','Try an open fork','Introduce a narrow shortcut','Beat a rival through the shortcut','Award the route record','Branch maps','Rival timing']
+  ],
+  puzzle:[
+   ['Chain clears','Highlight a ready match','Clear one row of gems','Set up a second falling match','Build a three-step cascade','Cash in the chain multiplier','Fall checks','Cascade counter'],
+   ['Color match','Show a matching pair','Connect two adjacent gems','Add a third gem color','Connect all three colors in time','Light the rainbow trophy','Color lookup','Link flashes'],
+   ['Shifting gravity','Show the rotation arrow','Turn the board once','Preview falling gems after a turn','Clear the corners in two turns','Award the rotation medal','Rotating grid','Fall previews']
+  ]
+ };
+ const css=`
+ .wk{--ink:#152949;--teal:#0f786c;--sun:#ffca47;font:500 14px/1.35 system-ui,sans-serif;color:var(--ink);display:grid;gap:9px}
+ .wk *{box-sizing:border-box}.wk .wk-head,.wk .wk-stat,.wk .wk-actions{display:flex;gap:7px;align-items:center;justify-content:space-between}
+ .wk .wk-head{background:var(--ink);color:#fff8e7;border-radius:8px;padding:10px 11px}
+ .wk .wk-head b{font-size:16px;color:var(--sun)}
+ .wk .wk-caption,.wk .wk-num,.wk .wk-chip,.wk .wk-cost,.wk .wk-stat{font:bold 14px/1.25 ui-monospace,monospace}
+ .wk .wk-caption{text-transform:uppercase;letter-spacing:.07em}
+ .wk .wk-choices{display:grid;gap:7px}
+ .wk button{display:flex;align-items:center;justify-content:center;text-align:center;margin:0;min-height:44px;gap:7px;padding:6px 9px;color:var(--ink);border:2px solid var(--ink);border-radius:8px;box-shadow:0 2px 0 var(--ink);background:#fffdf5;font:750 14px/1.19 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+ .wk button:active:not(:disabled){transform:translateY(2px);box-shadow:none}.wk button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+ .wk button:disabled{opacity:.5;cursor:default}.wk .wk-primary{background:var(--sun);flex:1}
+ .wk .wk-item{justify-content:flex-start;width:100%;text-align:left}.wk .wk-item[aria-pressed=true]{background:#d7f3e3;border-color:var(--teal);box-shadow:0 2px 0 var(--teal)}
+ .wk .wk-num{flex:none;display:grid;place-items:center;color:white;background:var(--ink);border-radius:5px;width:24px;height:24px;font-size:14px}
+ .wk [aria-pressed=true] .wk-num{background:var(--teal)}
+ .wk .wk-item span:nth-child(2){flex:1}.wk .wk-chip{color:var(--teal);white-space:nowrap}
+ .wk .wk-cost{display:block;font-size:13px;font-weight:600;opacity:.8;margin-top:2px}
+ .wk .wk-note{background:#f4e8cc;border-radius:6px;padding:8px 10px;font-size:14px}
+ .wk .wk-good{background:#d7f3e3;color:#075147}.wk .wk-warn{color:#8a3019;background:#ffe0ce}
+ .wk .wk-meters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .wk .wk-meter{border:1.5px solid var(--ink);background:#fffdf5;overflow:hidden;border-radius:3px;margin-top:4px;height:11px}
+ .wk .wk-meter i{display:block;height:100%;background:var(--teal)}
+ .wk .wk-over{color:#a33019}.wk .wk-over .wk-meter i{background:#db6443}
+ `;
+ function install(){
+  if(document.getElementById('wk-css'))return;
+  const style=document.createElement('style');style.id='wk-css';style.textContent=css;document.head.append(style)
+ }
+ function action(label,key,primary=false,disabled=false){
+  return '<button type="button" data-wk="'+key+'" class="'+(primary?'wk-primary':'')+'" '+(disabled?'disabled':'')+'>'+label+'</button>'
+ }
+ function item(id,on,icon,label,suffix=''){
+  return '<button type="button" data-wk="'+id+'" class="wk-item" aria-pressed="'+on+'"><span class="wk-num">'+icon+'</span><span>'+label+'</span><span class="wk-chip">'+suffix+'</span></button>'
+ }
+ const note=(text,tone='')=>'<div class="wk-note '+tone+'" role="status">'+text+'</div>';
+ const actions=(...buttons)=>'<div class="wk-actions">'+buttons.join('')+'</div>';
+ function design(view,finish,m,level,random){
+  // Keep each brief coherent when the easier levels omit intermediate practice.
+  const route=[[1,2,5],[1,2,4,5],[1,2,3,4,5]][level];
+  const count=route.length;
+  let order=route.slice(), selected=-1, result=null;
+  do{
+   for(let i=count-1;i>0;i--){
+    const j=Math.floor(random()*(i+1));
+    [order[i],order[j]]=[order[j],order[i]]
+   }
+  }while(order.join()===route.join());
+  const initial=order.slice();
+  function evaluate(){
+   let errors=0, hint='';
+   for(let i=0;i<count;i++)for(let j=i+1;j<count;j++){
+    if(order[i]>order[j]){
+     errors++;
+     if(!hint)hint='Try “'+m[order[j]]+'” before “'+m[order[i]]+'”.'
+    }
+   }
+   return {quality:Math.max(25,100-errors*[23,14,10][level]),hint}
+  }
+  function draw(){
+   const cards=order.map((step,i)=>item(i,selected===i,i+1,m[step],level===0?['','Teach','Try','','','Reward'][step]:'')).join('');
+   const feedback=result?note('<b>'+result.quality+'% quality</b> · '+(result.hint||'Players learn the rule before the challenge and earn the payoff.'),result.hint?'':'wk-good'):
+    note(selected===-1?'Tap any two moments to swap them. You can test and revise freely.':'Choose another moment to swap with '+(selected+1)+', or tap again to cancel.');
+   view('<div class="wk-head"><b>'+m[0]+'</b><span class="wk-caption">Opening round</span></div>'+
+    '<div>Teach the trick, build up the challenge, then reward the player.</div><div class="wk-choices">'+cards+'</div>'+feedback+
+    (result?actions(action('Revise','revise'),action('Use this opening','use',true)):actions(action('Reset','reset'),action('Test opening','test',true))),key=>{
+     if(key==='use'&&result)return finish({quality:result.quality,technique:m[0]+' opening',detail:result.hint?'Some challenges arrive before players have practiced.':'The opening teaches '+m[0].toLowerCase()+' before raising the stakes.'});
+     if(key==='test'){result=evaluate();selected=-1}
+     else if(key==='revise'){result=null;selected=-1}
+     else if(key==='reset'){order=initial.slice();result=null;selected=-1}
+     else{
+      result=null;
+      const i=Number(key);
+      if(selected===-1)selected=i;
+      else{[order[i],order[selected]]=[order[selected],order[i]];selected=-1}
+     }
+     draw()
+    })
+  }
+  draw()
+ }
+ function tech(view,finish,m,level,random,expanded){
+  const names=[m[6],m[7],'Input buffer','Sprite cache','Score display','Sound queue','Tile compression'].slice(0,5+level);
+  const bonus=expanded?2:0;
+  const cpu=8+level+Math.floor(random()*3)+bonus;
+  const mem=8+level+Math.floor(random()*3)+bonus;
+  const parts=names.map((name,i)=>{
+   const c=1+Math.floor(random()*4),r=1+Math.floor(random()*4);
+   return {name,c,r,appeal:2+c+r+Math.floor(random()*4)+(i<2?1:0)}
+  });
+  function measure(mask){
+   const t={c:0,r:0,appeal:0};
+   parts.forEach((p,i)=>{if(mask&(1<<i)){t.c+=p.c;t.r+=p.r;t.appeal+=p.appeal}});
+   return t
+  }
+  // Use the second-best feasible build on the original board so there are always
+  // at least two perfect solutions. Extra hardware never raises the target.
+  const scores=[];
+  for(let i=1;i<(1<<parts.length);i++){
+   const t=measure(i);
+   if(t.c<=cpu-bonus&&t.r<=mem-bonus)scores.push(t.appeal)
+  }
+  scores.sort((a,b)=>b-a);
+  const target=scores[1];
+  let mask=0;
+  function meter(label,val,max){
+   return '<div class="'+(val>max?'wk-over':'')+'"><div class="wk-stat"><span>'+label+'</span><span>'+val+' / '+max+'</span></div><div class="wk-meter"><i style="width:'+Math.min(100,100*val/max)+'%"></i></div></div>'
+  }
+  function draw(){
+   const t=measure(mask),over=t.c>cpu||t.r>mem,quality=Math.min(100,Math.round(t.appeal*100/target));
+   const text=over?'Over budget by '+[t.c>cpu?(t.c-cpu)+' CPU':'',t.r>mem?(t.r-mem)+' memory':''].filter(Boolean).join(' and ')+'. Tap a fitted part to remove it.':
+    !mask?'Tap parts to fit them. Reach '+target+' appeal within both limits for full quality.':
+    quality===100?'Full quality. All selected parts fit.':'Add '+(target-t.appeal)+' appeal for full quality, or keep this build.';
+   const rows=parts.map((p,i)=>{
+    const on=!!(mask&(1<<i));
+    return item(i,on,on?'✓':'+',p.name+'<span class="wk-cost">'+p.c+' CPU · '+p.r+' memory</span>','+'+p.appeal+' appeal')
+   }).join('');
+   view('<div class="wk-head"><b>'+t.appeal+' / '+target+' appeal</b><span class="wk-caption">'+(expanded?'Expanded':'Standard')+' board</span></div>'+
+    '<div class="wk-meters">'+meter('CPU',t.c,cpu)+meter('Memory',t.r,mem)+'</div>'+note(text,over?'wk-warn':quality===100?'wk-good':'')+
+    '<div class="wk-choices">'+rows+'</div>'+actions(action('Reset','reset'),action(over?'Over budget':mask?'Use build · '+quality+'%':'Use build','use',true,over||!mask)),key=>{
+     if(key==='use'){
+      if(over||!mask)return;
+      return finish({quality,technique:['Board tuning','Memory packing','Processor routing'][level],
+       detail:'Fitted '+names.filter((_,i)=>mask&(1<<i)).join(', ').toLowerCase()+' using '+t.c+'/'+cpu+' CPU and '+t.r+'/'+mem+' memory.'})
+     }
+     if(key==='reset')mask=0;
+     else mask^=1<<Number(key);
+     draw()
+    })
+  }
+  draw()
+ }
+ window.mountWorkshop=(el,opts,done)=>{
+  install();
+  const level=[0,1,2].includes(opts.difficulty)?opts.difficulty:1;
+  const genre=['shooter','racer','puzzle'].includes(opts.genre)?opts.genre:['shooter','racer','puzzle'][opts.genre]||'shooter';
+  const scenario=lessons[genre][opts.feature]||lessons[genre][0];
+  let seed=((opts.seed||0)+37*(opts.feature||0)+101*level)>>>0;
+  const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+  let used=false;
+  const finish=result=>{if(!used){used=true;done(result)}};
+  const view=(html,act)=>{
+   const focus=el.contains(document.activeElement)?document.activeElement?.dataset?.wk:null;
+   el.innerHTML='<div class="wk">'+html+'</div>';
+   const buttons=Array.from(el.querySelectorAll('[data-wk]'));
+   for(const b of buttons)b.onclick=()=>{if(!used)act(b.dataset.wk)};
+   if(focus)(buttons.find(b=>b.dataset.wk===focus)||buttons.at(-1)).focus({preventScroll:true})
+  };
+  if(opts.type==='design')design(view,finish,scenario,level,random);
+  else tech(view,finish,scenario,level,random,opts.board===1)
+ }
+})();
+
+</script>
+<script>
+// The sprites use the same 16-pixel grid at all display sizes.
+(() => {
+  const colors = {
+    '#': 'currentColor', D: '#0b1c35', N: '#374868', K: '#88452d', O: '#d57d24',
+    Y: '#ffbf34', L: '#ffec82', W: '#fffcef', C: '#ffe1a3', P: '#ffa469',
+    H: '#ff9784', R: '#f4534c', M: '#ab323f', F: '#704131', A: '#db793f',
+    S: '#c6d9e7', G: '#849bb6', B: '#4aa8dc', T: '#9cecf5', E: '#3fc3a1'
+  };
+  const sprites = {
+    studio: [
+      '.......DD.......',
+      '.....DDRRDD.DDD.',
+      '...DDRHHRRRDRMD.',
+      '.DDRHHRRRRRRRMD.',
+      'DRHHRRMMMMRRRRRD',
+      'DRRRMMCCCCMMRRMD',
+      '.DMMCCWWWWCCMMD.',
+      '.DCCDDDDDDDDCCD.',
+      '.DWWDSSSSSSDWWD.',
+      '.DCWDGGGGGGDWCD.',
+      '.DCWDSSSSSSDWCD.',
+      '.DCWDGGGGGGDWCD.',
+      '.DCWDSSDDSSDWCD.',
+      '.DOODNNNNNNDOOD.',
+      '.DDDDDDDDDDDDDD.',
+      '................'
+    ],
+    build: [
+      '......DDDD......',
+      '....DDWWWSD.....',
+      '...DWWSSSSSD....',
+      '...DDSGGSSSSD...',
+      '.....DGSSSSGDDD.',
+      '.....DDSSSGDSWD.',
+      '....DYYDGGDSSSSD',
+      '...DYYOODDSSSSGD',
+      '..DYYOOD..DGGGD.',
+      '.DYYOOD....DDD..',
+      'DLYOOD..........',
+      'DYYOD...........',
+      'DOOD............',
+      '.DD.............'
+    ],
+    market: [
+      '...DDDDDDDDDD...',
+      '..DWWLLLLLLWWD..',
+      '..DYYYYYYYYYYD..',
+      '.DDDDDDDDDDDDD..',
+      '.DHHWWWHHWWWHHD.',
+      'DRRRWWWRRWWWRRRD',
+      'DRRRWWWRRWWWRRRD',
+      'DMMRSSRMMRSSRMMD',
+      '.DDDDDDDDDDDDDD.',
+      '.DCTTTTCDTTTWCD.',
+      '.DCTTBTCDTWTBCD.',
+      '.DCBBBBCDWBBBPD.',
+      '.DWWWWWWDBYBBCD.',
+      '.DYYYYYYDBBBBYD.',
+      '.DDDDDDDDDDDDDD.'
+    ],
+    games: [
+      '...........DDDD.',
+      '..........DSGGD.',
+      '.......DDDSD....',
+      '..DDDDDSSDDDDD..',
+      '.DWWWWWWWWWWWWD.',
+      '.DWSSSSSSSSSSSD.',
+      'DWSSDSSSSSSYYSSD',
+      'DWSDDDSSSSSYYRSD',
+      'DWSSDSSNNSSSRRSD',
+      'DWSSSSSSSSSSSSSD',
+      'DSSSSGGGGGGSSSGD',
+      'DGSGGDDDDDDGGSGD',
+      'DGGGD......DGGGD',
+      '.DDD........DDD.'
+    ],
+    cash: [
+      '.....DDDDDD.....',
+      '...DDLLLLLLDD...',
+      '..DLWYYYYYYYOD..',
+      '.DLWYYOOOOYYYOD.',
+      '.DWYYOYYYYOYLOD.',
+      'DLWYOYYLLYYOYLOD',
+      'DLYYOYLLLYYOYYOD',
+      'DLYYOYYLLYYOYYOD',
+      'DLYYOYYLLYYOYYOD',
+      'DLYYOYLLLLYOYYOD',
+      'DLYYOYYYYYYOYYOD',
+      '.DLYYOOOOOOYYOD.',
+      '.DOYYYYYYYYYOOD.',
+      '..DOOYYYYYYOOD..',
+      '...DDOOOOOODD...',
+      '.....DDDDDD.....'
+    ],
+    heart: [
+      '..DDDD....DDDD..',
+      '.DHHHRD..DHHHRD.',
+      'DHHWWHRDDHHRRRRD',
+      'DHWWHRRRRRRRRRMD',
+      'DHWHRRRRRRRRRRMD',
+      'DHRRRRRRRRRRRRMD',
+      '.DRRRRRRRRRRRMD.',
+      '.DMRRRRRRRRRMMD.',
+      '..DMRRRRRRRMMD..',
+      '...DMRRRRRMMD...',
+      '....DMRRRMMD....',
+      '.....DMRMMD.....',
+      '......DMMD......',
+      '.......DD.......'
+    ],
+    date: [
+      '....DD....DD....',
+      '....DW....DW....',
+      '..DDDSDDDDSDDD..',
+      '.DRRDSDRRDSDRRD.',
+      '.DRRDDDRRDDDRRD.',
+      '.DMMMMMMMMMMMMD.',
+      '.DWWWWWWWWWWWWD.',
+      '.DWWWWWWWWWWWWD.',
+      '.DWWNNWNNWNNWWD.',
+      '.DWWNNWNNWNNWWD.',
+      '.DWWWWWWWWWWWWD.',
+      '.DWWNNWNNWRRWWD.',
+      '.DWWNNWNNWRRWWD.',
+      '.DWWWWWWWWWWWSD.',
+      '.DSSSSSSSSSSSSD.',
+      '..DDDDDDDDDDDD..'
+    ],
+    person: [
+      '......DDDDD.....',
+      '....DDYYYYYDD...',
+      '...DYLLLLLYYYD..',
+      '...DYYYYYYYYOD..',
+      '..DYYYYOOOOOOOD.',
+      '..DDDDDDDDDDDDD.',
+      '..DFKFCCCCCCFD..',
+      '..DPFCCDCCCDCD..',
+      '..DPPCCDCCCDCD..',
+      '...DFPCCCCCCPD..',
+      '....DDPPPPPDD...',
+      '...DBBDCCPDBBD..',
+      '..DTBBBDPDBBBBD.',
+      '..DBBDBBDBBDYBD.',
+      '..DNBDNNDNNDNND.',
+      '..DDDDDDDDDDDDD.'
+    ],
+    star: [
+      '.......DD.......',
+      '......DLLD......',
+      '......DLYD......',
+      '.....DLYYYD.....',
+      '.....DLYYYD.....',
+      'DDDDDLLYYYODDDDD',
+      'DLLLLLLYYYYYYYOD',
+      '.DLYYYYYYYYYYOD.',
+      '..DOYYYYYYYYOD..',
+      '...DOYYYYYYOD...',
+      '...DYYYYYYYOD...',
+      '..DLYYYYYYYYOD..',
+      '..DLYYYOOYYYOD..',
+      '..DYYOODDOOYOD..',
+      '.DOODDD..DDDOOD.',
+      '.DDD........DDD.'
+    ],
+    clock: [
+      '.....DDDDDD.....',
+      '...DDTTTTTTDD...',
+      '..DTTWWWWWWTBD..',
+      '.DTWWWWWWWWWWBD.',
+      '.DTWWWWDDWWWWBD.',
+      'DTWWWWWDDWWWWWBD',
+      'DTWWWWWDDWWWWWBD',
+      'DTWWWWWDDDDDDWBD',
+      'DTWWWWWDDDDDDWBD',
+      'DBWWWWWWWWWWWWBD',
+      'DBWWWWWWWWWWWSBD',
+      '.DBWWWWWWWWWSSD.',
+      '.DBBWWWWWWWSSBD.',
+      '..DBBSSSSSSBBD..',
+      '...DDBBBBBBDD...',
+      '.....DDDDDD.....'
+    ]
+  };
+  const paths = {
+    menu: 'M1 2h14v2H1zM1 7h14v2H1zM1 12h14v2H1z',
+    plus: 'M7 1h2v6h6v2H9v6H7V9H1V7h6z',
+    sound: 'M9 5h2v1h1v4h-1v1H9V9h1V7H9zM11 2h2v1h1v1h1v8h-1v1h-1v1h-2v-2h1v-1h1V5h-1V4h-1z',
+    muted: 'M9 5h2v1h1v1h1V6h1V5h2v2h-1v2h1v2h-2v-1h-1V9h-1v1h-1v1H9V9h1V7H9z'
+  };
+  const speaker = 'M0 5h3V4h1V3h1V2h1V1h2v14H6v-1H5v-1H4v-1H3v-1H0z';
+  const icons = Object.create(null);
+  const svg = content => '<svg class="icon" aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">' + content + '</svg>';
+  for (const [name, rows] of Object.entries(sprites)) {
+    // Combine horizontal runs into one path for each color.
+    const paint = {};
+    const offset = Math.floor((16 - rows.length) / 2);
+    rows.forEach((row, y) => {
+      for (let x = 0; x < row.length;) {
+        const start = x, color = row[x++];
+        while (row[x] === color) x++;
+        if (color !== '.') {
+          paint[color] = (paint[color] || '') + 'M' + start + ' ' + (y + offset) + 'h' + (x - start) + 'v1H' + start + 'z';
+        }
+      }
+    });
+    icons[name] = svg(Object.entries(paint).map(([color, path]) => '<path fill="' + colors[color] + '" d="' + path + '"/>').join(''));
+  }
+  for (const [name, path] of Object.entries(paths)) {
+    const base = name === 'sound' || name === 'muted' ? speaker : '';
+    icons[name] = svg('<path fill="currentColor" d="' + base + path + '"/>');
+  }
+  window.icon = name => icons[name] || '';
+})();
+
+</script>
+<script>
+'use strict';
+const E=Sim,$=id=>document.getElementById(id),panel=$('panel'),body=$('body'),key='garage.1977.v1',portable=document.documentElement.hasAttribute('data-portable');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),money=n=>(n<0?'−':'')+'$'+Math.abs(n).toLocaleString('en-US'),short=n=>n>999999?(n/1e6).toFixed(1)+'M':n>=10000?(n/1e3).toFixed(1)+'k':n.toLocaleString('en-US');
+const brief=p=>E.briefs[p.genre],pic=p=>'<img alt="" src="'+poster(brief(p).id,p.art||0)+'">',hero=(p,l='')=>'<div class="hero">'+pic(p)+'<div><span>'+esc(l||brief(p).label)+'</span><h2>'+esc(p.title)+'</h2></div></div>',mini=(p,t)=>'<div class="split">'+pic(p)+'<div><b>'+esc(p.title)+'</b><p class="small">'+t+'</p></div></div>';
+const button=(text,act,cls,off=false)=>'<button class="'+cls+'" data-act="'+act+'" '+(off?'disabled':'')+'>'+text+'</button>',btn=(t,a,c='',d=false)=>button(t,a,'btn '+c,d),flat=(t,a)=>button(t,a,'flat'),two=(a,b)=>'<div class="two">'+a+b+'</div>',three=(arr,fn)=>'<div class="three">'+arr.map(fn).join('')+'</div>';
+const row=(l,r,c='')=>'<div class="row"><span>'+l+'</span><b class="'+c+'">'+r+'</b></div>',small=t=>'<p class="small">'+t+'</p>',title=t=>'<h3>'+t+'</h3>',box=(t,c='')=>'<div class="box '+c+'">'+t+'</div>',line=(t,r='')=>'<div class="line"><span>'+t+'</span><span>'+r+'</span></div>',bar=(v,m,c='')=>'<div class="meter '+c+'"><i style="width:'+Math.min(100,Math.max(0,v*100/m))+'%"></i></div>';
+const select=(label,id,arr,val)=>'<label>'+label+'<select id="'+id+'">'+arr.map((x,i)=>'<option value="'+i+'" '+(val===i?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>';
+const entry=(label,id,value,len=20)=>'<label>'+label+'<input type="text" id="'+id+'" maxlength="'+len+'" value="'+esc(value)+'"></label>';
+const stages=['design','tech','style','testing','deal'],steps=['Game design','Engineering','Art & sound','Testing','Distribution'],levels=['Easy','Standard','Expert'];
+let s, page='studio', modal='', timer, offline=false, storeOk=true, pending, draft, choice, editor, deal, reveal, delay=0, audio,queued=0;
+function valid(o){
+ const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+ const num=n=>Number.isSafeInteger(n)&&Math.abs(n)<1e12, nat=(n,max=1e12)=>num(n)&&n>=0&&n<=max;
+ const txt=x=>typeof x==='string'&&x.length<250&&!!x.trim(), flags=(x,keys)=>keys.every(k=>typeof x[k]==='boolean');
+ const list=(a,n,check)=>Array.isArray(a)&&a.length===n&&a.every(check);
+ const choice=n=>nat(n,2), pct=n=>nat(n,100), rating=n=>Number.isFinite(n)&&n>=0&&n<=10;
+ if(!obj(o)||o.v!==1||!txt(o.name)||!txt(o.owner)||!flags(o,['started','met','muted','bankrupt']))return false;
+ if(!num(o.cash)||!num(o.seed)||!nat(o.day,99000000)||!nat(o.fans)||!nat(o.job)||![0,900].includes(o.debt))return false;
+ if(!['hard','goal','lab','bench','line','clock'].every(k=>choice(o[k]))||!nat(o.staff,3)||![1,3,8].includes(o.speed)||!list(o.roles,6,pct))return false;
+ if(!Array.isArray(o.books)||o.books.length>60||!o.books.every(x=>obj(x)&&num(x.n)&&txt(x.why)&&num(x.bal)&&nat(x.day,o.day)))return false;
+ if(!Array.isArray(o.marks)||!o.marks.every(txt)||![o.lastSale,o.badge].every(x=>x===null||txt(x)))return false;
+ if(!obj(o.skills)||!Object.entries(o.skills).every(([k,x])=>/^(shooter|racer|puzzle)-[01]$/.test(k)&&obj(x)&&pct(x.quality)&&txt(x.technique)))return false;
+ if(!Array.isArray(o.library)||!(o.report===null||nat(o.report,o.library.length)))return false;
+ const {p,t,library}=o,latest=library[0],capacity=2+2*o.line;
+ if((p!==null&&!obj(p))||(t!==null&&!obj(t))||(o.bankrupt&&t))return false;
+ function project(x,no,n){
+  return obj(x)&&x.no===no&&nat(x.parent,no-1)&&(x.board===undefined||nat(x.board,1))&&txt(x.title)&&num(x.seed)&&nat(x.start,o.day)&&nat(x.expense)&&
+   ['genre','audience','feature','art','audio','briefMarket'].every(k=>choice(x[k]))&&
+   list(x.steps,n,txt)&&list(x.records,Math.min(2,n),txt)&&list(x.scores,[0,1,2,4,4][n],pct)&&
+   (n===4?nat(x.fix,3):x.fix===-1)
+ }
+ function sale(x){
+  const m=x.market;
+  return (x.route==='license'?x.qty===0&&x.price===900:x.route==='make'&&nat(x.qty)&&x.qty>0&&[700,900,1100].includes(x.price))&&
+   [450,395,340].includes(x.unit)&&nat(x.demand)&&nat(x.up,1950)&&x.up>=450&&[100,140].includes(x.royalty)&&
+   obj(m)&&choice(m.hot)&&choice(m.rivalGenre)&&nat(m.turn)&&nat(m.days,45)&&m.days>0&&txt(m.rival)&&txt(m.headline)&&
+   flags(x,['aligned','fatigue','stable','audible','clear'])&&rating(x.rating)&&
+   list(x.rev,3,r=>Array.isArray(r)&&r.length===3&&txt(r[0])&&rating(r[1])&&txt(r[2]))
+ }
+ if(!library.every((x,i)=>project(x,library.length-i,4)&&x.stage==='released'&&sale(x)&&
+  nat(x.end,o.day)&&x.end>=x.start&&num(x.net)&&['sold','stock','backlog','fans','receipts'].every(k=>nat(x[k]))&&
+  (x.route==='license'?x.stock===0&&x.backlog===0&&x.sold===x.demand:x.sold+x.stock===x.qty)))return false;
+ if(t&&(!txt(t.title)||!nat(t.total,16)||!nat(t.days,t.total)||!t.days))return false;
+ if(!p){
+  if(!t)return true;
+  if(t.next==='job')return (t.total===6&&t.reward===260)||(t.total===16&&t.reward===610);
+  return t.next==='restock'&&t.total===3&&latest?.route==='make'&&nat(t.num,Math.min(capacity,latest.backlog))&&t.num>0&&t.spent===t.num*(450-55*o.line)
+ }
+ const stage=['design','tech','style','testing','deal'].indexOf(p.stage);
+ if(stage<0||!project(p,library.length+1,Math.min(4,stage+Number(!!t||o.bankrupt))))return false;
+ if(t&&(t.next!==['tech','style','testing','deal','sales'][stage]||
+  ![[7-2*o.bench,5-2*o.bench],[9,7],[6],[p.fix===3?1:4],[4]][stage].includes(t.total)))return false;
+ if(t?.next==='sales'||(o.bankrupt&&stage===4&&p.route!==undefined))return sale(p)&&p.qty<=capacity;
+ return p.route===undefined
+}
+try{const x=JSON.parse(localStorage.getItem(key));if(valid(x))s=x}catch{}
+s=s||E.fresh();let paused=!!s.t;
+function save(){try{localStorage.setItem(key,JSON.stringify(s));storeOk=true}catch{storeOk=false}}
+function toast(msg){const e=$('toast');clearTimeout(timer);e.textContent=msg;e.classList.add('up');timer=setTimeout(()=>e.classList.remove('up'),2600)}
+function sound(i=3){
+ if(s.muted)return;
+ try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();
+ const t=audio.currentTime,n=audio.createOscillator(),g=audio.createGain(),d=[.15,.23,.15,.045,.32][i];
+ n.type=['square','sine','sawtooth','triangle','square'][i];n.frequency.setValueAtTime([1150,530,300,430,280][i],t);
+ n.frequency.exponentialRampToValueAtTime([155,1350,34,320,895][i],t+d);g.gain.setValueAtTime(.038,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+ n.connect(g);g.connect(audio.destination);n.start(t);n.stop(t+d)}catch{}
+}
+function show(name,head,html){
+ clearInterval(reveal);modal=name;$('head').textContent=head;body.innerHTML=html;body.scrollTop=0;
+ if(!panel.open){panel.showModal();document.body.style.overflow='hidden'}$('close').focus({preventScroll:true})
+}
+function hide(){clearInterval(reveal);if(panel.open)panel.close();modal='';document.body.style.overflow='';body.innerHTML='';page='studio'}
+panel.addEventListener('cancel',e=>{e.preventDefault();leave()});
+function scene(){window.drawGarage($('garage'),{...s,releases:s.library.length,working:!!s.t&&!paused},performance.now()/1000)}
+function render(){
+ $('name').textContent=s.name;
+ $('cash').innerHTML=icon('cash')+(s.cash<0?'−':'')+'$'+short(Math.abs(s.cash));$('fans').innerHTML=icon('heart')+short(s.fans);
+ $('date').innerHTML=icon('date')+E.date(s).replace(',','');
+ $('top').innerHTML='<button data-act="sound" aria-label="'+(s.muted?'Turn on sound':'Mute sound')+'">'+icon(s.muted?'muted':'sound')+'</button><button data-act="menu" aria-label="Menu and saves">'+icon('menu')+'</button>';
+ $('location').textContent='Garage '+(1+s.bench+s.lab+s.line)+' / '+(s.staff+1)+' crew';
+ $('nav').innerHTML=['studio','build','games','market'].map(id=>button(icon(id)+id,id,id===page?'active':'')).join('');
+ $('strip').innerHTML=button(icon('person')+' Team & roles','roles','')+button(icon('cash')+' '+money(E.cost(s))+' / day','ledger','')+button('Guide','guide','');
+ $('home').innerHTML=mainCard()+(!storeOk?small('Storage unavailable. Export your save before leaving.'):'');scene()
+}
+function badge(){
+ const a=E.ambitions[s.goal],v=E.progress(s);return button(line(icon('star')+' '+a.name,s.met?'Achieved':(s.goal===1?money(v):v)+' / '+(s.goal===1?money(a.goal):a.goal))+bar(s.met?a.goal:v,a.goal)+small(a.desc+(s.met?' · Keep playing':' · Change ambition')),'goals','box')
+}
+function mainCard(){
+ if(s.bankrupt)return line('Insolvent','Studio closed')+'<h1>Out of credit</h1><p>Your balance dropped below the supplier credit limit. Keep your techniques and open a new company in 30 days.</p>'+btn('Review accounts','ledger')+btn('Start over with skills','recover','main');
+ const p=s.p,t=s.t,g=s.library[0],m=E.market(s);
+ if(t)return line(icon('clock')+(paused?'Paused':'In production'),t.days+' days left')+(p?hero(p,t.title):'<h1>'+esc(t.title)+'</h1>')+bar(t.total-t.days,t.total,'working')+
+ row('Days booked',(t.total-t.days)+' / '+t.total)+small('Remaining overhead '+money(t.days*E.cost(s))+(t.reward?' · Payment '+money(t.reward):'')+'. Skipping spends the same days and money.')+
+ three([1,3,8],n=>btn(n+'×','speed:'+n,s.speed===n&&!paused?'sel':''))+two(btn(paused?'Resume':'Pause','pause'),btn('Finish now','skip','main'))+(s.cash-t.days*E.cost(s)<-180?small('Warning! This shift could exceed your $180 credit limit.'):'');
+ if(p){
+  let i=stages.indexOf(p.stage);
+  return line(steps[i],(i+1)+' / 5')+hero(p,brief(p).features[p.feature])+bar(i+1,5)+
+  '<p>'+['Arrange the opening so players learn the trick before the challenge.','Fit features on your arcade board. Watch both hardware limits.','Pick the cabinet art and audition the warning effects.','Read the test results. Decide what deserves one last pass.','Manufacture a batch or take a licensing deal. Compare the cash at risk.'][i]+'</p>'+
+  btn(['Plan the opening','Wire the board','Direct the style','Review findings','Choose a deal'][i],'task','main')+
+  '<div class="row"><span class="small">Project cost '+money(p.expense)+'</span>'+flat('Project file','file')+'</div>'
+ }
+ if(g&&s.report)return line('Release report',g.rating.toFixed(1)+' / 10')+hero(g,g.route==='make'?'Manufactured':'Licensed')+row('Receipts',money(g.receipts),'good')+row('Project cash result',money(g.net),g.net<0?'bad':'good')+small(outlook(g))+btn('Read the reviews','report','main')+flat('Return to studio','dismiss');
+ const end=g?(g.stock||g.backlog?btn(g.backlog?'Fill '+g.backlog+' orders':'Clear '+g.stock+' in stock','orders'):flat('View last release','report')):small('Start with a garage, a workbench and one unfinished arcade cabinet.');
+ return line('Studio floor',g?'Release '+(g.no+1):'Year '+(new Date(Date.UTC(1977,0,1+s.day)).getUTCFullYear()-1976))+'<h1>'+(g?'What’s next?':'Your first game')+'</h1>'+
+ (s.lastSale?'<p class="good">'+esc(s.lastSale)+'</p>':'')+(g?'':end)+btn(icon('plus')+(g?'New project':'Start a project'),'new','main',s.cash<E.base(s))+
+ (g?end:'')+(s.cash<E.base(s)?'<p class="bad">You need '+money(E.base(s)-s.cash)+' more for a new game.</p>':'')+
+ (s.cash<1350?btn('Find contract work','jobs'):'')+
+ (g?badge():button(line(icon('market')+' Market watch',m.days+' days')+'<b>'+m.headline+'</b><span class="small extra">Scout the market before committing your budget.</span>','market','ticket'))+(g?'':button(icon('star')+' '+E.ambitions[s.goal].desc,'goals','flat extra'))
+}
+function commit(act,msg){
+ const before=s.t;hide();act?.();if(s.t&&s.t!==before){paused=false;delay=0}E.check(s);save();render();window.scrollTo(0,0);if(msg)toast(msg)
+}
+function leave(){hide();render();checkResult()}
+function profile(open=false){
+ show('profile',open?'Open your studio':'Studio profile',line('Garage studio',E.date(s))+entry('Company name','studioName',s.name,19)+entry('Founder','owner',s.owner,18)+select('Career ambition','goal',E.ambitions.map(a=>a.desc),s.goal)+
+ (open?select('How do you like to play?','preset',['Hands-on · make the game','Producer · delegate creative work','Director · mix both approaches','Use my existing settings'],s.roles.join()===E.fresh().roles.join()?0:3)+small('You can change roles, difficulty and pace anytime. Your founder handles delegated work until you hire a team.'):'')+btn(open?'Choose a concept':'Save changes','profileSave:'+(open?1:0),'main'))
+}
+function changeGoal(i){if(s.goal!==i){s.goal=i;s.met=false}}
+function saveProfile(launch){
+ s.name=$('studioName').value.trim()||s.name;s.owner=$('owner').value.trim()||s.owner;changeGoal(+$('goal').value);
+ if(launch){let n=+$('preset').value;if(n!==3)s.roles=[[100,100,50,50,50,100],[0,0,0,0,0,100],[100,0,50,50,0,50]][n];s.started=true}
+ commit();if(launch)newProject()
+}
+function nextTitle(i){let n=s.library.filter(x=>x.genre===i).length;return E.briefs[i].title+(n?' '+(n+1):'')}
+function newProject(parent=0){
+ if(s.t||s.p||s.bankrupt||s.cash<E.base(s))return;
+ if(!s.started)return profile(true);
+ let prev=s.library.find(p=>p.no===parent),genre=prev?prev.genre:E.market(s).hot;
+ draft={genre,feature:prev?(prev.feature+1)%3:0,audience:prev?prev.audience:0,board:0,title:prev?prev.title.replace(/ (II|[0-9]+)$/,'').slice(0,16)+' '+(s.library.filter(x=>x.genre===genre).length===1?'II':s.library.filter(x=>x.genre===genre).length+1):nextTitle(genre),parent};
+ concept()
+}
+function concept(){
+ let g=brief(draft);
+ show('concept','Choose a concept',line('Game brief',money(s.cash)+' available')+
+ three(E.briefs,(b,i)=>button('<img class="cover" src="'+poster(b.id,0)+'" alt=""><b>'+b.label+'</b>','genre:'+i,'choice '+(draft.genre===i?'sel':''),!!draft.parent&&draft.genre!==i))+
+ entry('Title','gameTitle',draft.title,22)+select('Signature mechanic','feature',g.features,draft.feature)+'<p id="pitch" class="small">'+g.pitch[draft.feature]+'</p>'+
+ select('Target audience','audience',E.target,draft.audience)+'<div id="fit" class="small"></div>'+btn('Review budget','budget','main'));
+ $('feature').onchange=()=>{draft.feature=+$('feature').value;$('pitch').textContent=g.pitch[draft.feature];fit()};$('audience').onchange=()=>{draft.audience=+$('audience').value;fit()};$('gameTitle').oninput=()=>draft.title=$('gameTitle').value;
+ function fit(){$('fit').textContent=(draft.genre===E.market(s).hot?'In demand. ':'')+(draft.audience===draft.feature?'Strong fit for this audience.':'Risky pairing. Reviewers may disagree.')};fit()
+}
+function budget(){
+ draft.title=draft.title.trim()||nextTitle(draft.genre);
+ let n=E.base(s,draft.board),total=n+E.cost(s)*(30-2*s.bench)+100,g=s.library[0];
+ show('budget','Approve the brief',hero(draft,brief(draft).features[draft.feature])+select('Hardware budget','hardware',['Standard board · $300','Expanded board · $420'],draft.board)+small('The expanded board adds 2 CPU and 2 memory. It also improves engineering quality by 5 points.')+
+ box(row('Creative work',money(E.base(s)-300))+row('Prototype parts',money(draft.board?420:300))+row('Due now',money(n))+row('Left after deposit',money(s.cash-n)))+
+ small('Budget another '+money(total-n)+' for up to '+(30-s.bench*2)+' studio days and a final fix. Manufacturing is separate. You can license for no parts cost.')+
+ (s.cash-total<0?'<p class="bad">Tight budget. Below −$180 your studio goes bankrupt. Consider a contract or a bridge loan first.</p>':'')+
+ (g&&(g.stock||g.backlog)?'<p class="bad">Starting this title closes the previous order window. '+(g.backlog?'Unfilled orders expire.':'You lose the opportunity to clear leftover cabinets.')+'</p>'+btn('Handle previous orders','orders'):'')+
+ btn('Begin for '+money(n),'begin','main',s.cash<n)+flat('Revise the brief','backBrief'));
+ $('hardware').onchange=()=>{draft.board=+$('hardware').value;budget()}
+}
+function task(){
+ if(!s.p||s.t||s.bankrupt)return;
+ const p=s.p,i=stages.indexOf(p.stage),b=brief(p);
+ if(i<2){
+  let skill=s.skills[E.skillKey(s,i)];
+  show('task',steps[i],hero(p,steps[i])+
+  '<p>'+(i?'Fit features on the board without exhausting memory or processing power.':'Teach the player how to use '+b.features[p.feature].toLowerCase()+' before testing their skill.')+'</p>'+
+  line('Workshop',levels[s.hard])+btn(i?'Optimize hardware':'Arrange the sequence','work:'+i,'main')+
+  (skill?btn('Reuse '+esc(skill.technique)+' · '+skill.quality+'%','reuse:'+i)+small('Adapting a saved technique saves two days.'):'')+
+  btn('Delegate to '+esc(s.staff>i?['Designer','Engineer'][i]:s.owner),'delegate:'+i)+small('Your crew and equipment determine quality. Handing off a task carries no score penalty.')+flat('Change roles or difficulty','roles'))
+ }else if(i===2){choice={art:p.genre,audio:p.audience};styles()}
+ else if(i===3)qa();
+ else{deal={route:s.cash>=E.unit(s)?'make':'license',qty:Math.max(1,Math.min(E.cap(s),Math.floor(s.cash/E.unit(s)))),price:900};deals()}
+}
+function work(i){
+ const p=s.p;if(!p||s.t)return;
+ show('work',i?'Board optimizer':'Design workshop','<div id="workshop"></div>');
+ mountWorkshop($('workshop'),{type:i?'tech':'design',genre:brief(p).id,difficulty:s.hard,seed:p.seed,feature:p.feature,board:p.board||0},r=>{
+  if(s.p===p&&!s.t){commit(()=>E.runTask(s,i,r),'Solution saved · '+r.quality+'%');sound(1)}
+ })
+}
+function styles(){
+ const p=s.p,art=['Neon','Orchard','Voltage'],fx=['Pulse','Chime','Crunch'];
+ show('style','Art & sound',hero({...p,art:choice.art},'Cabinet artwork')+
+ (manual(2)?line('Choose a palette')+three(art,(x,i)=>button('<img class="cover" alt="" src="'+poster(brief(p).id,i)+'"><b>'+x+'</b>','palette:'+i,'choice '+(choice.art===i?'sel':'')))+
+ small(['Bright neon separates shots from the dark sky.','Warm contrasts make road markers stand out.','Electric blues set off bright gem shapes.'][p.genre]):box(row('Art delegated',art[choice.art])))+
+ (manual(3)?line('Audition a warning',s.muted?'Muted':'Tap to hear')+three(fx,(x,i)=>btn(x,'cue:'+i,choice.audio===i?'sel':''))+
+ small('Pulse cuts through fast action, Chime is friendly to families, and Crunch suits experts.'):box(row('Sound delegated',fx[choice.audio])))+btn('Approve art & sound','finishStyle','main')+flat('Delegate both','autoStyle'))
+}
+function qa(){
+ let p=s.p,b=brief(p);
+ show('qa','Cabinet test',line('One final pass',money(s.cash))+
+ '<p>Pick the most important fix. Your choice will reach the critics.</p>'+
+ [[...E.issue(p),80],['Heavy scenes slow down input.','Optimize the board to '+b.hard+'.',100],[b.alarm,'Give alarms top priority.',65]].map(([issue,fix,price],i)=>{
+ let passed=[s.lab===2,p.scores[1]>=82,p.audio===p.audience||s.lab>0][i];
+ return button(row('<b>'+['Readability','Performance','Audio'][i]+'</b>',passed?'Passed':money(price),'good')+small(passed?'No change needed.':issue+' '+fix),'fix:'+i,'choice',passed)
+ }).join('')+small('A fix takes 4 studio days. Signing off unchanged takes 1 day. Overhead is '+money(E.cost(s))+' a day.')+two(btn('Sign off as is','fix:3'),btn('Delegate','fix:-1','dark')))
+}
+function games(){
+ show('games','Game shelf',line('Catalog',s.library.length+(s.library.length===1?' release':' releases'))+
+ (s.p?mini(s.p,'In development · '+steps[stages.indexOf(s.p.stage)])+btn('Current project','desk'):'')+
+ (s.library.map((p,i)=>button(mini(p,p.rating.toFixed(1)+' / 10 · '+money(p.receipts)+' earned · '+p.fans+' fans'),'instant:'+p.no,'choice')+(!i&&!s.p&&!s.t&&!s.bankrupt?two(btn('Sequel','sequel:'+p.no,'slim',s.cash<E.base(s)),p.stock||p.backlog?btn('Orders','orders','slim'):btn('New idea','new','slim',s.cash<E.base(s))):'')).join('')||(!s.p?'<p>Your finished games will appear here with cover art, critic reviews, sales and cash results.</p>'+(!s.bankrupt?btn('Start a project','new','main',!!s.t||s.cash<E.base(s)):''):''))+
+ title('Company techniques')+(Object.values(s.skills).map(x=>row(esc(x.technique),x.quality+'%')).join('')||small('Finish a design or programming assignment to save it. Reusing a technique in the same genre shortens development.')))
+}
+function projectFile(){
+ let p=s.p;if(!p)return;
+ show('file','Project file',hero(p)+box(row('Mechanic',brief(p).features[p.feature])+row('Audience',E.target[p.audience])+row('Hardware',p.board?'Expanded':'Standard')+row('Cost to date',money(p.expense))+row('Days worked',s.day-p.start))+title('Production notes')+(p.steps.length?p.steps.map((x,i)=>box('<b>'+esc(x)+'</b>'+small(esc(p.records[i]||'Approved')))).join(''):small('Your first assignment is ready.'))+btn('Back to work','close','main'))
+}
+function build(){
+ show('build','Expand the garage',line('Cash '+money(s.cash),'Overhead '+money(E.cost(s))+'/day')+
+ small(s.t?'Finish the current shift before installing upgrades.':'Improvements show up in your garage. Keep cash for the next game.')+
+ E.upgrades.map(([k,area,names,prices,desc],i)=>{
+ let rank=s[k],cost=E.upgradeCost(s,i);
+ return box(line(area,rank+' / '+names.length)+bar(rank,names.length)+small(desc)+(cost?btn(names[rank]+' · '+money(cost),'buy:'+i,'slim',!!s.t||s.cash<cost||s.bankrupt):'<b class="good">Fully upgraded</b>'))
+ }).join('')+flat('View finances','ledger'))
+}
+function market(){
+ const m=E.market(s);
+ show('market','Market watch',line('Arcade report',E.date(s))+'<h2>'+m.headline+'</h2>'+small('Forecast changes in '+m.days+' studio days. Market conditions lock when you sign a deal.')+
+ E.briefs.map((x,i)=>box(mini({genre:i,art:0,title:x.label},m.hot===i?'Strong demand':m.rivalGenre===i?'New competition':'Steady demand')+(i===m.rivalGenre?small(m.rival+' is preparing a rival release.'):''))).join('')+
+ two(btn('Contracts','jobs','',s.bankrupt),btn('Finances','ledger'))+(!s.t&&!s.p&&!s.bankrupt?btn('Start a project','new','main',s.cash<E.base(s)):''))
+}
+function jobs(){
+ show('jobs','Contract work',line('Earn working capital')+small('Take a job between projects. You pay overhead before settlement. A balance below −$180 ends this company.')+
+ (s.t||s.p||s.bankrupt?'<p>Finish the current project or shift to take another job.</p>':[6,16].map((d,i)=>box(title(i?'Wire a local arcade':'Repair a cabinet')+row('Gross payment',money(i?610:260))+row('Overhead · '+d+' days',money(d*E.cost(s)))+row('Net',money((i?610:260)-d*E.cost(s)),'good')+btn('Take contract','job:'+i,'dark',s.cash-d*E.cost(s)<-180))).join(''))+flat('View finances','ledger'))
+}
+function ledger(){
+ show('ledger','Studio finances',box(row('Cash',money(s.cash))+row('Outstanding loan',money(s.debt))+row('Operating cost per day',money(E.cost(s)))+row('Supplier credit limit','−$180'))+
+ small('Below −$180 the studio closes. A $900 loan adds $3 per studio day until repaid. You can borrow or repay between shifts.')+
+ (!s.bankrupt?two(btn(s.debt?'Repay $900':'Borrow $900','loan','',!!s.t||!!s.debt&&s.debt>s.cash),btn('Contracts','jobs','',!!s.t||!!s.p)):'')+
+ title('Latest transactions')+(s.books.slice(0,36).map(x=>row('<span class="small">D'+(x.day+1)+' · '+esc(x.why)+'</span>',money(x.n),x.n>0?'good':'')).join('')||small('Opening funds of $2,400. No transactions yet.')))
+}
+function goals(){
+ show('goals','Career ambitions',small('Earn a milestone, then keep building. Change your target whenever you like.')+E.ambitions.map((a,i)=>button(row('<b>'+a.name+'</b>',s.goal===i?'Selected':'Choose')+small(a.desc)+bar(E.progress({...s,goal:i}),a.goal),'goal:'+i,'choice '+(s.goal===i?'sel':''))).join('')+
+ title('Milestones')+(s.marks.length?s.marks.map(x=>line(icon('star')+esc(x))).join(''):small('Release your first title to start the collection.')))
+}
+function roles(){
+ editor=[...s.roles];
+ show('roles','Team & roles',line(esc(s.owner)+' + '+s.staff+' staff',money(E.cost(s))+'/day')+small('0% delegates the work. 100% gives you the controls. Between them, your crew handles some projects. Changes apply to upcoming assignments.')+
+ E.roles.map((x,i)=>'<label><span class="row">'+x+'<b id="rp'+i+'">'+editor[i]+'%</b></span><input type="range" aria-label="'+x+'" id="role'+i+'" min="0" max="100" step="10" value="'+editor[i]+'"></label>').join('')+
+ select('Challenge difficulty','hard',levels,s.hard)+select('Work clock while menus are open','clock',['Pause','Slow to 25%','Keep running'],s.clock)+small('Time advances only during booked shifts. A shift finishing in a menu waits for you to return.')+btn('Apply settings','roleSave','main'));
+ E.roles.forEach((_,i)=>$('role'+i).oninput=e=>{$('rp'+i).textContent=e.target.value+'%';editor[i]=+e.target.value})
+}
+function guide(){
+ show('guide','How to play',line('Garage Years','1977')+
+ title('Make your first game')+small('Tap Start a project. Choose a name, ambition and role. Pick a genre, a signature mechanic and an audience. Check Market before paying for development.')+
+ title('Run the team')+small('Use Team & roles to take on just the jobs you want. At 0% your team takes every assignment. At 100% you decide each time. Delegate any workshop or adapt a technique on a later project.')+
+ small('Design sets the order of the opening challenges. Engineering fits features into two hardware limits. Choose art and sound, then decide which test finding to fix.')+
+ title('Control the clock')+small('Every booked day costs '+money(E.cost(s))+' at your current overhead. Tap Finish now to complete a shift immediately at the same cost. The clock waits at decisions and while you’re away.')+
+ title('Sell the game')+small('Manufacturing gives you the full price but you pay for every cabinet. License for a guaranteed fee and royalties instead. Fill outstanding orders before a new project closes the sales window.')+
+ title('Build your company')+small('Use Build to hire staff or improve the garage. Games holds reviews, techniques and sequel options. Play on after meeting your ambition.')+
+ title('Running short of cash?')+small('Check Finances for a loan, or take a contract through Market between projects. Below −$180, you’ll need to open a fresh studio. You keep your learned techniques.')+btn('Back to studio','close','main'))
+}
+function replaceSave(x){s=x;pending=null;queued=0;paused=!!s.t;delay=0;hide();save();render();window.scrollTo(0,0)}
+function manual(i){const pct=s.roles[i];return pct>0&&(pct===100||((s.p.no-1)*37+i*11)%100<pct)}
+function checkResult(){
+ if(modal||s.bankrupt)return;
+ if(queued){let n=queued;queued=0;if(s.report===n){sound(4);report(n);return}}
+ if(s.badge){
+  const a=s.badge;s.badge=null;save();sound(4);
+  show('milestone','Ambition achieved',line(icon('star')+' Milestone')+'<h1>'+esc(a)+'</h1><p>You did it! Your catalog, technology and cash stay with you. Keep growing the studio.</p>'+btn('Keep playing','close','main')+flat('Choose another ambition','goals'));return
+ }
+ if(s.t||!s.p)return;
+ switch(s.p.stage){
+  case 'design': if(!manual(0))commit(()=>E.runTask(s,0));break;
+  case 'tech': if(!manual(1))commit(()=>E.runTask(s,1));break;
+  case 'style': if(!manual(2)&&!manual(3))commit(()=>E.style(s,s.p.genre,s.p.audience));break;
+  case 'testing':if(!manual(4))commit(()=>E.fix(s,-1));break;
+  case 'deal':if(!manual(5))commit(autoShip);break
+ }
+}
+function tick(skip=false){
+ if(!s.t||s.bankrupt)return;
+ const prev=s.library.length,kind=s.t.next;
+ E.advance(s,skip?s.t.days:1);
+ if(!s.t){
+  delay=0;paused=false;
+  if(s.library.length>prev)queued=s.report;
+  if(!s.bankrupt&&(kind==='job'||kind==='restock'))sound(1)
+ }
+ save();render();checkResult()
+}
+function action(a,b){
+ const i=Number(b);
+ switch(a){
+  case 'studio':case 'close':leave();break;
+  case 'build':case 'market':case 'games':hide();page=a;render();({build,market,games})[a]();break;
+  case 'profile':profile();break;
+  case 'profileSave':saveProfile(!!i);break;
+  case 'sound':s.muted=!s.muted;save();render();if(!s.muted)sound(1);break;
+  case 'menu':menu();break;
+  case 'guide':guide();break;
+  case 'goals':goals();break;
+  case 'goal':commit(()=>changeGoal(i));break;
+  case 'roles':roles();break;
+  case 'roleSave':s.roles=editor;s.hard=+$('hard').value;s.clock=+$('clock').value;commit(null,'Team settings updated');break;
+  case 'desk':if(s.t||s.bankrupt)leave();else if(s.p)task();else if(s.cash<E.base(s))jobs();else newProject();break;
+  case 'new':newProject();break;
+  case 'sequel':newProject(i);break;
+  case 'genre':if(!draft.parent){const auto=!draft.title.trim()||draft.title===nextTitle(draft.genre);draft.genre=i;if(auto)draft.title=nextTitle(i);concept()}break;
+  case 'budget':budget();break;
+  case 'backBrief':concept();break;
+  case 'begin':commit(()=>{if(E.begin(s,draft))s.lastSale=null});break;
+  case 'task':task();break;
+  case 'work':work(i);break;
+  case 'reuse':commit(()=>E.runTask(s,i,{reuse:true}));break;
+  case 'delegate':commit(()=>E.runTask(s,i));break;
+  case 'palette':choice.art=i;styles();break;
+  case 'cue':choice.audio=i;sound(i);styles();break;
+  case 'finishStyle':commit(()=>E.style(s,choice.art,choice.audio));break;
+  case 'autoStyle':commit(()=>E.style(s,s.p.genre,s.p.audience));break;
+  case 'fix':commit(()=>E.fix(s,i));break;
+  case 'route':deal.route=b;deals();break;
+  case 'batch':deal.qty=Math.min(E.cap(s),Math.max(1,deal.qty+i));deals();break;
+  case 'price':deal.price=i;deals();break;
+  case 'ship':commit(()=>E.launch(s,deal.route,deal.qty,deal.price));break;
+  case 'autoShip':commit(autoShip);break;
+  case 'file':projectFile();break;
+  case 'report':report();break;
+  case 'instant':report(i,true);break;
+  case 'dismiss':commit(()=>s.report=null);break;
+  case 'orders':orders();break;
+  case 'clear':commit(()=>{if(E.restock(s,0,true))s.report=null});break;
+  case 'restock':commit(()=>{if(E.restock(s,i))s.report=null});break;
+  case 'buy':{
+   const [k,area,names,,desc]=E.upgrades[i],n=E.upgradeCost(s,i);
+   show('buy',names[s[k]],line(area,'Level '+(s[k]+1))+small(desc)+box(row('Current cash',money(s.cash))+row('Cost',money(n))+row('Remaining cash',money(s.cash-n)))+
+   (s.cash-n<E.base(s)?small('This leaves you short of the next project deposit. You can take on contract work.'):small('Available as soon as you confirm.'))+
+   btn((i===3?'Hire for ':'Buy for ')+money(n),'confirmBuy:'+i,'main')+flat('Back to upgrades','build'));break
+  }
+  case 'confirmBuy':if(!s.t&&!s.bankrupt&&modal==='buy')commit(()=>E.upgrade(s,i),'Garage upgraded');break;
+  case 'jobs':jobs();break;
+  case 'job':if(!s.bankrupt)commit(()=>{if(E.contract(s,!!i))s.report=null});break;
+  case 'ledger':ledger();break;
+  case 'loan':if(!s.bankrupt)commit(()=>E.loan(s));break;
+  case 'recover':if(s.bankrupt)replaceSave(E.restart(s));break;
+  case 'pause':if(s.t){paused=!paused;render()}break;
+  case 'speed':if(s.t){s.speed=i;paused=false;save();render()}break;
+  case 'skip':tick(true);break;
+  default:saveAction(a,b);
+ }
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-act]');
+ if(!el||el.disabled||!el.isConnected||(panel.open&&!panel.contains(el)))return;
+ const [a,b]=el.dataset.act.split(':');
+ if(!['cue','sound','pause','speed'].includes(a))sound();
+ action(a,b);checkResult()
+});
+let last=performance.now(),paint=0;
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+function loop(now){
+ const elapsed=Math.min(500,now-last);last=now;
+ if(!document.hidden){
+  if(s.t&&!paused){
+   delay+=elapsed*s.speed*(modal?[0,.25,1][s.clock]:1);
+   if(delay>=11000){delay-=11000;tick()}
+  }
+  if(!reduced.matches&&now-paint>=125&&!modal){scene();paint=now}
+ }
+ requestAnimationFrame(loop)
+}
+document.addEventListener('visibilitychange',()=>{last=performance.now();if(document.hidden)save()});
+document.addEventListener('DOMContentLoaded',()=>{save();render();checkResult();requestAnimationFrame(loop);prepareOffline()});
+
+</script>
+
+<script>
+'use strict';
+// The forecast is public. Actual orders are revealed only after shipping.
+function offer(route,qty,price){
+ const lic=route==='license',fee=E.terms(s),unit=E.unit(s),overhead=4*E.cost(s);
+ const {lo,hi}=E.forecast(s,s.p,lic?900:price);
+ const parts=lic?0:qty*unit;
+ const first=s.cash-parts+(lic?fee.up:0),floor=first-overhead;
+ const cash=n=>floor+(lic?n*fee.royalty:Math.min(qty,n)*price);
+ const cost=s.p.expense+overhead;
+ let need=Math.max(0,Math.ceil((cost-(lic?fee.up:0)+parts)/(lic?fee.royalty:price)));
+ if(!lic&&need>qty){
+  // Additional batches incur both parts and three more days of staff costs.
+  let gap=cost-qty*(price-unit);
+  const margin=price-unit,cap=E.cap(s),fee=3*E.cost(s),batch=cap*margin-fee;
+  const full=Math.ceil(gap/batch)-1;
+  need=qty+full*cap+Math.ceil((gap-full*batch+fee)/margin)
+ }
+ return {route,qty,price,parts,first,floor,lo,hi,low:cash(lo),high:cash(hi),need}
+}
+function deals(){
+ if(!s.p||s.t||s.bankrupt||s.p.stage!=='deal')return;
+ const {price,qty}=deal,lic=deal.route==='license',unit=E.unit(s),cap=E.cap(s),fee=E.terms(s);
+ const make=offer('make',qty,price),license=offer('license',0,900),pick=lic?license:make;
+ const range=(a,b,format=x=>x)=>format(a)+(a===b?'':'–'+format(b));
+ const cashRange=x=>x.first<0&&x.route==='make'?'Short '+money(-x.first):range(x.low,x.high,money);
+ const affordable=lic||make.parts<=s.cash;
+ const returnTo=modal==='deal'?body.scrollTop:0;
+ const controls=lic?
+  box(row('Fee paid today',money(fee.up),'good')+row('Royalty per sale',money(fee.royalty))+
+    small('The partner sets a $900 price and fills every order. You pay no parts costs.')):
+  line('Price per cabinet','Parts '+money(unit))+
+  three([700,900,1100],n=>btn(money(n),'price:'+n,n===price?'sel':''))+
+  small(price===700?'A low price attracts more arcades. Plan for extra orders.':price===900?'A middle price balances volume and margin.':'More profit per cabinet, but fewer arcades will order.')+
+  '<div class="row">'+btn('− 1','batch:-1','slim',qty<=1)+'<b>Build '+qty+' of '+cap+'</b>'+btn('+ 1','batch:1','slim',qty>=cap)+'</div>';
+ const extra=!lic&&pick.need>qty;
+ const recovery=pick.need===0?'The license fee covers the project.':
+  'Break even on the whole project at <b>'+pick.need+' sale'+(pick.need===1?'':'s')+'</b>'+
+  (extra?', including '+(pick.need-qty)+' from later batches at current costs.':'.');
+ const warning=!affordable?'You need '+money(-make.first)+' more for parts. Reduce the batch or license the game.':
+  pick.floor< -180?'This deal would exceed your $180 credit limit before payment. Choose a smaller batch or license the game.':'';
+ show('deal','Distribution',line('Cash '+money(s.cash),'4 days · '+money(4*E.cost(s)))+
+  two(btn('Manufacture','route:make',lic?'slim':'sel slim'),btn('License','route:license',lic?'sel slim':'slim'))+
+  controls+
+  box(row('Expected orders',range(pick.lo,pick.hi))+
+   (lic?'':row('Parts due now',money(make.parts)))+
+   row('Cash before sales',money(pick.floor),pick.floor<0?'bad':'')+small(recovery))+
+  box(line('Cash after launch')+row('Build '+qty+' at '+money(price),cashRange(make),lic?'':'good')+
+   row('License',cashRange(license),lic?'good':'')+
+   small('Estimates include four days of overhead. You can fill extra orders before your next project.'))+
+  (warning?'<p class="bad">'+warning+'</p>':'')+
+  btn(lic?'Sign the license':'Build '+qty+' for '+money(make.parts),'ship','main',!!warning)+
+  flat('Delegate distribution','autoShip')+
+  small('Your producer compares prices, batches and licensing to maximize expected cash at launch.')+
+  (warning?flat('View finances','ledger'):''));
+ body.scrollTop=returnTo
+}
+function autoShip(){
+ if(!s.p||s.t||s.bankrupt||s.p.stage!=='deal')return false;
+ let best=offer('license',0,900);
+ for(const price of [700,900,1100]){
+  for(let n=1;n<=E.cap(s);n++){
+   const x=offer('make',n,price);
+   if(x.floor>=0&&x.low+x.high>best.low+best.high)best=x
+  }
+ }
+ return E.launch(s,best.route,best.qty,best.price)
+}
+function outlook(g){
+ if(g.route==='license')return 'Partner sales earned '+money(g.up)+' up front and '+money(g.sold*g.royalty)+' in royalties.';
+ if(g.backlog)return g.backlog+' more orders. Fill them before you start a new game.';
+ if(g.stock)return g.stock+' left in stock. Clear them before you start a new game.';
+ if(g.sold>g.demand)return 'You cleared the unsold stock. The full batch is accounted for.';
+ return 'Every cabinet sold. All orders are filled.'
+}
+function report(no=0,instant=false){
+ const g=no?s.library.find(x=>x.no===no):s.library[0];
+ if(!g)return;
+ const current=g===s.library[0]&&!s.p&&!s.t&&!s.bankrupt,lic=g.route==='license';
+ const open=current&&(g.stock||g.backlog),cleared=lic?0:Math.max(0,g.sold-g.demand);
+ const headline=lic?'Licensed':'Manufactured';
+ const mood=g.aligned?' liked the signature mechanic.':' wanted a different mechanic.';
+ const market=g.market.hot===g.genre?'Market buzz helped demand.':g.market.rivalGenre===g.genre?'Another studio split the audience.':'';
+ const history=!current&&(g.stock||g.backlog)?(g===s.library[0]&&!s.p&&s.t?'Orders are on hold during this shift.':'The order window has closed.'):outlook(g);
+ show('report',g.title,hero(g,headline+' · Release '+g.no)+'<div id="critics" aria-live="polite"></div><div id="totals"></div>');
+ const critics=$('critics'),totals=$('totals');
+ let i=0;
+ function finish(){
+  clearInterval(reveal);
+  totals.innerHTML=box(line('Press average','+'+g.fans+' fans')+'<h1>'+g.rating.toFixed(1)+' / 10</h1>'+
+   row('Orders',g.demand)+
+   (lic?row('Partner sales',g.sold)+row('License fee',money(g.up))+row('Royalties',money(g.sold*g.royalty)):
+    row('Built',g.qty)+row('Sold at '+money(g.price),g.sold-cleared)+(cleared?row('Cleared at '+money(Math.floor(g.unit*.7)),cleared):'')+
+    row('Stock remaining',g.stock)+row('Unfilled orders',g.backlog))+
+   row('Total receipts',money(g.receipts),'good')+
+   row('Development & overhead',money(g.expense))+
+   (lic?'':row('Manufacturing',money(g.receipts-g.net-g.expense)))+
+   row('Project cash result',money(g.net),g.net<0?'bad':'good')+small(history),g.net>=0?'positive':'')+
+   '<div style="display:grid;gap:12px;margin-top:14px">'+
+   (open?btn(g.stock?'Clear stock':'Fill '+g.backlog+' orders','orders','main'):'')+
+   title('Audience report')+small(esc(E.target[g.audience])+mood+' '+
+    (g.fatigue?'Your last game felt too similar. ':'')+
+    (g.clear?'The opening made the rules clear. ':'New players missed the first lesson. ')+market)+
+   (current?btn('Return to studio','dismiss',open?'':'main'):btn('Back to catalog','games'))+'</div>'
+ }
+ function one(){
+  const [name,score,quote]=g.rev[i++];
+  critics.insertAdjacentHTML('beforeend','<div class="critic">'+row('<b>'+esc(name)+'</b>','<span class="score">'+score.toFixed(1)+'</span>')+small('“'+esc(quote)+'”')+'</div>');
+  if(!instant)sound(1);
+  if(i===g.rev.length)finish()
+ }
+ if(instant){while(i<g.rev.length)one()}
+ else{
+  totals.innerHTML=flat('Show all reviews','instant:'+g.no);
+  one();reveal=setInterval(one,700)
+ }
+}
+function orders(){
+ const g=s.library[0];
+ if(!g||s.p||s.t||s.bankrupt||g.route!=='make')return;
+ if(g.stock){
+  const each=Math.floor(g.unit*.7),take=each*g.stock;
+  show('orders','Clear stock',mini(g,g.stock+' unsold · '+money(g.unit)+' original parts cost each')+
+   small('A reseller offers 70% of the parts cost for all unsold cabinets. The offer expires when your next project starts.')+
+   box(row('Price per cabinet',money(each))+row('Cash back',money(take),'good')+row('New cash balance',money(s.cash+take))+row('Revised project result',money(g.net+take)))+
+   btn('Clear stock for '+money(take),'clear','main')+flat('View release report','report'));
+  return
+ }
+ const max=Math.min(E.cap(s),g.backlog),unit=E.unit(s),charge=3*E.cost(s);
+ if(!max)return report();
+ show('orders','Fill extra orders',mini(g,g.backlog+' orders at '+money(g.price)+' per cabinet')+
+  box(row('Cash available',money(s.cash))+row('Parts per cabinet',money(unit))+row('3 days of overhead',money(charge)))+
+  small('Buy parts now and collect payment in three days. You can repeat batches until the next project starts. Unfilled orders then expire.')+
+  Array.from({length:max},(_,i)=>{
+   const n=i+1,parts=unit*n,net=g.price*n-parts-charge;
+   return btn('Ship '+n+' · Pay '+money(parts)+' · Net +'+money(net),'restock:'+n,'',parts>s.cash)
+  }).join('')+
+  (s.cash<unit?'<p class="bad">You need '+money(unit-s.cash)+' more for one cabinet. A contract or loan could cover it.</p>':'')+
+  flat('View finances','ledger')+flat('View release report','report'))
+}
+
+</script>
+<script>
+'use strict';
+
+let offlineMessage = 'Preparing this browser for offline play…';
+
+function menu() {
+  pending = null;
+  show('menu', 'Menu & saves',
+    two(btn('Studio profile', 'profile'), btn('Team & roles', 'roles')) +
+    two(btn('Ambitions', 'goals'), btn('Ledger', 'ledger')) +
+    btn('How to play', 'guide') +
+    line('Save game', E.date(s)) +
+    (storeOk ? small('This browser saves your progress automatically. Export a backup to move your studio to another device.') :
+      '<p class="bad">This browser cannot save progress. Export or copy your save before leaving.</p>') +
+    two(btn('Export save', 'export', 'dark'), btn('Import save', 'import')) +
+    two(btn('Copy save', 'copy'), btn('Paste save', 'paste')) +
+    '<p id="saveNotice" class="small" role="status" hidden></p>' +
+    title('Offline play') +
+    '<p class="small" id="offlineStatus" role="status">' + esc(offlineMessage) + '</p>' +
+    (portable ? '' : '<a class="btn" href="Garage-Years.html" download="Garage-Years.html">Download offline game</a>' +
+      small('The download contains the game. Export your save separately to take your studio with you.')) +
+    flat('Start a new career', 'reset'));
+}
+
+function saveNotice(message, error = false) {
+  const notice = $('saveNotice');
+  if (!notice) return;
+  notice.textContent = message;
+  notice.className = 'small ' + (error ? 'bad' : 'good');
+  notice.hidden = false;
+}
+
+function reviewSave(text) {
+  let incoming;
+  try {
+    const data = JSON.parse(text.trim());
+    if (valid(data)) incoming = data;
+  } catch {}
+  if (!incoming) {
+    saveNotice('Couldn’t read that save. Use a complete Garage Years JSON export or copied save. Your current studio is unchanged.', true);
+    return;
+  }
+  pending = incoming;
+  show('restore', 'Import this studio?',
+    box(title(esc(incoming.name)) +
+      row('Founder', esc(incoming.owner)) +
+      row('Date', E.date(incoming)) +
+      row('Cash', money(incoming.cash)) +
+      row('Releases', incoming.library.length) +
+      (incoming.p ? row('In development', esc(incoming.p.title)) : '')) +
+    '<p>Importing will replace your current save for <b>' + esc(s.name) + '</b>.</p>' +
+    btn('Replace current save', 'restore', 'main') +
+    flat('Cancel', 'menu'));
+}
+
+$('upload').addEventListener('change', async event => {
+  const input = event.target;
+  const file = input.files[0];
+  input.value = '';
+  if (!file) return;
+  if (file.size > 16000000) { saveNotice('That file is too large. Choose a game save under 16 MB.',true); return; }
+  const notice = $('saveNotice');
+  try {
+    const text = await file.text();
+    if (notice && notice.isConnected) reviewSave(text);
+  } catch {
+    if (notice && notice.isConnected) saveNotice('Couldn’t open that file. Try another file or paste your save.', true);
+  }
+});
+
+async function copySave() {
+  const text = JSON.stringify(s);
+  const notice = $('saveNotice');
+  try {
+    await navigator.clipboard.writeText(text);
+    if (notice && notice.isConnected) saveNotice('Save copied. Paste it into a note or another copy of Garage Years.');
+  } catch {
+    if (!notice || !notice.isConnected) return;
+    show('copy', 'Copy your save',
+      small('Use your device’s Copy command on the selected text. Paste the whole save to restore it later.') +
+      '<textarea id="saveText" readonly aria-label="Save data" spellcheck="false"></textarea>' +
+      btn('Select all', 'copy:1') + flat('Back to menu', 'menu'));
+    $('saveText').value = text;
+    selectSaveText();
+  }
+}
+
+function selectSaveText() {
+  const field = $('saveText');
+  field.focus();
+  field.select();
+  field.setSelectionRange(0, field.value.length);
+}
+
+function saveAction(a, b) {
+  switch (a) {
+    case 'export': {
+      try {
+        const file = new Blob([JSON.stringify(s)], { type: 'application/json' });
+        const anchor = document.createElement('a');
+        anchor.href = URL.createObjectURL(file);
+        anchor.download = 'Garage-Years-Day-' + (s.day + 1) + '.json';
+        panel.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(() => URL.revokeObjectURL(anchor.href), 60000);
+        saveNotice('Save download requested. If your browser blocks it, choose Copy save.');
+      } catch {
+        saveNotice('Couldn’t download here. Choose Copy save to keep a backup.', true);
+      }
+      break;
+    }
+    case 'import':
+      $('upload').click();
+      break;
+    case 'restore':
+      if (modal === 'restore' && pending && valid(pending)) {
+        const incoming = pending;
+        pending = null;
+        replaceSave(incoming);
+      }
+      break;
+    case 'copy':
+      if (modal === 'copy') selectSaveText();
+      else copySave();
+      break;
+    case 'paste':
+      if (modal === 'paste' && +b === 1) {
+        reviewSave($('saveText').value);
+        break;
+      }
+      show('paste', 'Paste a save',
+        '<label>Save data<textarea id="saveText" placeholder="Paste the full JSON here" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea></label>' +
+        '<p id="saveNotice" class="small" role="status" hidden></p>' +
+        btn('Preview save', 'paste:1', 'main') + flat('Cancel', 'menu'));
+      $('saveText').focus();
+      break;
+    case 'reset':
+      if (modal === 'reset' && +b === 1) {
+        replaceSave(E.fresh(s.seed+1));
+        break;
+      }
+      show('reset', 'Start a new career?',
+        '<p>This will erase <b>' + esc(s.name) + '</b>, its games and all earned skills. You’ll return to the garage in 1977.</p>' +
+        small('To keep this studio, cancel and export your save first.') +
+        btn('Cancel', 'menu', 'main') + btn('Erase save and restart', 'reset:1'));
+      break;
+    default: return false;
+  }
+  return true;
+}
+
+function setOfflineStatus(ready, message) {
+  offline = ready;
+  offlineMessage = message;
+  const label = $('offlineStatus');
+  if (label) label.textContent = message;
+}
+
+async function prepareOffline() {
+  if (portable) {
+    setOfflineStatus(true, 'This copy runs offline. Keep a separate backup of your studio.');
+    return;
+  }
+  const fallback = 'Offline access is unavailable here. Download the game to play without a connection.';
+  if (!window.isSecureContext || !('serviceWorker' in navigator) || !('caches' in window)) {
+    setOfflineStatus(false, fallback);
+    return;
+  }
+  let timeout;
+  try {
+    const deadline = new Promise((_, reject) => {
+      timeout = setTimeout(() => reject(new Error('Offline setup timed out')), 15000);
+    });
+    const registration = await Promise.race([navigator.serviceWorker.register('./sw.js'), deadline]);
+    const ready = await Promise.race([navigator.serviceWorker.ready, deadline]);
+    if (registration.scope !== ready.scope) throw new Error('Unexpected offline scope');
+    const url = new URL('Garage-Years.html', ready.scope).href;
+    const cache = await caches.open('garage-years:' + ready.scope + ':2');
+    // The versioned cache only holds complete portable builds.
+    const previous = await cache.match(url, { ignoreVary: true });
+    const saved = previous && previous.status === 200 && !previous.redirected;
+    try {
+      const file = await Promise.race([window.fetch(url, {
+        mode: 'same-origin', credentials: 'same-origin', redirect: 'error', cache: 'no-cache'
+      }), deadline]);
+      if (file.status >= 500) throw new Error('Server unavailable');
+      if (file.status !== 200 || file.redirected) {
+        setOfflineStatus(false, fallback);
+        return;
+      }
+      const content = await Promise.race([file.clone().text(), deadline]);
+      if (!/<html\b[^>]*\bdata-portable="true"/i.test(content) ||
+          !content.includes('id="garage"') || !/<\/html>\s*$/i.test(content)) {
+        setOfflineStatus(false, fallback);
+        return;
+      }
+      await cache.put(url, file);
+      const stored = await cache.match(url, { ignoreVary: true });
+      if (!stored || stored.status !== 200) throw new Error('Offline copy missing');
+      setOfflineStatus(true, 'Ready to play offline. Reopen this page in the same browser.');
+    } catch {
+      if (saved) setOfflineStatus(true, 'A previous copy is available offline in this browser.');
+      else setOfflineStatus(false, fallback);
+    }
+  } catch {
+    setOfflineStatus(false, fallback);
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+</script>
+</body>
+</html>
