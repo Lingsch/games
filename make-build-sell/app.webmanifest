@@ -1,7 +1,7 @@
 {
   "name": "Make, Build, Sell • Garage Years",
   "short_name": "Garage Years",
-  "description": "Run an arcade studio from your garage. Design games, build cabinets and sign your first deals.",
+  "description": "Run an arcade studio, write game rules and bring your hits to home consoles.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

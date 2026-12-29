@@ -15,11 +15,11 @@ function host(build='index.html'){
  const document={body:root,documentElement:{hasAttribute:()=>build!=='index.html'},getElementById:id=>reg[id],addEventListener(k,cb){queue[k]=cb}};
  const ctx={document,performance:{now:()=>0},setTimeout(){},clearTimeout(){},setInterval(){},clearInterval(){},navigator:{},scrollTo(){},matchMedia:()=>({matches:true}),requestAnimationFrame(){},localStorage:{getItem:k=>saved[k],setItem:(k,v)=>saved[k]=v}};
  ctx.window=ctx;vm.createContext(ctx);
- for(const a of html.matchAll(/<script(?: src="([^"]+)")?>([\s\S]*?)<\/script>/g))vm.runInContext(a[1]?read(a[1]):a[2],ctx,{filename:a[1]||build});
- ctx.drawGarage=()=>{};ctx.poster=()=>'';queue.DOMContentLoaded();
+ for(const a of html.matchAll(/<script(?: src="([^"]+)")?>([\s\S]*?)<\/script>/g))vm.runInContext(a[1]?read(a[1].split('?')[0]):a[2],ctx,{filename:a[1]||build});
+ ctx.drawGarage=ctx.drawStudio=()=>{};ctx.hardwareArt=ctx.poster=()=>'';queue.DOMContentLoaded();
  function act(...names){for(let name of names){
     const src=reg.panel.open?reg.body.innerHTML+(reg.body.innerHTML.includes('id="totals"')?reg.totals.innerHTML:''):reg.home.innerHTML;
-    const allowed=src.includes('data-act="'+name+'"')||['close','games','market','roles','menu','build','ledger'].includes(name);
+    const allowed=src.includes('data-act="'+name+'"')||['back','close','games','market','roles','menu','build','ledger'].includes(name);
     assert.ok(allowed,'Missing '+name+' in '+src.slice(0,220));
     queue.click({target:{closest:()=>({disabled:false,isConnected:true,dataset:{act:name}})}});
  }}
@@ -40,4 +40,29 @@ for(const page of ['index.html','Garage-Years.html'])test('A two-title career, e
  act('menu');let input={files:[{text:async()=>JSON.stringify(snap)}]};await r.upload.change({target:input});act('restore');
  assert.deepEqual(state(),snap);act('ledger','loan');assert.equal(state().cash,snap.cash+900);
  act('menu','paste');r.saveText.value='not json';act('paste:1');assert.equal(state().cash,snap.cash+900);assert.equal(r.saveNotice.hidden,false);
+});
+
+for(const page of ['index.html','Garage-Years.html'])test('Back, first project, loft and console publication in '+page,()=>{
+ const {act,reg:r,state,ctx}=host(page);
+ act('new');r.goal.value='1';r.preset.value='1';act('profileSave:1','budget','back');
+ assert.match(r.head.textContent,/concept/);
+ act('budget','begin');
+ for(let i=0;i<2;i++){
+  if(i)act('new','genre:1','budget','begin');
+  act('skip','skip','skip','skip','task','route:license','ship','skip','instant:'+(i+1),'dismiss')
+ }
+ for(let i=0;i<10&&state().cash<3650;i++)act('market','jobs','job:1','skip');
+ act('build','move','back');
+ assert.match(r.head.textContent,/Expand/);assert.equal(state().studio,false);
+ act('move','moveNow');assert.equal(state().studio,true);
+ act('ports','portGame:1','portSystem:1-0','back');
+ assert.match(r.head.textContent,/hardware/);
+ act('portSystem:1-0','portTeam','skip','portOffers','portOffer:2','portPrice:30','portQty:60','back');
+ assert.equal(state().port.stage,'deal');assert.equal(state().ports.length,0);
+ act('portOffers','portOffer:0','portShip','skip');
+ assert.equal(state().ports.length,1);assert.equal(state().ports[0].route,0);
+ assert.ok(ctx.valid(state()));act('dismissPort','build','kit','buyKit');
+ assert.equal(state().kit,1);
+ act('games','ports','portGame:1','portSystem:1-1','portTeam','skip','portOffers','portOffer:2','portQty:60','portShip','skip','dismissPort');
+ assert.equal(state().ports.length,2);assert.ok(ctx.valid(state()));
 });

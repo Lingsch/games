@@ -76,3 +76,29 @@ test('standard hardware has multiple solutions, expanded hardware adds two to ea
     assert.equal(host.reports[0].quality,100);
   }
 });
+
+test('opening tests account for each simulated tester and keep a useful hint through revision',()=>{
+  for(let difficulty=0;difficulty<3;difficulty++)for(const seed of [1,42,77,99,300]){
+    const host=mount({type:'design',difficulty,seed});
+    assert.match(host.innerHTML,/Tap two moments/);
+    host.tap('test');
+    for(let attempt=0;attempt<difficulty+3;attempt++){
+      const count=Number(host.innerHTML.match(/Test group · (\d+)\/20 finished/)[1]);
+      const losses=[...host.innerHTML.matchAll(/aria-label="(\d+) testers quit here"/g)].reduce((n,row)=>n+Number(row[1]),0);
+      assert.equal(count+losses,20);
+      if(count===20)break;
+      const [hint,first,other]=host.innerHTML.match(/Swap (\d+) and (\d+)/);
+      host.tap('revise');
+      host.tap(first-1);
+      assert.ok(host.innerHTML.includes(hint));
+      host.tap(other-1);
+      assert.ok(!host.button('use'));
+      assert.ok(!host.innerHTML.includes('testers quit here'));
+      host.tap('test');
+    }
+    assert.match(host.innerHTML,/100% quality/);
+    host.tap('use');
+    assert.equal(host.reports[0].quality,100);
+    assert.match(host.reports[0].detail,/20\/20 testers finished/);
+  }
+});

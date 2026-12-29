@@ -41,6 +41,7 @@ function deals(){
  show('deal','Distribution',line('Cash '+money(s.cash),'4 days · '+money(4*E.cost(s)))+
   two(btn('Manufacture','route:make',lic?'slim':'sel slim'),btn('License','route:license',lic?'sel slim':'slim'))+
   controls+
+  (s.p.trial===1?small('Includes '+(s.p.codeMaster?'two guaranteed demo orders.':'one guaranteed demo order.')):'')+
   box(row('Expected orders',range(pick.lo,pick.hi))+
    (lic?'':row('Parts due now',money(make.parts)))+
    row('Cash before sales',money(pick.floor),pick.floor<0?'bad':'')+small(recovery))+
@@ -67,20 +68,20 @@ function autoShip(){
 }
 function outlook(g){
  if(g.route==='license')return 'Partner sales earned '+money(g.up)+' up front and '+money(g.sold*g.royalty)+' in royalties.';
- if(g.backlog)return g.backlog+' more orders. Fill them before you start a new game.';
- if(g.stock)return g.stock+' left in stock. Clear them before you start a new game.';
+ if(g.backlog)return g.backlog+' more orders. Fill them before the next arcade project.';
+ if(g.stock)return g.stock+' left in stock. Clear them before the next arcade project.';
  if(g.sold>g.demand)return 'You cleared the unsold stock. The full batch is accounted for.';
  return 'Every cabinet sold. All orders are filled.'
 }
 function report(no=0,instant=false){
  const g=no?s.library.find(x=>x.no===no):s.library[0];
  if(!g)return;
- const current=g===s.library[0]&&!s.p&&!s.t&&!s.bankrupt,lic=g.route==='license';
+ const current=g===s.library[0]&&Home.free(s),lic=g.route==='license';
  const open=current&&(g.stock||g.backlog),cleared=lic?0:Math.max(0,g.sold-g.demand);
  const headline=lic?'Licensed':'Manufactured';
  const mood=g.aligned?' liked the signature mechanic.':' wanted a different mechanic.';
  const market=g.market.hot===g.genre?'Market buzz helped demand.':g.market.rivalGenre===g.genre?'Another studio split the audience.':'';
- const history=!current&&(g.stock||g.backlog)?(g===s.library[0]&&!s.p&&s.t?'Orders are on hold during this shift.':'The order window has closed.'):outlook(g);
+ const history=!current&&(g.stock||g.backlog)?(g===s.library[0]&&!s.p&&(s.t||s.port)?'Orders are on hold during this shift.':'The order window has closed.'):outlook(g);
  show('report',g.title,hero(g,headline+' · Release '+g.no)+'<div id="critics" aria-live="polite"></div><div id="totals"></div>');
  const critics=$('critics'),totals=$('totals');
  let i=0;
@@ -92,15 +93,18 @@ function report(no=0,instant=false){
     row('Built',g.qty)+row('Sold at '+money(g.price),g.sold-cleared)+(cleared?row('Cleared at '+money(Math.floor(g.unit*.7)),cleared):'')+
     row('Stock remaining',g.stock)+row('Unfilled orders',g.backlog))+
    row('Total receipts',money(g.receipts),'good')+
+   (g.rebate?row('Supplier rebate applied',money(g.rebate),'good'):'')+
    row('Development & overhead',money(g.expense))+
    (lic?'':row('Manufacturing',money(g.receipts-g.net-g.expense)))+
    row('Project cash result',money(g.net),g.net<0?'bad':'good')+small(history),g.net>=0?'positive':'')+
    '<div style="display:grid;gap:12px;margin-top:14px">'+
    (open?btn(g.stock?'Clear stock':'Fill '+g.backlog+' orders','orders','main'):'')+
+   (g.designMaster||g.codeMaster?box(line('Workshop impact')+small((g.designMaster?'Perfect opening. The design critic rewarded your pacing. ':'')+(g.codeMaster?'Every rule passed. Arcade Desk rewarded your code. ':''))):'')+
+   (g.trial===1?small('The operator demo added '+(g.codeMaster?'two guaranteed orders.':'one guaranteed order.')):'')+
    title('Audience report')+small(esc(E.target[g.audience])+mood+' '+
     (g.fatigue?'Your last game felt too similar. ':'')+
     (g.clear?'The opening made the rules clear. ':'New players missed the first lesson. ')+market)+
-   (current?btn('Return to studio','dismiss',open?'':'main'):btn('Back to catalog','games'))+'</div>'
+   (current?careerButton():'')+(current?btn('Return to studio','dismiss',open?'':'main'):btn('Back to catalog','games'))+'</div>'
  }
  function one(){
   const [name,score,quote]=g.rev[i++];
@@ -116,7 +120,7 @@ function report(no=0,instant=false){
 }
 function orders(){
  const g=s.library[0];
- if(!g||s.p||s.t||s.bankrupt||g.route!=='make')return;
+ if(!g||!Home.free(s)||g.route!=='make')return;
  if(g.stock){
   const each=Math.floor(g.unit*.7),take=each*g.stock;
   show('orders','Clear stock',mini(g,g.stock+' unsold · '+money(g.unit)+' original parts cost each')+
@@ -129,7 +133,7 @@ function orders(){
  if(!max)return report();
  show('orders','Fill extra orders',mini(g,g.backlog+' orders at '+money(g.price)+' per cabinet')+
   box(row('Cash available',money(s.cash))+row('Parts per cabinet',money(unit))+row('3 days of overhead',money(charge)))+
-  small('Buy parts now and collect payment in three days. You can repeat batches until the next project starts. Unfilled orders then expire.')+
+  small('Buy parts now and collect payment in three days. You can repeat batches until the next arcade project starts. Unfilled orders then expire.')+
   Array.from({length:max},(_,i)=>{
    const n=i+1,parts=unit*n,net=g.price*n-parts-charge;
    return btn('Ship '+n+' · Pay '+money(parts)+' · Net +'+money(net),'restock:'+n,'',parts>s.cash)

@@ -17,7 +17,7 @@ function testPack() {
     const data = fs.readFileSync(path.join(root, file)).toString('base64');
     assert.ok(html.includes('data:' + mime + ';base64,' + data));
   }
-  const names = [...read('index.html').matchAll(/<script src="([^"]+)"/g)].map(match => match[1]);
+  const names = [...read('index.html').matchAll(/<script src="([^"]+)"/g)].map(match => match[1].split('?')[0]);
   const scripts = [...html.matchAll(/<script>\n([\s\S]*?)\n<\/script>/g)].map(match => match[1]);
   assert.ok(names.includes('game.js'));
   assert.equal(scripts.length, names.length);

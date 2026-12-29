@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Make, Build, Sell • Garage Years</title>
-<meta name="description" content="You have $2,400, a garage and a dream. Build your first arcade cabinet and grow your own studio.">
+<meta name="description" content="You have $2,400, a garage and a dream. Build arcade cabinets, move into a loft and publish games on home consoles.">
 <meta name="theme-color" content="#152949">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAgMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj4KPHJlY3Qgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiByeD0iNCIgZmlsbD0iI2RjOGYzMiIvPjxyZWN0IHdpZHRoPSIyMCIgaGVpZ2h0PSIxOCIgcng9IjQiIGZpbGw9IiNmZmNjNGEiLz4KPHBhdGggZmlsbD0iIzE1Mjk0OSIgZD0iTTEwIDFoOHYzaC0ydjJoLTJ2Mmg0djJoLTJ2MmgtMnYyaC0ydjJoLTJ2Mkg3di0zaDF2LTNIM1Y5aDJWN2gyVjVoMlYzaDF6Ii8+CjxwYXRoIGZpbGw9IiNmZmY2ZDkiIGQ9Ik0xMSAyaDV2MWgtMnYzaC0ydjJoLTF2MWg1djFoLTJ2MWgtMnYyaC0ydjJIOXYtM2gxdi0xSDV2LTFoMlY4aDFWNmgyVjRoMXoiLz4KPC9zdmc+Cg==">
 <style>
@@ -57,6 +57,30 @@ nav button{flex-direction:column;gap:5px;font-size:.875rem;padding:6px 3px 8px}n
 #panel{max-height:calc(100dvh - 14px - env(safe-area-inset-top) - env(safe-area-inset-bottom));width:min(100%,540px);border-bottom-left-radius:0;border-bottom-right-radius:0;margin:auto auto 0}.bar{padding:6px 12px}.bar h2{font-size:1.125rem}#body{padding:16px 15px calc(20px + env(safe-area-inset-bottom));gap:12px}.btn{padding-left:10px;padding-right:10px}#toast{bottom:calc(80px + env(safe-area-inset-bottom))}}
 @media(max-height:735px) and (max-width:760px){.scene{height:33svh;min-height:205px}#home{padding:10px 14px 16px;gap:9px}#home .extra{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+#location{pointer-events:auto;z-index:2;min-height:34px}
+.loft .hot[data-act=desk]{left:37%;top:50%}
+.loft .hot[data-act=games]{left:9%;top:32%}
+.loft .hot[data-act=build]{left:64%;top:29%}
+.hardware{display:block;width:100%;height:auto;image-rendering:pixelated;border:2px solid var(--ink);border-radius:5px}
+.system{padding:7px;gap:7px;min-width:0}
+.system b{font:400 1.04rem var(--pixel)}
+.system:disabled{opacity:.77}
+.release-art{display:flex;align-items:center;gap:14px}
+.release-art img{width:40%}
+.release-art div{flex:1;min-width:0}
+.offer .row{min-height:22px}
+.offer .line{font-size:.82rem}
+#home .ticket{gap:5px}
+#tour{width:100%;max-height:28svh;object-fit:contain;image-rendering:pixelated;background:var(--navy);border-radius:7px}
+#panelBack{min-height:44px;flex-shrink:0;font-size:1rem;padding:8px 10px;background:#294667;border-radius:6px}
+.bar h2{text-align:center;min-width:0}
+@media(max-width:385px){.bar{gap:6px}.bar h2{font-size:1.02rem}#panelBack{padding:7px}}
+
+#strip button.rebate{color:#ffdd83}
+#strip button{white-space:nowrap}
+#panel .bar{flex-shrink:0}
+@media(max-width:360px){#strip{font-size:.815rem;padding-inline:8px}}
+@media(min-width:761px){#place .scene{max-height:100%;min-height:0}#game #home{gap:11px;padding:20px}#home .hero{min-height:88px}}
 
 </style>
 </head>
@@ -73,7 +97,7 @@ nav button{flex-direction:column;gap:5px;font-size:.875rem;padding:6px 3px 8px}n
 <button class="hot" data-act="desk" aria-label="Work on game"></button>
 <button class="hot" data-act="games" aria-label="Your games"></button>
 <button class="hot" data-act="build" aria-label="Upgrade workbench"></button>
-<span id="location"></span>
+<button id="location" data-act="build"></button>
 </div>
 <div id="strip"></div>
 </section>
@@ -81,7 +105,7 @@ nav button{flex-direction:column;gap:5px;font-size:.875rem;padding:6px 3px 8px}n
 </div>
 <nav id="nav" aria-label="Main"></nav>
 </main>
-<dialog id="panel" aria-labelledby="head"><div class="bar"><h2 id="head"></h2><button data-act="close" id="close" aria-label="Close">×</button></div><div id="body"></div><input type="file" id="upload" accept=".json,application/json" hidden></dialog>
+<dialog id="panel" aria-labelledby="head"><div class="bar"><button data-act="back" id="panelBack" aria-label="Back">‹ Back</button><h2 id="head"></h2><button data-act="close" id="close" aria-label="Close">×</button></div><div id="body"></div><input type="file" id="upload" accept=".json,application/json" hidden></dialog>
 <div role="status" id="toast"></div>
 <script>
 /* Make, Build, Sell. All money is integer dollars. Dates count days since Jan 1 1977.
@@ -109,9 +133,11 @@ globalThis.Sim=(()=>{
  ];
  const limit=(x,a=0,b=100)=>Math.max(a,Math.min(x,b));
  const roll=(z)=>{let x=Math.sin(z*123.4567+3.21)*45255.69;return x-Math.floor(x)};
- const fresh=(seed=77)=>({v:1,seed:Math.floor(seed),name:'Bolt Arcade',owner:'Alex',started:false,day:0,cash:2400,fans:0,debt:0,bench:0,lab:0,line:0,staff:0,goal:0,met:false,marks:[],roles:[100,100,50,50,50,100],hard:1,speed:1,clock:0,muted:false,books:[],library:[],skills:{},p:null,t:null,bankrupt:false,job:0,report:null,badge:null,lastSale:null});
+ const extensions=()=>({studio:false,kit:0,ports:[],port:null,portReport:null});
+ const migrate=s=>s.studio===undefined?Object.assign(s,extensions()):s;
+ const fresh=(seed=77)=>({v:1,...extensions(),seed:Math.floor(seed),name:'Bolt Arcade',owner:'Alex',started:false,day:0,cash:2400,fans:0,debt:0,bench:0,lab:0,line:0,staff:0,goal:0,met:false,marks:[],roles:[100,100,50,50,50,100],hard:1,speed:1,clock:0,muted:false,books:[],library:[],skills:{},p:null,t:null,bankrupt:false,job:0,report:null,badge:null,lastSale:null});
  const date=s=>new Date(Date.UTC(1977,0,1+s.day)).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
- const cost=s=>5+2*s.staff+(s.debt?3:0);
+ const cost=s=>5+2*s.staff+(s.debt?3:0)+(s.studio?5:0);
  const unit=s=>450-55*s.line, cap=s=>2+s.line*2;
  function market(s){
   const turn=Math.floor(s.day/45),hot=turn%3;
@@ -123,7 +149,7 @@ globalThis.Sim=(()=>{
   if(s.cash < -overdraft){s.bankrupt=true;s.t=null;return}
   const n=progress(s);
   if(n>=ambitions[s.goal].goal&&!s.met){s.met=true;s.badge=ambitions[s.goal].name}
-  for(const [text,v] of [['First release',s.library.length],['100 fans',s.fans>=100],['Staff of two',s.staff],['In production',s.line],['Four titles',s.library.length>=4],['Licensed hit',s.library.some(x=>x.route==='license'&&x.rating>=8)],['Five figures',s.cash-s.debt>=10000],['A perfect 10',s.library.some(x=>x.rating>=10)]]){
+  for(const [text,v] of [['First release',s.library.length],['100 fans',s.fans>=100],['Staff of two',s.staff],['In production',s.line],['Four titles',s.library.length>=4],['Licensed hit',s.library.some(x=>x.route==='license'&&x.rating>=8)],['Five figures',s.cash-s.debt>=10000],['A perfect 10',s.library.some(x=>x.rating>=10)],['First studio',s.studio],['On the living room TV',s.ports?.length],['Two platforms',s.ports?.some(x=>x.platform===0)&&s.ports.some(x=>x.platform===1)],['1,000 cartridges',s.ports?.reduce((n,x)=>n+x.sold,0)>=1000]]){
     if(v&&!s.marks.includes(text))s.marks.push(text)
   }
  }
@@ -133,24 +159,57 @@ globalThis.Sim=(()=>{
  function base(s,board=0){return 1050-40*Math.min(3,s.library.length)+(board===1?120:0)}
  function begin(s,b){
   const board=b.board??0, deposit=base(s,board);
-  if(s.p||s.t||s.cash<deposit||s.bankrupt||![0,1].includes(board))return false;
+  if(s.p||s.port||s.t||s.cash<deposit||s.bankrupt||![0,1].includes(board))return false;
   let m=market(s);
   s.p={...b,board,no:s.library.length+1,seed:s.seed+103*s.library.length+9*s.day,start:s.day,stage:'design',briefMarket:m.hot,expense:deposit,steps:[],scores:[],records:[],art:0,audio:0,fix:-1};
-  pay(s,-deposit,'Development · '+b.title);s.report=null;return true
+  pay(s,-deposit,'Development · '+b.title);s.report=null;s.portReport=null;return true
  }
- function delegated(s,i){let p=s.p,skill=(i===0&&s.staff>=1||i===1&&s.staff>=2||i>=2&&s.staff>=3)?11:0;return limit(66+skill+Math.min(14,s.library.length*3)+Math.floor(roll(p.seed+7*i)*22))}
+ function delegated(s,i){let p=s.p,skill=(i===0&&s.staff>=1||i===1&&s.staff>=2||i>=2&&s.staff>=3)?11:0;return limit((i?59:63)+skill+Math.min(14,s.library.length*3)+Math.floor(roll(p.seed+7*i)*17),0,94)}
  const skillKey=(s,i)=>briefs[s.p.genre].id+'-'+i;
+ function memory(s,i){
+  const key=skillKey(s,i);
+  const exact=s.skills[key+'-'+s.p.feature],general=s.skills[key];
+  return !exact||general?.quality>exact.quality?general:exact
+ }
+ function learn(s,i,result){
+  const k=skillKey(s,i)+'-'+s.p.feature,v=s.skills[k];
+  if(!v||result.quality>v.quality)s.skills[k]={quality:result.quality,technique:result.technique,mastered:result.quality===100}
+ }
+ function timeForBench(s){
+  return !!s.p&&!!s.t&&s.p.rebate===undefined&&!trialDue(s)&&['tech','style','testing'].includes(s.t.next)
+ }
+ function benchWork(s,quality){
+  if(!timeForBench(s)||!Number.isInteger(quality)||quality<1||quality>100)return false;
+  const p=s.p;
+  p.rebate=Math.floor(quality*1.6);p.expense-=p.rebate;
+  pay(s,p.rebate,'Supplier rebate · '+p.title);check(s);return true
+ }
+ function trialDue(s){return !!s.t&&s.t.stop===s.t.days}
+ function trial(s,id){
+  const p=s.p,t=s.t;
+  if(!p||p.trial!==undefined||!t||t.next!=='style'||t.stop===undefined||![0,1,2].includes(id))return false;
+  const outlay=[45,75,0][id];
+  if(outlay>s.cash&&outlay>0)return false;
+  if(outlay){pay(s,-outlay,['Instruction strip','Operator demo'][id]);p.expense+=outlay}
+  p.trial=id;delete t.stop;return true
+ }
  function runTask(s,i,result){
   let p=s.p;if(!p||s.t||p.stage!==['design','tech'][i])return false;
-  let k=skillKey(s,i), memo=s.skills[k],q=result?.quality??delegated(s,i),uses=result?.reuse&&memo;
+  let k=skillKey(s,i), memo=memory(s,i),q=result?.quality??delegated(s,i),uses=result?.reuse&&memo;
   if(uses)q=memo.quality;
   q=limit(Math.round(q));
   const label=uses?memo.technique:result?.technique||[target[p.audience]+' introduction','Shared hardware routines'][i];
-  if(!memo||q>memo.quality)s.skills[k]={quality:q,technique:label};
-  const duration=(i?9:7)-(i?0:s.bench*2)-(uses?2:0);
+  const authored=result?.authored===true,mastered=uses?!!memo.mastered:authored&&q===100;
+  if(authored)learn(s,i,{quality:q,technique:label});
+  else if(!uses&&!authored&&(!s.skills[k]||q>s.skills[k].quality))s.skills[k]={quality:q,technique:label};
+  if(mastered)p[i?'codeMaster':'designMaster']=true;
+  if(authored||uses&&result.interactive)p.handsOn=true;
+  const duration=(i?9:7)-(i?0:s.bench*2)-(uses||mastered?2:0);
   p.scores[i]=limit(q+(i?s.lab:s.bench)*4+(i===1&&p.board===1?5:0));p.steps.push((uses?'Reused':result?'Made':'Delegated')+' · '+label);
   p.records.push(result?.detail||label);
-  job(s,i?'Wiring the board':'Mapping the opening',duration,i?'style':'tech');return true
+  job(s,i?'Programming the board':'Mapping the opening',duration,i?'style':'tech');
+  if(i&&p.handsOn&&s.roles[4]>((p.no-1)*37+44)%100)s.t.stop=Math.floor(duration/2);
+  return true
  }
  function style(s,art,audio){
   if(!s.p||s.t||s.p.stage!=='style')return false;
@@ -162,7 +221,7 @@ globalThis.Sim=(()=>{
  }
  function fix(s,id){
   const p=s.p;if(!p||s.t||p.stage!=='testing')return false;
-  if(id===-1)id=p.scores[1]<70?1:s.lab<2?0:p.scores[1]<82?1:3;
+  if(id===-1)id=p.scores[1]<70?1:s.lab<2&&p.trial!==0?0:p.scores[1]<82?1:3;
   let price=[80,100,65,0][id];
   pay(s,-price,['Readability pass','Board optimization','Audio mix','Test sign-off'][id]);p.expense+=price;
   p.fix=id;p.steps.push(['Visual tutorial','Optimized timing','Remixed alerts','Launch build'][id]);
@@ -171,14 +230,14 @@ globalThis.Sim=(()=>{
  function assess(s,p){
   const b=briefs[p.genre],aligned=p.feature===p.audience;
   const [d,t,a,u]=p.scores;
-  const clear=p.fix===0||s.lab===2, stable=p.fix===1||t>=82, audible=p.fix===2||s.lab>0||p.audio===p.audience;
+  const clear=p.trial===0||p.fix===0||s.lab===2, stable=p.fix===1||t>=82, audible=p.fix===2||s.lab>0||p.audio===p.audience;
   const fatigue=s.library[0]?.genre===p.genre&&s.library[0]?.feature===p.feature&&!p.parent;
   const mod=(aligned?5:-3)-(fatigue?9:0)+(p.parent?2:0);
   const finish=.875+.02*(s.bench+s.lab);
   const grade=x=>Math.round(limit((x+mod)*finish,18,100))/10;
   const rev=[
-    ['Coin Journal',grade(.64*d+.18*t+.18*a+(aligned?3:0)),d<60?'The big trick arrives before the basics make sense.':fatigue?'This feels an awful lot like the last release.':(aligned?'A perfect fit for '+target[p.audience].toLowerCase()+'. ':'A tough sell to '+target[p.audience].toLowerCase()+'. ')+'The '+b.features[p.feature].toLowerCase()+' mechanic gives each round its own rhythm.'],
-    ['Arcade Desk',grade(.4*d+.4*t+.2*a+(clear?6:-9)+(stable?2:-9)),(clear?'Newcomers can read the first challenge immediately.':issue(p)[0])+(stable?' The controls stay sharp.':' Crowded stages start to drag.')],
+    ['Coin Journal',grade(.64*d+.18*t+.18*a+(aligned?3:0)+(p.designMaster?4:0)),d<60?'The big trick arrives before the basics make sense.':fatigue?'This feels an awful lot like the last release.':(aligned?'A perfect fit for '+target[p.audience].toLowerCase()+'. ':'A tough sell to '+target[p.audience].toLowerCase()+'. ')+'The '+b.features[p.feature].toLowerCase()+' mechanic gives each round its own rhythm.'],
+    ['Arcade Desk',grade(.4*d+.4*t+.2*a+(clear?6:-9)+(stable?2:-9)+(p.codeMaster?6:0)),(p.trial===0?'The instruction strip makes the opening clear.':clear?'Newcomers can read the first challenge immediately.':issue(p)[0])+(p.codeMaster?' The '+b.features[p.feature].toLowerCase()+' routine holds up under pressure.':stable?' The controls stay sharp.':' Crowded stages start to drag.')],
     ['Sound Circuit',grade(.44*a+.42*u+.14*t+(audible?4:-9)),(audible?'Warnings cut cleanly through the action.':b.alarm)+(a>82?' The marquee deserves a second look.':' The cabinet could use a bolder identity.')]
   ];
   let rating=Math.round(rev.reduce((sum,r)=>sum+r[1],0)/3*10)/10;
@@ -189,7 +248,8 @@ globalThis.Sim=(()=>{
   const demand=Math.max(.15,(rating-5.5)*1.35+(m.hot===p.genre?.85:0)-(m.rivalGenre===p.genre?.5:0)+Math.log(1+s.fans/90)*1.6+(p.parent?.6:0)+(aligned?.2:0)-(fatigue?.45:0));
   const predicted=demand*Math.pow(900/price,2.7);
   const reach=roll(p.seed+19),sales= Math.max(0,Math.round(predicted*(.64+reach*.72)));
-  return {lo:Math.floor(predicted*.64),hi:Math.ceil(predicted*1.36),sales};
+  const extra=p.trial===1?(p.codeMaster?2:1):0;
+  return {lo:Math.floor(predicted*.64)+extra,hi:Math.ceil(predicted*1.36)+extra,sales:sales+extra};
  }
  function terms(s){return {up:450+Math.min(1500,Math.floor(s.fans*.8)),royalty:100+(s.staff>=3?40:0)}}
  function launch(s,route,num,price){
@@ -210,7 +270,7 @@ globalThis.Sim=(()=>{
   p.end=s.day;p.net=p.receipts-p.expense-p.unit*p.qty;p.stage='released';s.library.unshift(p);s.report=p.no;s.p=null;
  }
  function restock(s,num,clearance=false){
-  let p=s.library[0];if(!p||s.t||s.p||p.route!=='make')return false;
+  let p=s.library[0];if(!p||s.t||s.p||s.port||s.bankrupt||p.route!=='make')return false;
   if(clearance){
     if(!p.stock)return false;
     const n=p.stock,inc=n*Math.floor(p.unit*.7);pay(s,inc,'Clearance · '+p.title);p.stock=0;p.sold+=n;p.receipts+=inc;p.net+=inc;return true;
@@ -222,14 +282,15 @@ globalThis.Sim=(()=>{
   let t=s.t;if(!t||s.bankrupt)return;
   const daily=cost(s);
   if(s.cash < -overdraft){check(s);return}
-  n=Math.min(Math.floor(n),t.days,Math.floor((s.cash+overdraft)/daily)+1);
+  n=Math.min(Math.floor(n),t.days-(t.stop||0),Math.floor((s.cash+overdraft)/daily)+1);
   if(!(n>0))return;
   t.days-=n;s.day+=n;
-  let v=n*daily;pay(s,-v,'Overhead · '+n+'d');if(s.p)s.p.expense+=v;
+  let v=n*daily;pay(s,-v,'Overhead · '+n+'d');if(s.p)s.p.expense+=v;if(s.port)s.port.expense+=v;
   if(s.cash < -overdraft){check(s);return}
   if(!t.days){
     s.t=null;
-    if(t.next==='sales')sell(s);
+    if(t.next==='portDeal'||t.next==='portSale')globalThis.Home.finish(s,t.next);
+    else if(t.next==='sales')sell(s);
     else if(t.next==='job'){s.job++;pay(s,t.reward,'Contract paid');s.lastSale='Contract complete. You collected $'+t.reward+'.'}
     else if(t.next==='restock'){
       let p=s.library[0],n=t.num,inc=n*p.price;p.qty+=n;p.sold+=n;p.backlog-=n;p.receipts+=inc;p.net+=inc-t.spent-3*cost(s);p.expense+=3*cost(s);
@@ -238,19 +299,143 @@ globalThis.Sim=(()=>{
   }
   check(s)
  }
- function contract(s,long=false){if(s.t||s.p)return false;job(s,long?'Wiring the arcade':'Repairing a cabinet',long?16:6,'job',{reward:long?610:260});return true}
+ function contract(s,long=false){if(s.t||s.p||s.port||s.bankrupt)return false;s.portReport=null;job(s,long?'Wiring the arcade':'Repairing a cabinet',long?16:6,'job',{reward:long?610:260});return true}
  function upgradeCost(s,i){let [k,,names,prices]=upgrades[i];return prices[s[k]]??0}
  function upgrade(s,i){
-  let a=upgrades[i],price=upgradeCost(s,i);if(!price||s.cash<price||s.t)return false;
+  let a=upgrades[i],price=upgradeCost(s,i);if(!price||s.cash<price||s.t||s.port||s.bankrupt)return false;
   let name=a[2][s[a[0]]];pay(s,-price,name);s[a[0]]++;check(s);return true
  }
- function loan(s){if(s.t||s.debt&&s.cash<900)return false;let amt=s.debt?-900:900;pay(s,amt,s.debt?'Repaid loan':'Bridge loan');s.debt+=amt;check(s);return true}
+ function loan(s){if(s.t||s.bankrupt||s.debt&&s.cash<900)return false;let amt=s.debt?-900:900;pay(s,amt,s.debt?'Repaid loan':'Bridge loan');s.debt+=amt;check(s);return true}
  function restart(s){
   const a=fresh(s.seed+1);
   if(s.bankrupt)Object.assign(a,{started:true,name:s.name,owner:s.owner,day:s.day+30,roles:s.roles,goal:s.goal,hard:s.hard,muted:s.muted,skills:s.skills,job:s.job,lastSale:'A new garage. You kept your techniques and lost the previous company.'});
   return a
  }
- return {briefs,issue,target,roles,ambitions,upgrades,fresh,date,cost,unit,cap,market,check,progress,pay,base,begin,delegated,skillKey,runTask,style,fix,assess,forecast,terms,launch,restock,advance,contract,upgradeCost,upgrade,loan,restart}
+ return {briefs,issue,target,roles,ambitions,upgrades,fresh,migrate,date,cost,unit,cap,market,check,progress,pay,base,begin,delegated,skillKey,memory,timeForBench,benchWork,trialDue,trial,runTask,style,fix,assess,forecast,terms,launch,restock,advance,contract,upgradeCost,upgrade,loan,restart}
+})();
+
+</script>
+<script>
+/* Home releases share their arcade source, never its inventory or sales.
+   Costs are debited when work is booked. Only the clock can settle a run. */
+globalThis.Home=(()=>{
+ 'use strict';
+ const E=globalThis.Sim;
+ const moveCost=1800,kits=[850,1350],systems=['Ember 8','Vista 16'],editions=['Score attack','Family night','Challenge pack'];
+ const formats=['Keep the coin-op pace and add local high scores.','Add practice rounds, extra lives and easier restarts.','Build tougher variations and hidden bonus stages.'];
+ const prices=[20,25,30],runs=[60,120,200],deals=['Orchid Press','Summit exclusive','Self-publish'];
+ const roll=z=>{const a=Math.sin(z*.749+37.6)*37107.31;return a-Math.floor(a)};
+ const source=(s,no)=>s.library[s.library.length-no];
+ const free=s=>!s.p&&!s.t&&!s.port&&!s.bankrupt;
+ function move(s){
+  if(!free(s)||s.studio||s.library.length<2||s.cash<moveCost)return false;
+  E.pay(s,-moveCost,'Brick loft · moving costs');s.studio=true;s.report=null;
+  s.lastSale='Welcome to the loft. Pick an arcade game to bring home.';E.check(s);return true
+ }
+ function upgrade(s){
+  const price=kits[s.kit];
+  if(!free(s)||!s.studio||!price||s.cash<price)return false;
+  E.pay(s,-price,['Adapter kit','Cartridge press'][s.kit++]);E.check(s);return true
+ }
+ function locked(s,no,platform){
+  if(!s.studio||!Number.isInteger(no)||!source(s,no)||![0,1].includes(platform))return 'Unavailable';
+  const existing=s.ports.filter(p=>p.source===no);
+  if(existing.some(p=>p.platform===platform))return 'Released';
+  if(existing.some(p=>p.route===1))return 'Exclusive';
+  if(platform===1&&!s.kit)return 'Needs adapter kit';
+  return ''
+ }
+ function platformFit(platform,edition){return [1,2][platform]===edition?1:edition===0?0:-1}
+ function fit(g,platform,edition){
+  return (g.audience===edition?2:0)+(g.feature===edition?1:0)+platformFit(platform,edition)+(edition===1&&!g.clear?1:0)
+ }
+ function recommended(g,k){
+  return [0,1,2].sort((a,b)=>fit(g,k,b)-fit(g,k,a))[0]
+ }
+ function quote(s,platform,edition){
+  const fee=370+platform*130+[0,65,110][edition]-s.kit*35;
+  const days=9+platform*2+edition-s.kit*2;
+  return {days,fee,cost:fee+E.cost(s)*days}
+ }
+ function seed(s,no,k){return s.seed+no*199+k*31+s.ports.length*7}
+ function manual(s,i){return s.roles[i]>(s.ports.length*37+i*11)%100}
+ function start(s,no,k,edition,result){
+  if(!free(s)||locked(s,no,k)||![0,1,2].includes(edition))return false;
+  const {days,fee,cost}=quote(s,k,edition);
+  if(s.cash<fee||s.cash-cost< -180)return false;
+  const id=seed(s,no,k),g=source(s,no);
+  if(result&&(!Number.isInteger(result.quality)||result.quality<0||result.quality>100||
+    ![result.technique,result.detail].every(x=>typeof x==='string'&&x.trim()&&x.length<250)))return false;
+  const quality=result?.quality??Math.min(100,66+(s.staff>=2?12:0)+s.kit*5+Math.min(9,s.ports.length*3)+Math.floor(roll(id)*19));
+  const technique=result?.technique||'Crew layout',detail=result?.detail||'The team adapted the cabinet controls to the home pad.';
+  s.port={no:s.ports.length+1,source:no,platform:k,edition,quality,technique,detail,seed:id,
+   stage:'adapt',start:s.day,expense:fee,days,fee,delegated:!result};
+  E.pay(s,-fee,'Port · '+g.title);s.t={days,total:days,title:'Adapting for '+systems[k],next:'portDeal'};
+  s.lastSale=s.portReport=s.report=null;return true
+ }
+ function review(g,p){
+  const q=p.quality,ed=p.edition,match=fit(g,p.platform,ed),b=E.briefs[g.genre],feature=b.features[g.feature].toLowerCase();
+  const score=n=>Math.max(1,Math.min(10,Math.round(n*10)/10));
+  const rev=[
+    ['Pad & Pixel',score(.34*g.rating+.066*q+(g.stable?.25:0)),(q>=90?'The pad feels as natural as the stick.':q>=72?'The layout works, but quick combinations take practice.':'Awkward inputs keep breaking the rhythm.')+' '+(g.stable?'The arcade timing carries over.':'The cabinet’s slowdown followed it home.')],
+    ['Living Room',score(.74*g.rating+1.05+.49*match+(ed===1||g.clear?.35:-.5)),
+      (ed===1&&!g.clear?'Practice finally explains '+feature+'. ':g.audience===ed?'Fans of '+feature+' will feel at home. ':'Veterans might miss the old rhythm. ')+
+      (platformFit(p.platform,ed)<0?'A tough fit for this console’s audience.':['Chasing a best score keeps the pad moving.','Extra lives make it easy to share the TV.','The bonus stages reward obsessive play.'][ed])]
+  ];
+  return {rev,rating:score((rev[0][1]+rev[1][1])/2)}
+ }
+ // Publishers pay a fee on signing, then per-copy royalties. Direct runs
+ // liquidate leftovers for $2 each so the full expense is accounted for.
+ function terms(s,p,route,price=25,qty=120){
+  if(!p||p.stage!=='deal'||![0,1,2].includes(route))return null;
+  if(route===1&&s.ports.some(x=>x.source===p.source))return null;
+  const g=source(s,p.source),k=p.platform,own=route===2;
+  if(own&&(!runs.includes(qty)||!prices.includes(price)))return null;
+  if(!own){qty=0;price=25}
+  const unit=7+k*2-(s.kit===2?2:0),fee=[210,720,0][route]+(own?0:Math.min(350,Math.floor(g.sold*12)));
+  const royalty=own?0:[6,3][route]+(s.staff>=3?1:0);
+  const appeal=Math.max(12,(p.rating-4)*26+Math.min(60,g.sold*2)+Math.min(64,Math.sqrt(s.fans)*1.65));
+  const est=appeal*(1+.12*platformFit(k,p.edition))*(k?.92:1)*[1.06,1.25,.84][route]*Math.pow(25/price,1.9);
+  const lo=Math.floor(est*.7),hi=Math.ceil(est*1.3),days=4,spent=unit*qty;
+  const net=n=>fee+(own?Math.min(n,qty)*price+Math.max(0,qty-n)*2:n*royalty)-spent-p.expense-days*E.cost(s);
+  return {route,feeOnSigning:fee,royalty,price,qty,unit,spent,days,lo,hi,low:net(lo),high:net(hi),
+   beforeSale:s.cash+fee-spent-E.cost(s)*days,can:(!own||s.cash>=spent)&&s.cash+fee-spent-E.cost(s)*days>=-180}
+ }
+ function auto(s){
+  const p=s.port;
+  // Keep the second platform open. Risk a print run only with ample reserves.
+  const safe=terms(s,p,0);
+  if(!safe)return null;
+  const options=prices.flatMap(price=>runs.map(qty=>terms(s,p,2,price,qty)))
+   .filter(o=>o.can&&o.beforeSale>=E.base(s)&&o.low>safe.low);
+  return options.sort((a,b)=>b.low-a.low)[0]||safe
+ }
+ function launch(s,route,price,qty){
+  if(s.p||s.t||s.bankrupt)return false;
+  const p=s.port,o=terms(s,p,route,price,qty);
+  if(!o?.can)return false;
+  const {days,low,high,can,beforeSale,...booking}=o;
+  Object.assign(p,booking,{stage:'shipping',demand:Math.round(o.lo+(o.hi-o.lo)*roll(p.seed+13))});
+  if(o.spent)E.pay(s,-o.spent,'Cartridge run · '+systems[p.platform]);
+  else E.pay(s,o.feeOnSigning,'Signing fee · '+deals[route]);
+  s.t={days,total:days,title:'Shipping cartridges',next:'portSale'};return true
+ }
+ function finish(s,next){
+  const p=s.port;if(!p||s.t||s.bankrupt)return;
+  if(next==='portDeal'&&p.stage==='adapt'){
+   p.stage='deal';Object.assign(p,review(source(s,p.source),p));return
+  }
+  if(next!=='portSale'||p.stage!=='shipping')return;
+  const own=p.route===2;
+  p.sold=own?Math.min(p.demand,p.qty):p.demand;
+  p.clearance=own?(p.qty-p.sold)*2:0;
+  p.receipts=own?p.sold*p.price+p.clearance:p.feeOnSigning+p.royalty*p.sold;
+  p.net=p.receipts-p.spent-p.expense;
+  p.fans=Math.max(0,Math.round((p.rating-3)*p.sold*.18));s.fans+=p.fans;
+  E.pay(s,p.receipts-p.feeOnSigning,(own?'Home sales':'Home royalties')+' · '+source(s,p.source).title);
+  p.end=s.day;p.stage='released';s.ports.unshift(p);s.portReport=p.no;s.port=null;
+ }
+ return {moveCost,kits,systems,editions,formats,prices,runs,deals,free,source,move,upgrade,locked,fit,recommended,quote,seed,manual,start,terms,auto,launch,finish};
 })();
 
 </script>
@@ -649,6 +834,450 @@ window.drawGarage=function(canvas,s={},t=0){
 
 </script>
 <script>
+/* Brick loft. Wall and floor coordinates use a 2:1 isometric grid. */
+(function(){
+'use strict';
+const W=400,H=340,I='#202d49',INK='#182741',white='#fff8e7';
+let g,cache,cached,seed=1;
+function rand(){ seed = (Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296 }
+function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)}
+function lin(x,y,a,b,c,r=1){
+  let n=Math.max(1,Math.round(Math.max(Math.abs(a-x),Math.abs(b-y))));
+  g.fillStyle=c;
+  for(let i=0;i<=n;i++) g.fillRect(Math.round(x+(a-x)*i/n),Math.round(y+(b-y)*i/n),r,r)
+}
+function poly(pts,c,o){
+ let xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),m=pts.length;
+ let lo=Math.max(0,Math.ceil(Math.min(...ys))),hi=Math.min(H,Math.ceil(Math.max(...ys)));
+ g.fillStyle=c;
+ for(let y=lo;y<hi;y++){
+  let cuts=[];
+  for(let i=0;i<m;i++){
+    const j=(i+1)%m;if((ys[i]<=y)!=(ys[j]<=y))cuts.push(xs[i]+(y-ys[i])*(xs[j]-xs[i])/(ys[j]-ys[i]))
+  }
+  cuts.sort((a,b)=>a-b);
+  for(let i=0;i<cuts.length;i+=2)g.fillRect(Math.round(cuts[i]),y,Math.round(cuts[i+1])-Math.round(cuts[i]),1)
+ }
+ if(o)for(let i=0;i<m;i++)lin(...pts[i],...pts[(i+1)%m],o)
+}
+function oval(x,y,w,h,c){
+ g.fillStyle=c;
+ for(let a=-h;a<=h;a++){let d=Math.round(Math.sqrt(1-a*a/h/h)*w);g.fillRect(x-d,y+a,2*d+1,1)}
+}
+const P=(x,y,z=0)=>[199+x-y,105+(x+y)/2-z];
+function L(x,y,z,u,v,t,c,r){lin(...P(x,y,z),...P(u,v,t),c,r)}
+function xy(x,y,z,w,d,c,o){poly([P(x,y,z),P(x+w,y,z),P(x+w,y+d,z),P(x,y+d,z)],c,o)}
+function faceX(x,y,z,w,h,c,o){poly([P(x,y,z),P(x+w,y,z),P(x+w,y,z+h),P(x,y,z+h)],c,o)}
+function faceY(x,y,z,d,h,c,o){poly([P(x,y,z),P(x,y+d,z),P(x,y+d,z+h),P(x,y,z+h)],c,o)}
+function box(x,y,z,w,d,h,a,b,c,o=I){
+ faceX(x,y+d,z,w,h,b,o);faceY(x+w,y,z,d,h,c,o);xy(x,y,z+h,w,d,a,o)
+}
+function shadow(x,y,w,d){xy(x+1,y+2,0,w+3,d+1,'#39233442')}
+function tree(x,y,s,ground='#6f9465'){
+ const dc='#244945',shade='#297152',mid='#48a84c',light='#92cf43',high='#bbe555';
+ oval(x+3,y-1,Math.round(s*.87),Math.round(s*.23),ground);
+ poly([[x-3,y],[x-4,y-22],[x+3,y-21],[x+3,y-3],[x+7,y],[x+1,y+1],[x-7,y+1]],'#985840',I);
+ rect(x-2,y-20,2,19,'#df9650');
+ let dots=[[-.37,.49,.59],[.43,.47,.58],[.04,.57,.52],[.35,-.02,.55],[-.3,-.07,.57],[0,-.47,.5]];
+ for(let outline=1;outline>=0;outline--)for(let [a,b,k] of dots){
+  const cx=Math.round(x+a*s),cy=Math.round(y-s*1.47+b*s),r=Math.round(s*k);
+  if(outline){oval(cx,cy,r+2,r+2,dc);continue}
+  oval(cx,cy,r,r,shade);oval(cx-1,cy-3,r-1,r-2,mid);
+  oval(cx-2,cy-4,r-2,r-5,light);rect(cx-Math.floor(r*.58),cy-r+3,Math.ceil(.44*r),2,high)
+  rect(cx+2,cy-2,3,2,mid);rect(cx-r+5,cy+1,4,2,light);
+  for(let j=0;j<6;j++){let u=Math.round(cx+Math.sin(j*4+cy)*r*.65),v=Math.round(cy+Math.cos(j*3+cx)*r*.65);rect(u,v,3,2,j%3===1?mid:light);rect(u+2,v-1,2,2,j%3===1?mid:light)}
+ }
+}
+function person(x,y,a,b,hair,dark,frame,back=false,glasses=false){
+ // 26px worker with feet just inside the chair
+ const skin='#ffd393',shadow='#d88359';
+ function q(i,j,w,h,c){rect(x+i,y+j,w,h,c)}
+ q(-7,20,7,8,I);q(2,21,8,8,I);q(-7,26,8,3,INK);
+ q(-8,6,16,14,I);q(-9,9,18,9,I);q(-7,8,14,10,a);q(-6,16,15,4,b);q(-6,20,13,1,I);
+ let n=frame%2;
+ if(back){
+  q(5,9,6,8,b);q(-11,10,5,7,b);q(-10,5-n,4,6,skin);
+ }else{
+  q(6,10,9,6,I);q(7,11,6,3,b);q(13,10+n,4,4,skin);
+  q(-5,12,7,9,I);q(-4,12,5,8,b);q(-4,13,5,4,a);q(0,15-n,8,5,I);q(0,16-n,5,3,a);q(5,16-n,6,3,skin);
+ }
+ y-=frame===3?1:0;
+ q(-11,-9,21,17,I);q(-13,-6,2,11,I);q(-8,-12,16,3,I);q(-5,-13,10,1,I);q(9,-7,3,11,I);q(-8,6,15,4,I);q(5,5,5,3,I);
+ q(-10,-7,19,14,hair);q(-8,-10,16,4,hair);q(-11,-4,3,8,hair);
+ q(-5,-11,8,1,hair);q(0,-8,11,4,hair);
+ q(-9,-4,2,9,dark);q(-6,0,4,8,dark);
+ if(back){q(-7,4,15,4,dark);q(-11,-2,2,6,skin);q(-5,-7,13,2,dark);return}
+ q(-2,-2,12,8,skin);q(1,-4,8,6,skin);q(-2,4,10,4,skin);q(-4,0,3,5,shadow);q(-5,1,4,3,skin);
+ q(-1,-3,3,3,hair);q(3,-5,2,2,hair);q(2,0,2,3,I);q(9,-1,1,3,I);q(3,4,3,1,'#f9a06a');
+ if(glasses){q(-1,-1,12,1,I);q(-1,0,1,3,I);q(-1,3,7,1,I);q(6,0,1,4,I)}
+}
+const ivory='#fff2ce',dark='#163552',shade='#987976';
+function street(){
+ rect(0,0,W,H,'#b9c8c9');
+ // The next block, fire escapes and gardens.
+ for(let i=0;i<2;i++){
+  let x=i?220:-33,y=i?2:71;
+  poly([[x,-40],[x+242,-40],[x+242,y+102],[x,y]],i?'#bb8576':'#bc7658','#734e53');
+  for(let a=x+10;a<x+210;a+=43){
+   const b=y-43+(a-x)*.42;
+   poly([[a,b],[a+25,b+11],[a+25,b+37],[a,b+26]],'#45566a','#674b54');
+   poly([[a+2,b+3],[a+22,b+12],[a+22,b+32],[a+2,b+24]],'#83a8bf');
+   lin(a+11,b+6,a+11,b+29,'#596883',2);lin(a+1,b+13,a+24,b+23,'#525978',2);
+   lin(a-1,b+26,a+26,b+37,'#ecd6af',3);
+  }
+  for(let a=0;a<3;a++)lin(x,y-53+a*4,x+243,y+49+a*4,['#784e54','#fee0a7','#a76556'][a],3)
+ }
+ poly([[-4,57],[164,-25],[239,-16],[-7,105]],'#776e77',I);
+ for(let [x,y] of [[18,8],[54,2],[91,-5]]){
+  lin(x,y,x,y+21,'#544459',4);lin(x+19,y,x+19,y+12,'#544459',3)
+ }
+ for(let i=0;i<2;i++)lin(-6,7+i*5,82,-8+i*5,I);
+ tree(336,95,25);tree(385,86,30);tree(296,58,24);tree(111,72,33);tree(20,93,36);tree(67,106,24);
+ // Granite sidewalk, asphalt and a crossing.
+ rect(0,123,W,220,'#81889e');
+ for(let i=0;i<350;i++)rect(rand()*399,162+rand()*178,1+Math.floor(rand()*3),1,rand()>.5?'#979db0':'#757e98');
+ for(let x=-29;x<402;x+=67){
+  const v=(x-175)/2;
+  if(x<175)lin(x,364+v,x+36,382+v,white,3);
+  else lin(x,365-v,x+35,347-v,white,3)
+ }
+ for(let i=0;i<5;i++){
+   const x=299+i*15, y=273-i*7.5;
+   poly([[x,y],[x+8,y-4],[x+64,y+24],[x+56,y+28]],'#e5e8e5')
+ }
+ poly([[0,138],[400,138],[400,223],[196,325],[-1,226]],'#a29da0','#55596e');
+ poly([[-1,136],[402,136],[402,215],[198,317],[-2,218]],'#e9dfcc','#a59491');
+ for(let x=0;x<202;x+=30)lin(x,218+x/2,x+29,203+x/2,'#c4b7b3');
+ for(let x=200;x<402;x+=32)lin(x,316-(x-198)/2,x-34,299-(x-198)/2,'#c4b7b3');
+ for(let offset of [3,24]){lin(-2,217-offset,198,317-offset,'#c4b7b3');lin(198,317-offset,408,212-offset,'#c4b7b3')}
+ lin(5,218,198,315,'#fff7de',2);lin(198,315,400,214,'#fff7de',2);
+ for(let x=251;x<398;x+=18)lin(x,292-(x-251)/2,x+9,288-(x-251)/2,'#e6b646',3)
+}
+// Coupe facing southeast.
+function coupe(){
+ poly([[13,268],[55,246],[153,292],[112,316]],'#61647a');
+ const gold='#ffc039',yellow='#ffdb47',shadow='#d99627',shine='#fff688';
+ poly([[15,253],[55,233],[147,279],[110,298]],yellow,I);
+ poly([[15,253],[110,298],[111,313],[16,267]],shadow,I);
+ lin(19,254,106,297,shine,2);lin(21,259,106,301,'#a96833',2);
+ poly([[108,297],[147,278],[146,292],[109,313]],'#f0aa28',I);
+ poly([[34,260],[44,245],[78,229],[113,246],[124,266],[87,284]],gold,I);
+ poly([[44,245],[78,229],[113,246],[79,263]],yellow,I);lin(46,245,78,230,shine);
+ poly([[81,263],[111,248],[121,266],[89,281]],'#315175',I);
+ poly([[84,263],[90,260],[98,276],[91,279]],'#74adcb');
+ poly([[101,255],[104,254],[111,270],[108,272]],'#72a8c4');
+ poly([[39,260],[46,248],[76,263],[83,282]],'#293e5e',I);
+ poly([[47,249],[56,254],[58,268],[43,261]],'#476688');
+ poly([[58,255],[75,264],[81,279],[64,271]],'#567da0');
+ lin(64,259,73,274,'#8eb6c9',2);lin(59,255,63,273,gold,2);
+ lin(60,275,60,286,'#965530');lin(63,276,68,278,I,2);lin(22,251,47,239,shine,2);
+ for(let [a,b] of [[35,272],[90,299],[132,292]]){
+  oval(a+3,b-2,8,10,INK);oval(a,b,8,10,I);oval(a,b,5,7,'#555e72');oval(a,b,4,5,'#ccd4d3');oval(a,b,2,3,'#737682');rect(a-1,b-4,2,1,white)
+ }
+ lin(109,305,145,288,I,4);lin(109,305,145,288,'#dce1da',2);
+ lin(111,301,144,284,INK,4);
+ for(let x of [113,118,138,142])oval(x,Math.round(301-(x-113)/2),2,2,shine);
+ lin(112,294,143,279,shine,2);lin(120,287,128,283,'#bf7423');
+ rect(17,257,4,5,'#e75837');
+}
+function industrialWindow(start,span,flip){
+ function wall(u,z,w,h,c,o){if(flip)faceX(u,0,z,w,h,c,o);else faceY(0,u,z,w,h,c,o)}
+ const point=(u,z)=>flip?P(u,0,z):P(0,u,z);
+ wall(start-2,25,span+4,48,'#f2c494','#803934');
+ wall(start,26,span,45,'#25465a',I);
+ wall(start+2,28,span-4,41,'#5aa4d4');
+ wall(start+2,28,span-4,31,'#83cbef');
+ wall(start+2,28,span-4,18,'#a6e0f5');
+ for(let i=3;i<span-10;i+=10){
+  wall(start+i,28,8,4+Math.floor(rand()*9),'#77bad7');
+  for(let n=0;n<7;n++)wall(start+i+Math.floor(rand()*8),28+Math.floor(rand()*7),2,1,rand()<.5?'#6da9c9':'#d0f1ed')
+ }
+ for(let i=12;i<span-10;i+=28){
+  poly([point(start+i,68),point(start+i+10,68),point(start+i-1,30),point(start+i-9,30)],'#b3e6ff');
+  lin(...point(start+i+13,68),...point(start+i+3,29),'#d1f2fc',2);
+ }
+ for(let i=0;i<=span;i+=16){wall(start+i,27,2,43,'#264260');wall(start+i+2,28,1,41,'#477190')}
+ for(let z of [43,56]){wall(start,z,span,2,'#32536c',I);wall(start,z+2,span,1,'#84adbf')}
+ if(flip)box(start-3,0,23,span+7,4,3,'#ffddae','#a56c56','#885c56');
+ else box(0,start-3,23,4,span+7,3,'#ffe8b6','#be7253','#ad5e47');
+}
+function room(){
+ box(-5,-5,-9,185,185,9,'#dca47a','#8e5f60','#765961');
+ for(let i=0;i<175;i+=10){
+  let j=0;
+  while(j<175){
+   const w=Math.min(175-j,Math.round(34+rand()*54));
+   xy(j,i,0,w,Math.min(10,175-i),['#e5b489','#f5ce9d','#ebbc90','#edc695','#edc097'][Math.floor(rand()*5)],'#d4966c');
+   if(w>14){L(j+3,i+1,0,j+w-4,i+1,0,'#ffdbb0');L(j+5,i+5,0,j+w-9,i+5,0,'#e6b184')}
+   j+=w
+  }
+ }
+ // Long side daylight blocks.
+ xy(6,12,0,51,77,'#ffe4a737');
+ for(let x=0;x<48;x+=15)L(x+12,12,0,x+12,87,0,'#f4cb97',3);
+ box(-6,-6,0,6,186,78,'#7e858e','#944b3d','#d69369');
+ box(0,-6,0,180,6,78,'#778397','#b97260','#915442');
+ for(let j=0;j<12;j++){
+  const z=4+j*6;
+  for(let i=j%2?-7:0;i<176;i+=14){
+   const u=Math.max(0,i),w=Math.min(175,i+13)-u;
+   if(w<=0)continue;
+   faceY(0,u,z,w,5,['#c66a44','#c86240','#cd6d46','#b8543c','#db8454'][Math.floor(rand()*5)]);
+   faceX(u,0,z,w,5,['#a9503e','#ba5d44','#ad5141','#a3503b','#b85c42'][Math.floor(rand()*5)])
+  }
+ }
+ faceX(0,0,0,176,5,'#6c4b49',I);faceY(0,0,0,176,5,'#805045',I);
+ industrialWindow(12,80,false);industrialWindow(11,64,true);industrialWindow(86,48,true);
+ for(let a of [2,99,173])box(0,a,0,4,5,77,'#ead7af','#653d31','#8f5741');
+ for(let a of [78,171])box(a,0,0,5,4,77,'#e8cfac','#67382d','#774338');
+ // Boxed steel lintels cap the cutaway.
+ box(-7,-7,73,8,188,6,'#8293a6','#30405c','#2b455a');
+ box(1,-7,73,181,8,6,'#7c8c9c','#2b405c','#405169');
+ L(0,0,78,0,181,78,'#b6cfdd',2);L(0,0,78,181,0,78,'#9bafca',2);
+ box(-6,176,-7,8,5,81,'#cee0e5','#88483a','#e19760');
+ box(175,-6,-7,6,8,81,'#dae2de','#c17757','#914a3f');
+ // Woven rug under the primary desks
+ xy(72,70,0,94,96,'#247878',I);xy(74,72,0,90,92,'#459e98','#a8d3b0');
+ xy(78,76,0,82,84,'#338c84','#e3c95e');
+ for(let i=0;i<19;i++)L(74+i*5,167,0,74+i*5,169,0,'#fff0c3')
+}
+function desk(x,y,w,d,h=23){
+ shadow(x,y,w,d);
+ for(let p of [[x+2,y+2],[x+2,y+d-5],[x+w-5,y+2],[x+w-5,y+d-5]])box(...p,0,3,3,h-3,'#9f6e4b','#825347','#61423f');
+ box(x,y,h-4,w,d,4,'#ecaa61','#be7742','#aa6a40');
+ L(x+1,y+d-1,h,x+w-2,y+d-1,h,'#ffd898')
+}
+function scope(x,y,z,w=20,d=13,h=13){
+ box(x,y,z,w,d,h,'#f7f6e8','#b0bfc4','#747e96');
+ faceX(x+2,y+d,z+3,w-9,h-5,'#163846',I);
+ for(let a=0;a<w-10;a++)rect(...P(x+3+a,y+d,z+h*.55+2*Math.sin(a*.64)),1,1,'#78ffe2');
+ for(let i=0;i<2;i++)rect(...P(x+w-5,y+d,z+h-5-i*5),3,2,I)
+}
+function monitor(x,y,z){
+ box(x,y,z,19,15,17,'#fff5dd','#d2c7af','#999098');
+ faceX(x+1,y+15,z+4,16,12,'#244168',I);
+ faceX(x+2,y+15,z+5,14,7,'#55ace0');
+ faceX(x+3,y+15,z+1,10,1,'#565664');
+ rect(...P(x+15,y+15,z+3),2,1,'#ffb66e');
+}
+function pc(){
+ // Wood desk with a beige terminal turned toward the founder.
+ desk(117,100,36,59,20);
+ box(122,103,20,24,28,3,'#f2ead8','#b3a18e','#7a7181');
+ box(124,105,23,21,24,21,'#fff8e1','#c6b8a5','#e2d5b7');
+ faceX(125,129,24,2,18,'#fffbe9');
+ for(let i=0;i<4;i++)L(133+i*2,129,35,133+i*2,129,39,'#766e72');
+ for(let i=0;i<3;i++)L(145,108,28+i*3,145,122,28+i*3,'#948579');
+ L(145,108,39,145,126,39,'#fff2da',2);
+ xy(119,136,20,12,19,'#fff7e3',I);
+ for(let i=0;i<4;i++)L(122,139+i*4,20,128,139+i*4,20,'#bca995');
+ box(141,144,20,5,6,6,'#fcfcf2','#bc4233','#992c24');
+ xy(142,145,26,3,4,'#814437');
+}
+function plant(x,y){
+ shadow(x,y,11,12);
+ box(x,y,1,11,12,10,'#f89c56','#e98c54','#c7573c');
+ box(x-1,y-1,10,13,14,3,'#9b553c','#ffbd70','#df6b40');
+ const [a,b]=P(x+6,y+6,12);
+ for(let i of [-9,10,0,-13,13,-5,5]){
+  let u=a+i,v=b-24+Math.abs(i);
+  poly([[a,b],[u-4,v+4],[u,v],[u+4,v+5]],i%3?'#4d9c4a':'#89c749','#235643');
+  lin(a,b,u,v+5,'#afe959')
+ }
+}
+function lamp(x,y){
+ box(x,y,23,7,7,2,'#424b5e','#637989',dark);
+ L(x+3,y+3,25,x+3,y+3,45,I,2);L(x+3,y+3,45,x+1,y+12,45,I,2);
+ box(x-4,y+9,39,10,7,6,'#ffbb53','#e45140','#bb392a');
+ faceX(x-3,y+16,38,8,2,'#fff294')
+}
+function edit(bench){
+ desk(5,49,66,32,23);
+ box(10,53,23,10,12,17,'#505264','#464458',I);
+ for(let z of [27,35]){
+  oval(...P(15,65,z),4,4,I);oval(...P(15,65,z),2,2,'#f4a446')
+ }
+ monitor(25,51,23);
+ faceX(27,66,28,14,9,dark);
+ for(let j=0;j<5;j++)faceX(28+j*2,66,29,2,2+j,'#65d4a3');
+ xy(23,69,23,24,9,'#ffffe7',I);
+ for(let j=0;j<10;j++)faceX(24+j*2,73,23,1,3,I);
+ if(bench>0){
+  box(48,51,23,19,16,8,ivory,'#7f85a0','#606381');
+  for(let x of [52,61]){
+   oval(...P(x,59,31),5,3,I);oval(...P(x,59,31),2,1,ivory)
+  }
+  box(49,69,23,19,10,2,ivory,'#978373',shade);
+  for(let i=0;i<8;i++)L(51+i*2,71,25,51+i*2,76,25,i%2?I:'#d05f37');
+ }else xy(53,61,23,13,17,ivory,I);
+ if(bench>1){
+  box(45,49,31,11,11,16,'#516577','#44475a',dark);
+  oval(...P(50,60,40),4,4,I);oval(...P(50,60,40),2,2,'#f4a446');
+  lamp(62,52);
+ }
+}
+function lab(s){
+ desk(52,5,102,30);
+ if(s.lab>=1)monitor(58,7,23);
+ if(s.lab>=2)scope(79,7,23);
+ else if(s.lab<1)lamp(64,9);
+ box(63,25,23,18,7,2,ivory,'#8d857d',shade);
+ for(let i=0;i<7;i++)rect(...P(65+i*2,29,25),1,2,I);
+ box(87,23,23,28,10,2,'#28846a','#195d5a','#214d4e');
+ for(let i=0;i<6;i++)L(90+i*4,24,25,90+i*4,32,25,'#f2c354');
+ box(96,25,25,10,6,1,I,I,I);
+ if(s.kit>0){
+  // Cartridge burner and its metal guide rails.
+  box(104,7,23,27,14,7,ivory,'#92828a','#586182');
+  for(let i of [106,126])box(i,9,30,3,8,15,'#cbd3dd','#85879b','#526586');
+  box(104,7,43,27,12,6,'#ffd562','#f48b38','#cf5927');
+  box(111,10,38,11,8,5,ivory,'#6785a0',dark);
+  faceX(112,18,32,9,6,'#334460',I);
+ }
+ if(s.kit>1){
+  box(132,8,23,18,17,24,'#efead0','#d4c6ae','#958997');
+  faceX(134,25,32,13,13,dark,I);
+  for(let i=0;i<3;i++)faceX(136,25,34+i*3,7-i,1,'#aaffb9');
+  for(let i of [135,139,143])faceX(i,25,26,2,2,I)
+ }else lamp(141,8);
+ for(let j=0;j<3;j++){
+  box(119+j*8,24,23,6,7,3,[ivory,'#ef9053','#4e8099'][j],shade,I);
+  faceX(120+j*8,31,24,4,1,'#ffd25a')
+ }
+}
+function shipping(line){
+ desk(130,54,38,42,21);
+ monitor(143,57,21);
+ box(132,75,21,18,9,2,'#fff3d5','#938976',shade);
+ for(let i=0;i<6;i++)rect(...P(135+i*2,79,23),1,2,dark);
+ if(line>0){
+  box(153,76,21,12,15,11,'#66869d','#496c7e','#365068');
+  xy(154,78,32,10,9,white);
+  for(let j=0;j<3;j++)L(156,80+j*2,32,161,80+j*2,32,'#b69680')
+ }
+ if(line>1){
+  box(154,99,0,17,15,17,'#eeb765','#ce8c41','#af5936');
+  xy(160,99,17,3,15,'#fff8c5');faceX(160,114,8,3,9,'#fff8c5');
+  faceY(171,103,4,8,8,white)
+ }
+}
+const labels=['#ed674d','#ffdd6d','#4eadd8','#6dbf85','#fca04e','#bc86c9'];
+function shelf(s){
+ box(2,112,0,16,50,43,'#efc188','#bd6e44','#99533d');
+ for(let i=0;i<3;i++){
+  let z=i*13+3;
+  faceY(18,114,z,45,11,'#522f37',I);
+  let n=i===0?7:Math.min(9,(i===1?s.releases:s.ports)||0);
+  for(let j=0;j<n;j++){
+   let y=115+j*5;
+   faceY(18,y,z,4,9,labels[(j+i)%6]);
+   faceY(18,y,z+6,3,2,ivory);faceY(18,y,z+1,2,1,dark)
+  }
+ }
+ if(s.ports>0){
+  box(6,121,43,8,8,3,ivory,shade,dark);
+  box(9,123,46,3,3,6,'#ef972f','#fcdf46','#ef972f');
+  box(6,121,51,8,8,6,'#fff0ac','#ffd842','#e88937')
+ }
+}
+// Small, illuminated lightning graphic painted on the rear wall.
+function sign(){
+ box(1,107,47,3,61,21,'#fff6d3','#872934','#ec5545');
+ faceY(4,109,49,57,17,'#762e3f',I);
+ const letters=[
+  ['1111','1000','1000','1111','0001','0001','1111'],
+  ['1111','0110','0110','0110','0110','0110','0110'],
+  ['1001','1001','1001','1001','1001','1001','0110'],
+  ['1110','1001','1001','1001','1001','1001','1110'],
+  ['111','010','010','010','010','010','111'],
+  ['0110','1001','1001','1001','1001','1001','0110']
+ ];
+ let y=164;
+ for(let rows of letters){
+  rows.forEach((row,j)=>{
+   for(let i=0;i<row.length;i++)if(row[i]==='1')rect(...P(4,y-i*2,64-j*2),2,2,j<4?'#fff6c9':'#ffcf72')
+  });
+  y-=rows[0].length*2+2
+ }
+}
+function poster(){
+ faceX(139,1,26,29,44,ivory,I);faceX(141,1,28,25,40,'#203758');
+ for(let j=0;j<4;j++)faceX(144,1,31+j*3,19,2,['#e96746','#f58f37','#fad751','#f7efb5'][j]);
+ const points=[[154,64],[162,64],[156,55],[163,55],[148,43],[152,52],[145,52]];
+ poly(points.map(([x,z])=>P(x,1,z)),'#ffdc50','#ffeabe')
+}
+function base(s){
+ seed=721;
+ street();room();sign();poster();plant(13,13);
+ edit(s.bench);lab(s);shelf(s);plant(30,150);
+ shipping(s.line);
+ tree(338,234,26,'#b9b8a0');
+ coupe();
+}
+function chair(x,y){
+ lin(x,y+16,x,y+28,INK,2);
+ lin(x-9,y+26,x+9,y+26,INK,2);
+ rect(x-9,y+28,3,2,INK);rect(x+7,y+28,3,2,INK);
+ rect(x-10,y+9,20,13,I);rect(x-8,y+10,16,10,'#455673');
+ rect(x-7,y+10,14,2,'#91a5af');rect(x-6,y+19,12,1,'#2f445e')
+}
+function live(s,t){
+ const frame=Math.floor(t*(s.working?7:2))%4;
+ for(let j=0;j<6;j++){
+  faceX(28+j*2,66,29,2,7,dark);
+  faceX(28+j*2,66,29,1,s.working?4+Math.round(3*Math.sin(j*.8+t*8)):2,'#7bfdb7')
+ }
+ if(s.kit>0)rect(...P(109,19,48),2,2,s.working && frame%2?'#6dfa77':I);
+ if(s.kit>1)rect(...P(139,25,28),2,2,s.working?'#5efe8b':'#b62c31');
+ if(s.staff>=1){
+  oval(243,181,11,4,'#ad8772');person(242,151,'#69933f','#487144','#f9b432','#d77e35',frame,true);chair(241,151)
+ }
+ if(s.staff>=2){
+  oval(146,177,12,4,'#ba9781');person(145,147,'#ec6546','#bf3431','#98573e','#653537',(frame+1)%4,true);chair(143,147)
+ }
+ if(s.staff>=3){
+  oval(252,215,12,4,'#216b68');person(251,185,'#9d74ce','#75449e','#633948','#412e42',(frame+2)%4,true);chair(249,185)
+ }
+ g.save();g.translate(-19,8);
+ oval(184,231,18,5,'#2a6469');
+ rect(179,216,4,15,I);rect(170,229,22,3,I);rect(174,226,13,2,I);
+ lin(170,231,189,225,I,2);rect(170,232,3,2,I);rect(189,232,3,2,I);
+ rect(170,199,15,20,I);rect(172,201,13,16,'#627b9b');rect(171,217,17,4,I);
+ person(182,198,'#299ddd','#186abb','#30344c','#242739',frame);
+ pc();
+ const eye=frame===3?197:198;
+ if(t%4.75<.15){
+   rect(184,eye,2,2,'#ffd393');rect(191,eye-1,1,2,'#ffd393')
+ }
+ if(s.working){
+   // Fingers move over the keys in short bursts
+   rect(190,213+(frame%2),8,4,I);
+   rect(190,214+(frame%2),7,2,'#ffd393');
+   rect(182,213+(frame%2),9,5,I);
+   rect(183,214+(frame%2),7,3,'#299ddd');
+   rect(194,208-(frame%2),6,3,'#ffd393');
+ }
+ rect(241,210,2,1,s.working&&frame%2?'#fbef70':'#659671');
+ if(s.working){
+  const d=1+Math.round((Math.sin(t*2)+1)*2);
+  rect(210,190+d,1,4,'#f1ffff');
+ }
+ g.restore()
+}
+window.drawStudio=function(canvas,s={},t=0){
+ if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
+ const key=[s.bench,s.lab,s.line,s.kit,Math.min(s.releases||0,9),Math.min(s.ports||0,9)].join('/');
+ if(!cache||key!==cached){
+  if(!cache){cache=document.createElement('canvas');cache.width=W;cache.height=H}
+  g=cache.getContext('2d');base(s);cached=key
+ }
+ g=canvas.getContext('2d');
+ g.drawImage(cache,0,0);live(s,t)
+};
+})();
+
+</script>
+<script>
 /* Original cover illustrations. Every edge snaps to the 160 × 120 pixel grid. */
 (() => {
   'use strict';
@@ -992,6 +1621,18 @@ window.drawGarage=function(canvas,s={},t=0){
    ['Shifting gravity','Show the rotation arrow','Turn the board once','Preview falling gems after a turn','Clear the corners in two turns','Award the rotation medal','Rotating grid','Fall previews']
   ]
  };
+ // Tester reactions for each mechanic, before and after learning it.
+ const reactions={
+  'Bank shots':['Was I supposed to hit the wall?','I lined up the bounce and earned the bonus!'],
+  'Rapid fire':['Which button fires a burst?','I caught the whole row in one burst!'],
+  'Gravity wells':['Why did my shot curve?','I bent my shot around the rock!'],
+  'Drift chains':['Where do I start sliding?','I nailed the slide and gained time!'],
+  'Coastal cruise':['Which road takes me to the coast?','That bend led me right to the sunset!'],
+  'Split tracks':['How was I supposed to spot the fork?','I picked my route and beat the record!'],
+  'Chain clears':['Which gems start a chain?','I cleared the row and saw my bonus!'],
+  'Color match':['Which colors go together?','I linked the gems and lit the trophy!'],
+  'Shifting gravity':['Which way does the board turn?','I turned the board and earned my medal!']
+ };
  const css=`
  .wk{--ink:#152949;--teal:#0f786c;--sun:#ffca47;font:500 14px/1.35 system-ui,sans-serif;color:var(--ink);display:grid;gap:9px}
  .wk *{box-sizing:border-box}.wk .wk-head,.wk .wk-stat,.wk .wk-actions{display:flex;gap:7px;align-items:center;justify-content:space-between}
@@ -1010,6 +1651,17 @@ window.drawGarage=function(canvas,s={},t=0){
  .wk .wk-cost{display:block;font-size:13px;font-weight:600;opacity:.8;margin-top:2px}
  .wk .wk-note{background:#f4e8cc;border-radius:6px;padding:8px 10px;font-size:14px}
  .wk .wk-good{background:#d7f3e3;color:#075147}.wk .wk-warn{color:#8a3019;background:#ffe0ce}
+
+ .wk .wk-flow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 4px;font-weight:750;font-size:13px;color:var(--teal)}
+ .wk .wk-guide{font-size:14px}
+ .wk .wk-drop{display:inline-block;padding:4px 6px;border-radius:5px;background:#ffe0ce;color:#8a3019}
+ .wk .wk-result{display:grid;gap:6px}
+ .wk .wk-count{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;font-weight:750}
+ .wk .wk-group{display:grid;grid-template-columns:repeat(20,1fr);gap:2px}
+ .wk .wk-group i{width:100%;max-width:16px;aspect-ratio:4/5;background:var(--teal);clip-path:polygon(22% 0,78% 0,78% 38%,66% 38%,66% 45%,100% 45%,100% 79%,81% 79%,81% 58%,75% 58%,75% 100%,55% 100%,55% 78%,45% 78%,45% 100%,25% 100%,25% 58%,19% 58%,19% 79%,0 79%,0 45%,34% 45%,34% 38%,22% 38%)}
+ .wk .wk-group i.left{background:#c25430}
+ @media(prefers-reduced-motion:no-preference){.wk .wk-group i{animation:wk-show .22s both;animation-delay:calc(var(--n)*15ms)}}
+ @keyframes wk-show{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
  .wk .wk-meters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
  .wk .wk-meter{border:1.5px solid var(--ink);background:#fffdf5;overflow:hidden;border-radius:3px;margin-top:4px;height:11px}
  .wk .wk-meter i{display:block;height:100%;background:var(--teal)}
@@ -1039,39 +1691,74 @@ window.drawGarage=function(canvas,s={},t=0){
    }
   }while(order.join()===route.join());
   const initial=order.slice();
+  const roles=['','Show','Try','Twist','Challenge','Reward'];
+  const flow=route.map(n=>'<span>'+roles[n]+'</span>').join('<span aria-hidden="true">→</span>');
+  let reviewing=false;
   function evaluate(){
-   let errors=0, hint='';
-   for(let i=0;i<count;i++)for(let j=i+1;j<count;j++){
-    if(order[i]>order[j]){
-     errors++;
-     if(!hint)hint='Try “'+m[order[j]]+'” before “'+m[order[i]]+'”.'
-    }
-   }
-   return {quality:Math.max(25,100-errors*[23,14,10][level]),hint}
+   // Each missed prerequisite costs quality. Map the same score to a simulated
+   // group of 20 and show exactly where those testers stopped.
+   const misses=order.map((step,i)=>order.slice(i+1).filter(n=>n<step).length);
+   const errors=misses.reduce((a,b)=>a+b,0);
+   const quality=Math.max(25,100-errors*[23,14,10][level]);
+   const finished=Math.round(quality/5);
+   let total=0;
+   const lost=misses.map(n=>{
+    const left=Math.round(total);
+    if(errors)total+=(20-finished)*n/errors;
+    return Math.round(total)-left
+   });
+   const i=misses.findIndex(n=>n>0);
+   if(i===-1)return {quality,finished,lost,quote:reactions[m[0]][1]};
+   // Correcting the first wrong slot always removes at least one inversion.
+   const j=order.indexOf(route[i]);
+   const quote=order[i]===5?'I got a reward before I earned it.':
+    route[i]===1?reactions[m[0]][0]:
+    route[i]===2?'That got hard fast. I needed a practice run.':
+    'I didn’t see that twist coming. Let me try it first.';
+   const hint='Swap '+(i+1)+' and '+(j+1)+' to '+['','show the move first','give players a practice run','introduce the twist','put the challenge before the reward'][route[i]]+'.';
+   return {quality,finished,lost,quote,hint}
+  }
+  function report(){
+   if(!result)return note('A 100% opening saves 2 days, improves reviews and can be reused.');
+   const {quality,finished,hint,quote}=result;
+   const group=Array.from({length:20},(_,i)=>'<i style="--n:'+i+'" class="'+(i>=finished?'left':'')+'"></i>').join('');
+   return note('<div class="wk-result"><div class="wk-count"><span>Test group · '+finished+'/20 finished</span><span>'+quality+'% quality</span></div>'+
+    '<div class="wk-group" aria-hidden="true">'+group+'</div><div>“'+quote+'”</div>'+
+    '<b>'+(hint||'Save 2 days, improve reviews and reuse this opening.')+'</b></div>',hint?'':'wk-good')
   }
   function draw(){
-   const cards=order.map((step,i)=>item(i,selected===i,i+1,m[step],level===0?['','Teach','Try','','','Reward'][step]:'')).join('');
-   const feedback=result?note('<b>'+result.quality+'% quality</b> · '+(result.hint||'Players learn the rule before the challenge and earn the payoff.'),result.hint?'':'wk-good'):
-    note(selected===-1?'Tap any two moments to swap them. You can test and revise freely.':'Choose another moment to swap with '+(selected+1)+', or tap again to cancel.');
+   const cards=order.map((step,i)=>{
+    const n=result?.lost[i];
+    const badge=n?'<span class="wk-drop" aria-label="'+n+' testers quit here">−'+n+'</span>':level===0?roles[step]:'';
+    return item(i,selected===i,i+1,m[step],badge)
+   }).join('');
+   const guide=selected!==-1?'Tap another moment to swap with '+(selected+1)+', or tap '+(selected+1)+' to cancel.':
+    reviewing?(result.hint?'Red numbers show how many quit at each step.':'All 20 testers made it to the reward!'):
+    'Tap two moments to swap them. Testing is free.';
    view('<div class="wk-head"><b>'+m[0]+'</b><span class="wk-caption">Opening round</span></div>'+
-    '<div>Teach the trick, build up the challenge, then reward the player.</div><div class="wk-choices">'+cards+'</div>'+feedback+
-    (result?actions(action('Revise','revise'),action('Use this opening','use',true)):actions(action('Reset','reset'),action('Test opening','test',true))),key=>{
-     if(key==='use'&&result)return finish({quality:result.quality,technique:m[0]+' opening',detail:result.hint?'Some challenges arrive before players have practiced.':'The opening teaches '+m[0].toLowerCase()+' before raising the stakes.'});
-     if(key==='test'){result=evaluate();selected=-1}
-     else if(key==='revise'){result=null;selected=-1}
-     else if(key==='reset'){order=initial.slice();result=null;selected=-1}
+    '<div class="wk-flow" aria-label="Target order">'+flow+'</div><div class="wk-guide" role="status">'+guide+'</div>'+
+    '<div class="wk-choices">'+cards+'</div>'+report()+
+    (reviewing?actions(action('Revise','revise'),action(result.hint?'Use opening · '+result.quality+'%':'Save perfect opening','use',true)):actions(action('Reset','reset'),action('Test opening','test',true))),key=>{
+     if(key==='use'&&reviewing)return finish({quality:result.quality,technique:m[0]+' opening',
+      detail:result.finished+'/20 testers finished. '+(result.hint?'“'+result.quote+'”':'The opening teaches '+m[0].toLowerCase()+' before raising the stakes.')});
+     if(key==='test'){result=evaluate();reviewing=true;selected=-1}
+     else if(key==='reset'){order=initial.slice();result=null;reviewing=false;selected=-1}
+     else if(key==='revise'){reviewing=false;selected=-1}
      else{
-      result=null;
+      reviewing=false;
       const i=Number(key);
       if(selected===-1)selected=i;
-      else{[order[i],order[selected]]=[order[selected],order[i]];selected=-1}
+      else{
+       if(i!==selected){[order[i],order[selected]]=[order[selected],order[i]];result=null}
+       selected=-1
+      }
      }
      draw()
     })
   }
   draw()
  }
- function tech(view,finish,m,level,random,expanded){
+ function tech(view,finish,m,level,random,expanded,rebate){
   const names=[m[6],m[7],'Input buffer','Sprite cache','Score display','Sound queue','Tile compression'].slice(0,5+level);
   const bonus=expanded?2:0;
   const cpu=8+level+Math.floor(random()*3)+bonus;
@@ -1109,7 +1796,7 @@ window.drawGarage=function(canvas,s={},t=0){
    }).join('');
    view('<div class="wk-head"><b>'+t.appeal+' / '+target+' appeal</b><span class="wk-caption">'+(expanded?'Expanded':'Standard')+' board</span></div>'+
     '<div class="wk-meters">'+meter('CPU',t.c,cpu)+meter('Memory',t.r,mem)+'</div>'+note(text,over?'wk-warn':quality===100?'wk-good':'')+
-    '<div class="wk-choices">'+rows+'</div>'+actions(action('Reset','reset'),action(over?'Over budget':mask?'Use build · '+quality+'%':'Use build','use',true,over||!mask)),key=>{
+    '<div class="wk-choices">'+rows+'</div>'+actions(action('Reset','reset'),action(over?'Over budget':mask?(rebate?'Claim $'+Math.floor(quality*1.6):'Use build · '+quality+'%'):(rebate?'Select parts':'Use build'),'use',true,over||!mask)),key=>{
      if(key==='use'){
       if(over||!mask)return;
       return finish({quality,technique:['Board tuning','Memory packing','Processor routing'][level],
@@ -1139,7 +1826,7 @@ window.drawGarage=function(canvas,s={},t=0){
    if(focus)(buttons.find(b=>b.dataset.wk===focus)||buttons.at(-1)).focus({preventScroll:true})
   };
   if(opts.type==='design')design(view,finish,scenario,level,random);
-  else tech(view,finish,scenario,level,random,opts.board===1)
+  else tech(view,finish,scenario,level,random,opts.board===1,opts.rebate)
  }
 })();
 
@@ -1360,6 +2047,756 @@ window.drawGarage=function(canvas,s={},t=0){
 })();
 
 </script>
+
+<script>
+/* Desk portraits of the Ember 8 and Vista 16. All three labels are drawn at cartridge scale. */
+(() => {
+  'use strict';
+  const images = new Map();
+  const ink = '#14213a', black = '#202b40', steel = '#55647b', ice = '#9aadc1';
+  const cream = '#ffefd3', white = '#fffcef', orange = '#ff7634', gold = '#ffbf54';
+  const teal = '#107578', mint = '#4ed9bc', ruby = '#d83841';
+  const labels = [
+    ['#19133f','#5a318e','#f03288','#ff7058','#ffce58','#138dd9','#39f6f0'],
+    ['#0f233e','#226864','#ff811f','#ffae20','#fff06f','#019d7d','#61f7ae'],
+    ['#171237','#4836aa','#c51d57','#ff4449','#ffb951','#626dff','#9edaff']
+  ];
+
+  window.hardwareArt = function hardwareArt(platform = 0, genre = 'shooter', palette = 0) {
+    const vista = Number(platform) === 1;
+    const key = [vista, genre, palette].join('/');
+    if (images.has(key)) return images.get(key);
+    const canvas = document.createElement('canvas');
+    canvas.width = 192;
+    canvas.height = 108;
+    const ctx = canvas.getContext('2d');
+    const {round, abs, max} = Math;
+    function rect(c,x,y,w=1,h=1) {
+      ctx.fillStyle=c;
+      ctx.fillRect(round(x),round(y),w,h);
+    }
+    function line(c,x,y,u,v,w=1) {
+      const n = max(1,abs(u-x),abs(v-y));
+      for (let i=0;i<=n;i++) rect(c,x+(u-x)*i/n,y+(v-y)*i/n,w,w);
+    }
+    function path(c,w,...p) {
+      for (let i=2;i<p.length;i+=2) line(c,p[i-2],p[i-1],p[i],p[i+1],w);
+    }
+    function poly(c,...p) {
+      const heights=p.filter((_,i)=>i%2);
+      for(let y=Math.min(...heights);y<max(...heights);y++){
+        const cuts=[];
+        for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){
+          const a=p[j+1], b=p[i+1];
+          if((a>y)!==(b>y)) cuts.push(round(p[i]+(p[j]-p[i])*(y-b)/(a-b)));
+        }
+        cuts.sort((a,b)=>a-b);
+        for(let i=1;i<cuts.length;i+=2) rect(c,cuts[i-1],y,cuts[i]-cuts[i-1]);
+      }
+    }
+    // A pair of integer shears lets the controller and label rotate without soft edges.
+    function plane(x,y,tilt,lean=0) {
+      return (c,u,v,w=1,h=1)=>{
+        for(let i=u;i<u+w;i++){
+          const t=round(i*tilt);
+          for(let j=v;j<v+h;j++) rect(c,x+i+round((j+t)*lean),y+j+t);
+        }
+      };
+    }
+    function disk(draw,c,x,y,r,h=r) {
+      for(let i=-h;i<=h;i++){
+        const d=round(r*Math.sqrt(1-i*i/(h*h)));
+        draw(c,x-d,y+i,d*2+1);
+      }
+    }
+    // Sunlight falls across the desk behind the product.
+    rect('#f6d497',0,0,192,108);
+    poly('#ffe8bb',0,0,115,0,0,62);
+    poly('#ffe8bb',134,0,172,0,0,94,0,72);
+    poly('#efbd80',0,86,136,33,192,44,192,108,0,108);
+    poly('#d79b6d',10,78,55,45,151,55,161,69,120,95,65,91);
+    poly('#a46c5a',13,77,45,64,146,56,112,91);
+    // A single cable runs behind the pad and loops back to the front port.
+    const wire=[36,73,36,85,41,91,57,94,86,94,106,96,132,91,166,86,181,80,
+      185,77,185,59,180,52,171,47,161,47,154,50,145,59,141,66];
+    path('#c38662',4,...wire.map((n,i)=>n+(i%2?3:1)));
+    path(ink,4,...wire);
+    path(steel,1,...wire.map(n=>n+1));
+    const front = plane(12,60,1/8);
+    function ember() {
+      // Walnut cabinet, black ribbed deck and rocker switches.
+      poly(ink,9,58,46,27,150,40,150,60,113,89,9,76);
+      poly('#754434',112,71,148,42,148,58,112,86);
+      poly('#a05933',116,71,147,46,147,54,116,79);
+      for(let i=0;i<3;i++) line('#512f30',120+i*4,75+i,144,56+i*3);
+      front('#8d4734',-1,-1,102,15);
+      front('#dd8842',0,1,100,10);
+      front('#ffbc61',0,1,100);
+      for(let i=0;i<11;i++){
+        front('#bb6032',i*9,3+(i*3)%7,8);
+        front('#ed9e48',i*9+3,4+(i*5)%6,6);
+      }
+      poly('#f5b165',11,58,47,29,147,41,112,71);
+      poly(black,17,59,51,30,141,41,107,70);
+      for(let i=0;i<9;i++) {
+        line(steel,51-i*3,31+i*2,138-i*3,42+i*2);
+        line(ink,50-i*3,32+i*2,137-i*3,43+i*2);
+      }
+      line(orange,25,54,111,65,2);
+      line(gold,24,56,110,67);
+      line('#704036',15,58,48,31);
+      line('#704036',109,70,143,42);
+      line(cream,12,58,46,30);
+      line(cream,112,70,146,42);
+      front(black,4,3,13,6);
+      front(ruby,7,4,6,3);
+      front('#ffb97a',8,4,4);
+      front(ink,75,2,22,9);
+      for(const x of [78,87]){
+        front('#b9c0be',x,4,7,5);
+        front(white,x,3,7,2);
+        front(steel,x,7,7,2);
+      }
+      for(let i=0;i<3;i++) front(i===1?gold:orange,58+i*4,3,2,6);
+    }
+    function vista16() {
+      // Low bevelled shell with a recessed green band.
+      poly(ink,9,56,41,29,50,27,143,39,151,45,151,57,117,84,104,88,17,77,9,70);
+      poly('#66738b',103,72,149,44,149,56,116,82,103,86);
+      poly(teal,110,74,149,48,149,53,114,81);
+      poly('#c5bcae',11,58,106,68,119,67,119,80,104,85,18,74,11,69);
+      front(teal,2,3,96,5);
+      front('#064d60',2,3,96);
+      front(mint,68,5,22);
+      front(white,0,-1,92,3);
+      poly(white,11,57,42,31,51,29,142,41,149,45,118,69,104,73,18,62);
+      poly('#f6e6d0',13,56,44,31,139,43,113,67,103,70,18,60);
+      poly('#b7afa4',23,50,41,35,140,47,123,63);
+      poly(teal,23,49,40,35,139,47,122,61);
+      line(mint,24,49,120,61);
+      for(let i=0;i<5;i++) line(ink,116+i*4,47+i%2,106+i*4,55+i%2,2);
+      for(let i=0;i<3;i++) line(white,34+i*4,45,39+i*4,41,2);
+      for(const [x,y,c,d] of [[26,55,teal,mint],[95,63,ruby,orange]]){
+        poly(ink,x,y+3,x+5,y-1,x+17,y,x+12,y+6);
+        line(c,x+2,y+1,x+11,y+2,3);
+        line(d,x+5,y-1,x+13,y,3);
+        line(white,x+4,y-1,x+10,y);
+      }
+    }
+    if(vista) vista16(); else ember();
+    // Controller sockets and strain relief.
+    for(const x of [20,37]){
+      front(ink,x,2,14,9);
+      front(steel,x+1,3,12);
+      for(let i=0;i<4;i++) front(ice,x+2+i*3,6);
+    }
+    front(black,19,5,13,9);
+    front(steel,19,5,13,2);
+    front(ice,20,5,8);
+    front(ink,22,13,7,4);
+
+    function label(draw) {
+      const [night,far,pop,hot,sun,cool,light]=labels[palette] || labels[0];
+      draw(night,0,0,39,27);
+      for(const [x,y] of [[4,6],[10,3],[15,9],[26,2],[35,8],[31,17],[7,21],[22,23]]){
+        draw(white,x,y);
+        if(x%2) { draw(light,x-1,y,3); draw(light,x,y-1,1,3); }
+      }
+      if(genre==='racer') {
+        disk(draw,sun,19,10,9);
+        for(let i=0;i<4;i++) draw(i<2?hot:pop,11,8+i*2,17,i<2?1:2);
+        for(let i=0;i<39;i++) {
+          const h=abs(i-19);
+          draw(far,i,15-round(h/3)-i%3,1,10);
+          draw(night,i,17-round(h/4),1,10);
+          if(h<16) draw(cool,i,15+round(h*.65),1,12-round(h*.65));
+          if(h>4) draw(white,i,14+round(h*.65),1,2);
+        }
+        draw(night,9,17,21,9);
+        draw(night,12,13,15,5);
+        draw(hot,13,14,13,3);
+        draw(night,14,15,11,3);
+        draw(light,15,15,7);
+        draw(pop,10,18,19,5);
+        draw(hot,10,18,19,2);
+        draw(white,11,19,5,2); draw(white,23,19,5,2);
+        draw(night,16,20,7,3); draw(sun,17,22,5);
+      } else if(genre==='puzzle') {
+        for(const [x,y,r,a,b,c] of [[7,17,6,pop,hot,sun],[31,17,6,hot,sun,white],[19,11,9,far,cool,light]]){
+          for(let i=0;i<=r;i++){
+            const w=r-i;
+            draw(a,x-w,y+i,w*2+1);
+            draw(b,x-w,y+i,w);
+            draw(c,x-round(w/2),y+i,w);
+            if(i<r*.55) draw(b,x-r+i,y-i,2*w+1);
+          }
+          draw(c,x-r+1,y,2*r-1);
+          draw(white,x-3,y-3,5); draw(white,x-1,y-5,1,6);
+        }
+      } else {
+        disk(draw,pop,10,10,6);
+        disk(draw,hot,9,8,5);
+        for(let i=0;i<20;i++) draw(sun,i,14-round(i*.4),1,2);
+        for(let i=0;i<16;i++){
+          draw(cool,4+i,26-round(i*.74),3,1+round(i*.22));
+          draw(light,7+i,26-round(i*.72),2,2);
+          draw(sun,11+i,25-round(i*.75),1,1);
+        }
+        for(let i=0;i<9;i++){
+          draw(cool,15+i,10,1,i+1);
+          draw(light,15+i,10,1,1);
+          draw(cool,24+i,10,1,13-i);
+          draw(light,24+i,22-i,1,1);
+        }
+        for(let i=0;i<17;i++){
+          const y=16-round(i*.75);
+          draw(white,17+i,y,1,1+round((16-i)*.3));
+          draw(hot,17+i,y+round((16-i)*.3),1,1);
+        }
+        draw(cool,24,13,4); draw(light,26,12,3); draw(hot,15,15,2,3);
+      }
+    }
+
+    // Inserted game cartridge casts a short shadow over the vents.
+    poly(ink,47,47,56,39,119,47,109,55);
+    line(vista?mint:ice,46,47,108,55);
+    const cart=plane(55,9,1/8);
+    cart(ink,0,0,51,38);
+    cart(ink,4,-2,46,3);
+    cart(ink,51,0,3,35);
+    cart(vista?teal:steel,2,0,49,35);
+    cart(vista?mint:ice,3,0,47,1);
+    cart(vista?'#124556':black,1,2,48,35);
+    cart(vista?teal:'#39485d',2,3,46,33);
+    cart(ink,4,4,42,30);
+    for(let i=0;i<3;i++) cart(vista?mint:gold,8+i*4,35,3);
+    label(plane(61,15,1/8));
+    cart(vista?mint:orange,47,8,1,19);
+
+    // Separate wired pad. Buttons are offset so both colours stay legible at thumbnail size.
+    const pad=plane(103,73,-.24,.29);
+    function shell(c,x,y,w,h,r) {
+      for(let i=0;i<h;i++) {
+        const cut=max(0,r-i,i-h+1+r);
+        pad(c,x+cut,y+i,w-cut*2);
+      }
+    }
+    const corner=vista?9:4;
+    shell('#a96e56',1,6,72,28,corner);
+    shell(ink,-1,-1,73,33,corner);
+    shell(vista?'#8c999f':steel,0,1,71,29,corner);
+    shell(vista?cream:black,0,0,71,27,corner);
+    shell(vista?white:orange,1,1,69,24,corner-1);
+    shell(vista?'#d8ded6':'#354156',2,3,67,21,corner-1);
+    pad(ink,7,10,19,7);pad(ink,13,5,7,17);
+    const dpad=vista?teal:'#738093';
+    pad(dpad,8,10,17,5);pad(dpad,14,5,5,15);
+    pad(vista?mint:ice,14,5,5);pad(vista?mint:ice,8,10,5);
+    pad(black,15,11,3,3);
+    for(const x of [30,38]){
+      pad(ink,x,15,6,4);
+      pad(vista?steel:cream,x,15,6,2);
+    }
+    for(const [x,y,c,h] of vista?[[52,16,teal,mint],[61,10,ruby,orange]]:[[56,13,ruby,'#ff7751']]){
+      const r=vista?5:7;
+      disk(pad,ink,x,y+1,r+1,r);
+      disk(pad,c,x,y,r,r-1);
+      disk(pad,h,x,y-2,r-1,r-3);
+      pad(white,x-2,y-3,3);
+    }
+    const url=canvas.toDataURL('image/png');
+    images.set(key,url);
+    return url;
+  };
+})();
+
+</script>
+<script>
+/* Optional port workshop. Every gesture is assigned with one tap, even a hold. */
+(()=>{
+ const games={
+  shooter:[
+   ['Bank shots','Fire','Aim guide','Flip mirror','Shield','Swap ammo'],
+   ['Rapid fire','Vent heat','Rapid fire','Drop mine','Lock aim','Swap ammo'],
+   ['Gravity wells','Launch','Bend shot','Pulse','Anchor ship','Flip orbit']
+  ],
+  racer:[
+   ['Drift chains','Kick clutch','Drift','Gear shift','Throttle','Rear view'],
+   ['Coastal cruise','Flash lights','Cruise','Horn','Signal turn','Check map'],
+   ['Split tracks','Mark fork','Scan route','Gear shift','Throttle','Check map']
+  ],
+  puzzle:[
+   ['Chain clears','Drop gem','Preview','Rotate','Slow fall','Swap gem'],
+   ['Color match','Link gems','Show hints','Cycle color','Pause timer','Undo link'],
+   ['Shifting gravity','Turn board','Preview','Drop gem','Lock row','Flip axis']
+  ]
+ };
+ const css=`
+ .pw{display:grid;gap:8px;color:#152949;font:500 14px/1.3 system-ui,sans-serif}
+ .pw .pw-head{background:#152949;border-radius:8px;color:#fff8e7;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px}
+ .pw .pw-head svg{width:45%;max-width:145px;height:auto}
+ .pw .pw-head strong{display:block;font:800 18px/1.2 ui-monospace,monospace;color:#ffca47}
+ .pw button{min-height:44px;font:750 14px/1.2 system-ui,sans-serif;touch-action:manipulation;color:#152949;background:#fffdf6;border:2px solid #152949;box-shadow:0 2px #152949;border-radius:8px;padding:5px;cursor:pointer}
+ .pw button:disabled{cursor:default;opacity:.58}
+ .pw button:active:not(:disabled){box-shadow:none;transform:translateY(2px)}
+ .pw .pw-move{display:flex;gap:5px;align-items:center;justify-content:space-between;padding:4px 9px;text-align:left}
+ .pw .pw-move small{display:block;font-size:13px;color:#425470;font-weight:600}
+ .pw .pw-move b{white-space:nowrap;font:bold 14px ui-monospace,monospace}
+ .pw button[aria-pressed=true]{background:#cff5e6;border-color:#096858;box-shadow:0 2px #096858}
+ .pw button.pw-fault{border-color:#a93732;box-shadow:0 2px #a93732}
+ .pw .pw-fault b{color:#a93732}
+ .pw .pw-grid,.pw .pw-actions{display:grid;gap:7px;grid-template-columns:auto 1fr}
+ .pw .pw-grid button{padding:2px;font-size:13px}
+ .pw .pw-grid button[aria-pressed=true]:not(.pw-good){background:#ffca47}
+ .pw button.pw-good{background:#cff5e6;color:#096858;border-color:#096858}
+ .pw button.pw-busy{background:#e5e1d8;color:#425470}
+ .pw .pw-actions .pw-primary{background:#ffca47}
+ .pw .pw-actions button{padding:6px 12px}
+ .pw .pw-readout{background:#ede6d5;border-radius:6px;padding:7px 9px}
+ .pw .pw-readout.pw-pass{color:#075646;background:#cff5e6}
+ .pw .pw-readout.pw-error{color:#842719;background:#ffe1cc}
+ `;
+ function install(){
+  if(document.getElementById('pw-css'))return;
+  const style=document.createElement('style');
+  style.id='pw-css';style.textContent=css;document.head.append(style)
+ }
+ // Original 88 × 40 art. Illuminate the physical input for the last edit.
+ function controller(vista,lit){
+  const shell=vista?'#a4baff':'#fff2c5',shade=vista?'#5a72bd':'#c78657';
+  const face=(key,x,y,color,edge)=>`<g transform="translate(${x} ${y})">
+   <path fill="${lit===key?'#ffdc46':'#34405e'}" d="M4 0h10v2h2v2h2v10h-2v2h-2v2H4v-2H2v-2H0V4h2V2h2z"/>
+   <path fill="${edge}" d="M5 3h8v2h2v8h-2v2H5v-2H3V5h2z"/>
+   <path fill="${color}" d="M5 3h8v2h2v6h-2v2H5v-2H3V5h2z"/>
+   <path fill="#fff8e7" d="${key==='A'?'M6 12V6h1V5h4v1h1v6h-2v-2H8v2zM8 7v1h2V7z':'M6 5h5v1h1v2h-1v1h1v2h-1v1H6zM8 6v2h2V6zM8 9v2h2V9z'}" fill-rule="evenodd"/>
+  </g>`;
+  return `<svg viewBox="0 0 88 40" aria-hidden="true" shape-rendering="crispEdges">
+   <path fill="${shade}" d="M6 4h76v2h4v4h2v22h-2v4h-4v2H62v-2h-4v-2H30v2h-4v2H6v-2H2v-4H0V10h2V6h4z"/>
+   <path fill="${shell}" d="M6 2h76v2h4v4h2v20h-2v4h-4v2H62v-2h-4v-2H30v2h-4v2H6v-2H2v-4H0V8h2V4h4z"/>
+   <path fill="#fff" d="M6 2h76v2H6zM2 4h4v2H2z"/>
+   <path fill="#142843" d="M13 7h8v7h7v8h-7v7h-8v-7H6v-8h7z"/>
+   <path fill="#475573" d="M14 8h6v7h7v5h-7v7h-6v-7H7v-5h7z"/>
+   <path fill="${lit==='Up'?'#ffdb3e':'#d5e8ff'}" d="M14 13v-1h1v-1h1v-1h2v1h1v1h1v1z"/>
+   <path fill="${lit==='Down'?'#ffdb3e':'#d5e8ff'}" d="M14 22h6v1h-1v1h-1v1h-2v-1h-1v-1h-1z"/>
+   <path fill="${vista?'#2876ae':'#f5913f'}" d="M33 7h15v2H33zM33 10h11v2H33z"/>
+   <path fill="#34405e" d="M34 21h3v4h-3zM39 21h3v4h-3zM44 21h3v4h-3z"/>
+   ${vista?face('B',50,13,'#008b80','#075361'):''}
+   ${face('A',vista?68:62,vista?6:9,'#e54739','#a52636')}
+  </svg>`
+ }
+ function brief(opts){
+  const genre=['shooter','racer','puzzle'].includes(opts.genre)?opts.genre:['shooter','racer','puzzle'][opts.genre]||'shooter';
+  const [name,...moves]=games[genre][opts.feature]||games[genre][0];
+  const difficulty=[0,1,2].includes(opts.difficulty)?opts.difficulty:1;
+  let seed=((opts.seed||0)+37*(opts.feature||0)+101*difficulty)>>>0;
+  const pick=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed*n/4294967296)};
+  // Each pair can fire together, one per thumb. Invert the second pair's
+  // rhythm on Ember so its one face button can cover both moves.
+  const pairs=pick(2)?[0,2]:[2,0],first=pick(2),last=pick(2)?'Up':'Down';
+  const rows=[];
+  for(const [i,p] of pairs.entries()){
+   const right=i===0?first:opts.platform===1&&difficulty===1?pick(2):1-first;
+   for(let j=0;j<2;j++){
+    const motion=j===right,solo=i===1&&difficulty===0;
+    if(solo&&j===1)continue;
+    const gesture=j?'Hold':'Tap',pad=solo||!motion;
+    const clue=solo?'on the pad':motion?'while moving':'with '+moves[p+right];
+    rows.push({move:moves[p+j],gesture,pad,clue:gesture+' '+clue})
+   }
+  }
+  if(difficulty===2)rows.push({move:moves[4],gesture:'Tap',pad:true,key:last,clue:'Tap '+last+' only'});
+  for(let i=rows.length-1;i>0;i--){
+   const j=pick(i+1);[rows[i],rows[j]]=[rows[j],rows[i]]
+  }
+  return {name,rows}
+ }
+ window.mountPortWorkshop=(el,opts,done)=>{
+  install();
+  const vista=opts.platform===1,system=vista?'Vista 16':'Ember 8',kit=opts.kit||0;
+  const keys=vista?['Up','Down','A','B']:['Up','Down','A'];
+  const controls=['Tap','Hold'].flatMap(gesture=>keys.map(key=>({gesture,key,pad:key.length>1,label:gesture+' '+key})));
+  const {name,rows}=brief(opts);
+  const bindings=rows.map(()=>null);
+  let selected=0,used=false,report=null,lit='',notice='';
+  function issue(row,c){
+   if(row.gesture!==c.gesture)return row.move+' needs a '+row.gesture.toLowerCase()+'.';
+   if(row.key&&row.key!==c.key)return row.move+' needs '+row.key+' on the pad.';
+   if(row.pad!==c.pad)return row.pad?row.move+' needs the pad. Free the button thumb.':row.move+' needs a button. The pad is steering.';
+   const reserved=rows.find(r=>r!==row&&r.key===c.key&&r.gesture===c.gesture);
+   if(reserved)return 'Save '+c.label+' for '+reserved.move+'.';
+   return ''
+  }
+  function check(){
+   const errors=bindings.map((c,i)=>c?issue(rows[i],c):'');
+   const faults=errors.filter(Boolean).length;
+   return {errors,quality:Math.round(100*(rows.length-faults)/rows.length)}
+  }
+  function hint(c){
+   if(issue(rows[selected],c))return false;
+   const owner=bindings.indexOf(c);
+   return owner<0||owner===selected||!!issue(rows[owner],c)
+  }
+  function assign(c){
+   const owner=bindings.indexOf(c),previous=bindings[selected];
+   notice='';
+   if(owner>=0&&owner!==selected){
+    bindings[owner]=previous;
+    notice=previous?'Swapped with '+rows[owner].move+'. ':rows[owner].move+' needs a new control. '
+   }
+   bindings[selected]=c;
+   lit=c.key;
+   const next=bindings.indexOf(null);
+   if(next>=0)selected=next;
+   report=null
+  }
+  function press(id){
+   if(used)return;
+   const [action,index]=id.split('-');
+   if(action==='move'){selected=+index;lit=bindings[selected]?.key||'';notice=''}
+   if(action==='bind')assign(controls[index]);
+   if(action==='reset'){bindings.fill(null);selected=0;lit='';report=null;notice=''}
+   if(action==='test'&&bindings.every(Boolean)){
+    report=check();notice='';
+    const first=report.errors.findIndex(Boolean);
+    if(first>=0){selected=first;lit=bindings[first].key}
+   }
+   if(action==='use'&&report){
+    used=true;
+    const detail=system+' · '+rows.map((row,i)=>row.move+' on '+bindings[i].label).join(', ');
+    done({quality:report.quality,detail:detail.slice(0,179),technique:name+' controls'});
+    return
+   }
+   draw()
+  }
+  function draw(){
+   const focus=el.contains(document.activeElement)?document.activeElement?.dataset?.pw:null;
+   const filled=bindings.filter(Boolean).length;
+   const result=report||(kit?check():null);
+   const fault=result?.errors[selected]||result?.errors.find(Boolean);
+   const tip=kit>=2?'Green keys fit this move. ':kit?'Conflicts appear in red. ':'';
+   const feedback=report?'<b>'+report.quality+'% fit</b> · '+(fault||'Every move works, even in pairs.'):
+    notice+(fault||tip+'Choose a move, then a control. Reusing one swaps moves.');
+   el.innerHTML=`<div class="pw">
+    <div class="pw-head"><div><strong>${system}</strong>${name} · ${filled}/${rows.length}</div>${controller(vista,lit)}</div>
+    <div>Left thumb steers or presses Up / Down. Right thumb presses ${vista?'A or B':'A'}. Paired moves need opposite thumbs.</div>
+    ${rows.map((row,i)=>`<button type="button" data-pw="move-${i}" class="pw-move${result?.errors[i]?' pw-fault':''}" aria-pressed="${selected===i}"><span>${row.move}<small>${row.clue}</small></span><b>${result?.errors[i]?'! ':''}${bindings[i]?.label||'—'}</b></button>`).join('')}
+    <b>Assign ${rows[selected].move}</b>
+    <div class="pw-grid" style="grid-template-columns:repeat(${keys.length},1fr)">
+    ${controls.map((c,i)=>`<button type="button" data-pw="bind-${i}" class="${kit>=2&&hint(c)?'pw-good':bindings.includes(c)&&bindings[selected]!==c?'pw-busy':''}" aria-pressed="${bindings[selected]===c}">${c.label}</button>`).join('')}
+    </div>
+    <div aria-live="polite" class="pw-readout ${fault?'pw-error':report?'pw-pass':''}">${feedback}</div>
+    <div class="pw-actions"><button type="button" data-pw="reset">Reset</button>
+    ${report?`<button type="button" data-pw="use" class="pw-primary">Use layout · ${report.quality}%</button>`:`<button type="button" data-pw="test" class="pw-primary"${filled<rows.length?' disabled':''}>Test layout</button>`}</div>
+   </div>`;
+   const buttons=Array.from(el.querySelectorAll('[data-pw]'));
+   for(const b of buttons)b.onclick=()=>press(b.dataset.pw);
+   if(focus)(buttons.find(b=>b.dataset.pw===focus)||buttons.at(-1)).focus({preventScroll:true})
+  }
+  draw()
+ }
+})();
+
+</script>
+<script>
+/* The cabinet workshop runs a four-instruction event program, never user-supplied JS.
+   An input can fire both state instructions. Output events only read the register. */
+(()=>{
+ const mechanics={
+  shooter:[
+   {
+    title:'Bank shots',counter:'bounces',events:['Launch','Wall','Miss','Hit','Shield'],unit:'pts',
+    rule:'Launch a shot with zero bounces. Count each wall once. Pay 10 points, doubled for every bounce. A shield requires at least one bounce.',
+    start:0,step:1,limit:1,base:10,formula:'× 2ᴺ'
+   },{
+    title:'Rapid fire',counter:'ammo',events:['Reload','Fire','Aim','Gauge','Burst'],unit:'rounds',
+    rule:'Reload four rounds. Firing spends one. Report all remaining rounds. A burst needs at least two left.',
+    start:4,step:-1,limit:2,base:1,formula:'× N'
+   },{
+    title:'Gravity wells',counter:'pull',events:['Launch','Well','Coast','Radar','Orbit'],unit:'px',
+    rule:'Start with one unit of pull. Add two for every gravity well. Bend the shot three pixels per unit. Orbit needs at least five units.',
+    start:1,step:2,limit:5,base:3,formula:'× N'
+   }
+  ],
+  racer:[
+   {
+    title:'Drift chains',counter:'drifts',events:['Spin','Drift','Brake','Gate','Bonus'],unit:'sec',
+    rule:'A spin breaks the chain back to zero. Count each drift once. Award two seconds per drift. A bonus gate requires at least two drifts.',
+    start:0,step:1,limit:2,base:2,formula:'× N'
+   },{
+    title:'Coastal cruise',counter:'speed',events:['Start','Bend','Horn','Radar','Tunnel'],unit:'mph',
+    rule:'Start at 60 mph. Lose 10 mph on each bend. Return the current speed. The tunnel allows 40 mph or less.',
+    start:60,step:-10,limit:40,comparison:'≤',base:0,formula:'+ N'
+   },{
+    title:'Split tracks',counter:'fuel',events:['Refill','Fork','Brake','Map','Shortcut'],unit:'mi',
+    rule:'Refill six fuel cells. Each fork costs one cell. Show five miles of range per cell. A shortcut requires at least four cells.',
+    start:6,step:-1,limit:4,base:5,formula:'× N'
+   }
+  ],
+  puzzle:[
+   {
+    title:'Chain clears',counter:'clears',events:['Drop','Clear','Slide','Score','Combo'],unit:'pts',
+    rule:'Drop a new gem to reset the chain to zero. Count each clear once. Double five points for each clear. A combo needs at least two clears.',
+    start:0,step:1,limit:2,base:5,formula:'× 2ᴺ'
+   },{
+    title:'Color match',counter:'links',events:['Pick','Match','Scan','Score','Clear'],unit:'pts',
+    rule:'Pick one gem to begin a link. Each match adds one gem. Score 10 points per gem. Clearing requires at least three linked gems.',
+    start:1,step:1,limit:3,base:10,formula:'× N'
+   },{
+    title:'Shifting gravity',counter:'turns',events:['Spawn','Turn','Slide','Angle','Latch'],unit:'°',
+    rule:'Spawn at zero turns. Count each turn once. Rotate 90 degrees per turn. The latch needs at least two turns.',
+    start:0,step:1,limit:2,base:90,formula:'× N'
+   }
+  ]
+ };
+ const css=`
+ .pg{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;color:#152949;font:500 14px/1.35 system-ui,sans-serif}
+ .pg .pg-bar,.pg .pg-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+ .pg .pg-bar strong{font:800 16px/1.25 ui-monospace,monospace;color:#096858}
+ .pg .pg-muted{font-size:13px;color:#425470}
+ .pg .pg-editor{background:#152949;color:#fff8e7;padding:8px;border-radius:9px;box-shadow:0 3px #071932;font:700 14px/1.2 ui-monospace,monospace}
+ .pg .pg-register{display:flex;justify-content:space-between;color:#8df4d0;padding:2px 2px 7px}
+ .pg .pg-row{justify-content:flex-start;gap:5px;min-height:49px;border-top:1px solid #405672;flex-wrap:wrap}
+ .pg .pg-no{font-size:13px;color:#adbed6;min-width:13px}
+ .pg .pg-code{display:inline-flex;align-items:center;gap:4px}
+ .pg .pg-fixed{color:#9eeadf}
+ .pg select{width:auto;max-width:100%;min-width:44px;min-height:44px;border:0;border-radius:5px;background:#ffca47;color:#142843;font:750 16px/1.1 system-ui,sans-serif;padding:4px 17px 4px 6px;box-shadow:inset 0 -3px #cb8e2c;appearance:none;cursor:pointer}
+ .pg .pg-field{position:relative;display:inline-flex}
+ .pg .pg-field:after{content:'';pointer-events:none;position:absolute;right:5px;top:calc(50% - 2px);border:4px solid transparent;border-top:5px solid #152949}
+ .pg .pg-notes{font:500 13px/1.3 system-ui,sans-serif;color:#dce8fa;padding:5px 2px 2px;border-top:1px solid #405672}
+ .pg button{min-height:44px;padding:5px 10px;border:2px solid #152949;border-radius:7px;box-shadow:0 2px #152949;color:#152949;background:#fffdf6;font:750 14px/1.15 system-ui,sans-serif;touch-action:manipulation}
+ .pg button:active:not(:disabled){box-shadow:none}
+ .pg button:disabled{opacity:.55;cursor:default}
+ .pg button.pg-run{flex:1;background:#ffca47}
+ .pg button.pg-ship{background:#096858;color:white}
+ .pg .pg-log{display:grid;gap:7px;background:#fffdf6;border:2px solid #152949;border-radius:8px;padding:8px}
+ .pg .pg-ok{color:#096858}.pg .pg-bad{color:#a93732}
+ .pg .pg-summary{font-weight:750;border-radius:5px;padding:6px 8px;background:#d9f8e8}
+ .pg .pg-summary.pg-bad{background:#ffe5d5}
+ .pg .pg-cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .pg .pg-cases button{padding:2px;border-width:1px;box-shadow:0 1px #152949}
+ .pg .pg-cases button[aria-pressed=true]{background:#152949;color:#fff8e7}
+ .pg .pg-trace{width:100%;table-layout:fixed;border-collapse:collapse;font:650 13px/1.28 ui-monospace,monospace;text-align:left}
+ .pg .pg-trace th,.pg .pg-trace td{padding:4px 2px;border-bottom:1px solid #e7dece}
+ .pg .pg-trace th:first-child{width:27%}.pg .pg-trace th:last-child{width:24%}
+ .pg .pg-trace th{color:#425470;font:700 13px/1.2 system-ui,sans-serif}
+ .pg .pg-mark{background:#622d38;border-radius:4px}.pg .pg-mark .pg-no{color:#ffdf8a}
+ @media(max-width:360px){.pg .pg-row{gap:4px}.pg .pg-editor{font-size:13px;padding:6px}.pg button{padding:5px 7px}}
+ `;
+ function install(){
+  if(document.getElementById('pg-css'))return;
+  const style=document.createElement('style');
+  style.id='pg-css';style.textContent=css;document.head.append(style)
+ }
+ const unique=a=>[...new Set(a)];
+ const nearby=(n,d=1)=>unique([Math.max(0,n-d),n,n+d,n+2*d]).sort((a,b)=>a-b);
+ const fields={
+  reset:'Reset event',start:'Starting value',change:'Update event',op:'Update operator',step:'Update amount',
+  comparison:'Comparison',limit:'Required value',base:'Output base',formula:'Output operation'
+ };
+ const comparisonNotes={'≥':'at least','>':'more than','=':'exactly','≤':'at most','<':'less than'};
+ const formulaNotes={
+  '× 2ᴺ':'Double the base N times. At N = 0, keep the base.',
+  '× N':'Multiply the base by N.', '+ N':'Add N to the base.', '− N':'Subtract N from the base.', 'flat':'Always return the base.'
+ };
+ function lesson(opts){
+  const genre=mechanics[opts.genre]||mechanics[['shooter','racer','puzzle'][opts.genre]]||mechanics.shooter;
+  const m=genre[opts.feature]||genre[0];
+  const [reset,change,idle]=m.events;
+  const level=[0,1,2].includes(opts.difficulty)?opts.difficulty:1;
+  const target={reset,start:m.start,change,op:m.step>0?'+':'−',step:Math.abs(m.step),
+   comparison:m.comparison||'≥',limit:m.limit,base:m.base,formula:m.formula};
+  const events=[reset,change,idle];
+  const choices={
+   reset:events,start:nearby(m.start,Math.abs(m.step)),change:events,op:['+','−','×'],
+   step:m.step===-10?[5,10,15]:[1,2,3],comparison:['≥','>','=','≤','<'],limit:nearby(m.limit,Math.abs(m.step)),
+   base:nearby(m.base,m.base>=10?5:1),
+   formula:['× N','+ N',m.formula==='× 2ᴺ'?'× 2ᴺ':'− N','flat']
+  };
+  let seed=((opts.seed||0)+37*(opts.feature||0)+101*level+17*(opts.board||0))>>>0;
+  const pick=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed*n/4294967296)};
+  const editable=['op','comparison','formula'];
+  if(level>=1)editable.push('reset','step','limit','base');
+  if(level>=2)editable.push('start','change');
+  // Shuffle block palettes and vary the broken instructions between projects.
+  for(const key of ['reset','change']){
+   choices[key]=[...events];
+   for(let i=2;i>0;i--){const j=pick(i+1);[choices[key][j],choices[key][i]]=[choices[key][i],choices[key][j]]}
+  }
+  const initial={...target},pool=[...editable];
+  for(let i=0;i<[2,3,5][level];i++){
+   const key=pool.splice(pick(pool.length),1)[0];
+   const alternatives=choices[key].filter(x=>x!==target[key]);
+   initial[key]=alternatives[pick(alternatives.length)]
+  }
+  // Probe both sides of the gate, repeated updates, an idle event and a restart.
+  const tests=[[0,3],[0,4],[0,1,4],[0,1,1,4],[0,1,1,1,4],[0,1,2,1,3],[0,1,1,2,0,3],[0,1,0,1,4]];
+  return {m,editable,choices,initial,target,tests}
+ }
+ function compare(n,op,t){
+  switch(op){
+   case '≥':return n>=t;
+   case '>':return n>t;
+   case '=':return n===t;
+   case '≤':return n<=t;
+   case '<':return n<t;
+  }
+ }
+ function calculate(n,code){
+  switch(code.formula){
+   case '× 2ᴺ':return code.base*2**n;
+   case '× N':return code.base*n;
+   case '+ N':return code.base+n;
+   case '− N':return code.base-n;
+   case 'flat':return code.base;
+  }
+ }
+ function execute(m,code,sequence){
+  let n=0;
+  return sequence.map(id=>{
+   const event=m.events[id],ops=[];
+   if(event===code.reset){n=code.start;ops.push('N = '+n)}
+   if(event===code.change){
+    ops.push(n+' '+code.op+' '+code.step);
+    n=code.op==='+'?n+code.step:code.op==='−'?n-code.step:n*code.step;
+    // Saturating cabinet register. Limit repeated doubling to nine shifts.
+    n=Math.min(m.formula==='× 2ᴺ'?9:999,Math.max(0,n))
+   }
+   const allowed=id!==4||compare(n,code.comparison,code.limit);
+   if(id===4)ops.push(n+' '+code.comparison+' '+code.limit+(allowed?' ✓':' ✕'));
+   const output=id>=3&&allowed?calculate(n,code):null;
+   if(output!==null)ops.push(code.base+' '+code.formula.replace('N',n).replace('2ᴺ','2^'+n));
+   return {event,n,allowed,output,ops:ops.join(' → ')||'No change'}
+  })
+ }
+ function testRun(lesson,code){
+  const {m,target,tests}=lesson;
+  return tests.map(sequence=>{
+   const actual=execute(m,code,sequence),expected=execute(m,target,sequence);
+   const bug=actual.findIndex((a,i)=>a.n!==expected[i].n||a.allowed!==expected[i].allowed||a.output!==expected[i].output);
+   let why='',line=0;
+   if(bug>=0){
+    const a=actual[bug],e=expected[bug];
+    if(a.n!==e.n){
+     const unexpectedChange=a.event===code.change&&a.event!==target.change;
+     const reset=!unexpectedChange&&(a.event===target.reset||a.event===code.reset);
+     line=reset?1:2;
+     why='Line '+line+' · '+a.event+' left N at '+a.n+'. It should be '+e.n+'. '+(reset?'Check when N resets and its starting value.':unexpectedChange?'This event should not trigger an update.':'Check the event and how it changes N.')
+    }else if(a.allowed!==e.allowed){
+     line=3;
+     why='Line 3 · At N = '+a.n+', your condition '+(a.allowed?'let the event through. It should be blocked.':'blocked this event. It should pass.')
+    }else{
+     line=4;
+     why='Line 4 · At N = '+a.n+', the formula returned '+a.output+' instead of '+e.output+'. '+formulaNotes[code.formula]
+    }
+   }
+   return {actual,expected,bug,why,line}
+  })
+ }
+ const html=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ function trace(result){
+  const {actual,expected,bug}=result;
+  const body=actual.map((step,i)=>'<tr'+(i===bug?' class="pg-bad"':'')+'><td>'+step.event+'</td><td>'+html(step.ops)+'</td><td>'+step.n+' / '+expected[i].n+'</td></tr>').join('');
+  return '<table class="pg-trace"><thead><tr><th>Event</th><th>Your code</th><th>N / goal</th></tr></thead><tbody>'+body+'</tbody></table>'
+ }
+ window.mountProgramming=(el,opts,done)=>{
+  install();
+  const plan=lesson(opts);
+  const {m,choices,editable,initial,tests}=plan;
+  const history=[];
+  let code={...initial},results=null,active=0,used=false;
+  const field=key=>{
+   if(!editable.includes(key))return '<span class="pg-fixed">'+html(code[key])+'</span>';
+   const options=choices[key].map((value,i)=>'<option value="'+i+'"'+(value===code[key]?' selected':'')+'>'+html(value)+'</option>').join('');
+   return '<span class="pg-field"><select data-pg-field="'+key+'" aria-label="'+fields[key]+'">'+options+'</select></span>'
+  };
+  const button=(key,label,cls='',attrs='')=>'<button type="button" data-pg="'+key+'" class="'+cls+'" '+attrs+'>'+label+'</button>';
+  const status=()=>results.filter(r=>r.bug<0).length;
+  const quality=()=>Math.round(100*status()/tests.length);
+  const value=step=>step.allowed?step.output+m.unit.replace(/^([^°])/,' $1'):'Blocked';
+  function debuggerView(){
+   const r=results[active],passed=status();
+   const buttons=results.map((t,i)=>button('case-'+i,(i+1)+(t.bug<0?' ✓':' ✕'),t.bug<0?'pg-ok':'pg-bad',
+    'aria-label="Test '+(i+1)+(t.bug<0?' passed':' failed')+'" aria-pressed="'+(i===active)+'"')).join('');
+   const actual=value(r.actual.at(-1)),goal=value(r.expected.at(-1));
+   return `<div class="pg-log">
+    <div class="pg-bar"><b aria-live="polite">${passed}/${tests.length} passed · ${quality()}%</b><span class="pg-muted">Tap a test</span></div>
+    <div class="pg-cases">${buttons}</div>
+    <div class="pg-bar"><b class="${r.bug<0?'pg-ok':'pg-bad'}">Got ${actual}</b><b>Goal ${goal}</b></div>
+    <div class="pg-summary ${r.bug<0?'pg-ok':'pg-bad'}" aria-live="polite">${r.why||(passed===tests.length?'All eight runs match. Save your code to cut two workdays.':'This run matches. Tap a ✕ to inspect a bug.')}</div>
+    ${trace(r)}
+   </div>
+   ${button('save',passed===tests.length?'Save code · 100%':'Use code with '+(tests.length-passed)+' failed test'+(tests.length-passed===1?'':'s')+' · '+quality()+'%',passed===tests.length?'pg-ship':'')}`
+  }
+  function run(){
+   results=testRun(plan,code);
+   active=Math.max(0,results.findIndex(r=>r.bug>=0))
+  }
+  function revise(next){
+   code=next;
+   if(results)results=testRun(plan,code);
+   draw()
+  }
+  function press(key){
+   if(used)return;
+   if(key==='run')run();
+   if(key==='next'&&results){
+    for(let i=1;i<=tests.length;i++){
+     const index=(active+i)%tests.length;
+     if(results[index].bug>=0){active=index;break}
+    }
+   }
+   if(key.startsWith('case-')&&results)active=+key.slice(5);
+   if(key==='undo'&&history.length)return revise(history.pop());
+   if(key==='reset'){history.push(code);return revise({...initial})}
+   if(key==='save'&&results){
+    used=true;
+    const detail=m.title+' · '+status()+'/'+tests.length+' tests · '+code.reset+' N='+code.start+', '+code.change+' N=N'+code.op+code.step+', '+m.events[4]+' if N'+code.comparison+code.limit+', return '+code.base+' '+code.formula;
+    done({quality:quality(),detail,technique:m.title+' routine'});
+    return
+   }
+   draw()
+   if(key==='run'||key==='next')el.querySelector?.('.pg-summary')?.scrollIntoView?.({block:'nearest'})
+  }
+  function draw(){
+   const focus=el.contains(document.activeElement)?document.activeElement?.dataset:null;
+   const row=i=>'<div class="pg-row'+(results?.[active]?.line===i?' pg-mark':'')+'"><span class="pg-no">'+i+'</span>';
+   const dirty=editable.some(key=>initial[key]!==code[key]);
+   const runButton=!results?button('run','Run 8 tests','pg-run'):status()<tests.length?button('next','Next bug','pg-run'):button('run','Run again','pg-run');
+   el.innerHTML=`<div class="pg">
+    <div class="pg-bar"><strong>${m.title}</strong><span class="pg-muted">${opts.board===1?'Expanded':'Standard'} board</span></div>
+    <div>${m.rule}</div>
+    <div><b>Tap gold blocks to edit.</b> ${results?'Tests now run on every edit.':'Run the code to find the first bug.'}</div>
+    <div class="pg-editor">
+     <div class="pg-register"><span>N = ${m.counter}</span><span>${results?'LIVE':'READY'}</span></div>
+     ${row(1)}ON ${field('reset')}<span class="pg-code">N = ${field('start')}</span></div>
+     ${row(2)}ON ${field('change')}<span class="pg-code">N = N ${field('op')}${field('step')}</span></div>
+     ${row(3)}${m.events[4]} IF <span class="pg-code">N ${field('comparison')}${field('limit')}</span></div>
+     ${row(4)}RETURN ${field('base')}${field('formula')} ${m.unit}</div>
+     <div class="pg-notes">${m.events[3]} always runs line 4. ${m.events[4]} requires N to be ${comparisonNotes[code.comparison]} ${code.limit}. ${formulaNotes[code.formula]}</div>
+    </div>
+    <div class="pg-bar">${runButton}${button('undo','Undo','',history.length?'':'disabled')}${button('reset','Reset','',dirty?'':'disabled')}</div>
+    ${results?debuggerView():''}
+    <div class="pg-muted">Pass all tests to save two workdays and improve reviews. Reuse this code to speed up future games with the same mechanic.</div>
+   </div>`;
+   const buttons=Array.from(el.querySelectorAll('[data-pg]'));
+   const selectors=Array.from(el.querySelectorAll('[data-pg-field]'));
+   for(const b of buttons)b.onclick=()=>press(b.dataset.pg);
+   for(const select of selectors)select.onchange=()=>{
+    const key=select.dataset.pgField,value=choices[key][Number(select.value)];
+    if(used||value===undefined||value===code[key])return;
+    history.push(code);
+    revise({...code,[key]:value})
+   };
+   if(focus){
+    const next=focus.pgField?selectors.find(s=>s.dataset.pgField===focus.pgField):buttons.find(b=>b.dataset.pg===focus.pg);
+    (next||buttons[0]).focus({preventScroll:true})
+   }
+  }
+  draw()
+ }
+})();
+
+</script>
 <script>
 'use strict';
 const E=Sim,$=id=>document.getElementById(id),panel=$('panel'),body=$('body'),key='garage.1977.v1',portable=document.documentElement.hasAttribute('data-portable');
@@ -1382,12 +2819,13 @@ function valid(o){
  if(!['hard','goal','lab','bench','line','clock'].every(k=>choice(o[k]))||!nat(o.staff,3)||![1,3,8].includes(o.speed)||!list(o.roles,6,pct))return false;
  if(!Array.isArray(o.books)||o.books.length>60||!o.books.every(x=>obj(x)&&num(x.n)&&txt(x.why)&&num(x.bal)&&nat(x.day,o.day)))return false;
  if(!Array.isArray(o.marks)||!o.marks.every(txt)||![o.lastSale,o.badge].every(x=>x===null||txt(x)))return false;
- if(!obj(o.skills)||!Object.entries(o.skills).every(([k,x])=>/^(shooter|racer|puzzle)-[01]$/.test(k)&&obj(x)&&pct(x.quality)&&txt(x.technique)))return false;
+ if(!obj(o.skills)||!Object.entries(o.skills).every(([k,x])=>/^(shooter|racer|puzzle)-[01](-[012])?$/.test(k)&&obj(x)&&pct(x.quality)&&txt(x.technique)&&(x.mastered===undefined||typeof x.mastered==='boolean')))return false;
  if(!Array.isArray(o.library)||!(o.report===null||nat(o.report,o.library.length)))return false;
  const {p,t,library}=o,latest=library[0],capacity=2+2*o.line;
  if((p!==null&&!obj(p))||(t!==null&&!obj(t))||(o.bankrupt&&t))return false;
  function project(x,no,n){
-  return obj(x)&&x.no===no&&nat(x.parent,no-1)&&(x.board===undefined||nat(x.board,1))&&txt(x.title)&&num(x.seed)&&nat(x.start,o.day)&&nat(x.expense)&&
+  return obj(x)&&x.no===no&&(x.rebate===undefined||nat(x.rebate,160))&&(x.trial===undefined||choice(x.trial))&&
+   ['designMaster','codeMaster','handsOn'].every(k=>x[k]===undefined||typeof x[k]==='boolean')&&nat(x.parent,no-1)&&(x.board===undefined||nat(x.board,1))&&txt(x.title)&&num(x.seed)&&nat(x.start,o.day)&&nat(x.expense)&&
    ['genre','audience','feature','art','audio','briefMarket'].every(k=>choice(x[k]))&&
    list(x.steps,n,txt)&&list(x.records,Math.min(2,n),txt)&&list(x.scores,[0,1,2,4,4][n],pct)&&
    (n===4?nat(x.fix,3):x.fix===-1)
@@ -1404,6 +2842,46 @@ function valid(o){
   nat(x.end,o.day)&&x.end>=x.start&&num(x.net)&&['sold','stock','backlog','fans','receipts'].every(k=>nat(x[k]))&&
   (x.route==='license'?x.stock===0&&x.backlog===0&&x.sold===x.demand:x.sold+x.stock===x.qty)))return false;
  if(t&&(!txt(t.title)||!nat(t.total,16)||!nat(t.days,t.total)||!t.days))return false;
+ if(t?.stop!==undefined&&(!p||t.next!=='style'||p.trial!==undefined||t.stop!==Math.floor(t.total/2)||t.days<t.stop))return false;
+ // Accept original garage saves as a unit. New saves must contain a complete
+ // home division, with no dangling catalog entries or simultaneous jobs.
+ const fields=['studio','kit','ports','port','portReport'];
+ if(fields.some(k=>k in o)){
+  const {studio,kit,ports,port,portReport}=o;
+  if(typeof studio!=='boolean'||!choice(kit)||!Array.isArray(ports)||ports.length>library.length*2||
+    (studio?library.length<2:kit!==0||ports.length!==0||port!==null)||
+    (portReport!==null&&(!ports.length||portReport!==ports.length||port||p)))return false;
+  const seen=new Set(),exclusive=new Set();
+  function cartridge(x,no,done){
+   if(!obj(x)||x.no!==no||!nat(x.source,library.length)||!x.source||!nat(x.platform,1)||x.platform>kit||
+     !choice(x.edition)||!pct(x.quality)||!txt(x.technique)||!txt(x.detail)||!num(x.seed)||
+     !nat(x.start,o.day)||x.start<library[library.length-x.source].end||!nat(x.expense)||!nat(x.fee)||
+     !nat(x.days,13)||x.days<5||x.fee>x.expense||typeof x.delegated!=='boolean')return false;
+   const key=x.source+'-'+x.platform;
+   if(seen.has(key)||exclusive.has(x.source)||(x.route===1&&seen.has(x.source+'-'+(1-x.platform))))return false;
+   seen.add(key);if(x.route===1)exclusive.add(x.source);
+   if(done?x.stage!=='released':!['adapt','deal','shipping'].includes(x.stage))return false;
+   if(x.stage!=='adapt'&&(!rating(x.rating)||!list(x.rev,2,r=>Array.isArray(r)&&r.length===3&&txt(r[0])&&rating(r[1])&&txt(r[2]))))return false;
+   if(x.stage==='adapt'||x.stage==='deal')return x.route===undefined;
+   if(!choice(x.route)||!nat(x.lo)||!nat(x.hi)||!nat(x.demand,x.hi)||x.demand<x.lo||
+    ![5,7,9].includes(x.unit)||!nat(x.feeOnSigning,1070)||x.spent!==x.qty*x.unit)return false;
+   if(x.route===2?(![60,120,200].includes(x.qty)||![20,25,30].includes(x.price)||x.feeOnSigning!==0||x.royalty!==0):
+    (x.qty!==0||x.price!==25||!x.feeOnSigning||![3,4,6,7].includes(x.royalty)))return false;
+   if(!done)return true;
+   return nat(x.end,o.day)&&x.end===x.start+x.days+4&&nat(x.sold)&&nat(x.fans)&&nat(x.receipts)&&nat(x.clearance)&&num(x.net)&&
+    x.sold===(x.route===2?Math.min(x.qty,x.demand):x.demand)&&x.clearance===(x.route===2?(x.qty-x.sold)*2:0)&&
+    x.receipts===(x.route===2?x.sold*x.price+x.clearance:x.feeOnSigning+x.sold*x.royalty)&&x.net===x.receipts-x.expense-x.spent
+  }
+  if(!ports.every((x,i)=>cartridge(x,ports.length-i,true)))return false;
+  if(port!==null){
+   if(p||!cartridge(port,ports.length+1,false))return false;
+   if(o.bankrupt)return !t;
+   if(port.stage==='deal')return !t&&o.day===port.start+port.days;
+   const adapting=port.stage==='adapt';
+   return !!t&&t.next===(adapting?'portDeal':'portSale')&&t.total===(adapting?port.days:4)&&
+    o.day===port.start+(adapting?0:port.days)+t.total-t.days
+  }
+ }
  if(!p){
   if(!t)return true;
   if(t.next==='job')return (t.total===6&&t.reward===260)||(t.total===16&&t.reward===610);
@@ -1417,7 +2895,7 @@ function valid(o){
  return p.route===undefined
 }
 try{const x=JSON.parse(localStorage.getItem(key));if(valid(x))s=x}catch{}
-s=s||E.fresh();let paused=!!s.t;
+s=E.migrate(s||E.fresh());let paused=!!s.t;
 function save(){try{localStorage.setItem(key,JSON.stringify(s));storeOk=true}catch{storeOk=false}}
 function toast(msg){const e=$('toast');clearTimeout(timer);e.textContent=msg;e.classList.add('up');timer=setTimeout(()=>e.classList.remove('up'),2600)}
 function sound(i=3){
@@ -1428,21 +2906,55 @@ function sound(i=3){
  n.frequency.exponentialRampToValueAtTime([155,1350,34,320,895][i],t+d);g.gain.setValueAtTime(.038,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
  n.connect(g);g.connect(audio.destination);n.start(t);n.stop(t+d)}catch{}
 }
-function show(name,head,html){
- clearInterval(reveal);modal=name;$('head').textContent=head;body.innerHTML=html;body.scrollTop=0;
- if(!panel.open){panel.showModal();document.body.style.overflow='hidden'}$('close').focus({preventScroll:true})
+// Keep the live nodes when drilling down. Text edits, focusable controls,
+// event handlers and partially solved workshops survive Back.
+let trail=[],resumePanel=null;
+function panelFrame(){
+ return {modal,head:$('head').textContent,nodes:body.childNodes?Array.from(body.childNodes):null,html:body.innerHTML,
+  top:body.scrollTop,day:s.day,project:s.p,portDraft,work:body.dataset?.work}
 }
-function hide(){clearInterval(reveal);if(panel.open)panel.close();modal='';document.body.style.overflow='';body.innerHTML='';page='studio'}
-panel.addEventListener('cancel',e=>{e.preventDefault();leave()});
-function scene(){window.drawGarage($('garage'),{...s,releases:s.library.length,working:!!s.t&&!paused},performance.now()/1000)}
+function restorePanel(f){
+ modal=f.modal;$('head').textContent=f.head;
+ if(f.nodes)body.replaceChildren(...f.nodes);else body.innerHTML=f.html;
+ body.scrollTop=f.top;
+ if(body.dataset)body.dataset.work=f.work||'';
+ $('panelBack').focus({preventScroll:true})
+}
+function goBack(){
+ if(!trail.length)return leave();
+ clearInterval(reveal);
+ if(modal==='work'||modal==='portMap')resumePanel=panelFrame();
+ const last=trail.pop();
+ if(last.day!==s.day){leave();return}
+ restorePanel(last)
+}
+function show(name,head,html){
+ clearInterval(reveal);
+ if(modal&&modal!==name){
+  if(trail.at(-1)?.modal===name){goBack();return}
+  if(trail.length>=16)trail.shift();
+  trail.push(panelFrame())
+ }
+ modal=name;$('head').textContent=head;body.innerHTML=html;body.scrollTop=0;
+ if(body.dataset)body.dataset.work='';
+ if(!panel.open){panel.showModal();document.body.style.overflow='hidden'}$('panelBack').focus({preventScroll:true})
+}
+function hide(){
+ clearInterval(reveal);trail=[];resumePanel=null;
+ if(panel.open)panel.close();modal='';document.body.style.overflow='';body.innerHTML='';page='studio'
+}
+panel.addEventListener('cancel',e=>{e.preventDefault();goBack()});
+function scene(){(s.studio?window.drawStudio:window.drawGarage)($('garage'),{...s,ports:s.ports.length,releases:s.library.length,working:!!s.t&&!paused},performance.now()/1000)}
 function render(){
  $('name').textContent=s.name;
  $('cash').innerHTML=icon('cash')+(s.cash<0?'−':'')+'$'+short(Math.abs(s.cash));$('fans').innerHTML=icon('heart')+short(s.fans);
  $('date').innerHTML=icon('date')+E.date(s).replace(',','');
  $('top').innerHTML='<button data-act="sound" aria-label="'+(s.muted?'Turn on sound':'Mute sound')+'">'+icon(s.muted?'muted':'sound')+'</button><button data-act="menu" aria-label="Menu and saves">'+icon('menu')+'</button>';
- $('location').textContent='Garage '+(1+s.bench+s.lab+s.line)+' / '+(s.staff+1)+' crew';
+ $('place').className=s.studio?'loft':'';
+ $('garage').ariaLabel=s.studio?'Your loft studio and cartridge lab':'Your arcade development garage';
+ $('location').textContent=(s.studio?'Brick loft':'Garage '+(1+s.bench+s.lab+s.line))+' / '+(s.staff+1)+' crew';
  $('nav').innerHTML=['studio','build','games','market'].map(id=>button(icon(id)+id,id,id===page?'active':'')).join('');
- $('strip').innerHTML=button(icon('person')+' Team & roles','roles','')+button(icon('cash')+' '+money(E.cost(s))+' / day','ledger','')+button('Guide','guide','');
+ $('strip').innerHTML=button(icon('person')+' Team & roles','roles','')+button(icon('cash')+' '+money(E.cost(s))+' / day','ledger','')+(E.timeForBench(s)?button('Rebate ›','benchWork','rebate'):button('Guide','guide',''));
  $('home').innerHTML=mainCard()+(!storeOk?small('Storage unavailable. Export your save before leaving.'):'');scene()
 }
 function badge(){
@@ -1451,21 +2963,35 @@ function badge(){
 function mainCard(){
  if(s.bankrupt)return line('Insolvent','Studio closed')+'<h1>Out of credit</h1><p>Your balance dropped below the supplier credit limit. Keep your techniques and open a new company in 30 days.</p>'+btn('Review accounts','ledger')+btn('Start over with skills','recover','main');
  const p=s.p,t=s.t,g=s.library[0],m=E.market(s);
- if(t)return line(icon('clock')+(paused?'Paused':'In production'),t.days+' days left')+(p?hero(p,t.title):'<h1>'+esc(t.title)+'</h1>')+bar(t.total-t.days,t.total,'working')+
- row('Days booked',(t.total-t.days)+' / '+t.total)+small('Remaining overhead '+money(t.days*E.cost(s))+(t.reward?' · Payment '+money(t.reward):'')+'. Skipping spends the same days and money.')+
- three([1,3,8],n=>btn(n+'×','speed:'+n,s.speed===n&&!paused?'sel':''))+two(btn(paused?'Resume':'Pause','pause'),btn('Finish now','skip','main'))+(s.cash-t.days*E.cost(s)<-180?small('Warning! This shift could exceed your $180 credit limit.'):'');
+ if(t){
+  const due=E.trialDue(s),days=t.days-(t.stop||0),stage=p?stages.indexOf(p.stage):-1;
+  const note=p&&stage<2?p.records[stage]:'';
+  const next=t.stop?'prototype test':p?['programming','art & sound','testing','distribution','sales'][stage]:t.next==='portDeal'?'publisher offers':'results';
+  return line(icon('clock')+(due?'Decision ready':paused?'Paused':'In production'),t.days+' days left')+
+   (p?hero(p,t.title):s.port?hero(Home.source(s,s.port.source),t.title):'<h1>'+esc(t.title)+'</h1>')+
+   bar(t.total-t.days,t.total,'working')+
+   (note?small('<b>'+p.scores[stage]+'% '+(stage?'engineering':'design')+'</b>'+(p[stage?'codeMaster':'designMaster']?' · Mastered, saved 2 days':'')+'<br>'+esc(note)):'')+
+   (due?btn('Choose a field test','field','main')+small('Work is paused. Use the prototype for instructions, an operator demo or neither.'):
+    small('Next up · '+next+' in '+days+' days. Overhead '+money(days*E.cost(s))+' at any speed.')+
+    two(btn(paused?'Resume':'Pause','pause'),btn('Next decision','skip','main'))+
+    (t.stop?btn('Plan the field test now','field','slim'):'')+
+    three([1,3,8],n=>btn(n+'×','speed:'+n,s.speed===n&&!paused?'sel':''))+
+    (E.timeForBench(s)?button(line('While the team works','Up to $160')+'<b>Earn a parts rebate ›</b>'+small('Optional board puzzle. Offer ends when art is finished.'),'benchWork','ticket'):p?.rebate?small('Parts rebate earned · '+money(p.rebate)):''))+
+   (s.cash-t.days*E.cost(s)<-180?small('Warning! This shift could exceed your $180 credit limit.'):'')
+ }
  if(p){
   let i=stages.indexOf(p.stage);
   return line(steps[i],(i+1)+' / 5')+hero(p,brief(p).features[p.feature])+bar(i+1,5)+
-  '<p>'+['Arrange the opening so players learn the trick before the challenge.','Fit features on your arcade board. Watch both hardware limits.','Pick the cabinet art and audition the warning effects.','Read the test results. Decide what deserves one last pass.','Manufacture a batch or take a licensing deal. Compare the cash at risk.'][i]+'</p>'+
-  btn(['Plan the opening','Wire the board','Direct the style','Review findings','Choose a deal'][i],'task','main')+
+  '<p>'+['Arrange the opening so players learn the trick before the challenge.','Edit the rules, run examples and find the line behind each failed test. A perfect program saves two days.','Pick the cabinet art and audition the warning effects.','Read the test results. Decide what deserves one last pass.','Manufacture a batch or take a licensing deal. Compare the cash at risk.'][i]+'</p>'+
+  btn(['Plan the opening','Program the game','Direct the style','Review findings','Choose a deal'][i],'task','main')+
   '<div class="row"><span class="small">Project cost '+money(p.expense)+'</span>'+flat('Project file','file')+'</div>'
  }
+ if(s.port||s.portReport)return homeStatus();
  if(g&&s.report)return line('Release report',g.rating.toFixed(1)+' / 10')+hero(g,g.route==='make'?'Manufactured':'Licensed')+row('Receipts',money(g.receipts),'good')+row('Project cash result',money(g.net),g.net<0?'bad':'good')+small(outlook(g))+btn('Read the reviews','report','main')+flat('Return to studio','dismiss');
  const end=g?(g.stock||g.backlog?btn(g.backlog?'Fill '+g.backlog+' orders':'Clear '+g.stock+' in stock','orders'):flat('View last release','report')):small('Start with a garage, a workbench and one unfinished arcade cabinet.');
- return line('Studio floor',g?'Release '+(g.no+1):'Year '+(new Date(Date.UTC(1977,0,1+s.day)).getUTCFullYear()-1976))+'<h1>'+(g?'What’s next?':'Your first game')+'</h1>'+
+ return line('Studio floor',g?'Arcade '+(g.no+1):'Year '+(new Date(Date.UTC(1977,0,1+s.day)).getUTCFullYear()-1976))+'<h1>'+(g?'What’s next?':'Your first game')+'</h1>'+
  (s.lastSale?'<p class="good">'+esc(s.lastSale)+'</p>':'')+(g?'':end)+btn(icon('plus')+(g?'New project':'Start a project'),'new','main',s.cash<E.base(s))+
- (g?end:'')+(s.cash<E.base(s)?'<p class="bad">You need '+money(E.base(s)-s.cash)+' more for a new game.</p>':'')+
+ (g?careerButton()+end:'')+(s.cash<E.base(s)?'<p class="bad">You need '+money(E.base(s)-s.cash)+' more for a new game.</p>':'')+
  (s.cash<1350?btn('Find contract work','jobs'):'')+
  (g?badge():button(line(icon('market')+' Market watch',m.days+' days')+'<b>'+m.headline+'</b><span class="small extra">Scout the market before committing your budget.</span>','market','ticket'))+(g?'':button(icon('star')+' '+E.ambitions[s.goal].desc,'goals','flat extra'))
 }
@@ -1474,18 +3000,18 @@ function commit(act,msg){
 }
 function leave(){hide();render();checkResult()}
 function profile(open=false){
- show('profile',open?'Open your studio':'Studio profile',line('Garage studio',E.date(s))+entry('Company name','studioName',s.name,19)+entry('Founder','owner',s.owner,18)+select('Career ambition','goal',E.ambitions.map(a=>a.desc),s.goal)+
- (open?select('How do you like to play?','preset',['Hands-on · make the game','Producer · delegate creative work','Director · mix both approaches','Use my existing settings'],s.roles.join()===E.fresh().roles.join()?0:3)+small('You can change roles, difficulty and pace anytime. Your founder handles delegated work until you hire a team.'):'')+btn(open?'Choose a concept':'Save changes','profileSave:'+(open?1:0),'main'))
+ show('profile',open?'Open your studio':'Studio profile',line(s.studio?'Brick loft':'Garage studio',E.date(s))+entry('Company name','studioName',s.name,19)+entry('Founder','owner',s.owner,18)+select('Career ambition','goal',E.ambitions.map(a=>a.desc),s.goal)+
+ (open?select('How do you like to play?','preset',['Hands-on · make the game','Producer · delegate creative work','Director · mix both approaches','Use my existing settings'],s.roles.join()===E.fresh().roles.join()?0:3)+small('You can change roles, difficulty and pace anytime. Delegating uses the founder’s skill until you hire specialists. Hands-on work can beat their score and save time.'):'')+btn(open?'Choose a concept':'Save changes','profileSave:'+(open?1:0),'main'))
 }
 function changeGoal(i){if(s.goal!==i){s.goal=i;s.met=false}}
 function saveProfile(launch){
  s.name=$('studioName').value.trim()||s.name;s.owner=$('owner').value.trim()||s.owner;changeGoal(+$('goal').value);
  if(launch){let n=+$('preset').value;if(n!==3)s.roles=[[100,100,50,50,50,100],[0,0,0,0,0,100],[100,0,50,50,0,50]][n];s.started=true}
- commit();if(launch)newProject()
+ if(launch){save();render();newProject()}else commit()
 }
 function nextTitle(i){let n=s.library.filter(x=>x.genre===i).length;return E.briefs[i].title+(n?' '+(n+1):'')}
 function newProject(parent=0){
- if(s.t||s.p||s.bankrupt||s.cash<E.base(s))return;
+ if(!Home.free(s)||s.cash<E.base(s))return;
  if(!s.started)return profile(true);
  let prev=s.library.find(p=>p.no===parent),genre=prev?prev.genre:E.market(s).hot;
  draft={genre,feature:prev?(prev.feature+1)%3:0,audience:prev?prev.audience:0,board:0,title:prev?prev.title.replace(/ (II|[0-9]+)$/,'').slice(0,16)+' '+(s.library.filter(x=>x.genre===genre).length===1?'II':s.library.filter(x=>x.genre===genre).length+1):nextTitle(genre),parent};
@@ -1503,34 +3029,62 @@ function concept(){
 function budget(){
  draft.title=draft.title.trim()||nextTitle(draft.genre);
  let n=E.base(s,draft.board),total=n+E.cost(s)*(30-2*s.bench)+100,g=s.library[0];
- show('budget','Approve the brief',hero(draft,brief(draft).features[draft.feature])+select('Hardware budget','hardware',['Standard board · $300','Expanded board · $420'],draft.board)+small('The expanded board adds 2 CPU and 2 memory. It also improves engineering quality by 5 points.')+
+ show('budget','Approve the brief',hero(draft,brief(draft).features[draft.feature])+select('Hardware budget','hardware',['Standard board · $300','Expanded board · $420'],draft.board)+small('The expanded board adds 5 engineering points. If you choose the hardware puzzle, it also adds 2 CPU and 2 memory.')+
  box(row('Creative work',money(E.base(s)-300))+row('Prototype parts',money(draft.board?420:300))+row('Due now',money(n))+row('Left after deposit',money(s.cash-n)))+
  small('Budget another '+money(total-n)+' for up to '+(30-s.bench*2)+' studio days and a final fix. Manufacturing is separate. You can license for no parts cost.')+
  (s.cash-total<0?'<p class="bad">Tight budget. Below −$180 your studio goes bankrupt. Consider a contract or a bridge loan first.</p>':'')+
  (g&&(g.stock||g.backlog)?'<p class="bad">Starting this title closes the previous order window. '+(g.backlog?'Unfilled orders expire.':'You lose the opportunity to clear leftover cabinets.')+'</p>'+btn('Handle previous orders','orders'):'')+
- btn('Begin for '+money(n),'begin','main',s.cash<n)+flat('Revise the brief','backBrief'));
+ btn('Begin for '+money(n),'begin','main',s.cash<n)+flat('Revise the brief','back'));
  $('hardware').onchange=()=>{draft.board=+$('hardware').value;budget()}
 }
 function task(){
  if(!s.p||s.t||s.bankrupt)return;
  const p=s.p,i=stages.indexOf(p.stage),b=brief(p);
  if(i<2){
-  let skill=s.skills[E.skillKey(s,i)];
+  let skill=E.memory(s,i),who=s.staff>i?['Designer','Engineer'][i]:s.owner,days=i?9:7-2*s.bench;
   show('task',steps[i],hero(p,steps[i])+
-  '<p>'+(i?'Fit features on the board without exhausting memory or processing power.':'Teach the player how to use '+b.features[p.feature].toLowerCase()+' before testing their skill.')+'</p>'+
-  line('Workshop',levels[s.hard])+btn(i?'Optimize hardware':'Arrange the sequence','work:'+i,'main')+
-  (skill?btn('Reuse '+esc(skill.technique)+' · '+skill.quality+'%','reuse:'+i)+small('Adapting a saved technique saves two days.'):'')+
-  btn('Delegate to '+esc(s.staff>i?['Designer','Engineer'][i]:s.owner),'delegate:'+i)+small('Your crew and equipment determine quality. Handing off a task carries no score penalty.')+flat('Change roles or difficulty','roles'))
+  '<p>'+(i?'Write the rules for '+b.features[p.feature].toLowerCase()+'. Tap code to change it, then run tests to see the results.':'Teach '+b.features[p.feature].toLowerCase()+' before the first real challenge. Test the opening to see where players quit.')+'</p>'+
+  line('Workshop',levels[s.hard])+btn(i?'Write & test the rules':'Arrange the sequence','work:'+i,'main')+
+  small('A perfect solution takes '+(days-2)+' days instead of '+days+', impresses reviewers and can be reused.')+
+  (skill?btn('Reuse '+esc(skill.technique)+' · '+skill.quality+'%','reuse:'+i)+small('Reuse takes '+(days-2)+' days.'):'')+
+  btn('Delegate to '+esc(who),'delegate:'+i)+small('Expected work quality '+E.delegated(s,i)+'% · '+days+' days. Experienced hires improve this result.')+
+  flat('Change roles or difficulty','roles'))
  }else if(i===2){choice={art:p.genre,audio:p.audience};styles()}
  else if(i===3)qa();
  else{deal={route:s.cash>=E.unit(s)?'make':'license',qty:Math.max(1,Math.min(E.cap(s),Math.floor(s.cash/E.unit(s)))),price:900};deals()}
 }
 function work(i){
  const p=s.p;if(!p||s.t)return;
- show('work',i?'Board optimizer':'Design workshop','<div id="workshop"></div>');
- mountWorkshop($('workshop'),{type:i?'tech':'design',genre:brief(p).id,difficulty:s.hard,seed:p.seed,feature:p.feature,board:p.board||0},r=>{
-  if(s.p===p&&!s.t){commit(()=>E.runTask(s,i,r),'Solution saved · '+r.quality+'%');sound(1)}
+ const mode=i?'logic':'opening';
+ show('work',i?'Program the rules':'Design workshop','<div id="workshop"></div>');
+ if(resumePanel?.project===p&&resumePanel.work===mode){restorePanel(resumePanel);resumePanel=null;return}
+ if(body.dataset)body.dataset.work=mode;
+ const mount=i?mountProgramming:mountWorkshop;
+ mount($('workshop'),{type:i?'tech':'design',genre:brief(p).id,difficulty:s.hard,seed:p.seed,feature:p.feature,board:p.board||0},r=>{
+  if(s.p===p&&!s.t&&modal==='work'){
+   const mastery=r.quality===100;
+   commit(()=>E.runTask(s,i,{...r,authored:true}),r.quality+'% · '+(mastery?'Mastered! Saved 2 days':'Technique saved'));sound(1)
+  }
  })
+}
+function benchWork(){
+ if(!E.timeForBench(s))return;
+ const p=s.p;
+ show('benchWork','Parts rebate',small('The supplier refunds up to $160 once per project. Tap parts to add their appeal without exceeding CPU or memory. Tap again to remove them. The clock waits for you.')+'<div id="supplier"></div>');
+ mountWorkshop($('supplier'),{type:'tech',genre:brief(p).id,difficulty:s.hard,seed:p.seed,feature:p.feature,board:p.board||0,rebate:true},r=>{
+  if(s.p===p&&modal==='benchWork'&&E.benchWork(s,r.quality))commit(null,money(p.rebate)+' credited to your project')
+ })
+}
+function fieldTest(){
+ const p=s.p;
+ if(!p||s.t?.stop===undefined)return;
+ const n=p.codeMaster?2:1;
+ show('field','Prototype test',line('One test slot',money(s.cash))+
+  mini(p,brief(p).features[p.feature]+' · Engineering '+p.scores[1]+'%')+
+  small((p.codeMaster?'Every rule passed. Two venues want a demo. ':'One venue wants a demo. ')+(s.lab===2?'Your lab already handles readability.':E.issue(p)[0]))+
+  button(row('<b>Add instructions</b>','$45')+small(s.lab===2?'Already covered by your lab.':E.issue(p)[1]+' This fixes readability and leaves the final test free for another issue.'),'trial:0','choice',s.cash<45||s.lab===2)+
+  button(row('<b>Demo for operators</b>','$75')+small('Add '+n+' guaranteed cabinet order'+(n>1?'s':'')+' to launch demand. You still need to supply the cabinets or license the game.'),'trial:1','choice',s.cash<75)+
+  btn('Keep the cash · No field test','trial:2')+small('You get one choice. Test again in the lab before release.'))
 }
 function styles(){
  const p=s.p,art=['Neon','Orchard','Voltage'],fx=['Pulse','Chime','Crunch'];
@@ -1545,42 +3099,42 @@ function qa(){
  show('qa','Cabinet test',line('One final pass',money(s.cash))+
  '<p>Pick the most important fix. Your choice will reach the critics.</p>'+
  [[...E.issue(p),80],['Heavy scenes slow down input.','Optimize the board to '+b.hard+'.',100],[b.alarm,'Give alarms top priority.',65]].map(([issue,fix,price],i)=>{
- let passed=[s.lab===2,p.scores[1]>=82,p.audio===p.audience||s.lab>0][i];
+ let passed=[s.lab===2||p.trial===0,p.scores[1]>=82,p.audio===p.audience||s.lab>0][i];
  return button(row('<b>'+['Readability','Performance','Audio'][i]+'</b>',passed?'Passed':money(price),'good')+small(passed?'No change needed.':issue+' '+fix),'fix:'+i,'choice',passed)
  }).join('')+small('A fix takes 4 studio days. Signing off unchanged takes 1 day. Overhead is '+money(E.cost(s))+' a day.')+two(btn('Sign off as is','fix:3'),btn('Delegate','fix:-1','dark')))
 }
 function games(){
- show('games','Game shelf',line('Catalog',s.library.length+(s.library.length===1?' release':' releases'))+
+ show('games','Game shelf',homeShelf()+line('Arcade',s.library.length+(s.library.length===1?' release':' releases'))+
  (s.p?mini(s.p,'In development · '+steps[stages.indexOf(s.p.stage)])+btn('Current project','desk'):'')+
- (s.library.map((p,i)=>button(mini(p,p.rating.toFixed(1)+' / 10 · '+money(p.receipts)+' earned · '+p.fans+' fans'),'instant:'+p.no,'choice')+(!i&&!s.p&&!s.t&&!s.bankrupt?two(btn('Sequel','sequel:'+p.no,'slim',s.cash<E.base(s)),p.stock||p.backlog?btn('Orders','orders','slim'):btn('New idea','new','slim',s.cash<E.base(s))):'')).join('')||(!s.p?'<p>Your finished games will appear here with cover art, critic reviews, sales and cash results.</p>'+(!s.bankrupt?btn('Start a project','new','main',!!s.t||s.cash<E.base(s)):''):''))+
- title('Company techniques')+(Object.values(s.skills).map(x=>row(esc(x.technique),x.quality+'%')).join('')||small('Finish a design or programming assignment to save it. Reusing a technique in the same genre shortens development.')))
+ (s.library.map((p,i)=>button(mini(p,p.rating.toFixed(1)+' / 10 · '+money(p.receipts)+' earned · '+p.fans+' fans'),'instant:'+p.no,'choice')+(!i&&Home.free(s)?two(btn('Sequel','sequel:'+p.no,'slim',s.cash<E.base(s)),p.stock||p.backlog?btn('Orders','orders','slim'):btn('New idea','new','slim',s.cash<E.base(s))):'')).join('')||(!s.p?'<p>Your finished games will appear here with cover art, critic reviews, sales and cash results.</p>'+(!s.bankrupt?btn('Start a project','new','main',!!s.t||s.cash<E.base(s)):''):''))+
+ title('Company techniques')+(Object.values(s.skills).map(x=>row(esc(x.technique),x.quality+'%')).join('')||small('Finish a design or programming assignment to save it. Reuse a mastered solution when the mechanic returns to save two days.')))
 }
 function projectFile(){
  let p=s.p;if(!p)return;
- show('file','Project file',hero(p)+box(row('Mechanic',brief(p).features[p.feature])+row('Audience',E.target[p.audience])+row('Hardware',p.board?'Expanded':'Standard')+row('Cost to date',money(p.expense))+row('Days worked',s.day-p.start))+title('Production notes')+(p.steps.length?p.steps.map((x,i)=>box('<b>'+esc(x)+'</b>'+small(esc(p.records[i]||'Approved')))).join(''):small('Your first assignment is ready.'))+btn('Back to work','close','main'))
+ show('file','Project file',hero(p)+box(row('Mechanic',brief(p).features[p.feature])+row('Audience',E.target[p.audience])+row('Hardware',p.board?'Expanded':'Standard')+row('Cost to date',money(p.expense))+row('Days worked',s.day-p.start)+(p.rebate?row('Parts rebate',money(p.rebate)):''))+title('Production notes')+(p.steps.length?p.steps.map((x,i)=>box('<b>'+esc(x)+'</b>'+small(esc(p.records[i]||'Approved')))).join(''):small('Your first assignment is ready.'))+btn('Back to work','close','main'))
 }
 function build(){
- show('build','Expand the garage',line('Cash '+money(s.cash),'Overhead '+money(E.cost(s))+'/day')+
- small(s.t?'Finish the current shift before installing upgrades.':'Improvements show up in your garage. Keep cash for the next game.')+
+ show('build',s.studio?'Expand the studio':'Expand the garage',line('Cash '+money(s.cash),'Overhead '+money(E.cost(s))+'/day')+
+ facilities()+small(s.port?'Finish your port before installing upgrades.':s.t?'Finish the current shift before installing upgrades.':'Improvements appear on the studio floor. Keep cash for the next game.')+
  E.upgrades.map(([k,area,names,prices,desc],i)=>{
  let rank=s[k],cost=E.upgradeCost(s,i);
- return box(line(area,rank+' / '+names.length)+bar(rank,names.length)+small(desc)+(cost?btn(names[rank]+' · '+money(cost),'buy:'+i,'slim',!!s.t||s.cash<cost||s.bankrupt):'<b class="good">Fully upgraded</b>'))
+ return box(line(area,rank+' / '+names.length)+bar(rank,names.length)+small(desc)+(cost?btn(names[rank]+' · '+money(cost),'buy:'+i,'slim',!!s.t||!!s.port||s.cash<cost||s.bankrupt):'<b class="good">Fully upgraded</b>'))
  }).join('')+flat('View finances','ledger'))
 }
 function market(){
  const m=E.market(s);
  show('market','Market watch',line('Arcade report',E.date(s))+'<h2>'+m.headline+'</h2>'+small('Forecast changes in '+m.days+' studio days. Market conditions lock when you sign a deal.')+
  E.briefs.map((x,i)=>box(mini({genre:i,art:0,title:x.label},m.hot===i?'Strong demand':m.rivalGenre===i?'New competition':'Steady demand')+(i===m.rivalGenre?small(m.rival+' is preparing a rival release.'):''))).join('')+
- two(btn('Contracts','jobs','',s.bankrupt),btn('Finances','ledger'))+(!s.t&&!s.p&&!s.bankrupt?btn('Start a project','new','main',s.cash<E.base(s)):''))
+ homeMarket()+two(btn('Contracts','jobs','',s.bankrupt),btn('Finances','ledger'))+(Home.free(s)?btn('Start a project','new','main',s.cash<E.base(s)):''))
 }
 function jobs(){
  show('jobs','Contract work',line('Earn working capital')+small('Take a job between projects. You pay overhead before settlement. A balance below −$180 ends this company.')+
- (s.t||s.p||s.bankrupt?'<p>Finish the current project or shift to take another job.</p>':[6,16].map((d,i)=>box(title(i?'Wire a local arcade':'Repair a cabinet')+row('Gross payment',money(i?610:260))+row('Overhead · '+d+' days',money(d*E.cost(s)))+row('Net',money((i?610:260)-d*E.cost(s)),'good')+btn('Take contract','job:'+i,'dark',s.cash-d*E.cost(s)<-180))).join(''))+flat('View finances','ledger'))
+ (!Home.free(s)?'<p>Finish the current project or shift to take another job.</p>':[6,16].map((d,i)=>box(title(i?'Wire a local arcade':'Repair a cabinet')+row('Gross payment',money(i?610:260))+row('Overhead · '+d+' days',money(d*E.cost(s)))+row('Net',money((i?610:260)-d*E.cost(s)),'good')+btn('Take contract','job:'+i,'dark',s.cash-d*E.cost(s)<-180))).join(''))+flat('View finances','ledger'))
 }
 function ledger(){
  show('ledger','Studio finances',box(row('Cash',money(s.cash))+row('Outstanding loan',money(s.debt))+row('Operating cost per day',money(E.cost(s)))+row('Supplier credit limit','−$180'))+
  small('Below −$180 the studio closes. A $900 loan adds $3 per studio day until repaid. You can borrow or repay between shifts.')+
- (!s.bankrupt?two(btn(s.debt?'Repay $900':'Borrow $900','loan','',!!s.t||!!s.debt&&s.debt>s.cash),btn('Contracts','jobs','',!!s.t||!!s.p)):'')+
+ (!s.bankrupt?two(btn(s.debt?'Repay $900':'Borrow $900','loan','',!!s.t||!!s.debt&&s.debt>s.cash),btn('Contracts','jobs','',!Home.free(s))):'')+
  title('Latest transactions')+(s.books.slice(0,36).map(x=>row('<span class="small">D'+(x.day+1)+' · '+esc(x.why)+'</span>',money(x.n),x.n>0?'good':'')).join('')||small('Opening funds of $2,400. No transactions yet.')))
 }
 function goals(){
@@ -1589,22 +3143,27 @@ function goals(){
 }
 function roles(){
  editor=[...s.roles];
- show('roles','Team & roles',line(esc(s.owner)+' + '+s.staff+' staff',money(E.cost(s))+'/day')+small('0% delegates the work. 100% gives you the controls. Between them, your crew handles some projects. Changes apply to upcoming assignments.')+
+ show('roles','Team & roles',line(esc(s.owner)+' + '+s.staff+' staff',money(E.cost(s))+'/day')+small('0% hands every assignment to your team. At 100% you decide each time. Between them, you take that share of projects. Staff improve delegated results. Perfect hands-on work saves time.')+
  E.roles.map((x,i)=>'<label><span class="row">'+x+'<b id="rp'+i+'">'+editor[i]+'%</b></span><input type="range" aria-label="'+x+'" id="role'+i+'" min="0" max="100" step="10" value="'+editor[i]+'"></label>').join('')+
  select('Challenge difficulty','hard',levels,s.hard)+select('Work clock while menus are open','clock',['Pause','Slow to 25%','Keep running'],s.clock)+small('Time advances only during booked shifts. A shift finishing in a menu waits for you to return.')+btn('Apply settings','roleSave','main'));
  E.roles.forEach((_,i)=>$('role'+i).oninput=e=>{$('rp'+i).textContent=e.target.value+'%';editor[i]=+e.target.value})
 }
 function guide(){
- show('guide','How to play',line('Garage Years','1977')+
- title('Make your first game')+small('Tap Start a project. Choose a name, ambition and role. Pick a genre, a signature mechanic and an audience. Check Market before paying for development.')+
+ show('guide','How to play',line('Garage Years','v0.2')+
+ title('Make your first game')+small('Tap Start a project. Back revisits your previous screen. The × closes the window. Paid actions are final. Choose a name, ambition and role. Pick a genre, a signature mechanic and an audience. Check Market before paying for development.')+
  title('Run the team')+small('Use Team & roles to take on just the jobs you want. At 0% your team takes every assignment. At 100% you decide each time. Delegate any workshop or adapt a technique on a later project.')+
- small('Design sets the order of the opening challenges. Engineering fits features into two hardware limits. Choose art and sound, then decide which test finding to fix.')+
- title('Control the clock')+small('Every booked day costs '+money(E.cost(s))+' at your current overhead. Tap Finish now to complete a shift immediately at the same cost. The clock waits at decisions and while you’re away.')+
+ title('Write a rule')+small('Tap a field in the program to edit it. Run tests. Compare the expected result to the actual result and inspect the first failed event. Revise as often as you like. A perfect solution saves two days and earns stronger reviews.')+
+ title('Work during a shift')+small('During design, programming or artwork, tap Earn a parts rebate. Fit components within both limits. The supplier refunds up to $160. Skip to testing and this offer expires.')+
+ title('Try a prototype')+small('When you do hands-on work and keep testing, the clock pauses during programming. Pay for an instruction strip to solve readability, secure orders with a demo or save your cash. Perfect code gets two demo orders instead of one.')+
+ title('Control the clock')+small('Every booked day costs '+money(E.cost(s))+' at your current overhead. Next decision jumps to the next choice at the same cost. Work pauses for a field test even at top speed. The clock waits at decisions and while you’re away.')+
  title('Sell the game')+small('Manufacturing gives you the full price but you pay for every cabinet. License for a guaranteed fee and royalties instead. Fill outstanding orders before a new project closes the sales window.')+
  title('Build your company')+small('Use Build to hire staff or improve the garage. Games holds reviews, techniques and sequel options. Play on after meeting your ambition.')+
+ title('Move into the loft')+small('Ship two arcade titles and save $1,800. Tap Build to move. Rent adds $5 a day. Keep your team, techniques, equipment and open orders.')+
+ title('Bring a game home')+small('Choose a game from your shelf, adapt it for a console and assign moves to the controller. Use the Design, Programming and Business sliders to hand off those steps. Only starting a new arcade title closes arcade orders.')+
+ small('Orchid pays royalties and leaves other platforms open. Summit pays more up front but takes exclusive home rights to that game. Self-publishing puts the cost and profit of every cartridge in your hands.')+
  title('Running short of cash?')+small('Check Finances for a loan, or take a contract through Market between projects. Below −$180, you’ll need to open a fresh studio. You keep your learned techniques.')+btn('Back to studio','close','main'))
 }
-function replaceSave(x){s=x;pending=null;queued=0;paused=!!s.t;delay=0;hide();save();render();window.scrollTo(0,0)}
+function replaceSave(x){s=E.migrate(x);pending=null;queued=0;paused=!!s.t;delay=0;hide();save();render();window.scrollTo(0,0)}
 function manual(i){const pct=s.roles[i];return pct>0&&(pct===100||((s.p.no-1)*37+i*11)%100<pct)}
 function checkResult(){
  if(modal||s.bankrupt)return;
@@ -1613,7 +3172,15 @@ function checkResult(){
   const a=s.badge;s.badge=null;save();sound(4);
   show('milestone','Ambition achieved',line(icon('star')+' Milestone')+'<h1>'+esc(a)+'</h1><p>You did it! Your catalog, technology and cash stay with you. Keep growing the studio.</p>'+btn('Keep playing','close','main')+flat('Choose another ambition','goals'));return
  }
- if(s.t||!s.p)return;
+ if(s.t)return;
+ if(s.port){
+  if(s.port.stage==='deal'&&!Home.manual(s,5)){
+   const o=Home.auto(s);
+   if(o?.can)commit(()=>Home.launch(s,o.route,o.price,o.qty))
+  }
+  return
+ }
+ if(!s.p)return;
  switch(s.p.stage){
   case 'design': if(!manual(0))commit(()=>E.runTask(s,0));break;
   case 'tech': if(!manual(1))commit(()=>E.runTask(s,1));break;
@@ -1623,21 +3190,26 @@ function checkResult(){
  }
 }
 function tick(skip=false){
- if(!s.t||s.bankrupt)return;
+ if(!s.t||s.bankrupt||E.trialDue(s))return;
  const prev=s.library.length,kind=s.t.next;
  E.advance(s,skip?s.t.days:1);
+ if(E.trialDue(s)){
+  paused=true;delay=0;save();render();if(!modal)fieldTest();return
+ }
  if(!s.t){
   delay=0;paused=false;
   if(s.library.length>prev)queued=s.report;
-  if(!s.bankrupt&&(kind==='job'||kind==='restock'))sound(1)
+  if(!s.bankrupt&&(kind==='job'||kind==='restock'))sound(1);
+  if(kind==='portSale'&&s.portReport&&!modal){sound(4);portResults(s.portReport)}
  }
  save();render();checkResult()
 }
 function action(a,b){
  const i=Number(b);
  switch(a){
+  case 'back':goBack();break;
   case 'studio':case 'close':leave();break;
-  case 'build':case 'market':case 'games':hide();page=a;render();({build,market,games})[a]();break;
+  case 'build':case 'market':case 'games':if(!modal){page=a;render()}({build,market,games})[a]();break;
   case 'profile':profile();break;
   case 'profileSave':saveProfile(!!i);break;
   case 'sound':s.muted=!s.muted;save();render();if(!s.muted)sound(1);break;
@@ -1647,16 +3219,18 @@ function action(a,b){
   case 'goal':commit(()=>changeGoal(i));break;
   case 'roles':roles();break;
   case 'roleSave':s.roles=editor;s.hard=+$('hard').value;s.clock=+$('clock').value;commit(null,'Team settings updated');break;
-  case 'desk':if(s.t||s.bankrupt)leave();else if(s.p)task();else if(s.cash<E.base(s))jobs();else newProject();break;
+  case 'desk':if(s.t||s.bankrupt)leave();else if(s.p)task();else if(s.port)portOffers();else if(s.cash<E.base(s))jobs();else newProject();break;
   case 'new':newProject();break;
   case 'sequel':newProject(i);break;
   case 'genre':if(!draft.parent){const auto=!draft.title.trim()||draft.title===nextTitle(draft.genre);draft.genre=i;if(auto)draft.title=nextTitle(i);concept()}break;
   case 'budget':budget();break;
-  case 'backBrief':concept();break;
+  case 'field':fieldTest();break;
+  case 'trial':if(modal==='field'&&E.trial(s,i)){paused=false;delay=0;commit(null,['Instructions added','Operator orders secured','Cash kept'][i])}break;
+  case 'benchWork':benchWork();break;
   case 'begin':commit(()=>{if(E.begin(s,draft))s.lastSale=null});break;
   case 'task':task();break;
   case 'work':work(i);break;
-  case 'reuse':commit(()=>E.runTask(s,i,{reuse:true}));break;
+  case 'reuse':commit(()=>E.runTask(s,i,{reuse:true,interactive:true}));break;
   case 'delegate':commit(()=>E.runTask(s,i));break;
   case 'palette':choice.art=i;styles();break;
   case 'cue':choice.audio=i;sound(i);styles();break;
@@ -1673,15 +3247,15 @@ function action(a,b){
   case 'instant':report(i,true);break;
   case 'dismiss':commit(()=>s.report=null);break;
   case 'orders':orders();break;
-  case 'clear':commit(()=>{if(E.restock(s,0,true))s.report=null});break;
-  case 'restock':commit(()=>{if(E.restock(s,i))s.report=null});break;
+  case 'clear':commit(()=>{if(E.restock(s,0,true))s.report=s.portReport=null});break;
+  case 'restock':commit(()=>{if(E.restock(s,i))s.report=s.portReport=null});break;
   case 'buy':{
    const [k,area,names,,desc]=E.upgrades[i],n=E.upgradeCost(s,i);
    show('buy',names[s[k]],line(area,'Level '+(s[k]+1))+small(desc)+box(row('Current cash',money(s.cash))+row('Cost',money(n))+row('Remaining cash',money(s.cash-n)))+
    (s.cash-n<E.base(s)?small('This leaves you short of the next project deposit. You can take on contract work.'):small('Available as soon as you confirm.'))+
    btn((i===3?'Hire for ':'Buy for ')+money(n),'confirmBuy:'+i,'main')+flat('Back to upgrades','build'));break
   }
-  case 'confirmBuy':if(!s.t&&!s.bankrupt&&modal==='buy')commit(()=>E.upgrade(s,i),'Garage upgraded');break;
+  case 'confirmBuy':if(!s.t&&!s.bankrupt&&modal==='buy')commit(()=>E.upgrade(s,i),'Studio upgraded');break;
   case 'jobs':jobs();break;
   case 'job':if(!s.bankrupt)commit(()=>{if(E.contract(s,!!i))s.report=null});break;
   case 'ledger':ledger();break;
@@ -1690,7 +3264,7 @@ function action(a,b){
   case 'pause':if(s.t){paused=!paused;render()}break;
   case 'speed':if(s.t){s.speed=i;paused=false;save();render()}break;
   case 'skip':tick(true);break;
-  default:saveAction(a,b);
+  default:if(!careerAction(a,b))saveAction(a,b);
  }
 }
 document.addEventListener('click',e=>{
@@ -1705,7 +3279,7 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
 function loop(now){
  const elapsed=Math.min(500,now-last);last=now;
  if(!document.hidden){
-  if(s.t&&!paused){
+  if(s.t&&!paused&&!E.trialDue(s)&&modal!=='benchWork'&&modal!=='field'){
    delay+=elapsed*s.speed*(modal?[0,.25,1][s.clock]:1);
    if(delay>=11000){delay-=11000;tick()}
   }
@@ -1717,7 +3291,238 @@ document.addEventListener('visibilitychange',()=>{last=performance.now();if(docu
 document.addEventListener('DOMContentLoaded',()=>{save();render();checkResult();requestAnimationFrame(loop);prepareOffline()});
 
 </script>
+<script>
+'use strict';
+// Port briefs are drafts until the first paid workday is approved.
+let portDraft;
+function consoleArt(g,k){
+ return '<img class="hardware" alt="'+Home.systems[k]+' console and cartridge" src="'+hardwareArt(k,brief(g).id,g.art)+'">'
+}
+function consoleBanner(g,k,subtitle){
+ return '<div class="release-art">'+consoleArt(g,k)+'<div>'+line(Home.systems[k])+'<h2>'+esc(g.title)+'</h2>'+small(subtitle)+'</div></div>'
+}
+function careerButton(){
+ if(s.studio){
+  const available=s.library.some(g=>[0,1].some(k=>!Home.locked(s,g.no,k)));
+  return available?btn('Port an arcade game','ports','dark'):!s.kit?btn('Unlock Vista 16','build','dark'):flat('Home catalog','ports')
+ }
+ if(s.library.length>=2)return btn('Move to the loft · '+money(Home.moveCost),'move','dark');
+ return flat('Next studio · '+s.library.length+'/2 arcade releases','build')
+}
+function facilities(){
+ const ready=Home.free(s);
+ if(!s.studio)return box(line('Brick loft',Math.min(2,s.library.length)+' / 2 releases')+bar(s.library.length,2)+
+  small('Ship two arcade games to open a cartridge lab. Keep your team and gear. Rent adds $5 a day.')+
+  btn('Tour the loft · '+money(Home.moveCost),'move','slim',s.bankrupt));
+ const price=Home.kits[s.kit];
+ return box(line('Cartridge lab',s.kit+' / 2')+bar(s.kit,2)+
+  (price?small(s.kit?'Press cartridges for $2 less each and highlight compatible button assignments. Ports take two fewer days and cost $35 less.':'Develop for Vista 16 and see controller conflicts as you work. Ports take two fewer days and cost $35 less.')+
+   btn(['Adapter kit','Cartridge press'][s.kit]+' · '+money(price),'kit','slim',!ready||s.cash<price):small('Both platforms ready. Your press cuts the price of every cartridge.'))+
+   btn('Home releases','ports','dark slim'))
+}
+function tour(){
+ const cost=Home.moveCost,missing=cost-s.cash;
+ show('move','Brick loft',line('Second location','Cartridge lab')+'<canvas width="400" height="340" id="tour" aria-label="The loft with your current equipment"></canvas>'+
+  small('Move your whole studio here. Start adapting arcade games for Ember 8, then upgrade for Vista 16. You keep all staff, equipment and open orders.')+
+  box(row('Arcade games shipped',Math.min(2,s.library.length)+' / 2')+row('Moving cost',money(cost))+row('Cash after move',money(s.cash-cost))+row('New daily overhead',money(E.cost(s)+5)))+
+  (!Home.free(s)?small('Finish your current work before moving.'):s.library.length<2?small('Ship '+(2-s.library.length)+' more arcade '+(s.library.length?'game.':'games.')):
+   missing>0?small('Earn another '+money(missing)+' to move.')+btn('Find work','jobs'):
+   s.cash-cost<370?small('You will need a contract or loan before your first port.'):small('The move is permanent. Your first port starts at $370.'))+
+  btn('Move for '+money(cost),'moveNow','main',!Home.free(s)||s.library.length<2||missing>0));
+ drawStudio($('tour'),{...s,releases:s.library.length,ports:0,working:false},0)
+}
+function homeMarket(){
+ if(!s.studio)return small('Home consoles open when you move to the brick loft. Check Build for the requirements.');
+ return box(line('Home consoles')+small('Ember 8 households favor Family night. Vista 16 collectors want Challenge packs. Score attack travels well on both.')+btn('View home catalog','ports','slim'))
+}
+function homeShelf(){
+ if(!s.studio)return '';
+ return line('Home releases',s.ports.length+' shipped')+(s.port?mini(Home.source(s,s.port.source),Home.systems[s.port.platform]+' · In production'):'')+
+  btn('Cartridge lab & reports','ports','dark')
+}
+function homeStatus(){
+ const p=s.port||s.ports[0],g=Home.source(s,p.source);
+ return line(s.port?'Home release':'Cartridge sales',Home.systems[p.platform])+consoleBanner(g,p.platform,Home.editions[p.edition])+
+  (s.port?row('Controller fit',p.quality+'%')+row('Cost so far',money(p.expense))+small('The build is ready. Compare a license, an exclusive and your own print run.')+btn('Review offers','portOffers','main'):
+   row('Cartridges sold',p.sold)+row('Project cash result',money(p.net),p.net<0?'bad':'good')+
+   btn('Read the report','portResults:'+p.no,'main')+flat('Return to studio','dismissPort'))
+}
+function ports(){
+ if(!s.studio)return;
+ const list=s.library.map(g=>{
+  const status=Home.systems.map((name,k)=>Home.locked(s,g.no,k));
+  const ready=Home.systems.filter((_,k)=>!status[k]);
+  const text=ready.length?ready.join(' or '):status.includes('Exclusive')?'Exclusive home rights sold':status.includes('Needs adapter kit')?'Upgrade to port to Vista 16':'Both versions released';
+  return button(mini(g,g.rating.toFixed(1)+' / 10 · '+g.sold+' cabinets')+line(text,ready.length?'›':''),'portGame:'+g.no,'choice',!ready.length||!Home.free(s))
+ }).join('');
+ show('ports','Cartridge lab',line('Pick an arcade title')+small(Home.free(s)?'Keep selling arcade cabinets while you adapt a game for home. Each title can ship once per console.':'Start a new port between projects.')+
+  (s.port&&!s.t&&!s.bankrupt?btn('Review offers','portOffers','main'):'')+list+(!s.kit?flat('Unlock Vista 16 in Build','build'):'')+
+  (s.ports.length?title('Home releases')+s.ports.map(p=>button(consoleBanner(Home.source(s,p.source),p.platform,p.sold+' sold · '+money(p.net)+' net'),'portResults:'+p.no,'choice')).join(''):''))
+}
+function systems(no){
+ const g=Home.source(s,no);
+ if(!g||!Home.free(s))return;
+ show('systems','Choose hardware',hero(g,brief(g).features[g.feature])+
+  line(E.target[g.audience],g.rating.toFixed(1)+' / 10')+
+  two(...Home.systems.map((name,k)=>{
+   const lock=Home.locked(s,no,k),spec=Home.quote(s,k,0);
+   return button(consoleArt(g,k)+'<b>'+name+'</b>'+small(k?'Two buttons. Built for enthusiasts.':'One button. Popular with families.')+
+    small(lock||'From '+money(spec.fee)+' · '+spec.days+' days'),'portSystem:'+no+'-'+k,'choice system',!!lock)
+  }))+(!s.kit?flat('Get the Vista adapter kit','build'):'')+
+  small('Original audience, reviews and cabinet sales all affect demand at home. A publisher exclusive will close the other platform for this title.'))
+}
+function edition(no,k){
+ const g=Home.source(s,no);
+ if(!Home.free(s)||Home.locked(s,no,k))return;
+ const best=Home.recommended(g,k);
+ if(!Home.manual(s,0))return portPlan(no,k,best);
+ show('edition','Design the port',consoleBanner(g,k,'Arcade fans · '+E.target[g.audience])+line('Choose the home edition')+
+  Home.editions.map((name,i)=>{
+   const q=Home.quote(s,k,i);
+   return button(row('<b>'+name+'</b>',money(q.fee)+' · '+q.days+'d')+small(Home.formats[i])+(i===best?'<b class="good">Best audience fit</b>':''),'portEdition:'+[no,k,i].join('-'),'choice')
+  }).join('')+flat('Delegate design','portEdition:'+[no,k,best].join('-')))
+}
+function portPlan(no,k,i){
+ if(!Home.free(s)||Home.locked(s,no,k))return;
+ const g=Home.source(s,no),q=Home.quote(s,k,i);
+ portDraft={no,k,i};
+ const manualCode=Home.manual(s,1),afford=s.cash>=q.fee&&s.cash-q.cost>=-180;
+ show('portPlan','Approve the port',consoleBanner(g,k,Home.editions[i]+(Home.manual(s,0)?'':' · Team pick'))+small(Home.formats[i])+
+  box(row('Due now',money(q.fee))+row(q.days+' days of overhead',money(q.cost-q.fee))+row('Cash before distribution',money(s.cash-q.cost)))+
+  (afford?small(manualCode?'Adapt the cabinet controls to a gamepad. A responsive layout improves reviews and orders.':'Your team will map the controls. Programming is delegated for this port.'):
+   small('You need '+money(Math.max(q.fee-s.cash,q.cost-s.cash-180))+' more to cover this work within your credit limit.')+btn('Find work','jobs'))+
+  (!Home.manual(s,5)?small('Business is delegated. Your producer can fund a print run from reserves or keep both platforms open with Orchid.'):'')+
+  (manualCode?btn('Map the controller','portMap','main',!afford):'')+
+  btn((manualCode?'Delegate & begin':'Begin port')+' · '+money(q.fee),'portTeam',manualCode?'':'main',!afford))
+}
+function portMap(){
+ const draft=portDraft,{no,k,i}=draft,g=Home.source(s,no),q=Home.quote(s,k,i);
+ show('portMap','Map the controller','<div id="pad"></div>'+small('Using your layout starts the port for '+money(q.fee)+'.'));
+ if(resumePanel?.modal==='portMap'&&resumePanel.portDraft===draft){restorePanel(resumePanel);resumePanel=null;return}
+ mountPortWorkshop($('pad'),{genre:brief(g).id,feature:g.feature,difficulty:s.hard,seed:Home.seed(s,no,k),platform:k,kit:s.kit},r=>{
+  if(portDraft===draft&&modal==='portMap')commit(()=>Home.start(s,no,k,i,r),'Controller fit · '+r.quality+'%')
+ })
+}
+function careerAction(a,b){
+ const i=Number(b);
+ switch(a){
+  case 'move':tour();break;
+  case 'moveNow':if(modal==='move')commit(()=>Home.move(s),'Welcome to the brick loft');break;
+  case 'kit':show('kit','Upgrade the lab',line('Level '+(s.kit+1),'Cartridge lab')+row('Cash remaining',money(s.cash-Home.kits[s.kit]))+btn('Install for '+money(Home.kits[s.kit]),'buyKit','main'));break;
+  case 'buyKit':if(modal==='kit')commit(()=>Home.upgrade(s),'Lab upgraded');break;
+  case 'ports':ports();break;
+  case 'portGame':systems(i);break;
+  case 'portSystem':edition(...b.split('-').map(Number));break;
+  case 'portEdition':portPlan(...b.split('-').map(Number));break;
+  case 'portMap':portMap();break;
+  case 'portTeam':if(modal==='portPlan'){const {no,k,i}=portDraft;commit(()=>Home.start(s,no,k,i))}break;
+  case 'portOffers':portOffers();break;
+  case 'portResults':portResults(i);break;
+  case 'dismissPort':commit(()=>s.portReport=null);break;
+  default:return salesAction(a,b)
+ }
+ return true
+}
 
+</script>
+
+<script>
+'use strict';
+// The unconfirmed print settings stay local to the offer screen. Requote at signing.
+let portSelection;
+function portOffers(route=0,price=25,qty=120){
+ const p=s.port;
+ if(s.p||s.t||s.bankrupt||p?.stage!=='deal')return;
+ const g=Home.source(s,p.source),other=Home.systems[1-p.platform];
+ const offers=Home.deals.map((_,i)=>Home.terms(s,p,i,price,qty));
+ const pick=offers[route],auto=Home.auto(s),own=route===2;
+ if(!pick)return;
+ portSelection={p,route,price,qty};
+ const scroll=modal==='portOffers'?body.scrollTop:0;
+ function card(o,i){
+  const label=Home.deals[i];
+  if(!o)return button(row(label,'Unavailable')+small('Already on '+other+'. Summit needs exclusive rights.'),'portOffer:'+i,'choice offer',true);
+  const range=money(o.low)+(o.high===o.low?'':' to '+money(o.high));
+  const terms=i===2?money(o.unit)+' per copy · Keep the sale price':
+   money(o.feeOnSigning)+' now + '+money(o.royalty)+' per sale';
+  return button(row('<b>'+(route===i?'✓ ':'')+label+'</b>',range,o.low>=0?'good':o.high<0?'bad':'')+
+   small(terms),'portOffer:'+i,'choice offer'+(route===i?' sel':''));
+ }
+ const controls=own?
+  line('Retail price',money(pick.unit)+' to make')+
+  three(Home.prices,n=>btn(money(n),'portPrice:'+n,n===price?'sel slim':'slim'))+
+  line('Print run',money(pick.spent)+' due now')+
+  three(Home.runs,n=>btn(n,'portQty:'+n,n===qty?'sel slim':'slim')):'';
+ const rights=route===1?'<b>Exclusive.</b> Signing rules out a '+other+' release of this game.':
+  (offers[1]?'You keep the '+other+' rights.':'This completes both console releases.');
+ const note=own?'One run only. Leftovers sell for $2 each. ':'The publisher fills every order. ';
+ const warning=pick.can?'':s.cash<pick.spent?
+  'Short by '+money(pick.spent-s.cash)+'. Try fewer copies or a publisher.':
+  'Shipping would take you below the $180 credit limit.';
+ const confirm=own?'Print '+qty+' for '+money(pick.spent):
+  (route===1?'Sign exclusive':'Sign Orchid')+' · Get '+money(pick.feeOnSigning);
+ const delegate=auto.route===2?'Delegate & print '+auto.qty+' for '+money(auto.spent):'Delegate & sign with Orchid';
+ show('portOffers','Home distribution',
+  consoleBanner(g,p.platform,Home.editions[p.edition])+
+  line('Estimated net',money(s.cash)+' cash')+offers.map(card).join('')+
+  controls+
+  box(row('Expected demand',pick.lo+'–'+pick.hi+' copies')+
+   row('Cash before sales',money(pick.beforeSale),pick.beforeSale<0?'bad':'')+
+   small('Net includes '+money(p.expense)+' spent so far and '+money(pick.days*E.cost(s))+' for '+pick.days+' shipping days.')+
+   small(note+rights),'offer')+
+  (warning?'<p class="bad">'+warning+'</p>'+(!s.debt&&s.cash+900>=pick.spent?flat('Review the $900 loan','ledger'):''):'')+
+  btn(confirm,'portShip','main',!pick.can)+
+  btn(delegate,'portAuto','slim',!auto.can));
+ body.scrollTop=scroll
+}
+
+function portResults(no=s.portReport){
+ const p=s.ports.find(x=>x.no===no);
+ if(!p)return;
+ const g=Home.source(s,p.source),own=p.route===2,other=Home.systems[1-p.platform];
+ const rights=p.route===1?'Summit has exclusive home rights. No '+other+' release.':
+  s.ports.some(x=>x.source===p.source&&x.platform!==p.platform)?'Available on both home consoles.':
+  s.port?.source===p.source?'Your '+other+' edition is in production.':
+  'You kept the '+other+' rights.'+(!s.kit?' The adapter kit unlocks that console.':'');
+ const units=own?p.sold+' of '+p.qty:p.sold;
+ const flow=own?
+  row('Sales at '+money(p.price),money(p.sold*p.price))+
+  (p.clearance?row('Cleared '+(p.qty-p.sold)+' at $2',money(p.clearance)):''):
+  row('Signing fee',money(p.feeOnSigning))+row('Royalties at '+money(p.royalty),money(p.sold*p.royalty));
+ const note=!own?'':p.clearance?'All remaining copies went to clearance. ':
+  p.demand>p.sold?'Sold out. '+(p.demand-p.sold)+' buyers missed out. ':'Sold the entire run. ';
+ const reviews=p.rev.map(([name,score,quote])=>'<div class="critic">'+
+  row('<b>'+esc(name)+'</b>','<span class="score">'+score.toFixed(1)+'</span>')+
+  small('“'+esc(quote)+'”')+'</div>').join('');
+ show('portResults','Home release',
+  consoleBanner(g,p.platform,Home.editions[p.edition])+
+  box(line(Home.deals[p.route],'+'+p.fans+' fans')+
+   row('Cartridges sold',units)+flow+row('Total receipts',money(p.receipts))+
+   (own?row('Print run',money(-p.spent)):'')+
+   row('Adaptation & overhead',money(-p.expense))+
+   row('Project cash result',money(p.net),p.net<0?'bad':'good')+
+   small(note+rights),'offer'+(p.net>=0?' positive':''))+
+  line('Press average',p.rating.toFixed(1)+' / 10')+reviews+
+  box(line('Controller layout',p.quality+'%')+'<b>'+esc(p.technique)+'</b>'+small(esc(p.detail)),'offer')+
+  btn('Return to studio','dismissPort','main'))
+}
+
+function salesAction(a,b){
+ if(!['portOffer','portPrice','portQty','portShip','portAuto'].includes(a))return false;
+ const p=s.port;
+ if(modal!=='portOffers'||p?.stage!=='deal'||p!==portSelection?.p||s.bankrupt||s.t||s.p)return true;
+ const {route,price,qty}=portSelection,n=Number(b);
+ if(a==='portOffer')portOffers(n,price,qty);
+ else if(a==='portPrice'&&route===2)portOffers(route,n,qty);
+ else if(a==='portQty'&&route===2)portOffers(route,price,n);
+ else if(a==='portShip'||a==='portAuto'){
+  const o=a==='portAuto'?Home.auto(s):Home.terms(s,p,route,price,qty);
+  if(o?.can)commit(()=>Home.launch(s,o.route,o.price,o.qty),Home.deals[o.route]+' · Shipping in '+o.days+' days');
+ }
+ return true
+}
+
+</script>
 <script>
 'use strict';
 // The forecast is public. Actual orders are revealed only after shipping.
@@ -1762,6 +3567,7 @@ function deals(){
  show('deal','Distribution',line('Cash '+money(s.cash),'4 days · '+money(4*E.cost(s)))+
   two(btn('Manufacture','route:make',lic?'slim':'sel slim'),btn('License','route:license',lic?'sel slim':'slim'))+
   controls+
+  (s.p.trial===1?small('Includes '+(s.p.codeMaster?'two guaranteed demo orders.':'one guaranteed demo order.')):'')+
   box(row('Expected orders',range(pick.lo,pick.hi))+
    (lic?'':row('Parts due now',money(make.parts)))+
    row('Cash before sales',money(pick.floor),pick.floor<0?'bad':'')+small(recovery))+
@@ -1788,20 +3594,20 @@ function autoShip(){
 }
 function outlook(g){
  if(g.route==='license')return 'Partner sales earned '+money(g.up)+' up front and '+money(g.sold*g.royalty)+' in royalties.';
- if(g.backlog)return g.backlog+' more orders. Fill them before you start a new game.';
- if(g.stock)return g.stock+' left in stock. Clear them before you start a new game.';
+ if(g.backlog)return g.backlog+' more orders. Fill them before the next arcade project.';
+ if(g.stock)return g.stock+' left in stock. Clear them before the next arcade project.';
  if(g.sold>g.demand)return 'You cleared the unsold stock. The full batch is accounted for.';
  return 'Every cabinet sold. All orders are filled.'
 }
 function report(no=0,instant=false){
  const g=no?s.library.find(x=>x.no===no):s.library[0];
  if(!g)return;
- const current=g===s.library[0]&&!s.p&&!s.t&&!s.bankrupt,lic=g.route==='license';
+ const current=g===s.library[0]&&Home.free(s),lic=g.route==='license';
  const open=current&&(g.stock||g.backlog),cleared=lic?0:Math.max(0,g.sold-g.demand);
  const headline=lic?'Licensed':'Manufactured';
  const mood=g.aligned?' liked the signature mechanic.':' wanted a different mechanic.';
  const market=g.market.hot===g.genre?'Market buzz helped demand.':g.market.rivalGenre===g.genre?'Another studio split the audience.':'';
- const history=!current&&(g.stock||g.backlog)?(g===s.library[0]&&!s.p&&s.t?'Orders are on hold during this shift.':'The order window has closed.'):outlook(g);
+ const history=!current&&(g.stock||g.backlog)?(g===s.library[0]&&!s.p&&(s.t||s.port)?'Orders are on hold during this shift.':'The order window has closed.'):outlook(g);
  show('report',g.title,hero(g,headline+' · Release '+g.no)+'<div id="critics" aria-live="polite"></div><div id="totals"></div>');
  const critics=$('critics'),totals=$('totals');
  let i=0;
@@ -1813,15 +3619,18 @@ function report(no=0,instant=false){
     row('Built',g.qty)+row('Sold at '+money(g.price),g.sold-cleared)+(cleared?row('Cleared at '+money(Math.floor(g.unit*.7)),cleared):'')+
     row('Stock remaining',g.stock)+row('Unfilled orders',g.backlog))+
    row('Total receipts',money(g.receipts),'good')+
+   (g.rebate?row('Supplier rebate applied',money(g.rebate),'good'):'')+
    row('Development & overhead',money(g.expense))+
    (lic?'':row('Manufacturing',money(g.receipts-g.net-g.expense)))+
    row('Project cash result',money(g.net),g.net<0?'bad':'good')+small(history),g.net>=0?'positive':'')+
    '<div style="display:grid;gap:12px;margin-top:14px">'+
    (open?btn(g.stock?'Clear stock':'Fill '+g.backlog+' orders','orders','main'):'')+
+   (g.designMaster||g.codeMaster?box(line('Workshop impact')+small((g.designMaster?'Perfect opening. The design critic rewarded your pacing. ':'')+(g.codeMaster?'Every rule passed. Arcade Desk rewarded your code. ':''))):'')+
+   (g.trial===1?small('The operator demo added '+(g.codeMaster?'two guaranteed orders.':'one guaranteed order.')):'')+
    title('Audience report')+small(esc(E.target[g.audience])+mood+' '+
     (g.fatigue?'Your last game felt too similar. ':'')+
     (g.clear?'The opening made the rules clear. ':'New players missed the first lesson. ')+market)+
-   (current?btn('Return to studio','dismiss',open?'':'main'):btn('Back to catalog','games'))+'</div>'
+   (current?careerButton():'')+(current?btn('Return to studio','dismiss',open?'':'main'):btn('Back to catalog','games'))+'</div>'
  }
  function one(){
   const [name,score,quote]=g.rev[i++];
@@ -1837,7 +3646,7 @@ function report(no=0,instant=false){
 }
 function orders(){
  const g=s.library[0];
- if(!g||s.p||s.t||s.bankrupt||g.route!=='make')return;
+ if(!g||!Home.free(s)||g.route!=='make')return;
  if(g.stock){
   const each=Math.floor(g.unit*.7),take=each*g.stock;
   show('orders','Clear stock',mini(g,g.stock+' unsold · '+money(g.unit)+' original parts cost each')+
@@ -1850,7 +3659,7 @@ function orders(){
  if(!max)return report();
  show('orders','Fill extra orders',mini(g,g.backlog+' orders at '+money(g.price)+' per cabinet')+
   box(row('Cash available',money(s.cash))+row('Parts per cabinet',money(unit))+row('3 days of overhead',money(charge)))+
-  small('Buy parts now and collect payment in three days. You can repeat batches until the next project starts. Unfilled orders then expire.')+
+  small('Buy parts now and collect payment in three days. You can repeat batches until the next arcade project starts. Unfilled orders then expire.')+
   Array.from({length:max},(_,i)=>{
    const n=i+1,parts=unit*n,net=g.price*n-parts-charge;
    return btn('Ship '+n+' · Pay '+money(parts)+' · Net +'+money(net),'restock:'+n,'',parts>s.cash)
@@ -1871,7 +3680,7 @@ function menu() {
     two(btn('Studio profile', 'profile'), btn('Team & roles', 'roles')) +
     two(btn('Ambitions', 'goals'), btn('Ledger', 'ledger')) +
     btn('How to play', 'guide') +
-    line('Save game', E.date(s)) +
+    line('Garage Years · v0.2', E.date(s)) +
     (storeOk ? small('This browser saves your progress automatically. Export a backup to move your studio to another device.') :
       '<p class="bad">This browser cannot save progress. Export or copy your save before leaving.</p>') +
     two(btn('Export save', 'export', 'dark'), btn('Import save', 'import')) +
@@ -1908,7 +3717,8 @@ function reviewSave(text) {
       row('Founder', esc(incoming.owner)) +
       row('Date', E.date(incoming)) +
       row('Cash', money(incoming.cash)) +
-      row('Releases', incoming.library.length) +
+      row('Arcade titles', incoming.library.length) +
+      (incoming.studio ? row('Home releases',incoming.ports.length) : '') +
       (incoming.p ? row('In development', esc(incoming.p.title)) : '')) +
     '<p>Importing will replace your current save for <b>' + esc(s.name) + '</b>.</p>' +
     btn('Replace current save', 'restore', 'main') +

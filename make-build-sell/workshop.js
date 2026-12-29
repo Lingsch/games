@@ -17,6 +17,18 @@
    ['Shifting gravity','Show the rotation arrow','Turn the board once','Preview falling gems after a turn','Clear the corners in two turns','Award the rotation medal','Rotating grid','Fall previews']
   ]
  };
+ // Tester reactions for each mechanic, before and after learning it.
+ const reactions={
+  'Bank shots':['Was I supposed to hit the wall?','I lined up the bounce and earned the bonus!'],
+  'Rapid fire':['Which button fires a burst?','I caught the whole row in one burst!'],
+  'Gravity wells':['Why did my shot curve?','I bent my shot around the rock!'],
+  'Drift chains':['Where do I start sliding?','I nailed the slide and gained time!'],
+  'Coastal cruise':['Which road takes me to the coast?','That bend led me right to the sunset!'],
+  'Split tracks':['How was I supposed to spot the fork?','I picked my route and beat the record!'],
+  'Chain clears':['Which gems start a chain?','I cleared the row and saw my bonus!'],
+  'Color match':['Which colors go together?','I linked the gems and lit the trophy!'],
+  'Shifting gravity':['Which way does the board turn?','I turned the board and earned my medal!']
+ };
  const css=`
  .wk{--ink:#152949;--teal:#0f786c;--sun:#ffca47;font:500 14px/1.35 system-ui,sans-serif;color:var(--ink);display:grid;gap:9px}
  .wk *{box-sizing:border-box}.wk .wk-head,.wk .wk-stat,.wk .wk-actions{display:flex;gap:7px;align-items:center;justify-content:space-between}
@@ -35,6 +47,17 @@
  .wk .wk-cost{display:block;font-size:13px;font-weight:600;opacity:.8;margin-top:2px}
  .wk .wk-note{background:#f4e8cc;border-radius:6px;padding:8px 10px;font-size:14px}
  .wk .wk-good{background:#d7f3e3;color:#075147}.wk .wk-warn{color:#8a3019;background:#ffe0ce}
+
+ .wk .wk-flow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 4px;font-weight:750;font-size:13px;color:var(--teal)}
+ .wk .wk-guide{font-size:14px}
+ .wk .wk-drop{display:inline-block;padding:4px 6px;border-radius:5px;background:#ffe0ce;color:#8a3019}
+ .wk .wk-result{display:grid;gap:6px}
+ .wk .wk-count{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;font-weight:750}
+ .wk .wk-group{display:grid;grid-template-columns:repeat(20,1fr);gap:2px}
+ .wk .wk-group i{width:100%;max-width:16px;aspect-ratio:4/5;background:var(--teal);clip-path:polygon(22% 0,78% 0,78% 38%,66% 38%,66% 45%,100% 45%,100% 79%,81% 79%,81% 58%,75% 58%,75% 100%,55% 100%,55% 78%,45% 78%,45% 100%,25% 100%,25% 58%,19% 58%,19% 79%,0 79%,0 45%,34% 45%,34% 38%,22% 38%)}
+ .wk .wk-group i.left{background:#c25430}
+ @media(prefers-reduced-motion:no-preference){.wk .wk-group i{animation:wk-show .22s both;animation-delay:calc(var(--n)*15ms)}}
+ @keyframes wk-show{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
  .wk .wk-meters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
  .wk .wk-meter{border:1.5px solid var(--ink);background:#fffdf5;overflow:hidden;border-radius:3px;margin-top:4px;height:11px}
  .wk .wk-meter i{display:block;height:100%;background:var(--teal)}
@@ -64,39 +87,74 @@
    }
   }while(order.join()===route.join());
   const initial=order.slice();
+  const roles=['','Show','Try','Twist','Challenge','Reward'];
+  const flow=route.map(n=>'<span>'+roles[n]+'</span>').join('<span aria-hidden="true">→</span>');
+  let reviewing=false;
   function evaluate(){
-   let errors=0, hint='';
-   for(let i=0;i<count;i++)for(let j=i+1;j<count;j++){
-    if(order[i]>order[j]){
-     errors++;
-     if(!hint)hint='Try “'+m[order[j]]+'” before “'+m[order[i]]+'”.'
-    }
-   }
-   return {quality:Math.max(25,100-errors*[23,14,10][level]),hint}
+   // Each missed prerequisite costs quality. Map the same score to a simulated
+   // group of 20 and show exactly where those testers stopped.
+   const misses=order.map((step,i)=>order.slice(i+1).filter(n=>n<step).length);
+   const errors=misses.reduce((a,b)=>a+b,0);
+   const quality=Math.max(25,100-errors*[23,14,10][level]);
+   const finished=Math.round(quality/5);
+   let total=0;
+   const lost=misses.map(n=>{
+    const left=Math.round(total);
+    if(errors)total+=(20-finished)*n/errors;
+    return Math.round(total)-left
+   });
+   const i=misses.findIndex(n=>n>0);
+   if(i===-1)return {quality,finished,lost,quote:reactions[m[0]][1]};
+   // Correcting the first wrong slot always removes at least one inversion.
+   const j=order.indexOf(route[i]);
+   const quote=order[i]===5?'I got a reward before I earned it.':
+    route[i]===1?reactions[m[0]][0]:
+    route[i]===2?'That got hard fast. I needed a practice run.':
+    'I didn’t see that twist coming. Let me try it first.';
+   const hint='Swap '+(i+1)+' and '+(j+1)+' to '+['','show the move first','give players a practice run','introduce the twist','put the challenge before the reward'][route[i]]+'.';
+   return {quality,finished,lost,quote,hint}
+  }
+  function report(){
+   if(!result)return note('A 100% opening saves 2 days, improves reviews and can be reused.');
+   const {quality,finished,hint,quote}=result;
+   const group=Array.from({length:20},(_,i)=>'<i style="--n:'+i+'" class="'+(i>=finished?'left':'')+'"></i>').join('');
+   return note('<div class="wk-result"><div class="wk-count"><span>Test group · '+finished+'/20 finished</span><span>'+quality+'% quality</span></div>'+
+    '<div class="wk-group" aria-hidden="true">'+group+'</div><div>“'+quote+'”</div>'+
+    '<b>'+(hint||'Save 2 days, improve reviews and reuse this opening.')+'</b></div>',hint?'':'wk-good')
   }
   function draw(){
-   const cards=order.map((step,i)=>item(i,selected===i,i+1,m[step],level===0?['','Teach','Try','','','Reward'][step]:'')).join('');
-   const feedback=result?note('<b>'+result.quality+'% quality</b> · '+(result.hint||'Players learn the rule before the challenge and earn the payoff.'),result.hint?'':'wk-good'):
-    note(selected===-1?'Tap any two moments to swap them. You can test and revise freely.':'Choose another moment to swap with '+(selected+1)+', or tap again to cancel.');
+   const cards=order.map((step,i)=>{
+    const n=result?.lost[i];
+    const badge=n?'<span class="wk-drop" aria-label="'+n+' testers quit here">−'+n+'</span>':level===0?roles[step]:'';
+    return item(i,selected===i,i+1,m[step],badge)
+   }).join('');
+   const guide=selected!==-1?'Tap another moment to swap with '+(selected+1)+', or tap '+(selected+1)+' to cancel.':
+    reviewing?(result.hint?'Red numbers show how many quit at each step.':'All 20 testers made it to the reward!'):
+    'Tap two moments to swap them. Testing is free.';
    view('<div class="wk-head"><b>'+m[0]+'</b><span class="wk-caption">Opening round</span></div>'+
-    '<div>Teach the trick, build up the challenge, then reward the player.</div><div class="wk-choices">'+cards+'</div>'+feedback+
-    (result?actions(action('Revise','revise'),action('Use this opening','use',true)):actions(action('Reset','reset'),action('Test opening','test',true))),key=>{
-     if(key==='use'&&result)return finish({quality:result.quality,technique:m[0]+' opening',detail:result.hint?'Some challenges arrive before players have practiced.':'The opening teaches '+m[0].toLowerCase()+' before raising the stakes.'});
-     if(key==='test'){result=evaluate();selected=-1}
-     else if(key==='revise'){result=null;selected=-1}
-     else if(key==='reset'){order=initial.slice();result=null;selected=-1}
+    '<div class="wk-flow" aria-label="Target order">'+flow+'</div><div class="wk-guide" role="status">'+guide+'</div>'+
+    '<div class="wk-choices">'+cards+'</div>'+report()+
+    (reviewing?actions(action('Revise','revise'),action(result.hint?'Use opening · '+result.quality+'%':'Save perfect opening','use',true)):actions(action('Reset','reset'),action('Test opening','test',true))),key=>{
+     if(key==='use'&&reviewing)return finish({quality:result.quality,technique:m[0]+' opening',
+      detail:result.finished+'/20 testers finished. '+(result.hint?'“'+result.quote+'”':'The opening teaches '+m[0].toLowerCase()+' before raising the stakes.')});
+     if(key==='test'){result=evaluate();reviewing=true;selected=-1}
+     else if(key==='reset'){order=initial.slice();result=null;reviewing=false;selected=-1}
+     else if(key==='revise'){reviewing=false;selected=-1}
      else{
-      result=null;
+      reviewing=false;
       const i=Number(key);
       if(selected===-1)selected=i;
-      else{[order[i],order[selected]]=[order[selected],order[i]];selected=-1}
+      else{
+       if(i!==selected){[order[i],order[selected]]=[order[selected],order[i]];result=null}
+       selected=-1
+      }
      }
      draw()
     })
   }
   draw()
  }
- function tech(view,finish,m,level,random,expanded){
+ function tech(view,finish,m,level,random,expanded,rebate){
   const names=[m[6],m[7],'Input buffer','Sprite cache','Score display','Sound queue','Tile compression'].slice(0,5+level);
   const bonus=expanded?2:0;
   const cpu=8+level+Math.floor(random()*3)+bonus;
@@ -134,7 +192,7 @@
    }).join('');
    view('<div class="wk-head"><b>'+t.appeal+' / '+target+' appeal</b><span class="wk-caption">'+(expanded?'Expanded':'Standard')+' board</span></div>'+
     '<div class="wk-meters">'+meter('CPU',t.c,cpu)+meter('Memory',t.r,mem)+'</div>'+note(text,over?'wk-warn':quality===100?'wk-good':'')+
-    '<div class="wk-choices">'+rows+'</div>'+actions(action('Reset','reset'),action(over?'Over budget':mask?'Use build · '+quality+'%':'Use build','use',true,over||!mask)),key=>{
+    '<div class="wk-choices">'+rows+'</div>'+actions(action('Reset','reset'),action(over?'Over budget':mask?(rebate?'Claim $'+Math.floor(quality*1.6):'Use build · '+quality+'%'):(rebate?'Select parts':'Use build'),'use',true,over||!mask)),key=>{
      if(key==='use'){
       if(over||!mask)return;
       return finish({quality,technique:['Board tuning','Memory packing','Processor routing'][level],
@@ -164,6 +222,6 @@
    if(focus)(buttons.find(b=>b.dataset.wk===focus)||buttons.at(-1)).focus({preventScroll:true})
   };
   if(opts.type==='design')design(view,finish,scenario,level,random);
-  else tech(view,finish,scenario,level,random,opts.board===1)
+  else tech(view,finish,scenario,level,random,opts.board===1,opts.rebate)
  }
 })();

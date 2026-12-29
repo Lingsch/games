@@ -115,3 +115,87 @@ test('validate the pending sale and all released game fields',()=>{
   reject(s,...badSale.map(change=>x=>change(x.library[0])),x=>x.library[0].sold=-1,
     x=>x.library[0].end=null,x=>x.library[0].no=5,x=>x.library[0].rating='8',x=>x.library[0].net=undefined);
 });
+
+require('../ports.js');
+const H = globalThis.Home;
+const authored = {quality:100,authored:true,technique:'Bank shots routine',detail:'8/8 bounced shots scored correctly.'};
+function perfectArcade(s){
+  s.roles[4]=100;
+  assert.ok(E.begin(s,pitch));
+  assert.ok(E.runTask(s,0,authored));E.advance(s,99);
+  assert.ok(E.runTask(s,1,authored));E.advance(s,99);
+  assert.ok(E.trial(s,1));E.advance(s,99);
+  E.style(s,0,0);E.advance(s,99);E.fix(s,0);E.advance(s,99);
+  E.launch(s,'make',2,900);E.advance(s,99);
+  return restore(s)
+}
+test('v0.1 saves migrate once during a running shift without changing balances or assignments',()=>{
+  const previous=E.fresh();
+  E.begin(previous,pitch);E.runTask(previous,0,work);E.advance(previous,2);
+  const old=structuredClone(previous);
+  for(const k of ['studio','kit','ports','port','portReport'])delete old[k];
+  const result=E.migrate(restore(old));
+  assert.deepEqual(previous,result);
+  assert.deepEqual(E.migrate(result),previous);
+  E.advance(result,99);assert.equal(result.p.stage,'tech');
+  reject(result,x=>delete x.kit,x=>x.studio=true,x=>x.t={next:'portSale',title:'Invalid',total:4,days:4})
+});
+
+test('mastery saves time and fast forward stops for exactly one prototype decision',()=>{
+  const s=Object.assign(E.fresh(),{started:true});
+  E.begin(s,pitch);
+  assert.ok(E.runTask(s,0,authored));assert.equal(s.t.total,5);
+  const cash=s.cash;
+  assert.ok(E.benchWork(s,100));assert.equal(s.cash,cash+160);
+  assert.ok(!E.benchWork(s,100));assert.ok(!E.benchWork(s,120));
+  E.advance(s,99);assert.ok(E.runTask(s,1,authored));
+  assert.equal(s.t.total,7);
+  const other=restore(s);
+  E.advance(s,99);
+  assert.ok(E.trialDue(s));const waiting=restore(s);
+  E.advance(s,99);assert.deepEqual(s,waiting);
+  while(!E.trialDue(other))E.advance(other);
+  assert.equal(other.cash,s.cash);assert.equal(other.day,s.day);
+  reject(s,x=>x.t.stop=0,x=>x.p.trial=2,x=>x.p.rebate=1000);
+  assert.ok(E.trial(s,1));assert.ok(!E.trial(s,1));
+  assert.ok(E.trial(other,0));assert.equal(other.cash-s.cash,30);
+  for(const a of [s,other]){
+    E.advance(a,99);E.style(a,0,0);E.advance(a,99);E.fix(a,3);E.advance(a,99);
+    restore(a);
+    assert.ok(!E.benchWork(a,80))
+  }
+  assert.ok(E.assess(other,other.p).clear);
+  const {sales}=E.forecast(s,s.p);
+  assert.equal(sales,E.forecast(s,{...s.p,trial:2}).sales+2);
+  const copy=structuredClone(s);delete copy.p.codeMaster;
+  assert.ok(E.assess(s,s.p).rev[1][1]>E.assess(copy,copy.p).rev[1][1]);
+  E.launch(s,'make',1,900);E.advance(s,99);
+  assert.equal(s.library[0].net,s.cash-2400);
+  assert.ok(E.begin(s,pitch));assert.ok(E.memory(s,1).mastered);
+  restore(s)
+});
+
+test('home release restores on both shifts, during offers and after both platforms ship',()=>{
+  let s=Object.assign(E.fresh(),{started:true});
+  for(let i=0;i<2;i++){
+    s=perfectArcade(s);
+    while(s.library[0].backlog){
+      assert.ok(E.restock(s,Math.min(E.cap(s),s.library[0].backlog)));
+      E.advance(s,99)
+    }
+  }
+  assert.ok(H.move(s));assert.ok(H.upgrade(s));assert.ok(H.upgrade(s));
+  for(const k of [0,1]){
+    assert.ok(H.start(s,1,k,1));
+    reject(s,x=>x.port.platform=3,x=>x.port.source=5,x=>x.port=null,x=>x.t.next='tech');
+    s=resume(s);
+    reject(s,x=>x.port.rev[0]=[],x=>x.port.quality=-1,x=>x.port.days++);
+    assert.ok(H.launch(s,k?2:0,25,120));
+    reject(s,x=>x.port.spent++,x=>x.t.total++,x=>x.port.demand=-2);
+    s=resume(s);
+    reject(s,x=>x.ports[0].net++,x=>x.portReport=42,x=>x.ports[0].end++,x=>x.ports[0].platform=-1)
+  }
+  assert.equal(s.ports.length,2);
+  reject(s,x=>x.ports[0].platform=0,x=>x.ports[1].route=1);
+  E.begin(s,pitch);restore(s);assert.equal(s.portReport,null)
+});

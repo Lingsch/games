@@ -47,3 +47,27 @@ nav button{flex-direction:column;gap:5px;font-size:.875rem;padding:6px 3px 8px}n
 #panel{max-height:calc(100dvh - 14px - env(safe-area-inset-top) - env(safe-area-inset-bottom));width:min(100%,540px);border-bottom-left-radius:0;border-bottom-right-radius:0;margin:auto auto 0}.bar{padding:6px 12px}.bar h2{font-size:1.125rem}#body{padding:16px 15px calc(20px + env(safe-area-inset-bottom));gap:12px}.btn{padding-left:10px;padding-right:10px}#toast{bottom:calc(80px + env(safe-area-inset-bottom))}}
 @media(max-height:735px) and (max-width:760px){.scene{height:33svh;min-height:205px}#home{padding:10px 14px 16px;gap:9px}#home .extra{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+#location{pointer-events:auto;z-index:2;min-height:34px}
+.loft .hot[data-act=desk]{left:37%;top:50%}
+.loft .hot[data-act=games]{left:9%;top:32%}
+.loft .hot[data-act=build]{left:64%;top:29%}
+.hardware{display:block;width:100%;height:auto;image-rendering:pixelated;border:2px solid var(--ink);border-radius:5px}
+.system{padding:7px;gap:7px;min-width:0}
+.system b{font:400 1.04rem var(--pixel)}
+.system:disabled{opacity:.77}
+.release-art{display:flex;align-items:center;gap:14px}
+.release-art img{width:40%}
+.release-art div{flex:1;min-width:0}
+.offer .row{min-height:22px}
+.offer .line{font-size:.82rem}
+#home .ticket{gap:5px}
+#tour{width:100%;max-height:28svh;object-fit:contain;image-rendering:pixelated;background:var(--navy);border-radius:7px}
+#panelBack{min-height:44px;flex-shrink:0;font-size:1rem;padding:8px 10px;background:#294667;border-radius:6px}
+.bar h2{text-align:center;min-width:0}
+@media(max-width:385px){.bar{gap:6px}.bar h2{font-size:1.02rem}#panelBack{padding:7px}}
+
+#strip button.rebate{color:#ffdd83}
+#strip button{white-space:nowrap}
+#panel .bar{flex-shrink:0}
+@media(max-width:360px){#strip{font-size:.815rem;padding-inline:8px}}
+@media(min-width:761px){#place .scene{max-height:100%;min-height:0}#game #home{gap:11px;padding:20px}#home .hero{min-height:88px}}

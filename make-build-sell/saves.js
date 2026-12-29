@@ -8,7 +8,7 @@ function menu() {
     two(btn('Studio profile', 'profile'), btn('Team & roles', 'roles')) +
     two(btn('Ambitions', 'goals'), btn('Ledger', 'ledger')) +
     btn('How to play', 'guide') +
-    line('Save game', E.date(s)) +
+    line('Garage Years · v0.2', E.date(s)) +
     (storeOk ? small('This browser saves your progress automatically. Export a backup to move your studio to another device.') :
       '<p class="bad">This browser cannot save progress. Export or copy your save before leaving.</p>') +
     two(btn('Export save', 'export', 'dark'), btn('Import save', 'import')) +
@@ -45,7 +45,8 @@ function reviewSave(text) {
       row('Founder', esc(incoming.owner)) +
       row('Date', E.date(incoming)) +
       row('Cash', money(incoming.cash)) +
-      row('Releases', incoming.library.length) +
+      row('Arcade titles', incoming.library.length) +
+      (incoming.studio ? row('Home releases',incoming.ports.length) : '') +
       (incoming.p ? row('In development', esc(incoming.p.title)) : '')) +
     '<p>Importing will replace your current save for <b>' + esc(s.name) + '</b>.</p>' +
     btn('Replace current save', 'restore', 'main') +

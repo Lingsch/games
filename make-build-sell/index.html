@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Make, Build, Sell • Garage Years</title>
-<meta name="description" content="You have $2,400, a garage and a dream. Build your first arcade cabinet and grow your own studio.">
+<meta name="description" content="You have $2,400, a garage and a dream. Build arcade cabinets, move into a loft and publish games on home consoles.">
 <meta name="theme-color" content="#152949">
 <link rel="icon" href="bolt.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="app.webmanifest">
-<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="look.css?v=02">
 </head>
 <body>
 <main id="game">
@@ -24,7 +24,7 @@
 <button class="hot" data-act="desk" aria-label="Work on game"></button>
 <button class="hot" data-act="games" aria-label="Your games"></button>
 <button class="hot" data-act="build" aria-label="Upgrade workbench"></button>
-<span id="location"></span>
+<button id="location" data-act="build"></button>
 </div>
 <div id="strip"></div>
 </section>
@@ -32,8 +32,9 @@
 </div>
 <nav id="nav" aria-label="Main"></nav>
 </main>
-<dialog id="panel" aria-labelledby="head"><div class="bar"><h2 id="head"></h2><button data-act="close" id="close" aria-label="Close">×</button></div><div id="body"></div><input type="file" id="upload" accept=".json,application/json" hidden></dialog>
+<dialog id="panel" aria-labelledby="head"><div class="bar"><button data-act="back" id="panelBack" aria-label="Back">‹ Back</button><h2 id="head"></h2><button data-act="close" id="close" aria-label="Close">×</button></div><div id="body"></div><input type="file" id="upload" accept=".json,application/json" hidden></dialog>
 <div role="status" id="toast"></div>
-<script src="engine.js"></script><script src="garage.js"></script><script src="posters.js"></script><script src="workshop.js"></script><script src="icons.js"></script><script src="game.js"></script>
-<script src="deals.js"></script><script src="saves.js"></script></body>
+<script src="engine.js?v=02"></script><script src="ports.js?v=02"></script><script src="garage.js?v=02"></script><script src="studio.js?v=02"></script><script src="posters.js?v=02"></script><script src="workshop.js?v=02"></script><script src="icons.js?v=02"></script>
+<script src="hardware-art.js?v=02"></script><script src="port-workshop.js?v=02"></script><script src="programming.js?v=02"></script><script src="game.js?v=02"></script><script src="career.js?v=02"></script>
+<script src="home-sales.js?v=02"></script><script src="deals.js?v=02"></script><script src="saves.js?v=02"></script></body>
 </html>
