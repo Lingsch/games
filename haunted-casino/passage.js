@@ -31,122 +31,266 @@ const remarks=[
  'I keep my winnings in my coat pocket. Every morning they’re back in the tray.',
  'I can still smell the rain outside. There’s a door here somewhere.'
 ];
-export function passage({stage,panel,save,muted,stepSound,enter,fast}){
- const get=id=>document.getElementById(id), screen=get('walkway'),canvas=get('aisle'),go=get('go'),talk=get('line'),back=get('stepback');
- let scene=null,request=0,hold=0,auto=false,then=0,lastPaint=0,path,info,down,opened=false,distance=0,load=null;
- const set=(el,v)=>{if(el.textContent!==v)el.textContent=v};
- function paint(){
-   if(!opened||document.hidden||!scene)return;
-   scene.draw({floor:info.floor,from:path.id-1,to:path.id,kind:info.kind,
-    progress:path.at,turn:path.turn||0,t:performance.now()/1000,arrived:path.at>=1})
- }
+import {makeRoom,locate,move,nearby,clamp,wrap,visible} from './room.js?v=080';
+const pad=n=>String(n).padStart(3,'0');
+const get=id=>document.getElementById(id);
+const set=(el,v)=>{if(el.textContent!==v)el.textContent=v};
+const bearing=(p,s)=>Math.atan2((s.x+s.nx)/2-p.x,(s.z+s.nz)/2-p.z);
+const distance=(p,s)=>Math.hypot((s.x+s.nx)/2-p.x,(s.z+s.nz)/2-p.z);
+const keys=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight']);
+export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,inspect}){
+ const screen=get('walkway'),stick=get('stick'),nub=get('nub'),go=get('go'),back=get('stepback'),line=get('line');
+ const arrow=get('bearing'),compass=get('compass'),map=get('plan'),tip=get('walkingHelp');
+ let canvas=get('aisle'),path,room,info,focus,other,opened=false,scene=null,loading=false,soft=false;
+ let look=null,thumb=null,sx=0,sy=0,request=0,painted=0,prev=0,changed=false,steps=0,quality=1,slow=0,stamp=0;
+ const pressed=new Set();
+ const blocked=()=>!opened||document.hidden||panel.open||!map.hidden;
+ const interact=()=>nearby(room,path,Math.atan(1/Math.min(1.65,1.55*canvas.clientHeight/canvas.clientWidth)));
+ const chat=()=>room.stations.find(o=>o.id===path.chat);
  function labels(){
-   const arrived=path.at>=1;
-   screen.classList.toggle('talking',!!path.chat);
-   set(get('destination'),info.label);
-   set(get('traveller'),path.chat?info.name:arrived?'At the machine':info.floorStart?'From the lift':'Along the aisle');
-   set(talk,path.chat?'“'+info.speech+'”':auto?'Tap to stop':arrived?'Someone is waiting.':'Tap to walk or drag to move.');
-   set(go,path.chat?'Take a seat':arrived?'Talk':auto?'Stop':'Walk');
-   back.disabled=path.at<=0;
-   set(back,path.chat?'Leave':'Back');
-   get('distance').style.transform='scaleX('+path.at+')';
+   const station=chat();
+   screen.classList.toggle('talking',!!station);
+   const turn=wrap(bearing(path,focus)-path.yaw);
+   const d=distance(path,focus);
+   const heading=Math.round(turn*180/Math.PI);
+   arrow.style.transform='rotate('+heading+'deg)';
+   set(get('metres'),'#'+pad(focus.id)+'   ·   '+d.toFixed(1)+' m');
+   if(station){
+     other=station;
+     const id=station.id, npc=describe(id),cleared=id<focus.id,active=id===focus.id;
+     set(get('traveller'),id===1?'Your first jackpot':npc.name);
+     set(get('destination'),'#'+pad(id)+' · '+npc.title);
+     const comment=id===1?'An empty stool. Three symbols scratched into the armrest.':
+       cleared?['I’ve got this one. Go on, there are still people waiting.','The money’s in your tray. Don’t spend it all upstairs.','I thought I wanted to leave. I can stay a little longer.'][id%3]:
+       speeches[id]||(npc.boss?'That lift has one key. It’s under my hand. You can have it if you beat me.':remarks[(id+info.cast)%remarks.length]);
+     set(line,id===1?comment:'“'+comment+'”');
+     set(get('condition'),active?'':cleared?id===1?'Gate open':'Playing for you':'Unlocks after #'+pad(id-1));
+     set(go,active?'Take a seat':cleared?'Paytable':'Face #'+pad(focus.id));
+     go.ariaLabel=go.textContent;
+     return
+   }
+   other=interact();
+   set(get('nearName'),other?'#'+pad(other.id)+' · '+describe(other.id).title+(other.id<focus.id?' · Cleared':''):'');
+   set(go,other?(other.kind<0?'Inspect':'Talk'):'Face #'+pad(focus.id));
+   go.classList.toggle('near',!!other);
+   go.ariaLabel=other?(other.kind<0?'Inspect':'Talk at')+' #'+pad(other.id):'Face #'+pad(focus.id);
+   if(!stamp)stamp=performance.now();
+   tip.hidden=steps>1.6||performance.now()-stamp>6500
+ }
+ async function start(useSoftware=false){
+   if(loading)return;
+   loading=true;
+   const status=get('walkStatus');status.hidden=false;set(status,'Entering the hall…');
+   try{
+     if(useSoftware){
+       const node=canvas.cloneNode(false);canvas.replaceWith(node);canvas=node;
+       soft=true;quality=.93;
+     }
+     const renderer=useSoftware?await import('./software.js?v=080'):await import('./walk.js?v=080');
+     scene=renderer.floorView(canvas);
+     if(!useSoftware)canvas.addEventListener('webglcontextlost',e=>{
+        e.preventDefault();scene=null;start(true)
+     },{once:true});
+     status.hidden=true;
+     if(opened)paint();
+   }catch(e){
+     scene=null;
+     if(!useSoftware){loading=false;return start(true)}
+     console.warn('Room unavailable',e);
+     set(status,'The hall failed to load. Tap to retry.');status.hidden=false;
+     status.onclick=()=>{loading=false;start(true)}
+   }finally{loading=false}
+ }
+ function paint(){
+   if(!scene||!opened||document.hidden)return;
+   const tm=performance.now();
+   const bob=fast?0:.019*Math.sin(steps*8.3);
+   // The conversation camera never changes the player's position or heading.
+   let {yaw,pitch}=path;
+   const speaker=chat();
+   if(speaker&&speaker.id!==1&&visible(room,path,speaker.nx,speaker.nz)){
+     const dx=speaker.nx-path.x,dz=speaker.nz-path.z;
+     yaw=Math.atan2(dx,dz);
+     pitch=Math.atan2(speaker.kind>=4?.16:0,Math.hypot(dx,dz))-.085
+   }
+   scene.draw({room,x:path.x,y:1.53+bob,z:path.z,yaw,pitch,t:fast?0:tm/1000,
+     target:focus.id,talking:path.chat||0,cast:info.cast,quality});
+   painted=tm;
+   const cost=performance.now()-tm;
+   if(cost>34)slow++;else slow=Math.max(0,slow-.3);
+   if(slow>5&&quality>.65){quality=Math.max(.65,quality-.16);slow=0}
+ }
+ const refresh=()=>{changed=true;if(!request&&!blocked())request=requestAnimationFrame(frame)};
+ function frame(t){
+   request=0;
+   if(blocked())return;
+   const dt=prev?clamp((t-prev)/1000,0,.083):.016;
+   prev=t;
+   const k=key=>pressed.has(key)?1:0;
+   if(!path.chat){
+     const rotation=k('ArrowRight')-k('ArrowLeft');
+     if(rotation){path.yaw=wrap(path.yaw+rotation*dt*2.2);changed=true}
+     const right=k('KeyD')-k('KeyA')+sx,forward=k('KeyW')-k('KeyS')+k('ArrowUp')-k('ArrowDown')+sy;
+     if(right||forward){
+       const scale=dt*(k('ShiftLeft')||k('ShiftRight')?4.6:2.85)/Math.max(1,Math.hypot(right,forward));
+       const ds=move(room,path,right*scale,forward*scale);
+       if(ds>.0001){
+         if(Math.floor((steps+ds)/.75)>Math.floor(steps/.75)&&!fast&&!muted())stepSound();
+         steps+=ds;changed=true
+       }
+     }
+   }
+   const ongoing=pressed.size||thumb||look;
+   if(changed&&(!ongoing||t-painted>=(soft?42:28))){
+     labels();paint();changed=false
+   }
+   if(ongoing||changed)request=requestAnimationFrame(frame);
+   else prev=0
+ }
+ function release(){
+   thumb=null;sx=sy=0;nub.style.transform='';stick.classList.remove('held')
  }
  function stop(){
-   cancelAnimationFrame(request);request=0;hold=0;auto=false;then=0;
-   if(opened){labels();paint();save()}
+   release();look=null;pressed.clear();prev=0;
+   cancelAnimationFrame(request);request=0;
+   if(opened){if(changed){paint();labels()}save()}
+   changed=false
  }
- function move(inc){
-   const prev=path.at;
-   path.at=Math.min(1,Math.max(0,prev+inc));
-   if(path.at<1)path.chat=false;
-   distance+=Math.abs(prev-path.at);
-   if(distance>.17&&!muted()&&!fast){stepSound();distance=0}
-   get('distance').style.transform='scaleX('+path.at+')'
- }
- function tick(t){
-   if(!opened||document.hidden||panel.open||(!hold&&!auto)){stop();return}
-   if(!then)then=t;
-   if(t-lastPaint>=32){
-     move((hold||1)*Math.min(t-then,100)/(fast?430:2050));then=t;lastPaint=t;
-     path.turn*=.9;
-     if(path.at===1||path.at===0&&hold<0){path.turn=0;stop();return}
-     paint()
-   }
-   request=requestAnimationFrame(tick)
- }
- function begin(dir=0){
-   if(!opened||panel.open)return;
-   stop();then=performance.now();auto=dir===0;hold=dir;
-   labels();request=requestAnimationFrame(tick)
+ function turnToward(){
+   path.chat=0;path.yaw=bearing(path,focus);
+   path.pitch=-Math.atan2(.42,Math.max(1.3,distance(path,focus)));
+   labels();refresh();save()
  }
  function act(){
-   if(!opened||panel.open)return;
-   if(auto||hold){stop();return}
-   if(path.at<1){begin();return}
-   if(!path.chat){path.chat=true;path.turn=0;labels();paint();save();return}
-   path.seated=true;path.chat=false;enter()
+   if(blocked()||!scene)return;
+   stop();
+   const o=chat();
+   if(o){
+     path.chat=0;labels();save();
+     if(o.id<focus.id){paint();return inspect(o.id)}
+     if(o.id!==focus.id)return turnToward();
+     path.seated=true;enter();return
+   }
+   const item=interact();
+   if(!item)return turnToward();
+   path.chat=item.id;labels();refresh();save()
  }
  function leave(){
    if(!opened)return;
-   stop();
-   if(path.chat)path.chat=false;else move(-.25);
-   labels();paint();save()
+   if(!map.hidden)return closeMap();
+   path.chat=0;labels();refresh();save()
  }
  function show(route,details){
-   const was=opened&&path===route;
-   if(!was)hide();
-   path=route;info=details;
-   info.speech=speeches[path.id]||(info.boss?'That lift has one key. It’s under my hand. You can have it if you beat me.':remarks[(path.id+info.cast)%remarks.length]);
-   opened=true;stage.classList.add('walking');screen.hidden=false;labels();
-   if(!load){
-     load=import('./walk.js?v=070').then(m=>{
-       scene=m.floorView(canvas);paint()
-     }).catch(e=>{
-       console.error(e);screen.classList.add('darkroom');
-       set(talk,'Follow the sound of the machine.')
-     })
-   }else paint();
+   if(!opened||path!==route)hide();
+   path=route;info=details;room=makeRoom(details.floor);
+   focus=room.stations[path.id-room.first];
+   locate(room,path);
+   if(path.chat===true)path.chat=focus.id;
+   if(!chat())path.chat=0;
+   opened=true;stage.classList.add('walking');screen.hidden=false;
+   labels();
+   if(!scene)start();else refresh()
  }
  function hide(){
    if(opened){
-     opened=false;stop();screen.hidden=true;stage.classList.remove('walking')
+     opened=false;stop();map.hidden=true;screen.hidden=true;stage.classList.remove('walking')
    }
  }
- go.onclick=act;back.onclick=leave;
- canvas.onpointerdown=e=>{
-   if(!opened||panel.open||!e.isPrimary)return;
-   canvas.setPointerCapture(e.pointerId);
-   down={x:e.clientX,y:e.clientY,at:path.at,turn:path.turn||0,drag:false}
- };
- canvas.onpointermove=e=>{
-   if(!down||!e.isPrimary)return;
-   const x=e.clientX-down.x,y=down.y-e.clientY;
-   if(!down.drag&&Math.hypot(x,y)<8)return;
-   if(!down.drag){stop();down.drag=true}
-   path.turn=Math.max(-1,Math.min(1,down.turn-x/(canvas.clientWidth*.38)));
-   move(down.at+y/Math.min(380,canvas.clientHeight*.45)-path.at);labels();
-   if(!request)request=requestAnimationFrame(()=>{request=0;paint()})
- };
- canvas.onpointerup=e=>{
-   if(!down||!e.isPrimary)return;
-   const tap=!down.drag;down=null;
-   if(tap)act();else stop()
- };
- canvas.onpointercancel=()=>{down=null;stop()};
- document.addEventListener('keydown',e=>{
-   if(!opened||panel.open||e.altKey||e.ctrlKey||e.metaKey)return;
-   if(['KeyW','ArrowUp','KeyS','ArrowDown'].includes(e.code)){
-     e.preventDefault();
-     if(!e.repeat)begin(e.code==='KeyW'||e.code==='ArrowUp'?1:-1)
-   }else if(['KeyA','KeyD','ArrowLeft','ArrowRight'].includes(e.code)){
-     e.preventDefault();path.turn=Math.min(1,Math.max(-1,path.turn+(['KeyA','ArrowLeft'].includes(e.code)?-.15:.15)));paint()
-   }else if((e.code==='KeyE'||e.code==='Space'&&document.activeElement===document.body)&&!e.repeat){
-     e.preventDefault();act()
+
+ function openMap(){
+   if(!opened||panel.open)return;
+   if(!map.hidden)return closeMap();
+   stop();map.hidden=false;
+   const view=get('planBody'),grid=get('floorMap');
+   const wide=room.right-room.left,deep=room.far-room.near;
+   const unit=Math.min(37,(view.clientWidth-14)/wide);
+   grid.width=2*Math.round(unit*wide);grid.height=2*Math.round(unit*deep);
+   grid.style.width=grid.width/2+'px';grid.style.height=grid.height/2+'px';
+   const g=grid.getContext('2d'),tx=x=>(x-room.left)*unit,ty=z=>(room.far-z)*unit;
+   g.scale(2,2);g.fillStyle='#191b16';g.fillRect(0,0,grid.width,grid.height);
+   g.fillStyle='#392822';g.fillRect(tx(-.85),0,unit*1.7,grid.height);
+   for(const col of room.posts){
+    g.beginPath();g.arc(tx(col.x),ty(col.z),unit*.48,0,Math.PI*2);
+    g.fillStyle='#4e4739';g.fill()
+   }
+   for(const o of room.stations){
+    const color=o.id<focus.id?'#859c82':o===focus?'#e6b865':'#847c68';
+    const a=tx(o.x),b=ty(o.z),w=2.1*unit;
+    g.fillStyle=color;g.fillRect(a-w/2,b-unit*.56,w,unit*1.12);
+    g.font='bold '+Math.max(11,unit*.65)+'px Georgia';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#131410';
+    g.fillText(pad(o.id),a,b);
+    if(o.kind>=0){
+      g.beginPath();g.arc(tx(o.nx),ty(o.nz),unit*.13,0,Math.PI*2);g.fillStyle=color;g.fill()
+    }
+   }
+   g.translate(tx(path.x),ty(path.z));g.rotate(path.yaw);
+   g.beginPath();g.moveTo(0,-12);g.lineTo(8,10);g.lineTo(0,6);g.lineTo(-8,10);g.closePath();
+   g.strokeStyle='#0e1515';g.lineWidth=3;g.stroke();g.fillStyle='#f4fbef';g.fill();
+   set(get('planNext'),'Face #'+pad(focus.id)+' · '+describe(focus.id).title);
+   view.scrollTop=ty(path.z)-view.clientHeight*.55;
+   get('returnFromMap').focus({preventScroll:true})
+ }
+ function closeMap(){
+   map.hidden=true;refresh()
+ }
+ go.onclick=act;back.onclick=leave;compass.onclick=turnToward;
+ get('mapButton').onclick=openMap;get('returnFromMap').onclick=closeMap;
+ get('planNext').onclick=()=>{closeMap();turnToward()};
+ function useStick(e){
+   const r=stick.getBoundingClientRect(),x=e.clientX-r.x-r.width*.5,y=e.clientY-r.y-r.height*.5;
+   const d=Math.hypot(x,y),range=r.width*.36,ratio=clamp((d-3)/(range-3),0,1)/Math.max(d,.01);
+   sx=x*ratio;sy=-y*ratio;
+   nub.style.transform='translate('+(sx*range)+'px,'+(-sy*range)+'px)';refresh()
+ }
+ screen.addEventListener('pointerdown',e=>{
+   if(blocked()||e.button!==0||path.chat)return;
+   if(stick.contains(e.target)&&thumb==null){
+     thumb=e.pointerId;screen.setPointerCapture(thumb);stick.classList.add('held');useStick(e)
+   }else if(e.target===canvas&&!look){
+     look={id:e.pointerId,x:e.clientX,y:e.clientY,d:0};
+     screen.setPointerCapture(look.id)
    }
  });
- document.addEventListener('keyup',e=>{if(opened&&hold&&['KeyW','KeyS','ArrowUp','ArrowDown'].includes(e.code))stop()});
+ screen.addEventListener('pointermove',e=>{
+   if(blocked()||path.chat)return;
+   if(thumb===e.pointerId)return useStick(e);
+   if(!look||e.pointerId!==look.id)return;
+   const dx=e.clientX-look.x,dy=e.clientY-look.y;
+   look.x=e.clientX;look.y=e.clientY;look.d+=Math.abs(dx)+Math.abs(dy);
+   const speed=e.pointerType==='mouse'?.0053:3.55/Math.min(canvas.clientWidth,620);
+   path.yaw=wrap(path.yaw+dx*speed);
+   path.pitch=clamp(path.pitch-dy*speed*.58,-.88,.86);
+   refresh()
+ });
+ function up(e){
+   let tap=false;
+   if(e.pointerId===thumb)release();
+   else if(look&&look.id===e.pointerId){
+     tap=e.type==='pointerup'&&look.d<6&&thumb==null;look=null
+   }else return;
+   if(tap&&!blocked()&&interact())return act();
+   refresh();save()
+ }
+ for(const key of ['pointerup','pointercancel','lostpointercapture'])screen.addEventListener(key,up);
+ screen.addEventListener('contextmenu',e=>e.preventDefault());
+ document.addEventListener('keydown',e=>{
+   if(!opened||panel.open||e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
+   const code=e.code;
+   if(code==='KeyM'&&!e.repeat){e.preventDefault();return openMap()}
+   if(code==='Escape'&&!e.repeat){e.preventDefault();return leave()}
+   if(!map.hidden)return;
+   if(code==='KeyE'||(code==='Space'&&document.activeElement===document.body)){
+     e.preventDefault();if(!e.repeat)act();return
+   }
+   if(code==='KeyF'&&!path.chat){e.preventDefault();turnToward();return}
+   if(path.chat||!keys.has(code))return;
+   e.preventDefault();pressed.add(code);refresh()
+ });
+ document.addEventListener('keyup',e=>{
+   if(pressed.delete(e.code)&&opened){save();refresh()}
+ });
  window.addEventListener('blur',()=>{if(opened)stop()});
- new ResizeObserver(paint).observe(canvas);
- document.addEventListener('visibilitychange',()=>{if(!opened)return;if(document.hidden)stop();else paint()});
+ new ResizeObserver(()=>{if(opened&&!document.hidden)refresh()}).observe(screen);
+ document.addEventListener('visibilitychange',()=>{if(!opened)return;if(document.hidden)stop();else refresh()});
  return {show,hide,active:()=>opened,act,stop,paint}
 }

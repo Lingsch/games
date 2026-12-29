@@ -1,4 +1,4 @@
-import {passage} from './passage.js?v=070';
+import {passage} from './passage.js?v=080';
 import * as E from './engine.js?v=070';
 import * as B from './features.js?v=070';
 import {slotFeature} from './feature-art.js';
@@ -67,7 +67,7 @@ try{
  const {cabinet}=await import('./iron.js?v=070');
  view=cabinet(stage)
 }catch{
- stage.querySelectorAll('canvas').forEach(el=>el.remove());
+ stage.querySelectorAll(':scope > canvas').forEach(el=>el.remove());
  view=flat()
 }
 const pins=board(stage),dice=special(stage),cards=tabla(stage),multi=video(stage);
@@ -76,15 +76,13 @@ const inserts=[pins,dice,cards,multi,pub,arcade,eu];
 const names={fruit:'Fruit machine',hold:'Hold and spin',roulette:'Roulette',ladder:'Risk ladder',pinball:'Pinball',reels:'Classic reels',pachinko:'Pachinko',pusher:'Medal pusher',wheel:'Prize wheel',spinner:'Clock spinner',craps:'Bubble craps',loteria:'Lotería',football:'Graveyard Gridiron',video:'Video reels',claw:'Claw crane',pachislot:'Pachislot'};
 const verbs={fruit:'Hold',hold:'Lock',roulette:'Spin',ladder:'Risk',pinball:'Fire',reels:'Spin',pachinko:'Fire',pusher:'Drop',wheel:'Spin',spinner:'Spin',craps:'Roll',loteria:'Call',football:'Play',claw:'Grab',video:'Spin',pachislot:'Spin'};
 const insertFor=t=>({fruit:pub,hold:pub,roulette:eu,ladder:eu,pinball:arcade,reels:null,craps:dice,football:dice,claw:dice,loteria:cards,spinner:cards,video:multi,pachislot:multi})[t]??(t==='reels'?null:pins);
-const portraits=['skeleton','ghost','zombie','vampire','king','exit'];
+
 const given='Mabel Otis Rose Silas Lenore Rufus Iris Jonah Nell Ace Violet Frankie Grace Hugo Mae Lewis Anna Vera Bea Percy June Bram Nessa Leon Lydia Jasper Clara Mavis Ada Amos Zora Warren Daisy Vinny Etta'.split(' ');
 const family='Black Hart Rook Vale Graves Stone Gravesend Bell Sharp Steele Quinn Wolf Glass Knight Lowe West Moss Frost Fox Wells King Pike Lane Ray Reed Bellamy'.split(' ');
 const badge=id=>{
  const f=E.floorFor(id),turn=s.controls[f-1].turn||0,j=id+Math.floor(id/35)*7+9*s.crowd+5*turn;
  return given[j%given.length]+' '+family[(Math.floor((id-1)/35)+7*s.crowd+turn)%family.length]+' · '+(s.cycle+1)+'.'+(s.crowd+1)+'.'+(turn+1)+'/'+id
 };
-const artId=id=>id===666?5:id===E.end[E.floorFor(id)]?4:([0,1,0,2,3][id]??((id+E.floorFor(id))%4));
-const art=n=>`<div class="portrait" style="background-position:${n%3*50}% ${n>2?100:0}%" aria-label="${portraits[n]}" role="img"></div>`;
 const fmt=E.cash;
 const short=n=>n>=1e9?(n/1e9).toFixed(1)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=10000?(n/1e3).toFixed(1)+'K':Math.floor(n).toString();
 const pad=n=>String(n).padStart(3,'0');
@@ -98,12 +96,13 @@ const big=(key,t,sub='',dis=false)=>action(key,t,sub,'major',dis);
 const row=(a,b)=>'<div class="row">'+a+b+'</div>';
 function show(page,title,body,tag='Dead Man’s Luck'){
  if(spinning)toggled(false);
+ if(walk.active())walk.stop();
  modal=page;
  inner.innerHTML=`<div class="eyebrow">${tag}</div><h1 id="heading">${title}</h1>${body}`;
  if(!panel.open)panel.showModal();
  panel.scrollTop=0;
 }
-function close(){const paid=modal==='won';if(panel.open)panel.close();modal='';if(paid)sync()}
+function close(){const paid=modal==='won';if(panel.open)panel.close();modal='';if(paid){sync();save()}}
 panel.addEventListener('cancel',e=>{e.preventDefault();close()});
 panel.addEventListener('click',e=>{if(e.target===panel){const b=panel.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close()}});
 const money=n=>'$'+n.toLocaleString('en-US',{maximumFractionDigits:2});
@@ -192,20 +191,30 @@ function toggled(on){
  $('right').ariaLabel=on?'Stop spinning':'Spin until a jackpot';
  $('right').classList.toggle('lit',on)
 }
-const walk=passage({stage,panel,save,muted:()=>s.muted,stepSound:()=>clack(),fast,enter(){displayId=0;sync();save()}});
+const walk=passage({stage,panel,save,muted:()=>s.muted,stepSound:()=>clack(),fast,
+ describe(id){
+   const f=E.floorFor(id),boss=id===E.end[f];
+   return {title:trick(id,f,boss,s.cycle).title,boss,name:id===666?'The Devil':badge(id).split(' · ')[0]}
+ },
+ inspect:id=>bonuses(id),
+ enter(){displayId=0;sync();save()}
+});
 function locationSync(){
  const id=s.id,open=id===1,free=!open&&s.stage==='ready'&&!s.ending;
  stage.classList.toggle('opening',open);
- if(!s.route||s.route.id!==id||s.route.run!==s.cycle){
-   s.route={id,run:s.cycle,at:0,turn:0,seated:!free,chat:false}
+ const old=s.route;
+ if(!old||old.id!==id||old.run!==s.cycle){
+   s.route={id,run:s.cycle,seated:!free,chat:0};
+   if(old&&old.run===s.cycle&&old.floor===cur.floor&&Number.isFinite(old.x)){
+     const {floor,x,z,yaw,pitch}=old;
+     Object.assign(s.route,{floor,x,z,yaw,pitch})
+   }
  }
  const route=s.route;
  if(!free)route.seated=true;
- if(route.seated)route.at=1;
  $('stand').hidden=!free||!route.seated;
  if(free&&!route.seated){
-   walk.show(route,{floor:cur.floor,kind:id===666?4:artId(id),name:id===666?'The Devil':badge(id).split(' · ')[0],
-    cast:s.crowd+(control().turn||0),boss:cur.boss,label:'#'+pad(id)+' · '+cur.title,floorStart:id===E.end[cur.floor-1]+1});
+   walk.show(route,{floor:cur.floor,cast:s.crowd+(control().turn||0)});
    view.pause(true);
    return true
  }
@@ -312,7 +321,7 @@ function investigate(hint=false){
  const help=hint||s.seen||s.wings.includes(2)||s.perks.includes(0);
  const risk=cur.boss?'A wrong call costs one soul.':'Retry free on this stake.';
  const detail=s.aimed?' · Aim bonus secured':s.id===666?' · Costs one favor to win':'';
- show('clue',cur.title,row(art(artId(s.id)),`<p>${cur.clue}</p>`)+
+ show('clue',cur.title,`<p>${cur.clue}</p>`+
  `<p class="mini">${risk}${detail}</p>`+
  (help?`<p class="hint">${hint?'':'Clue · '}${cur.hint}</p>`:'')+
  cur.options.map((v,i)=>action('answer-'+i,v)).join('')+
@@ -352,13 +361,14 @@ async function answer(k){
 }
 function help(){
  show('guide','You wake up in Hell',`<p>The gate is locked. You’re alone at Last Call. Spin until three symbols match, or tap Auto to keep spinning. Any pair returns your stake. Look under Paytable for payouts.</p>
- <p><em>Walk the aisle.</em> Tap Walk or drag up to move. Drag sideways to look around. On a keyboard, move with W and S, turn with A and D and interact with E. Meet the person at the next machine, talk, then take a seat.</p>
+ <p><em>Explore the floor.</em> Drag the left stick to walk or sidestep. Swipe the view to turn and look up or down. On a keyboard, use WASD to move, Shift to run, the arrow keys or a mouse drag to turn and E to talk.</p>
+ <p>Visit anyone you like. The brass arrow points to the next jackpot. Tap it or press F to face that machine. Tap Map or press M to find yourself. Get close, face the player and choose Talk to take a seat.</p>
  <p>From #2 onward the house cheats. Play, inspect the result and choose a way around the trick. People you free keep playing for you until the shift ends.</p>
  <p>Use the arrows on special cabinets to match gold to mint before playing. In lotería, match the caller’s riddle to a picture. A good aim adds 20% to your jackpot, rounded up. A miss still lets you solve the trick.</p>
  <p>You risk one soul on a wrong boss answer. Favors are for demon bargains. The cashier can get you back on your feet.</p>
  <p>Clear #5 to command entire floors. Tap the balances above for earnings. Check Prestige after three wins. Only a paid win at #666 opens Ascension.</p>`+
  action('bonuses','Bonus rounds and paytables','Check the current odds and replay recent bonuses.')+action('catalog','Cabinet guide')+action('income','Earnings and resources')+
- `<p class="mini">Build 0.7 · Shorter progression · ${persistent?'Saves on this browser. Keep one tab open.':'Saving is unavailable here. Progress lasts this session.'} All currency is fictional.</p>`)
+ `<p class="mini">Build 0.8 · Shorter progression · ${persistent?'Saves on this browser. Keep one tab open.':'Saving is unavailable here. Progress lasts this session.'} All currency is fictional.</p>`)
 }
 const tips={
  fruit:'Hold the fruit over the mint button. The last reel needs a nudge.',
@@ -492,7 +502,7 @@ function wing(i){
 }
 function ending(){
  if(!s.ending)return;
- show('ending','The exit opens',row(art(5),'<p>The Devil pulls. Three sixes. The coins tumble into your tray. Every lock on the door clicks open.</p>')+'<p>The casino goes quiet. The last guest holds the door for you like a stranger. You walk out together.</p>'+(s.receipt?.feature?'<p class="hint">The Devil’s share · Six extra stakes paid '+money(s.receipt.feature.cash)+'.</p>':'')+big('close','Leave with this ending','Keep your completed save')+action('ascend','Consider Ascension','Start another casino for one black chip.'),'666 / 666 · Paid in full')
+ show('ending','The exit opens','<p>The Devil pulls. Three sixes. The coins tumble into your tray. Every lock on the door clicks open.</p>'+'<p>The casino goes quiet. The last guest holds the door for you like a stranger. You walk out together.</p>'+(s.receipt?.feature?'<p class="hint">The Devil’s share · Six extra stakes paid '+money(s.receipt.feature.cash)+'.</p>':'')+big('close','Leave with this ending','Keep your completed save')+action('ascend','Consider Ascension','Start another casino for one black chip.'),'666 / 666 · Paid in full')
 }
 function confirmAscend(){
  if(!s.ending)return;
@@ -506,7 +516,7 @@ function click(key){
  const [code,index,other]=key.split('-'),i=Number(index);
  switch(code){
  case 'stand':
-  if(s.id!==1&&s.stage==='ready'&&!s.ending){s.route.seated=false;s.route.at=.9;s.route.chat=false;sync();save()}
+  if(s.id!==1&&s.stage==='ready'&&!s.ending){s.route.seated=false;s.route.chat=0;sync();save()}
   return;
  case 'play':return play();
  case 'hint':return investigate(true);

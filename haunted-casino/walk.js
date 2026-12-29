@@ -1,8 +1,10 @@
 import {typeOf} from './mix.js';
+import {undead} from './undead.js?v=080';
 
 // A short vaulted gallery. Units are metres, with +z into the hall.
 export function floorView(canvas){
   const gl=canvas.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});
+  if(!gl)throw new Error('The hall requires WebGL');
   const atlas=document.createElement('canvas');
   atlas.width=atlas.height=2048;
   const p=atlas.getContext('2d');
@@ -120,8 +122,9 @@ export function floorView(canvas){
       p.fillText(id===666?'6':symbols[i],x+36,185);
     }
   }
-  const face=(k,num)=>{
-    p.save();p.translate(k*320,512);
+  const face=(slot,num)=>{
+    const x=slot%9*204, y=512+Math.floor(slot/9)*304, k=slot%3;
+    p.save();p.translate(x,y);p.scale(204/320,304/512);
     const base=['#611d1e','#243936','#422d34'][k];
     const trim=grad(0,0,310,0,'#6d3823','#d09951','#945a30','#e0a95b','#603621');
     box(0,0,320,510,'#211516');box(6,4,308,495,trim);box(15,12,290,480,base);
@@ -134,315 +137,361 @@ export function floorView(canvas){
     for(let i=0;i<3;i++)dot(113+i*48,250,6,'#ad7e32');
     box(25,299,270,174,'#281918');box(34,310,252,154,base);
     for(let x=64;x<270;x+=24)box(x,331,12,103,'#1f1517');
-    for(let i=0;i<850;i++)box(4+rnd()*311,9+rnd()*480,rnd()*5,rnd()*10,'#15101235');
-    p.restore();grunge(k*320,512,320,510,25);
+    for(let i=0;i<390;i++)box(4+rnd()*311,9+rnd()*480,rnd()*5,rnd()*10,'#15101235');
+    p.restore();return [x,y,204,303];
   };
-  face(0,1);face(1);face(2);
-  // Cut the individual portrait silhouettes and extend their costumes to the floor.
-  const people=new Image();let dirty=true;
-  function cast(){
-    for(let k=0;k<5;k++){
-      p.save();p.translate(k*400,1024);
-      p.beginPath();p.rect(0,0,400,1000);p.clip();
-      const ghost=k===1, king=k===4;
-      const base=['#2d1917','#4d8f84','#574332','#2f1922','#482939'][k];
-      const trim=['#b28249','#aed9bd','#746047','#99332a','#b19b77'][k];
-      const cloth=grad(23,0,357,0,'#100f13',base,'#100d11',base,'#0b0a0c');
-      if(ghost)p.globalAlpha=.86;
-      for(const s of [-1,1]){
-        p.save();p.translate(200,0);p.scale(s,1);
-        if(!ghost){
-          poly('#100f12',1,545,120,545,98,917,28,958);
-          poly('#1f1b1b',28,596,95,630,54,899);
-          poly('#100c0d',23,922,90,909,153,972,149,990,17,989);
-        }
-        poly(base,100,243,155,272,194,453,165,631,112,591,122,420,78,312);
-        poly('#110d1077',125,319,161,425,162,567,105,547);
-        poly(trim,121,545,183,574,177,589,112,561);
-        for(let i=0;i<4;i++){
-          const x=117+i*13;
-          poly(ghost?'#8dd6bc':'#ae8860',x,574+i*4,x+12,578+i*4,x+4,646+i*4,x-2,661,x-5,629);
-        }
-        p.restore();
-      }
-      poly(cloth,46,279,155,211,242,218,358,279,305,500,ghost?393:350,ghost?944:747,221,ghost?980:697,201,ghost?935:624,64,ghost?971:747,98,491);
-      for(const s of [-1,1]){
-        p.save();p.translate(200,0);p.scale(s,1);
-        poly(trim,104,251,120,314,99,347,120,363,1,557,61,378);
-        poly(base,94,261,108,313,84,349,111,363,0,556,33,379);
-        poly('#0f0d1077',62,557,108,686,51,669);
-        p.restore();
-      }
-      for(let i=0;i<6;i++)dot(200,419+i*36,6,trim);
-      if(king)for(const dir of [-1,1]){
-        p.save();p.translate(200,0);p.scale(dir,1);
-        const fur=grad(27,0,154,0,'#402a39','#936e72','#d9bcb0','#6f515b');
-        poly(fur,168,274,72,280,63,398,97,503,146,551,139,480,174,513,187,391);
-        for(let i=0;i<14;i++){
-          const x=95+((i*71)%64),y=309+i*12;
-          poly('#332133',x,y,x+11,y+6,x+3,y+14,x-4,y+8);
-        }
-        poly('#51253d',58,374,125,490,88,603,180,733,104,713,12,423);
-        poly('#b68d4b',68,409,113,502,81,617,69,610,101,503);
-        p.restore();
-      }
-      const masks=[
-        'M16 1 H194 L216 72 Q256 49 264 80 Q264 103 217 135 L205 206 L222 246 L266 287 L266 359 L193 399 H72 L0 374 L0 282 L76 223 L80 194 L63 169 Q0 150 6 109 L49 97Z',
-        'M3 130 Q0 11 112 1 H182 L173 22 Q262 42 247 116 L239 172 L264 192 Q221 243 175 252 L203 284 L264 316 V397 H0 V312 L69 244 Q-15 226 3 130Z',
-        'M4 130 L21 75 L74 26 L113 8 L168 32 Q242 61 249 158 L229 201 L266 237 V399 H0 V240 L74 203 L27 194Z',
-        'M25 85 L49 32 L105 1 H184 L222 27 L243 112 L219 155 L205 221 L264 175 V399 H0 V173 L63 210 L31 147Z',
-        'M27 9 L50 63 L86 2 L111 60 L131 2 L149 2 L167 53 L198 1 L209 62 L248 14 L237 113 L260 207 L247 252 L265 302 V400 H1 V265 L16 188 L29 113Z'
-      ];
-      p.save();p.translate(58,0);p.scale(284/266,1.02);
-      p.clip(new Path2D(masks[k]));
-      p.clip(new Path2D('M0 0H266V315L185 376L132 399L74 362L0 349Z'));
-      p.drawImage(people,k%3*267,Math.floor(k/3)*400,265,398,0,0,266,400);
-      p.restore();p.restore();
-    }
-    grunge(0,1024,2000,1000,16);dirty=true;
+  // The last atlas column contains the textile, doors and fluted metal trim.
+  const stone=[0,0,512,512],floorTile=[512,0,512,512],runner=[1024,0,256,512];
+  const grille=[1280,0,256,512],metal=[1792,256,256,256],plain=[1600,336,12,12];
+  const shadow=[1792,0,256,256],flare=[1536,0,256,256];
+  const door=[1838,512,208,510],banner=[1838,1024,208,510],brass=[1838,1536,208,510];
+  p.save();p.translate(1838,512);
+  box(0,0,208,510,'#231516');
+  for(let i=0;i<8;i++){
+    box(i*26,2,24,508,grad(i*26,0,24,0,'#37272a','#654031','#39251c'));
+    for(let j=0;j<14;j++)box(i*26+rnd()*24,rnd()*407,1,100,'#170a1159');
   }
-  people.onload=cast;people.src='people.webp';
-  let last, previous='', mesh, count, solid;
-  const stone=[0,0,512,512], road=[512,0,512,512], iron=[1792,256,256,256], white=[1600,310,8,8];
-  function generate(target,kind,floor){
-    seed=193*floor+72;
-    const list=[],effects=[];
-    const side=target%2?1:-1;
-    const focus=side*1.05;
-    function quad(a,b,c,d,uv,shade=1,light=false){
-      const [x,y,w,h]=uv;
+  for(const y of [22,103,362,463]){
+    box(0,y,208,24,'#151619');box(0,y,208,2,'#837258');
+    for(let i=0;i<8;i++)dot(12+i*26,y+10,4,'#716053');
+  }
+  box(101,0,6,510,'#100910');
+  for(const x of [75,134]){
+    dot(x,247,20,'#b47833');dot(x,247,15,'#231619');dot(x,233,6,'#bf9456');
+  }
+  p.translate(0,512);
+  poly('#822d25',0,0,208,0,208,510,102,433,0,510);
+  for(const x of [10,18,187,195])box(x,8,3,439,'#c78846');
+  poly('#cd914a',103,65,183,208,103,376,23,208);
+  poly('#652123',103,82,170,208,103,349,35,208);
+  dot(103,197,49,'#d9a967');box(75,209,56,51,'#d9a967');
+  for(const x of [83,123])dot(x,193,16,'#4a1413');
+  poly('#4a1413',103,209,113,226,93,226);
+  for(let j=0;j<4;j++)box(82+j*13,242,4,22,'#4a1413');
+  for(let j=0;j<11;j++)box(j*19,0,15,440,'#1707181d');
+  box(0,512,208,512,grad(0,512,208,0,'#6c4029','#d7a262','#8f5924','#563022'));
+  p.restore();grunge(1838,512,208,1536,33);
+  const program=gl.createProgram();
+  function shader(type,src){
+    const sh=gl.createShader(type);
+    gl.shaderSource(sh,src);gl.compileShader(sh);
+    if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
+    gl.attachShader(program,sh);
+  }
+  // mark.x encodes cabinet identity, mark.y encodes billboard radius.
+  shader(gl.VERTEX_SHADER,`
+    attribute vec3 position, tint;
+    attribute vec2 uv, mark;
+    uniform vec3 eye;
+    uniform vec4 camera, pose;
+    uniform vec2 lens;
+    uniform float actor, phase, target;
+    uniform mediump float time;
+    varying mediump vec3 color, world;
+    varying mediump vec2 tex;
+    varying mediump float glow, range;
+    void main(){
+      vec3 v=position;
+      vec3 rgb=tint;
+      tex=uv;
+      if(actor>.5){
+        float b=sin(time*1.7+phase);
+        v.x+=b*v.y*v.y*.0045;
+        v.y+=v.y*(v.y-1.)*.004*cos(time*1.9+phase);
+        v.xz=pose.xy+mat2(pose.z,-pose.w,pose.w,pose.z)*v.xz;
+        tex=vec2(.81,.17);
+      }
+      if(mark.x>0.){
+        if(mark.x<target-.5)rgb*=vec3(.52,.91,.79);
+        else if(mark.x>target+.5)rgb*=vec3(.59,.56,.59);
+        else rgb*=vec3(1.26,1.21,1.05);
+      }
+      if(mark.x<0.){
+        if(-mark.x<target-.5)rgb=vec3(.22,1.45,1.06);
+        else if(-mark.x>target+.5)rgb=vec3(.21,.11,.08);
+        else rgb*=1.+.1*sin(time*4.);
+      }
+      world=v;
+      color=rgb;
+      vec3 a=v-eye;
+      float z=camera.x*a.z+camera.y*a.x;
+      vec3 d=vec3(camera.x*a.x-camera.y*a.z,camera.z*a.y-camera.w*z,camera.z*z+camera.w*a.y);
+      glow=mark.y;
+      if(glow>0.){
+        d.xy+=(uv-vec2(.8125,.0625))*vec2(16.,-16.)*glow;
+        d.z-=min(.2,glow*.18);
+        if(glow<.06)d.xy+=vec2(.063*sin(time*.86+v.z),.13*sin(time+v.x*4.));
+      }
+      gl_Position=vec4(d.xy*lens,d.z*1.003-.112,d.z);
+      range=length(a);
+    }`);
+  shader(gl.FRAGMENT_SHADER,`
+    precision mediump float;
+    varying vec3 color,world;
+    varying vec2 tex;
+    varying float glow,range;
+    uniform sampler2D atlas;
+    uniform vec3 mist;
+    uniform vec2 lamp;
+    uniform float time;
+    void main(){
+      vec4 a=texture2D(atlas,tex);
+      if(a.a<.02)discard;
+      float r=max(0.,range-2.);
+      float fog=exp(-.0048*r*r);
+      if(glow>.0){
+        gl_FragColor=vec4(a.rgb*color,a.a*fog);
+      }else{
+        float dz=mod(world.z-lamp.y+2.5,5.)-2.5;
+        vec3 q=vec3(abs(world.x)-lamp.x,world.y-2.47,dz);
+        float flicker=1.+.034*sin(time*6.+world.z);
+        float flame=flicker/(1.+dot(q,q)*.61);
+        vec3 b=vec3(world.x,world.y-4.5,dz);
+        float centre=1./(1.+dot(b,b)*.31);
+        vec3 c=vec3(abs(world.x)-6.85,world.y-1.3,dz-1.4);
+        float fire=1./(1.+dot(c,c)*.74);
+        vec3 base=a.rgb*color;
+        float luma=dot(base,vec3(.27,.59,.14));
+        vec3 light=vec3(.78,.72,.70)+vec3(1.,.67,.36)*(flame+centre+fire);
+        light*=.68+.32*min(1.,world.y*2.6);
+        vec3 lit=mix(base,vec3(luma),.18)*light;
+        gl_FragColor=vec4(mix(mist,lit,fog),a.a);
+      }
+    }`);
+  gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  const attr=name=>gl.getAttribLocation(program,name);
+  const pos=attr('position'),uv=attr('uv'),tint=attr('tint'),mark=attr('mark');
+  const loc=name=>gl.getUniformLocation(program,name);
+  const eye=loc('eye'),camera=loc('camera'),lens=loc('lens'),clock=loc('time'),goal=loc('target');
+  const actor=loc('actor'),pose=loc('pose'),phase=loc('phase'),mist=loc('mist'),lamp=loc('lamp');
+  const buffer=gl.createBuffer(), npcCache=new Map();
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);
+  gl.enableVertexAttribArray(pos);gl.enableVertexAttribArray(tint);
+  // Static geometry is packed once per room. Shadows and additive lamps go last.
+  let previous,opaque,transparent,total;
+  function build(room){
+    seed=193*room.floor+72;
+    const list=[],effects=[],shades=[];
+    const {left:L,right:R,near:N,far:F}=room;
+    let setup=null;
+    function quad(a,b,c,d,texture,shade=1,id=0,r=0){
+      const [x,y,w,h]=texture;
       const color=typeof shade==='number'?[shade,shade,shade]:shade;
-      const put=(v,u,t)=>(light?effects:list).push(...v,(x+2+(w-4)*u)/2048,(y+2+(h-4)*t)/2048,...color);
+      const out=r?effects:texture===shadow?shades:list;
+      function put(v,u,t){
+        let [xx,yy,zz]=v;
+        if(setup){
+          const {x,z,c,s}=setup;
+          [xx,zz]=[x+xx*c+zz*s,z-xx*s+zz*c];
+        }
+        out.push(xx,yy,zz,(x+2+(w-4)*u)/2048,(y+2+(h-4)*t)/2048,...color,id,r);
+      }
       put(a,0,0);put(b,1,0);put(c,1,1);put(a,0,0);put(c,1,1);put(d,0,1);
     }
-    function sprite(x,y,z,w,h,tex,s,light=false){
-      quad([x-w/2,y+h,z],[x+w/2,y+h,z],[x+w/2,y,z],[x-w/2,y,z],tex,s,light);
+    function wall(x,y,z,w,h,tex,s,id=0){
+      quad([x-w/2,y+h,z],[x+w/2,y+h,z],[x+w/2,y,z],[x-w/2,y,z],tex,s,id);
     }
     function plane(x,y,z,w,d,tex,s){
       quad([x-w/2,y,z+d/2],[x+w/2,y,z+d/2],[x+w/2,y,z-d/2],[x-w/2,y,z-d/2],tex,s);
     }
-    function block(x,y,z,w,h,d,tex,s){
+    function block(x,y,z,w,h,d,tex,s=1){
       const a=x-w/2,b=x+w/2,c=z-d/2,e=z+d/2;
-      sprite(x,y,c,w,h,tex,s);
-      for(const i of [a,b])quad([i,y+h,c],[i,y+h,e],[i,y,e],[i,y,c],tex,s*.68);
-      plane(x,y+h,z,w,d,tex,s*1.15);
-      plane(x,y,z,w,d,tex,s*.4);
+      wall(x,y,c,w,h,tex,s);wall(x,y,e,w,h,tex,s);
+      for(const i of [a,b])quad([i,y+h,c],[i,y+h,e],[i,y,e],[i,y,c],tex,s*.81);
+      plane(x,y+h,z,w,d,tex,s*1.13);plane(x,y,z,w,d,tex,s*.56);
     }
-    function glow(x,y,z,r,c){
-      sprite(x,y-r,z,r*2,r*2,[1536,0,256,256],c,true);
+    function glow(x,y,z,r,c,id=0){
+      const q=[x,y,z];quad(q,q,q,q,flare,c,id,r);
     }
     function lantern(x,y,z){
-      block(x,y+.21,z,.025,3,.025,iron,.64);
-      for(let j=0;j<4;j++)block(x,y-.22+.13*j,z,.27,.04,.26,iron,1.4);
-      sprite(x,y-.18,z-.10,.177,.346,white,[2.7,1.5,.55]);
-      for(let i=-1;i<=1;i++)block(x+i*.101,y-.2,z-.126,.013,.411,.015,iron,.6);
-      block(x,y+.18,z,.302,.06,.305,iron,.83);
-      glow(x,y,z-.16,.94,[1,.82,.52]);
+      for(const i of [-1,1]){
+        block(x,y+i*.22,z,.27,.056,.27,metal);
+        for(const j of [-1,1])block(x+.11*i,y-.21,z+.11*j,.019,.46,.019,metal);
+      }
+      block(x,y-.19,z,.149,.38,.149,plain,2.2);
+      block(x,y,z,.26,.029,.26,metal);
+      glow(x,y,z,.99,[.96,.8,.62]);
     }
-    function character(x,z,id,primary=false){
-      const h=primary?2.31:1.93;
-      sprite(x,id===1?.075:0,z,h*.4,h,[400*id,1024,400,1000],primary?1.06:.64);
-      plane(x,.021,z,.98,.82,[1792,0,256,256],1);
-      if(primary)glow(x,1.72,z+.15,1.19,[.72,.48,.24]);
+    function station(s,k){
+      setup={x:s.x,z:s.z,s:Math.sin(s.yaw),c:Math.cos(s.yaw)};
+      const id=s.id;
+      plane(0,.033,0,2.05,1.96,shadow,1);
+      block(0,.025,0,1.14,2.05,.86,metal);
+      block(0,0,0,1.22,.14,1.06,metal,1.44);
+      block(0,.138,0,1.17,.027,.93,brass);
+      block(0,2.06,0,1.23,.115,.96,metal,1.48);
+      block(0,2.17,0,1.02,.09,.81,metal,1.15);
+      block(0,2.25,0,.21,.085,.20,brass);
+      for(const d of [-1,1]){
+        block(d*.558,.176,0,.055,1.86,.905,metal,1.38);
+        block(d*.533,.167,.457,.034,1.91,.041,brass,.9);
+        block(d*.533,.167,-.458,.034,1.91,.041,brass,.65);
+        block(d*.586,.207,0,.009,1.78,.75,metal,.78);
+        for(const j of [-1,1])block(d*.595,.217,j*.351,.009,1.76,.018,brass,.74);
+        wall(0,2.31,d*.075,.139,.196,plain,[2.9,1.88,.64],-id);
+        quad([d*.07,2.51,-.08],[d*.07,2.51,.08],[d*.07,2.31,.08],[d*.07,2.31,-.08],plain,[2.9,1.88,.64],-id);
+      }
+      block(0,2.49,0,.17,.03,.17,brass);
+      glow(0,2.399,0,.96,[1.15,.88,.47],-id);
+      wall(0,.122,.444,-1.05,1.915,face(k,id),1.17,id);
+      block(0,.799,.495,1.16,.137,.22,metal,1.54);
+      block(0,.811,.603,1.12,.023,.027,brass);
+      for(let j=-1;j<=1;j++)block(j*.227,.936,.523,.126,.046,.11,plain,j?.53:.91);
+      block(.593,1.04,.137,.103,.135,.152,brass);
+      block(.631,1.12,.139,.035,.39,.04,brass);
+      block(.631,1.49,.139,.106,.119,.117,metal,1.91);
+      for(let i=0;i<5;i++)block(0,.54+i*.083,-.436,.79,.044,.051,metal,.48);
+      glow(0,1.48,.47,.69,[.28,.19,.096],id);
+      setup=null;
+      if(s.kind>=0)plane(s.nx,.028,s.nz,1.21,1.1,shadow,.83);
     }
-    function station(x,z,j,primary=false){
-      const w=primary?1.16:1.03;
-      block(x,0,z+.34,w,2.06,.69,iron,.94);
-      block(x,.03,z+.32,w+.10,.14,.89,iron,1);
-      block(x,2.05,z+.32,w+.06,.106,.78,iron,1.34);
-      block(x,2.15,z+.32,w*.87,.119,.6,iron,.86);
-      sprite(x,.05,z-.014,w,1.99,[320*(primary?0:1+j%2),512,320,510],primary?1.4:1.17);
-      block(x,.801,z-.10,w+.015,.133,.421,iron,1.51);
-      for(let i=-1;i<=1;i++)block(x+i*.235,.934,z-.239,.123,.043,.096,white,i? .48:.80);
-      block(x+w/2+.07,1.16,z+.108,.038,.47,.045,iron,1.5);
-      block(x+w/2+.07,1.61,z+.108,.084,.095,.084,white,.5);
-      plane(x,.02,z+.03,w*1.8,1.8,[1792,0,256,256],1);
-      glow(x,1.42,z-.104,.79,[.2,.13,.055]);
-      if(primary)glow(x,2.3,z+.31,1.65,[.59,.36,.14]);
+    // Slabs, nave, and continuous shell of the barrel vault.
+    for(let z=N;z<F;z+=4){
+      const d=Math.min(4,F-z),mid=z+d/2;
+      for(let x=-6;x<=6;x+=4)plane(x,0,mid,4,d,floorTile,1.04);
+      plane(0,.011,mid,1.92,d,runner,1.2);
+      for(const s of [-1,1]){
+        const x=7*s;
+        plane(s*6,3.43,mid,2.2,d,stone,.63);
+        quad([x,3.61,z],[x,3.61,z+d],[x,0,z+d],[x,0,z],stone,.87);
+      }
+      for(let i=0;i<18;i++){
+        const pos=(j,zz)=>[Math.cos(j*pi/18)*5.25,3.31+Math.sin(j*pi/18)*2.88,zz];
+        quad(pos(i,z),pos(i+1,z),pos(i+1,z+d),pos(i,z+d),[0,0,128,512],.72);
+      }
     }
-    for(let z=-12;z<=20;z+=4){
-      plane(0,0,z,4,4,road,.8);
-      plane(0,.009,z,1.76,4,[1024,0,256,512],1.04);
+    for(const z of [N,F]){
+      for(let x=-6;x<=6;x+=4)for(const y of [0,3.5])wall(x,y,z,4,3.5,stone,.94);
+      const s=z===F?-1:1;
+      wall(0,0,z+.018*s,2.91,3.83,door,1.18);
       for(const k of [-1,1]){
-        plane(k*4,0,z,4,4,road,.73);
-        const x=k*3.68;
-        quad([x,4,z-2],[x,4,z+2],[x,0,z+2],[x,0,z-2],stone,.93);
-        const a=k*3.66;
-        quad([a,3.27,z-.19],[a,3.27,z+1.38],[a,0,z+1.38],[a,0,z-.19],[1280,0,256,512],.85);
-        for(let j=0;j<3;j++)block(k*2.95,j*.94,z+1.88,.48,.94,.53,[128,0,128,256],.92);
-        for(const [y,w] of [[0,.87],[.25,.65],[2.39,.67],[2.63,.89]]){
-          block(k*2.95,y,z+1.88,w,.208,w,[0,0,192,64],1.07);
-        }
-        if(z<15)lantern(k*2.46,2.19,z+1.48);
-        if(z!==0||k!==side)station(k*2.87,z-.87,Math.round(z/4+6));
-        if(z<11&&(z!==0&&z!==-4||k!==side))character(k*2.18,z-.69,(target+z+32+k)%5);
+        for(let j=0;j<6;j++)block(1.67*k,j*.645,z+.06*s,.47,.625,.22,[0,128,128,128],1.1);
+        wall(3.42*k,1.05,z+.046*s,1.42,3.38,banner,1.02);
+        block(3.42*k,4.41,z+.06*s,1.63,.089,.127,brass);
+        lantern(2.04*k,2.51,z+.21*s);
       }
-      // Barrel vault with projecting radial voussoirs.
-      for(let i=0;i<14;i++){
-        const pos=(j,r,d)=>[Math.cos(j*pi/14)*r,2.73+Math.sin(j*pi/14)*r*.76,z+d];
-        quad(pos(i,3.65,-2),pos(i+1,3.65,-2),pos(i+1,3.65,2),pos(i,3.65,2),stone,.68);
-        for(const d of [1.62,2.02])quad(pos(i,3.55,d),pos(i+1,3.55,d),pos(i+1,2.82,d),pos(i,2.82,d),[0,0,128,126],.86+(.16*rnd()));
-        quad(pos(i,2.82,1.61),pos(i+1,2.82,1.61),pos(i+1,2.82,2.03),pos(i,2.82,2.03),[0,128,128,64],.72);
+      block(0,3.82,z+.07*s,3.88,.36,.26,[0,128,512,64],1.08);
+      for(let i=0;i<13;i++){
+        const pos=(a,r)=>[Math.cos(a*pi/13)*r,3.86+Math.sin(a*pi/13)*r*.72,z+.208*s];
+        quad(pos(i,2.016),pos(i+1,2.016),pos(i+1,1.56),pos(i,1.56),[0,0,128,64],.98);
       }
-      if(z%8===0)lantern(0,3.55,z+.35);
+      wall(0,4.21,z+.05*s,.89,.68,grille,1.3);
+      glow(0,4.46,z+.12*s,1.18,[1,.5,.3]);
     }
-    for(let i=0;i<3;i++){
-      const x=focus*(i%2?-1:1),z=i*8;
-      station(x+.485,z,i,i===0);
-      character(x-.53,z-.24,i?(kind+i)%5:kind,i===0);
+    for(const {x,z,r} of room.posts){
+      const sign=Math.sign(x);
+      for(let i=0;i<5;i++)block(x,.63*i,z,.606,.628,.606,[0,0,128,128],1-.023*i);
+      for(const [y,w,h] of [[0,.79,.2],[.2,.71,.146],[2.92,.72,.178],[3.09,.97,.32]]){
+        block(x,y,z,w,h,w,[0,128,128,64],1.09);
+      }
+      plane(x,.024,z,1.95,1.95,shadow,1);
+      lantern(x-sign*.415,2.47,z);
+      const a=sign*6.973;
+      const b=z+1.6;
+      quad([a,2.89,b-.74],[a,2.89,b+.74],[a,.39,b+.74],[a,.39,b-.74],grille,.93);
+      for(let j=-2;j<=2;j++)block(a-sign*.049,.4,b+.29*j,.079,2.54,.04,metal,.81);
+      for(const y of [.34,2.88])block(a-sign*.067,y,b,.169,.12,1.78,[0,0,256,64]);
+      glow(a-sign*.145,1.33,b,1.24,[.69,.33,.08]);
+      for(const d of [-1,1]){
+        wall(x,1.72,z+d*.316,.473,1.085,banner,.94);
+        block(x,2.796,z+d*.341,.565,.052,.061,brass,.83);
+      }
+      if(x<0)continue;
+      // Raised stone arch rings span the columns. Both faces remain visible.
+      for(let i=0;i<18;i++){
+        const pos=(j,d,outer)=>[Math.cos(j*pi/18)*(outer?5.23:4.76),3.22+Math.sin(j*pi/18)*(outer?2.96:2.51),z+d];
+        for(const d of [-.23,.23])quad(pos(i,d,1),pos(i+1,d,1),pos(i+1,d,0),pos(i,d,0),[0,0,128,64],.86+rnd()*.2);
+        quad(pos(i,-.23,0),pos(i+1,-.23,0),pos(i+1,.23,0),pos(i,.23,0),[0,0,128,64],.78);
+      }
+      block(0,4.06,z,.049,1.86,.049,metal);
+      for(let j=0;j<6;j++){
+        const a=j*tau/6;
+        setup={x:0,z,c:Math.cos(a),s:Math.sin(a)};
+        block(0,4.02,.46,.061,.064,.93,metal);
+        block(0,3.98,.784,.96,.123,.069,metal,1.33);
+        block(0,4.1,.89,.085,.29,.085,plain,2.5);
+        glow(0,4.31,.89,.562,[.86,.65,.34]);
+        setup=null;
+      }
+      glow(0,4.24,z,1.59,[.4,.29,.19]);
+      for(let i=0;i<26;i++){
+        const a=[(rnd()-.5)*12,.18+rnd()*4.09,z+(rnd()-.5)*5];
+        quad(a,a,a,a,flare,[2.3,1.22,.45],0,.011+rnd()*.043);
+      }
     }
-    for(let i=0;i<112;i++){
-      const x=(rnd()-.5)*6.6,y=.16+rnd()*3.46,z=rnd()*21-9.6,r=.003+rnd()*.011;
-      sprite(x,y,z,r,r*1.7,white,[2,.95,.26]);
-    }
-    solid=list.length/8;mesh=new Float32Array(list.concat(effects));count=mesh.length/8;
+    room.stations.forEach(station);
+    opaque=list.length/10;transparent=opaque+shades.length/10;total=transparent+effects.length/10;
+    const data=new Float32Array(total*10);
+    data.set(list);data.set(shades,list.length);data.set(effects,list.length+shades.length);
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,atlas);gl.generateMipmap(gl.TEXTURE_2D);
+    gl.uniform2f(lamp,room.posts[0]?Math.abs(room.posts[0].x)-.415:4.76,room.posts[0]?.z??-2.5);
   }
-  let render;
-  if(gl){
-    const program=gl.createProgram();
-    function shader(type,src){
-      const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);
-      if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
-      gl.attachShader(program,sh);
-    }
-    shader(gl.VERTEX_SHADER,`
-      attribute vec3 position, tint;
-      attribute vec2 uv;
-      uniform vec4 view;
-      uniform vec2 lens;
-      varying mediump vec2 tex;
-      varying mediump vec3 color,world;
-      varying mediump float dist;
-      void main(){
-        vec3 a=position-view.xyz;
-        float c=cos(view.w), s=sin(view.w);
-        float z=c*a.z+s*a.x;
-        gl_Position=vec4((c*a.x-s*a.z)*lens.x,a.y*lens.y,z*1.006-.21,z);
-        tex=uv;color=tint;world=position;dist=z;
-      }`);
-    shader(gl.FRAGMENT_SHADER,`
-      precision mediump float;
-      varying vec2 tex;
-      varying vec3 color,world;
-      varying float dist;
-      uniform sampler2D atlas;
-      uniform vec3 mist;
-      uniform float time,glow;
-      void main(){
-        vec4 a=texture2D(atlas,tex);
-        if(a.a<.06&&glow<.5)discard;
-        float z=mod(world.z+.52,4.)-2.;
-        vec3 q=vec3(abs(world.x)-2.46,world.y-2.19,z);
-        float flame=(1.+.046*sin(time*7.+world.z))/(1.+dot(q,q)*.63);
-        vec3 b=vec3(world.x,world.y-3.56,mod(world.z+3.65,8.)-4.);
-        float pool=1./(1.+dot(b,b)*.56);
-        float fog=1.-exp(-.0067*max(0.,dist-1.)*max(0.,dist-1.));
-        float luma=dot(a.rgb,vec3(.27,.59,.14));
-        vec3 base=mix(a.rgb,vec3(luma),.27);
-        vec3 lit=base*(vec3(.68,.62,.61)+vec3(.98,.61,.31)*(flame+pool));
-        if(glow>.5)gl_FragColor=vec4(a.rgb*color,a.a*(1.-fog));
-        else gl_FragColor=vec4(mix(lit*color,mist,fog),a.a);
-      }`);
-    gl.linkProgram(program);gl.useProgram(program);
-    const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
-    for(const [name,n,off] of [['position',3,0],['uv',2,12],['tint',3,20]]){
-      const loc=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(loc);
-      gl.vertexAttribPointer(loc,n,gl.FLOAT,false,32,off);
-    }
-    const uniform=name=>gl.getUniformLocation(program,name);
-    const view=uniform('view'),lens=uniform('lens'),time=uniform('time'),glow=uniform('glow'),mist=uniform('mist');
-    gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_NEAREST);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-    gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);
-    render=(m,x,y,z,yaw,h,v)=>{
-      if(dirty){
-        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,atlas);
-        gl.generateMipmap(gl.TEXTURE_2D);
-        gl.bufferData(gl.ARRAY_BUFFER,mesh,gl.STATIC_DRAW);dirty=false;
-      }
-      const fog=[[.095,.071,.067],[.073,.087,.093],[.092,.065,.086]][Math.floor((m.floor-1)/5)%3];
-      gl.viewport(0,0,canvas.width,canvas.height);
-      gl.clearColor(...fog,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-      gl.uniform4f(view,x,y,z,yaw);gl.uniform2f(lens,h,v);gl.uniform1f(time,m.t||0);gl.uniform3f(mist,...fog);
-      gl.depthMask(true);gl.uniform1f(glow,0);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-      gl.drawArrays(gl.TRIANGLES,0,solid);
-      gl.depthMask(false);gl.uniform1f(glow,1);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
-      gl.drawArrays(gl.TRIANGLES,solid,count-solid);gl.depthMask(true);
-    };
-  }else{
-    const g=canvas.getContext('2d');
-    render=(m,x,y,z,yaw,h,v)=>{
-      const W=canvas.width,H=canvas.height,F=H*v/2, cx=W*.5-F*yaw;
-      g.fillStyle='#1d1918';g.fillRect(0,0,W,H);
-      const haze=d=>Math.exp(-.0067*d*d);
-      // Scanline floor casting preserves perspective on devices without WebGL.
-      for(let row=0;row<H;row+=2){
-        const top=row<H/2;
-        const d=F*(top?4.75-y:y)/Math.abs(H/2-row);
-        if(d>18)continue;
-        const a=cx-F*x/d, w=4*F/d, b=(d+z+12)%4*127;
-        g.globalAlpha=haze(d)*(top?.36:.74);
-        for(let j=-2;j<=2;j++)g.drawImage(atlas,top?0:512,b,512,3,a+w*(j-.5),row,w+1,2);
-        if(!top)g.drawImage(atlas,1024,b,256,3,a-.22*w,row,.44*w,2);
-      }
-      const draw=(sx,sy,sw,sh,X,Y,Z,w,l)=>{
-        const d=Z-z;
-        if(d<.28)return;
-        g.globalAlpha=haze(d);
-        g.drawImage(atlas,sx,sy,sw,sh,W/2+F*((X-x-w/2)/d-yaw),H/2+F*(y-Y-l)/d,F*w/d,F*l/d);
-      };
-      for(let zz=15;zz>-10;zz-=4){
-        const d=zz+2-z;
-        if(d<.2)continue;
-        const scale=F/d, base=cx-scale*x, shoulder=H/2-(2.66-y)*scale;
-        g.save();g.translate(base,shoulder);g.scale(scale,scale);g.globalAlpha=haze(d);
-        for(let i=0;i<13;i++){
-          g.fillStyle=i%2?'#564136':'#624e41';g.strokeStyle='#1e1615';g.lineWidth=.03;
-          g.beginPath();g.arc(0,0,3.35,pi+i*pi/13,pi+(i+1)*pi/13);
-          g.arc(0,0,2.58,pi+(i+1)*pi/13,pi+i*pi/13,true);g.closePath();g.fill();g.stroke();
-        }
-        g.restore();
-        for(const k of [-1,1]){
-          draw(0,0,512,512,k*4.59,0,zz+2,3.84,4.35);
-          draw(128,0,128,512,k*2.96,0,zz+2,.55,2.7);
-          draw(0,0,192,64,k*2.96,2.46,zz+1.98,.88,.24);
-          draw(0,0,192,64,k*2.96,0,zz+1.98,.84,.26);
-          draw(1280,80,256,381,k*2.75,2.0,zz+1.89,.28,.45);
-          draw(1536,0,256,256,k*2.75,1.15,zz+1.88,2.1,2.1);
-          draw(1792,0,256,256,k*2.79,-.16,zz,1.9,.31);
-          draw(320,512,320,510,k*2.79,0,zz,1.06,2.1);
-          if((zz+1)%8===0)draw(((zz+11+m.to+k)%5)*400,1024,400,1000,k*2.02,0,zz,.78,1.92);
-        }
-      }
-      const a=m.to%2?1.05:-1.05;
-      draw(1536,0,256,256,a,.24,.5,3.7,3.7);
-      draw(1792,0,256,256,a,-.2,.01,3.4,.42);
-      draw(0,512,320,510,a+.485,0,0,1.16,2.14);
-      draw(m.kind*400,1024,400,1000,a-.53,0,-.24,.93,2.31);
-      g.globalAlpha=1;
-      const shade=g.createRadialGradient(W*.5,H*.5,H*.1,W*.5,H*.5,Math.max(H,W)*.69);
-      shade.addColorStop(0,'#170d0900');shade.addColorStop(1,'#100a09b8');
-      g.fillStyle=shade;g.fillRect(0,0,W,H);
-    };
+  function geometry(){
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+    gl.enableVertexAttribArray(uv);gl.enableVertexAttribArray(mark);
+    gl.vertexAttribPointer(pos,3,gl.FLOAT,false,40,0);
+    gl.vertexAttribPointer(uv,2,gl.FLOAT,false,40,12);
+    gl.vertexAttribPointer(tint,3,gl.FLOAT,false,40,20);
+    gl.vertexAttribPointer(mark,2,gl.FLOAT,false,40,32);
+    gl.uniform1f(actor,0);
+  }
+  function person(kind,variant,lod){
+    const key=kind+':'+variant+':'+lod;
+    if(npcCache.has(key))return npcCache.get(key);
+    const data=undead(kind,variant,lod);
+    const shape={buffer:gl.createBuffer(),length:data.length/6};
+    gl.bindBuffer(gl.ARRAY_BUFFER,shape.buffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+    npcCache.set(key,shape);
+    return shape;
   }
   function draw(model){
-    last=model;
-    const aspect=(canvas.clientWidth||420)/(canvas.clientHeight||280);
-    const w=Math.max(2,Math.round(Math.min(544,660*aspect))),h=Math.round(w/aspect);
-    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-    const key=model.floor+'-'+model.to+'-'+model.kind;
-    if(previous!==key){
-      face(0,model.to);generate(model.to,model.kind,model.floor);dirty=true;previous=key;
+    const {room,x,z,y=1.5,yaw,pitch=0,t=0,target,quality=1}=model;
+    const aspect=(canvas.clientWidth||450)/(canvas.clientHeight||300);
+    const width=Math.max(2,Math.round(quality*Math.min(626,794*aspect)));
+    const height=Math.max(2,Math.round(width/aspect));
+    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+    if(!previous||previous!==room){build(room);previous=room}
+    const v=Math.min(1.55,1.65*aspect),h=v/aspect;
+    const fog=[[.089,.094,.112],[.076,.108,.113],[.10,.083,.115]][Math.floor((room.floor-1)/5)%3];
+    gl.viewport(0,0,width,height);
+    gl.clearColor(...fog,1);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    const c=Math.cos(yaw),s=Math.sin(yaw);
+    gl.uniform3f(eye,x,y,z);gl.uniform4f(camera,c,s,Math.cos(pitch),Math.sin(pitch));
+    gl.uniform2f(lens,h,v);gl.uniform1f(clock,t);gl.uniform1f(goal,target);gl.uniform3f(mist,...fog);
+    geometry();
+    gl.disable(gl.BLEND);
+    gl.drawArrays(gl.TRIANGLES,0,opaque);
+    gl.uniform1f(actor,1);
+    gl.disableVertexAttribArray(uv);gl.disableVertexAttribArray(mark);
+    gl.vertexAttrib2f(mark,0,0);
+    for(const npc of room.stations){
+      if(npc.kind<0)continue;
+      const dx=npc.nx-x,dz=npc.nz-z,d=dx*dx+dz*dz,view=dz*c+dx*s;
+      if(d>27*27||view< -1.8||Math.abs(dx*c-dz*s)*h>view+3.6)continue;
+      const lod=d>72?1:0;
+      const variant=(npc.id+(Number(model.cast)||0))%3;
+      const mesh=person(npc.kind,variant,lod);
+      const facing=model.talking===npc.id?Math.atan2(x-npc.nx,z-npc.nz):npc.nyaw;
+      gl.uniform4f(pose,npc.nx,npc.nz,Math.cos(facing),Math.sin(facing));
+      gl.uniform1f(phase,npc.id);
+      gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buffer);
+      gl.vertexAttribPointer(pos,3,gl.FLOAT,false,24,0);
+      gl.vertexAttribPointer(tint,3,gl.FLOAT,false,24,12);
+      gl.drawArrays(gl.TRIANGLES,0,mesh.length);
     }
-    const t=Math.max(0,Math.min(1,model.progress)), target=model.to%2?1.05:-1.05;
-    const x=target*(2*t*t*(3-2*t)-1)+.034*Math.sin(t*9*pi);
-    const y=1.37+.034*Math.sin(t*18*pi);
-    const z=-10.7+t*8;
-    const yaw=Math.atan2(target-x,-z)+(model.turn||0)*.43;
-    const v=Math.min(1.59,2.03*aspect);
-    render(model,x,y,z,yaw,v/aspect,v);
+    geometry();
+    gl.enable(gl.BLEND);gl.depthMask(false);
+    gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+    gl.drawArrays(gl.TRIANGLES,opaque,transparent-opaque);
+    gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
+    gl.drawArrays(gl.TRIANGLES,transparent,total-transparent);
+    gl.depthMask(true);
   }
-  people.addEventListener('load',()=>{if(last)draw(last)});
-  return {draw,ready:()=>people.naturalWidth>0};
+  return {draw,ready:()=>true};
 }
