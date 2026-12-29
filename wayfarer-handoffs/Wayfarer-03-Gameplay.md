@@ -1,5 +1,19 @@
 # Wayfarer | 03 • Gameplay & Engineering
 
+## Build 18.28.10 • December 28, 2026 CT
+
+[Dungeon combat and supplies c72d0b0](https://github.com/Lingsch/games/commit/c72d0b00507be451832f5fb57fdf35c950e822a2) is on main and gh-pages. The commit matched all 16 staged files. [Pages deployed the build](https://github.com/Lingsch/games/actions/runs/52428478594). The public title and What’s new both showed 18.28.10. The full 18.29 release check remains separate. A rollback can revert this commit on both branches without a save migration.
+
+**What changed.** A single bundle at the tutorial bedroll fits the player's current equipment or spells. Resting again, including after a reload, cannot duplicate it. The Gaoler has 108 HP on the new route. Tune stair guardians in delve.js using stairFights. Keep quest chambers, legacy layouts and generated templates separate. Fort Kell and the War Shaft have shorter guardian fights. Several lighter guardians can close the gap with a signaled charge. Ordinary large spiders in these passages can stagger. After a frost hit the pursuer can close because dungeon casters take one short step back between casts.
+
+**Combat.** Target lock and directed spells respect cover. Closed gates block summons. Silver bows and enchanted bows carry their properties on release. Physical arrow returns need the third Block perk, stamina and a correctly timed frontal guard. Gust and Reflect still work against spells. Reject invalid projectile paths before intersection tests.
+
+**Fair playthroughs.** In the corrected 18.28.9 main-route baseline, the Elementalist died to the Gaoler. The Sellsword and Longwatch cleared all 27. On 18.28.10 each of the three cleared 27/27 on each of three routes. The 243 final floor results include 81 trips to exposed caches and 153 stair guardians defeated or yielded. Health, mana and arrows matched at every floor transition. Players started each dungeon separately with level-appropriate supplies. An archer stopped after a roll near a corner in the Drowned Steps. The navigator now walks sideways to recover. The full 42-floor subset was rerun with the same seed and counted once. All earlier fixture pilots were excluded. Seed 1 main-route healing draughts dropped from 19 to 6 for melee and from 9 to 4 for ranged.
+
+**Reproduction.** Use Node 24 with the scene fixture and deep and deep2 prop packs. Start a fresh process per pass and group. Run node wayfarer-dev/t451_play.mjs BUILDS SEED DUNGEONS. For toll,catacombs,mines,ossuary,oak,lighthouse,kell,grim,seacave,mournkeep use melee,ranged,magic. For warshaft,undercity,deepcut,steps,thronedeep,emberdeep,titanheart use magic,ranged,melee. Seed 1 takes the main route. Set EXPLORE=1 with seed 2 for all shortcuts and hidden rooms. Set UNSTEADY=1 with seed 3 for slower actions and early bow releases. Read the per-floor status in the JSONL output. Never infer a win from the process exit code alone.
+
+**Checks.** t447_opening --from-creator, t448_groups, t449_saves, t450_delves and t452_ranged passed. Static reports matched the existing baseline. The headless tests use the gameplay code, route knowledge and fallback creature art. They end at the original quest chamber. They do not evaluate human clue discovery, PC rendering or the campaign after those stairs. Check the War Shaft archer, Fort Kell with early bow releases and Deepcut melee in a live PC session. Writing has the regenerated script.
+
 ## Build 18.28.9 • December 28, 2026 CT
 
 [Dungeon redesign 71e69d6](https://github.com/Lingsch/games/commit/71e69d6880ea9de56754ca2810f738322d7cc575) is on main and gh-pages. All 21 changed files matched the staged Git objects. [Pages deployed the build](https://github.com/Lingsch/games/actions/runs/52424127698) and the public title displayed 18.28.9. The 18.29 release check remains separate.
@@ -166,7 +180,7 @@ The Ossuary guardian is still the named 208-HP wraith after Wait, blocks descent
 
 ## Current status
 
-**December 28, 2026 CT.** Build 18.28.9 is live on both release branches. See the dungeon redesign and compatibility notes above.
+**December 28, 2026 CT.** Build 18.28.10 is live on both release branches. See the dungeon combat tests and compatibility notes above.
 
 ### Previous status through 18.11
 
@@ -370,5 +384,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-25 | 18.3 at [907b13d](https://github.com/Lingsch/games/commit/907b13d6ae93d560491d74770fd3c10ab9d5c800) on main and gh-pages. Two accelerated finishes on the north and List route. [Campaign notes and script changes](https://github.com/Lingsch/games/blob/907b13d6ae93d560491d74770fd3c10ab9d5c800/wayfarer-dev/campaign-18.3.md) | Gameplay and Art take 18.4 combat. Writing has the route and changed lines. |
 | 2026-12-25 | 18.4 through 18.11 live at [c61d5ad](https://github.com/Lingsch/games/commit/c61d5ad45aed55a75cd2c35f6ba75b55e7130423). Four regional storylines and all final choices checked across accelerated runs. [Regional tests and script changes](https://github.com/Lingsch/games/blob/9378840740cc273ee3d942f59e92f35d42559af5/wayfarer-dev/cycle-18.9-18.10.md) | Gameplay and Art own the next PC check. Writing has the changed lines. |
 | 2026-12-28 | [18.28.9](https://github.com/Lingsch/games/commit/71e69d6880ea9de56754ca2810f738322d7cc575) published and verified on the live title screen. All 27 named approaches, Far Lands generator, saves and in-game map checked. | Gameplay checks complete PC combat routes, Art reviews sightlines and Writing has the regenerated script. |
+| 2026-12-28 | [18.28.10](https://github.com/Lingsch/games/commit/c72d0b00507be451832f5fb57fdf35c950e822a2) published. All 243 final scripted floor attempts cleared across three builds. | Gameplay checks PC combat feel and blind discovery in the 18.29 release pass. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
