@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Make, Build, Sell • Garage Years</title>
+<meta name="description" content="You have $2,400, a garage and a dream. Build your first arcade cabinet and grow your own studio.">
+<meta name="theme-color" content="#152949">
+<link rel="icon" href="bolt.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="look.css">
+</head>
+<body>
+<main id="game">
+<header>
+<button data-act="profile" aria-label="Edit studio" id="brand"><img width="42" height="42" alt="" src="bolt.svg"><span id="name"></span></button>
+<div id="date"></div><div id="cash"></div><div id="fans"></div><div id="top"></div>
+</header>
+<div class="playarea">
+<section id="place">
+<div class="scene">
+<canvas width="400" height="340" id="garage" aria-label="Your animated arcade development garage"></canvas>
+<button class="hot" data-act="desk" aria-label="Work on game"></button>
+<button class="hot" data-act="games" aria-label="Your games"></button>
+<button class="hot" data-act="build" aria-label="Upgrade workbench"></button>
+<span id="location"></span>
+</div>
+<div id="strip"></div>
+</section>
+<section id="home"></section>
+</div>
+<nav id="nav" aria-label="Main"></nav>
+</main>
+<dialog id="panel" aria-labelledby="head"><div class="bar"><h2 id="head"></h2><button data-act="close" id="close" aria-label="Close">×</button></div><div id="body"></div><input type="file" id="upload" accept=".json,application/json" hidden></dialog>
+<div role="status" id="toast"></div>
+<script src="engine.js"></script><script src="garage.js"></script><script src="posters.js"></script><script src="workshop.js"></script><script src="icons.js"></script><script src="game.js"></script>
+<script src="deals.js"></script><script src="saves.js"></script></body>
+</html>
