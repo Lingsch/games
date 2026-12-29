@@ -1,3 +1,4 @@
+import {buildCabinet,lettering,signs,dress} from './foundry.js?v=140';
 // The hall, castings and weathering share a static plate. Only the drums,
 // lever and engraved readouts need repainting during a pull.
 export function cabinet(stage) {
@@ -11,7 +12,7 @@ export function cabinet(stage) {
   let seed=2165;
   const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
   const black='#090b0b', tau=2*Math.PI;
-  const state={floor:1,won:false,type:'reels'};
+  const state={id:1,floor:1,won:false,type:'reels'};
   let title='',status='',paid=false,visible=true,icons=[1,0,2],old=icons;
   let base=icons,feature=null,stars=false,wild;
   let began=0,duration=0,task=0,last=0,scale=1,wide=0,tall=0,dirty=true;
@@ -176,59 +177,6 @@ export function cabinet(stage) {
   function panel(x,y,w,h,r,c,b=black,n=1) {
     poly([x+r,y,x+w-r,y,x+w,y+r,x+w,y+h-r,x+w-r,y+h,x+r,y+h,x,y+h-r,x,y+r],c,b,n);
   }
-  function casing() {
-    panel(-143,-117,286,301,13,'#171a17',black,6);
-    panel(-140,-116,280,288,10,slate(-110,260),'#8d7853',2);
-    panel(-130,-102,260,211,7,'#222a27',black,5);
-    // Ribbed pointed crown, recessed tracery and a tarnished keystone.
-    const crown='M-141 -81 L-141 -111 Q-77 -115 0 -180 Q77 -115 141 -111 L141 -81Z';
-    path(crown,'#11171a',black,10);
-    path(crown,'#242a26','#907849',5);
-    path(crown,null,'#3c3323',2);
-    mirror(()=>{
-      for(let i=0;i<5;i++){
-        const x=14+i*22,y=-148+i*9;
-        path(`M${x} -98 v-4 L${x} ${y+10} l8 -10 8 10 V-98Z`,'#0f1818','#63593e',1.5);
-      }
-      path('M6 -160 Q53 -124 125 -109',null,'#a58d5e',1.5);
-      path('M16 -131 L96 -106 Q102 -115 106 -109 Q114 -110 108 -103 L100 -100 L91 -101 L15 -121 L8 -119 Q0 -123 8 -128 Q8 -136 16 -131Z',grad(0,-132,0,-102,'#887456','#d5bf91','#67563c'),black,1.5);
-      // Flanking iron finials and fluted shafts.
-      box(128,-106,17,211,metal(128,17),black,2);
-      for(let j=0;j<4;j++)box(128+j*5,-91,1,170,'#131613');
-      poly([126,-114,136,-141,147,-114,136,-101],metal(125,22),black,1.8);
-      poly([136,-139,136,-104],null,'#ab9770',1);
-      for(const y of [-107,-98,-52,43,84,92])box(124,y,24,8,brass(y,8),black);
-      for(const y of [-81,-30,0,30,72])stud(136,y,4);
-      chain(144,-93,8,-.05);
-    });
-    poly([0,-176,25,-133,0,-105,-25,-133],brass(-176,71),black,2);
-    poly([0,-168,19,-133,0,-112,-19,-133],'#142825',black,2);
-    path('M0 -156 Q8 -140 3 -135 Q9 -144 14 -139 Q12 -128 5 -128 L0 -118 L-5 -128 Q-12 -128 -14 -139 Q-9 -144 -3 -135 Q-8 -140 0 -156Z',brass(-156,38));
-    panel(-128,-102,256,47,8,brass(-102,47),black,2);
-    panel(-125,-99,250,41,7,slate(-99,41),black,1.5);
-    panel(-122,-96,244,35,7,'#131916','#807355',1);
-    panel(-126,-55,252,110,5,brass(-55,110),black,3);
-    panel(-122,-51,244,102,3,'#080b0b','#181713',2);
-    panel(-125,57,250,34,6,brass(57,34),black,2);
-    panel(-122,60,244,28,5,'#0b1514',black,2);
-    mirror(()=>{for(const y of [-79,74])stud(115,y,3)});
-    // Projecting button shelf and the collection chute below it.
-    poly([-142,94,142,94,154,109,154,159,143,171,-143,171,-154,159,-154,109],metal(-150,300),black,4);
-    poly([-142,94,142,94,154,109,-154,109],slate(94,15),black,1.5);
-    panel(-153,105,306,57,5,brass(105,57),black,2);
-    panel(-150,108,300,51,4,slate(108,51),black,2);
-    box(-139,162,278,25,metal(-139,278),black,3);
-    panel(-77,164,154,22,4,'#0a0c09','#927843',2);
-    poly([-76,183,-62,175,62,175,76,183],'#383931');
-    mirror(()=>{
-      for(let j=0;j<6;j++)box(87+8*j,166,4,15,black);
-      for(const y of [115,151])stud(142,y,3);
-    });
-    for(let i=0;i<340;i++){
-      const x=rand()*284-142,y=rand()*266-99;
-      poly([x,y,x+rand()*5-2,y+rand()*7],null,rand()<.5?'#cfbc8f42':'#07080655',.35);
-    }
-  }
   const stamps=make(), side=196;
   function symbols() {
     // Desaturate and strip the white paper once. A translucent ink atlas
@@ -248,7 +196,7 @@ export function cabinet(stage) {
       if(m===255){p[i+3]=0;continue;}
       const alpha=255-(r*.3+g*.55+b*.15)*.45-m*.55;
       const tint=.55/alpha;
-      p[i]=(r-m)*tint*229;p[i+1]=(g-m)*tint*192;p[i+2]=(b-m)*tint*136;p[i+3]=alpha;
+      p[i]=(r-m)*tint*252;p[i+1]=(g-m)*tint*207;p[i+2]=(b-m)*tint*171;p[i+3]=alpha;
     }
     ctx.putImageData(data,0,0);rolling=true;
     invalidate();
@@ -261,7 +209,7 @@ export function cabinet(stage) {
     stud(161,47,4);
     box(x-8,y+8,16,9,brass(y+8,9),black);
     const f=g.createRadialGradient(x-6,y-7,1,x,y,17);
-    ['#eacb8c','#8c5f36','#4e281c','#190f0c','#75512f'].forEach((c,i)=>f.addColorStop(i/4,c));
+    ['#ffefcd','#fe512d','#9c131c','#3f0313','#b66b25'].forEach((c,i)=>f.addColorStop(i/4,c));
     oval(x,y,14,15,f,black,1.5);
     oval(x-5,y-7,3,2,'#e4cf9a94');
   }
@@ -269,7 +217,7 @@ export function cabinet(stage) {
     for(let i=0;i<3;i++) {
       const x=(i-1)*79.6;
       g.save();g.beginPath();g.rect(x-38.5,-48,77,96);g.clip();
-      box(x-39,-48,78,96,grad(0,-48,0,48,'#281a0e','#93663c','#d4ac6b','#f8daa0','#e9c890','#cbaa71','#8c6033','#291d12'));
+      box(x-39,-48,78,96,grad(0,-48,0,48,'#42312b','#b88952','#f2dda5','#fff7e1','#ffeec6','#e5c48e','#906344','#35221d'));
       box(x-39,-48,78,96,grad(x-39,0,x+39,0,'#281d1080','#3e241000','#3e241000','#281d1080'));
       g.translate(x-38,-48);g.scale(.58,.58);
       g.globalCompositeOperation='overlay';g.globalAlpha=.29;
@@ -376,7 +324,10 @@ export function cabinet(stage) {
     if(dirty){
       g=cache.getContext('2d');seed=932+state.floor;
       g.setTransform(scale,0,0,scale,cache.width/2,cache.height/2);
-      hall();casing();texture(.56,.55);texture(.34,1.38);paper();
+      hall();texture(.46,.55);texture(.28,1.38);
+      buildCabinet(g,state.id,{box,path,oval,poly,grad,glow,mirror,stud,wide,tall,rand});
+      texture(.16,.4);
+      if(state.type==='reels')paper();
       dirty=false;full=true;
     }
     g=screen;
@@ -386,8 +337,8 @@ export function cabinet(stage) {
     }
     g.setTransform(scale,0,0,scale,canvas.width/2,canvas.height/2);
     if(sign){
-      restore(-110,-96,220,35);
-      words(title,-78,19,grad(0,-90,0,-68,'#8b6e44','#ffe5a2','#af8e54'));
+      restore(-115,-96,230,37);
+      lettering(g,state.id,title,-77);
     }
     if(info){
       restore(-110,61,220,27);
@@ -419,12 +370,16 @@ export function cabinet(stage) {
   }
   new ResizeObserver(resize).observe(stage);
   resize();
+  const prepare=id=>signs(id).then(img=>{if(img&&state.id===id){dirty=true;invalidate()}});
+  prepare(1);
   sheet.onload=symbols;sheet.src=new URL('./symbols.webp',import.meta.url).href;
   return {
     label(txt){if(txt!==title){title=txt;sign=true;invalidate();}},
     readout(txt,win=false){if(txt!==status||paid!==win){status=txt;paid=win;info=true;invalidate();}},
     update(s){
-      if(s.floor&&s.floor!==state.floor)dirty=true;
+      if(s.id&&s.id!==state.id)prepare(s.id);
+      if(s.id)dress(stage,s.id);
+      if((s.id&&s.id!==state.id)||(s.type&&s.type!==state.type)||(s.floor&&s.floor!==state.floor))dirty=true;
       if(s.type&&s.type!==state.type)full=true;
       if(dirty||full)invalidate();
       Object.assign(state,s);

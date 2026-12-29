@@ -31,7 +31,9 @@ const remarks=[
  'I keep my winnings in my coat pocket. Every morning they’re back in the tray.',
  'I can still smell the rain outside. There’s a door here somewhere.'
 ];
-import {makeRoom,locate,move,nearby,clamp,wrap,visible} from './room.js?v=080';
+import {face,ready} from './toppers.js?v=140';
+import {livery} from './livery.js?v=140';
+import {makeRoom,approach,locate,move,nearby,clamp,wrap,visible} from './room.js?v=140';
 const pad=n=>String(n).padStart(3,'0');
 const get=id=>document.getElementById(id);
 const set=(el,v)=>{if(el.textContent!==v)el.textContent=v};
@@ -90,29 +92,33 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
  const pressed=new Set();
  const blocked=()=>!opened||document.hidden||panel.open||!map.hidden;
  const interact=()=>nearby(room,path,Math.atan(1/Math.min(1.65,1.55*height/width)));
+ const pinned=()=>room.stations[path.pin-room.first];
+ const activeCount=()=>room.stations.reduce((sum,o)=>sum+Number(describe(o.id).open),0);
  const chat=()=>path.chat?room.stations[path.chat-room.first]:null;
  function labels(now=performance.now(),force=true){
    const station=chat();
    if(force)screen.classList.toggle('talking',!!station);
-   const turn=wrap(bearing(path,focus)-path.yaw);
-   const d=distance(path,focus);
-   const heading=Math.round(turn*180/Math.PI);
-   arrow.style.transform='rotate('+heading+'deg)';
-   if(force||now>=nextHud){
-     nextHud=now+98;
-     set(metres,'#'+pad(focus.id)+'   ·   '+d.toFixed(1)+' m')
+   const dest=pinned();
+   compass.hidden=!dest;
+   if(dest){
+     arrow.style.transform='rotate('+Math.round(wrap(bearing(path,dest)-path.yaw)*180/Math.PI)+'deg)';
+     if(force||now>=nextHud){
+       nextHud=now+98;
+       set(metres,'#'+pad(dest.id)+' · '+distance(path,dest).toFixed(1)+' m')
+     }
    }
    if(station){
      other=station;
-     const id=station.id, npc=describe(id),cleared=id<focus.id,active=id===focus.id;
+     const id=station.id, npc=describe(id),cleared=npc.cleared,active=npc.open;
      set(get('traveller'),id===1?'Your first jackpot':npc.name);
      set(get('destination'),'#'+pad(id)+' · '+npc.title);
      const comment=id===1?'An empty stool. Three symbols scratched into the armrest.':
        cleared?['I’ve got this one. Go on, there are still people waiting.','The money’s in your tray. Don’t spend it all upstairs.','I thought I wanted to leave. I can stay a little longer.'][id%3]:
        speeches[id]||(npc.boss?'That lift has one key. It’s under my hand. You can have it if you beat me.':remarks[(id+info.cast)%remarks.length]);
      set(line,id===1?comment:'“'+comment+'”');
-     set(get('condition'),active?'':cleared?id===1?'Gate open':'Playing for you':'Unlocks after #'+pad(id-1));
-     set(go,active?'Take a seat':cleared?'Paytable':'Face #'+pad(focus.id));
+     set(get('condition'),active?(id===666?'Final contract':npc.machine+' · '+npc.stake+' a play · '+npc.chance+' bonus'):
+        cleared?id===1?'Gate open':'Cleared · View paytable':'Boss locked · '+activeCount()+' left on this floor');
+     set(go,active?'Take a seat':cleared?'Paytable':'Choose a machine');
      go.ariaLabel=go.textContent;
      return
    }
@@ -121,10 +127,12 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
    const candidate=interact();
    if(!force&&validLabel&&candidate===other)return;
    validLabel=true;other=candidate;
-   set(nearName,other?'#'+pad(other.id)+' · '+describe(other.id).title+(other.id<focus.id?' · Cleared':''):'');
-   set(go,other?(other.kind<0?'Inspect':'Talk'):'Face #'+pad(focus.id));
+   const person=other&&describe(other.id);
+   set(nearName,other?'#'+pad(other.id)+' · '+person.title+(person.cleared?' · Cleared':person.open?'':' · Locked'):
+     dest?describe(dest.id).title:activeCount()+' open · Your choice');
+   set(go,other?(other.kind<0?'Inspect':'Talk'):dest?'Face #'+pad(dest.id):'Browse floor');
    go.classList.toggle('near',!!other);
-   go.ariaLabel=other?(other.kind<0?'Inspect':'Talk at')+' #'+pad(other.id):'Face #'+pad(focus.id);
+   go.ariaLabel=other?go.textContent+' at #'+pad(other.id):go.textContent;
  }
  async function start(useSoftware=false){
    if(loading)return;
@@ -135,7 +143,7 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
        const node=canvas.cloneNode(false);canvas.replaceWith(node);canvas=node;
        soft=true;configure(mode);
      }
-     const renderer=useSoftware?await import('./software.js?v=090'):await import('./walk.js?v=090');
+     const renderer=useSoftware?await import('./software.js?v=140'):await import('./walk.js?v=140');
      scene=await renderer.floorView(canvas,mobile||mode==='fast');
      if(!useSoftware)canvas.addEventListener('webglcontextlost',e=>{
         e.preventDefault();scene=null;start(true)
@@ -167,7 +175,7 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
      pitch=Math.atan2(speaker.kind>=4?.16:0,Math.hypot(dx,dz))-.085
    }
    scene.draw({room,x:path.x,y:1.53+bob,z:path.z,yaw,pitch,t:fast?0:tm/1000,
-     target:focus.id,talking:path.chat||0,cast:info.cast,quality:scale,moving,lowPower,aspect:width/height});
+     target:pinned()?.id||0,won:info.won,talking:path.chat||0,cast:info.cast,quality:scale,moving,lowPower,aspect:width/height});
    painted=moving?clock:0;drawCost=performance.now()-tm;
    needsStill=moving;
  }
@@ -215,8 +223,9 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
    changed=false
  }
  function turnToward(){
-   path.chat=0;path.yaw=bearing(path,focus);
-   path.pitch=-Math.atan2(.42,Math.max(1.3,distance(path,focus)));
+   const dest=pinned();if(!dest)return openMap();
+   path.chat=0;path.yaw=bearing(path,dest);
+   path.pitch=-Math.atan2(.42,Math.max(1.3,distance(path,dest)));
    labels();refresh();save()
  }
  function act(){
@@ -225,9 +234,10 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
    const o=chat();
    if(o){
      path.chat=0;labels();save();
-     if(o.id<focus.id){paint();return inspect(o.id)}
-     if(o.id!==focus.id)return turnToward();
-     path.seated=true;enter();return
+     const npc=describe(o.id);
+     if(npc.cleared){paint();return inspect(o.id)}
+     if(!npc.open){paint();return openMap()}
+     enter(o.id);return
    }
    const item=interact();
    if(!item)return turnToward();
@@ -247,6 +257,8 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
    locate(room,path);
    if(path.chat===true)path.chat=focus.id;
    if(!chat())path.chat=0;
+   if(!pinned())path.pin=0;
+   validLabel=false;
    opened=true;stage.classList.add('walking');screen.hidden=false;
    width=screen.clientWidth||innerWidth;height=screen.clientHeight||innerHeight;
    labels();
@@ -259,45 +271,117 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
    }
  }
 
+ let selected,unit,tx,ty;
+ function visit(o,talk=false){
+   stop();
+   Object.assign(path,approach(room,o.id),{chat:talk?o.id:0,pin:0});
+   labels();refresh();save()
+ }
  function openMap(){
    if(!opened||panel.open)return;
    if(!map.hidden)return closeMap();
    stop();map.hidden=false;
+   selected=pinned()||room.stations.find(o=>describe(o.id).open)||focus;
+   set(get('planTitle'),'Floor '+room.floor+' · '+activeCount()+' open');
+   paintMap(true);get('returnFromMap').focus({preventScroll:true})
+ }
+ function paintMap(center){
    const view=get('planBody'),grid=get('floorMap');
    const wide=room.right-room.left,deep=room.far-room.near;
-   const unit=Math.min(37,(view.clientWidth-14)/wide);
+   unit=Math.min(34,(view.clientWidth-4)/wide);
+   // Keep the whole Lobby in view in either orientation. Longer floors scroll.
+   if(room.floor===1){
+     grid.style.height='80vh';
+     unit=Math.min(unit,Math.max(16,(view.clientHeight-2)/deep))
+   }
    grid.width=2*Math.round(unit*wide);grid.height=2*Math.round(unit*deep);
    grid.style.width=grid.width/2+'px';grid.style.height=grid.height/2+'px';
-   const g=grid.getContext('2d'),tx=x=>(x-room.left)*unit,ty=z=>(room.far-z)*unit;
-   g.scale(2,2);g.fillStyle='#191b16';g.fillRect(0,0,grid.width,grid.height);
-   g.fillStyle='#392822';g.fillRect(tx(-.85),0,unit*1.7,grid.height);
+   const g=grid.getContext('2d');
+   tx=x=>(x-room.left)*unit;ty=z=>(room.far-z)*unit;
+   g.scale(2,2);g.fillStyle='#110f15';g.fillRect(0,0,grid.width,grid.height);
+   const wall=(x,w,c)=>{g.fillStyle=c;g.fillRect(tx(x),0,unit*w,grid.height)};
+   wall(-5.85,11.7,'#292123');wall(-4.46,8.92,'#451e22');
+   for(const side of [-1,1])for(const d of [4.15,4.38])wall(side*d,.045,'#a98757');
+   for(let z=room.near;z<room.far;z+=1)for(let j=-3;j<=3;j++){
+     const x=tx(j),y=ty(z);g.fillStyle='#9852376b';
+     g.beginPath();g.moveTo(x,y-3);g.lineTo(x+2,y);g.lineTo(x,y+3);g.lineTo(x-2,y);g.fill()
+   }
    for(const col of room.posts){
-    g.beginPath();g.arc(tx(col.x),ty(col.z),unit*.48,0,Math.PI*2);
-    g.fillStyle='#4e4739';g.fill()
+    g.beginPath();g.arc(tx(col.x),ty(col.z),unit*.43,0,Math.PI*2);
+    g.fillStyle='#4e4739';g.fill();g.strokeStyle='#b78e56';g.lineWidth=1;g.stroke()
    }
    for(const o of room.stations){
-    const color=o.id<focus.id?'#859c82':o===focus?'#e6b865':'#847c68';
-    const a=tx(o.x),b=ty(o.z),w=2.1*unit;
-    g.fillStyle=color;g.fillRect(a-w/2,b-unit*.56,w,unit*1.12);
-    g.font='bold '+Math.max(11,unit*.65)+'px Georgia';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#131410';
-    g.fillText(pad(o.id),a,b);
+    const meta=describe(o.id),skin=livery(o.id),marked=o===selected;
+    const color=meta.cleared?'#90b599':meta.open?skin.light:'#a19493';
+    const a=tx(o.x),b=ty(o.z),w=Math.max(35,unit*1.78),h=Math.max(23,unit*1.15);
+    g.fillStyle=meta.cleared?'#233027':meta.open?skin.dark:'#292325';
+    g.strokeStyle=marked?'#fff8c9':color;g.lineWidth=marked?2.7:1.35;
+    g.beginPath();g.roundRect(a-w/2,b-h/2,w,h,6);
+    g.shadowColor=marked?color:'#000';g.shadowBlur=marked?16:5;g.fill();g.stroke();g.shadowBlur=0;
+    g.font='bold '+Math.max(10,unit*.51)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';
+    g.fillStyle=color;g.fillText((meta.boss?'♛':meta.cleared?'✓':'')+pad(o.id),a,b,w-5);
     if(o.kind>=0){
-      g.beginPath();g.arc(tx(o.nx),ty(o.nz),unit*.13,0,Math.PI*2);g.fillStyle=color;g.fill()
+      g.beginPath();g.arc(tx(o.nx),ty(o.nz),unit*.14,0,Math.PI*2);g.fillStyle=color;g.fill()
     }
    }
    g.translate(tx(path.x),ty(path.z));g.rotate(path.yaw);
-   g.beginPath();g.moveTo(0,-12);g.lineTo(8,10);g.lineTo(0,6);g.lineTo(-8,10);g.closePath();
+   g.beginPath();g.moveTo(0,-10);g.lineTo(7,8);g.lineTo(0,5);g.lineTo(-7,8);g.closePath();
    g.strokeStyle='#0e1515';g.lineWidth=3;g.stroke();g.fillStyle='#f4fbef';g.fill();
-   set(get('planNext'),'Face #'+pad(focus.id)+' · '+describe(focus.id).title);
-   view.scrollTop=ty(path.z)-view.clientHeight*.55;
-   get('returnFromMap').focus({preventScroll:true})
+   const id=selected.id,n=describe(id),{crest,light}=livery(id);
+   const sign=get('mapSign').getContext('2d');
+   sign.clearRect(0,0,192,128);
+   if(!face(sign,crest,0,0,192,128))ready(crest).then(()=>{if(selected.id===id)face(sign,crest,0,0,192,128)});
+   get('seatName').style.color=light;
+   set(get('seatName'),'#'+pad(id)+' · '+n.title);
+   set(get('seatType'),n.machine+(n.cleared?' · Cleared':n.boss?' · Boss':''));
+   set(get('seatTerms'),n.cleared?(id===1?'Gate open':'Crew seat'):!n.open?'Locked · Clear the other seats first':id===666?'Final contract':n.stake+' bet · '+n.chance+' bonus · '+n.pot+' pot');
+   set(get('pinSeat'),id===path.pin?'Unpin':'Pin');
+   set(get('planNext'),'Visit #'+pad(id));
+   if(center)view.scrollTop=ty(selected.z)-view.clientHeight*.5
  }
  function closeMap(){
-   map.hidden=true;refresh()
+   map.hidden=true;labels();refresh()
+ }
+ function cycle(dir){
+   const seats=room.stations;
+   selected=seats[(seats.indexOf(selected)+dir+seats.length)%seats.length];paintMap(true)
  }
  go.onclick=act;back.onclick=leave;compass.onclick=turnToward;
  get('mapButton').onclick=openMap;get('returnFromMap').onclick=closeMap;
- get('planNext').onclick=()=>{closeMap();turnToward()};
+ get('floorMap').onclick=e=>{
+   const bounds=e.currentTarget.getBoundingClientRect();
+   let best=unit*1.32,hit;
+   for(const o of room.stations){
+     const d=Math.hypot(e.clientX-bounds.left-tx(o.x),e.clientY-bounds.top-ty(o.z));
+     if(d<best){hit=o;best=d}
+   }
+   if(hit){selected=hit;paintMap(false)}
+ };
+ get('nextPlace').onclick=()=>cycle(1);
+ get('prevPlace').onclick=()=>cycle(-1);
+ get('pinSeat').onclick=()=>{path.pin=path.pin===selected.id?0:selected.id;closeMap();save()};
+ get('planNext').onclick=()=>{closeMap();visit(selected)};
+ // Tap a cabinet or guest in the actual 3D view. Use the camera's projection
+ // and exclude objects behind the player and behind intervening fixtures.
+ function pick(e){
+   const box=canvas.getBoundingClientRect(),x=e.clientX-box.left-width/2,y=height/2-e.clientY+box.top;
+   const f=.5*Math.min(1.55*height,1.65*width);
+   const c=Math.cos(path.yaw),s=Math.sin(path.yaw),cp=Math.cos(path.pitch),sp=Math.sin(path.pitch);
+   let best=Infinity,pick=null;
+   for(const o of room.stations){
+    for(const [px,pz,h,r] of [[o.x,o.z,1.26,.71],[o.nx,o.nz,.92,.42]]){
+     const dx=px-path.x,dz=pz-path.z,dy=h-1.53,z=dx*s+dz*c;
+     const depth=z*cp+dy*sp;if(depth<.18||depth>12)continue;
+     const u=f/depth,ax=(dx*c-dz*s)*u,ay=(dy*cp-z*sp)*u;
+     if(Math.abs(x-ax)>r*u+4||Math.abs(y-ay)>h*u+4)continue;
+     const score=Math.hypot(x-ax,(y-ay)*.6)+depth*.85;
+     if(score<best&&visible(room,path,px,pz)){best=score;pick=o}
+    }
+   }
+   if(pick){
+     if(pick===interact())act();else visit(pick,true)
+   }
+ }
  function useStick(e){
    const r=stickBox||(stickBox=stick.getBoundingClientRect()),x=e.clientX-r.x-r.width*.5,y=e.clientY-r.y-r.height*.5;
    const d=Math.hypot(x,y),range=r.width*.36,ratio=clamp((d-3)/(range-3),0,1)/Math.max(d,.01);
@@ -330,7 +414,7 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
    else if(look&&look.id===e.pointerId){
      tap=e.type==='pointerup'&&look.d<6&&thumb==null;look=null
    }else return;
-   if(tap&&!blocked()&&interact())return act();
+   if(tap&&!blocked())return pick(e);
    refresh();if(thumb==null&&!look)save()
  }
  for(const key of ['pointerup','pointercancel','lostpointercapture'])screen.addEventListener(key,up);
@@ -340,7 +424,10 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
    const code=e.code;
    if(code==='KeyM'&&!e.repeat){e.preventDefault();return openMap()}
    if(code==='Escape'&&!e.repeat){e.preventDefault();return leave()}
-   if(!map.hidden)return;
+   if(!map.hidden){
+     if(code==='ArrowRight'||code==='ArrowLeft'){e.preventDefault();cycle(code==='ArrowRight'?1:-1)}
+     return
+   }
    if(code==='KeyE'||(code==='Space'&&document.activeElement===document.body)){
      e.preventDefault();if(!e.repeat)act();return
    }
@@ -356,8 +443,9 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
    const rect=entry.contentRect;
    if(!opened||!rect.width||!rect.height||(width===rect.width&&height===rect.height))return;
    width=rect.width;height=rect.height;stickBox=null;
+   if(!map.hidden)paintMap(true);
    if(!document.hidden)refresh()
  }).observe(screen);
  document.addEventListener('visibilitychange',()=>{if(!opened)return;if(document.hidden)stop();else refresh()});
- return {show,hide,resume:()=>{if(changed||needsStill)refresh()},active:()=>opened,act,stop,paint,select,report,mode:()=>mode}
+ return {show,hide,resume:()=>{if(changed||needsStill)refresh()},active:()=>opened,browsing:()=>opened&&(!!path.chat||!map.hidden),act,stop,paint,select,report,mode:()=>mode}
 }

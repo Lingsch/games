@@ -1,8 +1,9 @@
-import {typeOf} from './mix.js';
+import {sculpt,panels,paintStation,crests,face,crestPlate,enamel} from './aisle-art.js?v=140';
 import {undead} from './undead.js?v=080';
 
 // A short vaulted gallery. Units are metres, with +z into the hall.
 export async function floorView(canvas,compact=false){
+  const plates=crests();
   const gl=canvas.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});
   if(!gl)throw new Error('The hall requires WebGL');
   // Let the driver compile both stages while the CPU paints the texture atlas.
@@ -39,17 +40,8 @@ export async function floorView(canvas,compact=false){
         v.xz=pose.xy+mat2(pose.z,-pose.w,pose.w,pose.z)*v.xz;
         tex=vec2(.81,.17);
       }
-      if(mark.x>0.){
-        if(mark.x<target-.5)rgb*=vec3(.52,.91,.79);
-        else if(mark.x>target+.5)rgb*=vec3(.59,.56,.59);
-        else rgb*=vec3(1.26,1.21,1.05);
-      }
-      if(mark.x<0.){
-        if(-mark.x<target-.5)rgb=vec3(.22,1.45,1.06);
-        else if(-mark.x>target+.5)rgb=vec3(.21,.11,.08);
-        else rgb*=1.+.1*sin(time*4.);
-      }
-
+      if(mark.x>0.)rgb*=abs(mark.x-target)<.5?vec3(1.12,1.1,1.08):vec3(1.);
+      if(mark.x<0.&&abs(mark.x+target)<.5)rgb=vec3(1.58,1.16,.55)*(1.+.1*sin(time*4.));
       vec3 a=v-eye;
       float z=camera.x*a.z+camera.y*a.x;
       vec3 d=vec3(camera.x*a.x-camera.y*a.z,camera.z*a.y-camera.w*z,camera.z*z+camera.w*a.y);
@@ -133,7 +125,15 @@ export async function floorView(canvas,compact=false){
     poly('#401c22',a-29,b,a,b-29,a+29,b,a,b+29);
     poly('#a6673e',a-4,b,a,b-8,a+4,b,a,b+8);
   }
-  for(const x of [1025,1045,1256,1274])box(x,0,5,512,'#9f7342');
+  for(let j=0;j<4;j++){
+    const x=1088+128*(j%2),y=128+256*(j>>1);
+    for(let i=0;i<8;i++){
+      p.save();p.translate(x,y);p.scale(1,2);p.rotate(i*tau/8);
+      poly('#8e5838',0,-48,10,-25,0,-15,-10,-25);
+      poly('#501922',0,-44,7,-24,0,-18,-7,-24);p.restore()
+    }
+    p.save();p.translate(x,y);p.scale(1,2);dot(0,0,14,'#975c3c');dot(0,0,11,'#411421');dot(0,0,5,'#a97640');p.restore()
+  }
   p.restore();grunge(1024,0,256,512,55);
   box(1280,0,256,512,grad(0,0,0,512,'#080809','#6d2816','#ce6633','#170e0b'));
   for(let i=0;i<9;i++)box(1280+i*31,0,13,512,'#160f10');
@@ -141,77 +141,14 @@ export async function floorView(canvas,compact=false){
   for(let i=0;i<480;i++)dot(1280+rnd()*250,100+rnd()*390,rnd()*2,'#f38d4e88');
   for(let k=0;k<2;k++){
     const x=1664+256*k,g=p.createRadialGradient(x,127,0,x,127,126);
-    g.addColorStop(0,k?'#08050ad9':'#ffcc7de8');
-    g.addColorStop(.23,k?'#08050abf':'#f6893b72');g.addColorStop(1,k?'#08050a00':'#fc602000');
+    g.addColorStop(0,k?'#08050ad9':'#fff2c9eb');
+    g.addColorStop(.23,k?'#08050abf':'#fcb47873');g.addColorStop(1,k?'#08050a00':'#fc602000');
     box(x-127,0,254,254,g);
   }
   box(1536,256,256,256,'#ffffff');
   box(1792,256,256,256,grad(1792,0,256,0,'#231918','#674632','#3b2722','#170f10'));
   for(let i=0;i<120;i++)box(1792+rnd()*254,256,1+rnd()*2,256,'#1007092a');
   grunge(1792,256,256,256,27);
-  function insert(type){
-    const amber='#ffbf58', mint='#9adcad', red='#b52424', ivory='#ffdf91';
-    box(36,109,248,105,'#130e0d');
-    if(['wheel','spinner','roulette'].includes(type)){
-      for(const x of [88,160,232]){
-        p.save();p.translate(x,161);p.scale(x===160?1:.58,x===160?1:.58);
-        dot(0,0,50,amber);
-        for(let i=0;i<12;i++){poly(i%2?red:'#242129',0,0,-12,-44,12,-44);p.rotate(tau/12)}
-        dot(0,0,15,ivory);poly(mint,-12,-47,12,-47,0,-22);p.restore();
-      }
-    }else if(type==='craps'){
-      for(const x of [110,209]){
-        p.save();p.translate(x,161);p.rotate(x<150?-.12:.13);box(-39,-39,78,78,ivory);
-        for(const k of [-21,21])for(const j of [-21,21])dot(k,j,9,'#311711');
-        if(x<150)dot(0,0,10,red);
-        p.restore();
-      }
-    }else if(type==='football'){
-      box(42,115,236,93,'#205b3c');
-      for(let i=0;i<7;i++)box(50+36*i,119,4,86,mint);
-      p.save();p.translate(160,161);p.rotate(-.52);p.scale(1.74,1);
-      dot(0,0,34,'#53180c');dot(0,0,29,'#a6401c');box(-16,-3,32,6,ivory);
-      for(const x of [-10,0,10])box(x-2,-9,4,18,ivory);p.restore();
-    }else if(type==='pusher'||type==='claw'){
-      box(44,116,232,18,'#863926');
-      for(let i=0;i<19;i++){
-        const x=59+24*(i%9),y=164+i*1.8+Math.sin(i)*6;
-        dot(x,y,16,'#85371b');dot(x,y,13,type==='claw'&&i%2?mint:amber);
-        dot(x,y,8,'#b46323');
-      }
-      if(type==='claw')poly(ivory,150,113,170,113,170,129,205,146,191,180,187,152,160,137,133,152,129,180,115,146,150,129);
-    }else if(type==='pachinko'||type==='pinball'){
-      for(let j=0;j<4;j++)for(let i=0;i<7;i++)dot(57+31*i+15*(j%2),126+j*23,5,amber);
-      dot(153,144,16,mint);dot(147,138,6,ivory);
-      if(type==='pinball')for(const x of [95,223])dot(x,170,23,red);
-    }else if(type==='ladder'){
-      for(let i=0;i<5;i++)box(89,114+19*i,142,14,i===2?mint:amber);
-      poly(ivory,46,129,79,160,46,191);poly(ivory,274,129,241,160,274,191);
-    }else for(let i=0;i<3;i++){
-      const x=42+i*80;
-      box(x,116,73,91,grad(0,116,0,91,'#734929','#ebca8d','#fae2a8','#7b532e'));
-      p.fillStyle=type==='devil'?'#aa1112':i===1?'#2c231b':'#912422';p.font='bold 75px Georgia,serif';
-      const symbols=type==='loteria'?['♥','♠','♦']:type==='fruit'?['●','●','7']:['7','♠','7'];
-      p.fillText(type==='devil'?'6':symbols[i],x+36,185);
-    }
-  }
-  const face=(slot,type)=>{
-    const x=slot%9*204, y=512+Math.floor(slot/9)*304, k=slot%3;
-    p.save();p.translate(x,y);p.scale(204/320,304/512);
-    const base=['#611d1e','#243936','#422d34'][k];
-    const trim=grad(0,0,310,0,'#6d3823','#d09951','#945a30','#e0a95b','#603621');
-    box(0,0,320,510,'#211516');box(6,4,308,495,trim);box(15,12,290,480,base);
-    for(let i=0;i<9;i++)for(const x of [24,297])dot(x,35+22*i,4,i%3?'#edab4f':'#6d321b');
-    for(const y of [22,95,220,280,383])box(34,y,252,7,trim);
-    box(37,31,246,61,'#1e1413');p.textAlign='center';p.fillStyle='#ffce7a';
-    insert(type);
-    box(53,236,214,29,'#120d0b');
-    for(let i=0;i<3;i++)dot(113+i*48,250,6,'#ad7e32');
-    box(25,299,270,174,'#281918');box(34,310,252,154,base);
-    for(let x=64;x<270;x+=24)box(x,331,12,103,'#1f1517');
-    for(let i=0;i<98;i++)box(4+rnd()*311,9+rnd()*480,rnd()*5,rnd()*10,'#15101235');
-    p.restore();return [x,y,204,303];
-  };
   // The last atlas column contains the textile, doors and fluted metal trim.
   const stone=[0,0,512,512],floorTile=[512,0,512,512],runner=[1024,0,256,512];
   const grille=[1280,0,256,512],metal=[1792,256,256,256],plain=[1600,336,12,12];
@@ -243,19 +180,33 @@ export async function floorView(canvas,compact=false){
   for(let j=0;j<11;j++)box(j*19,0,15,440,'#1707181d');
   box(0,512,208,512,grad(0,512,208,0,'#6c4029','#d7a262','#8f5924','#563022'));
   p.restore();grunge(1838,512,208,1536,33);
-  // Permanent face tiles and separate number glyphs let every floor share the
-  // same texture. No redraw, readback or mipmap generation on floor changes.
-  const faces={};
-  for(const [i,type] of ['reels','pachinko','pusher','wheel','craps','loteria','football','claw','fruit','ladder','pinball','devil'].entries()){
-    faces[type]=face(i,type);
-  }
-  faces.roulette=faces.spinner=faces.wheel;
-  const digits=[];
-  box(0,1150,1130,140,'#1e1413');
-  p.textAlign='center';p.fillStyle='#ffda89';p.font='bold 101px Georgia,serif';
-  for(let i=0;i<=10;i++){
-    p.fillText(i===10?'№':i,50+100*i,1250,88);
-    digits.push([i*100+1,1152,98,125]);
+  const gloss=[1664,376,122,122];
+  enamel(p,...gloss);
+  await plates;
+  // The part below the glass tiles has room for 27 different sculptures.
+  // Only one of the thirty bosses can be on a floor at a time.
+  const crowns=[];
+  // Reserve five rows for at most forty fixtures. Only their glass changes
+  // on floor transitions. The rest of the atlas stays resident on the GPU.
+  function tile(i){return [224*(i%8),512+224*(i>>3)]}
+  function paintFloor(room){
+    crowns.length=0;
+    p.clearRect(0,1640,1792,408);
+    let j=0;
+    for(const station of room.stations){
+      const {crest}=crestPlate(station,0,0);
+      if(crowns[crest])continue;
+      const x=j%9*196,y=1640+Math.floor(j/9)*136;
+      if(face(p,crest,x,y,192,128))crowns[crest]=Object.assign([x,y,192,128],{cutout:true});
+      j++
+    }
+    for(const [i,s] of room.stations.entries()){
+      const [x,y]=tile(i);
+      p.save();p.translate(x,y);p.scale(.875,.875);
+      paintStation(p,s.id,room.floor,s.id===room.last);p.restore()
+    }
+    gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,atlas);
+    gl.generateMipmap(gl.TEXTURE_2D);
   }
   if(parallel){
     const timeout=performance.now()+2500;
@@ -277,8 +228,7 @@ export async function floorView(canvas,compact=false){
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_NEAREST);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,atlas);
-  gl.generateMipmap(gl.TEXTURE_2D);
-  atlas.width=atlas.height=1;
+
   gl.enable(gl.DEPTH_TEST);
   gl.enableVertexAttribArray(pos);gl.enableVertexAttribArray(tint);
   // Pre-bake the warm lamp pools into the static vertex colors. The same
@@ -291,9 +241,9 @@ export async function floorView(canvas,compact=false){
       1/(1+.31*(x*x+(y-4.5)**2+dz*dz))+
       1/(1+.74*(d*d+(y-1.3)**2+(dz-1.4)**2));
   }
-  let previous;
+  let previous,clearedCount=-1;
   const groups=[], visible=[];
-  function build(room){
+  function build(room,won){
     seed=193*room.floor+72;
     groups.length=0;
     const {near:N,far:F}=room;
@@ -305,7 +255,7 @@ export async function floorView(canvas,compact=false){
       const red=flat?shade:shade[0],green=flat?shade:shade[1],blue=flat?shade:shade[2];
       const z=setup?setup.z:(a[2]+c[2])*.5, xx=setup?setup.x:(a[0]+c[0])*.5;
       const row=Math.round((z+1)*.2), side=Math.abs(xx)>1.95?Math.sign(xx):0;
-      const layer=r?2:texture===shadow||texture===banner?1:0;
+      const layer=r||texture===flare?2:texture===shadow||texture===banner||texture.cutout?1:0;
       const fine=layer===2?r<.1:layer===0&&detail;
       const key=((row*3+side)*3+layer)*2+(fine?1:0);
       let batch=bins.get(key);
@@ -371,36 +321,21 @@ export async function floorView(canvas,compact=false){
     }
     function station(s,k){
       setup={x:s.x,z:s.z,s:Math.sin(s.yaw),c:Math.cos(s.yaw)};
-      const id=s.id;
-      plane(0,.033,0,2.05,1.96,shadow,1);
-      block(0,.025,0,1.14,2.05,.86,metal);
-      block(0,0,0,1.22,.14,1.06,metal,1.44);
-      block(0,.138,0,1.17,.027,.93,brass);
-      block(0,2.06,0,1.23,.115,.96,metal,1.48);
-      block(0,2.17,0,1.02,.09,.81,metal,1.15);
-      block(0,2.25,0,.21,.085,.20,brass);
-      for(const d of [-1,1]){
-        block(d*.558,.176,0,.055,1.86,.905,metal,1.38);
-        block(d*.533,.167,.457,.034,1.91,.041,brass,.9);
-        block(d*.533,.167,-.458,.034,1.91,.041,brass,.65);
-        block(d*.586,.207,0,.009,1.78,.75,metal,.78);
-        for(const j of [-1,1])block(d*.595,.217,j*.351,.009,1.76,.018,brass,.74);
-        wall(0,2.31,d*.075,.139,.196,plain,[2.9,1.88,.64],-id);
-        quad([d*.07,2.51,-.08],[d*.07,2.51,.08],[d*.07,2.31,.08],[d*.07,2.31,-.08],plain,[2.9,1.88,.64],-id);
-      }
-      block(0,2.49,0,.17,.03,.17,brass);
-      glow(0,2.399,0,.96,[1.15,.88,.47],-id);
-      wall(0,.122,.444,-1.05,1.915,id===666?faces.devil:faces[typeOf(id)]||faces.reels,1.17,id);
-      wall(.207,1.692,.451,-.184,.218,digits[10],1.14,id);
-      for(let i=0;i<3;i++)wall(.036-i*.127,1.692,.451,-.147,.218,digits[Math.floor(id/(100/10**i))%10],1.14,id);
-      block(0,.799,.495,1.16,.137,.22,metal,1.54);
-      block(0,.811,.603,1.12,.023,.027,brass);
-      for(let j=-1;j<=1;j++)block(j*.227,.936,.523,.126,.046,.11,plain,j?.53:.91);
-      block(.593,1.04,.137,.103,.135,.152,brass);
-      block(.631,1.12,.139,.035,.39,.04,brass);
-      block(.631,1.49,.139,.106,.119,.117,metal,1.91);
-      for(let i=0;i<5;i++)block(0,.54+i*.083,-.436,.79,.044,.051,metal,.48);
-      glow(0,1.48,.47,.69,[.28,.19,.096],id);
+      const id=s.id,cleared=won.includes(id);
+      const [x,y]=tile(k),tiles=panels.map(([a,b,w,h])=>[x+a*.875,y+b*.875,w*.875,h*.875]);
+      const rgb=(n,v=1)=>[v*(n>>16)/255,v*(n>>8&255)/255,v*(n&255)/255];
+      plane(0,.033,0,2.13,1.96,shadow,1);
+      const {top,cz,neon}=sculpt(s,id===room.last,(n,i,a,b,c,d,side,lamp)=>{
+        const tex=i===-2?gloss:i<0?plain:tiles[i];
+        const col=lamp&&cleared?0x5cd7b3:n;
+        quad(a,b,c,d,tex,rgb(col,(i<0?1:1.17)*(cleared?.72:1)),lamp?-id:id)
+      });
+      const sign=crestPlate(s,top,cz);
+      if(crowns[sign.crest])wall(0,sign.start,sign.z,-sign.w,sign.h,crowns[sign.crest],cleared?.79:1.14,id);
+      const light=rgb(cleared?0x32cbad:neon,.51);
+      glow(0,sign.start+.13,sign.z+.04,.87,light,-id);
+      plane(0,.038,.3,2.57,2.36,flare,rgb(neon,.36));
+      for(const d of [-1,1])glow(d*.48,1.61,.35,.35,rgb(neon,.32),id);
       setup=null;
       if(s.kind>=0)plane(s.nx,.028,s.nz,1.21,1.1,shadow,.83);
     }
@@ -410,7 +345,8 @@ export async function floorView(canvas,compact=false){
       for(let x=-6;x<=6;x+=4)for(const j of [-1,1]){
         plane(x,0,mid+j*d*.25,4,d*.5,[512,j<0?256:0,512,256],1.04);
       }
-      plane(0,.011,mid,1.92,d,runner,1.2);
+      for(let lane=-1;lane<=1;lane++)plane(lane*2.72,.011,mid,2.72,d,runner,.84);
+      for(const s of [-1,1])for(const u of [4.09,4.21])plane(u*s,.012,mid,.053,d,brass,.89);
       for(const s of [-1,1]){
         const x=7*s;
         plane(s*6,3.43,mid,2.2,d,stone,.63);
@@ -520,7 +456,7 @@ export async function floorView(canvas,compact=false){
   // Keep the display surface resident. Changing the WebGL backing dimensions
   // during a turn otherwise forces a GPU sync and reallocates the depth buffer.
   function viewport(aspect,quality){
-    const W=Math.round(Math.min(626,794*aspect)),H=Math.round(W/aspect);
+    const W=Math.round(Math.min(compact?684:972,(compact?848:1024)*aspect)),H=Math.round(W/aspect);
     const w=Math.max(2,Math.round(W*quality)),h=Math.max(2,Math.round(H*quality));
     if(canvas.width!==W||canvas.height!==H){
       canvas.width=W;canvas.height=H;
@@ -537,7 +473,11 @@ export async function floorView(canvas,compact=false){
     const low=model.lowPower||quality<.76;
     const aspect=model.aspect||(canvas.clientWidth||450)/(canvas.clientHeight||300);
     viewport(aspect,quality);
-    if(previous!==room){build(room);previous=room}
+    const won=model.won||[];
+    if(previous!==room)paintFloor(room);
+    if(previous!==room||clearedCount!==won.length){
+      build(room,won);previous=room;clearedCount=won.length
+    }
     const v=Math.min(1.55,1.65*aspect),h=v/aspect;
     const [fr,fg,fb]=fog[Math.floor((room.floor-1)/5)%3];
     gl.clearColor(fr,fg,fb,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);

@@ -1,9 +1,10 @@
 import {undead} from './undead.js?v=080';
-import {typeOf} from './mix.js';
+import {sculpt,panels,paintStation,crests,face,crestPlate,enamel} from './aisle-art.js?v=140';
 
 // The fallback uses the same camera and world units as the GPU renderer.
 // Positions are clipped in view space. Screen spans interpolate 1/z, u/z and v/z.
-export function floorView(canvas){
+export async function floorView(canvas){
+  await crests();
   const ctx=canvas.getContext('2d',{alpha:false});
   const near=.085, sin=Math.sin, cos=Math.cos, pi=Math.PI;
   let w,h,f,depth,image,pixels,eye,cy,sy,cp,sp,room,stamp;
@@ -72,8 +73,10 @@ export function floorView(canvas){
         for(let j=l;j<right;j++,i++,z+=dx,u+=ux,v+=vx){
           if(z<=depth[i])continue;
           const scale=128/z;
+          const c=tex[((u*scale|0)&127)|(((v*scale|0)&127)<<7)];
+          if(c>>>24<110)continue;
           depth[i]=z;
-          pixels[i]=tex[((u*scale|0)&127)|(((v*scale|0)&127)<<7)];
+          pixels[i]=c;
         }
       }
     }
@@ -109,56 +112,44 @@ export function floorView(canvas){
   }
   const brick=stone(32),slab=stone(64);
   box(0,0,128,128,'#542228');
-  for(const x of [3,10,116,123])box(x,0,2,128,'#bb8b57');
+
   for(let x=16;x<=112;x+=24)for(let y=0;y<=128;y+=32){
     pen.save();pen.translate(x,y+(x%48===16?16:0));pen.rotate(pi*.25);
     box(-8,-8,16,16,'#38161e');box(-1,-1,3,3,'#c39350');pen.restore();
+  }
+  for(const x of [32,96])for(const y of [32,96]){
+    pen.save();pen.translate(x,y);
+    for(let i=0;i<8;i++){
+      pen.rotate(pi/4);pen.fillStyle='#8d573a';
+      pen.beginPath();pen.moveTo(0,-22);pen.lineTo(4,-12);pen.lineTo(0,-8);pen.lineTo(-4,-12);pen.fill()
+    }
+    disc(0,0,6,'#925939');disc(0,0,4,'#46171e');pen.restore()
   }
   const rug=texture(27);
   box(0,0,128,128,'#392720');
   for(let i=0;i<100;i++)box(random()*128,0,random()*4,128,random()<.5?'#0000002b':'#d6854b19');
   const oak=texture(19);
-  function marquee(id,lit){
-    const type=typeOf(id),gold='#edb96c',ivory='#ffebb3',red='#a63425',ink='#170f10';
-    box(0,0,128,128,lit?'#683227':'#20302c');
-    for(const x of [3,121])box(x,0,4,128,gold);
-    box(10,4,108,35,ink);pen.font='bold 31px Georgia,serif';
-    pen.textAlign='center';pen.fillStyle=lit?ivory:gold;
-    pen.fillText('№ '+String(id).padStart(3,'0'),64,31,103);
-    box(9,43,110,74,'#8c642d');box(11,45,106,70,ink);
-    if(['wheel','spinner','roulette'].includes(type)){
-      pen.save();pen.translate(64,80);
-      disc(0,0,33,gold);
-      for(let i=0;i<16;i++){
-        pen.fillStyle=i%2?red:ink;pen.beginPath();pen.moveTo(0,0);
-        pen.arc(0,0,30,0,pi/8);pen.fill();pen.rotate(pi/8);
-      }
-      disc(0,0,9,ivory);pen.restore();
-    }else if(type==='pachinko'||type==='pinball'){
-      for(let y=0;y<6;y++)for(let x=0;x<8;x++)disc(19+12*x+6*(y%2),52+11*y,2.1,gold);
-      for(const x of [41,87])disc(x,72,10,red);
-      disc(64,65,7,ivory);box(55,100,18,10,'#9ce1ba');
-    }else if(['pusher','claw','craps'].includes(type)){
-      if(type==='craps')for(const x of [39,89]){
-        box(x-22,58,44,44,ivory);
-        for(const i of [-10,10])for(const j of [-10,10])disc(x+i,80+j,5,ink);
-        if(x===39)disc(x,80,5,red);
-      }else{
-        for(let j=0;j<17;j++){
-          const x=19+13*(j%8),y=86+7*cos(j)+j*.97;disc(x,y,8,'#754216');disc(x,y,6,gold);
-        }
-        box(61,46,6,23,ivory);box(48,67,32,4,ivory);
-      }
-    }else{
-      for(let j=0;j<3;j++){
-        const x=31+33*j;
-        box(x-15,50,30,60,'#a87d50');box(x-15,55,30,50,ivory);
-        pen.fillStyle=(j===1&&id!==666)?ink:red;pen.font='bold 35px Georgia';
-        pen.fillText(id===666?'6':j===1?'♠':'7',x,91);
-      }
+  enamel(pen,0,0,128);
+  const gloss=texture(6);
+  const art=document.createElement('canvas');
+  art.width=art.height=256;
+  const brush=art.getContext('2d',{willReadFrequently:true});
+  const crestsByType=[],plates=new Map();
+  function glass(s,crest){
+    if(plates.has(s.id))return plates.get(s.id);
+    paintStation(brush,s.id,room.floor,s.id===room.last);
+    const faces=panels.map(([x,y,w,h])=>{
+      pen.drawImage(art,x,y,w,h,0,0,128,128);
+      return texture()
+    });
+    if(!crestsByType[crest.crest]){
+      pen.clearRect(0,0,128,128);
+      face(pen,crest.crest,0,0,128,128);
+      const badge=texture();badge.alpha=true;
+      crestsByType[crest.crest]=badge
     }
-    for(let x=16;x<120;x+=12)disc(x,122,2.3,ivory);
-    return texture(11);
+    plates.set(s.id,faces);
+    return faces
   }
   const groups=[],flames=[],figures=new Map();
   let batch;
@@ -181,7 +172,7 @@ export function floorView(canvas){
   }
   function quad(color,tex,a,b,c,d,u=1,v=1,side=0){
     const world=([x,y,z])=>[batch.x+batch.c*x+batch.s*z,y,batch.z-batch.s*x+batch.c*z];
-    batch.faces.push([color,tex?tinted(tex,color):null,world(a),world(b),world(c),world(d),u,v,side,side?a[Math.abs(side)-1]:0]);
+    batch.faces.push([color,tex?color===0xffffff||tex.alpha?tex:tinted(tex,color):null,world(a),world(b),world(c),world(d),u,v,side,side?a[Math.abs(side)-1]:0]);
   }
   function shade(color,k){
     return ((color>>16)*k<<16)|((color>>8&255)*k<<8)|((color&255)*k|0);
@@ -194,45 +185,17 @@ export function floorView(canvas){
     quad(shade(color,.53),tex,[l,k,n],[r,k,n],[r,k,p],[l,k,p],1,1,-2);
   }
   const brass=0xb17b43,iron=0x292427,light=0xffd992;
-  function cabinet(s,target){
-    const active=target===s.id,trim=active?0xe5af61:0xa27746;
+  function cabinet(s,target,won){
     start(s.x,s.z,s.yaw);
-    const base=s.id===room.last?0x712428:s.id%2?0x432223:0x193536;
-    block(0,.52,0,1.16,1.04,1,base);
-    block(0,.1,0,1.23,.17,1.09,iron);
-    block(0,.21,0,1.21,.04,1.06,trim);
-    block(0,.56,.515,.82,.54,.06,trim);
-    block(0,.56,.53,.77,.49,.055,0xb89780,oak);
-    for(let i=-3;i<=3;i++)block(i*.09,.54,.561,.048,.34,.012,iron);
-    block(0,.98,0,1.24,.13,1.17,trim);
-    block(0,1.04,0,1.22,.07,1.14,iron);
-    for(let i=-1;i<=1;i++)block(i*.23,1.096,.463,.165,.056,.13,i===0?0xa52d21:light);
-    block(0,1.57,-.115,1.17,1.03,.815,base);
-    for(const d of [-1,1]){
-      block(d*.555,1.58,.307,.085,1,.094,trim);
-      block(d*.596,1.58,-.11,.026,.81,.58,trim);
-      block(d*.612,1.58,-.11,.012,.74,.51,0xaf8864,oak);
-      block(d*.52,.61,.501,.048,.76,.04,trim);
-    }
-    block(0,2.105,-.09,1.25,.103,.93,trim);
-    block(0,2.18,-.09,1.16,.08,.85,iron);
-    block(0,2.23,-.09,.92,.05,.65,trim);
-    quad(active?0xffffff:0xd9d6d2,marquee(s.id,active),[.516,2.055,.304],[-.516,2.055,.304],[-.516,1.1,.304],[.516,1.1,.304],.999,.999);
-    for(let i=-3;i<=3;i++)block(i*.164,2.113,.385,.055,.048,.038,active?0xfff7cb:0x704129);
-    const lamp=active?0xffd46c:s.id<target?0x70b390:0x7b3f37;
-    block(0,2.29,-.045,.39,.08,.35,iron);
-    block(0,2.39,-.045,.265,.13,.265,lamp);
-    block(0,2.465,-.045,.225,.032,.225,trim);
-    if(active){
-      flames.push([s.x,2.4,s.z,true]);
-      // A suspended, four-sided brass marker reads from either end of the aisle.
-      for(let i=0;i<4;i++){
-        const a=i*pi*.5,b=a+pi*.5;
-        const p=[.17*cos(a),2.82,.17*sin(a)],q=[.17*cos(b),2.82,.17*sin(b)];
-        quad(i%2?0xffdd87:0xb67c3e,null,p,q,[0,2.57,0],p);
-        quad(i%2?0xffedab:0xebaa51,null,p,q,[0,2.96,0],p);
-      }
-    }
+    const cleared=won.includes(s.id),active=target===s.id;
+    const materials=glass(s,crestPlate(s,0,0));
+    const {top,cz,neon}=sculpt(s,s.id===room.last,(color,tile,a,b,c,d,side,lamp)=>{
+      const c0=lamp?(active?light:cleared?0x36d7c1:color):cleared?shade(color,.72):color;
+      quad(c0,tile===-2?gloss:materials[tile],a,b,c,d,.999,.999,side)
+    });
+    const {start:y,z,w,h,crest}=crestPlate(s,top,cz);
+    quad(0xffffff,crestsByType[crest],[w/2,y+h,z],[-w/2,y+h,z],[-w/2,y,z],[w/2,y,z],.999,.999);
+    batch.glow=[s.x+sin(s.yaw)*z,y+.12,s.z+cos(s.yaw)*z,active?true:'#'+(cleared?0x36d7c1:neon).toString(16).padStart(6,'0')]
   }
   function vault(z,d){
     const point=(i,r,t)=>{
@@ -258,7 +221,10 @@ export function floorView(canvas){
       for(const y of [1.28,2.15])block(x-side*.17,y,d*.52,.07,.095,1.53,iron);
     }
     quad(0xada8a5,slab,[-7,0,0],[7,0,0],[7,0,d],[-7,0,d],7,d*.5);
-    quad(0xffecd8,rug,[-1.15,.009,0],[1.15,.009,0],[1.15,.009,d],[-1.15,.009,d],1,d/2.3);
+    for(let i=-1;i<=1;i++){
+      const a=2.72*i-1.36,b=a+2.72;
+      quad(0xdac6b3,rug,[a,.009,0],[b,.009,0],[b,.009,d],[a,.009,d],1,d/2.3)
+    }
   }
   // Cache contact shadows in a low-resolution map of the actual floor.
   let shadeMap;
@@ -273,7 +239,7 @@ export function floorView(canvas){
     }
   }
   function architecture(model){
-    groups.length=flames.length=0;room=model.room;
+    groups.length=flames.length=0;room=model.room;plates.clear();finishes.delete(gloss);
     for(let z=room.near;z<room.far;){
       const d=z===room.near?3.5:Math.min(5,room.far-z);
       vault(z,d);z+=d;
@@ -331,18 +297,19 @@ export function floorView(canvas){
     }
     for(const p of room.posts)shadow(p.x,p.z,1.24,1.19);
     cabinetStart=groups.length;torchCount=flames.length;
-    setTarget(model.target);
+    setTarget(model.target,model.won||[]);
   }
   let cabinetStart,torchCount;
-  function setTarget(target,previous){
-    // Keep the room and unchanged cabinets when a jackpot advances the marker.
+  function setTarget(target,won,previous){
     flames.length=torchCount;
     for(const s of room.stations){
-      if(previous!=null&&s.id!==previous&&s.id!==target&&
-        (s.id<previous)===(s.id<target))continue;
-      cabinet(s,target);
-      const group=groups.pop();
-      groups[cabinetStart+s.id-room.first]=group;
+      const i=cabinetStart+s.id-room.first;
+      if(previous==null||s.id===target||s.id===previous){
+        cabinet(s,target,won);
+        const group=groups.pop();
+        groups[i]=group
+      }
+      flames.push(groups[i].glow)
     }
   }
   function visible(x,z,r){
@@ -408,7 +375,7 @@ export function floorView(canvas){
     const u=a[5],v=a[6],r=f*(marker?.7:1.23)*a[7];
     if(u<0||u>=w||v<0||v>=h||depth[(v|0)*w+(u|0)]>1/(a[2]-.23))return;
     const g=ctx.createRadialGradient(u,v,0,u,v,r);
-    g.addColorStop(0,marker?'#ffc05994':'#ffb352ce');
+    g.addColorStop(0,typeof marker==='string'?marker+'54':marker?'#ffc05994':'#ffb352ce');
     g.addColorStop(.32,marker?'#e09a341a':'#ff7e3144');g.addColorStop(1,'#c2591300');
     ctx.fillStyle=g;ctx.fillRect(u-r,v-r,r*2,r*2);
   }
@@ -417,12 +384,13 @@ export function floorView(canvas){
     const q=Math.max(.38,Math.min(1,model.quality||1));
     const size=Math.min(670,Math.sqrt(220000/aspect))*q;
     const width=Math.max(2,Math.round(size*aspect)),height=Math.max(2,Math.round(size));
-    const key=[model.room.floor,model.x,model.y,model.z,model.yaw,model.pitch,model.target,model.talking,model.cast,model.moving,model.lowPower,width,height].join('/');
+    const key=[model.room.floor,model.won?.length,model.x,model.y,model.z,model.yaw,model.pitch,model.target,model.talking,model.cast,model.moving,model.lowPower,width,height].join('/');
     if(key===stamp&&model.room===room)return;
     if(model.room!==room)architecture(model);
-    else if(model.target!==eye.target)setTarget(model.target,eye.target);
+    else if((model.won?.length||0)!==eye.cleared)setTarget(model.target,model.won||[]);
+    else if(model.target!==eye.target)setTarget(model.target,model.won||[],eye.target);
     stamp=key;
-    eye={...model};sy=sin(eye.yaw);cy=cos(eye.yaw);sp=sin(eye.pitch);cp=cos(eye.pitch);
+    eye={...model,cleared:model.won?.length||0};sy=sin(eye.yaw);cy=cos(eye.yaw);sp=sin(eye.pitch);cp=cos(eye.pitch);
     if(w!==width||h!==height){
       canvas.width=w=width;canvas.height=h=height;
       depth=new Float32Array(w*h);image=ctx.createImageData(w,h);

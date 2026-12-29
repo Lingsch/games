@@ -124,7 +124,7 @@ export function theatre({state:s,audio,odds,format,trial,refill}){
      ticket.wager&&ticket.base?(gross===r.stake?'Bet back':'Cash hit'):'Bonus win';
    stage.classList.toggle('smallWin',!key&&!event?.jackpot);
    $('awardTitle').textContent=title;
-   if(key)$('debtDue').textContent=id===666?'Debt cleared':'Debt  '+(667-id)+' → '+(666-id);
+   if(key)$('debtDue').textContent=id===666?'Debt cleared':'Debt  '+(667-s.won.length)+' → '+(666-s.won.length);
    const prize=format(gross);
    $('prizeCash').textContent=prize;
    $('yourPrize').style.setProperty('--amount',String(Math.min(.37,2.52/(3.7+prize.length*.54))));

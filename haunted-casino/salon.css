@@ -1,0 +1,127 @@
+/* Different light boxes share the same accessible button hit areas. */
+#stage{--case-body:#9e211a;--case-dark:#300c14;--case-light:#ffd889;--case-trim:#fff2ab}
+main#stage:not(.inplay)>canvas:not(.iron){filter:saturate(.93) contrast(1.025)}
+#stage:not(.inplay) .deck button{
+ border:1px solid var(--case-trim);color:#fffbde;text-shadow:0 1px 3px #090311;
+ background:linear-gradient(#fff4,transparent 20%,#fff1 45%,#0002 48%),linear-gradient(var(--case-body),var(--case-dark));
+ box-shadow:0 2px 0 #110913,0 0 0 2px #06040c,inset 0 0 0 2px #0007,inset 0 2px 0 #fff8;
+ border-radius:calc(.08*var(--u));letter-spacing:.02em}
+#stage:not(.inplay):not(.caught) .deck #play{
+ border-color:#fff3c4;background:linear-gradient(175deg,#fffff994,transparent 28%,#fff1 49%,#0003 50%),
+   linear-gradient(var(--case-light),var(--case-body) 16%,var(--case-body) 60%,var(--case-dark));
+ text-shadow:0 1px 2px #13061a,0 0 5px #150713;
+ box-shadow:0 3px #130710,0 0 0 2px #07030c,inset 0 0 0 2px #fff3,inset 0 -4px 5px #0005,0 0 10px var(--case-light)}
+#stage .deck #play small{color:#fff8da}
+#stage[data-era=electric]:not(.inplay) .deck button{border-radius:2px;font-family:system-ui;font-weight:800;font-style:italic}
+#stage[data-era=arcade]:not(.inplay) .deck button,#stage[data-machine=fruit]:not(.inplay) .deck button{border-radius:999px}
+#stage .deck #right.lit,#stage .deck #right.hot{background:linear-gradient(#73eaae,#20504a);color:#fff}
+#stage:not(.inplay) .deck .aim{font-size:calc(.25*var(--u));line-height:.75}
+#stage:not(.inplay) .deck #play:active{transform:translateY(2px);filter:brightness(1.4)}
+#stage:not(.walking) #billType,#stage:not(.walking) #billType:before,#stage:not(.walking) #billType:after{color:var(--case-light)}
+#stage:not(.walking) #billHint{color:var(--case-trim)}
+#stage #bankroll{z-index:4}
+#stage #bankPlate{border-color:var(--case-trim)}
+#stage #bankroll.low #bankPlate{border-color:#ff763d}
+#stage #luckValue{letter-spacing:.015em}
+#stage:not(.inplay) #notice{color:#fff4d4}
+#stage:not(.walking) #notice::after{color:var(--case-light)}
+#stage[data-era=electric] #notice::after{color:var(--case-trim)}
+/* The marquee owns the crown. Put the balance beside the machine on a
+   desktop and between the nav buttons on narrow phones. */
+@media(min-aspect-ratio:13/10){
+ #stage #bankroll{top:var(--cy);left:calc((50% - 1.65*var(--u))/2);font-size:clamp(10px,min(1.2vw,2.2vh),22px);gap:5px}
+ #stage #bankPlate{flex-direction:column;gap:.35em;padding:.8em 1em}
+ #stage #bankPlate:before,#stage #bankPlate:after{display:none}
+ #stage #bankroll strong{font-size:clamp(14px,min(1.95vw,3.6vh),32px)}
+ #stage #bill{border-color:var(--case-trim)}
+}
+@media(max-aspect-ratio:12999/10000){
+ #stage #bankroll{top:calc(env(safe-area-inset-top) + clamp(87px,12.2dvh,114px));font-size:clamp(9px,2.7vw,12px)}
+ #stage #stand,#stage #audition{top:calc(env(safe-area-inset-top) + clamp(71px,10.15dvh,96px));padding:4px 9px}
+ #stage #bankPlate{padding:.3em .6em}
+ #stage #bill:not([hidden]){display:none}
+}
+@media(max-aspect-ratio:1/2) and (min-height:702px){
+ #stage:not(.walking):not(.inplay) #bill:not([hidden]){display:grid;top:calc(var(--cy) + 1.9*var(--u));bottom:auto;gap:.16em}
+ #stage #billType{display:none}
+ #stage #billLine{font-size:.9em}
+ #stage #billHint{font-size:.78em}
+ #stage #notice{bottom:calc(env(safe-area-inset-bottom) + 11.6dvh)}
+}
+@media(min-aspect-ratio:56/100) and (max-aspect-ratio:12999/10000),(max-height:710px) and (orientation:portrait){
+ #stage #bankPlate{display:none}
+ #stage #bankroll{top:calc(env(safe-area-inset-top) + min(12.3dvh,80px));font-size:clamp(10px,1.65vh,13px)}
+ #stage #luckValue{background:#0d120ef7;padding:.2em .45em}
+ #stage #stand,#stage #audition{top:calc(env(safe-area-inset-top) + min(11.6dvh,75px));font-size:13px;padding:3px 7px}
+}
+@media(max-height:520px) and (orientation:landscape){#stage #bankroll{font-size:10px}#stage #notice{font-size:10px}}
+@media(max-width:345px){#audition,#stand{font-size:12px}#stage #bankPlate:after,#stage #bankPlate:before{display:none}}
+/* Directory with clickable positions and the same marquee seen on each seat. */
+#compass[hidden]{display:none}
+#chart{background:linear-gradient(135deg,#302320,#100f14 43%,#231822);max-height:88dvh;gap:9px;border-radius:8px;box-shadow:inset 0 0 0 3px #130e0f,inset 0 0 0 4px #866445,0 15px 64px #000}
+#planBody{flex:1 1 auto;min-height:110px}
+#floorMap{cursor:pointer}
+#mapHead h2{color:#ffdf9d;font-size:22px}
+#choice{display:grid;align-items:center;grid-template-columns:34px min(17vw,80px) minmax(0,1fr) 34px;gap:6px}
+#choice button,#options button{min-height:42px;border:1px solid #866145;border-radius:5px;background:#1e1413;font:600 16px Georgia;color:#f5d69b}
+#choice button{font-size:25px}
+#mapSign{display:block;width:100%;height:auto}
+#panel button.poster:before{background-image:url('crests.webp');background-size:400% 400%;aspect-ratio:1.5}
+#seatInfo{display:grid;line-height:1.35;color:#eee4d0;font-size:14px}
+#seatInfo strong{font:bold 17px Georgia}
+#seatTerms{color:#d1c3ac;font-size:12px}
+#options{display:grid;grid-template-columns:1fr 1.5fr;gap:9px}
+#options #planNext{background:linear-gradient(#924223,#632012);color:#ffebbf;border-color:#d8a166}
+#panel button.poster:before{content:"";width:68px;display:block;float:left;margin:3px 12px 6px 0;background-position:var(--mini)}
+@media(max-width:420px){#chart{width:96vw;padding:11px;gap:6px}#seatInfo{font-size:13px}#seatInfo strong{font-size:15px}#seatTerms{font-size:11px}#choice{gap:3px}#mapHead h2{font-size:20px}.mapKey{font-size:12px}}
+@media(max-height:545px) and (orientation:landscape){
+ #chart{max-height:96dvh;width:min(93vw,730px);display:grid;grid-template-columns:46% 1fr;grid-template-rows:auto 1fr auto auto}
+ #mapHead{grid-column:2}#planBody{grid-column:1;grid-row:1/5;min-height:0;max-height:83dvh}#choice{grid-template-columns:33px 16% 1fr 33px}
+ #seatInfo{font-size:12px}#seatInfo strong{font-size:14px}.mapKey{font-size:12px}
+}
+.crest-0{--mini:0.000% 0.000%}
+.crest-1{--mini:33.333% 0.000%}
+.crest-2{--mini:66.667% 0.000%}
+.crest-3{--mini:100.000% 0.000%}
+.crest-4{--mini:0.000% 33.333%}
+.crest-5{--mini:33.333% 33.333%}
+.crest-6{--mini:66.667% 33.333%}
+.crest-7{--mini:100.000% 33.333%}
+.crest-8{--mini:0.000% 66.667%}
+.crest-9{--mini:33.333% 66.667%}
+.crest-10{--mini:66.667% 66.667%}
+.crest-11{--mini:100.000% 66.667%}
+.crest-12{--mini:0.000% 100.000%}
+.crest-13{--mini:33.333% 100.000%}
+.crest-14{--mini:66.667% 100.000%}
+.crest-15{--mini:100.000% 100.000%}
+/* Fit the illuminated debt meter inside the coin return. */
+#stage #debtDue:not(:empty){
+ top:calc(var(--cy) + 1.71*var(--u));line-height:1.18;
+ min-width:calc(1.46*var(--u));text-align:center;padding:.08em .55em;
+ border-radius:4px;background:#10120f;box-shadow:0 0 0 1px var(--case-trim),inset 0 1px 4px #000}
+@media(min-aspect-ratio:13/10){
+ #stage #notice{bottom:23dvh;left:calc((50% - 1.65*var(--u))/2);width:max(110px,calc(50vw - 1.96*var(--u)));padding:.45em .3em;
+  font-size:clamp(11px,min(1.4vw,2.05vh),20px);white-space:normal;text-wrap:balance}
+ #stage #notice:after{display:block;content:'Paytable ›';line-height:1.5}
+}
+@media(min-aspect-ratio:3/5) and (max-aspect-ratio:12999/10000){
+ #stage #notice{bottom:calc(env(safe-area-inset-bottom) + 10.4dvh);min-height:0;line-height:1.25;max-width:calc(2.87*var(--u));padding:.22em .5em;background:#070d10;border:1px solid var(--case-trim);border-radius:.35em;font-size:clamp(10px,1.53vh,18px)}
+ #stage #stand,#stage #audition{top:calc(env(safe-area-inset-top) + max(89px,10.2dvh))}
+}
+@media(min-aspect-ratio:3/5) and (max-aspect-ratio:12999/10000) and (max-height:799px){
+ #stage #stand,#stage #audition{top:calc(env(safe-area-inset-top) + 66px)}
+}
+@media(min-aspect-ratio:3/5) and (max-aspect-ratio:12999/10000) and (min-height:800px){
+ #stage:not(.walking):not(.inplay) #bill:not([hidden]){bottom:calc(50% + 1.7*var(--u));width:56vw}
+ #stage #billType{display:none}
+}
+@media(max-width:480px){
+ #stage #title{font-size:clamp(15px,4.6vw,20px);max-width:39vw;line-height:1.08}
+ #stage #progress{letter-spacing:0}
+}
+#stage:is([data-machine=roulette],[data-machine=craps]):not(.inplay) .deck button{border-radius:99px}
+#stage:is([data-machine=wheel],[data-machine=fruit],[data-machine=loteria]):not(.inplay) .deck .aim{color:var(--case-trim);background:linear-gradient(#332037,#120e1a)}
+#stage[data-machine=claw]:not(.inplay) .deck .aim{background:linear-gradient(#fff9fe,#ffa4ca 55%,#bc346a)}
+#stage[data-machine=football]:not(.inplay) .deck .aim{background:repeating-linear-gradient(120deg,#f8be5f30 0 4px,transparent 4px 8px),linear-gradient(#43382a,#170e04)}
+#stage[data-machine=video]:not(.inplay) .deck button{border-color:var(--case-light);box-shadow:0 0 0 2px #090512,inset 0 0 6px var(--case-light)}

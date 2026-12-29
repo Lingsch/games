@@ -1,7 +1,8 @@
+import {livery} from './livery.js?v=140';
 import {terms,aimPoints} from './contracts.js?v=130';
-import {passage} from './passage.js?v=090';
-import {theatre} from './showtime.js?v=130';
-import * as E from './engine.js?v=130';
+import {passage} from './passage.js?v=140';
+import {theatre} from './showtime.js?v=140';
+import * as E from './engine.js?v=140';
 import * as B from './features.js?v=110';
 import {presentation,stops,sample} from './payout.js?v=130';
 import {floors,trick} from './tricks.js?v=070';
@@ -36,15 +37,16 @@ const demo=trial?Number(query.get('machine')):0;
 const firstByType=new Map();
 for(let id=1;id<=666;id++)if(!firstByType.has(typeOf(id)))firstByType.set(typeOf(id),id);
 const samples=[...firstByType.values()];
-const previewSeat=samples.includes(demo)&&demo>1?demo:1;
-const storage=trial?(previewSeat===1?'dead-mans-luck-trial-12':'dead-mans-luck-trial-13-'+previewSeat):'dead-mans-luck-1';
+const previewFloor=trial&&query.get('floor')==='1';
+const previewSeat=previewFloor?2:samples.includes(demo)&&demo>1?demo:1;
+const storage=previewFloor?'dead-mans-luck-trial-lobby-14':trial?(previewSeat===1?'dead-mans-luck-trial-12':'dead-mans-luck-trial-13-'+previewSeat):'dead-mans-luck-1';
 const store=()=>trial?sessionStorage:localStorage;
 function practice(id){
  const t=E.fresh();
  if(id===1)return t;
  t.id=id;t.won=E.series(1,id-1);t.wins=t.high=t.serial=t.won.length;
  t.floorControl=id>5;t.fate.arrived=true;
- t.route={id,run:0,seated:true,chat:0};
+ t.route={id,run:0,seated:!previewFloor,chat:0};
  // A practice seat starts on the same $30 bankroll with earlier helpers
  // paused, so a late cabinet can be tested without a windfall from idle play.
  for(let f=1;f<=E.maxFloor(t);f++)if(E.helpers(t,f))t.controls[f-1].on=false;
@@ -55,7 +57,7 @@ try{
  const source=store().getItem(storage);
  if(source){
    const x=JSON.parse(source);
-   if(x.v!==1||x.won.length>666||!x.won.every((id,i)=>id===i+1)||x.id!==Math.min(666,x.won.length+1)||x.ending!==(x.won.length===666)||x.controls.length!==30)throw Error();
+   if(x.v!==1||!E.validProgress(x)||x.controls.length!==30)throw Error();
    state=x;
  }
 }catch{persistent=false}
@@ -99,7 +101,7 @@ function flat(){
 }
 let view;
 try{
- const {cabinet}=await import('./iron.js?v=100');
+ const {cabinet}=await import('./iron.js?v=140');
  view=cabinet(stage)
 }catch{
  stage.querySelectorAll(':scope > canvas').forEach(el=>el.remove());
@@ -241,7 +243,7 @@ function makeTicket(replay){
    (r.forfeit?'One soul lost':base||!gross?r.label:event?.jackpot?'Pot collected':'Bonus paid')+
      (s.fate.death?' · Out of cash':gross?' · Stay at #'+pad(id):' · No win'):
    entry?r.win?'Gate open · '+r.label:s.fate.death?'Gate closed · Out of cash':'Gate closed · Keep spinning':
-   prizes[id]||(m.boss?'Floor cleared · +1 soul and favor':badge(id).split(' · ')[0]+' joins your crew');
+   prizes[s.won.length]||(m.boss?'Floor cleared · +1 soul and favor':badge(id).split(' · ')[0]+' joins your crew');
  const exit=history?'Back':wager?s.fate.death?'Continue':'Return':entry?!r.win?s.fate.death?'Continue':'Return':'To aisle':id===666?'Exit':m.boss?'Take lift':'Stand up';
  const baseLabel=history?'Replay':wager?r.forfeit?'Boss wager':r.label:entry?'Base spin · '+r.label:r.bonus===2?'Machine win · Doubled':'Machine win';
  return {id,after,history,wager,m,r,event,gross,base,reels,result,exit,title:m.title,baseLabel,plays:B.profile(s,id).plays,hint:hints[event?.type]||''}
@@ -250,7 +252,7 @@ function details(ticket,story){
  const {id,m,event:e,r,base,history,baseLabel,gross,after}=ticket;
  const preview=e?.source==='preview';
  const list=stops(e),word=list[0]?.cells?'Spin':'Play';
- const prize=id===5?'Floor Control unlocked. Give orders to any open floor, a wing or the entire casino.':id===3?'One demon favor. Cash Out is available.':id===2?'The chain falls away. “Go on. I’ll play this one for you.” You gain a soul. Your first helper now earns cash and souls.':id===9?'The Pallbearers have been penalized for too many men in the grave.':'';
+ const prize=s.won.length===5?'Floor Control unlocked. Give orders to any open floor, a wing or the entire casino.':s.won.length===3?'One demon favor. Cash Out is available.':s.won.length===2?'The chain falls away. “Go on. I’ll play this one for you.” You gain a soul. Your first helper now earns cash and souls.':id===9?'The Pallbearers have been penalized for too many men in the grave.':'';
  const notes=history||id===1||ticket.wager?'':('<p>'+m.after+'</p>'+(prize?'<p class="hint">'+prize+'</p>':'')+
    (m.boss&&id!==666?'<p><em>'+m.data.mechanic+' · '+m.data.perk+(B.award(m.floor)?'<br>'+B.award(m.floor):'')+'</em><br>+1 soul and +1 demon favor</p>':'')+
    (E.wingEnd.includes(id)?'<p>Reincarnation is ready for this wing.</p>':'')+
@@ -286,7 +288,7 @@ function present(replay=null,resume=false){
  $('progress').textContent=(history?(e.source==='preview'?'Preview':'Replay'):'Machine')+' '+pad(id)+' / 666';
  if(resume||history){
    const kind=typeOf(id);
-   view.update({type:kind,floor:m.floor,won:!ticket.wager||ticket.r.outcome==='cash'});
+   view.update({id,type:kind,floor:m.floor,won:!ticket.wager||ticket.r.outcome==='cash'});
    if(history){
      if(activeCanvas)activeCanvas.style.visibility='hidden';
      if(!e.round&&kind!=='reels')view.update({type:'reels'});
@@ -346,7 +348,7 @@ function stakeRules(id){
 function bonuses(id=s.id){
  tableId=id;
  const st=B.init(s),tot=st.totals,p=B.profile(s,id),seat=st.seats[id],f=E.floorFor(id);
- const known=id<=s.won.length,base=id===1?(known?s.opening?.stake??1:E.openingBet(s)):known?Math.max(.01,Math.round(E.idle(s,f)[0]*300/E.helpers(s,f))/100):E.price(s);
+ const known=E.cleared(s,id),base=id===1?(known?s.opening?.stake??1:E.openingBet(s)):known?Math.max(.01,Math.round(E.idle(s,f)[0]*300/E.helpers(s,f))/100):E.price(s);
  const intro=id===1;
  const info=intro?'':(known||id===666?'':stakeRules(id)+'<h2>'+p.name+' · Free plays</h2>')+`<p>${p.rule}</p>`+(id===666?'':p.type==='reels'||p.type==='pachislot'?'<p>Three matching symbols pay 3× the stake. W is wild.</p>':p.type==='video'?'<p>Three, four or five in a row from the left pay 3×, 6× or 12×. W is wild and doubles that line.</p>':p.type==='fruit'?'<p>A matching trio pays 3× the stake.</p>':p.type==='hold'?'<p>Each new star pays one stake. Fill all nine to add 15 stakes.</p>':'');
  const pay=id===666?info:info+
@@ -399,10 +401,17 @@ const walk=passage({stage,panel,save,muted:()=>s.muted,
  stepSound:()=>{if(ctx?.state==='running')clack()},fast,
  describe(id){
    const f=E.floorFor(id),boss=id===E.end[f];
-   return {title:trick(id,f,boss,s.cycle).title,boss,name:id===666?'The Devil':badge(id).split(' · ')[0]}
+   const p=B.profile(s,id);
+   return {title:trick(id,f,boss,s.cycle).title,boss,cleared:E.cleared(s,id),open:E.playable(s,id),
+     machine:names[typeOf(id)],chance:pct(p.chance),pot:money(B.pot(s,id)*E.stake(s,f)),stake:money(E.stake(s,f)*(id===666?3:1)),
+     name:id===666?'The Devil':badge(id).split(' · ')[0]}
  },
  inspect:id=>bonuses(id),
- enter(){displayId=0;sync();save();house.reveal(true)}
+ enter(id){
+   if(!E.select(s,id))return;
+   Object.assign(s.route,{id,seated:true,chat:0,pin:0});
+   displayId=0;sync();save();house.reveal(true)
+ }
 });
 function locationSync(){
  const id=s.id,open=id===1,free=!open&&s.stage==='ready'&&!s.ending;
@@ -411,15 +420,15 @@ function locationSync(){
  if(!old||old.id!==id||old.run!==s.cycle){
    s.route={id,run:s.cycle,seated:!free,chat:0};
    if(old&&old.run===s.cycle&&old.floor===cur.floor&&Number.isFinite(old.x)){
-     const {floor,x,z,yaw,pitch}=old;
-     Object.assign(s.route,{floor,x,z,yaw,pitch})
+     const {floor,x,z,yaw,pitch,layout}=old;
+     Object.assign(s.route,{floor,x,z,yaw,pitch,layout,pin:E.playable(s,old.pin)?old.pin:0})
    }
  }
  const route=s.route;
  if(!free)route.seated=true;
  $('stand').hidden=!free||!route.seated;
  if(free&&!route.seated){
-   walk.show(route,{floor:cur.floor,cast:s.crowd+(control().turn||0)});
+   walk.show(route,{floor:cur.floor,won:s.won,cast:s.crowd+(control().turn||0)});
    view.pause(true);
    return true
  }
@@ -467,7 +476,10 @@ const setText=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v};
 function balance(){
  if(locked)return;
  wallet();
- setText('progress',trial?'Trial · #'+pad(s.id):'Machine '+pad(s.id)+' / 666');
+ const left=E.end[max()]-s.won.length-1;
+ const progress=walk.active()?E.count(s,max())+' of '+(E.end[max()]-E.end[max()-1])+' cleared':(trial?'#':'Machine ')+pad(s.id)+' / 666';
+ const warning=s.perks.includes(2)&&walk.active()?(left>0?left+' until boss':'Boss ready'):progress;
+ setText('progress',(trial?'Trial · ':'')+warning);
  $('control').classList.toggle('flag',s.floorControl&&control().auto);
  $('prestige').classList.toggle('flag',s.ending||s.won.length>=3&&E.pending(s)>0);
  if(walk.active())return;
@@ -545,7 +557,7 @@ function sync(){
  $('handle').hidden=type!=='reels'&&type!=='wheel';
  soundIcon();
  if(locationSync()){balance();return}
- view.update({floor:f,occupant:s.crowd+(c.turn||0),won:s.ending,type});
+ view.update({id:current,floor:f,occupant:s.crowd+(c.turn||0),won:s.ending,type});
  view.label(cur.title);
  mount(type,current);
  if(displayId!==current){
@@ -646,7 +658,7 @@ function help(){
  <div role="group" aria-label="Performance">${Object.keys(modes).map(k=>`<button data-do="display-${k}" aria-pressed="${active===k}">${modes[k]}</button>`).join('')}</div>
  <small>${tips[active]}${status?'<br>'+status:''}</small></div>`;
  show('guide','Your eternal debt',controls+
- (trial?'<p class="hint">Trial run · Saved in this tab only. <a href="./?v=130">Return to your regular game</a></p>':'')+
+ (trial?'<p class="hint">Trial run · Saved in this tab only. <a href="./?v=140">Return to your regular game</a></p>':'')+
  `<p>Hell has a machine for every jackpot you owe. Win all 666 to get out. You still owe <em>${666-s.won.length}</em>.</p>
  <p>You start with $30. At Last Call each spin costs $1, and a pair returns your bet. Match three to leave. Auto stops for a win, a bonus or an empty wallet. Free spins cost nothing.</p>
  <p>Keep playing as long as you have money. If you have less than $1 at Last Call, your remaining change becomes your bet. Elsewhere the cashier can help cover a higher stake.</p>
@@ -654,13 +666,13 @@ function help(){
  <p><em>Each death adds 1% luck</em> to your machine and to every working helper’s machine. Paused helpers and locked machines miss out. The bonus stays with the machine, even after Ascension.</p>
  <p>Each 1% adds one percentage point to the chance of matching three at Last Call, starting at ${E.gateBase}%. At #2 through #665, it raises the bonus round chance. At #666, it raises the chance of double base pay. Odds stop at 100%.</p><p>Three brass stars start free spins on the same reels. A lit line pays cash. No win adds $0. The upper windows keep each result. Check Total paid for the full credit, including the original spin. Only the original spin can open the gate.</p>
  <p><em>Explore the floor.</em> Drag the left stick to walk or sidestep. Swipe the view to turn and look up or down. On a keyboard, use WASD to move, Shift to run, the arrow keys or a mouse drag to turn and E to talk.</p>
- <p>Visit anyone you like. The brass arrow points to the next jackpot. Tap it or press F to face that machine. Tap Map or press M to find yourself. Get close, face the player and choose Talk to take a seat.</p>
+ <p>Choose any open machine on this floor. Walk up and talk, or tap Map (M) to compare cabinets. Visit takes you there. Pin gives you a compass so you can walk there yourself. Tap the compass or press F to face your pin. Clear the ordinary machines in any order to challenge the floor boss.</p>
  <p>From #2 through #665 you can miss, win cash or catch the house cheating. Every wager can start a free game or pay the pot. Cash wins keep you seated. When Inspect lights up, solve the trick on your current bet to win the jackpot. Your freed helper takes over when you stand up.</p>
  <p>Use the arrows on special cabinets to match gold to mint before playing. In lotería, match the caller’s riddle to a picture. Good aim raises the chance to spot a rig by eight percentage points and adds 20% to your jackpot, rounded up.</p>
  <p>Favors are for demon bargains. The cashier can get you back on your feet.</p>
  <p>Clear #5 to command entire floors. Tap the balances above for earnings. Check Prestige after three wins. Only a paid win at #666 opens Ascension.</p>`+
  action('bonuses','Bonus rounds and paytables','Check the current odds and replay recent bonuses.')+action('catalog','Cabinet guide')+action('income','Earnings and resources')+
- `<p class="mini">Build 0.13 · ${persistent?trial?'Trial in this tab only.':'Saves on this browser. Keep one tab open.':'Saving is unavailable here. Progress lasts this session.'} All currency is fictional.</p>`)
+ `<p class="mini">Build 0.14 · ${persistent?trial?'Trial in this tab only.':'Saves on this browser. Keep one tab open.':'Saving is unavailable here. Progress lasts this session.'} All currency is fictional.</p>`)
 }
 const tips={
  fruit:'Hold the fruit over the mint button. The last reel needs a nudge.',
@@ -684,10 +696,10 @@ function catalog(){
  const header=trial?'<p class="hint">Practice on $30 with previous helpers paused. Each starting cabinet has its own save in this tab. Your regular game is separate.</p>':'';
  const list=samples.map(id=>{
    const t=typeOf(id);
-   return trial?action('try-'+id,'#'+pad(id)+' · '+names[t],tips[t]):
+   return trial?action('try-'+id,'#'+pad(id)+' · '+names[t],tips[t],'poster crest-'+(livery(id).crest)):
     '<details '+(type===t?'open':'')+'><summary>'+names[t]+'</summary><p>'+tips[t]+'</p></details>'
  }).join('');
- show('guide',trial?'Try a cabinet':'Cabinets',header+list+(trial?'<p><a href="./?v=130">Back to your regular game</a></p>':'')+action('help','Back to guide'))
+ show('guide',trial?'Try a cabinet':'Cabinets',header+(trial?action('lobby','Explore the Lobby','Start on the floor with three open machines.'):'')+list+(trial?'<p><a href="./?v=140">Back to your regular game</a></p>':'')+action('help','Back to guide'))
 }
 function income(){
  const [c,v,f]=E.income(s);
@@ -702,7 +714,7 @@ function register(){
   const n=E.count(s,f),a=E.end[f-1]+1,b=E.end[f],data=floors[f-1];
   return `<details ${f===max()?'open':''}><summary>${f}. ${data.name} · ${n}/${b-a+1}</summary>
   <small>#${a}–${b} · ${data.mechanic}</small><b>${data.boss}</b><small>${n===b-a+1?'Earned':'Boss reward'} · ${data.perk}${B.award(f)?' · '+B.award(f):''}</small>
-  ${f<=max()?E.series(a,Math.min(s.won.length,b)).map(id=>`<button class="entry" data-do="paytable-${id}">◆ ${pad(id)} · ${trick(id,f,id===b).title}<small>${id===1?'Entrance · Your machine':s.ending?'Departed':badge(id)}<br>${B.profile(s,id).name} · Luck +${E.luck(s,id)}% · Paytable ›</small></button>`).join(''):''}
+  ${f<=max()?E.clearedOn(s,f).map(id=>`<button class="entry" data-do="paytable-${id}">◆ ${pad(id)} · ${trick(id,f,id===b).title}<small>${id===1?'Entrance · Your machine':s.ending?'Departed':badge(id)}<br>${B.profile(s,id).name} · Luck +${E.luck(s,id)}% · Paytable ›</small></button>`).join(''):''}
   ${f<=max()&&s.floorControl?action('floor-'+f,'Control this floor'):''}</details>`;
  }).join('');
  show('register','Jackpot register',`<p>${s.won.length} / 666 lights · ${s.history.length} escapes<br>Eternal debt · ${666-s.won.length} ${s.won.length===665?'jackpot':'jackpots'} left<br>Deaths · ${s.fate.deaths}</p>`+entries,'Casino '+(s.cycle+1)+' · Shift change '+s.stamp)
@@ -714,12 +726,12 @@ function scope(){
 }
 const getN=(id,fallback=0)=>Math.max(0,Math.min(1e9,Math.floor(Number($(id)?.value)||fallback)));
 function controlPanel(msg=''){
- if(!s.floorControl)return show('control','Floor Control',`<p>Beat King’s Ransom at #5 to unlock remote management for good. Free the player at #2 to start earning automatically.</p>`+big('close','Back to #'+pad(s.id)),'Permanent perk · Locked');
+ if(!s.floorControl)return show('control','Floor Control',`<p>Beat King’s Ransom at #5 to unlock remote management for good. Free any player to start earning automatically.</p>`+big('close',walk.active()?'Back to floor':'Back to #'+pad(s.id)),'Permanent perk · Locked');
  const list=scope(),a=list[0],c=s.controls[a-1],f=max();
  const opts=[['all','All open floors'],...E.wings.map((x,k)=>['w'+k,'Wing '+(k+1)+' · '+x]).slice(0,E.wingFor(f)+1),...E.series(1,f).map(i=>[''+i,i+' · '+floors[i-1].name])];
  const active=list.filter(i=>s.controls[i-1].on),earning=active.reduce((v,i)=>v+E.idle(s,i)[0],0);
  const target=control();
- const status=cur.boss?'Boss waiting for you':s.stage==='clue'?'Finish a wager':E.count(s,f)===0||f===1?'Play the first machine yourself':!target.on?'Paused':!target.auto?'Auto off':target.budget<E.price(s)?'Raise the floor budget':!E.canAuto(s,f)?'Saving for the next stake':'Auto running';
+ const status=cur.boss?'Boss waiting for you':s.stage==='clue'?'Finish a wager':f===1?'Play the Lobby yourself':E.count(s,f)===0?'Win any one machine here':!target.on?'Paused':!target.auto?'Auto off':s.route?.seated?'Auto resumes when you leave your seat':target.budget<E.price(s)?'Raise the floor budget':!E.canAuto(s,f)?'Saving for the next stake':'Auto running';
  const min=c.reserve,budget=c.budget;
  show('control','Floor Control',`${msg?'<p class="hint">'+msg+'</p>':''}
  <select aria-label="Choose floors" id="scope">${opts.map(([k,name])=>`<option value="${k}" ${selected===k?'selected':''}>${name}</option>`).join('')}</select>
@@ -730,9 +742,9 @@ function controlPanel(msg=''){
  <div class="mini" id="cap"></div>
  ${big('auto','Apply and run Auto')}
  ${row(action('set','Save limits only'),action('manual','Stop Auto'))}
- <p class="mini">The first machine of each floor teaches the trick. Auto handles the other ordinary seats at a reduced payout. It stops at the boss. It never spends souls or favors. A new order replaces the selected budgets.</p>
+ <p class="mini">After the Lobby, win any one machine per floor yourself. While you’re away from the controls, Auto handles other ordinary seats at a reduced payout. It stops at the boss. It never spends souls or favors. A new order replaces the selected budgets.</p>
  ${action('tune','Tune selected floors','One level per floor using the combined budget and wallet minimum.')}
- <h2>Needs attention</h2>${action('close','#'+pad(s.id)+' · '+cur.title,status)}
+ <h2>Needs attention</h2>${action('close',walk.active()&&!cur.boss?'Back to floor · '+(E.end[f]-1-s.won.length)+' open':'#'+pad(s.id)+' · '+cur.title,status)}
  ${list.map(i=>{const k=s.controls[i-1];return `<small>${i} · ${floors[i-1].name} · Lv ${k.level} · ${k.on?(k.auto?'Auto':'Manual'):'Paused'} · ${k.mode} · ${fmt(k.budget)} left</small>`}).join('')}`,fmt(s.cash)+' available');
  $('scope').onchange=e=>{selected=e.target.value;controlPanel()};
  function preview(){$('cap').textContent='Up to '+fmt(getN('budget')*list.length)+' across '+list.length+' floors. Keep '+fmt(getN('reserve'))+' safe. Bosses excluded.'}
@@ -848,8 +860,11 @@ function click(key){
  case 'income':return income();
  case 'register':return register();
  case 'catalog':return catalog();
+ case 'lobby':
+   if(trial)location.assign('./?v=140&trial=1&floor=1');
+   return;
  case 'try':
-   if(trial&&samples.includes(i))location.assign('./?v=130&trial=1&machine='+i);
+   if(trial&&samples.includes(i))location.assign('./?v=140&trial=1&machine='+i);
    return;
  case 'help':return help();
  case 'display':walk.select(index);return help();
@@ -907,8 +922,8 @@ document.addEventListener('keydown',ev=>{
 });
 function tick(){
  if(s.id===1&&!locked){s.time=Date.now();return}
- if(locked||modal==='confirm'||modal==='control'){
-   const c=control(),auto=c.auto;c.auto=false;E.advance(s);c.auto=auto;if(modal==='control'&&Date.now()-lastSave>3500){save();lastSave=Date.now()}return
+ if(locked||modal==='confirm'||modal==='control'||walk.browsing()){
+   const c=control(),auto=c.auto;c.auto=false;E.advance(s);c.auto=auto;if(walk.browsing())wallet();if(modal==='control'&&Date.now()-lastSave>3500){save();lastSave=Date.now()}return
  }
  const cleared=E.advance(s);
  if(cleared){
@@ -921,8 +936,9 @@ const pending=s.pendingWin;
 // Protect the original ticket when a running Auto floor catches up on load.
 // Passive income continues, but Auto must not replace the saved receipt.
 const floor=control(),autoEnabled=floor.auto;
-if(pending)floor.auto=false;
+if(pending||s.route?.chat)floor.auto=false;
 const unattended=E.advance(s);
+if(unattended)s.moves=0;
 floor.auto=autoEnabled;
 if(pending&&pending.cycle===s.cycle&&pending.spin===s.spin&&Number.isFinite(pending.after)&&
    (pending.id===1?s.opening?.feature||s.opening?.win:pending.wager?s.hand?.id===pending.id&&s.hand.spin===s.spin&&!!(s.hand.feature||s.hand.payout):s.receipt?.id===pending.id)){
@@ -942,6 +958,6 @@ document.addEventListener('visibilitychange',()=>{
  player?.visibility();
  if(document.hidden){house.silence();if(spinning)toggled(false)}
  view.pause(document.hidden||walk.active());
- if(document.hidden){tick();save()}else if(!locked){const n=E.advance(s);save();sync();if(n)toast(n+' automatic wins')}
+ if(document.hidden){tick();save()}else if(!locked){const n=walk.browsing()?(tick(),0):E.advance(s);if(n)s.moves=0;save();sync();if(n)toast(n+' automatic wins')}
 });
 window.addEventListener('pagehide',save);

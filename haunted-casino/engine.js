@@ -36,7 +36,7 @@ export function checkBankroll(s){
  bless(id); // The cabinet being played is active even with its crew paused.
  for(let f=1;f<=maxFloor(s);f++){
   if(!s.controls[f-1].on)continue;
-  for(let k=Math.max(2,end[f-1]+1);k<=Math.min(s.won.length,end[f]);k++)bless(k)
+  for(const k of clearedOn(s,f))if(k!==1)bless(k)
  }
  fate.death={id,count,number:++fate.deaths};
  return true;
@@ -79,6 +79,37 @@ export function migrate(s){
 }
 export const maxFloor=s=>Math.min(30, floorFor(Math.min(666,s.won.length+1)));
 export const count=(s,f)=>Math.min(end[f]-end[f-1],Math.max(0,s.won.length-end[f-1]));
+// Completed floors are a contiguous prefix. On the open floor, the sorted
+// entries identify the actual crew even when the player skipped a seat.
+export const cleared=(s,id)=>s.won.includes(id);
+export const clearedOn=(s,f)=>s.won.slice(end[f-1],end[f]);
+export function playable(s,id){
+ if(s.ending||!Number.isInteger(id)||cleared(s,id))return false;
+ if(!s.won.length)return id===1;
+ const f=maxFloor(s);
+ if(id<=end[f-1]||id>end[f])return false;
+ return id!==end[f]||s.won.length===end[f]-1
+}
+export function validProgress(s){
+ if(!Array.isArray(s?.won))return false;
+ const n=s.won.length;
+ if(n>666||s.ending!==(n===666))return false;
+ const f=maxFloor(s),complete=s.ending?666:Math.max(1,end[f-1]);
+ for(let i=0;i<n;i++){
+   const id=s.won[i];
+   if(i<complete){if(id!==i+1)return false}
+   else if(!Number.isInteger(id)||id<=s.won[i-1]||id>=end[f])return false;
+ }
+ return s.ending?s.id===666:playable(s,s.id)
+}
+export function select(s,id){
+ if(s.stage!=='ready'||s.fate?.death||s.pendingWin||!playable(s,id))return false;
+ if(id!==s.id){
+   delete s.hand;
+   s.id=id;s.moves=0;s.seen=0;s.paidSpin=0;s.aimed=false;s.price=0;
+ }
+ return true
+}
 // The entrance lights a number on the register, but nobody occupies it.
 export const helpers=(s,f)=>f==null?Math.max(0,s.won.length-1):Math.max(0,count(s,f)-(f===1?1:0));
 export const open=s=>s.won.length>=665&&s.won.every((id,i)=>id===i+1);
@@ -143,14 +174,14 @@ export function normalSpin(s){
  return s.opening;
 }
 export function begin(s){
- if(s.id===1||s.stage!=='ready'||checkBankroll(s)||reason(s))return false;
+ if(s.id===1||s.stage!=='ready'||s.pendingWin||!playable(s,s.id)||checkBankroll(s)||reason(s))return false;
  delete s.hand;
  s.price=price(s);s.cash-=s.price;s.spin++;s.aimed=false;s.stage='clue';return true;
 }
 // Each manual play owns one stake and one chance at the feature. A
 // discovered rig keeps that stake open through hints, retries and reloads.
 export function wager(s,aimed=false){
- if(s.pendingWin||s.id!==s.won.length+1||!begin(s))return null;
+ if(!begin(s))return null;
  const id=s.id,p=terms(id,aimed);
  s.aimed=aimed&&p.type!=='reels';
  const roll=id===666?0:Math.random()*100;
@@ -196,7 +227,7 @@ export function jackpotBase(s,id,unit,bonus=1,auto=false){
 }
 function finish(s,auto){
  const f=maxFloor(s),id=s.id;
- if(id!==s.won.length+1||s.ending||(auto&&id===end[f]))return null;
+ if(!playable(s,id)||(auto&&id===end[f]))return null;
  const threshold=id===666?doubleOdds(s):100*(.06+sum(s,'critical'));
  const bonus=((id*37+s.spin*17+s.cycle*11)%100)<threshold?2:1;
  const payout=jackpotBase(s,id,s.price,bonus,auto);
@@ -204,22 +235,30 @@ function finish(s,auto){
  s.cash+=payout+extra;
  // Settle at the published odds. A new floor award takes effect on the following play.
  const standard=id===666?null:B.settle(s,id,s.price,auto);
- s.won.push(id);s.wins++;s.high=Math.max(s.high,s.won.length);
+ let at=s.won.length;
+ while(at>end[f-1]&&s.won[at-1]>id)at--;
+ s.won.splice(at,0,id);s.wins++;s.high=Math.max(s.high,s.won.length);
  if(id===5)s.floorControl=true;
- if(id===2||id===end[f])s.souls+=1;
- if(id===3||(id===end[f]&&id!==666))s.favors+=1;
+ if(s.won.length===2||id===end[f])s.souls+=1;
+ if(s.won.length===3||(id===end[f]&&id!==666))s.favors+=1;
  const feature=id===666?B.settle(s,id,s.price,auto):standard;
  s.receipt={id,payout:Math.round(100*(payout+extra+(feature?.cash||0)))/100,base:payout+extra,extra,bonus,serial:++s.serial,feature};
  delete s.hand;
- s.id=Math.min(666,id+1);s.stage='ready';s.seen=0;
+ // Leave the first unclaimed seat as a suggestion. Selection remains free.
+ let next=end[f-1]+1;
+ while(s.won[next-1]===next)next++;
+ s.id=Math.min(666,next);s.stage='ready';s.seen=0;
  if(id===666){s.ending=true;s.history.push({cycle:s.cycle,serial:s.serial,time:Date.now()})}
  checkBankroll(s);
  return s.receipt;
 }
-export function canAuto(s,f){
+function autoReady(s,f){
  const c=s.controls[f-1];
- return !s.pendingWin&&!s.fate?.death&&s.floorControl&&s.stage==='ready'&&f===maxFloor(s)&&s.id!==end[f]&&s.id!==666&&f>1&&count(s,f)>=1&&c.on&&c.auto&&s.cash-price(s)>=c.reserve&&c.budget>=price(s);
+ return !s.pendingWin&&!s.fate?.death&&s.floorControl&&s.stage==='ready'&&
+   !(s.route?.seated&&s.route.id===s.id)&&f>1&&f===maxFloor(s)&&
+   s.id!==end[f]&&count(s,f)>=1&&c.on&&c.auto&&c.budget>=price(s);
 }
+export const canAuto=(s,f)=>autoReady(s,f)&&s.cash-price(s)>=s.controls[f-1].reserve;
 export function advance(s,now=Date.now()){
  const elapsed=Math.max(0,Math.min((now-s.time)/1000,3600*8*(1+sum(s,'storage'))));
  s.time=Math.max(s.time,now);if(!elapsed||s.ending)return 0;
@@ -234,15 +273,15 @@ export function advance(s,now=Date.now()){
    const draws=Math.floor((st.ticks[f-1]+1e-8)/B.seconds);
    st.ticks[f-1]=Math.max(0,st.ticks[f-1]-draws*B.seconds);
    const unit=Math.max(.01,Math.round(300*r[0]/n)/100);
-   const first=Math.max(2,end[f-1]+1);
-   for(let j=0;j<draws;j++)for(let id=first;id<first+n;id++)B.play(s,id,unit,'idle');
+   const first=Math.max(1,end[f-1]); // skip Last Call's register entry
+   for(let j=0;j<draws;j++)for(let i=first;i<first+n;i++)B.play(s,s.won[i],unit,'idle');
   }
  };
  const waitToTick=()=>Math.min(...st.ticks.map((v,i)=>s.controls[i].on&&helpers(s,i+1)?B.seconds-v:Infinity));
  while(left>1e-8){
   const f=maxFloor(s),c=s.controls[f-1];
   if(!canAuto(s,f)){
-   if(!s.pendingWin&&!s.fate?.death&&s.floorControl&&f>1&&s.id!==end[f]&&s.stage==='ready'&&count(s,f)>=1&&c.on&&c.auto&&c.budget>=price(s)&&s.cash<price(s)+c.reserve&&income(s)[0]>0){
+   if(autoReady(s,f)&&s.cash<price(s)+c.reserve&&income(s)[0]>0){
      const wait=Math.min(left,waitToTick(),(price(s)+c.reserve-s.cash)/income(s)[0]+1e-8);earn(wait);left-=wait;continue;
    }
    earn(left);break;

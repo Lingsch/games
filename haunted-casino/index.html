@@ -5,13 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#151612">
 <title>Dead Man’s Luck</title>
-<link rel="modulepreload" href="game.js?v=130">
-<link rel="modulepreload" href="iron.js?v=100">
-<link rel="modulepreload" href="engine.js?v=130">
-<link rel="modulepreload" href="walk.js?v=090">
+<link rel="modulepreload" href="game.js?v=140">
+<link rel="modulepreload" href="iron.js?v=140">
+<link rel="modulepreload" href="engine.js?v=140">
+<link rel="modulepreload" href="walk.js?v=140">
 <link rel="preload" as="image" href="symbols.webp">
+<link rel="preload" as="image" href="crests.webp">
+<link rel="modulepreload" href="foundry.js?v=140">
 <link rel="stylesheet" href="style.css?v=120">
 <link rel="stylesheet" href="showtime.css?v=130">
+<link rel="stylesheet" href="salon.css?v=140">
 <link rel="icon" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -23,7 +26,7 @@
  <div>Dead Man’s Luck</div>
  <p id="status">Opening the casino…</p>
  <noscript>This game needs JavaScript. Open the game in Safari or another browser.</noscript>
- <a id="retry" href="https://lingsch.github.io/games/haunted-casino/?v=130">Open on GitHub Pages</a>
+ <a id="retry" href="https://lingsch.github.io/games/haunted-casino/?v=140">Open on GitHub Pages</a>
 </section>
 <main id="stage" inert aria-label="Dead Man’s Luck">
  <header>
@@ -79,9 +82,9 @@
   <canvas id="aisle" aria-label="Drag to look around. Use the stick or WASD to walk."></canvas>
   <button id="walkStatus" hidden>Entering the hall…</button>
   <button id="mapButton" aria-label="Floor map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg>Map</button>
-  <button id="compass" aria-label="Face the next machine"><svg id="bearing" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 21 22 12 17 3 22Z"/><path fill="#786240" d="M12 1 21 22 12 17Z"/></svg><span id="metres"></span></button>
+  <button id="compass" aria-label="Face your pinned machine"><svg id="bearing" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 21 22 12 17 3 22Z"/><path fill="#786240" d="M12 1 21 22 12 17Z"/></svg><span id="metres"></span></button>
   <div id="reticle"></div>
-  <div id="walkingHelp"><span class="fine">WASD to walk · Drag to look · E to talk</span><span class="coarse">Left stick to move · Swipe to look</span></div>
+  <div id="walkingHelp"><span class="fine">WASD to walk · Drag to look · Click a machine</span><span class="coarse">Tap a machine or walk up to a guest</span></div>
   <div id="stick" role="group" aria-label="Movement joystick">
    <svg viewBox="0 0 100 100" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M44 13 50 8 56 13 M44 87 50 92 56 87 M13 44 8 50 13 56 M87 44 92 50 87 56"/></svg>
    <span id="nub"></span>
@@ -95,10 +98,16 @@
    <div id="steps"><button id="stepback">Leave</button><button id="go">Talk</button></div>
   </div>
   <section id="plan" hidden aria-label="Floor map">
-    <div id="chart"><div id="mapHead"><h2>Floor map</h2><button id="returnFromMap" aria-label="Close map">×</button></div>
+    <div id="chart"><div id="mapHead"><h2 id="planTitle">Choose a machine</h2><button id="returnFromMap" aria-label="Close map">×</button></div>
     <div id="planBody"><canvas id="floorMap" aria-label="Map of machines and your current position"></canvas></div>
-    <div class="mapKey">▲ You <b>◆ Next</b><em>◆ Cleared</em></div>
-    <button id="planNext"></button></div>
+    <div class="mapKey">▲ You <b>◆ Open</b><em>◆ Cleared</em> ♛ Boss</div>
+    <div id="choice" aria-live="polite">
+      <button id="prevPlace" aria-label="Previous machine">‹</button>
+      <canvas id="mapSign" width="192" height="128" aria-hidden="true"></canvas>
+      <div id="seatInfo"><strong id="seatName"></strong><span id="seatType"></span><small id="seatTerms"></small></div>
+      <button id="nextPlace" aria-label="Next machine">›</button>
+    </div>
+    <div id="options"><button id="pinSeat">Pin</button><button id="planNext">Visit</button></div></div>
   </section>
  </section>
  <nav aria-label="Casino management">
@@ -154,7 +163,7 @@ try{
    sync=window.RodSync
   }
  }catch{}
- await import('./game.js?v=130');
+ await import('./game.js?v=140');
  document.getElementById('startup').remove();
  document.getElementById('stage').removeAttribute('inert');
  try{sync?.arm()}catch{}

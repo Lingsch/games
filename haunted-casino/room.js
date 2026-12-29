@@ -1,53 +1,104 @@
-import {end} from './engine.js?v=070';
+import {end} from './engine.js?v=140';
 
 const pi=Math.PI;
 export const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 export const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 export const kindFor=(id,f)=>id===1?-1:id===666?5:id===end[f]?4:([0,1,0,2,3][id]??((id+f)%4));
-const body=.27;
+const body=.27,layout=14;
 const rooms=new Map();
+
+// Each arrangement spans two arch bays. Coordinates are the centre of the
+// cabinet and its guest, the direction the glass faces and the guest's side.
+// Some banks have two fronts. Leave space to walk around both ends.
+const lounges=[
+ // The bar. A crooked counter with two seats tucked in behind it.
+ [[-2.06,.28,143,1],[1.26,1.04,-168,-1],[4.03,4.8,-114,1],[-3.68,4.52,67,1],[-.15,5.48,12,1]],
+ // A freestanding island with four faces.
+ [[-1.68,1.25,-157,1],[1.68,1.25,157,-1],[1.68,4.02,23,1],[-1.68,4.02,-23,-1]],
+ // Horseshoe facing the open carpet.
+ [[-3.83,-.03,99,1],[3.84,.27,-107,-1],[-3.6,4.09,128,-1],[-.05,5.37,182,1],[3.68,4.35,-130,1]],
+ // Two offset bays. The short end of each bank points into the next one.
+ [[-3.72,.28,127,1],[.08,.78,-155,1],[3.8,.27,-101,1],[3.7,5.02,-127,-1],[.05,4.16,35,1],[-3.75,5.2,86,-1]],
+ // A central pair flanked by private side booths.
+ [[-.36,.76,167,-1],[-3.75,1.6,85,1],[3.49,3.65,-105,1],[.22,4.34,6,-1],[-3.85,5.49,117,-1]],
+ // Split banks. Look around the ends to see the rear pair.
+ [[-2.36,.41,152,-1],[2.32,.74,-141,1],[-2.64,4.19,46,1],[2.35,4.9,-36,-1]]
+];
 export function makeRoom(floor){
  if(rooms.has(floor))return rooms.get(floor);
  const first=end[floor-1]+1,last=end[floor],stations=[],posts=[],obstacles=[];
  const room={floor,first,last,left:-7,right:7,near:-6,far:0,stations,posts,obstacles};
- for(let id=first;id<=last;id++){
-  // Leave the first machine at the door. Each subsequent pair stands in a separate bay.
-  const i=id-Math.max(first,2),row=Math.floor(i/2);
-  const side=(row%2?1:-1)*(i%2?-1:1),z=id===1?-5.18:5*row;
-  const x=id===1?0:side*(2.85+.16*Math.sin(row*1.73+floor*.41));
-  const yaw=id===1?0:pi+.26*side;
-  const sn=Math.sin(yaw),cs=Math.cos(yaw);
-  const nx=x-side*1.22,nz=z-.22,nyaw=yaw+.16*side;
-  const item={id,x,z,yaw,kind:kindFor(id,floor),nx,nz,nyaw};
-  stations.push(item);
-  obstacles.push({x,z,sn,cs,w:.67,h:.64});
-  if(id!==1)obstacles.push({x:nx,z:nz,r:item.kind>=4?.45:.37});
+ function place(cx,cz,degrees,side){
+   const id=first+stations.length,yaw=wrap(degrees*pi/180),sn=Math.sin(yaw),cs=Math.cos(yaw);
+   const d=side*(id===last?.69:.64);
+   const x=cx-cs*d,z=cz+sn*d,nx=cx+cs*d+(side?sn*.3:0),nz=cz-sn*d+(side?cs*.3:0);
+   const item={id,x,z,yaw,kind:kindFor(id,floor),nx,nz,nyaw:wrap(yaw-.24*side)};
+   stations.push(item);
+   obstacles.push({x,z,sn,cs,w:.75,h:.72});
+   if(id!==1)obstacles.push({x:nx,z:nz,r:item.kind>=4?.45:.37});
  }
- room.far=stations.at(-1).z+5;
+ if(floor===1){
+   // The gate is behind the player. The three playable faces curve around
+   // the entrance, with the king presiding over the far side of the room.
+   place(0,-5.07,0,0);
+   place(-1.75,1.87,155,-1);
+   place(.10,4.24,181,-1);
+   place(1.75,1.87,-155,1);
+   place(2.37,8.81,-153,1);
+ }else{
+   let bay=0,far=-Infinity;
+   while(first+stations.length<last){
+     const group=lounges[(floor-2+bay*5+Math.floor(bay/6))%lounges.length];
+     const mirror=((floor+Math.floor(floor/6)+bay)%2)?-1:1;
+     for(const [x,z,a,seat] of group){
+       if(first+stations.length===last)break;
+       place(x*mirror,z+10*bay,a*mirror,seat*mirror);
+       far=Math.max(far,z+10*bay)
+     }
+     bay++
+   }
+   // Leave a separate space near the far door for the boss.
+   place(floor%2?-.68:.68,far+4.15,180,floor%2?-1:1);
+ }
+ room.far=Math.ceil((stations.at(-1).z+.38)/5)*5+2.5;
  for(let z=-2.5;z<room.far;z+=5)for(const side of [-1,1]){
-  const p={x:side*5.18,z,r:.42};posts.push(p);obstacles.push(p)
+   const p={x:side*5.18,z,r:.42};posts.push(p);obstacles.push(p)
  }
  rooms.set(floor,room);return room
 }
 export function landing(room,id){
- const item=room.stations[id-room.first]||room.stations[0];
- const x=(item.x+item.nx)*.5+(item.x<0?.48:-.48);
- const z=item.z-3.85;
- return {x,z,yaw:Math.atan2((item.x+item.nx)/2-x,(item.nz+item.z)*.5-z),pitch:-.094};
+ // The starting view frames a group of machines. Selecting an individual
+ // cabinet on the map uses approach() instead of changing this composition.
+ return {x:0,z:room.floor===1?-3.91:-4.1,yaw:0,pitch:-.072,layout}
+}
+export function approach(room,id){
+ const s=room.stations[id-room.first];
+ if(!s)return landing(room,id);
+ const guest=s.kind>=4?.42:.32;
+ const x=s.x+(s.nx-s.x)*guest,z=s.z+(s.nz-s.z)*guest;
+ // Try the front, then oblique approaches if the space faces another bank.
+ for(const reach of [2.47,2.23,1.94,1.67,1.36]){
+   for(const skew of [0,.29,-.29,.53,-.53,.76,-.76]){
+     const a=s.yaw+skew;
+     const p={x:x+Math.sin(a)*reach,z:z+Math.cos(a)*reach,yaw:wrap(a+pi),pitch:.028,layout};
+     const projected={...p};resolve(room,projected);
+     if(Math.hypot(p.x-projected.x,p.z-projected.z)>.001)continue;
+     if(nearby(room,p,.53)===s&&visible(room,p,s.x,s.z)&&visible(room,p,s.nx,s.nz))return p
+   }
+ }
+ return landing(room,id)
 }
 export function locate(room,route){
- if(route.floor===room.floor&&[route.x,route.z,route.yaw,route.pitch].every(Number.isFinite)){
+ if(route.layout===layout&&route.floor===room.floor&&[route.x,route.z,route.yaw,route.pitch].every(Number.isFinite)){
    route.pitch=clamp(route.pitch,-.88,.86);route.yaw=wrap(route.yaw);
    resolve(room,route);return
  }
- // Old saves had a progress bar. Place those players by their current machine.
- const t=room.stations[route.id-room.first];
- const start=landing(room,route.id);
- if(t&&(route.seated||route.at>=.98)){
-   start.z=t.z-2.08;
-   start.yaw=Math.atan2(.5*(t.x+t.nx)-start.x,.5*(t.z+t.nz)-start.z)
- }
- Object.assign(route,start,{floor:room.floor});delete route.at;delete route.turn;
+ // Old aisle coordinates may put the player inside an island. Keep their
+ // conversation or paid seat, otherwise let them see the new entrance.
+ const id=Number.isInteger(route.chat)&&route.chat?route.chat:route.id;
+ const bySeat=route.chat||route.seated||route.at>=.98||route.floor===room.floor;
+ Object.assign(route,bySeat?approach(room,id):landing(room,id),{floor:room.floor});
+ delete route.at;delete route.turn;
  resolve(room,route)
 }
 function resolve(room,p){
@@ -108,7 +159,9 @@ export function nearby(room,p,halfAngle=.72){
      if(d>2.65)continue;
      const off=Math.abs(wrap(Math.atan2(dx,dz)-p.yaw));
      if(off>halfAngle+.12)continue;
-     const score=d+off*1.36;
+     // At the side of an island a closer guest may be just at the edge of
+     // vision. Give the machine under the reticle priority.
+     const score=d+off*2.5;
      if(score<best&&visible(room,p,x,z)){item=s;best=score}
    }
  }
