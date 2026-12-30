@@ -1,0 +1,184 @@
+/* Death switchboard. Amber marks the player's seat. Green shows the crew. */
+#certificate{
+ --edge:#967148;
+ --line:linear-gradient(90deg,transparent,#f6c37b,transparent);
+ --readout:clamp(17px,2.9dvh,24px);
+ --dial:clamp(15px,2.24dvh,19px);
+}
+#certificate .seal{
+ position:relative;display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;
+ align-items:center;justify-content:center;column-gap:clamp(9px,5vw,31px);row-gap:2px;padding:clamp(8px,1.36dvh,14px) 1px;
+ background:
+   repeating-conic-gradient(at 30% 50%,#eced8e07 0deg 6deg,transparent 6deg 13deg),
+   radial-gradient(ellipse 60% 124% at 33% 50%,#345134,#132119 70%,#0d100c);
+ border:none;box-shadow:inset 0 6px 9px #0707047a,inset 0 -6px 9px #0707047a
+}
+#certificate .seal:before,#certificate .seal:after{content:'';position:absolute;height:1px;inset:0 0 auto;background:var(--line)}
+#certificate .seal:after{top:auto;bottom:0}
+#certificate .seal strong{align-self:end}
+#blessed{align-self:start;white-space:nowrap}
+.luckLamp{
+ position:relative;isolation:isolate;display:grid;justify-items:center;align-content:center;
+ padding:.38em .45em;color:#b2ffe4;font-size:var(--dial);white-space:nowrap;line-height:1;
+ background:linear-gradient(135deg,#460,#f8d796 12%,#906039 22%,#7b5a31 40%,#efe197 73%,#774620 82%,#321f10);
+ border-radius:9% / 20%;box-shadow:0 0 0 2px #0a0905,0 3px 4px #0a0502
+}
+.luckLamp:before{
+ content:'';position:absolute;inset:1px;z-index:-1;
+ background:linear-gradient(172deg,#e0fcd20f 0%,transparent 44%,#04060552 45%,transparent 71%),
+ radial-gradient(ellipse,#144137,#061612 88%);border-radius:inherit;box-shadow:inset 0 2px 4px #010604
+}
+.luckLamp b{
+ display:flex;align-items:center;gap:.36em;font:700 1em/1 Georgia,serif;letter-spacing:.02em;
+ color:inherit;text-shadow:0 1px 2px #000,0 0 .4em #76ffcba1
+}
+.luckLamp b:before{
+ content:'';display:block;flex:none;width:.55em;aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle at 38% 30%,white 0 12%,#eafff2 22%,#5bffc2 45%,#208262 84%);
+ box-shadow:0 0 0 .08em #544e28,0 0 0 .15em #0b140e,0 0 .5em #65ffb6,0 0 .83em #32f99b89
+}
+.luckLamp i{width:auto;height:auto;text-align:center;white-space:normal;font:600 clamp(11px,1.58dvh,14px)/1.16 system-ui,sans-serif;margin-top:3px;color:#e0ead4;font-variant-numeric:tabular-nums}
+.myLight{
+ grid-column:2;grid-row:1 / 3;color:#ffecaa;font-size:var(--readout);min-width:4.2em;
+ padding:.26em .67em;border-radius:15% / 50%;box-shadow:0 0 0 2px #100e08,0 3px 3px #060907,0 0 19px #db97242a
+}
+.myLight:before{
+ inset:2px;background:linear-gradient(169deg,#fcc87928 0%,transparent 42%,#19080675 43%,transparent 60%),
+ radial-gradient(ellipse at 45% 48%,#652f10,#291709 88%)
+}
+.myLight b{text-shadow:0 1px 2px #000,0 0 .44em #ffc928bc}
+.myLight b:before{
+ width:.76em;background:radial-gradient(circle at 38% 30%,white 0 12%,#fff8c9 24%,#ffd449 52%,#ec7f17 77%,#8e4e0b);
+ box-shadow:0 0 0 .07em #cc923c,0 0 0 .14em #241608,0 0 .6em #ffc125,0 0 1.27em #ffc132b5
+}
+.myLight i{color:#ffdf9c}
+#crewBoard{display:flex;align-items:stretch;justify-content:center;gap:clamp(5px,1.8vw,11px);padding:10px 0;border-bottom:1px solid var(--edge);background:linear-gradient(90deg,transparent,#4330216b,transparent)}
+#crewLamps,#crewLamps section,.crewActions{display:contents}
+#crewBoard #jumpCrew{display:none}
+.full-ledger .crewActions{display:flex;gap:7px;justify-content:center}
+.full-ledger #crewBoard #jumpCrew:not([hidden]){
+ display:block;width:47%;min-height:36px;font-size:clamp(12px,1.8dvh,15px);border:1px solid var(--edge);
+ color:#f8e0ae;border-radius:3px;background:#261a12;padding:3px;margin:0;flex:none
+}
+#crewLamps h2,.reserveLight{display:none}
+#curtain #crewZoom{
+ display:block;flex:0 1 5.6em;text-align:center;min-height:42px;border-radius:3px;line-height:1.23;font-size:clamp(12px,1.8dvh,15px);margin:0;padding:4px;
+ color:#f5d698;border:1px solid #ba8f58;background:linear-gradient(#462e1c,#201308);text-wrap:balance
+}
+#curtain #crewZoom:focus-visible,#crewLamps:focus-visible{outline:2px solid #e4c877}
+#curtain #crewZoom[hidden],#curtain #crewBoard[hidden]{display:none}
+#certificate #respawn{margin-bottom:0}
+#dealer,#lesson{text-wrap:balance}
+/* A long shift opens to a keyed list. Only this list scrolls. */
+.full-ledger .medallion,.full-ledger #lesson,.full-ledger #dealer,.full-ledger #reason{display:none}
+.full-ledger #certificate{padding-block:19px}
+.full-ledger #deathTitle{font-size:clamp(22px,4dvh,36px);margin-bottom:.37em}
+.full-ledger #crewBoard{flex-direction:column;gap:5px}
+.full-ledger #crewLamps{
+ position:relative;display:block;max-height:49dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:var(--edge) #100c08;scrollbar-width:thin;
+ box-shadow:inset 0 2px 8px #0009;padding:0 7px 10px;background:#110e0ad6
+}
+.full-ledger #crewLamps section{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.full-ledger #crewLamps h2{
+ display:block;position:sticky;top:0;z-index:1;margin:0;grid-column:1/-1;padding:7px 0;font:700 13px system-ui;
+ color:#f3cb89;background:linear-gradient(90deg,#261a13,#42291b,#261a13);letter-spacing:.09em;text-transform:uppercase
+}
+.full-ledger #crewLamps section+section{margin-top:9px}
+.full-ledger .reserveLight{display:grid}
+#curtain .full-ledger #crewZoom{flex:auto;min-height:36px}
+@media(max-height:860px){
+ #curtain #obituary{padding-block:calc(2dvh + env(safe-area-inset-top)) calc(2dvh + env(safe-area-inset-bottom))}
+ #obituary .medallion{width:16dvh;margin-bottom:-5dvh}
+ #obituary #certificate{padding-top:7.6dvh;padding-bottom:3dvh}
+ #dealer{margin:1.6dvh auto}
+ #deathTitle{font-size:clamp(31px,min(11vw,6.85dvh),60px)}
+ #lesson{font-size:clamp(14px,2.13dvh,18px)}
+ #oddsChange{margin-top:1.4dvh}
+ #certificate #respawn{margin-top:2.2dvh;min-height:42px;font-size:clamp(17px,2.62dvh,23px)}
+ #obituary.full-ledger #certificate{padding-top:2dvh}
+ .full-ledger #crewLamps{max-height:46dvh}
+}
+@media(max-width:410px){
+ #certificate{padding-inline:14px;--dial:16px}
+ #certificate .seal{column-gap:3vw}
+ #blessed{font-size:10px;letter-spacing:.06em}
+ .myLight{font-size:min(5vw,var(--readout))}
+ .crewLight{padding:.3em .28em}
+ #crewBoard{gap:6px}
+}
+@media(max-width:460px),(max-height:490px){
+ #crewLamps i{font:700 12px/1.12 Georgia,serif;white-space:normal}
+ #crewLamps .luckLamp{padding-inline:4px;min-width:0}
+ .full-ledger #crewLamps section{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
+}
+@media(max-height:700px){
+ #curtain #obituary{padding-block:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-bottom))}
+ #obituary .medallion{width:13dvh;margin-bottom:-4dvh}
+ #obituary #certificate{padding-block:6.3dvh 16px}
+ #dealer{margin:8px auto;font-size:16px}
+ #lesson{line-height:1.2}
+ #crewBoard{padding-block:7px}
+ .full-ledger #crewLamps{max-height:41dvh}
+ #certificate #respawn{margin-top:13px;padding:.4em 1.8em}
+}
+@media(max-height:570px){
+ #obituary .medallion{display:none}
+ #obituary #certificate{padding-top:13px}
+ #deathTitle{font-size:31px}
+ .full-ledger #crewLamps{max-height:36dvh}
+}
+@media(max-height:570px) and (max-width:529px){
+ #obituary #number{width:fit-content;margin-inline:auto}
+ #number:before,#number:after{display:none}
+ #obituary.full-ledger #number{white-space:normal;max-width:74%;line-height:1.18;text-wrap:balance}
+ .full-ledger #crewLamps{max-height:33dvh}
+}
+@media(max-height:490px) and (min-width:530px){
+ #curtain #obituary{padding-block:max(7px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-bottom))}
+ #obituary #certificate{
+   width:min(94vw,830px);max-width:none;
+   display:grid;grid-template-columns:38% 1fr;column-gap:3%;grid-template-rows:auto auto auto auto;
+   padding:16px clamp(13px,2.7vw,24px);
+   align-content:center;align-items:center
+ }
+ #obituary .medallion{display:none}
+ #number,#reason,#deathTitle,#dealer{grid-column:1}
+ #number{grid-row:1;letter-spacing:.03em;font-size:10px;white-space:normal;line-height:1.25;text-wrap:balance;align-self:end}
+ #number:before,#number:after{display:none}
+ #deathTitle{grid-row:2;align-self:center;font-size:clamp(24px,4.7vw,40px)}
+ #reason{grid-row:3;align-self:start}
+ #dealer{display:block;grid-row:4/6;margin:0;align-self:start;font-size:clamp(15px,2.5vw,21px)}
+ #certificate .seal{grid-column:2;grid-row:1;column-gap:10px;margin:0}
+ #certificate .seal strong{font-size:23px}
+ #crewBoard{grid-column:2;grid-row:2;gap:6px}
+ #oddsChange{grid-column:2;grid-row:3;margin:6px auto}
+ #lesson{grid-column:2;grid-row:4;margin:0;align-self:start}
+ #certificate #respawn{grid-column:2;grid-row:5}
+ #curtain button#sceneAudio{top:4px;right:4px;width:34px;height:34px}
+ #obituary.full-ledger #certificate{grid-template-columns:38% auto}
+ .full-ledger #deathTitle{grid-row:2;align-self:start}
+ .full-ledger #dealer{display:none}
+ .full-ledger #certificate .seal{grid-column:1;grid-row:3;display:flex;flex-direction:column}
+ .full-ledger #crewBoard{grid-column:2;grid-row:1/6;align-self:center;border-bottom:none;padding:0}
+ .full-ledger #oddsChange{grid-column:1;grid-row:4}
+ #obituary.full-ledger #respawn{grid-column:1;grid-row:5}
+ .full-ledger #crewLamps{max-height:58dvh}
+ #obituary.full-ledger .seal strong,#obituary.full-ledger #blessed{align-self:center}
+ #curtain #obituary.full-ledger #respawn{padding-inline:1.64em;font-size:15px}
+ #obituary.full-ledger #crewBoard{margin-right:5px}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes strikeLuck{
+   from{filter:brightness(.42) saturate(.48)}
+   22%{filter:brightness(1.58) saturate(1.28)}
+   to{filter:none}
+ }
+ @keyframes feedLuck{
+   from{transform:scaleX(.01);opacity:0}
+   45%{opacity:1;box-shadow:0 0 7px #ffd38aff}
+   to{transform:scaleX(1);box-shadow:0 0 0 #ffdf9600}
+ }
+ #obituary .seal{animation:none}
+ #certificate .seal:before,#certificate .seal:after{animation:feedLuck .6s .51s ease-out backwards}
+ #obituary .seal strong,#obituary .luckLamp:not(.reserveLight){animation:strikeLuck .48s var(--strike,.65s) ease-out backwards}
+}

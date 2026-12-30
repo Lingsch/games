@@ -1,0 +1,102 @@
+/* An enamel badge cast from the same figure that took the seat. The
+   vignette plays over the aisle without owning pointer or keyboard input. */
+#handoff{position:absolute;z-index:3;inset:0;pointer-events:none;
+  display:grid;place-items:center;isolation:isolate;
+  background:radial-gradient(ellipse closest-side,#0b100ef7 18%,#0b0b10c6 59%,transparent 100%);
+  --size:min(55vw,36dvh,326px);--ink:#0e1919}
+#handoff[hidden]{display:none}
+#handoff .salute{width:min(100%,650px);text-align:center;display:grid;justify-items:center;transform:translateY(-5dvh)}
+.locket{width:var(--size);height:var(--size);position:relative;filter:drop-shadow(0 3px 6px #060600)}
+.locket canvas{width:100%;height:auto;position:absolute;top:0;left:0}
+.locket .outgoing{z-index:2}
+.locket .chainLinks{width:250%;left:-75%;top:-21%;z-index:3}
+.ribbon{color:#fee5aa;text-shadow:0 2px 4px #000;isolation:isolate;position:relative;
+ display:grid;place-content:center;gap:.13em;margin-top:calc(-.1*var(--size));padding:.68em 1.63em .78em;
+ font:clamp(13px,2dvh,19px)/1.1 Georgia;width:max-content;max-width:96vw;min-width:min(85vw,355px);
+ border-block:1px solid #eaaf66;background:linear-gradient(90deg,transparent,#071b1c 11% 89%,transparent);
+ box-shadow:0 4px 12px -4px #0009}
+.ribbon span,.castCard small,#crewFace small{font:700 .74em system-ui;color:#a4f5cf;letter-spacing:.15em;text-transform:uppercase}
+.ribbon strong{font:700 1.98em/1.15 Georgia}
+.ribbon small{font:italic 1em Georgia;color:#f9f5d9}
+.parting{width:100%;max-width:min(97vw,520px);font:italic clamp(16px,2.38dvh,24px)/1.26 Georgia;padding:9px 6%;
+ text-shadow:0 1px 3px #000;color:#fff0cf;text-wrap:balance;background:linear-gradient(90deg,transparent,#0c0c0bef 14% 86%,transparent)}
+#stage:has(#handoff:not([hidden])) :is(#reticle,#walkingHelp){visibility:hidden}
+@media(max-height:560px) and (orientation:landscape){
+ #handoff{--size:min(29vw,47dvh)}
+ #handoff .salute{grid-template-columns:var(--size) minmax(0,min(48vw,320px));width:auto;align-items:center;transform:translateY(-1dvh)}
+ #handoff .locket{grid-row:span 2}
+ .ribbon{min-width:0;width:100%;align-self:end;margin:0;font-size:12px}
+ .parting{font-size:15px;align-self:start}
+}
+@media(prefers-reduced-motion:no-preference){
+ #handoff{animation:recede 3.9s both}
+ .locket{animation:riseLock .35s ease-out both}
+ .ribbon{animation:signOn .3s .94s ease-out both}
+ .parting{animation:signOn .25s 1.13s ease-out both}
+ @keyframes recede{0%,100%{opacity:0}5%,86%{opacity:1}}
+ @keyframes riseLock{from{opacity:.2;transform:translateY(16%) scale(.85)}}
+ @keyframes signOn{from{opacity:0;transform:translateY(6px)}}
+}
+#crewFace{display:flex;align-items:center;gap:.95em;margin:15px 0;background:linear-gradient(90deg,transparent,#162b25 30%,#0f1915 94%);padding:5px 9px 6px 0}
+#crewFace canvas{width:min(23vw,98px);height:auto;flex:none}
+#crewFace b{display:block;font:700 1.3em Georgia;color:var(--gold);margin:.12em 0}
+#crewFace span{display:block;font:italic 1em/1.24 Georgia}
+#crewFace small{letter-spacing:.05em}
+#shiftRows{margin:16px 0 13px;padding:9px 0;background:linear-gradient(160deg,#110d0a,#171511 53%,#0a1d16);border-block:1px solid #776244}
+.shiftPager{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:4px;margin:0 4px}
+#shiftRows .shiftPager button,#shiftRows select{height:44px;min-height:44px;padding:0 3px;margin:0;text-align:center;font:700 1em Georgia;border-color:#594931;color:#ffdfa7;background:#211f18;min-width:0}
+#shiftRows .shiftPager button{font-size:28px}
+#shiftRows select{padding-left:5px}
+.castPair{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:7%;text-align:center;padding:12px 1% 9px}
+.castPair:after{content:'➜';position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);font:24px Georgia;color:#e9c27b}
+.castCard{display:grid;justify-items:center;align-content:start}
+.castCard small{font-size:10px;margin:2px 0;letter-spacing:.105em}
+.castCard:first-child small{color:#e0b89b}
+.castCard canvas{width:min(27vw,17dvh,125px);height:auto;margin:4px 0 6px}
+.castCard b{font:700 clamp(15px,4vw,19px) Georgia;color:#ffebb9}
+.castCard span{font:12px monospace;color:#d2c6ad;margin-top:3px}
+.sameJob{text-align:center;font:600 13px/1.4 system-ui;color:#adf4ce}
+@media(max-height:690px){
+ .castCard canvas{width:min(23vw,13dvh,100px)}
+}
+
+/* Lamps use the aisle projection. Let the actual cabinet keep every tap. */
+.giftLamp{position:absolute;left:0;top:0;pointer-events:none;isolation:isolate;
+  --glow:#60ffca;--shine:#caffdc;--rim:#76caab;color:var(--shine);font:700 16px/1 Georgia;
+  text-shadow:0 1px 2px #000;white-space:nowrap;animation:afterLight 3.6s both}
+.giftLamp.personal{--glow:#ffb42b;--shine:#fff2a1;--rim:#ebc568}
+.giftLamp:after,.giftLamp:before{content:'';position:absolute;z-index:-1}
+.giftLamp:after{inset:-.28em -.45em;border-radius:2em;background:linear-gradient(#293326 1%,#0d1010 45%,#141b13 65%);border:.105em solid var(--rim);
+  box-shadow:0 0 .4em var(--glow),inset 0 0 0 1px #211300}
+.giftLamp:before{width:10em;height:10em;left:50%;top:50%;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,#fff 1%,var(--glow) 12%,transparent 72%);
+  opacity:.68}
+@keyframes afterLight{0%,100%{opacity:0}11%,79%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.giftLamp{animation:none}.giftLamp:before{opacity:.35}}
+@media(max-height:550px) and (min-aspect-ratio:13/10){
+ #panel:has(#shiftRows){width:min(96vw,910px);max-height:97dvh}
+ #inner:has(#shiftRows){padding:15px 20px 15px calc(43% + 12px);font-size:clamp(13px,3.76dvh,16px);position:relative;min-height:275px}
+ #inner:has(#shiftRows) h1{font-size:clamp(19px,5.7dvh,26px);margin:2px 0 5px}
+ #inner:has(#shiftRows) p{margin:5px 0;line-height:1.29}
+ #inner:has(#shiftRows) button[data-do]{padding:6px 8px;min-height:37px;margin:6px 0;font-size:16px}
+ #shiftRows{position:absolute;left:12px;top:11px;margin:0;width:calc(43% - 12px)}
+ #shiftRows .castCard canvas{width:min(15vw,26dvh,122px)}
+ #shiftRows .castCard b{font-size:16px}
+ #shiftRows select{font-size:13px}
+ #shiftRows .castPair{padding:5px 1%}
+ #shiftRows .sameJob{font-size:12px}
+}
+/* Auto can finish a seat every two seconds. Leave the aisle in view. */
+#handoff.brief{background:none;display:block;top:calc(env(safe-area-inset-top) + 16%);bottom:auto;left:50%;right:auto;transform:translateX(-50%);--size:75px;animation-duration:1.88s}
+#handoff.brief[hidden]{display:none}
+.brief .salute{transform:none!important;display:flex!important;max-width:80vw;overflow:hidden;background:linear-gradient(90deg,transparent,#0c1414cc 17% 90%,transparent)}
+.brief .locket{flex:none}
+.brief .ribbon{font-size:12px;min-width:0;width:215px;margin:0;padding:.45em .25em;animation-delay:.48s}
+.brief .ribbon strong{font-size:1.4em}
+.brief .parting{display:none}
+@media(max-width:665px) and (orientation:landscape){
+ #shiftRows .shiftPager{grid-template-columns:33px minmax(0,1fr) 33px;gap:1px;margin-inline:0}
+ #shiftRows select{padding:0 1px;font-size:12px}
+ #shiftRows .castCard b{font-size:14px}
+ #inner:has(#shiftRows){min-height:284px}
+}

@@ -26,19 +26,25 @@ export function luckOdds(s,id){
 export const gateOdds=s=>Math.min(100,luckOdds(s,1));
 export const doubleOdds=s=>Math.min(100,luckOdds(s,666));
 export const pairOdds=s=>Math.min(20,100-gateOdds(s));
+// The player's live wager always counts. A cleared Last Call is empty.
+// Use actual seat numbers because a player can clear a floor in any order.
+export function activeMachines(s){
+ if(s.ending)return [];
+ const ids=[s.id];
+ for(let f=1;f<=maxFloor(s);f++){
+   if(!s.controls[f-1].on)continue;
+   for(const k of clearedOn(s,f))if(k!==1&&k!==s.id)ids.push(k)
+ }
+ return ids
+}
 export function checkBankroll(s){
  const {fate,id}=s;
  // A paid clue can show an empty wallet while the wager is still live.
  if(s.ending||s.stage!=='ready'||s.cash>0||fate.death)return false;
  s.cash=0;s.fractionError=0;
- let count=0;
- const bless=k=>{fate.luck[k]=luck(s,k)+1;count++};
- bless(id); // The cabinet being played is active even with its crew paused.
- for(let f=1;f<=maxFloor(s);f++){
-  if(!s.controls[f-1].on)continue;
-  for(const k of clearedOn(s,f))if(k!==1)bless(k)
- }
- fate.death={id,count,number:++fate.deaths};
+ const ids=activeMachines(s);
+ for(const k of ids)fate.luck[k]=luck(s,k)+1;
+ fate.death={id,count:ids.length,ids,number:++fate.deaths};
  return true;
 }
 export function respawn(s){
@@ -74,6 +80,9 @@ export function migrate(s){
  }
  if(s.id===1&&s.stage==='ready'&&!s.spin&&!s.fate.deaths&&s.cash===24)s.cash=startingCash;
  if(s.id===1&&s.stage==='ready')s.cash=Math.round(100*s.cash)/100;
+ // Old death certificates already credited these seats. The floor is
+ // locked until respawn, so recover the list without applying luck again.
+ if(s.fate.death&&!Array.isArray(s.fate.death.ids))s.fate.death.ids=activeMachines(s);
  checkBankroll(s);
  return s;
 }

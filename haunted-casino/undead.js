@@ -1,18 +1,43 @@
+// Changing shifts replaces the person, not the job. The two floor renderers
+// share the casting rules, including the freed state in the mesh key.
+export function guestMesh(cache,npc,model,lod,upload,dispose){
+  const variant=(npc.id+(model.cast||0))%6;
+  const free=!!model.won?.includes(npc.id);
+  const key=((npc.kind*6+variant)*2+Number(free))*2+lod;
+  if(!cache.has(key)){
+    if(cache.size>=64){
+      const oldest=cache.keys().next().value;
+      dispose?.(cache.get(oldest));cache.delete(oldest)
+    }
+    const mesh=undead(npc.kind,variant,lod,free?'free':'bound');
+    cache.set(key,upload?upload(mesh):mesh)
+  }
+  return cache.get(key)
+}
+
 // Tailored in centimetres around the pelvis. Positive Z is the front.
 // Each triangle carries its own cold fill and warm key in sRGB.
-export function undead(kind, variant=0, lod=0) {
+export function undead(kind, variant=0, lod=0, role='') {
   const bones=kind===0||kind===4, ghost=kind===1, dead=kind===2,
     count=kind===3, king=kind===4, devil=kind===5, dealer=kind===0;
   const low=lod>0, out=[], pi=Math.PI, tau=pi*2;
+  variant=devil?0:Math.abs(variant|0)%6;
   const pick=xs=>xs[Math.abs(variant|0)%xs.length];
+  const gold=0xffd777, cherry=0x9d2942, sea=0x107e83, plum=0x643563;
   const ink=0x120f12, brass=0xbb9157, linen=0xc9bca5, ivory=0xe1d0a9,
-    velvet=pick([0x843732,0x643948,0x364b47,0x684226]),
-    suit=pick([0x302f34,0x28343b,0x422f34,0x29332f]),
-    glow=ghost?0xc4fff1:king?0x9aecc8:devil||count?0xff7b38:0xffcc68,
-    skin=[ivory,0x8ec2b8,pick([0x96a074,0x96977e,0x8b9076]),0xc2afa9,0xbdba91,0xa04736][kind],
-    cloth=[suit,pick([0x427872,0x446373,0x466758]),pick([0x655c45,0x5d5044,0x485452]),suit,0x463c50,0x38272b][kind],
-    front=[velvet,pick([0x639b92,0x618893,0x769884]),pick([0x8b8069,0x837056,0x727b6c]),0x632d38,pick([0x504158,0x454654,0x543236]),0x6b2920][kind],
+    velvet=pick([cherry,0x355d8f,0x17655a,0xab4f24,0x90336f,0x287f94]),
+    suit=pick([0x473449,0x2b4356,0x352c36,0x742b2d,0x29332f,0x5f4975]),
+    glow=devil?0xff7b38:pick([0xff9965,0xadfffb,0xffdc8e,0xefffa4,0xff7045,0x7bffe4]),
+    skin=[pick([0xb5ad99,0xcac7c5,ivory,0xe3bb89,0xaca590,0xbcd3cc]),
+      pick([0x8ec2b8,0xa1c4d1,0xc8b6d1]),pick([0xd6b38b,0x7e968a,0x889195,0x96a074,0x6e967f,0x9da576]),
+      pick([0xd0c0ca,0xb78879,0xdec8a9,0x99899d,0xc2afa9,0xbaa6ce]),
+      pick([0xbfa794,0xbcbdce,0xbdba91]),0xa04736][kind],
+    cloth=[suit,pick([sea,0x41648d,plum]),pick([0x633c55,0x3a565c,0x454263,0x655c45,0x33546a,0x682825]),suit,suit,0x38272b][kind],
+    front=[velvet,pick([0x639b92,0x66a2be,0x986884]),pick([cherry,sea,plum,0x8b8069,0x367a99,0xc0592e]),
+      variant===4?0x75263b:velvet,velvet,0x6b2920][kind],
     trim=ghost?0xb4e2d7:dead?0x31271e:brass;
+  let head=false;
+  const breadth=devil?1:pick([1.09,.93,1,.94,1.02,1.08]);
   const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
   const cross=([a,b,c],[d,e,f])=>[b*f-c*e,c*d-a*f,a*e-b*d];
   const unit=v=>{const n=Math.hypot(...v)||1;return v.map(x=>x/n)};
@@ -25,7 +50,7 @@ export function undead(kind, variant=0, lod=0) {
       const lean=Math.max(0,Y-101)/70;
       const dx=dead?3*lean:ghost?-2*lean:0;
       const dz=dead?11*lean:count?-2*lean:0;
-      out.push((X+dx)*(devil?.0116:ghost?.0096:.01),Y*(ghost||dead||count?.0101:.01),(Z+dz)*.01,Math.min(1,rgb[0]),Math.min(1,rgb[1]),Math.min(1,rgb[2]));
+      out.push((X*(head?breadth:1)+dx)*(devil?.0116:ghost?.0096:.01),Y*(ghost||dead||count?.0101:.01),(Z+dz)*.01,Math.min(1,rgb[0]),Math.min(1,rgb[1]),Math.min(1,rgb[2]));
     }
   }
   function strip(a,b,col,closed=true) {
@@ -101,7 +126,7 @@ export function undead(kind, variant=0, lod=0) {
     }
   }
   if(count||king||devil) {
-    const lining=king?0x352b43:devil?0x271e22:0x67202e;
+    const lining=devil?0x271e22:king?suit:pick([plum,0x29496f,0x3d5954,0x9d4e36,0x8f1935,0x542359]);
     let last;
     for(const [y,w,d,z] of [[10,36,21,-17],[80,24,18,-9],[125,25,17,-4],[145,28,12,-3],[151,11,9,-4]]) {
       const arc=Array.from({length:low?7:15},(_,i)=>{
@@ -152,7 +177,7 @@ export function undead(kind, variant=0, lod=0) {
       lace(trim,.47,[s*16,141,-8],[s*11,121,-12],[s*7,99,-13]);
       if(king)for(let j=0;j<3;j++)tube(brass,[s*(13+6*j),143,1],[s*(14+9*j),157-2*j,0],3,0,5);
     }
-    if(dealer)oval(0x932f2b,s*4.1,140,14,5,3.6,2.4,6,3);
+    if(dealer)oval(variant===2?0x932f2b:velvet,s*4.1,140,14,5,3.6,2.4,6,3);
   }
   if(!low&&dealer) {
     oval(velvet,0,140,16,2.8,2.7,1.8);
@@ -177,13 +202,14 @@ export function undead(kind, variant=0, lod=0) {
     [[-29,107,3,-15,92,20],[30,109,3,13,120,26]],
     [[-29,111,3,-36,98,26],[28,112,4,18,133,24]],
     [[-29,116,18,-24,113,40],[23,127,25,19,134,48]],
-    [[-29,108,0,-23,82,8],[30,112,3,6,118,24]],
+    [[-29,108,0,-23,82,17],[30,112,3,13,118,24]],
     [[-29,112,7,-38,123,23],[29,111,4,29,91,19]],
     [[-30,108,0,-18,96,19],[31,113,3,39,122,27]]
   ];
+  const bound=role==='bound'&&!devil, anchors=[];
   for(const s of sides) {
     const [a,b,d,x,y,z]=poses[kind][s<0?0:1];
-    const elbow=[a,b,d],wrist=[x,y,z],sleeve=dealer?linen:cloth;
+    const elbow=[a,b,d],wrist=[x,y,z],sleeve=dealer?pick([suit,linen,linen,suit,0x655165,linen]):cloth;
     oval(sleeve,21*s,137,0,9,8.5,9,8,4);
     tube(sleeve,[s*21,138,0],elbow,8.6,6.4,8);
     oval(sleeve,a,b,d,6.5,6.5,6.5,6,3);
@@ -197,6 +223,14 @@ export function undead(kind, variant=0, lod=0) {
       if(king||devil)oval(king?0x6a5a44:0x522e26,22*s,140,0,11,7,11,9,4);
     }
     const palm=at(4);
+    if(bound){
+      const r=king||ghost?10:7;
+      tube(0x252533,at(-8),at(1),r,r,8);
+      for(const k of [-8,-1])tube(0xe3ad61,at(k),at(k+1.8),r+.6,r+.6,8);
+      const rivet=at(-3,0,-2,r-1);
+      oval(0xf9ce7b,...rivet,3,3,2,5,2);
+      anchors.push(rivet)
+    }
     oval(skin,...palm,4.5,5.1,4,6,3);
     const closed=king&&s<0||dealer||count;
     if(!low) {
@@ -216,8 +250,70 @@ export function undead(kind, variant=0, lod=0) {
       for(const m of sides)tube(brass,[px,166,pz],[px+m*7,181,pz],2,.2);
     }
   }
+  if(bound){
+    // Sample a hanging curve by length so the links stay the same size on
+    // either side of its low point, even with one wrist much higher.
+    const [a,b]=anchors,pts=[a],dist=[0];
+    let length=0,lowest=a;
+    for(let i=1;i<=32;i++){
+      const t=i/32,bend=4*t*(1-t);
+      const p=[a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])-26*bend,a[2]+t*(b[2]-a[2])+6*bend];
+      length+=Math.hypot(...sub(p,pts.at(-1)));
+      pts.push(p);dist.push(length);
+      if(p[1]<lowest[1])lowest=p
+    }
+    const links=Math.max(5,Math.round(length/8.5));
+    let index=1,previous=a;
+    for(let i=1;i<=links;i++){
+      const reach=length*(i/links);
+      while(index<32&&reach>dist[index])index++;
+      const t=(reach-dist[index-1])/(dist[index]-dist[index-1]);
+      const p=pts[index-1].map((v,j)=>v+(pts[index][j]-v)*t);
+      const axis=sub(p,previous);
+      if(low){
+        tube(i%2?0xf5d997:0x9c9688,previous,p,2.4);
+      }else{
+        // Hollow links with alternating planes and bevelled, cold highlights.
+        const u=unit(cross(axis,[0,0,1])),v=unit(cross(axis,u));
+        const side=u.map((q,j)=>i%2?q*.95+v[j]*.31:q*.48-v[j]*.88);
+        const n=unit(cross(side,axis));
+        const loop=(s,d)=>ring(8,(x,y)=>axis.map((k,j)=>
+          previous[j]+k*(.5+.71*y*s)+side[j]*x*4.75*s+n[j]*d));
+        const rim=loop(1,0),face=loop(.69,1.45),hole=loop(.39,0),back=loop(.68,-1.4);
+        strip(rim,face,0x92a5b9);strip(face,hole,0xfff9df);
+        strip(hole,back,0x39323c);strip(back,rim,0x6c7387)
+      }
+      previous=p
+    }
+    const [x,y,z]=lowest;
+    // A heavy, garnet-enamelled lock with a brass edge and keyhole.
+    oval(0x331d25,x,y-4,z+1,7.8,8,3.5,8,3);
+    oval(0xfab753,x,y-4,z+3,7.15,7.1,2.4,8,4);
+    oval(0xdb2936,x,y-4,z+4.7,5.5,5.5,1.7,8,4);
+    if(!low){
+      oval(ink,x,y-2.5,z+6.5,2.1,2.1,.45,6,2);
+      patch(ink,[x,y-2,z+6.7],[x-1.9,y-7,z+6.7],[x+1.9,y-7,z+6.7])
+    }
+  }else if(role==='free'&&!devil){
+    // The open bow and an enamel diamond replace the red lock. Keep this at
+    // lapel height above the hands, so the guest's new job reads in a crowd.
+    const x=-11,y=130,z=15;
+    lace(0xffdc82,1.25,[x-4,y+5,z],[x-4,y+10,z],[x,y+13,z],[x+4,y+10,z],[x+4,y+8,z]);
+    const gem=(r,d)=>[[x,y+r,z+d],[x+r*.78,y,z+d],[x,y-r,z+d],[x-r*.78,y,z+d]];
+    let prev=gem(7,-6);
+    for(const [r,d,col] of [[10,0,ink],[8.8,1,ink],[6.6,2,0xffce64],[4.7,3,0x117c75],[2.3,4,0x69ffdf]]){
+      const edge=gem(r,d);
+      for(let j=0;j<4;j++){
+        const k=(j+1)%4;
+        patch(col,prev[j],prev[k],edge[k],edge[j])
+      }
+      prev=edge
+    }
+    patch(0xfffee6,...prev)
+  }
   // Skull and jaw have independent sections so the profile reads in the aisle.
-  const hair=ghost?0x29454b:dead?0x3c3624:0x201a1d;
+  head=true;
+  const hair=devil?0x201a1d:pick([0xc8bbba,0x174347,0x875128,0x3c3624,0x201a1d,0xbaa5d6]);
   form(skin,[[149,2,3,5],[151,6.4,6.4,4.3],[156,8,9,2],[160,9.7,10.4,.7],[167,11,10.9],[174,10.5,10.7,-.7],[179,7,7,-.7],[181,1,1,-1]],12);
   const lip=ghost?0x473946:ink;
   if(bones) {
@@ -238,14 +334,15 @@ export function undead(kind, variant=0, lod=0) {
     }
   }
   for(const s of sides) {
+    const slope=devil?.75:pick([-.8,.2,.9,-.45,.86,1.15]);
     if(bones) {
       oval(skin,7*s,160.5,8.1,3.3,2.9,2.7,6,3);
-      oval(ink,4.75*s,165,10.5,4.25,4.4,2.1,8,4,s*.9);
+      oval(ink,4.75*s,165,10.5,4.25,4.4,2.1,8,4,s*slope);
     } else {
       const pointed=count||devil;
       tube(skin,[9*s,161,0],[s*(pointed?17:12),pointed?169:166,-1],2.6,pointed?.12:1.5);
       if(ghost)oval(trim,11*s,158,2,1.1,3.5,1,5,2);
-      oval(ink,s*4.6,164.6,10.4,4.3,dead?3.3:1.85,1.32,7,3,s*.76);
+      oval(ink,s*4.6,164.6,10.4,4.3,dead?3.3:1.85,1.32,7,3,s*slope);
       if(count||devil||dead)patch(ivory,[2*s,156.3,12],[4*s,156.2,11.8],[3*s,dead?154.5:152.8,12.3]);
     }
     const z=bones?12.9:11.9;
@@ -254,7 +351,7 @@ export function undead(kind, variant=0, lod=0) {
     patch(eye,[s*2.9,164.4,z],[s*4.8,164.7+h,z],[s*6.3,165.1,z],[s*4.6,164.6-h,z]);
     if(!low) {
       const brow=bones?skin:hair;
-      tube(brow,[s*.85,167.6,11.4],[s*8.9,169.7,8.1],bones?1.8:1.05,.73,5);
+      tube(brow,[s*.85,168.5-slope,11.4],[s*8.9,168.5+1.4*slope,8.1],bones?1.8:1.05,.73,5);
       if(!bones)oval(ink,s*4.55,164.7,z+.1,.5,.95,.32,4,2);
       if(dead) {
         patch(0x733e35,[s*7,171,8],[s*2,174,10],[s*6,177,8]);
@@ -262,32 +359,31 @@ export function undead(kind, variant=0, lod=0) {
       }
     }
   }
-  if(dealer) {
-    form(0x242124,[[174,1,1],[174,15,15],[175.5,15,15],[176,10.6,11],[192,12,12],[193,11,11],[193,0,0]],12);
-    form(velvet,[[176,11.2,11.5],[181,11.6,11.7]],12);
-    if(!low) {
-      oval(brass,7,178,9.5,2.2,2.1,1.2,6,3);
-      if(variant%2)tube(brass,[6,178,10],[13,190,7],1.8,.16,4);
-    }
-  } else if(king) {
-    form(brass,[[172,11.2,12],[179,12,12],[180,10,10]],12);
+  if(king) {
+    const metal=pick([gold,0xc1d8e4,brass]),gem=pick([cherry,sea,plum]);
+    form(metal,[[172,11.2,12],[179,12,12],[180,10,10]],12);
     for(let j=0;j<8;j++) {
       const a=j*tau/8,x=Math.sin(a),z=Math.cos(a);
-      tube(brass,[x*11,177,z*11],[x*15,j%2?189:197,z*15],4,.2,5);
-      if(!low)oval(0x803b41,x*12,175,z*12,1.6,2.6,1.7,5,2);
+      const radius=pick([19,12,15]),h=pick([191,201,197])-(j%2?9:0);
+      tube(metal,[x*11,177,z*11],[x*radius,h,z*radius],4,.2,5);
+      if(!low)oval(gem,x*12,175,z*12,1.6,2.6,1.7,5,2);
     }
-  } else {
+    if(variant%2)form(hair,[[114,2,1,18],[145,9,6,12],[151,7,5,9],[157,9,3,3]],9,2.5);
+  } else if(!dealer) {
     form(hair,[[168,10,9,-3],[173,11.8,11.9,-.9],[179,10.4,11,-1],[183,5,6,-2],[183.5,0,0,-2]],12);
     if(ghost) {
-      form(hair,[[121,13,7,-11],[148,16,9,-9],[169,12,8,-6],[178,10,7,-4]],14,3);
+      const length=pick([113,136,147,124,142,125]);
+      form(hair,[[length,13,7,-11],[148,16,9,-9],[169,12,8,-6],[178,10,7,-4]],14,3);
       for(const s of sides){
-        form(hair,[[133,1,1,5,s*14],[149,4,5,3,s*12],[165,3.6,5,4,s*10],[176,5,6,1,s*7]],7);
+        form(hair,[[length+4,1,1,5,s*14],[151,4,5,3,s*12],[165,3.6,5,4,s*10],[176,5,6,1,s*7]],7);
         if(!low)lace(trim,.45,[s*10,172,5],[s*6,171,10],[0,170,11.7]);
       }
       oval(trim,0,170,12,1.5,3.2,1.2,5,2);
     } else if(dead) {
-      oval(0x90483a,5,176,7,5.5,5.1,4,6,3);
-      if(!low)for(let j=0;j<5;j++)tube(hair,[-4-j,178,-1],[-6-j,185-j,3],2,0);
+      if(variant===3){
+        oval(0x90483a,5,176,7,5.5,5.1,4,6,3);
+        if(!low)for(let j=0;j<5;j++)tube(hair,[-4-j,178,-1],[-6-j,185-j,3],2,0);
+      }
     } else {
       patch(hair,[-8,174,8],[0,168.7,11.9],[8,174,8],[0,180,9]);
       for(const s of sides) {
@@ -300,7 +396,66 @@ export function undead(kind, variant=0, lod=0) {
           if(!low)tube(brass,[s*16,188,-2],[s*16,190,-2],4,3.8);
         }
       }
-      if(devil)tube(hair,[0,152,8],[0,139,14],5,.3);
+      if(devil||count&&variant===2)tube(hair,[0,152,8],[0,139,14],5,.3);
+      if(count&&(variant===0||variant===5))for(const s of sides)
+        form(hair,[[128,1,2,2,s*13],[148,5,5,2,s*13],[165,3,5,-1,s*12],[176,5,6,0,s*8]],7);
+    }
+  }
+  if(!devil){
+    const hat=[
+      ['fez','straw','silk','brim','felt','cap'],
+      ['','brim','flower','straw','','flower'],
+      ['fez','straw','cap','','cap','wrap'],
+      ['','felt','','fez','','bat']
+    ][kind]?.[variant];
+    if(hat==='fez'){
+      form(cherry,[[173,12.5,13],[189,10,10],[189,0,0]],12);
+      form(gold,[[173,12.8,13.3],[175,12.4,13.1]],12);
+      lace(ink,1,[0,190,0],[11,190,2],[13,182,6]);
+      tube(brass,[13,183,6],[15,174,7],1,2.5)
+    }else if(hat==='silk'||hat==='brim'||hat==='straw'||hat==='felt'){
+      const r=hat==='brim'?23:hat==='straw'?18:15;
+      const h=hat==='silk'?194:hat==='brim'?186:188;
+      const felt=hat==='straw'?0xedd59b:hat==='brim'?plum:hat==='felt'?0x68382b:0x242124;
+      form(felt,[[174,1,1],[174,r,r],[175.5,r,r],[176,12.7,12.7],[h-3,12,12],[h,hat==='felt'?7:11,10],[h,0,0]],14);
+      form(hat==='straw'?cherry:velvet,[[176,13,13],[181,12.8,12.8]],14);
+      oval(gold,7,178,11.2,2.2,2.1,1.2,6,3);
+      if(hat==='brim'){
+        const quill=[9,177,10],tip=[21,199,4];
+        patch(0xf8b550,quill,[12,191,8],tip,[20,187,8]);lace(ivory,.6,quill,tip)
+      }
+    }else if(hat==='cap'){
+      form(suit,[[171,11.8,12],[178,16,15],[183,14,14],[186,6,7],[186,0,0]],12);
+      form(velvet,[[171,12.1,12.4],[174,14,13.7]],12);
+      oval(ink,0,171,11,11,1.4,8,10,3);
+      oval(gold,0,178,15,3.7,4,1.4,6,3)
+    }else if(hat==='wrap'){
+      form(linen,[[170,12,12],[177,12.7,12.5],[181,11,11]],12);
+      patch(cherry,[-6,170,11],[1,173,13],[-2,179,13],[-7,177,11])
+    }else if(hat==='bat'){
+      for(const s of sides){
+        const tip=[s*23,192,-1],base=[s*2,173,12],fold=[s*15,181,6];
+        patch(0x3c1d46,base,tip,fold,[s*16,175,5],[s*11,175,8],[s*8,170,10]);
+        lace(gold,.75,base,tip,fold,[s*16,175,5]);
+        if(!low)lace(0xaf536d,.65,fold,base,[s*11,175,8])
+      }
+      oval(gold,0,174,12,3.6,4.7,1.8,6,3);
+      oval(0xd42655,0,174,13.4,2.4,3.1,1.5,6,3)
+    }else if(hat==='flower'){
+      for(let j=0;j<5;j++)oval(velvet,11+Math.sin(j*tau/5)*5,176+Math.cos(j*tau/5)*5,7,4,4.5,3,5,3);
+      oval(gold,11,176,10,3.5,3.5,2,6,3)
+    }
+    if((dealer||king)&&variant===3){
+      lace(0x231819,1.3,[-11,167,2],[-6,164,13],[5,170,10],[11,171,4]);
+      oval(0x231819,-5,164.8,13,5.3,5,1.2,8,3);
+      oval(brass,-5,164.8,14.2,2,2,.5,5,2)
+    }else if((dealer||dead||king)&&variant===4||count&&variant===2){
+      for(const s of dead?sides:[1]){
+        oval(gold,s*5,164.8,13,5.6,5.6,1.2,10,3);
+        oval(0x224b55,s*5,164.8,14,4.5,4.5,1.1,10,3);
+        patch(0xa7e4f3,[s*5-3,165,15.2],[s*5-1,168,15.2],[s*5+2,168,15.2],[s*5-2,164,15.2])
+      }
+      if(!dead&&!low)lace(brass,.42,[9,162,13],[12,154,9],[11,148,9],[16,140,9])
     }
   }
   return new Float32Array(out);

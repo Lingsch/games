@@ -1,5 +1,5 @@
 import {sculpt,panels,paintStation,crests,face,crestPlate,enamel,lobbyFaces,paintMechanism,ornaments,paintToken,attract} from './aisle-art.js?v=160';
-import {undead} from './undead.js?v=080';
+import {guestMesh} from './undead.js?v=170';
 import {lobbyArt,lobbyTiles,paintLobby} from './lobby-art.js?v=150';
 
 // A short vaulted gallery. Units are metres, with +z into the hall.
@@ -484,15 +484,12 @@ export async function floorView(canvas,compact=false){
     gl.vertexAttribPointer(mark,2,gl.FLOAT,false,40,32);
     gl.uniform1f(actor,0);
   }
-  function person(kind,variant,lod){
-    const key=kind*16+variant*2+lod;
-    if(npcCache.has(key))return npcCache.get(key);
-    const data=undead(kind,variant,lod);
+  function uploadPerson(data){
     const shape={buffer:gl.createBuffer(),length:data.length/6};
     gl.bindBuffer(gl.ARRAY_BUFFER,shape.buffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
-    npcCache.set(key,shape);
     return shape;
   }
+  const discardPerson=shape=>gl.deleteBuffer(shape.buffer);
   const fog=[[.089,.094,.112],[.076,.108,.113],[.10,.083,.115]];
   const frontFirst=(a,b)=>a.layer-b.layer||a.depth-b.depth;
   let viewportW=0,viewportH=0;
@@ -563,7 +560,6 @@ export async function floorView(canvas,compact=false){
     gl.uniform1f(actor,1);
     gl.disableVertexAttribArray(uv);gl.disableVertexAttribArray(mark);
     gl.vertexAttrib2f(mark,0,0);
-    const cast=Number(model.cast)||0;
     const range=low?14:24;
     const animate=!moving||!low;
     if(!animate)gl.uniform2f(sway,0,0);
@@ -575,8 +571,7 @@ export async function floorView(canvas,compact=false){
       if(view< -1.45||Math.abs(dx*c-dz*s)*h>view+side*1.45)continue;
       const chat=model.talking===npc.id;
       const lod=!chat&&d>(low?(moving?8:16):56)?1:0;
-      const variant=(npc.id+cast)%3;
-      const mesh=person(npc.kind,variant,lod);
+      const mesh=guestMesh(npcCache,npc,model,lod,uploadPerson,discardPerson);
       const facing=chat?Math.atan2(-dx,-dz):npc.nyaw;
       const l=light(npc.nx,1.45,npc.nz);
       gl.uniform3f(actorLight,.78+l,.72+.67*l,.70+.36*l);

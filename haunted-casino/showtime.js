@@ -1,4 +1,5 @@
-import {foley} from './foley.js?v=160';
+import {switchboard} from './lucky.js?v=170';
+import {foley} from './foley.js?v=170';
 
 const $=id=>document.getElementById(id);
 const pad=id=>String(id).padStart(3,'0');
@@ -8,6 +9,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 // the random sequence used to choose a stop, and replays never pay again.
 export function theatre({state:s,audio,odds,format,trial,refill}){
  const stage=$('stage'),curtain=$('curtain'),sparks=$('sparks');
+ const relight=switchboard(curtain);
  let stop,fadeOut,armedAt=0;
  function silence(){ stop?.();stop=null }
  function cue(which){
@@ -31,6 +33,8 @@ export function theatre({state:s,audio,odds,format,trial,refill}){
    $('obituary').hidden=!death;
    curtain.classList.toggle('fallen',!!death);
    curtain.setAttribute('aria-labelledby',death?'deathTitle':'sceneHeading');
+   if(death)curtain.setAttribute('aria-describedby','reason blessed oddsChange lesson');
+   else curtain.removeAttribute('aria-describedby');
    if(trial)$('firstBet').textContent='Trial  ◆  $30 in hand  ◆  $1 a spin';
    if(!curtain.open)curtain.showModal();
    curtain.scrollTop=0;
@@ -51,13 +55,14 @@ export function theatre({state:s,audio,odds,format,trial,refill}){
       '“I never put a dollar in one of these when I was alive.”<br>“We checked.”',
       '“Do the doors even open?”<br>“Once. Keep playing.”'][number%4];
    $('blessed').textContent=count===1?'1 active machine':count+' active machines';
+   relight(s.fate);
    const current=odds(id);
    $('oddsChange').textContent=(gate?'Last Call · Match three':id===666?'Double base pay':'#'+pad(id)+' · Bonus round')+
-      '  '+Math.min(100,+(current-1).toFixed(2))+'% → '+Math.min(100,current)+'%';
+      (current>=101?'  100% (max)':'  '+ +(current-1).toFixed(2)+'% → '+Math.min(100,current)+'%');
    const grant=format(refill());
    $('lesson').textContent=first?
-    'At $0, you die. Respawn here with '+grant+'. Each death adds 1% luck to your machine and every working helper’s machine. You keep your jackpots.':
-    'The house gives you '+grant+' to play again. Your jackpots and all the luck you’ve earned stay with you.';
+    'At $0, you die. Respawn with '+grant+' and keep your jackpots. Your machine and each working helper’s machine gain 1% luck every time you die.':
+    'You keep your jackpots and luck. The house puts '+grant+' back in your pocket.';
    $('respawn').textContent='Respawn · +'+grant;
    scene(true)
  }

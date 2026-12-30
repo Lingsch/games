@@ -128,11 +128,11 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
      set(get('traveller'),id===1?'Your first jackpot':npc.name);
      set(get('destination'),'#'+pad(id)+' · '+npc.title);
      const comment=id===1?'An empty stool. Three symbols scratched into the armrest.':
-       cleared?['I’ve got this one. Go on, there are still people waiting.','The money’s in your tray. Don’t spend it all upstairs.','I thought I wanted to leave. I can stay a little longer.'][id%3]:
+       cleared?npc.greeting:
        speeches[id]||(npc.boss?'That lift has one key. It’s under my hand. You can have it if you beat me.':remarks[(id+info.cast)%remarks.length]);
      set(line,id===1?comment:'“'+comment+'”');
      set(get('condition'),active?(id===666?'Final contract':npc.machine+' · '+npc.stake+' a play · '+npc.chance+' bonus'):
-        cleared?id===1?'Gate open':'Cleared · View paytable':'Boss locked · '+activeCount()+' left on this floor');
+        cleared?id===1?'Gate open':(npc.working?'On duty':'Paused')+' · Luck +'+npc.luck+'%':'Boss locked · '+activeCount()+' left on this floor');
      set(go,active?'Take a seat':cleared?'Paytable':'Choose a machine');
      go.ariaLabel=go.textContent;
      return
@@ -173,7 +173,7 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
        const node=canvas.cloneNode(false);canvas.replaceWith(node);canvas=node;
        soft=true;configure(mode);
      }
-     const renderer=useSoftware?await import('./software.js?v=160'):await import('./walk.js?v=160');
+     const renderer=useSoftware?await import('./software.js?v=170'):await import('./walk.js?v=170');
      scene=await renderer.floorView(canvas,mobile||mode==='fast');
      if(!useSoftware)canvas.addEventListener('webglcontextlost',e=>{
         e.preventDefault();scene=null;start(true)
@@ -187,6 +187,45 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
      set(status,'The hall failed to load. Tap to retry.');status.hidden=false;
      status.onclick=()=>{loading=false;start(true)}
    }finally{loading=false}
+ }
+ // Project the death lights with the same camera as both floor renderers.
+ // The lamps move only with the view. No frame loop runs on a still floor.
+ let flares=[],timeout;
+ function dim(){
+   clearTimeout(timeout);
+   for(const lamp of flares)lamp.node.remove();
+   flares=[]
+ }
+ function lightRoom(yaw,pitch,bob){
+   if(info.flash?.length){
+     const ids=info.flash;info.flash=null;
+     dim();
+     for(const o of room.stations){
+       const i=ids.indexOf(o.id);
+       if(i<0)continue;
+       const node=document.createElement('div');
+       node.className='giftLamp'+(i?'':' personal');
+       node.textContent='+1%';
+       node.setAttribute('aria-hidden','true');
+       node.style.animationDelay=(get('handoff').hidden?0:3.42)+Math.min(i,5)*.115+'s';
+       canvas.after(node);
+       flares.push({node,o})
+     }
+     timeout=setTimeout(dim,get('handoff').hidden?4400:8000)
+   }
+   if(!flares.length)return;
+   const f=.5*Math.min(1.55*height,1.65*width);
+   const c=Math.cos(yaw),sn=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+   for(const {o,node} of flares){
+     const dx=o.x-path.x,dz=o.z-path.z,z=dx*sn+dz*c;
+     const dy=({2:2.17,3:1.8,4:2.14}[o.id]||1.98)-1.53-bob;
+     const depth=z*cp+dy*sp;
+     node.hidden=depth<.52||depth>11||path.chat>0||!visible(room,path,o.x,o.z);
+     if(node.hidden)continue;
+     const u=f/depth,X=width*.5+(dx*c-dz*sn)*u,Y=height*.5-(dy*cp-z*sp)*u;
+     node.style.transform='translate3d('+Math.round(X)+'px,'+Math.round(Y)+'px,0) translate(-50%,-50%)';
+     node.style.fontSize=clamp(u*.21,13,26)+'px'
+   }
  }
  function paint(moving=false,clock=0){
    if(!scene||!opened||document.hidden)return;
@@ -206,6 +245,7 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
    }
    scene.draw({room,x:path.x,y:1.53+bob,z:path.z,yaw,pitch,t:fast?0:tm/1000,
      target:pinned()?.key?0:pinned()?.id||0,won:info.won,talking:path.chat||0,cast:info.cast,quality:scale,moving,lowPower,aspect:width/height});
+   lightRoom(yaw,pitch,bob);
    painted=moving?clock:0;drawCost=performance.now()-tm;
    needsStill=moving;
  }
@@ -301,7 +341,7 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
  }
  function hide(){
    if(opened){
-     opened=false;stop();map.hidden=true;screen.hidden=true;stage.classList.remove('walking')
+     dim();opened=false;stop();map.hidden=true;screen.hidden=true;stage.classList.remove('walking')
    }
  }
 
@@ -381,6 +421,11 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
     g.shadowColor=marked?color:'#000';g.shadowBlur=marked?16:5;g.fill();g.stroke();g.shadowBlur=0;
     g.font='bold '+Math.max(10,unit*.51)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';
     g.fillStyle=color;g.fillText((meta.boss?'♛':meta.cleared?'✓':'')+pad(o.id),a,b,w-5);
+    if(meta.luck>0&&o.id!==1){
+      g.beginPath();g.arc(a+w*.45,b-h*.44,3.5,0,Math.PI*2);
+      g.strokeStyle='#382c14';g.lineWidth=2;g.stroke();
+      g.shadowColor='#f9d66e';g.shadowBlur=8;g.fillStyle='#fff5aa';g.fill();g.shadowBlur=0
+    }
     if(o.kind>=0){
       g.beginPath();g.arc(tx(o.nx),ty(o.nz),unit*.14,0,Math.PI*2);g.fillStyle=color;g.fill()
     }
@@ -402,8 +447,9 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
      if(!face(sign,crest,0,0,192,128))ready(crest).then(()=>{if(!selected.key&&selected.id===id)face(sign,crest,0,0,192,128)});
      get('seatName').style.color=light;
      set(get('seatName'),'#'+pad(id)+' · '+n.title);
-     set(get('seatType'),n.machine+(n.cleared?' · Cleared':n.boss?' · Boss':'')+(found(id)?' · Sketch filed':''));
-     set(get('seatTerms'),n.cleared?(id===1?'Gate open':'Crew seat'):!n.open?'Locked · Clear the other seats first':id===666?'Final contract':n.stake+' bet · '+n.chance+' bonus · '+n.pot+' pot');
+     set(get('seatType'),n.machine+(n.cleared?' · Cleared':n.boss?' · Boss':'')+(found(id)?' · Sketch filed':'')+
+       (!n.cleared&&n.luck?' · Luck +'+n.luck+'%':''));
+     set(get('seatTerms'),n.cleared?(id===1?'Gate open':'Crew seat · '+(n.working?'On duty':'Paused')+' · Luck +'+n.luck+'%'):!n.open?'Locked · Clear the other seats first':id===666?'Final contract':n.stake+' bet · '+n.chance+' bonus · '+n.pot+' pot');
      set(get('planNext'),'Visit #'+pad(id))
    }
    set(get('pinSeat'),pinId(selected)===path.pin?'Unpin':'Pin');

@@ -1,6 +1,6 @@
 // Short, pre-mixed mechanical sounds. One source per cue, no game RNG or timers.
 const clips=new Map(), rate=22050, tau=2*Math.PI;
-const lengths={entry:1.32,jackpot:2.18,death:1.62,respawn:1.03,coins:.78,latch:.95,pins:1.24,shelf:1.28,ratchet:1.15};
+const lengths={chains:1.47,entry:1.32,jackpot:2.18,death:1.62,respawn:1.03,coins:.78,latch:.95,pins:1.24,shelf:1.28,ratchet:1.15};
 
 function render(ctx,cue){
  const out=ctx.createBuffer(2,Math.ceil(lengths[cue]*rate),rate);
@@ -42,7 +42,15 @@ function render(ctx,cue){
      return d*(one()+.52*two()*d+.36*three()*d*d)+noise()*hit
    })
  }
- if(cue==='pins'){
+ if(cue==='chains'){
+   clunk(.045,172,.105);metal(.31,870,.053,.21,.04);
+   clunk(.554,124,.195);metal(.56,2412,.045,-.25,.117);
+   for(let i=0;i<17;i++){
+     const side=i%2?1:-1;
+     metal(.60+i*.026+rand()*.021,678+rand()*1681,.028+rand()*.021,side*(.1+.04*i),.05)
+   }
+   clunk(.99,87,.16);metal(1.06,911,.038,0,.1)
+ }else if(cue==='pins'){
    clunk(0,126,.13,-.45);
    for(let i=0;i<7;i++)metal(.315+i*.093,1540+rand()*340,.043,i%2?.22:-.2,.042);
    clunk(.97,254,.1);metal(.992,1120,.046,0,.10)

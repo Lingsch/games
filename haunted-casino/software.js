@@ -1,4 +1,4 @@
-import {undead} from './undead.js?v=080';
+import {guestMesh} from './undead.js?v=170';
 import {lobbyArt,lobbyTiles,paintLobby} from './lobby-art.js?v=150';
 import {sculpt,panels,paintStation,crests,face,crestPlate,enamel,lobbyFaces,paintMechanism,ornaments,paintToken,attract} from './aisle-art.js?v=160';
 
@@ -347,10 +347,9 @@ export async function floorView(canvas){
     if(s.kind<0||!visible(s.nx,s.nz,1.3))return;
     const limit=eye.moving?(eye.lowPower?2.8:4):6;
     const lod=(s.nx-eye.x)**2+(s.nz-eye.z)**2>limit*limit?1:0;
-    const cast=(s.id+eye.cast)%6,key=12*s.kind+2*cast+lod;
-    if(!figures.has(key))figures.set(key,undead(s.kind,cast,lod));
+    const data=guestMesh(figures,s,eye,lod);
     const facing=eye.talking===s.id?Math.atan2(eye.x-s.nx,eye.z-s.nz):s.nyaw;
-    const data=figures.get(key),c=cos(facing),sn=sin(facing);
+    const c=cos(facing),sn=sin(facing);
     for(let i=0;i<data.length;i+=18){
       for(let k=0,j=i;k<3;k++,j+=6){
         const x=data[j],z=data[j+2];
