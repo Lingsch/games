@@ -173,7 +173,7 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
        const node=canvas.cloneNode(false);canvas.replaceWith(node);canvas=node;
        soft=true;configure(mode);
      }
-     const renderer=useSoftware?await import('./software.js?v=150'):await import('./walk.js?v=150');
+     const renderer=useSoftware?await import('./software.js?v=160'):await import('./walk.js?v=160');
      scene=await renderer.floorView(canvas,mobile||mode==='fast');
      if(!useSoftware)canvas.addEventListener('webglcontextlost',e=>{
         e.preventDefault();scene=null;start(true)
@@ -458,7 +458,8 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
    }
    let best=Infinity,pick=null;
    for(const o of room.stations){
-    for(const [px,pz,h,r] of [[o.x,o.z,1.26,.71],[o.nx,o.nz,.92,.42]]){
+    const bounds=({2:[1.58,.57],3:[1.10,.75],4:[1.39,.76]})[o.id]||[1.26,.71];
+    for(const [px,pz,h,r] of [[o.x,o.z,...bounds],[o.nx,o.nz,.92,.42]]){
      const dx=px-path.x,dz=pz-path.z,dy=h-1.53,z=dx*s+dz*c;
      const depth=z*cp+dy*sp;if(depth<.18||depth>12)continue;
      const u=f/depth,ax=(dx*c-dz*s)*u,ay=(dy*cp-z*sp)*u;

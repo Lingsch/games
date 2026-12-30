@@ -1,6 +1,6 @@
 import {undead} from './undead.js?v=080';
 import {lobbyArt,lobbyTiles,paintLobby} from './lobby-art.js?v=150';
-import {sculpt,panels,paintStation,crests,face,crestPlate,enamel} from './aisle-art.js?v=140';
+import {sculpt,panels,paintStation,crests,face,crestPlate,enamel,lobbyFaces,paintMechanism,ornaments,paintToken,attract} from './aisle-art.js?v=160';
 
 // The fallback uses the same camera and world units as the GPU renderer.
 // Positions are clipped in view space. Screen spans interpolate 1/z, u/z and v/z.
@@ -143,6 +143,15 @@ export async function floorView(canvas){
       pen.drawImage(art,x,y,w,h,0,0,128,128);
       return texture()
     });
+    const plate=lobbyFaces[s.id];
+    if(plate){
+      pen.save();pen.scale(128/plate[2],128/plate[3]);paintMechanism(pen,s.id);pen.restore();
+      const t=texture();t.alpha=plate.cutout;faces.push(t)
+    }
+    if(ornaments[s.id]){
+      const sc=128/ornaments[s.id][2];pen.save();pen.scale(sc,sc);paintToken(pen,s.id);pen.restore();
+      const t=texture();t.alpha=true;faces.push(t)
+    }
     if(!crestsByType[crest.crest]){
       pen.clearRect(0,0,128,128);
       face(pen,crest.crest,0,0,128,128);
@@ -192,7 +201,11 @@ export async function floorView(canvas){
     const materials=glass(s,crestPlate(s,0,0));
     const {top,cz,neon}=sculpt(s,s.id===room.last,(color,tile,a,b,c,d,side,lamp)=>{
       const c0=lamp?(active?light:cleared?0x36d7c1:color):cleared?shade(color,.72):color;
-      quad(c0,tile===-2?gloss:materials[tile],a,b,c,d,.999,.999,side)
+      quad(c0,tile===-2?gloss:materials[tile],a,b,c,d,.999,.999,side);
+      if(tile===5||tile===4&&s.id===4){
+        const face=batch.faces.at(-1);
+        batch.moving={id:s.id,face,home:face.slice(2,6).map(v=>v.slice())}
+      }
     });
     const {start:y,z,w,h,crest}=crestPlate(s,top,cz);
     quad(0xffffff,crestsByType[crest],[w/2,y+h,z],[-w/2,y+h,z],[-w/2,y,z],[w/2,y,z],.999,.999);
@@ -398,7 +411,7 @@ export async function floorView(canvas){
     const size=Math.min(670,Math.sqrt(220000/aspect))*q;
     const width=Math.max(2,Math.round(size*aspect)),height=Math.max(2,Math.round(size));
     const key=[model.room.floor,model.won?.length,model.x,model.y,model.z,model.yaw,model.pitch,model.target,model.talking,model.cast,model.moving,model.lowPower,width,height].join('/');
-    if(key===stamp&&model.room===room)return;
+    if(key===stamp&&model.room===room&&(room.floor!==1||eye.t===model.t))return;
     if(model.room!==room)architecture(model);
     else if((model.won?.length||0)!==eye.cleared)setTarget(model.target,model.won||[]);
     else if(model.target!==eye.target)setTarget(model.target,model.won||[],eye.target);
@@ -412,8 +425,16 @@ export async function floorView(canvas){
     f=h*Math.min(1.55,1.65*aspect)*.5;
     for(const sign of exitSigns)sign.face[1]=(model.t+2)%7.5<.18?sign.dim:sign.tex;
     depth.fill(0);pixels.fill(0xff161315);
+    const shifts=room.floor===1?attract(room,model.t||0):null;
     for(const group of groups){
       if(!visible(group.x,group.z,group.radius))continue;
+      if(group.moving){
+        const {id,face,home}=group.moving;
+        for(let j=0;j<4;j++)for(let k=0;k<3;k++){
+          const delta=id===4?shifts[2][k]*(j===0||j===3?1:-1)+shifts[3][k]*(j<2?1:-1):shifts[id-2][k];
+          face[2+j][k]=home[j][k]+delta
+        }
+      }
       const relX=eye.x-group.x,relZ=eye.z-group.z;
       const lx=group.c*relX-group.s*relZ,lz=group.s*relX+group.c*relZ;
       for(const face of group.faces){

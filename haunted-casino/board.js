@@ -16,7 +16,7 @@ export const verdict=(won,outcome)=>won
   ?outcome==='cash'?verdicts.cash:verdicts.jackpot
   :outcome==='miss'?verdicts.miss:verdicts.rig;
 
-export function board(root) {
+export function board(root, mechanism=null) {
   const W = 992, H = 400, TAU = 2 * Math.PI;
   const dark = '#210c18', red = '#a32132', ivory = '#fff1bf', mint = '#8effdb';
   function surface(w, h) {
@@ -317,6 +317,7 @@ export function board(root) {
   }
   function redraw() {
     label();
+    if(mechanism)return render(-1,false);
     g=back.getContext('2d');
     velvet();
     if(type==='pachinko')pegboard();
@@ -326,6 +327,15 @@ export function board(root) {
     render(-1,false);
   }
   function render(t,win,angle=wheelAt) {
+    if(mechanism){
+      // The presentation consumes the same aim and wheel angle as a stock board.
+      ctx.save();
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      mechanism(ctx,{id,aim,goal,t,won:win,result:t<0?null:result,angle,spin});
+      ctx.restore();
+      if(t===1)label(' • '+result.label);
+      return
+    }
     g.drawImage(back,0,0);
     if(type==='pachinko')ball(t,win);
     if(type==='pusher')pusher(t,win);
@@ -356,6 +366,11 @@ export function board(root) {
     id=machineId;
     canvas.style.display=type==='reels'?'none':'block';
     if(type==='reels')return;
+    if(mechanism){
+      const [w,h]=({2:[700,900],3:[1000,580],4:[800,800]})[id];
+      canvas.width=w;canvas.height=h;
+      canvas.removeAttribute('style')
+    }
     aim=type==='wheel'?0:2;
     goal=({2:3,3:1,4:5})[id]??((id*17+Math.floor(id/4)*3)%(type==='wheel'?8:5));
     wheelAt=spin=0;

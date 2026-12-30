@@ -161,6 +161,146 @@ export function paintStation(p,id,floor,boss){
   p.restore()
 }
 
+// One extra face per Lobby machine, using the free strip to the right of the
+// return sign in the shared atlas. The circular wheel has real cutout edges.
+export const lobbyFaces={
+  2:[300,1298,192,320],
+  3:[516,1298,416,96],
+  4:Object.assign([958,1298,320,320],{cutout:true})
+};
+export function paintMechanism(p,id){
+  const [,,w,h]=lobbyFaces[id];
+  p.save();p.beginPath();p.rect(0,0,w,h);p.clip();p.clearRect(0,0,w,h);
+  function circle(x,y,r,c){
+    p.beginPath();p.arc(x,y,r,0,tau);p.fillStyle=c;p.fill()
+  }
+  function fill(d,c,l=0){
+    const a=new Path2D(d);
+    if(l){p.strokeStyle=c;p.lineWidth=l;p.stroke(a)}
+    else{p.fillStyle=c;p.fill(a)}
+  }
+  function grad(x,y,w,h,...col){
+    const c=p.createLinearGradient(x,y,x+w,y+h);
+    col.forEach((v,i)=>c.addColorStop(i/(col.length-1),v));return c
+  }
+  const brass=grad(0,0,w,0,'#8e4716','#fff3ad','#cf7520','#fffcc0','#da922c');
+  const cream='#fff5cd',mint='#86ffd6';
+  p.lineCap=p.lineJoin='round';
+  if(id===2){
+    p.fillStyle=grad(0,0,0,h,'#020b17','#006159','#002126','#005c49','#011219');
+    p.fillRect(0,0,w,h);
+    // A bone-white drop gate sits inside two intertwined boughs.
+    for(const d of [-1,1]){
+      p.save();p.translate(96,0);p.scale(d,1);
+      const bough='M9 10 Q64 50 67 103T39 191 Q23 220 38 274 M62 74 Q48 50 21 61 M64 106 Q73 85 87 76 M38 197 Q54 220 83 188 M39 207 Q67 201 60 183 M39 190 Q24 205 12 178';
+      fill(bough,'#15181d',13);fill(bough,'#bb732b',8);fill(bough,'#ffe683',3);
+      fill('M58 68 Q44 46 42 32 Q56 34 58 68 M59 199 Q72 178 82 178 Q79 194 59 199 M30 66 Q21 41 7 51 Q13 68 30 66',mint);
+      for(let i=0;i<5;i++)circle(77+6*Math.sin(i),113+i*13,3.5,mint);
+      p.restore()
+    }
+    circle(96,146,45,'#080f16');circle(96,146,41,brass);circle(96,146,38,'#013b36');
+    fill('M66 145 C57 95 135 95 126 145 Q125 156 114 158 L112 173 H80 L78 158 Q67 156 66 145',cream);
+    for(const d of [-1,1]){
+      circle(96+13*d,141,9,'#051021');circle(96+13*d,141,3,mint);
+      p.fillStyle='#001b1e';p.fillRect(94+d*7,164,4,11)
+    }
+    fill('M96 150 90 160 102 160Z M88 165 Q96 150 104 165 V182 H88Z','#03151a');
+    for(let i=0;i<12;i++)for(let j=0;j<7;j++){
+      const x=15+j*25+(i%2?12:0),y=21+i*21;
+      if((x-96)**2+(y-146)**2<50**2)continue;
+      circle(x,y+2,4.9,'#012b27');circle(x,y,3.7,'#e2a63c');circle(x-1,y-1,2.5,cream)
+    }
+    for(let i=0;i<5;i++){
+      const x=24+36*i;
+      p.fillStyle=i===2?mint:brass;p.fillRect(x-16,271,32,46);p.fillStyle='#03171c';p.fillRect(x-13,276,26,41);
+      p.fillStyle=cream;p.font='bold 25px sans-serif';p.textAlign='center';p.fillText(i+1,x,305)
+    }
+    fill('M2 4 H33 L2 76 Z M2 88 L40 4 H51 L2 114 Z','#d9fff833');
+    p.fillStyle=brass;for(const x of [3,183])p.fillRect(x,0,5,320);
+  }else if(id===3){
+    p.fillStyle=grad(0,0,0,h,'#190c21','#55306a','#1a0c18');p.fillRect(0,0,w,h);
+    // Struck, ridged medals. The lower lip hides the very bottoms of the coins.
+    const edge=grad(0,10,0,81,'#fffacb','#be6522','#ffe367','#9c4f1e');
+    for(let row=0;row<2;row++)for(let i=0;i<10;i++){
+      const x=8+45*i+row*22,y=23+row*34+9*Math.sin(i*11+row*7),r=23;
+      circle(x,y+3,r+2,'#48121e');circle(x,y,r,edge);circle(x,y-1,r-3,'#ffe592');
+      circle(x,y-1,r-6,edge);
+      p.save();p.translate(x,y);p.rotate(.39*Math.sin(i*2));
+      fill('M0 -14 10 0 0 13 -10 0Z','#934510');fill('M0 -14 10 0 0 -2 -10 0Z','#ffcf46');
+      p.restore()
+    }
+    p.fillStyle=brass;p.fillRect(0,86,416,6);
+  }else{
+    p.translate(160,160);
+    const silver=grad(-132,-137,266,270,'#525b77','#fffeec','#9d9cc7','#313451','#f6feff','#888eb5');
+    circle(0,0,159,silver);circle(0,0,149,'#340a2f');circle(0,0,136,silver);circle(0,0,133,'#160919');
+    for(let i=0;i<12;i++){
+      p.save();p.rotate(i*tau/12);
+      const skull=i%3===2,red=i%3===1;
+      p.beginPath();p.moveTo(0,0);p.arc(0,0,131,-tau*7/24,-tau*5/24);p.closePath();
+      p.fillStyle=red?'#cb1135':skull?'#130d19':'#780c2f';p.fill();
+      fill('M0 0 0 -130 33 -126Z',red?'#920627':skull?'#22151d':'#500e22');
+      fill('M0 0 32 -126 36 -126Z',silver);
+      for(const x of [-18,18]){
+        circle(x,-141,6.4,'#ff1333');circle(x,-141,3.7,'#ffb88b')
+      }
+      p.translate(0,-101);
+      if(skull){
+        circle(0,-4,16,cream);p.fillStyle=cream;p.fillRect(-10,0,20,18);
+        for(const d of [-1,1]){
+          circle(7*d,-3,5,ink);p.fillStyle=ink;p.fillRect(4*d-1,10,2,8)
+        }
+        fill('M0 1 3 7 -3 7Z',ink)
+      }else{
+        p.font='900 39px Georgia';p.textAlign='center';p.fillStyle=cream;
+        p.fillText(1+Math.floor(i/3)*2+(i%3),0,14)
+      }
+      circle(0,34,3.2,silver);p.restore()
+    }
+    circle(0,0,58,silver);circle(0,0,51,'#500e32');
+    fill('M-141 -59 A153 153 0 0 1 102 -116 L-141 60 A153 153 0 0 1 -141 -59','#fff3d917')
+  }
+  p.restore()
+}
+
+// Four world-space offsets keep both renderers in sync. The projected face
+// of the wheel turns around its axle while the physical pointer stays fixed.
+// No independent animation loop, payouts or random draws for display motion.
+export function attract(room,t){
+  const [,orchard,grave,deposit]=room.stations;
+  const shift=(s,x,y,z=0)=>[Math.cos(s.yaw)*x+Math.sin(s.yaw)*z,y,Math.cos(s.yaw)*z-Math.sin(s.yaw)*x];
+  // The silver ball bounces down four pins, then returns through the riser.
+  const phase=t%3,fall=Math.min(4,phase*5/3),k=fall%1;
+  const ball=shift(orchard,phase>2.4?.07*Math.sin((phase-2.4)*Math.PI/.6):.084*Math.sin(fall*Math.PI/2),
+    phase>2.4?-.394*(3-phase)/.6:-.0985*fall+.048*4*k*(1-k));
+  const tray=shift(grave,0,0,.038*Math.sin(t*3.6));
+  const r=.745,c=(Math.cos(t*.34)-1)*r,s=Math.sin(t*.34)*r;
+  return [ball,tray,shift(deposit,c,s),shift(deposit,-s,c)]
+}
+
+// The two free miniature decals use a transparent square. Clear it before
+// reuse so a previous floor cannot show through the edge of a glass token.
+export const ornaments={
+  2:Object.assign([1300,1298,96,96],{cutout:true}),
+  3:Object.assign([1416,1298,160,160],{cutout:true})
+};
+export function paintToken(p,id){
+  const w=ornaments[id][2];
+  p.save();p.scale(w/160,w/160);p.clearRect(0,0,160,160);
+  if(id===2){
+    const g=p.createRadialGradient(58,43,4,80,80,76);
+    for(const [x,c] of [[0,'#fff'],[.2,'#faffff'],[.51,'#acddff'],[.67,'#406080'],[.89,'#faffff'],[1,'#163349']])g.addColorStop(x,c);
+    p.beginPath();p.arc(80,80,77,0,tau);p.fillStyle=g;p.fill();p.strokeStyle='#031118';p.lineWidth=5;p.stroke()
+  }else{
+    const brain=new Path2D('M68 33 C53 14 22 35 25 50 C10 53 7 74 12 86 C2 111 24 129 43 124 C60 144 85 142 99 130 C125 140 154 114 147 96 C160 78 148 55 132 51 C125 23 97 17 86 28 Q75 25 68 33Z');
+    const g=p.createLinearGradient(0,36,0,138);g.addColorStop(0,'#ffb9e4');g.addColorStop(.52,'#ff539c');g.addColorStop(1,'#920941');
+    p.strokeStyle='#4e0b32';p.lineWidth=15;p.stroke(brain);p.fillStyle=g;p.fill(brain);
+    const folds=new Path2D('M83 35 C59 57 94 72 75 83 C54 94 82 106 70 131 M25 56 Q39 45 46 56 M116 38 Q95 37 98 62 Q103 76 120 68 M14 88 Q28 89 34 74 T60 77 M30 120 Q28 103 48 99 M145 92 Q136 76 118 89 T88 91 M105 127 Q92 111 109 105 M129 118 Q137 109 127 102');
+    p.lineWidth=9;p.stroke(folds);p.translate(0,-5);p.strokeStyle='#ffb9d9';p.lineWidth=4;p.stroke(folds)
+  }
+  p.restore()
+}
+
 // Local +Z is the player's side. A box uses its bottom as origin. The
 // separately tilted control deck and backglass share the same collision hull.
 export function sculpt(station,boss,emit){
@@ -205,6 +345,140 @@ export function sculpt(station,boss,emit){
   function backglass(y,z,w,h){
     box(0,y-.03,z-.09,w+.075,h+.06,.17,shell);
     front(0,y,z,w,h,0xffffff,1)
+  }
+  // The three Lobby cabinets are separate chassis. The name, number, targeting
+  // light and collector plates keep the same contract as later machines.
+  if(station.id>=2&&station.id<=4){
+    function plate(y,z){
+      box(0,y-.012,z-.036,.484,.249,.096,rim);
+      front(0,y,z+.025,.46,.225,0xffffff,2);
+      front(0,y-.047,z+.027,.33,.037,neon,-1,0,1)
+    }
+    function point(x,y,z,w,h,c){
+      const apex=[x,y+h,z],v=(a,b)=>[x+w*a,y,z+w*b];
+      emit(c,-1,v(-1,1),v(1,1),apex,apex);
+      emit(shade(c,.72),-1,v(1,-1),v(-1,-1),apex,apex);
+      for(const d of [-1,1])emit(shade(c,d<0?.87:.55),-1,v(d,-1),v(d,1),apex,apex)
+    }
+    if(station.id===2){
+      // The tall backboard sits between narrow organ pipes and stepped spires.
+      box(0,0,0,1.022,.123,.914,dark);
+      box(0,.124,0,.923,.758,.807,shell);
+      for(const d of [-1,1]){
+        box(d*.415,.172,.41,.059,.689,.072,brass);
+        front(d*.415,.223,.45,.037,.586,neon)
+      }
+      box(0,.148,0,.946,.049,.831,rim);
+      front(0,.233,.409,.711,.533,0xffffff,3);
+      plate(.376,.445);
+      box(0,.857,.015,1.113,.103,.958,rim);
+      box(0,.917,.034,1.059,.067,.96,dark);
+      front(0,.926,.519,1,.029,neon);
+      for(let i=-1;i<=1;i++)box(i*.16,.985,.397,.104,.046,.112,i?rim:neon);
+      box(0,.979,-.08,.89,1.49,.646,dark);
+      front(0,.981,.258,.832,1.449,0xffffff,4);
+      front(0,2.251,.281,.106,.106,0xffffff,5);
+      for(const d of [-1,1]){
+        const x=d*.45;
+        box(x,.98,-.015,.094,1.802,.68,shell);
+        front(x,.983,.332,.074,1.71,rim);
+        front(x,1.01,.339,.026,1.65,neon);
+        for(let k=0;k<2;k++){
+          const u=.508*d,height=1.88-k*.265,z=.096-k*.282;
+          box(u,.987,z,.094,height,.128,rim);
+          box(u,.982+height,z,.121,.046,.154,dark);
+          point(u,1.028+height,z,.078,.201-k*.04,rim)
+        }
+        side(d,.498*d,1.335,-.023,.517,.38,0xffffff,3);
+        side(d,.465*d,.22,0,.631,.408,0xffffff,3);
+        for(let j=0;j<6;j++)front(x,1.11+j*.219,.348,.065,.035,ivory)
+      }
+      backglass(2.419,.343,1.03,.237);
+      box(0,2.662,-.057,.693,.18,.445,shell);
+      point(0,2.842,-.08,.23,.246,rim);
+      emit(0xffffff,3,[-.35,2.19,-.409],[.35,2.19,-.409],[.35,1.72,-.409],[-.35,1.72,-.409],-3);
+      box(0,1.004,-.419,.873,.044,.04,rim);
+      return {top:3.111,cz:.359,neon}
+    }
+    if(station.id===3){
+      // Rows of medals project past each other. The side outline steps down
+      // towards an open collection well instead of a box of upright glass.
+      box(0,0,0,1.368,.105,1.153,dark);
+      box(0,.099,0,1.245,.616,1.113,shell);
+      box(0,.136,0,1.283,.048,1.151,rim);
+      box(0,.668,.013,1.477,.117,1.239,dark);
+      front(0,.687,.639,1.404,.059,neon);
+      front(0,.212,.565,.942,.408,0xffffff,3);
+      front(0,.41,.582,.751,.181,black);
+      front(0,.57,.585,.752,.038,rim);
+      plate(.196,.6);
+      box(0,.757,-.478,1.263,.881,.255,shell);
+      for(let j=0;j<3;j++){
+        const y=.779+.237*j,z=.549-.314*j,w=1.338-.115*j;
+        box(0,.781,z-.157,w+.03,y-.766,.32,dark);
+        box(0,y,z-.156,w+.05,.084,.329,rim);
+        front(0,y+.052,z+.012,w,.043,neon);
+        front(0,y+.099,z,j===1?-(w-.043):w-.043,.179,0xffffff,4,.173);
+        if(j===1)front(-.128,y+.048,z+.058,.324,.315,0xffffff,5);
+        for(const d of [-1,1]){
+          const x=w*.5*d;
+          box(x,y+.078,z-.154,.072,.233,.331,shell);
+          box(x,y+.269,z-.153,.081,.05,.345,rim);
+          front(x,y+.11,z+.022,.042,.128,neon)
+        }
+      }
+      for(const d of [-1,1]){
+        side(d,.63*d,.212,0,.67,.328,0xffffff,3);
+        side(d,.639*d,.822,-.477,.204,.673,0xffffff,3);
+        box(.565*d,.791,.602,.225,.063,.11,rim);
+        box(.565*d,.856,.609,.146,.037,.103,neon)
+      }
+      emit(0xffffff,3,[-.424,1.414,-.613],[.424,1.414,-.613],[.424,1.013,-.613],[-.424,1.013,-.613],-3);
+      backglass(1.554,-.238,1.361,.253);
+      box(0,1.755,-.4,.657,.186,.243,dark);
+      return {top:2.26,cz:-.219,neon}
+    }
+    // A prize wheel on a narrow cast stand. Its tips, axle, side wall
+    // and all of the back are geometry. Only the hand-painted face is glass.
+    const silver=0xd3dcff,r=.745,y=1.868,z=.141,n=36;
+    box(0,0,0,1.15,.09,.894,black);
+    box(0,.094,0,1.034,.076,.767,silver);
+    box(0,.17,0,.817,.17,.662,shell);
+    box(0,.341,0,.593,.387,.539,dark);
+    front(0,.347,.275,.563,.343,0xffffff,3);
+    plate(.417,.296);
+    box(0,.681,0,.847,.13,.672,shell);
+    box(0,.799,.074,1.207,.061,.976,silver);
+    box(0,.857,.076,1.207,.031,.976,dark);
+    front(0,.834,.568,1.148,.024,neon);
+    box(0,.881,-.168,.304,1.164,.346,black);
+    for(const d of [-1,1]){
+      const a=.253*d,b=.424*d;
+      emit(silver,-2,[b-.041,1.655,-.066],[b+.041,1.655,-.066],[a+.041,.801,-.066],[a-.041,.801,-.066]);
+      box(.418*d,.889,.453,.17,.038,.117,silver);
+      box(.418*d,.927,.453,.129,.022,.098,neon);
+      side(d,.299*d,.357,0,.409,.217,0xffffff,3)
+    }
+    backglass(.916,.319,1.084,.185);
+    box(.582,.887,.405,.026,.114,.032,rim);
+    box(.582,.981,.405,.062,.058,.074,0xe71238);
+    const q=(j,d)=>[r*Math.sin(j*tau/n),y+r*Math.cos(j*tau/n),z+d];
+    for(let j=0;j<n;j++){
+      const cast=shade(silver,.69+.28*Math.cos(j*tau/n));
+      emit(cast,-1,q(j,0),q(j+1,0),q(j+1,-.052),q(j,-.052));
+      emit(j%3===0?neon:shell,-1,q(j,-.052),q(j+1,-.052),q(j+1,-.212),q(j,-.212));
+      emit(cast,-1,q(j,-.212),q(j+1,-.212),q(j+1,-.265),q(j,-.265));
+      emit(j%4?shell:dark,-1,q(j,-.265),q(j+1,-.265),[0,y,z-.265],[0,y,z-.265],-3)
+    }
+    front(0,y-r,z+.006,2*r,2*r,0xffffff,4);
+    box(0,y-.151,-.153,.236,.318,.128,silver);
+    box(0,2.59,-.01,.113,.148,.317,silver);
+    box(0,2.69,.072,.231,.065,.358,rim);
+    const tip=[0,2.325,.267];
+    emit(black,-1,[-.171,2.69,.248],[.171,2.69,.248],tip,tip);
+    emit(ivory,-1,[-.132,2.701,.265],[.132,2.701,.265],tip,tip);
+    emit(0xd9214a,-1,[-.076,2.68,.272],[.076,2.68,.272],[0,2.436,.276],[0,2.436,.276]);
+    return {top:y,cz:z+.065,neon}
   }
   const wide=t==='roulette'||t==='pusher'||t==='craps';
   const table=t==='pinball'||wide;
@@ -349,9 +623,47 @@ export function sculpt(station,boss,emit){
 
 // The independent crest plates use a cutout so arches, horns and hand-painted
 // metalwork are visible against the ceiling, even on the software renderer.
-export {allFaces as crests,face} from './toppers.js?v=140';
+import {allFaces as crests,face as badge} from './toppers.js?v=140';
+export {crests};
+export function face(g,k,x,y,w,h){
+  // 0–47 occupy the painted sheets. The skull uses the next atlas slot.
+  if(k!==48)return badge(g,k,x,y,w,h);
+  // The antlers grow into the arch. Paint it on the shared transparent
+  // sheet so there's no additional asset request on the way to the Lobby.
+  g.save();g.translate(x+w*.5,y);g.scale(w/200,h/128);g.lineJoin=g.lineCap='round';
+  const gold=g.createLinearGradient(0,3,0,125);
+  for(const [i,c] of [[0,'#a25621'],[.21,'#ffe198'],[.45,'#b36620'],[.56,'#ffec99'],[.82,'#9c511c'],[1,'#ffd780']])gold.addColorStop(i,c);
+  function path(d,c,width=0){
+    const v=new Path2D(d);
+    if(width){g.lineWidth=width;g.strokeStyle=c;g.stroke(v)}
+    else{g.fillStyle=c;g.fill(v)}
+  }
+  const arch='M-95 122 Q-42 89 -26 61 L26 61 Q42 89 95 122Z';
+  path(arch,'#01352e');path(arch,gold,7);
+  path('M-35 32 C-34 -3 34 -3 35 32 L29 64 19 69 16 86 -16 86 -19 69 -29 64Z',gold);
+  path('M-30 30 Q-27 5 -3 10 L0 21 Q-19 15 -30 30','#fffac7');
+  for(const d of [-1,1]){
+    g.save();g.scale(d,1);
+    const branch='M32 65 Q82 64 62 14 M62 39 L45 19 M61 46 Q92 49 95 28 M46 95 Q70 113 87 86';
+    path(branch,'#3a170c',10);path(branch,gold,6);
+    path('M63 21 Q42 9 66 0 Q73 9 63 21 M78 42 Q76 16 98 13 Q92 32 78 42 M72 99 Q63 73 86 68 Q73 76 72 99',gold);
+    path('M4 40 26 31 Q32 55 14 53 Q5 53 4 40','#211217');
+    path('M10 42 22 39 Q19 54 10 42','#55ffd0');
+    path('M-1 52 8 64 0 63Z M4 72 7 72 7 85 4 85Z M11 73 14 74 13 84 11 84Z','#321513');
+    g.restore()
+  }
+  path('M-13 98 0 87 13 98 0 121Z',gold);
+  path('M-8 99 0 91 8 99 0 116Z','#1ee194');
+  path('M-8 99 0 91 0 99Z','#ecffca');
+  g.restore();
+  return true
+}
+
 export function crestPlate(s,top,cz){
   const {type,crest}=livery(s.id);
+  if(s.id===2)return {crest:48,w:.845,h:.47,start:top-.47,z:cz};
+  if(s.id===3)return {crest,w:.783,h:.522,start:top-.475,z:cz};
+  if(s.id===4)return {crest,w:.72,h:.48,start:top-.234,z:cz};
   const crown=['pachinko','pachislot','hold','fruit','wheel','roulette','spinner'].includes(type);
   const tall=['video','claw','loteria','reels','ladder'].includes(type);
   const w=type==='wheel'?1.22:1.346;

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100a10">
+<title>Dead Man’s Luck · Cabinet check</title>
+<link rel="icon" href="icon-512.png">
+<link rel="stylesheet" href="showtime.css?v=130">
+<link rel="stylesheet" href="cabinets.css?v=160">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c080b;color:#f5e8cb;font:16px/1.42 system-ui;text-align:center}
+body:before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(#050406bb,#050406bb),url(ballroom.webp) center/cover}
+main{margin:auto;max-width:660px;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:12px;align-items:center;padding:max(env(safe-area-inset-top),14px) 16px max(18px,env(safe-area-inset-bottom))}
+small{letter-spacing:.16em;color:#edc385;text-transform:uppercase;font:700 12px system-ui}
+h1{font:700 clamp(20px,4.1dvh,34px)/1.08 Georgia;color:#fff0c0;margin:0}
+h1:focus{outline:none}p{margin:0;max-width:33em;text-wrap:balance;color:#ded4c4}#choice{display:grid;gap:9px;width:100%;max-width:450px;grid-template-columns:1fr 1fr}
+button,a{display:grid;align-content:center;justify-items:center;background:linear-gradient(#37231e,#1f171b);color:#ffe5b3;border:1px solid #ae804e;border-radius:5px;font:600 16px Georgia;min-height:48px;padding:7px 8px;cursor:pointer;touch-action:manipulation}
+a{border:0;text-decoration:none;background:none;font:15px Georgia}
+button:hover,button:focus-visible{background:#604129;border-color:#fff7ba}
+#choice button:only-child{grid-column:span 2;background:linear-gradient(#963721,#551216);border:2px solid #d2a75e}
+#stage[data-lobby]{position:relative;width:100%;height:min(51dvh,520px);--cx:50%;--cy-board:50%;--w:min(85vw,34dvh,346px);background:none;filter:grayscale(1);pointer-events:none}
+#stage[data-lobby=shift]{--w:min(88vw,60dvh,625px)}
+#stage[data-lobby] #housing{mix-blend-mode:normal}
+#mask{position:absolute;pointer-events:none;background:#110d0f;box-shadow:inset 0 0 0 1px #88725e;z-index:1}
+[data-lobby=orchard] #mask{inset:17.6% 19.5% 71.5%;border-radius:44% / 20%}
+[data-lobby=shift] #mask{inset:14.5% 26% 77.1%;border-radius:10px}
+[data-lobby=deposit] #mask{inset:9.8% 8.7% 80%;height:18%;clip-path:polygon(0 65%,15% 28%,33% 0,66% 0,86% 23%,100% 68%,93% 100%,80% 73%,60% 53%,39% 53%,22% 72%,8% 100%)}
+#stage[data-lobby].read{filter:none;height:auto}
+#stage.read #housing{display:none}
+#stage[data-lobby].read #feature{position:relative;inset:auto;transform:none;width:min(100%,60dvh);margin:auto;font-size:clamp(14px,2.45dvh,24px);height:auto}
+#stage[data-lobby].read #winnings{position:relative;left:auto;top:auto;transform:none;margin:14px auto;width:100%;max-width:none;--u:20dvh}
+#stage.read #yourPrize{--amount:.37}
+#stage.read #awardTitle{white-space:nowrap}
+#stage:not(.read) #feature,[hidden]{display:none!important}
+table{margin:10px auto;max-width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:.5em .8em;border-bottom:1px solid #73553e}th{color:#f7d794}
+@media(max-height:540px) and (orientation:landscape){
+ main{gap:6px;padding-block:9px}
+ main:has(#stage:not([hidden]):not(.read)){display:grid;max-width:980px;grid-template-columns:45% 1fr;align-content:center}
+ #stage[data-lobby]:not(.read){grid-column:1;grid-row:1/5;height:88dvh;--w:min(39vw,58dvh)}
+ #stage[data-lobby=shift]:not(.read){--w:min(41vw,99dvh)}
+}
+</style>
+</head>
+<body>
+<main>
+<small id="progress">Dead Man’s Luck · Lobby</small>
+<h1 tabindex="-1" id="question">Cabinet check</h1>
+<p id="info">Name the type of machine in each image, then read a sample win. Pass the device to the next player when you finish. Only the scores for this group stay in this tab. Your game is separate.</p>
+<div id="stage" aria-hidden="true" hidden>
+ <div id="housing"><img id="cabinetArt" alt=""><div id="inset"></div><div id="mask"></div><div id="bulbs"></div><span id="handle" hidden></span></div>
+ <div id="feature">
+  <div id="winnings"><div class="winged">
+   <div class="showLights"></div><div id="awardTitle">Jackpot</div>
+   <div id="yourPrize">You win <strong id="prizeCash"></strong></div><div class="showLights"></div>
+  </div></div>
+ </div>
+</div>
+<div id="scores"></div>
+<div id="choice"></div>
+<a id="home" href="./?trial=1&amp;floor=1&amp;v=160">Explore the practice Lobby</a>
+</main>
+<script type="module">
+import {board} from './board.js?v=160';
+import {mechanism} from './mechanisms.js?v=160';
+import {casing} from './cabinets.js?v=160';
+const $=id=>document.getElementById(id),stage=$('stage'),choices=$('choice'),art=casing(stage);
+const key='dml-cabinet-check-16',labels={2:'Pachinko',3:'Coin pusher',4:'Prize wheel'};
+const glass=board($('inset'),mechanism);
+const types={2:'pachinko',3:'pusher',4:'wheel'};
+const receipts=[['$3','$8','$5'],['$12','$21','$17'],['$18.50','$18.05','$16.50'],['$23','$32','$28'],['$7.25','$7.50','$7.75']];
+let results=[],order,round,index;
+try{const saved=JSON.parse(sessionStorage.getItem(key));
+ if(Array.isArray(saved)&&saved.length<=5&&saved.every(row=>Array.isArray(row)&&row.length===2&&row.every(n=>Number.isInteger(n)&&n>=0&&n<=3)))results=saved
+}catch{}
+function shuffled(a){
+ const list=a.slice();
+ for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
+ return list
+}
+function page(title,note){
+ $('question').textContent=title;$('info').textContent=note;$('info').hidden=!note;
+ choices.replaceChildren();$('question').focus({preventScroll:true});window.scrollTo(0,0)
+}
+function button(text,act){
+ const b=document.createElement('button');b.textContent=text;b.onclick=act;choices.append(b)
+}
+function identify(){
+ const id=order[index];
+ $('progress').textContent='Player '+(results.length+1)+' of 5  ·  Machine '+(index+1)+' of 3';
+ stage.hidden=false;stage.classList.remove('read','inplay');
+ glass.show(types[id],id);art.fit(id,$('inset').firstElementChild);
+ page('Which machine is this?','');
+ $('cabinetArt').alt='';
+ const choose=value=>{if(value===id)round[0]++;amount()};
+ for(const n of [2,3,4])button(labels[n],()=>choose(n));
+ button('Unsure',()=>choose(null))
+}
+function amount(){
+ stage.classList.add('read','inplay');
+ const amounts=shuffled(receipts[(results.length+index)%receipts.length]);
+ const correct=amounts[0];
+ $('prizeCash').textContent=correct;
+ page('How much did you win?','Sample payout');
+ const choose=value=>{
+   if(value===correct)round[1]++;
+   if(++index<3)return identify();
+   results.push(round);
+   try{sessionStorage.setItem(key,JSON.stringify(results))}catch{}
+   ready()
+ };
+ for(const n of shuffled(amounts))button(n,()=>choose(n));
+ button('Unsure',()=>choose(null))
+}
+function ready(){
+ stage.hidden=true;$('home').hidden=false;$('scores').replaceChildren();
+ $('progress').textContent='Dead Man’s Luck · Lobby';
+ if(results.length===5){
+   const perfect=results.filter(r=>r[0]===3).length,read=results.reduce((s,r)=>s+r[1],0);
+   page('Five players finished',perfect+' of 5 recognized all three machines. '+read+' of 15 payouts read correctly.');
+   $('scores').innerHTML='<table><thead><tr><th>Player</th><th>Machines</th><th>Payouts</th></tr></thead><tbody>'+results.map(([a,b],i)=>'<tr><td>'+(i+1)+'</td><td>'+a+'/3</td><td>'+b+'/3</td></tr>').join('')+'</tbody></table><p>Goal · Four perfect matches and all 15 payouts read correctly.</p>';
+   button('Start a new group',()=>{results=[];try{sessionStorage.removeItem(key)}catch{}ready()});
+   return
+ }
+ if(results.length)page('Pass the device','Give the next player a fresh look. The group results appear after five people finish.');
+ else page('Cabinet check','Name each machine in black and white, then read a sample win. Pass the device to the next player. Group scores stay in this tab. Your game is separate.');
+ button('Start player '+(results.length+1),()=>{index=0;round=[0,0];order=shuffled([2,3,4]);$('home').hidden=true;identify()})
+}
+ready()
+</script>
+</body>
+</html>

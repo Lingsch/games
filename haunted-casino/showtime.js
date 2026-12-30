@@ -1,4 +1,4 @@
-import {foley} from './foley.js?v=130';
+import {foley} from './foley.js?v=160';
 
 const $=id=>document.getElementById(id);
 const pad=id=>String(id).padStart(3,'0');
@@ -12,6 +12,10 @@ export function theatre({state:s,audio,odds,format,trial,refill}){
  function silence(){ stop?.();stop=null }
  function cue(which){
    silence();if(!s.muted)stop=foley(audio(),which)
+ }
+ function mechanical(id,ms){
+   silence();
+   if(!s.muted&&ms>0)stop=foley(audio(),['','','pins','shelf','ratchet'][id],ms/1000)
  }
  function lights(){
    if(reduce.matches||$('embers').childElementCount)return;
@@ -141,5 +145,5 @@ export function theatre({state:s,audio,odds,format,trial,refill}){
    $('play').animate([{filter:'brightness(2.3)'},{filter:'brightness(1)'}],{duration:550});
    $('bankroll').animate([{transform:'translate(-50%,-50%) scale(1.12)'},{transform:'translate(-50%,-50%)'}],{duration:400})
  }
- return {intro:()=>scene(false),death,reveal,celebrate,caught,openGate,stopShow,silence,armed:()=>performance.now()>=armedAt}
+ return {mechanical,intro:()=>scene(false),death,reveal,celebrate,caught,openGate,stopShow,silence,armed:()=>performance.now()>=armedAt}
 }

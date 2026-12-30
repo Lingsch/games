@@ -1,4 +1,4 @@
-import {sculpt,panels,paintStation,crests,face,crestPlate,enamel} from './aisle-art.js?v=140';
+import {sculpt,panels,paintStation,crests,face,crestPlate,enamel,lobbyFaces,paintMechanism,ornaments,paintToken,attract} from './aisle-art.js?v=160';
 import {undead} from './undead.js?v=080';
 import {lobbyArt,lobbyTiles,paintLobby} from './lobby-art.js?v=150';
 
@@ -20,6 +20,7 @@ export async function floorView(canvas,compact=false){
     attribute vec3 position, tint;
     attribute vec2 uv, mark;
     uniform vec3 eye;
+    uniform vec3 bead, tray, rimX, rimY;
     uniform vec4 camera, pose;
     uniform vec2 lens;
     uniform float actor, target;
@@ -33,6 +34,12 @@ export async function floorView(canvas,compact=false){
     void main(){
       vec3 v=position;
       vec3 rgb=tint;
+      // Negative radii tag just the moving vertices of the three Lobby plates.
+      if(mark.y<0.){
+        if(mark.x==2.)v+=bead;
+        else if(mark.x==3.)v+=tray;
+        else v+=rimX*(mark.y< -2.5?-1.:1.)+rimY*(mark.y== -1.||mark.y== -3.?1.:-1.);
+      }
       tex=uv;
       if(actor>.5){
         v.x+=sway.x*v.y*v.y;
@@ -212,7 +219,15 @@ export async function floorView(canvas,compact=false){
     for(const [i,s] of room.stations.entries()){
       const [x,y]=tile(i);
       p.save();p.translate(x,y);p.scale(.875,.875);
-      paintStation(p,s.id,room.floor,s.id===room.last);p.restore()
+      paintStation(p,s.id,room.floor,s.id===room.last);p.restore();
+      const piece=ornaments[s.id];
+      if(piece){
+        p.save();p.translate(piece[0],piece[1]);paintToken(p,s.id);p.restore()
+      }
+      const face=lobbyFaces[s.id];
+      if(face){
+        p.save();p.translate(face[0],face[1]);paintMechanism(p,s.id);p.restore()
+      }
     }
     // Keep the signs' texel density close to square. A stretched square
     // selects too coarse a mip level for the lettering on a narrow phone.
@@ -237,6 +252,7 @@ export async function floorView(canvas,compact=false){
   const attr=name=>gl.getAttribLocation(program,name);
   const pos=attr('position'),uv=attr('uv'),tint=attr('tint'),mark=attr('mark');
   const loc=name=>gl.getUniformLocation(program,name);
+  const motions=['bead','tray','rimX','rimY'].map(loc);
   const eye=loc('eye'),camera=loc('camera'),lens=loc('lens'),clock=loc('time'),goal=loc('target');
   const actor=loc('actor'),pose=loc('pose'),sway=loc('sway'),mist=loc('mist');
   const actorLight=loc('actorLight'),fogScale=loc('fogScale');
@@ -300,7 +316,8 @@ export async function floorView(canvas,compact=false){
         out[o++]=r?red:red*(.78+l)*occlusion;
         out[o++]=r?green:green*(.72+.67*l)*occlusion;
         out[o++]=r?blue:blue*(.70+.36*l)*occlusion;
-        out[o++]=id;out[o++]=r;
+        out[o++]=id;
+        out[o++]=setup&&(texture===ornaments[id]||id===4&&texture===lobbyFaces[4])?-(1+2*u+t):r;
       }
       put(a,0,0);put(b,1,0);put(c,1,1);
       for(let i=0;i<10;i++)out[o+i]=out[o+i-30];
@@ -343,7 +360,7 @@ export async function floorView(canvas,compact=false){
       const rgb=(n,v=1)=>[v*(n>>16)/255,v*(n>>8&255)/255,v*(n&255)/255];
       plane(0,.033,0,2.13,1.96,shadow,1);
       const {top,cz,neon}=sculpt(s,id===room.last,(n,i,a,b,c,d,side,lamp)=>{
-        const tex=i===-2?gloss:i<0?plain:tiles[i];
+        const tex=i===-2?gloss:i<0?plain:i===5?ornaments[id]:i===4?lobbyFaces[id]:tiles[i];
         const col=lamp&&cleared?0x5cd7b3:n;
         quad(a,b,c,d,tex,rgb(col,(i<0?1:1.17)*(cleared?.72:1)),lamp?-id:id)
       });
@@ -500,6 +517,10 @@ export async function floorView(canvas,compact=false){
     const aspect=model.aspect||(canvas.clientWidth||450)/(canvas.clientHeight||300);
     viewport(aspect,quality);
     const won=model.won||[];
+    if(room.floor===1){
+      const shifts=attract(room,t);
+      for(let j=0;j<4;j++)gl.uniform3fv(motions[j],shifts[j])
+    }
     if(previous!==room)paintFloor(room);
     if(previous!==room||clearedCount!==won.length){
       build(room,won);previous=room;clearedCount=won.length

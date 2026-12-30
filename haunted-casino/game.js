@@ -1,8 +1,8 @@
 import {livery} from './livery.js?v=140';
 import {terms,aimPoints} from './contracts.js?v=130';
-import {passage} from './passage.js?v=150';
+import {passage} from './passage.js?v=160';
 import {notes,sceneBody,margin,notebook,knock} from './evidence.js?v=150';
-import {theatre} from './showtime.js?v=140';
+import {theatre} from './showtime.js?v=160';
 import * as E from './engine.js?v=140';
 import * as B from './features.js?v=110';
 import {presentation,stops,sample} from './payout.js?v=130';
@@ -12,7 +12,9 @@ import {typeOf} from './mix.js';
 import {fruit} from './fruit.js?v=130';
 import {pinball} from './pinball.js?v=130';
 import {euro} from './euro.js?v=130';
-import {board} from './board.js?v=130';
+import {board} from './board.js?v=160';
+import {mechanism} from './mechanisms.js?v=160';
+import {casing} from './cabinets.js?v=160';
 import {special} from './dice.js?v=130';
 import {tabla} from './tabla.js?v=130';
 import {video} from './video.js?v=130';
@@ -111,9 +113,10 @@ try{
 }
 // Keep only the current cabinet's dedicated drawing surface in memory.
 const factories={fruit,hold:fruit,roulette:euro,ladder:euro,pinball,craps:special,football:special,claw:special,loteria:tabla,spinner:tabla,video,pachislot:video,pachinko:board,pusher:board,wheel:board};
+const exhibit=casing(stage),lobbyBoard=root=>board(root,mechanism);
 let activeFactory,activeCanvas,mountedId,aimSteps=0;
 function mount(type,id){
- const factory=factories[type];
+ const factory=exhibit.has(id)?lobbyBoard:factories[type];
  if(activeFactory!==factory){
    if(insert){
      insert.show('reels',0);
@@ -128,7 +131,8 @@ function mount(type,id){
    activeFactory=factory
  }
  if(mountedId!==id){aimSteps=0;mountedId=id}
- insert?.show(type,id)
+ insert?.show(type,id);
+ exhibit.fit(id,activeCanvas)
 }
 function setAim(steps){
  if(!insert)return;
@@ -292,6 +296,7 @@ function present(replay=null,resume=false){
    const kind=typeOf(id);
    view.update({id,type:kind,floor:m.floor,won:!ticket.wager||ticket.r.outcome==='cash'});
    if(history){
+     exhibit.clear();
      if(activeCanvas)activeCanvas.style.visibility='hidden';
      if(!e.round&&kind!=='reels')view.update({type:'reels'});
    }else{
@@ -565,7 +570,7 @@ function sync(){
  $('floor').textContent='Floor '+String(f).padStart(2,'0')+'  /  30';$('title').textContent=cur.data.name;
  $('handle').hidden=type!=='reels'&&type!=='wheel';
  soundIcon();
- if(locationSync()){balance();return}
+ if(locationSync()){exhibit.clear();balance();return}
  view.update({id:current,floor:f,occupant:s.crowd+(c.turn||0),won:s.ending,type});
  view.label(cur.title);
  mount(type,current);
@@ -588,6 +593,7 @@ function sync(){
  const message=current===1?openingStatus():s.ending?'666  •  PAID IN FULL':s.stage==='clue'?'RIGGED · TAP INSPECT':
     r?(r.payout?'PAID '+money(r.payout):r.label.toUpperCase()+' · $0'):insert?insert.setting():cur.boss?'BOSS  •  RISK 1 SOUL':'SPIN TO CATCH THE RIG';
  view.readout(message,!!r?.payout);
+ if(exhibit.has(current))exhibit.setting(current,insert,s.stage,r);
  balance();
 }
 function rescue(){
@@ -604,7 +610,9 @@ async function play(){
  if(ticket)remember(s.id,true);
  locked=true;save();
  const ms=fast?0:quick()?370:insert?1060:840;
- clack(8);view.readout('BET '+money(r.stake));
+ if(exhibit.has(s.id))house.mechanical(s.id,ms);
+ else clack(8);
+ view.readout('BET '+money(r.stake));
  setText('cash',walletText(s.cash-r.payout));
  setText('funds',money(s.cash-r.payout));
  view.setReels(r.reels,ms);
@@ -652,10 +660,14 @@ async function answer(k){
    return toast('Lost '+money(s.price)+' and one soul. '+money(s.cash)+' left.')
  }
  close();locked=true;
- const ms=fast?0:quick()?270:850;
+ const ms=fast?0:quick()?270:exhibit.has(id)?1420:850;
  view.update({won:true});view.readout('JACKPOT  +'+fmt(receipt.base),true);
  view.setReels(Array(3).fill(id===666?9:E.symbols(id)),ms);
- insert?.play(ms,true,'jackpot',s.spin);clack(12,true);$('play').textContent='Paid';
+ insert?.play(ms,true,'jackpot',s.spin);
+ if(exhibit.has(id)){
+   house.mechanical(id,ms);exhibit.strike(receipt.base,money)
+ }else clack(12,true);
+ $('play').textContent='Paid';
  await delay(ms+180);
  present()
 }
@@ -667,7 +679,7 @@ function help(){
  <div role="group" aria-label="Performance">${Object.keys(modes).map(k=>`<button data-do="display-${k}" aria-pressed="${active===k}">${modes[k]}</button>`).join('')}</div>
  <small>${tips[active]}${status?'<br>'+status:''}</small></div>`;
  show('guide','Your eternal debt',controls+
- (trial?'<p class="hint">Trial run · Saved in this tab only. <a href="./?v=150">Return to your regular game</a></p>':'')+
+ (trial?'<p class="hint">Trial run · Saved in this tab only. <a href="./?v=160">Return to your regular game</a></p>':'')+
  `<p>Hell has a machine for every jackpot you owe. Win all 666 to get out. You still owe <em>${666-s.won.length}</em>.</p>
  <p>You start with $30. At Last Call each spin costs $1, and a pair returns your bet. Match three to leave. Auto stops for a win, a bonus or an empty wallet. Free spins cost nothing.</p>
  <p>Keep playing as long as you have money. If you have less than $1 at Last Call, your remaining change becomes your bet. Elsewhere the cashier can help cover a higher stake.</p>
@@ -682,7 +694,7 @@ function help(){
  <p>Favors are for demon bargains. The cashier can get you back on your feet.</p>
  <p>Clear #5 to command entire floors. Tap the balances above for earnings. Check Prestige after three wins. Only a paid win at #666 opens Ascension.</p>`+
  action('bonuses','Bonus rounds and paytables','Check the current odds and replay recent bonuses.')+action('catalog','Cabinet guide')+action('income','Earnings and resources')+
- `<p class="mini">Build 0.15 · ${persistent?trial?'Trial in this tab only.':'Saves on this browser. Keep one tab open.':'Saving is unavailable here. Progress lasts this session.'} All currency is fictional.</p>`)
+ `<p class="mini">Build 0.16 · ${persistent?trial?'Trial in this tab only.':'Saves on this browser. Keep one tab open.':'Saving is unavailable here. Progress lasts this session.'} All currency is fictional.</p>`)
 }
 const tips={
  fruit:'Hold the fruit over the mint button. The last reel needs a nudge.',
@@ -709,7 +721,7 @@ function catalog(){
    return trial?action('try-'+id,'#'+pad(id)+' · '+names[t],tips[t],'poster crest-'+(livery(id).crest)):
     '<details '+(type===t?'open':'')+'><summary>'+names[t]+'</summary><p>'+tips[t]+'</p></details>'
  }).join('');
- show('guide',trial?'Try a cabinet':'Cabinets',header+(trial?action('lobby','Explore the Lobby','Start on the floor with three open machines.'):'')+list+(trial?'<p><a href="./?v=150">Back to your regular game</a></p>':'')+action('help','Back to guide'))
+ show('guide',trial?'Try a cabinet':'Cabinets',header+(trial?action('lobby','Explore the Lobby','Start on the floor with three open machines.'):'')+list+(trial?'<p><a href="./?v=160">Back to your regular game</a></p>':'')+action('help','Back to guide'))
 }
 function income(){
  const [c,v,f]=E.income(s);
@@ -863,7 +875,7 @@ function click(key){
    delete s.hand;
    s.moves=((s.moves||0)+step)%({pachinko:5,pusher:5,wheel:8,spinner:12,loteria:6,claw:5,football:3,craps:6,pachislot:6,video:3,hold:9,fruit:3,pinball:3,roulette:37,ladder:6}[type]||100);
    setAim(s.moves);stage.classList.toggle('aimed',insert.aimed());
-   view.readout(insert.setting());bill();balance();return
+   view.readout(insert.setting());exhibit.setting(s.id,insert,s.stage);bill();balance();return
   }
   if(code==='left')return bonuses();
   selected=''+max();return controlPanel();
@@ -880,10 +892,10 @@ function click(key){
    close();return walk.toSeat(i===3?2:4);
  case 'catalog':return catalog();
  case 'lobby':
-   if(trial)location.assign('./?v=150&trial=1&floor=1');
+   if(trial)location.assign('./?v=160&trial=1&floor=1');
    return;
  case 'try':
-   if(trial&&samples.includes(i))location.assign('./?v=150&trial=1&machine='+i);
+   if(trial&&samples.includes(i))location.assign('./?v=160&trial=1&machine='+i);
    return;
  case 'help':return help();
  case 'display':walk.select(index);return help();

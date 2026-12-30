@@ -1,6 +1,6 @@
 // Short, pre-mixed mechanical sounds. One source per cue, no game RNG or timers.
 const clips=new Map(), rate=22050, tau=2*Math.PI;
-const lengths={entry:1.32,jackpot:2.18,death:1.62,respawn:1.03,coins:.78,latch:.95};
+const lengths={entry:1.32,jackpot:2.18,death:1.62,respawn:1.03,coins:.78,latch:.95,pins:1.24,shelf:1.28,ratchet:1.15};
 
 function render(ctx,cue){
  const out=ctx.createBuffer(2,Math.ceil(lengths[cue]*rate),rate);
@@ -42,7 +42,24 @@ function render(ctx,cue){
      return d*(one()+.52*two()*d+.36*three()*d*d)+noise()*hit
    })
  }
- if(cue==='coins'){
+ if(cue==='pins'){
+   clunk(0,126,.13,-.45);
+   for(let i=0;i<7;i++)metal(.315+i*.093,1540+rand()*340,.043,i%2?.22:-.2,.042);
+   clunk(.97,254,.1);metal(.992,1120,.046,0,.10)
+ }else if(cue==='shelf'){
+   clunk(0,210,.08);metal(.06,1690,.045,0,.06);
+   let rumble=0;
+   layer(.19,.54,0,.084,(t,u)=>{rumble+=.11*(noise()-rumble);return Math.sin(u*Math.PI)*(rumble+.35*Math.sin(t*440))});
+   clunk(.62,97,.15);
+   for(let i=0;i<13;i++)metal(.68+(i+rand())*.031,1210+rand()*1800,.027,noise()*.54,.05)
+ }else if(cue==='ratchet'){
+   // The pointer skips teeth as the wheel eases to a stop.
+   for(let i=0;i<26;i++){
+     const at=1-Math.cbrt(1-i/26);
+     metal(at,1320+70*noise(),.043,0,.012);clunk(at,340,.025)
+   }
+   clunk(.96,163,.14);metal(.97,731,.056,.2,.061)
+ }else if(cue==='coins'){
    for(let i=0;i<6;i++)metal(i*.047,1770+rand()*1620,.037,noise()*.6,.075)
  }else if(cue==='latch'){
    clunk(0,145,.14,-.4);clunk(.085,195,.12,.3);
@@ -80,7 +97,7 @@ function render(ctx,cue){
 }
 
 const silent=()=>{};
-export function foley(ctx,cue){
+export function foley(ctx,cue,seconds=0){
  if(!ctx||ctx.state==='closed'||ctx.state==='interrupted'||!Object.prototype.hasOwnProperty.call(lengths,cue))return silent;
  let source;
  const stop=()=>{
@@ -94,6 +111,7 @@ export function foley(ctx,cue){
    if(ctx.state==='suspended'&&!ctx.startRendering)ctx.resume().catch(stop);
    source=ctx.createBufferSource();
    source.buffer=clips.get(cue)||render(ctx,cue);
+   if(seconds>0)source.playbackRate.value=1/Math.max(.42,seconds);
    source.connect(ctx.destination);
    source.onended=stop;
    source.start();

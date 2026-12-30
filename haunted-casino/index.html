@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#151612">
 <title>Dead Man’s Luck</title>
-<link rel="modulepreload" href="game.js?v=150.1">
+<link rel="modulepreload" href="game.js?v=160">
 <link rel="modulepreload" href="iron.js?v=140">
 <link rel="modulepreload" href="engine.js?v=140">
-<link rel="modulepreload" href="walk.js?v=150">
+<link rel="modulepreload" href="walk.js?v=160">
 <link rel="preload" as="image" href="symbols.webp">
 <link rel="preload" as="image" href="crests.webp">
 <link rel="modulepreload" href="foundry.js?v=140">
@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="showtime.css?v=130">
 <link rel="stylesheet" href="salon.css?v=140">
 <link rel="stylesheet" href="evidence.css?v=150">
+<link rel="stylesheet" href="cabinets.css?v=160">
 <link rel="icon" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-512.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -27,7 +28,7 @@
  <div>Dead Man’s Luck</div>
  <p id="status">Opening the casino…</p>
  <noscript>This game needs JavaScript. Open the game in Safari or another browser.</noscript>
- <a id="retry" href="https://lingsch.github.io/games/haunted-casino/?v=150">Open on GitHub Pages</a>
+ <a id="retry" href="https://lingsch.github.io/games/haunted-casino/?v=160">Open on GitHub Pages</a>
 </section>
 <main id="stage" inert aria-label="Dead Man’s Luck">
  <header>
@@ -39,6 +40,14 @@
   </button>
   <button data-do="sound" id="volume" aria-label="Mute effects"></button>
  </header>
+ <div id="housing">
+  <img id="cabinetArt" alt="" draggable="false">
+  <div id="inset"></div>
+  <div id="bulbs" aria-hidden="true"></div>
+ </div>
+ <div id="console" aria-live="polite" aria-atomic="true">
+   <div id="setting"></div><div id="target"></div>
+ </div>
  <aside id="bill" hidden>
    <strong id="billType"></strong>
    <span id="billLine"></span>
@@ -164,7 +173,7 @@ try{
    sync=window.RodSync
   }
  }catch{}
- await import('./game.js?v=150.1');
+ await import('./game.js?v=160');
  document.getElementById('startup').remove();
  document.getElementById('stage').removeAttribute('inert');
  try{sync?.arm()}catch{}
