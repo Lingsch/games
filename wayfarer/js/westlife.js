@@ -1,9 +1,10 @@
 // Wayfarer: life in the Red Reach (Build 6.1). Wild things (coyotes, dust scorpions, a bear gone red with dust, and
 // Listeners at the crater by night), Sheriff Vantry's posse as a guild, three companions who can also be courted
 // (Ketta of the Hollow, Deputy Lyle Pask, and Lark Vossel of the Red Mesa), and eight smaller stories.
-import { G, S, X, on, dayOf, hourOf, pick, lapsed } from './core.js';
+import { G, S, X, dayOf } from './core.js';
 import * as R from './rules.js';
-import * as Gm from './game.js';
+import { westNpc, westExit, westObject } from './west.js';
+import { ambush, ambMark, reportBoard } from './westwar.js';
 import { EXTRA, PH } from './places.js';
 import { standing } from './propart.js';
 import { NPCS, SPAWNS } from './people.js';
@@ -15,22 +16,8 @@ import { card, bind, open, close } from './ui.js';
 
 const { topic, st, flag, setFlag, set, give, pay, has, disp, QD } = Q;
 const spot = k => G.cells.vale?.spots[k];
-const night = () => { const h = hourOf(); return h >= 20 || h < 4.5; };
-const near = (q, r) => { const p = G.player; return !!q && !!p && G.cell?.id === 'vale' && Math.hypot(p.x - q.x, p.z - q.z) < r; };
 const ap = (k, n) => { const a = S.world.approve = S.world.approve || {}; a[k] = Math.max(-100, Math.min(100, (a[k] || 0) + n)); };
 const travels = k => (S.followers || []).includes(k);
-const AMB = [];
-function ambush(q, stage, at, mobs, next, o = {}) { AMB.push({ q, stage, at, mobs, next, r: o.r || 30, night: o.night, say: o.say, done: o.done, ents: [] }); }
-function ambTick() {
-  for (const a of AMB) {
-    if (st(a.q) !== a.stage) { a.ents = []; continue; } const at = typeof a.at === 'function' ? a.at() : a.at; if (!at) continue; if (lapsed(a.ents)) { for (const m of a.ents) if (!m.dead && !m.gone) Gm.removeEnt(m); a.ents = []; }
-    if (!a.ents.length) { if (!near(at, a.r) || (a.night && !night())) continue;
-      for (const [mk, n, name, hpM] of a.mobs) for (let i = 0; i < n; i++) { const q = Gm.safeSpot(at.x + (i - n / 2) * 3, at.z - 10 - (name ? 3 : 0)), m = Gm.spawnMob(mk, q.x, q.z, {}); if (name) m.name = name; if (hpM) { m.hp = m.hpMax = Math.round(m.hpMax * hpM); m.lvl += 2; } m.hostilePC = true; m.ai.tgt = G.player; a.ents.push(m); }
-      X.toast?.(a.say || 'Trouble.', 'warn'); X.sfx?.('alarm'); continue; }
-    if (a.ents.every(m => m.dead)) { a.ents = []; set(a.q, a.next); a.done?.(); X.toast?.(`${QD[a.q].name}: done here.`, 'quest'); continue; }
-    if (!near(at, a.r * 3)) { for (const m of a.ents) if (!m.dead) Gm.removeEnt(m); a.ents = []; }
-  }
-}
 const QQ = (id, name, at, s10, s20, s100) => { QD[id] = { name, mark: s => s === 10 ? (typeof at === 'function' ? at() : at) : null, stages: { 10: s10, 20: s20, 100: s100 } }; };
 // ---------- places these stories need ----------
 const PL = {};
@@ -132,15 +119,15 @@ topic('brann', 'The ore from Deepcut', () => st('west6') === 100 && !st('wl_bran
 topic('brann', 'Three lumps of singing ore', () => st('wl_brann') === 10 && has('x_humore', 3), ['Put them down there. Go and stand by the door. If I start to hum, then I want you to throw that bucket over me. I mean that.', '...It is finished. It is the best thing that I have ever made. It went where I wanted it before I had hit it. Take it away. Please take it now, while I am telling you to.'], () => { R.removeItem('x_humore', 3); set('wl_brann', 100); give('w_humhammer'); });
 // 3. The Lost Wagon (Hix)
 QQ('wl_hix', 'The Lost Wagon', { x: -700, z: -232 }, 'Hix Morrow\'s wagon went off the road into the Red Gash. The driver got away. He says that there was a scorpion there as big as a door.', 'The scorpions round Hix\'s wagon are dead, and the goods are safe.', 'Hix has got his goods back. He asked after the driver before he asked about the lamp oil.');
-topic('hix', 'Something wrong?', () => st('west4') === 100 && !st('wl_hix'), ['I have lost a wagon. It is in the Gash, south-east of the Dust Well. The driver walked in this morning, without his boots. He says that there was a scorpion as big as a door. He is a liar, but he generally keeps to things that might have happened.', 'Everything that I had was on that. If I do not get it back then I shall have to shut, and I shall have to tell my wife that her brother was right about me. I would pay you for it.'], () => set('wl_hix', 10));
-ambush('wl_hix', 10, { x: -700, z: -232 }, [['scorpion', 3], ['scorpion', 1, 'Old Stinger', 2.4]], 20, { say: 'A wagon is lying on its side. There is a clicking noise all round it. Then something as big as a door climbs over the top.' });
+topic('hix', 'Something wrong?', () => st('west4') === 100 && !st('wl_hix'), ['I have lost a wagon. It is in the Gash, north of the Dust Well. The driver walked in this morning, without his boots. He says that there was a scorpion as big as a door. He is a liar, but he generally keeps to things that might have happened.', 'Everything that I had was on that. If I do not get it back then I shall have to shut, and I shall have to tell my wife that her brother was right about me. I would pay you for it.'], () => set('wl_hix', 10));
+const lostWagon = ambush('wl_hix', 10, { x: -700, z: -232 }, [['scorpion', 3], ['scorpion', 1, 'Old Stinger', 2.4]], 20, { say: 'A wagon is lying on its side. There is a clicking noise all round it. Then something as big as a door climbs over the top.' });
 topic('hix', 'Your wagon', () => st('wl_hix') === 20, ['All of it? And the big one was real? Then I have called that boy a liar in front of the whole street. I shall have to go and find him. He was sitting outside the Dry Well with his feet in a bucket.', 'Here, this is for you. It is what I said, and some over. And if you want anything from the shop, then I will not charge you what I charge the others.'], () => { set('wl_hix', 100); pay(150); disp('hix', 25); });
 // 4. The Book of Names (Ell, then Mother Ash)
 QQ('wl_ell', 'The Book of Names', () => spot('hollow'), 'Quartermaster Ell wants her book taken up into the light. It has the names in it of everybody who served in the Undercity. Mother Ash keeps the names of the Hollow\'s dead. She might know what to do with it.', '', 'Mother Ash has the book of names from the Undercity. She reads one page of it aloud, every night, at the fire.');
 topic('ell', 'Is there anything else?', () => flag('ellRest') && !st('wl_ell'), ['There is this. It is only the roll. There are four hundred names in it. I called it every morning, and they answered, and then I went on calling it. I did not like to stop.', 'I should like it to go up into the light. There must be somebody up there who still says people\'s names. It has been so long since anybody said "Here."'], () => { set('wl_ell', 10); give('b_ellbook'); });
 topic('ash', 'A book of names from below', () => st('wl_ell') === 10 && has('b_ellbook'), ['Names. From down there. Give me that. My eyes are not good. Read me the first one. ...And the next.', 'When one of us dies we say the name at the fire, and somebody has to answer for them. It does not matter who. We will do that for these. There are four hundred of them, and there are sixty of us, so everybody will have to be six or seven people. The children will like that.'], () => { R.removeItem('b_ellbook', 1); set('wl_ell', 100); disp('ash', 25); give('gem_star'); });
 // 5. A Dead Prospector, and his cairn
-QQ('wl_pros', "A Prospector's Last Map", () => ({ x: -720, z: 152 }), 'I found a dead prospector in the Red Gash. He had a map on him, with a cross on it, under the red rock to the north of the Dust Well.', '', 'I dug up what the prospector had buried. He had got as far as the Gash, on his way back to it.');
+QQ('wl_pros', "A Prospector's Last Map", () => ({ x: -720, z: 152 }), 'I found a dead prospector in the Red Gash. He had a map on him, with a cross on it, under the red rock south of the Dust Well.', '', 'I dug up what the prospector had buried. He had got as far as the Gash, on his way back to it.');
 X.wlPros = () => { if (st('wl_pros')) return true; set('wl_pros', 10); R.journal('There is a dead man in the Gash. He has been there for a long time. He had taken his boots off, and put them side by side. In his coat there was a map, with a cross on it, north of the Dust Well.'); X.toast?.('There is a pick, and a map, wrapped up in oilskin. It has a cross on it, north of the Dust Well, under a red rock.', 'quest'); return true; };
 X.wlCache = () => { if (st('wl_pros') !== 10) { X.toast?.('It is only a pile of stones.'); return true; } set('wl_pros', 100); S.gold += 180; give('x_humore', 2); give('a_wreckboots'); X.sfx?.('coin'); X.toast?.('There is an oilskin bag, with 180 coin in it, and two lumps of singing ore, and a pair of iron boots.', 'loot'); return true; };
 // 6. Jem's Grave (Lark), if Jem died at the Dust Well
@@ -157,6 +144,121 @@ topic('ketta', 'Something on your mind?', () => travels('ketta') && !st('wl_kett
 topic('ell', 'The old cistern', () => st('wl_ketta') === 10, ['The cistern? Of course there is one. I signed for it. It holds enough for four hundred, for a year. There is a pipe that goes north-west, to the caves. We had a picket there.', 'We shut it off at the end, to keep it for ourselves. There were people in those caves. I knew that. It was an order, and I wrote it down in the book. The valve is by the lift, the wheel with a drop on it. I would like it to be somebody else\'s hand that opens it.'], null, () => [{ t: 'Turn the valve', then: () => { set('wl_ketta', 100); ap('ketta', 30); disp('ketta', 25); disp('ash', 20); R.journal('Ell showed me the valve in the Undercity. There is clean water at the Hollow again. When I got there, a child was standing under the pipe with her mouth open, and nobody was telling her to come away.'); return { lines: ['There. Do you hear it go? It has been standing there in the dark, all this time, and it was perfectly good. I shall write that in the book. "Valve opened." I shall put the date.'] }; } }]);
 // ---------- the tick ----------
 let tL = 0;
-{ const t0 = X.questTick; X.questTick = dt => { t0?.(dt); if ((tL -= dt) > 0 || !S.world || !G.player || !PL.pros) return; tL = 1; ambTick();
+{ const t0 = X.questTick; X.questTick = dt => { t0?.(dt); if ((tL -= dt) > 0 || !S.world || !G.player || !PL.pros) return; tL = 1;
   PL.pros.gone = !!st('wl_pros'); PL.cache.gone = st('wl_pros') !== 10; PL.grave.gone = st('wl_jem') !== 10; }; }
-X.westLifeTest = { AMB, PL, ambTick: () => { tL = 0; ambTick(); } };
+X.westLifeTest = { AMB: [lostWagon], PL, ambTick: () => X.westWarTest.ambTick() };
+
+// Follow the person once the goods are in hand. Doors on the world map
+// and people inside a building have different coordinate systems.
+function destination(id) {
+  switch (id) {
+    case 'wl_dora': return st(id) === 20 ? 'dora' : 'brann';
+    case 'wl_hix': return st(id) === 20 ? 'hix' : null;
+    case 'wl_brann': return has('x_humore', 3) ? 'brann' : null;
+    case 'wl_ell': return 'ash';
+    case 'wl_pask': return 'vantry';
+    case 'wl_ketta': return 'ell';
+  }
+}
+for (const id of ['wl_dora', 'wl_hix', 'wl_brann', 'wl_ell', 'wl_pask', 'wl_ketta']) {
+  const quest = QD[id];
+  quest.mark = () => {
+    const key = destination(id);
+    if (key === 'ell') return westObject('liftdown', 'lifthead');
+    if (key) return westNpc(key);
+    if (id === 'wl_hix') return ambMark(id);
+    if (id === 'wl_brann') return spot('deepcut');
+  };
+  quest.localGoal = c => {
+    const key = destination(id);
+    return (key && Q.speakTo(key)) || westExit(c);
+  };
+}
+QD.wl_jem.mark = () => westObject('jemgrave', 'redmesa');
+QD.wl_brann.stages[10] = () => has('x_humore', 3) ?
+  'Take three lumps of singing ore to Brann in Ironwater.' :
+  'Find three lumps of singing ore near Deepcut. Brann wants to try them in his forge.';
+QD.wl_ketta.stages[10] = 'Take the lift down to Quartermaster Ell. Ketta says the children at the Hollow are ill. A pipe once ran there from the buried city.';
+
+// A return to Ironwater. The Engine's fate determines what stopped the pump.
+// Stages 10, 20 and 30 are mutually exclusive on acceptance. They converge at 40.
+const pumpJob = 'wl_water';
+const notices = {
+  shut: [10, 'The pump has no power. Salvage a counterweight at the crater and fit it at the Dust Well.'],
+  take: [20, 'The motor runs so fast it split the pipe. Bring two iron ingots to the Dust Well to brace the joint.'],
+  call: [30, 'Every night the pipes sing. Drive the Listeners away from the Dust Well after 8 pm.']
+};
+const atBoard = () => {
+  const b = reportBoard(), p = G.player;
+  return b && p && G.cell?.id === 'vale' && Math.hypot(p.x - b.x, p.z - b.z) < 5;
+};
+QD[pumpJob] = {
+  name: 'Water for the Dry Road',
+  mark: s => s === 10 ? westObject('starwreck', 'crater') : s === 20 ? westObject('dustpump', 'dustwell') :
+    s === 30 ? ambMark(pumpJob) : s === 40 ? reportBoard() : null,
+  localGoal: c => westExit(c),
+  stages: {
+    10: 'Find a counterweight in the metal ribs at the crater. The Dust Well needs a hand pump.',
+    20: () => S.world.heartEnd === 'take' ?
+      'Use the Dust Well with two iron ingots. Brann sells them in Ironwater.' :
+      'Fit the counterweight at the Dust Well. The handle should turn by hand.',
+    30: 'Defend the Dust Well between 8 pm and half past four in the morning.',
+    40: 'Collect 120 coin at the Ironwater notice board. The water is running again.',
+    100: 'The Dust Well runs clean. My first drink there each day heals me if I am out of danger.'
+  }
+};
+ambush(pumpJob, 30, () => spot('dustwell'), [['listener', 3]], 40, {
+  night: true, say: 'Three Listeners are kneeling round the well. One gets to his feet.'
+});
+{
+  const before = X.boardItems;
+  X.boardItems = () => {
+    const rows = before?.() || [];
+    const world = S.world, task = notices[world?.heartEnd], stage = st(pumpJob);
+    if (!task || st('west13') !== 100 || !atBoard() || stage === 100) return rows;
+    const ready = stage === 40;
+    return [{
+      title: QD[pumpJob].name,
+      text: ready ? 'The first wagon filled all six barrels before breakfast.' : task[1],
+      state: ready ? 'Collect 120 coin.' : stage ? 'In your journal.' : 'Take the job for 120 coin.',
+      take() {
+        if (world !== S.world || !atBoard() || st(pumpJob) !== stage) return;
+        if (!stage) {
+          set(pumpJob, task[0]);
+          if (!S.track || st(S.track) >= 99) S.track = pumpJob;
+        } else if (ready) {
+          set(pumpJob, 100); pay(120);
+          R.journal(QD[pumpJob].stages[100]);
+          if (S.track === pumpJob) S.track = null;
+        } else return;
+        R.save();
+      }
+    }, ...rows];
+  };
+}
+X.reachSalvage = () => {
+  if (st(pumpJob) !== 10) return false;
+  set(pumpJob, 20);
+  X.toast?.('A weight slides out of its socket. The hole through it will take a pump rod.', 'quest');
+  R.save(); return true;
+};
+X.pumpVerb = () => st(pumpJob) === 20 ? 'Repair the pump' : null;
+X.reachPump = () => {
+  const stage = st(pumpJob);
+  if (stage === 20) {
+    if (S.world.heartEnd === 'take' && !R.removeItem('g_iron', 2)) {
+      X.toast?.('Bring two iron ingots to brace the pipe.', 'warn');
+      return true;
+    }
+    set(pumpJob, 40);
+    X.toast?.('A rush of brown water, then clear. Your pay is in Ironwater.', 'quest');
+    R.save(); return true;
+  }
+  if (stage >= 40 && !G.threat && !(G.combatT > 0) && G.player.hp < R.maxHp() && flag('pumpDay') !== dayOf()) {
+    setFlag('pumpDay', dayOf());
+    G.player.st = R.maxSt(); G.player.hp = R.maxHp();
+    X.sfx?.('drink'); X.toast?.('The water is cold and clean. Your strength comes back.');
+    R.save(); return true;
+  }
+  return false;
+};

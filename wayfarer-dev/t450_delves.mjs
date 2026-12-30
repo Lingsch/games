@@ -194,3 +194,21 @@ assert.deepEqual([G.player.x,G.player.z],pos);
 assert.ok(!G.cell.dv.discovery);
 Gm.enterCell('ossuary_d2'); assert.ok(G.cell.dv.discovery);
 console.log({ enemies, runes, fog:true, gates:true, heartReturn:true, mixedSave:true });
+
+// One shift kit on a western floor, even after changing equipment and reloading.
+for (const [cid,weapon,item,n] of [
+  ['warshaft_d1','w_sword_iron','k_whet',1],
+  ['undercity_d1','w_bow_iron','arrow_iron',8],
+  ['deepcut_d1','w_staff','p_mana',1]
+]) {
+  Gm.enterCell(cid);
+  S.eq.weapon=weapon; S.spells=['spark'];
+  const start=R.itemCount(item);
+  use(fire()); assert.equal(R.itemCount(item),start+n,cid);
+  saveAndLoad();
+  S.eq.weapon='w_sword_iron';
+  const before=R.itemCount('k_whet');
+  use(fire()); assert.equal(R.itemCount('k_whet'),before);
+  assert.equal(R.itemCount(item),start+n,cid);
+}
+console.log('Three western shift kits, one per floor after reload');

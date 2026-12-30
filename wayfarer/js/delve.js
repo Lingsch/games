@@ -192,6 +192,21 @@ function restAtFire() {
       }
     }
   }
+  // The long western route can wear through an iron blade before the lift.
+  // Each shift left one repair or resupply bundle. A second rest only heals.
+  if (['warshaft', 'undercity', 'deepcut'].includes(G.cell.dvOf)) {
+    const supplies = dv(G.cell.dvId).s;
+    if (!supplies.shiftKit) {
+      const weapon = ITEMS[S.eq.weapon];
+      const bow = weapon?.wtype === 'bow';
+      const caster = !bow && (!weapon || weapon.wtype === 'staff') && S.spells?.some(k => k !== 'mend');
+      const [id, count, what] = bow ? ['arrow_iron', 8, 'eight arrows'] :
+        caster ? ['p_mana', 1, 'a mana draught'] : ['k_whet', 1, 'a whetstone'];
+      supplies.shiftKit = 1;
+      R.addItem(id, count);
+      note = 'You rest an hour. You find ' + what + ' in a toolsack by the fire.';
+    }
+  }
   X.toast?.(note, 'quest');
   R.save();
 }

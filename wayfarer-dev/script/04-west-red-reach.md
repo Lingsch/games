@@ -168,7 +168,7 @@ In the order it sits in the code, file by file.
 - `people·21eb15` greet: Are you lost? People do not come up here by accident. The path is too steep for that. I know, because I fell off it.
 - `people·d61e51`: Ruby told me to be nice to strangers. I am not sure that I know how to do it. I was going to ask you if you had eaten.
 
-### west.js (91 lines)
+### west.js (121 lines)
 - `west·d8a6b6`: s mine, chained shut), the Red Mesa gang
 - `west·af054d`: <button data-a="close">Go on</button>
 - `west·af5661` name: A Hatch at the Foot of the Folly
@@ -191,24 +191,33 @@ In the order it sits in the code, file by file.
 - `west·e6c711` name: The Tunnel West
 - `west·b11fd3`: The Undercity
 - `west·d58fcc` name: A Great Gear-Wheel
+- `west·ca5a6e`: Take the tunnel west
+- `west·a96b02`: Ride the lift up to the Red Reach
+- `west·2fb80c`: I will have to make my own way to the Sheriff’s office in Ironwater.
+- `west·cbd523`: I will have to find Mother Ash in the Hollow myself.
+- `west·a0b9c0`: Look for Ruby Carn on the Red Mesa. She is the only leader left.
 - `west·4df381` name: What Is Under the Hill
-- `west·bcffee` 10: There is a square shaft under Gharro's Folly. It is older than the tower, and it goes down further than Osric's plumb line would reach. There is a hatch at the foot of the tower.
+- `west·d5f661`: I need Warden Ilse’s leave to go down. Watchwoman Ashe has orders to keep the hatch shut.
+- `west·dfc058`: Warden Ilse will hear me out about the hatch when I reach level 4.
+- `west·bcffee`: There is a square shaft under Gharro's Folly. It is older than the tower, and it goes down further than Osric's plumb line would reach. There is a hatch at the foot of the tower.
 - `west·0d0cba` 20: The War Shaft goes a long way down. There is a tunnel at the bottom, which runs west, underneath the wall of the Vale.
 - `west·2e9ad0` 100: The tunnel under the Folly comes out in a city. Somebody has buried it.
-- `west·63b0cf` 10: There is a whole town buried under the west wall of the Vale. It was a fortress, in the wars of the summoners, and the machines are still walking about in it. The ghost of a quartermaster, whose name is Ell, says that there is a lift to the surface. It has three gear-wheels, and somebody has to turn them, and the Engine-Warden has to be stopped.
-- `west·919ce7` 20: I have stopped the Engine-Warden. The gear-wheels still have to be turned.
-- `west·de71c0` 30: I have turned the gear-wheels. The Engine-Warden is still walking about in the lower hall.
+- `west·01a559`: Three gear-wheels drive the lift in the buried city. I need to turn them and stop the Engine-Warden in the lower hall.
+- `west·63b0cf`: There is a whole town buried under the west wall of the Vale. It was a fortress, in the wars of the summoners, and the machines are still walking about in it. The ghost of a quartermaster, whose name is Ell, says that there is a lift to the surface. It has three gear-wheels, and somebody has to turn them, and the Engine-Warden has to be stopped.
+- `west·68a548` 20: I still have to turn the gear-wheels in the Undercity. The Engine-Warden has stopped.
+- `west·02cfd9` 30: The Engine-Warden is still walking about in the lower hall. I have turned the gear-wheels.
 - `west·079436` 100: The lift in the Undercity is working again.
-- `west·51b790` 10: The lift goes up, and Ell does not know what is at the top of it. Nobody has been in it for a hundred years.
+- `west·55fce6` 10: I can take the lift out of the Undercity now. Nobody has been in it for a hundred years.
 - `west·2b7220` 100: The lift came out in a country of red rock, on the far side of the Vale's west wall.
 - `west·cb8e4a` name: Two Badges and a Feather
-- `west·f1f934` 10: There were two people at the top of the lift. One was a deputy of the Combine, and the other was a scout of the Hollowfolk, and each of them would like me to go with them and not with the other.
-- `west·32951b`: I came in to Ironwater on the ore wagon. It is the Combine's town. There is a Sheriff, and he wants to see me.
-- `west·2ea9f6`: I went with Deputy Pask, to Ironwater. It is the Combine's town. The Sheriff there wants to see me.
-- `west·6fa45f` 30: I went with Ketta, to the Hollow, where the Hollowfolk live. Mother Ash wants to look at me.
+- `west·88d3a3`: I should speak to the people waiting at the Lift-Head. One is a deputy of the Combine, and the other is a scout of the Hollowfolk. Each would like me to go with them and not with the other.
+- `west·3e37d6`: Sheriff Vantry wants to see me in his office in Ironwater. I came in on the ore wagon.
+- `west·0127e5`: I have to find Sheriff Vantry’s office in Ironwater. Deputy Pask says it is along the Lift Road to the west.
+- `west·87736a`: Mother Ash wants to see me in the Hollow. Ketta says it is west, past the Gash.
 - `west·a75c18` 100: I have met some of the people who run the Red Reach. None of them told me that there were any others.
-- `west·554a86`: Watchwoman Ashe steps in front of you. "I cannot let you go down there," she says. "It is the Warden's order. You would have to ask her."
-- `west·376a4b`: You lift the hatch. The air that comes up is cold. It is a very long way down, and there is a sound at the bottom of it, like somebody holding a note. You find that you have put the hatch down again.
+- `west·618620`: Ask Warden Ilse for leave to go down when you reach level 4.
+- `west·6ff12b`: The shaft goes a long way down. Come back at level 4.
+- `west·a71dbc`: Watchwoman Ashe bars the hatch. “You will have to ask Warden Ilse. She gave me the order.”
 - `west·279724`: Let me go under the Folly
 - `west·93b385`: You want to go under it? Into that hole of Osric's? I have looked down it. I dropped a lantern, and I watched it for as long as I could, and it never stopped.
 - `west·6e4f2e`: Somebody will have to go. I would sooner that it was somebody who told me what was there. If Master Gharro finds out first, then he will put a price on it. I will speak to Ashe. If you are not back in a week then I am going to come down there myself, and I am afraid of heights.
@@ -217,14 +226,20 @@ In the order it sits in the code, file by file.
 - `west·ffa4ca`: There is a hatch, at the foot of the tower. I nailed it shut, and then I went home, and I went back and put in some more nails. You may pull them out. I would only ask you to put it down again after you, and not to leave it open while there is nobody there.
 - `west·91d497`: "Third shift. It is louder at the bottom. The sergeant says that it is only the wind. I have not told him that I wetted my finger, and held it up, and there is no wind."
 - `west·fd52f7`: "They say that the Choir Below will answer a summoner, if he calls. The captain says that it is not a choir. He says that it is a machine, and that it is counting. I wish that he had not told me."
+- `west·a52525`: Below it, somebody has cut an arrow pointing west.
 - `west·351150`: You walk to the west for a long time, in the dark, underneath the wall of the Vale. The hum gets louder. After a while you notice that you have been walking in step with it.
+- `west·42abee`: Stop the Engine-Warden in the lower hall
+- `west·489f07`: Turn the gear-wheel (
+- `west·394526`: Something heavy moves, a long way above you. The rope of the lift goes tight.
 - `west·c070bd`: This one has been turned already. It is ticking, very slowly.
 - `west·d8434e`: The gear-wheel groans, and goes round. That is ${n} of 3.
-- `west·394526`: Something heavy moves, a long way above you. The rope of the lift goes tight.
 - `west·cb2ab4`: The gears are turning, but the rope is slack. You can hear the Engine-Warden walking about below.
-- `west·bb04d3`: The rope is slack, and the platform will not move. The gears have not been turned.
+- `west·efd5ba`: The rope is slack.
+- `west·627cde`: One wheel still needs turning.
+- `west·a39e7f`:  wheels still need turning.
 - `west·005daa`: I went up in the lift, out of the Undercity. There is a sky. There is a great deal of it, and everything under it is red.
 - `west·2034d3`: The lift goes up for a long time. Then there is light all round you, and it is hot, and there is red rock as far as you can see.
+- `west·02d7c9`: The cage is at the bottom. The winding gear has to be started in the Undercity.
 - `west·151e93`: What are you doing down here?
 - `west·b14eb5`: I am Quartermaster Ell, of the Third Summoner Company. I have the stores, and the rations, and the book. I signed for all of this. Then the roof came down, and I thought that somebody would come and tell me what to do about it. I have kept it all in order for them.
 - `west·a6518c`: You would like to go out? By the west side? There is the lift. You would have to turn the three gear-wheels, and somebody must stop the Engine-Warden. It walks about in the lower hall. I have told it that the war is over. It asked me for that in writing, and I am not of a high enough rank.
@@ -237,7 +252,7 @@ In the order it sits in the code, file by file.
 - `west·5fe70c`: I signed Quartermaster Ell's book, on the last line. She read my name out loud, and she thanked me, and she put down her pencil.
 - `west·d9e800`: Were you waiting for me?
 - `west·ec7136`: I am Deputy Lyle Pask. I am the law here, for the Combine. That lift belongs to them, and so does anything that comes up in it. I suppose that means you. I am sorry. I have never had to say it to a person.
-- `west·b51371`: The Sheriff is going to want to see you. It is not far, it is only along the Lift Road, to the east. Would you walk with me? I would sooner that you walked with me than that I had to make you.
+- `west·56cb64`: The Sheriff is going to want to see you. It is not far, it is only along the Lift Road, to the west. Would you walk with me? I would sooner that you walked with me than that I had to make you.
 - `west·376452` t: Lead on, Deputy.
 - `west·3bb941` lines: Thank you. I mean that. I had been lying awake, wondering what I would do if somebody said no.
 - `west·4cafdd`: You want to tell me something?
@@ -245,24 +260,38 @@ In the order it sits in the code, file by file.
 - `west·207943`: Do not go with him. He is not a bad man, but he belongs to the Combine, and they want what is under the ground. Come to the Hollow. It is west, past the Gash. Mother Ash will want to look at your face.
 - `west·470bb0` t: Take me to Mother Ash.
 - `west·0e9f87` lines: Then stay behind me, and put your feet where I put mine. I will go slowly. I will try to.
+- `west·4a4583`: Sheriff Vantry keeps order in Ironwater, for Baron Crane and the Combine. There are bandits on the Red Mesa, and there are people living in caves whom nobody will have, and there is something under the ground that everybody wants.
 - `west·a4ba0b`: Pask sent me
 - `west·b9699f`: You came up in the lift. You came from underneath the Vale. You walked through the old war city, and nothing there killed you.
 - `west·3cc14e`: The Baron will want to hear about that. So will everybody else. If I were you then I would not tell anybody, and I would drink my water, and look at the wall. Come and see me again, when you know which way is north. I may have something for you to do.
-- `west·4a4583`: Sheriff Vantry keeps order in Ironwater, for Baron Crane and the Combine. There are bandits on the Red Mesa, and there are people living in caves whom nobody will have, and there is something under the ground that everybody wants.
+- `west·478480`: I came in on the ore wagon
+- `west·80cf2d`: I know. You were sitting on the scales when the man weighed it. The Combine owes that teamster for another hundredweight of ore.
+- `west·06e29c`: Go and wash the dust out of your mouth. Come back when you have had a look around. I may have work for you.
+- `west·1f619b`: Mother Ash speaks for the Hollowfolk. They want what is buried in the Reach to be left there. The Combine are digging for it at Deepcut, and the gang on the Red Mesa robs the Combine.
 - `west·5b061b`: Ketta brought me
 - `west·0ae3ac`: From the Vale. Through the buried city. It let you go by, then. It does not let everybody. I had a son who went down there, to see.
 - `west·dfdc78`: The Combine are digging at Deepcut. The ones on the Red Mesa want whatever the Combine has got. We want all of it to be left where it is. You must not believe me only because I am old. Go and look at them, child, and look at us, and then you will have to choose.
-- `west·1f619b`: Mother Ash speaks for the Hollowfolk. They want what is buried in the Reach to be left there. The Combine are digging for it at Deepcut, and the gang on the Red Mesa robs the Combine.
+- `west·2b3bbe`: I came to see the Sheriff
+- `west·bd319b`: That would be me. Would you mind shutting the door? I have had half the street blow in here today.
+- `west·a7a666`: If you want work, there is trouble at the Dust Well. Ask me about it when you are ready.
+- `west·f6ed97`: I had to find my own way here
+- `west·20d22f`: Then you saw what the Combine has done to the hills. We used to walk across there in an evening.
+- `west·74ac71`: Sit a while. When you have your breath back I want to ask you about some people who have gone missing.
+- `west·39dedf`: Who keeps the peace now?
+- `west·7adfd6`: Half the county is on my doorstep asking for water. Take a bucket if you want one. If you’re here to help, stay a minute.
+- `west·ffef42`: I found Ruby Carn on the Red Mesa. People have been climbing up to her camp for water.
 - `west·bea399`: You are Ruby Carn
 - `west·3aec5f`: I am. And you have come all the way up here to say so. You have got nerve, or else you have got nobody at home who would have told you not to. Sit down. Have you eaten?
 - `west·5bea49`: The Combine have got the water, and the wagons, and the law. I have got this rock, and forty people, and whatever we can carry. I started with eleven. They were all children. If you should ever want to carry something, then come and find me.
+- `west·4b1810` shut: You put your ear to the metal. A beetle is working its way up the other side. You can hear its feet.
+- `west·8b4a30` take: The light comes and goes in long, even strokes. Between one and the next there is the clank of a pump rod.
+- `west·44e033` call: Every rib is pointing at the same patch of sky. You take your hand away. The note holds.
 - `west·347c48`: There is a crater, at the west end of the Reach. There is metal in it, sticking up out of the ground, like ribs, and there are lights moving in it. It hums. When I put my hand on it, it stopped. Then it started again, and it was nearer.
 - `west·5d2d6a`: They look like ribs, and they are taller than a house. They come up out of the floor of the crater. There is a thin blue light running along them, like water in a pipe. It is counting.
 - `west·46fc3e`: You put your hand on one. The hum stops. All the hair on your arms stands up. Then it begins again, and it is behind you.
 - `west·5cbf79`: You have got back to the Salt Coast in time. Whatever the Gravelord had meant to do while you were gone, he has not done it yet.
 
-### westlife.js (226 lines)
-- `westlife·56bff4`: ${QD[a.q].name}: done here.
+### westlife.js (247 lines)
 - `westlife·2e3a1d`: A Dead Prospector
 - `westlife·c0cec2`: A Cairn under the Red Rock
 - `westlife·24f898`: Jem Vossel's Grave
@@ -439,7 +468,7 @@ In the order it sits in the code, file by file.
 - `westlife·26e4c6`: The scorpions round Hix's wagon are dead, and the goods are safe.
 - `westlife·c4ce97`: Hix has got his goods back. He asked after the driver before he asked about the lamp oil.
 - `westlife·7d782a`: Something wrong?
-- `westlife·ba5150`: I have lost a wagon. It is in the Gash, south-east of the Dust Well. The driver walked in this morning, without his boots. He says that there was a scorpion as big as a door. He is a liar, but he generally keeps to things that might have happened.
+- `westlife·8342e4`: I have lost a wagon. It is in the Gash, north of the Dust Well. The driver walked in this morning, without his boots. He says that there was a scorpion as big as a door. He is a liar, but he generally keeps to things that might have happened.
 - `westlife·2f9921`: Everything that I had was on that. If I do not get it back then I shall have to shut, and I shall have to tell my wife that her brother was right about me. I would pay you for it.
 - `westlife·98e96e` say: A wagon is lying on its side. There is a clicking noise all round it. Then something as big as a door climbs over the top.
 - `westlife·708a3c`: All of it? And the big one was real? Then I have called that boy a liar in front of the whole street. I shall have to go and find him. He was sitting outside the Dry Well with his feet in a bucket.
@@ -454,7 +483,7 @@ In the order it sits in the code, file by file.
 - `westlife·167321`: Names. From down there. Give me that. My eyes are not good. Read me the first one. ...And the next.
 - `westlife·1a73ea`: When one of us dies we say the name at the fire, and somebody has to answer for them. It does not matter who. We will do that for these. There are four hundred of them, and there are sixty of us, so everybody will have to be six or seven people. The children will like that.
 - `westlife·c79194`: A Prospector's Last Map
-- `westlife·9fff91`: I found a dead prospector in the Red Gash. He had a map on him, with a cross on it, under the red rock to the north of the Dust Well.
+- `westlife·5d3379`: I found a dead prospector in the Red Gash. He had a map on him, with a cross on it, under the red rock south of the Dust Well.
 - `westlife·3c6e52`: I dug up what the prospector had buried. He had got as far as the Gash, on his way back to it.
 - `westlife·25d372`: There is a dead man in the Gash. He has been there for a long time. He had taken his boots off, and put them side by side. In his coat there was a map, with a cross on it, north of the Dust Well.
 - `westlife·45207b`: There is a pick, and a map, wrapped up in oilskin. It has a cross on it, north of the Dust Well, under a red rock.
@@ -488,15 +517,37 @@ In the order it sits in the code, file by file.
 - `westlife·83261b` t: Turn the valve
 - `westlife·dfa2e4`: Ell showed me the valve in the Undercity. There is clean water at the Hollow again. When I got there, a child was standing under the pipe with her mouth open, and nobody was telling her to come away.
 - `westlife·2a49fb` lines: There. Do you hear it go? It has been standing there in the dark, all this time, and it was perfectly good. I shall write that in the book. "Valve opened." I shall put the date.
+- `westlife·443d29`: Take three lumps of singing ore to Brann in Ironwater.
+- `westlife·b5d174`: Find three lumps of singing ore near Deepcut. Brann wants to try them in his forge.
+- `westlife·fbe4b5`: Take the lift down to Quartermaster Ell. Ketta says the children at the Hollow are ill. A pipe once ran there from the buried city.
+- `westlife·bcd49d`: The pump has no power. Salvage a counterweight at the crater and fit it at the Dust Well.
+- `westlife·4edc30`: The motor runs so fast it split the pipe. Bring two iron ingots to the Dust Well to brace the joint.
+- `westlife·811942`: Every night the pipes sing. Drive the Listeners away from the Dust Well after 8 pm.
+- `westlife·557900` name: Water for the Dry Road
+- `westlife·2c600f` 10: Find a counterweight in the metal ribs at the crater. The Dust Well needs a hand pump.
+- `westlife·ac2b1f`: Use the Dust Well with two iron ingots. Brann sells them in Ironwater.
+- `westlife·e9ff4e`: Fit the counterweight at the Dust Well. The handle should turn by hand.
+- `westlife·dc8f56` 30: Defend the Dust Well between 8 pm and half past four in the morning.
+- `westlife·d3be01` 40: Collect 120 coin at the Ironwater notice board. The water is running again.
+- `westlife·646832` 100: The Dust Well runs clean. My first drink there each day heals me if I am out of danger.
+- `westlife·3ac0ed` say: Three Listeners are kneeling round the well. One gets to his feet.
+- `westlife·4de53f`: The first wagon filled all six barrels before breakfast.
+- `westlife·791f0f`: In your journal.
+- `westlife·809b58`: Take the job for 120 coin.
+- `westlife·7cb608`: A weight slides out of its socket. The hole through it will take a pump rod.
+- `westlife·560956`: Repair the pump
+- `westlife·ecdb26`: Bring two iron ingots to brace the pipe.
+- `westlife·a01e48`: A rush of brown water, then clear. Your pay is in Ironwater.
+- `westlife·90722d`: The water is cold and clean. Your strength comes back.
 
-### westwar.js (126 lines)
+### westwar.js (156 lines)
 - `westwar·098cfa`:  worth of the hum
 - `westwar·3e5f54`: Sheriff Vantry
 - `westwar·af054d`: <button data-a="close">Go on</button>
 - `westwar·56bff4`: ${QD[a.q].name}: done here.
 - `westwar·d417dc` name: Water Rights
-- `westwar·3033a1` 10: Riders from the Red Mesa have been coming to the Dust Well at night, and taking the water. The Combine's wagons have to go without. Sheriff Vantry wants somebody to stop them.
-- `westwar·7b64e3` 20: The riders at the Dust Well are dead. They had come with barrels. One of them had a water ticket in his pocket. It had not been paid.
+- `westwar·3f7ded` 10: Stop the riders at the Dust Well from 8 pm to half past four in the morning. They have been coming from the Red Mesa to take the water. The Combine's wagons have to go without. Sheriff Vantry wants somebody to stop them.
+- `westwar·095dcd` 20: Report to Sheriff Vantry in Ironwater. The riders at the Dust Well are dead. They had come with barrels. One of them had a water ticket in his pocket. It had not been paid.
 - `westwar·5a2e7c` 100: I told Sheriff Vantry about the Dust Well.
 - `westwar·92edfd`: Any work for a stranger?
 - `westwar·de7cf7`: There is the well. The Combine owns it. They have riders from the Mesa coming to it at night, and drinking it dry, and there is nothing left in the morning for the wagons. I have been told to see to it.
@@ -511,19 +562,23 @@ In the order it sits in the code, file by file.
 - `westwar·1e195b` t: It is done. I have brought back their barrels.
 - `westwar·89349e` lines: That was quick. The Baron will be pleased. I am to give you a hundred and eighty, and to say that he has heard your name. I would not be too glad about that, if I were you.
 - `westwar·d73f5a` name: The Wagon Job
-- `westwar·b158e0` 10: Ruby Carn wants the Combine's ore wagon. It goes along the Ore Road, from Deepcut to Ironwater, and there are guards with it. She wants to know what is in the box.
-- `westwar·2ab840` 20: I have the ore out of the Combine's wagon. It glows a little, and if you hold it, then it hums.
-- `westwar·77998c` 100: Ruby Carn has the ore that the Combine did not want anybody to see.
+- `westwar·1abb37` 10: Stop the ore wagon halfway between Ironwater and Deepcut. It goes along the Ore Road, from Deepcut to Ironwater, and there are guards with it. Ruby wants to know what is in the box.
+- `westwar·42bd30`: Take two lumps of singing ore to Ruby Carn on the Red Mesa. If you hold one, it hums.
+- `westwar·3bac0c`: Tell Ruby what was in the box, or bring her two lumps of singing ore for full pay.
+- `westwar·de53fa`: I told Ruby what was in the box.
+- `westwar·77998c`: Ruby Carn has the ore that the Combine did not want anybody to see.
 - `westwar·2a320f`: Got any work?
 - `westwar·a5284b`: There is a wagon that comes out of Deepcut, every second day. It has a driver, and it has guards, and it has a box on it, with a cloth over it. I have robbed that road for fourteen years, and I have never seen them put a cloth over anything.
 - `westwar·5d3ea5`: Stop it on the Ore Road, about halfway. Bring me the box. I will pay you for it. If the driver is a man with a red beard, then please do not hurt him. He used to give me a ride into town.
 - `westwar·690f05`: Wagon Boss Harle
 - `westwar·983ab3` say: The ore wagon comes creaking round the bend. The guards have seen you.
 - `westwar·a7503c`: This is it? They have got four hundred men down there for this? ...It is singing. Listen to it. Lark, take the children over to the other fire.
-- `westwar·eff5e3`: You keep one of them. I do not want them all in the one place. I am going to find out who has been buying it. This is your share. I am not going to sleep near that, and I do not think that you should.
+- `westwar·002c42`: Two will do. I do not want them all in the one place. I am going to find out who has been buying it. This is your share. I am not going to sleep near that, and I do not think that you should.
+- `westwar·abd450`: I lost the ore. I can tell you what was in the box.
+- `westwar·57b7da`: Singing? You are sure of that? I can give you fifty for the news. I would have given you more for the box.
 - `westwar·71a7a2` name: The Listeners
-- `westwar·ad0131` 10: People have been going missing. There are some from the Combine, and some from the Mesa, and some from the Hollow. At night they are found in the crater, standing quite still, and listening. The Hollowfolk call them Listeners. Mother Ash wants to know who is calling them there.
-- `westwar·8e1a3e` 20: The Listeners at the crater came at me. One of them had on a good coat, and a signet ring. It is the mark of Baron Crane.
+- `westwar·ba638b` 10: Find the Listeners at the crater from 8 pm to half past four in the morning. People have been going missing. There are some from the Combine, and some from the Mesa, and some from the Hollow. At night they are found in the crater, standing quite still, and listening. The Hollowfolk call them Listeners. Mother Ash wants to know who is calling them there.
+- `westwar·5b9c15` 20: Tell Mother Ash about the signet at the Hollow. The Listeners at the crater came at me. One of them had on a good coat, and a signet ring. It is the mark of Baron Crane.
 - `westwar·1e4fc6` 100: I told Mother Ash about the ring.
 - `westwar·35842d`: What troubles the Hollow?
 - `westwar·962ad8`: They go missing. There are miners from the Combine, and riders from the Mesa, and there are our own. We find them at the crater, when it is dark. They are standing up, and their eyes are open, and they are listening. I found my own sister's boy there. I said his name to him, and he said, "Hush."
@@ -533,9 +588,24 @@ In the order it sits in the code, file by file.
 - `westwar·7d2051`: That is the Combine's mark. That is the Baron's own. Give me your arm. I would like to sit down.
 - `westwar·f224b5`: Then he has been hearing it as well. He has been here for twenty years, and his bed is right over the shaft. We always thought that he was only greedy. I used to curse him, every night. The poor man.
 - `westwar·3c2cee`: One of the Listeners at the crater was wearing Baron Crane's signet. Mother Ash thinks that he has been hearing the hum for years.
+- `westwar·f6677a`: Post a report on the Ironwater notice board
+- `westwar·450320`: Ironwater held
+- `westwar·0d87dd`: It is finished
+- `westwar·94163f` text: ${ally()[1]} is gone. Leave word here for the people who stood with you.
+- `westwar·5c98ef` state: Post your report.
+- `westwar·5c8dbf`: No faction leader remains in the Reach.
+- `westwar·29554a`: Ask a leader about the blast at Deepcut. I can hear them out before I choose a side.
+- `westwar·83bf0f` vantry: Sheriff Vantry in Ironwater
+- `westwar·279690` ruby: Ruby Carn at the Red Mesa
+- `westwar·c21722` ash: Mother Ash at the Hollow
+- `westwar·aff122`: Finish a job for a second leader
+- `westwar·420c98`: Do a job for each of two leaders
+- `westwar·2304b0`:  has given me work.
+- `westwar·cc43b9`:  may have work for me.
 - `westwar·fe7ec6` name: Who Owns the Reach
-- `westwar·17f3e8` 10: The Combine is going to blast Deepcut open, right down to the bottom. Every side has asked me to be with them when it happens. The Sheriff wants me to guard the blast, and Ruby Carn wants to steal the powder, and Mother Ash wants it spoiled.
-- `westwar·fe6e62` 20: I have chosen my side. I should be in Ironwater ${dayOf() < flag('blastNight') ? 'tomorrow night' : 'tonight'}, when they open Deepcut.
+- `westwar·298080` vantry: Sheriff Vantry wants me to guard the blast in Ironwater.
+- `westwar·3aa665` ruby: Ruby Carn wants to steal the powder for the Red Mesa.
+- `westwar·830cf4` ash: Mother Ash wants it spoiled for the Hollowfolk.
 - `westwar·b28c0f` 100: Deepcut is open. It did not matter what any of us had wanted.
 - `westwar·7affa3`: The blast at Deepcut
 - `westwar·635518`: It is tomorrow night. They are going to open Deepcut. They have put powder all the way down it, more than I have ever seen. The Baron says that he is tired of waiting. He has said it to me four times. I do not think that he remembers the other three.
@@ -547,55 +617,67 @@ In the order it sits in the code, file by file.
 - `westwar·3b4469`: I will guard the blast.
 - `westwar·ab755a`: Good. I am glad. You will be paid for it, and the Baron will be grateful to you. I do not know what that is worth now. I used to know.
 - `westwar·1137b2`: I will steal the powder.
-- `westwar·a1124d`: I hoped that you would! Tonight, then. Behind Morrow's, when the lamp goes out. If it goes wrong then you are to run, and you are not to look round for me.
+- `westwar·1486f3`: I hoped that you would! Tomorrow night, then. Behind Morrow's, when the lamp goes out. If it goes wrong then you are to run, and you are not to look round for me.
 - `westwar·a5c58d`: I will spoil the powder.
 - `westwar·0a14c1`: Thank you, child. Take the big can. Nobody ever looks at somebody with a watering can.
 - `westwar·2e81f8`: I have chosen
 - `westwar·c34295`: I am going to be with ${side === 'combine' ? 'the Combine' : side === 'redmesa' ? 'the Red Mesa' : 'the Hollowfolk'}, on the night that they open Deepcut.
-- `westwar·16e7f7` 10: Deepcut is open, after all. Something has come up out of it, and the Listeners are walking toward Ironwater. Every side will have to hold the town tonight, and they will have to do it together.
-- `westwar·50d26c` 20: Ironwater has held. Baron Crane went down into Deepcut with the last of the Listeners. Nobody was making him go. I had better tell ${ally()[1]}.
+- `westwar·5defcf`: at eight this evening
+- `westwar·9db3c9`: Be outside in Ironwater ${when}. ${SIDE[WS()]?.[1] || ''}
+- `westwar·00ed0d`: Defend Ironwater
+- `westwar·899168`: Return to Ironwater at eight this evening
+- `westwar·88b13f`: ${order} against wave ${i + 1} of ${WAVES.length}. Deepcut is open. Every side will have to hold the town together. The watch runs from eight at night until half past four in the morning.
+- `westwar·bd06f4` 20: ${westReportText()}. Ironwater held. ${craneName()} went down into Deepcut with the last of the Listeners.
 - `westwar·afeab5` 100: They all know about Crane now, everywhere in the Reach.
-- `westwar·bbc808`: There is a noise as if the sky had been torn. It comes from Deepcut, in the east. Then there is a hum, and it goes up, and it does not stop.
+- `westwar·ca1ce4`: Hollow Scout
+- `westwar·6e2a39`: Combine Deputy
+- `westwar·f5ade8`: Ironwater, wave ${wake.w} of ${WAVES.length}. Two of our people have come to help.
+- `westwar·97a7c0`: There is a noise as if the sky had been torn. It comes from Deepcut. Then there is a hum, and it goes up, and it does not stop.
 - `westwar·91b9a7`: The Combine has blown Deepcut open. Something has answered.
 - `westwar·5034be`: We took the powder. Somebody lit some more, deep down in the mine. Something has answered.
 - `westwar·f500a6`: The powder was wet. The Listeners dug the rest of the way with their hands. Something has answered.
-- `westwar·fc96e7`: You can hear the hum, and there is something else underneath it. It is feet. There are a great many of them. The Listeners are coming to Ironwater.
-- `westwar·6e2a39`: Combine Deputy
-- `westwar·ca1ce4`: Hollow Scout
-- `westwar·e9965b`: Do you hear it, too? Oh, do listen. It has nearly finished.
-- `westwar·5bc0b4`: That is ${wake.w} of ${WAVES.length}.
 - `westwar·4afef4`: No. Not here. It is down there. It has been keeping a place for me.
-- `westwar·477cf0`: Ironwater has held. The hum goes down again, into the ground. They say that Baron Crane went with it.
-- `westwar·450320`: Ironwater held
+- `westwar·e9965b`: Do you hear it, too? Oh, do listen. It has nearly finished.
+- `westwar·fcd180`: Ironwater has held. The hum goes down again, into the ground.
+- `westwar·a49a11`: Ironwater held. ${craneName()} went back down into Deepcut.
 - `westwar·d65dfd`: We held it. I had Dora on one side of me, and one of Ruby's boys on the other. ...The Baron went with them. I saw him go. He had taken his hat off, and he was carrying it. I called out to him. I have worked for him for sixteen years, and I called him by his first name.
 - `westwar·b93a68`: It was Crane. He was one of them. I have hated that man since I was nineteen years old. I had such plans for what I would say to him. And he went past me in his good coat, as if somebody was taking him to church.
 - `westwar·99e0a4`: He has gone down to it. He will try to wake it, right up, and he will think that he is being kind.
 - `westwar·3d12a6`: Somebody has to go after him. I would do it, but I am old, and I do not trust myself. I have been hearing it all my life. You have only been hearing it for a week.
 - `westwar·b0e45f` name: Into Deepcut
-- `westwar·b7b672` 10: Baron Crane has gone down into Deepcut, to whatever it is that hums at the bottom. Somebody has to go after him.
+- `westwar·59e8a4`: Leave for Deepcut
+- `westwar·8c7d14` 10: ${craneName()} has gone down into Deepcut, to whatever it is that hums at the bottom. Somebody has to go after him.
 - `westwar·cd380f` 100: I went down into Deepcut. I went past the place where the Combine had stopped digging, and after that nobody had dug it at all.
-- `westwar·38b9db` name: The Baron's Bargain
-- `westwar·a4bcd7` 10: Baron Crane is down there, in the deepest part, with the last of the Listeners.
+- `westwar·6a94eb` name: The Baron's Bargain
+- `westwar·c40f5b` 10: ${craneName()} is down there, in the deepest part, with the last of the Listeners.
 - `westwar·4de74f` 100: It is over between Baron Crane and me.
 - `westwar·b3a27a` name: The Counting Engine
 - `westwar·64ccb4` 10: At the bottom of Deepcut there is the heart of the thing that fell. It is called the Counting Engine, and it has almost finished counting.
 - `westwar·f8a5a0` 20: The Counting Engine is broken open. Its heart is in front of me, and it is still humming. I shall have to decide what is to become of it.
 - `westwar·b82f95` 100: I have decided what was to become of the Counting Engine.
 - `westwar·43a904` name: Whoever Holds the Water
-- `westwar·35539f` 10: Everybody in the Reach is waiting to hear what happened under Deepcut. I will tell ${ally()[1]} first.
+- `westwar·843815`: Leave Deepcut for the Reach
+- `westwar·57315d` 10: ${westReportText()}. Everybody in the Reach is waiting to hear what happened under Deepcut.
 - `westwar·edeb97` 100: Things are different in the Red Reach now.
+- `westwar·94c68c`: Stand against Crane
+- `westwar·0d14f2`: Break open the Counting Engine
+- `westwar·042052`: Decide the fate of the Heart
+- `westwar·db8eeb`: Examine the Heart of the Counting Engine
 - `westwar·f5f571`: Deepcut, Below the Digging
 - `westwar·1b7230` name: The Heart of the Counting Engine
 - `westwar·c375c6`: Baron Silas Crane
+- `westwar·f64e90`: You have seen him dead. The metal remembers him as he was.
 - `westwar·d13af6`: He is standing in the middle of it, among the metal. His coat is torn, and there is a blue light in his eyes, going slowly round. "It counts," he says. "It has counted everybody in the Reach. It has counted all of your people, and all of the stars. It has nearly done. And then it will call, and somebody will come and take us home."
 - `westwar·9b0997`: "I came here to buy it," he says. "Can you imagine that? I had a paper for it. I only want to hear the end now. Come and stand here with me, it is much clearer. Please do not stand there. I would have to move you."
 - `westwar·0159d5`: <button data-a="kill">Stand in the way</button><button data-a="free">Come up out of here, Crane.</button><button data-a="join">Let me hear it</button>
-- `westwar·febe7d`: I stood in Baron Crane's way. He fought me very hard, and he kept on turning his head, so as not to miss anything.
-- `westwar·ff86bf`: The light in his eyes goes dim. "Up?" he says. "Yes. There was an up. I had a garden." You turn him round by the shoulders. He goes away toward the ladder, one hand on the wall, like any other old man.
+- `westwar·7526e0`: I stood in Baron Crane's way. He fought me very hard, and he kept on turning his head, so as not to miss anything.
 - `westwar·ce5f30`: "Up?" he says. He thinks about it quite hard. "No. I am sorry. I cannot remember where that was." He does not move. You will have to try something else.
+- `westwar·fd4403`: "I had a garden," he says. For a little while the light holds the shape of a man. Then it goes out.
+- `westwar·ff86bf`: The light in his eyes goes dim. "Up?" he says. "Yes. There was an up. I had a garden." You turn him round by the shoulders. He goes away toward the ladder, one hand on the wall, like any other old man.
 - `westwar·5b24f8`: You stand beside him, and you listen. It goes right through you. It is so patient. Crane smiles at you, and moves over, so that you will have more room.
 - `westwar·1919fd`: Crane falls. The lights round him go out, one by one, as if somebody was going to bed.
 - `westwar·a4f707`: The Counting Engine breaks open. Its heart is still humming.
+- `westwar·dcad76`: Crane is standing among the blue lights. He has something to say to you.
 - `westwar·537898`: There is a ball of blue light, with rings of dark metal going round it, and it is ticking. You can feel it count. It counts the Reach, and the Vale, and the coast, and the stars over them. It has very nearly got to the end.
 - `westwar·e99219`: <button data-a="shut">Shut it down</button><button data-a="take">Take its power for the Reach</button>${dark ? '<button data-a="call">Let it finish counting</button>' : ''}
 - `westwar·560571`: You pull the rings apart, and the light goes out. For a hundred years something has been counting, down here. It has stopped. You had not known how loud it was.
@@ -604,7 +686,6 @@ In the order it sits in the code, file by file.
 - `westwar·edcfa9`: I put a stop to the Counting Engine. I can still hear where the hum was.
 - `westwar·2c763c`: I have tamed the Counting Engine. It gives the Reach its light now, and it turns the pumps. It is still counting, very quietly.
 - `westwar·59017c`: I let the Counting Engine finish. It has called home. I do not know who is going to answer, or how long it will take them.
-- `westwar·0d87dd`: It is finished
 - `westwar·07599f`: The Baron has gone, and they have sent to ask who is in charge. I have written back and told them that it is me. I took the badge off, and I had a look at it, and I put it on again. It feels like a different one.
 - `westwar·074188`: There is light for the whole town, and it is turning the pumps. There is going to be water for everybody. I will see to the price myself. I had thought of nothing. Do you think that I could make it nothing?
 - `westwar·77c097`: We will dig for ore, and when we have got ore, we will stop. This was my father's. He was the last Marshal, before the Combine came. I would like you to wear it. I could not have.
@@ -615,4 +696,4 @@ In the order it sits in the code, file by file.
 - `westwar·b9d4da`: You are Hollow-Friend. We have not had one before, not from the Vale. We had a word ready for it, all this time.
 - `westwar·29a0d5` combine: Marshal of the Reach
 - `westwar·16eed4` redmesa: Captain of the Red Mesa
-- `westwar·b3fea2`: Things are different in the Red Reach now, and they have a name for me. It is ${t}.
+- `westwar·725421`: Things are different in the Red Reach now, and they have a name for me. It is ${t}. There is fresh work on the Ironwater notice board.

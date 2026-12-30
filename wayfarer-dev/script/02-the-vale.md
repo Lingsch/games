@@ -7687,7 +7687,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `deepwords·196693` seen: I have not been asked to go in here. I could go in all the same.
 - `deepwords·dd9635` done: There is nothing more down there for me.
 
-### delve.js (162 lines)
+### delve.js (166 lines)
 - `delve·7db957` name: The Cells under the Old Toll-House
 - `delve·70063e` name: The Catacombs
 - `delve·be5c34`: The Sexton Who Stayed
@@ -7839,6 +7839,10 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `delve·f7a1d5`: You rest an hour. Somebody left eight iron arrows under the bedroll.
 - `delve·879e54`: You rest an hour. You find two mana draughts under the bedroll.
 - `delve·9f2b82`: You rest an hour. You find a stamina draught under the bedroll.
+- `delve·9eebd0`: eight arrows
+- `delve·496d4e`: a mana draught
+- `delve·789e90`: You rest an hour. You find
+- `delve·7bab64`:  in a toolsack by the fire.
 - `delve·8425fc`:  A second click comes from the copper wall.
 - `delve·995032` name: Up to the passages
 - `delve·c9483f`: ${boss.name} stands between you and the stair.
@@ -11804,7 +11808,13 @@ Gd groundHere(vec3 tint){
 - `need·82552d`: I count wrong about once a week. It is always one.
 - `need·c6653b`: About that loaf
 
-### news.js (602 lines)
+### news.js (608 lines)
+- `news·557900`: Water for the Dry Road
+- `news·fcda19`: Follow the tunnel under Gharro’s Folly into the Red Reach. The two wall notes are different, and you can see through the arch to the Engine-Warden.
+- `news·c3548f`: Rest at a western dungeon fire to search the toolsack. Each floor has one bundle of supplies. Turn the three wheels in any order to get the lift running.
+- `news·2b8b22`: Your compass can follow a job from one leader to the next. You can hear all three sides before you choose who to help at Deepcut.
+- `news·8f6e1d`: Ironwater remembers the attackers you stopped. Down in the mine, look for supplies in the side passages and watch for help arriving as the fighting turns.
+- `news·e880fb`: Once you have your title, read the Ironwater notice board. What you did at the Heart changes the job waiting for you at the Dust Well.
 - `news·c696e6`: The siege of Saltmarrow
 - `news·035ea2`: Follow Brina’s lead to Gullsend. Once the Admiral asks for allies, you can choose which offers to pursue. Your compass will lead you to the shipwright if you still need a ship.
 - `news·494b6c`: Gorm stocks a silver sword and Tamsin sells silver arrows. Look for the blue flag on the east quay to call the Kestrel when the captain is away.

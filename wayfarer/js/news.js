@@ -3,6 +3,17 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.28.14",
+    "Water for the Dry Road",
+    [
+      "Follow the tunnel under Gharro’s Folly into the Red Reach. The two wall notes are different, and you can see through the arch to the Engine-Warden.",
+      "Rest at a western dungeon fire to search the toolsack. Each floor has one bundle of supplies. Turn the three wheels in any order to get the lift running.",
+      "Your compass can follow a job from one leader to the next. You can hear all three sides before you choose who to help at Deepcut.",
+      "Ironwater remembers the attackers you stopped. Down in the mine, look for supplies in the side passages and watch for help arriving as the fighting turns.",
+      "Once you have your title, read the Ironwater notice board. What you did at the Heart changes the job waiting for you at the Dust Well."
+    ]
+  ],
+  [
     "Build 18.28.13",
     "The siege of Saltmarrow",
     [

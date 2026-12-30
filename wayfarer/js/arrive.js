@@ -44,7 +44,8 @@ function next(A, s) { const n = s + 10; set(A.id, n > A.steps.length * 10 ? 100 
   const land = X.playerLand?.(), A = ARR[land];
   if (A && !st(A.id) && G.cell.outdoor && !fallen(land) && (flag('tutDone') || st('first'))) {
     // The Vale escape and Harron's trap can already have set a destination.
-    const arriving = S.world.vfall?.fall?.exit === land || (land === 'east' && S.track === 'east2');
+    const arriving = S.world.vfall?.fall?.exit === land || (land === 'east' && S.track === 'east2') ||
+      (land === 'west' && /^west\d+$/.test(S.track));
     const busy = S.track === 'none' || (st(S.track) < 99 &&
       ((arriving && st(S.track) > 0) || /^(scatter|war_|hole_|rise_)/.test(S.track || '')));
     set(A.id, 10); if (!busy) S.track = A.id;

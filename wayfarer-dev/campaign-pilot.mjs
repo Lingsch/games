@@ -5,7 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {planPath} from './delve-walk.mjs';
 import './scene-fixture.mjs';
-export async function pilot({coast=false,slot=readFileSync(0,'utf8')}={}){
+export async function pilot({west=false,coast=west,slot=readFileSync(0,'utf8')}={}){
 const elem=document.createElement;
 document.createElement=tag=>{
  const el=elem(tag);
@@ -36,7 +36,8 @@ const {SPELLS,ITEMS}=await import(root+'data.js');
 const {close}=await import(root+'ui.js');
 for(const name of ['quests','screens','grades','magic','saltplaces','seadungeons','saltstory','saltwar','saltend','west','westwar','south','east','lines','vfall','arrive','marks','guide2','need','delve','guide','tut','elements','bow2','arcana','perks','fight','foes','armory','perkwork']) await import(root+name+'.js');
 
-if(coast)for(const name of ['saltfleet','saltcomp','saltside','saltguilds','shops','supplies','realms'])await import(root+name+'.js');
+if(west)for(const name of ['westlife','shops','supplies','realms'])await import(root+name+'.js');
+else if(coast)for(const name of ['saltfleet','saltcomp','saltside','saltguilds','shops','supplies','realms'])await import(root+name+'.js');
 const {Q}=await import(root+'quests.js');
 const {NPCS}=await import(root+'people.js');
 const {mulberry32}=await import(root+'core.js');
@@ -47,7 +48,7 @@ globalThis.fetch=async url=>{
   if (!String(url).startsWith(new URL('../wayfarer/art/props/',import.meta.url).href)) return fallback(url);
   try{return new Response(await readFile(fileURLToPath(url)))}catch{return fallback(url)}
 };
-await Promise.all((coast?['deep','deep2','coast','sea']:['deep','deep2']).map(k=>loadProps(k)));
+await Promise.all((west?['deep','deep2','west']:coast?['deep','deep2','coast','sea']:['deep','deep2']).map(k=>loadProps(k)));
 assert.ok(hasProp('w_pier'),'Dungeon prop packs required');
 const D=X.delveTest.DELVE, debug=process.env.TRACE, unsteady=!!process.env.UNSTEADY;
 const dt=.05, pos=o=>[+o.x.toFixed(1),+o.z.toFixed(1)], blank=()=>({mx:0,my:0,camDX:0,camDY:0,zoom:0});
@@ -109,7 +110,7 @@ function encounter(foe,foes) {
     Gm.toggleLock();
     if(G.lockOn&&(!C.hostile(G.lockOn,p)||G.cell.col.blocksBlow(p,G.lockOn)))Gm.toggleLock();
   }
-  const duel=coast&&['mournkeep','seacave'].includes(G.cell.id);
+  const duel=west?(G.cell.id==='deepcut'||Q.st('west9')===10):coast&&['mournkeep','seacave'].includes(G.cell.id);
   const caster=duel&&foes.find(e=>e.act?.name==='cast'&&e.act.tgt===p&&!e.act.done&&range(p,e)<7);
   if(caster){
     const impact=caster.act.dur*caster.act.hitU-caster.act.t;
@@ -118,16 +119,22 @@ function encounter(foe,foes) {
     }
     if(free&&impact>0){step(I);return;}
   }
-  if (G.cell.dungeon && p.st>19 && (free||p.act?.swing&&(p.act.done||p.act.t/p.act.dur<.22)) && C.shots.some(shot=>{
+  if ((G.cell.dungeon||west&&duel) && p.st>19 && (free||p.act?.swing&&(p.act.done||p.act.t/p.act.dur<.22)) && C.shots.some(shot=>{
     if(shot.owner===p||shot.owner?.follower)return false;
     const x=p.x-shot.x,z=p.z-shot.z,t=(x*shot.vx+z*shot.vz)/(shot.vx*shot.vx+shot.vz*shot.vz);
     return t>=0&&t<.23&&Math.hypot(x-shot.vx*t,z-shot.vz*t)<.95;
   })){I.roll=true;I.my=1;step(I);return;}
   const threat=foes.map(e=>e.act).filter(a=>a?.tgt===p&&!a.done&&!a.shot).map(a=>a.hitU*a.dur-a.t);
   const imminent=threat.some(t=>t>=0&&t<.3);
-  if(['titanking','lavahydra','warengine','drownedkeeper','drownedcap','merrowqueen','gravelord','terrothy'].includes(foe.mk)){
+  // Optionally miss a third of western defence windows. Keep the
+  // decision for the whole swing instead of re-rolling every frame.
+  if(west&&unsteady){
+    if(!imminent)missGuard=null;
+    else if(missGuard==null)missGuard=rand()<.32;
+  }
+  if((west&&foe.hpMax>=145)||['titanking','lavahydra','warengine','drownedkeeper','drownedcap','merrowqueen','gravelord','terrothy'].includes(foe.mk)){
     if(frames%25===0)trace('titan',round(foe.hp),round(p.st),round(d),G.ents.filter(e=>e.follower).map(e=>[e.key,round(e.hp),round(range(p,e))]));
-    if(threat.some(t=>t>=0&&t<.22)&&p.st>16&&(free||p.act?.swing&&(p.act.done||p.act.t/p.act.dur<.22))){I.roll=true;I.mx=1;step(I);return;}
+    if(!(west&&missGuard)&&threat.some(t=>t>=0&&t<.22)&&p.st>16&&(free||p.act?.swing&&(p.act.done||p.act.t/p.act.dur<.22))){I.roll=true;I.mx=1;step(I);return;}
   }
   if(free && p.hp<R.maxHp()*.68 && available('mend') && !imminent){ S.spell='mend';C.castSpell('mend');step(I);return; }
   if(G.cell.id==='vale'&&p.x>190&&p.z>45&&frames%32===0) trace('battle',foe.name,round(foe.hp),round(p.st),G.lockOn?.name,actor('brakka')?.hp,st.swings);
@@ -136,7 +143,7 @@ function encounter(foe,foes) {
     const near=d<(ITEMS[S.eq.weapon]?.reach||1)+Math.max(.1,foe.r-.10);
     if(unsteady&&imminent&&missGuard==null)missGuard=rand()<.32;
     if(!imminent)missGuard=null;
-    I.alt=threat.some(t=>t>=0&&t<.181)&&d<4;
+    I.alt=!(west&&missGuard)&&threat.some(t=>t>=0&&t<.181)&&d<4;
     if(!near&&!I.alt&&!I.my) {
       I.my=1;if(G.cell.dungeon&&d>3)I.sprint=p.st>34;
       if(free&&Math.hypot(p.vx,p.vz)<.25&&frames%24<12)I.mx=1;
@@ -183,6 +190,8 @@ function walk(o,reach=1.4,focus=false,stop=null){
     }
     G.lockOn=null;held=false;tracking=null;
     if(p.act||p.aim>0||p.stun>0){step();continue;}
+    if(west&&X.condOf(S.eq.weapon)<.28&&R.itemCount('k_whet'))R.useItem('k_whet');
+    if(west&&X.condOf(S.eq.chest)<.28&&R.itemCount('k_armorkit'))R.useItem('k_armorkit');
     if(p.hp<R.maxHp()*.39)quaff('p_heal');
     const clear = !c.dv||![...c.dv.spikes,...c.dv.blades,...c.dv.darts,...c.dv.crumble].some(q=>range(p,q)<4);
     if(clear&&p.hp<R.maxHp()*.68&&available('mend')&&frames>=freeAt&&(mode!=='magic'||p.mp>R.maxMp()*.68)){
@@ -215,11 +224,11 @@ function walk(o,reach=1.4,focus=false,stop=null){
       }
       // A roll or a shove can leave us touching a prop at a corner.
       // Find open ground a step away, walk there, and try plotting again.
-      if(!path&&c.dv&&replans<4){
+      if(!path&&(c.dv||west&&c.dungeon)&&replans<4){
         let angle,score=-Infinity;
         for(let i=0;i<16;i++){
           const a=i*Math.PI/8,q={x:p.x+Math.sin(a)*1.65,z:p.z+Math.cos(a)*1.65};
-          if(!c.dv.floor(q.x,q.z)||c.col.resolve(q,p.r+.18))continue;
+          if((c.dv&&!c.dv.floor(q.x,q.z))||c.col.resolve(q,p.r+.18))continue;
           const v=-range(q,o);
           if(v>score){score=v;angle=a;}
         }
@@ -249,7 +258,7 @@ function walk(o,reach=1.4,focus=false,stop=null){
 }
 const obj=s=>G.cell.objs.find(o=>o.id===G.cell.id+'_'+s);
 function use(o){
-  assert.ok(o,'missing object');walk(o,o.t?2.25:Math.min(1.45,(o.r||1.8)-.18),true);
+  assert.ok(o,'missing object');walk(o,o.t?2.25:west&&o.kind==="well"?2.16:Math.min(1.45,(o.r||1.8)-.18),true);
   const f=focusFor(o);
   assert.ok(f,'interaction out of range'); G.focus=f;Gm.interact();
 }
@@ -273,7 +282,7 @@ function runFloor(id,f){
     if(!g.open)throw Error('unopened '+g.type);
   }
   const fire=c.objs.find(o=>o.name==='A Fire Somebody Left');
-  if(fire&&(id==='toll'||p.hp<R.maxHp()*.75||p.mp<R.maxMp()*.5)){
+  if(fire&&(west||id==='toll'||p.hp<R.maxHp()*.75||p.mp<R.maxMp()*.5)){
     walk(fire,1.4,true);
     for(let n=0;n<172&&G.combatT>0&&!G.threat;n++)step();
     if(!G.threat&&!(G.combatT>0)){use(fire);st.rest++;}
@@ -287,7 +296,7 @@ function runFloor(id,f){
 }
 localStorage.setItem(R.KEY,slot);
 assert.ok(R.load());
-assert.deepEqual([S.seed,S.name,S.calling,Q.st('first'),coast?Q.st('salt2'):Q.st('jam')],[100042,'Rowan','sellsword',100,100]);
+assert.deepEqual([S.seed,S.name,S.calling,Q.st('first'),coast&&!west?Q.st('salt2'):Q.st('jam')],[100042,'Rowan','sellsword',100,100]);
 assert.ok(!S.opts.noDelve);
 assert.equal(S.opts.diff??1,1);
 Gm.startGame();p=G.player;mode='melee';rand=mulberry32(473);drinkAt=-1;drinkDelay=23;
@@ -300,7 +309,7 @@ const arrive=key=>{
  return actor(key);
 };
 function talk(key,title,choice){
- const npc=arrive(key);
+ const npc=west&&key==='plumb'?G.cell.objs.find(o=>o.id==='folly'&&o.kind==='sealed'):arrive(key);
  use(npc);
  function choose(line){
    const html=modal.firstElementChild.markup;
