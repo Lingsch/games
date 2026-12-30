@@ -120,7 +120,7 @@ function populate(c) {
   const h = hourOf();
   for (const id in NPCS) { const n = NPCS[id]; if (!npcAlive(id) || FL().includes(id)) continue; const pl = whereIs(n, h); if (pl.gone || pl.cell !== c.id) continue; const rp = resolvePlace(c, n, pl), e = spawnNPC(id, rp); e.plKey = plKey(pl); settle(e, rp); }
   FL().forEach((k, i) => { if (!npcAlive(k) || !NPCS[k]) return; const p = G.player, q = { x: p.x - Math.sin(p.yaw) * 1.4 + (i ? -.6 : .6), z: p.z - Math.cos(p.yaw) * 1.4 - (i > 1 ? .9 : 0) }; c.col.resolve(q, .5); asFollower(spawnNPC(k, q)); });
-  (c.mobs || []).forEach((m, i) => { const k = `${c.id}_m${i}`, d = S.world.dead[k]; if (d && dayOf() - d < 5) return; const e = spawnMob(m.mob, m.x, m.z, { r: 3, dkey: k, seed: i }); if (m.sing) e.work = 'sing'; if ((c.id === 'seacave' || c.id === 'mournkeep') && e.def.ai === 'caster') e.delveStep = true; });
+  (c.mobs || []).forEach((m, i) => { const k = `${c.id}_m${i}`, d = S.world.dead[k]; if (d && dayOf() - d < 5) return; const e = spawnMob(m.mob, m.x, m.z, { r: 3, dkey: k, seed: i }); if (m.sing) e.work = 'sing'; if ((c.id === 'seacave' || c.id === 'mournkeep' || c.id === 'ossuary') && e.def.ai === 'caster') e.delveStep = true; });
 }
 function doorOf(c, n, pl) { if (!c.outdoor) return c.spots.in; if (c.id !== 'vale') return null; const k = pl && !pl.gone && pl.cell?.startsWith('in_') ? pl.cell.slice(3) : n.home; return BUILDINGS[k]?.door || null; }
 function updateSchedules() {

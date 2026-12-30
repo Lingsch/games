@@ -20,7 +20,7 @@ X.lockpick = (ob, lk, cb) => {
   bind(c, {}); open(c, { name: 'lock', onClose: () => { alive = false; removeEventListener('keydown', kd); } });
   const cv = document.getElementById('pinc'), g = cv.getContext('2d'), T = document.getElementById('pinT'), ST = document.getElementById('pinS'); let jolt = 0;
   const h = p => (Math.sin(p.ph) * .5 + .5);      // 0 at the bottom of its travel, 1 at the top
-  const tryset = () => { if (!alive) return; const p = pins[cur], y = h(p);
+  const tryset = () => { if (!alive || cur >= n) return; const p = pins[cur], y = h(p);
     if (Math.abs(y - LINE) <= band) { p.set = true; cur++; flash = .25; X.sfx?.('lock'); R.gain('lock', .6 + lv * .3); if (cur >= n) { msg = 'It turns.'; setTimeout(() => done(true), 220); } }
     else { strain++; jolt = .3; X.sfx?.('deny'); msg = y > LINE ? 'Too late. It had passed the line.' : 'Too early. It had not reached the line.';
       if (strain >= lim) { strain = 0; R.removeItem('lockpick', 1); R.gain('lock', 1); X.sfx?.('snap'); msg = 'The pick snaps.'; if (cur > 0) { cur--; pins[cur].set = false; }

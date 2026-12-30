@@ -44,7 +44,7 @@ X.hud=()=>{};
 Gm.initWorld(document.createElement('canvas'));
 if(process.argv.includes('--from-creator')){
   const runner=fileURLToPath(new URL('t449_creator.mjs',import.meta.url));
-  const child=spawnSync(process.execPath,[runner,'--export'],{encoding:'utf8'});
+  const child=spawnSync(process.execPath,[runner,'--export',...(process.argv.includes('--human')?['--human']:[])],{encoding:'utf8'});
   assert.equal(child.status,0,child.stderr);
   const row=child.stdout.split('\n').find(line=>line.startsWith('CREATOR_SAVE '));
   assert.ok(row,'creator save was not produced');

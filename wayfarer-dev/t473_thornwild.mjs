@@ -23,7 +23,7 @@ if(!phase){
  process.exit(0);
 }
 assert.ok(stages.includes(phase));
-const {G,S,X,Gm,actor,modal,dayOf,hourOf,R,Q,p,D,step,walk,use,talk,checkpoint,press,close,objTo,runFloor,pos,range,trace,st,blank}=await pilot({south:true});
+const {G,S,X,Gm,actor,modal,dayOf,hourOf,R,Q,p,D,step,walk,use,talk,checkpoint,press,close,objTo,runFloor,pos,range,trace,st,blank}=await pilot({south:true,vale:process.argv.includes('--vale')});
 const ob=id=>G.cell.objs.find(o=>o.id===id||o.cid===id);
 const spot=id=>G.cells.vale.spots[id];
 const inside=id=>{use(objTo('in_'+id));assert.equal(G.cell.id,'in_'+id);};
@@ -71,17 +71,27 @@ function save(){
 }
 step();train();mark('arrival');
 
+function checkGoal(id,target){
+ if(!process.argv.includes('--vale'))return;
+ if(S.track!==id)X.follow(id);
+ const g=X.guideTest.goal();
+ assert.deepEqual([g?.id,g?.here,g?.x,g?.z],[id,true,target.x,target.z],id+' in '+G.cell.id);
+}
 if(phase==='mill'){
  out();walk({x:2,z:1});talk('harrow','The drowned chapel');
  inside('mill');talk('haskett','The wheel');
  function below(){use(objTo('millrace'));assert.equal(G.cell.id,'millrace');}
- below();talk('wat','Let go of the sluice','Leave him be.');
- inside('mill');talk('haskett','Little Wat is down there');
- below();talk('wat','Let go of the sluice','Haskett says the flood is over.');
- use(ob('sluice')); assert.equal(Q.st('race'),30);
- inside('mill');talk('haskett','The wheel turns');talk('haskett','The flood marks');
+ checkGoal('race',objTo('millrace'));
+ below();checkGoal('race',actor('wat'));talk('wat','Let go of the sluice','Leave him be.');
+ checkGoal('race',objTo('in_mill'));
+ inside('mill');checkGoal('race',actor('haskett'));talk('haskett','Little Wat is down there');
+ checkGoal('race',objTo('millrace'));
+ below();checkGoal('race',actor('wat'));talk('wat','Let go of the sluice','Haskett says the flood is over.');
+ checkGoal('race',ob('sluice'));
+ use(ob('sluice')); assert.equal(Q.st('race'),30);checkGoal('race',objTo('in_mill'));
+ inside('mill');checkGoal('race',actor('haskett'));talk('haskett','The wheel turns');talk('haskett','The flood marks');
  assert.equal(Q.st('race'),100);assert.ok(Q.flag('watRest')&&!Q.flag('watKilled'));
- out();inside('school');talk('gubbins','The water is rising');out();
+ out();inside('school');checkGoal('flood',actor('gubbins'));talk('gubbins','The water is rising');out();
  assert.equal(Q.st('flood'),20);
  walk({x:2,z:1});talk('harrow','The water is rising');
  inside('hobb');talk('hobb','Trade');press('buy','x_picto');close();
@@ -117,7 +127,8 @@ if(phase==='lake'){
  for(let i=0;i<42;i++)step();
  Gm.interact();assert.ok(!p.boat);walk({x:-18,z:222},3);
  until(9);walk({x:2,z:1});talk('harrow','A picture of the thing');
- inside('temple');talk('maren','The Dunmere bell');talk('maren','A flood watch');
+ inside('temple');checkGoal('bell',actor('maren'));talk('maren','The Dunmere bell');
+ checkGoal('flood',actor('maren'));talk('maren','A flood watch');
  step();assert.ok(Q.flag('bellHung')&&Q.flag('floodEnd')==='bell');
  assert.equal(S.world.lines.river.end.proper,'rung');
  mark('The flood watch');save();

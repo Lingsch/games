@@ -5,11 +5,11 @@ import './scene-fixture.mjs';
 // Flat room, staged people. Exercise the game handlers and save format without
 // loading a world. Each test starts a separate journey.
 const root = '../wayfarer/js/';
-const { G, S, X } = await import(root + 'core.js');
+const { S, G, X, mulberry32 } = await import(root + 'core.js');
 const R = await import(root + 'rules.js');
 const game = await import(root + 'game.js');
 const C = await import(root + 'combat.js');
-const { SPELLS } = await import(root + 'data.js');
+const { SPELLS, MOBS } = await import(root + 'data.js');
 const { Group, PerspectiveCamera } = await import(root + 'three.js');
 const { CGrid } = await import(root + 'world.js');
 const { stock, pocketRows, takePocket } = await import(root + 'shopstock.js');
@@ -200,6 +200,22 @@ test('a fallen trader leaves actual pocket contents and stock, with no stripped 
   assert.ok(S.npc.hobb.stock.every(a => !a[1] && !a[2]));
   assert.deepEqual(npc.sells, [['p_heal',2], [ammo,10]]);
   assert.equal(G.ents.length, 1);
+});
+
+test('Old Tom has only one of Ned’s spades, including after looting him alive', () => {
+  const original=Math.random;
+  try {
+    for(let seed=0;seed<20;seed++){
+      for(const robbed of [false,true]){
+        Math.random=mulberry32(seed);
+        const tom={...actor(),mk:'oldtom',def:MOBS.oldtom,robbed};
+        C.kill(tom,p);
+        const count=id=>tom.loot.filter(row=>row[0]===id).reduce((n,row)=>n+row[1],0);
+        assert.equal(count('w_spade_ned'),robbed?0:1,'seed '+seed);
+        assert.equal(count('i_bonemeal'),robbed?0:1);
+      }
+    }
+  } finally {Math.random=original;}
 });
 
 test('Raise Host retains unclaimed property and cannot reroll loot or death rewards', () => {

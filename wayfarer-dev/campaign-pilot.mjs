@@ -5,7 +5,8 @@ import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {planPath} from './delve-walk.mjs';
 import './scene-fixture.mjs';
-export async function pilot({south=false,west=south,coast=west,slot=readFileSync(0,'utf8')}={}){
+export async function pilot({vale=false,south=vale,west=south,coast=west,slot=readFileSync(0,'utf8')}={}){
+if(vale)document.querySelectorAll=()=>[];
 const elem=document.createElement;
 document.createElement=tag=>{
  const el=elem(tag);
@@ -35,11 +36,12 @@ const Gm=await import(root+'game.js');
 const R=await import(root+'rules.js'), C=await import(root+'combat.js');
 const {SPELLS,ITEMS}=await import(root+'data.js');
 const {close}=await import(root+'ui.js');
-for(const name of ['quests','screens','grades','magic','saltplaces','seadungeons','saltstory','saltwar','saltend','west','westwar','south','east','lines','vfall','arrive','marks','guide2','need','delve','guide','tut','elements','bow2','arcana','perks','fight','foes','armory','perkwork']) await import(root+name+'.js');
+for(const name of ['quests','screens','grades','magic','saltplaces','seadungeons','saltstory','saltwar','saltend','west','westwar','south','east',...(vale?['choir','choir2','since']:[]),'lines','vfall','arrive','marks','guide2','need','delve','guide','tut','elements','bow2','arcana','perks','fight','foes','armory','perkwork']) await import(root+name+'.js');
 
 if(west)for(const name of ['westlife','shops','supplies','realms'])await import(root+name+'.js');
 else if(coast)for(const name of ['saltfleet','saltcomp','saltside','saltguilds','shops','supplies','realms'])await import(root+name+'.js');
 if(south)for(const name of ['bell','picto','homes'])await import(root+name+'.js');
+if(vale)for(const name of ['survive','companions','locks','travel','saltfleet','saltcomp','saltside','saltguilds','talk3'])await import(root+name+'.js');
 const {Q}=await import(root+'quests.js');
 const {NPCS}=await import(root+'people.js');
 const {mulberry32}=await import(root+'core.js');
@@ -50,7 +52,10 @@ globalThis.fetch=async url=>{
   if (!String(url).startsWith(new URL('../wayfarer/art/props/',import.meta.url).href)) return fallback(url);
   try{return new Response(await readFile(fileURLToPath(url)))}catch{return fallback(url)}
 };
-await Promise.all((south?['deep','deep2','south','town_landing','town_itzala','town_moontemple']:west?['deep','deep2','west']:coast?['deep','deep2','coast','sea']:['deep','deep2']).map(k=>loadProps(k)));
+if(vale){
+ const packs=['props','vale','deep','deep2','fall','coast','west','east','south','town_halwick','town_hollin','town_salt','town_redmesa','town_landing'];
+ assert.ok((await Promise.all(packs.map(k=>loadProps(k)))).every(Boolean),'Vale replay needs prop packs');
+}else await Promise.all((south?['deep','deep2','south','town_landing','town_itzala','town_moontemple']:west?['deep','deep2','west']:coast?['deep','deep2','coast','sea']:['deep','deep2']).map(k=>loadProps(k)));
 assert.ok(hasProp('w_pier'),'Dungeon prop packs required');
 const D=X.delveTest.DELVE, debug=process.env.TRACE, unsteady=!!process.env.UNSTEADY;
 const dt=.05, pos=o=>[+o.x.toFixed(1),+o.z.toFixed(1)], blank=()=>({mx:0,my:0,camDX:0,camDY:0,zoom:0});
@@ -311,7 +316,7 @@ const arrive=key=>{
  return actor(key);
 };
 function talk(key,title,choice){
- const npc=west&&key==='plumb'?G.cell.objs.find(o=>o.id==='folly'&&o.kind==='sealed'):arrive(key);
+ const npc=west&&key==='plumb'&&!S.world.moved?.plumb?G.cell.objs.find(o=>o.id==='folly'&&o.kind==='sealed'):arrive(key);
  use(npc);
  function choose(line){
    const html=modal.firstElementChild.markup;
@@ -321,7 +326,7 @@ function talk(key,title,choice){
  }
  choose(title);
  if(choice)choose(choice);
- if(title==="Trade")return;
+ if(title==="Trade"||title==="Persuade")return;
  if(G.menu)close();
 }
 function checkpoint(stage){

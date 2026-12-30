@@ -170,7 +170,7 @@ topic('maren', 'He said it was adequate', () => st('jam') === 20, ["Adequate! I 
   learn('mend');
   set('jam', 100);
 });
-QD.notes = { name: 'Socks and Spellbooks', mark: s => s === 10 ? spot('raid') : s === 20 ? spot('tower') : null, stages: { 10: 'Gilt raiders took a carter\'s load that held Harron Ashlar\'s notes on stone. Raid-Captain Sorrel Gilt keeps whatever looks valuable. Their camp is in the east hills, south of the Coast Road.', 20: 'I have Harron\'s notes. He will want them back.', 100: 'Returned. He taught me what was in them.' } };
+QD.notes = { localGoal: () => st('notes') === 20 && has('x_spellbook') && speakTo('corwin'), name: 'Socks and Spellbooks', mark: s => s === 10 ? spot('raid') : s === 20 ? spot('tower') : null, stages: { 10: 'Gilt raiders took a carter\'s load that held Harron Ashlar\'s notes on stone. Raid-Captain Sorrel Gilt keeps whatever looks valuable. Their camp is in the east hills, south of the Coast Road.', 20: 'I have Harron\'s notes. He will want them back.', 100: 'Returned. He taught me what was in them.' } };
 topic('corwin', 'Would you teach me?', () => (st('jam') >= 20 || !npcAlive('maren')) && st('notes') === 0,  () => [st('jam') >= 20 ? "I could make a start if I had my notes on stone. A carter was bringing them up last month when Sorrel Gilt’s lot took his load. Do you ever get out into those hills south of the Coast Road? I should be obliged if you’d look for them. In the meantime I can teach you out of what I’ve got here." : "I’ve a lesson somewhere in the east hills at present. Sorrel Gilt took a load off a carter last month and my notes on stone went with it. If you get to their camp south of the Coast Road I’d be grateful to have them back. We can get on with the other subjects here."], () => set('notes', 10));
 on('item', id => { if (id === 'x_spellbook' && st('notes') < 20) set('notes', 20); if (id === 'x_map_choir' && st('graves') < 60) set('graves', 60); if (id === 'x_ledger2' && st('ledger') < 20) set('ledger', 20); if (id === 'x_die' && st('bones') < 30) set('bones', 30); });
 topic('corwin', 'Your notes on stone', () => st('notes') === 20 && has('x_spellbook'), ['These are mine. They have been folded. Somebody has been sitting on them. Somebody has added up a column of figures on the back of page nine, and has got it wrong.', 'Sit down there. Take that stone. No, hold it properly, as if you had been introduced. You can ask it for something, but you have to do it slowly, because it has all the time in the world and it can tell when you have not. Like this.'], () => { R.removeItem('x_spellbook'); learn('stoneskin'); learn('fireball'); give('r_stone'); disp('corwin', 20); R.gain('blast', 30); set('notes', 100); });
@@ -271,7 +271,13 @@ on('enter', id => { if (id === 'oak' && st('post') === 0) set('post', 10); });
 // ---------- a tower wants a top ----------
 // Gharro's builder has gone up the Folly with the plans and the only ladder. He says the tower is wrong.
 const supper = () => ['f_pie', 'f_stew', 'f_roast', 'f_grilled', 'f_ham'].find(k => has(k));
-QD.folly = { name: 'A Tower Wants a Top', stages: { 10: "Gharro's builder, Osric Plumb, has gone up the half-built Folly with the plans and the only ladder, and will not come down. Gharro wants him down, or the plans. The door is barred. He can be shouted at from below, or reached by the scaffolding by anyone with the balance for it.",
+function follyGoal() {
+  if (st('folly') === 10) return speakTo('plumb');
+  if (st('folly') !== 20) return null;
+  if (has('x_plans')) return speakTo('thorne', 'ilse');
+  return speakTo('ilse') || (!flag('plansGiven') && speakTo('plumb'));
+}
+QD.folly = { localGoal: follyGoal, name: 'A Tower Wants a Top', stages: { 10: "Gharro's builder, Osric Plumb, has gone up the half-built Folly with the plans and the only ladder, and will not come down. Gharro wants him down, or the plans. The door is barred. He can be shouted at from below, or reached by the scaffolding by anyone with the balance for it.",
   20: () => has('x_plans') ? 'I have the plans for the Folly. Gharro will pay for them. The Warden has not been told what is under the hill.' : 'Osric says the tower is sinking: there is an old squared shaft under the hill, and Gharro chose the hill on purpose. He will not top a tower that stands on a hole. Gharro wants his plans. The Warden might want to hear about the hole. Osric wants sixty coin of back pay, and his supper.',
   100: () => flag('follyEnd') === 'watch' ? 'The Watch has a guard on the hill. Gharro may build upward, and nowhere else.' : 'Gharro has his plans. Whatever is under the tower is his business now.' } };
 topic('thorne', 'Your tower', () => st('folly') === 0, ['I have half a tower. My builder has gone up to the top of the half, and he will not come down again. He has got my plans up there with him, and he has pulled up the ladder.', 'He says that there is something wrong with the tower. I have looked at it, and it is perfectly straight. I think that the trouble is with the man. He has had a disappointment before, and it has made him nervous.', 'Get him to come down, or get him to throw down my plans. I will pay you a hundred and fifty for either one.'], () => set('folly', 10));
@@ -327,7 +333,25 @@ topic('aldous', 'I saw it', () => !!flag('sawThing') && !flag('toldAldous'), ['S
 topic('aldous', 'The rock in the lake', () => !!S.world.found.islet, ['The pearlers used to camp on it. The last of them came back in the middle of the night, with one boot on. He rowed straight up on to the shingle and got out and kept on walking. He grows turnips now, somewhere a long way from any water.', 'I do not go there. I am not frightened, exactly. I would only like to die with my rod in my hand.']);
 on('read', id => { if (id === 'b_chart' && !flag('chart')) { setFlag('chart'); R.journal('A pearler\'s chart marks something heavy on the bed of Dunmere, a little east of his rock. It wants a boat sat still right over it.'); } });
 // ---------- further downstairs: the cellars under the Wrong Cat ----------
-QD.cellars = { name: 'Further Downstairs', stages: {
+function cellarsGoal(c) {
+  if (has('x_sticks')) return speakTo('mags', 'ilse', 'thorne');
+  if (st('cellars') === 10) {
+    if (c.id !== 'cellars') return !flag('cellarKnock') && speakTo('bryn');
+    if (!flag('cellarIn') && !S.world.unlocked.d_cellar) {
+      const odd = speakTo('odd');
+      if (odd) return odd;
+      const gate = c.objs.find(o => o.lockId === 'd_cellar');
+      if (gate) return { text: gate.name, x: gate.x, z: gate.z };
+    }
+    return speakTo('mags');
+  }
+  if (c.id !== 'cellars' || st('cellars') !== 20) return null;
+  const chest = c.objs.find(o => o.cid === 'rathoard' && !o.gone);
+  // Reading the compass must not generate loot or mark an emptied chest.
+  if (chest && (S.world.cont?.[chest.cid] ?? chest.items)?.some(([id,n]) => id === 'x_sticks' && n > 0))
+    return { text: chest.name, x: chest.x, z: chest.z };
+}
+QD.cellars = { localGoal: cellarsGoal, name: 'Further Downstairs', stages: {
   10: () => flag('cellarKnock') ? 'Bryn Holloway sells what he buys to somebody under the Wrong Cat. The hatch behind the inn is on the latch for me. I am to knock twice, then once, and tell the man on the door who sent me.' : 'There are cellars under the Wrong Cat that go a good deal further than the inn does. Somebody down there keeps a gate, and a man to stand at it.',
   20: 'Mags keeps a market under Halwick. A very large rat has her tally sticks in his nest in the lower cellar, past the casks, and she wants them back. She has left it to me what becomes of the rat.',
   30: "I have Mags's tally sticks. Every notch is something sold, and every stick is somebody in Halwick. Mags will pay to have them back. The Warden has wanted them for nine years. Aurelian Gharro would pay the most, and I know what he would do with them.",
@@ -491,7 +515,7 @@ for (const [k, tag, q, ask, done, coin] of [
 topic('qtam', 'The reed you play', () => !flag('windReed'), ['It is a wind-reed. When somebody comes who should not see the lamps, I play it, and the mist comes in off the water. When it is somebody who needs to find them, then I send the mist away again. I have to decide which it is from the way they walk.', 'If you cut me three reeds, from round the lamps, then I will make one for you. They must be green ones. The brown ones have already said everything that they are going to.']);
 topic('qtam', 'Three Mere Reeds', () => !flag('windReed') && has('i_reed', 3), ['These are good. Sit down, it does not take long. You cut it here, and here, and then you have to breathe through it once, without making any sound, so that it knows you.', 'There. Look toward the place where you want the wind to go, and blow, and it will go there. I would not do it in the town, if I were you. They are frightened enough.'], () => { R.removeItem('i_reed', 3); setFlag('windReed'); give('x_windreed'); disp('qtam', 10); });
 // The Drowned Bell (bell.js does the hauling and the ringing)
-QD.bell = { name: 'The Drowned Bell', mark: s => s === 10 ? spot('dock') : s === 20 ? X.bellSpot?.() : s === 30 ? spot('temple') : null, stages: {
+QD.bell = { localGoal: () => st('bell') === 30 && has('x_bell') && speakTo('maren', 'bryn'), name: 'The Drowned Bell', mark: s => s === 10 ? spot('dock') : s === 20 ? X.bellSpot?.() : s === 30 ? spot('temple') : null, stages: {
   10: "Dunmere chapel went into the lake in the flood of '61, bell and all. Widow Harrow says Netmender Aldous knows where it lies, if anybody does.",
   20: 'Aldous says the bell lies off the north-west shore of Dunmere, where the water goes black and his nets catch. A boat sat still over it, and a strong back.',
   30: 'I have the Dunmere bell. It is very heavy. Sister Maren would know what to do with it. Bryn Holloway would know who would buy it.',
@@ -510,7 +534,20 @@ topic('dapple', 'Any post for me?', () => (X.postWaiting?.() || 0) > 0, () => { 
 topic('marta', 'The fair auction', () => !!X.aucOpen?.(), () => X.aucIntro(), null, () => X.aucOpts?.() || []);
 topic('aldous', 'A new sail', () => has('x_newsail') && !flag('newSail'), ['That is Saltmarrow cloth. Feel the weight of it. My father always wanted one of these for her, and there was always something else that had to be paid for.', 'I will rig it tonight, while I can still see my hands. You could sit with me, if you have nothing better to do. You could hold the other end.'], () => { R.removeItem('x_newsail', 1); setFlag('newSail'); disp('aldous', 15); });
 // Down the Race (places.js builds it): Haskett's wheel, Little Wat, the sluice
-QD.race = { name: 'Down the Race', mark: s => s === 10 || s === 30 ? spot('mill') : null, stages: {
+function raceGoal(c) {
+  const stage = st('race'), ask = flag('metWat') && !flag('haskettWord') && !flag('watRest') && npcAlive('haskett');
+  const point = o => o && { x: o.x, z: o.z, text: o.name };
+  if (stage === 30 || ask) {
+    if (c.id === 'millrace') return point(c.objs.find(o => o.to === 'in_mill'));
+    const miller = speakTo('haskett');
+    if (miller || stage === 30) return miller;
+  }
+  if (c.id === 'in_mill') return point(c.objs.find(o => o.to === 'millrace'));
+  if (c.id !== 'millrace') return;
+  if (stage === 10 && !flag('watRest')) return speakTo('wat');
+  return point(c.objs.find(o => o.id === 'sluice'));
+}
+QD.race = { localGoal: raceGoal, name: 'Down the Race', mark: s => [10, 20, 30].includes(s) ? spot('mill') : null, stages: {
   10: "Haskett's wheel has not turned since the flood of '61. Something sits on the sluice in the race under the mill, and he cannot go down to see. There is a trapdoor in the mill floor.",
   20: 'Little Wat, the apprentice the flood took, has let go of the sluice. It wants heaving up.',
   30: "The sluice is up and the race runs. Above, the wheel is turning. Haskett will want to know.",

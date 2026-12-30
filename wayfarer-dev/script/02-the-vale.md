@@ -11811,7 +11811,12 @@ Gd groundHere(vec3 tint){
 - `need·82552d`: I count wrong about once a week. It is always one.
 - `need·c6653b`: About that loaf
 
-### news.js (614 lines)
+### news.js (619 lines)
+- `news·f2df00`: Four Roads from the Vale
+- `news·ac2cfc`: Follow a quest inside Harron’s tower, Haskett’s mill or the cellars under the Wrong Cat. The compass now points to the person or object you need in the room.
+- `news·cc3cc0`: When a lock turns, an extra tap on the last pin does nothing. Old Tom can no longer drop two copies of Ned’s Good Spade.
+- `news·af6fb1`: Casters in the Ossuary can take one short step back between spells. Watch for the opening to close the distance.
+- `news·b678d4`: If you meet someone from home on the road, ask where they went and what has happened since.
 - `news·4b7ef8`: The Net on the Peg
 - `news·ae4ef3`: Take one of Old Hobb’s picture boxes out on Dunmere. When you haul up the drowned bell, watch the water southeast of the boat.
 - `news·aa990e`: After the Vale falls, you can still hire a boat south from the ferry rack at Dunmere. The trip takes eighteen hours each way.

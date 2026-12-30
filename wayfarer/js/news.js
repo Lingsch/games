@@ -3,6 +3,16 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.28.16",
+    "Four Roads from the Vale",
+    [
+      "Follow a quest inside Harron’s tower, Haskett’s mill or the cellars under the Wrong Cat. The compass now points to the person or object you need in the room.",
+      "When a lock turns, an extra tap on the last pin does nothing. Old Tom can no longer drop two copies of Ned’s Good Spade.",
+      "Casters in the Ossuary can take one short step back between spells. Watch for the opening to close the distance.",
+      "If you meet someone from home on the road, ask where they went and what has happened since."
+    ]
+  ],
+  [
     "Build 18.28.15",
     "The Net on the Peg",
     [

@@ -323,7 +323,12 @@ function tick(dt) {
 // the three new quests
 // =====================================================================================================
 // ---- Gharro and the Folly: The Hill's Weight ----
-QD.shore = { name: "The Hill's Weight", mark: s => s === 10 ? (BUILD('hobb') || spot('folly')) : s === 20 ? spot('follyhatch') || spot('folly') : null, stages: {
+function shoreGoal() {
+  if (st('shore') === 10 && !has('x_props')) return Q.speakTo('hobb', 'bryn');
+  if (st('shore') !== 20 || !has('x_props')) return null;
+  return Q.speakTo('ilse', 'thorne') || (npcAlive('plumb') && npcAlive('odd') && Q.speakTo('plumb', 'odd'));
+}
+QD.shore = { localGoal: shoreGoal, name: "The Hill's Weight", mark: s => s === 10 ? (BUILD('hobb') || spot('folly')) : s === 20 ? spot('follyhatch') || spot('folly') : null, stages: {
   10: 'The ground under Halwick is hollow. The old workings go from under the Folly to the cellars of the Wrong Cat, and then on under the square. It has to be shored up before it falls in: it wants twelve pit props, and somebody to set them. Old Hobb has oak. Bryn Holloway says that he can do it for less.',
   20: 'I have a cart of pit props. Somebody has to set them under the town. It could be the Watch, if the Warden can spare the people. It could be Gharro\'s men, who would be quick, and would want something for it. Or it could be Osric Plumb and Big Odd, who know the workings.',
   100: () => ({ watch: 'The Watch set the props under Halwick. It took them a week. The Warden went down with them, every day.', thorne: 'Gharro\'s men set the props under Halwick, in two days. All of them belong to Gharro.', osric: 'Osric Plumb and Big Odd set the props under Halwick, one at a time. Osric tapped each of them, and listened to it, before he would let go.' })[flag('shoreEnd')] || 'The hill has been shored up.' } };
@@ -349,7 +354,7 @@ topic('plumb', 'Shoring the town', () => st('shore') === 20 && has('x_props') &&
   { t: 'Here are the props.', then: setProps('osric', ['Right. We will do them one at a time, and I am going to listen to each of them. I am not going home until I have heard all twelve.'], () => { disp('odd', 10); disp('plumb', 15); }) }, { t: 'Not yet.', then: () => null }]);
 
 // ---- Harron and the hum: Who Holds the Door ----
-QD.door = { name: 'Who Holds the Door', mark: s => s === 10 ? spot('tower') : null, stages: {
+QD.door = { localGoal: () => st('door') === 10 && has('x_wardbook') && Q.speakTo('corwin', 'edda', 'thorne'), name: 'Who Holds the Door', mark: s => s === 10 ? spot('tower') : null, stages: {
   10: 'Harron has given me his ward-book. There is a door under his floor, and he has held it shut for forty years. If he cannot do it any longer then somebody else must, and whoever can read the book can do it. He thinks that it ought to be Edda. He did not sound sure. Gharro has asked about the tower before, and he would pay for anything that was written down about it. Or I could keep the ward myself, if I stay near enough.',
   100: () => ({ edda: 'Edda Fenwick has the ward-book. She read it twice, and then she asked Harron a question, and he had to sit down.', you: 'I look after Harron\'s ward myself. Somebody has to do it every day, and so I have to be here.', thorne: 'I sold Harron\'s ward-book to Gharro.', harron: 'Harron took his book back. He is going to hold the door himself, as he always has.' })[flag('doorEnd')] || 'It has been decided who has the ward-book.' } };
 topic('corwin', 'What is under your floor?', () => st('notes') >= 100 && !st('door') && !st('east1'), ['It is a door. There. I have said it. It was here before the tower was. I built the tower on top of it, so that it would stay shut. I have been holding it for forty years.', 'I am old. I fell asleep, on Tuesday, in my chair, and I do not know for how long. If I cannot do it, then somebody has to. This is the ward. Whoever can read this can hold it. I think that it ought to be Edda. Take it to her, or take it to whoever you think. Do not take it to Gharro. Please.'], () => { give('x_wardbook'); set('door', 10); });
@@ -361,7 +366,22 @@ topic('corwin', 'I will keep the ward myself', () => st('door') === 10 && has('x
   { t: 'Take it back. Hold it yourself.', then: () => { R.removeItem('x_wardbook', 1); setFlag('doorEnd', 'harron'); set('door', 100); return { lines: ['Yes. Well. I always have. Leave it on the table. No, the other table. Good night.'] }; } }, { t: 'Not yet.', then: () => null }]);
 
 // ---- Dunmere and the river: The Flood Mark ----
-QD.flood = { name: 'The Flood Mark', mark: s => { if (s !== 10 && s !== 20) return null; if (s === 20 && !LOW.some(k => !flag('warned_' + k))) return null; const k = LOW.find(q => !flag('warned_' + q) && npcAlive(q)); const e = k && G.ents.find(q => q.key === k && !q.dead); return e ? { x: e.x, z: e.z } : spot('mill'); }, stages: {
+function floodGoal() {
+  const homes = Q.speakTo(...LOW.filter(k => k !== 'haskett' && !flag('warned_' + k)));
+  if (homes || st('flood') !== 20) return homes;
+  return Q.speakTo('aldous', 'thorne', ...(flag('bellHung') ? ['maren'] : []));
+}
+// Use the school door for the map. Mrs. Gubbins's position is local to the room.
+QD.flood = { localGoal: floodGoal, name: 'The Flood Mark', mark: s => {
+  if (s !== 10 && s !== 20) return null;
+  const k = LOW.find(q => !flag('warned_' + q) && npcAlive(q));
+  if (!k) return null;
+  if (k === 'gubbins') return BUILD('school');
+  const e = G.cell?.id === 'vale' && G.ents.find(q => q.key === k && !q.dead && !q.gone);
+  if (e) return { x: e.x, z: e.z };
+  const w = NPCS[k]?.work;
+  return w?.cell === 'vale' ? { x: w.x, z: w.z } : BUILD(NPCS[k]?.home);
+}, stages: {
   10: 'There is a mark on the wall at Haskett\'s mill, from the flood of \'61, and it is as high as a man\'s chest. Dunmere is higher now, by a hand, than it was that spring. Somebody has to tell the people in the low houses: Netmender Aldous at the dock, Widow Harrow, Haskett himself, and Mrs. Gubbins at the old schoolhouse in Little Hollin.',
   20: 'There are enough of the low houses who know. Now somebody has to watch the water. The Temple could ring the Dunmere bell for it, if the bell has been hung. Aldous could keep the Patience ready, at the low dock. Or there is Gharro, who says that he will build a dyke.',
   100: () => ({ bell: 'The Temple is watching for the flood. When the water rises they will ring the Dunmere bell.', boat: 'Aldous has the Patience ready, at the low dock, for when the water comes.', thorne: 'Gharro is building a dyke, along the edge of Dunmere.' })[flag('floodEnd')] || 'Somebody is watching for the flood.' } };

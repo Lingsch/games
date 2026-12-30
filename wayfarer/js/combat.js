@@ -158,7 +158,10 @@ export function kill(e, src) {
   for (const k in gear) {
     if (!ITEMS[gear[k]] || (bare && bare.includes(k)) || (k === 'weapon' && e.unarmed) ||
         (k === 'chest' && X.chestWorn?.(e))) continue;
-    if (e.t === 'npc' || Math.random() < .45) R.putRow(e.loot, gear[k], 1);
+    // A guaranteed drop can also be the weapon on the model (Ned's spade).
+    // Keep the roll in sequence, but leave that item to the loot table alone.
+    if (e.t !== 'npc' && (Math.random() >= .45 || d.loot?.some(([id, chance]) => id === gear[k] && chance === 1))) continue;
+    R.putRow(e.loot, gear[k], 1);
   }
   if (e.t !== 'npc' && !e.robbed) for (const q of X.dropGear?.(e) || []) e.loot.push(q);
   if (e.t === 'npc') {
