@@ -1,5 +1,17 @@
 # Wayfarer | 03 • Gameplay & Engineering
 
+## Build 18.28.13 • December 29, 2026 CT
+
+[Release 5a03755](https://github.com/Lingsch/games/commit/5a037554796d7f37beda57d2c5cbc8d328d9bf2a) · [Test instructions and rollback](https://github.com/Lingsch/games/blob/5a037554796d7f37beda57d2c5cbc8d328d9bf2a/wayfarer-dev/feature-18.28.13.md) · [Pages deployment](https://github.com/Lingsch/games/actions/runs/52663346259)
+
+**Salt Coast.** Two automated Fair Sellsword runs reached the Salt-Warden reward on day 51 using saved progress and retries. The second earned route went from the creator through the day 37 escape, Rose and Brina, Gullsend, Gullwatch, Fort Grimhold, the Merrow Cave and Shellhome. Rowan commissioned The Lantern using materials and 300 coin. He evacuated Gullsend, cleared the siege, kept the Admiral on side, sank four ships, landed at Mourne and defeated Orvane. Reload retained 997 coin after the 800-coin payout, the harbor house, Tidebreaker, the Bone Crown and the title. The Iron Company remained optional. The other two fleet configurations sank three and five ships in staged tests.
+
+**Repairs.** The compass follows the current coast lead through ship construction and return trips. Only the current cell should display its marker. Gorm sells a silver sword and Tamsin has silver arrows. The blue flag on the east quay calls the Kestrel if the captain dies. Siege rosters and fleet casualties survive reloads. A challenge for the throne now needs a real victory and can resume after a loss. The three revised chambers preserve guard counts and defeat keys. The Merrow Mother can heal twice. Her reinforcements and Orvane’s arrive as their health falls.
+
+**Vale and regression.** All 37 staged Vale checks passed, up from 18 on the parent. Ended quests stay closed, deadlines persist through travel, and regional effects follow the loaded slot. Thirteen guide and balance checks plus four siege tests passed. All three earned Cinderlands endings passed again. The pilot buys a sword in Halwick if Sorrel drops armor. The regional runner no longer waits idle through the Hydra’s attacks. Three synthetic slots, 27 named floors and 650 generated layouts passed. The registry checked 8,654 references with zero invalid. The older text scans match the parent, including old warnings. The script export includes the index, coast text and [six title-screen lines in the Vale file](https://github.com/Lingsch/games/commit/b528a358fda43152aa392395bb09ca69cca8fe33). Writing review remains open.
+
+**Next for Gameplay.** Continue the Red Reach from creation, then Thornwild, then the four Vale story routes from their first leads. Track the remaining Makers combats and ranged and magic coast runs independently. Full-scene checks used headless automation, known paths, accelerated waits, disposable saves and retries. The alternate throne and Vale decision tests stage prerequisites. Original player saves, full-art PC timing, physical controllers and Writing and Director approval remain open. Keep 18.29 and 19.0 reserved.
+
 ## Build 18.28.12 • December 29, 2026 CT
 
 [Release 9a6e25f](https://github.com/Lingsch/games/commit/9a6e25fa3cd09be5ebd9f9dd0fedbaa0d4cbc84c) · [Test instructions, results and rollback](https://github.com/Lingsch/games/blob/9a6e25fa3cd09be5ebd9f9dd0fedbaa0d4cbc84c/wayfarer-dev/feature-18.28.12.md) · [Pages deployment](https://github.com/Lingsch/games/actions/runs/52469512686)
@@ -206,7 +218,7 @@ The Ossuary guardian is still the named 208-HP wraith after Wait, blocks descent
 
 ## Current status
 
-**December 29, 2026 CT.** Build 18.28.12 is live on both release branches. See the three eastern outcomes, day 37 escape, world ending, ten new starts and remaining checks above.
+**December 29, 2026 CT.** Build 18.28.13 is live on main and gh-pages. The Salt-Warden route passed. Continue with the Red Reach, Thornwild and ordinary Vale story playthroughs.
 
 ### Previous status through 18.11
 
@@ -413,5 +425,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-28 | [18.28.10](https://github.com/Lingsch/games/commit/c72d0b00507be451832f5fb57fdf35c950e822a2) published. All 243 final scripted floor attempts cleared across three builds. | Gameplay checks PC combat feel and blind discovery in the 18.29 release pass. |
 | 2026-12-28 | [18.28.11](https://github.com/Lingsch/games/commit/3e761fcc906cf7d40f1d8e862e37909957cb83cc) published. Earned eastern ending and restored rewards repeated from creation. | Hardware, other campaign routes, rival succession, world finale and Writing remain open. |
 | 2026-12-29 | [18.28.12](https://github.com/Lingsch/games/commit/9a6e25fa3cd09be5ebd9f9dd0fedbaa0d4cbc84c) published. Three eastern outcomes, the Vale fallback, a world finale and all ten starts passed. | Continue the Salt Coast, Red Reach, Thornwild, Vale choices and combat finales. Hardware, original saves and Writing remain open. |
+| 2026-12-29 | [18.28.13](https://github.com/Lingsch/games/commit/5a037554796d7f37beda57d2c5cbc8d328d9bf2a) published on main and gh-pages. Two Salt-Warden completions, three eastern endings, four Vale triggers and fleet recovery passed. | Gameplay owns the Red Reach, Thornwild and Vale runs. Writing reviews the script. Director, hardware and player saves remain open. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
