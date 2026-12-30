@@ -27,7 +27,8 @@ const lounges=[
 export function makeRoom(floor){
  if(rooms.has(floor))return rooms.get(floor);
  const first=end[floor-1]+1,last=end[floor],stations=[],posts=[],obstacles=[];
- const room={floor,first,last,left:-7,right:7,near:-6,far:0,stations,posts,obstacles};
+ const spots=[],fixtures=[];
+ const room={floor,first,last,left:-7,right:7,near:-6,far:0,stations,posts,obstacles,spots,fixtures};
  function place(cx,cz,degrees,side){
    const id=first+stations.length,yaw=wrap(degrees*pi/180),sn=Math.sin(yaw),cs=Math.cos(yaw);
    const d=side*(id===last?.69:.64);
@@ -45,6 +46,23 @@ export function makeRoom(floor){
    place(.10,4.24,181,-1);
    place(1.75,1.87,-155,1);
    place(2.37,8.81,-153,1);
+   // Both passages face the entrance. Target the near edge of the bar or
+   // the open threshold, not the solid cabinet behind the glass.
+   function spot(key,id,side,title){
+     spots.push({key,id,title,x:side*4.12,y:1.98,z:4.28,w:1.78,h:2.22,ax:0,az:-1,
+       sign:{x:side*2.32,y:3.78,z:2.1,w:2.12,h:.64}});
+   }
+   spot('mirror',4,1,'Bar mirror');
+   spot('hatch',3,-1,'Service hatch');
+   function fixture(x,z,width,depth){
+     const box={x,z,w:width/2,h:depth/2,cs:1,sn:0};
+     fixtures.push(box);obstacles.push(box)
+   }
+   // A return on the bar leaves a walkable alley along the outer wall.
+   fixture(4.12,4.8,2.78,1);
+   fixture(5.22,3.7,.58,2.2);
+   // An open 1.74 m doorway between the two sides of the service lift.
+   for(const side of [-1,1])fixture(-4.12+side*1.18,4.7,.62,.78);
  }else{
    let bay=0,far=-Infinity;
    while(first+stations.length<last){
@@ -70,6 +88,10 @@ export function landing(room,id){
  // The starting view frames a group of machines. Selecting an individual
  // cabinet on the map uses approach() instead of changing this composition.
  return {x:0,z:room.floor===1?-3.91:-4.1,yaw:0,pitch:-.072,layout}
+}
+export function spotApproach(room,spot){
+ if(!room.spots.includes(spot))return landing(room);
+ return {x:spot.x,z:spot.z-2.08,yaw:0,pitch:.096,layout}
 }
 export function approach(room,id){
  const s=room.stations[id-room.first];
@@ -108,7 +130,7 @@ function resolve(room,p){
   let adjusted=false;
   for(const o of room.obstacles){
    const x=p.x-o.x,z=p.z-o.z;
-   if(Math.abs(x)>1.5||Math.abs(z)>1.5)continue;
+   if(Math.abs(x)>1.7||Math.abs(z)>1.5)continue;
    if(o.r){
     const d=Math.hypot(x,z),r=o.r+body;
     if(d<r){p.x=o.x+(d?x/d:1)*r;p.z=o.z+(d?z/d:0)*r;adjusted=true}

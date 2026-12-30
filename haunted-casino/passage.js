@@ -33,14 +33,14 @@ const remarks=[
 ];
 import {face,ready} from './toppers.js?v=140';
 import {livery} from './livery.js?v=140';
-import {makeRoom,approach,locate,move,nearby,clamp,wrap,visible} from './room.js?v=140';
+import {makeRoom,approach,spotApproach,locate,move,nearby,clamp,wrap,visible} from './room.js?v=150';
 const pad=n=>String(n).padStart(3,'0');
 const get=id=>document.getElementById(id);
 const set=(el,v)=>{if(el.textContent!==v)el.textContent=v};
-const bearing=(p,s)=>Math.atan2((s.x+s.nx)/2-p.x,(s.z+s.nz)/2-p.z);
-const distance=(p,s)=>Math.hypot((s.x+s.nx)/2-p.x,(s.z+s.nz)/2-p.z);
+const bearing=(p,s)=>Math.atan2((s.x+(s.nx??s.x))/2-p.x,(s.z+(s.nz??s.z))/2-p.z);
+const distance=(p,s)=>Math.hypot((s.x+(s.nx??s.x))/2-p.x,(s.z+(s.nz??s.z))/2-p.z);
 const keys=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight']);
-export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,inspect}){
+export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,inspect,found,discover,knock}){
  const screen=get('walkway'),stick=get('stick'),nub=get('nub'),go=get('go'),back=get('stepback'),line=get('line');
  const arrow=get('bearing'),compass=get('compass'),map=get('plan'),tip=get('walkingHelp');
  let canvas=get('aisle'),path,room,info,focus,other,opened=false,scene=null,loading=false,soft=false;
@@ -91,8 +91,23 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
  }
  const pressed=new Set();
  const blocked=()=>!opened||document.hidden||panel.open||!map.hidden;
- const interact=()=>nearby(room,path,Math.atan(1/Math.min(1.65,1.55*height/width)));
- const pinned=()=>room.stations[path.pin-room.first];
+ const legend=get('mapKey'),originalKey=legend.innerHTML;
+ const pinId=o=>o.key||o.id;
+ const places=()=>room.stations.concat(room.spots);
+ const pinned=()=>typeof path.pin==='string'?room.spots.find(o=>o.key===path.pin):room.stations[path.pin-room.first];
+ let atHatch=false;
+ function interact(){
+   const half=Math.atan(1/Math.min(1.65,1.55*height/width));
+   const guest=nearby(room,path,half);
+   for(const o of room.spots){
+     const d=distance(path,o);
+     if(d>2.65)continue;
+     const angle=Math.abs(wrap(bearing(path,o)-path.yaw));
+     if(d>.57&&(angle>half+.15||(guest&&angle>Math.abs(wrap(bearing(path,guest)-path.yaw)))))continue;
+     if(visible(room,path,o.x,o.z))return o
+   }
+   return guest
+ }
  const activeCount=()=>room.stations.reduce((sum,o)=>sum+Number(describe(o.id).open),0);
  const chat=()=>path.chat?room.stations[path.chat-room.first]:null;
  function labels(now=performance.now(),force=true){
@@ -104,7 +119,7 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
      arrow.style.transform='rotate('+Math.round(wrap(bearing(path,dest)-path.yaw)*180/Math.PI)+'deg)';
      if(force||now>=nextHud){
        nextHud=now+98;
-       set(metres,'#'+pad(dest.id)+' · '+distance(path,dest).toFixed(1)+' m')
+       set(metres,(dest.key?dest.title:'#'+pad(dest.id))+' · '+distance(path,dest).toFixed(1)+' m')
      }
    }
    if(station){
@@ -124,14 +139,29 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
    }
    if(!stamp)stamp=now;
    if(!tip.hidden&&(steps>1.6||now-stamp>6500))tip.hidden=true;
+   const hatch=room.spots.find(o=>o.key==='hatch');
+   if(hatch){
+     const d=distance(path,hatch);
+     if(d>4.3)atHatch=false;
+     if(d<3.65&&!atHatch&&!blocked()){
+       atHatch=true;
+       if(!muted()&&!found(hatch.id))knock()
+     }
+   }
    const candidate=interact();
    if(!force&&validLabel&&candidate===other)return;
    validLabel=true;other=candidate;
+   go.classList.toggle('near',!!other);
+   if(other?.key){
+     set(nearName,other.title+(found(other.id)?' · Sketch filed':''));
+     set(go,found(other.id)?'Look again':other.key==='mirror'?'Look in mirror':'Check hatch');
+     go.ariaLabel=go.textContent+' · '+other.title;
+     return
+   }
    const person=other&&describe(other.id);
    set(nearName,other?'#'+pad(other.id)+' · '+person.title+(person.cleared?' · Cleared':person.open?'':' · Locked'):
-     dest?describe(dest.id).title:activeCount()+' open · Your choice');
-   set(go,other?(other.kind<0?'Inspect':'Talk'):dest?'Face #'+pad(dest.id):'Browse floor');
-   go.classList.toggle('near',!!other);
+     dest?dest.title||describe(dest.id).title:activeCount()+' open · Your choice');
+   set(go,other?(other.kind<0?'Inspect':'Talk'):dest?.key?'Face pin':dest?'Face #'+pad(dest.id):'Browse floor');
    go.ariaLabel=other?go.textContent+' at #'+pad(other.id):go.textContent;
  }
  async function start(useSoftware=false){
@@ -143,7 +173,7 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
        const node=canvas.cloneNode(false);canvas.replaceWith(node);canvas=node;
        soft=true;configure(mode);
      }
-     const renderer=useSoftware?await import('./software.js?v=140'):await import('./walk.js?v=140');
+     const renderer=useSoftware?await import('./software.js?v=150'):await import('./walk.js?v=150');
      scene=await renderer.floorView(canvas,mobile||mode==='fast');
      if(!useSoftware)canvas.addEventListener('webglcontextlost',e=>{
         e.preventDefault();scene=null;start(true)
@@ -175,7 +205,7 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
      pitch=Math.atan2(speaker.kind>=4?.16:0,Math.hypot(dx,dz))-.085
    }
    scene.draw({room,x:path.x,y:1.53+bob,z:path.z,yaw,pitch,t:fast?0:tm/1000,
-     target:pinned()?.id||0,won:info.won,talking:path.chat||0,cast:info.cast,quality:scale,moving,lowPower,aspect:width/height});
+     target:pinned()?.key?0:pinned()?.id||0,won:info.won,talking:path.chat||0,cast:info.cast,quality:scale,moving,lowPower,aspect:width/height});
    painted=moving?clock:0;drawCost=performance.now()-tm;
    needsStill=moving;
  }
@@ -225,7 +255,7 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
  function turnToward(){
    const dest=pinned();if(!dest)return openMap();
    path.chat=0;path.yaw=bearing(path,dest);
-   path.pitch=-Math.atan2(.42,Math.max(1.3,distance(path,dest)));
+   path.pitch=dest.key ? .055 : -Math.atan2(.42,Math.max(1.3,distance(path,dest)));
    labels();refresh();save()
  }
  function act(){
@@ -241,6 +271,7 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
    }
    const item=interact();
    if(!item)return turnToward();
+   if(item.key)return discover(item.id);
    path.chat=item.id;needsStill=false;labels();refresh();save()
  }
  function leave(){
@@ -253,6 +284,9 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
    const same=opened&&path===route&&info.cast===details.cast&&room.floor===details.floor;
    if(same){if(changed||needsStill)refresh();return}
    path=route;info=details;room=makeRoom(details.floor);
+   atHatch=false;
+   tip.querySelector('.fine').textContent='WASD to walk · Drag to look · Click a machine'+(room.spots.length?' or sign':'');
+   tip.querySelector('.coarse').textContent=room.spots.length?'Tap a machine or follow a lit sign':'Tap a machine or walk up to a guest';
    focus=room.stations[path.id-room.first];
    locate(room,path);
    if(path.chat===true)path.chat=focus.id;
@@ -274,7 +308,7 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
  let selected,unit,tx,ty;
  function visit(o,talk=false){
    stop();
-   Object.assign(path,approach(room,o.id),{chat:talk?o.id:0,pin:0});
+   Object.assign(path,o.key?spotApproach(room,o):approach(room,o.id),{chat:talk?o.id:0,pin:0});
    labels();refresh();save()
  }
  function openMap(){
@@ -283,7 +317,27 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
    stop();map.hidden=false;
    selected=pinned()||room.stations.find(o=>describe(o.id).open)||focus;
    set(get('planTitle'),'Floor '+room.floor+' · '+activeCount()+' open');
+   legend.classList.toggle('places',!!room.spots.length);
+   legend.innerHTML=room.spots.length?room.spots.slice().reverse().map(o=>
+     '<button data-place="'+o.key+'">'+(found(o.id)?'✓ ':o.key==='mirror'?'◇ ':'▤ ')+o.title+'</button>').join(''):originalKey;
    paintMap(true);get('returnFromMap').focus({preventScroll:true})
+ }
+ // The same marks are used on the map and on the selected destination card.
+ function landmark(g,o,x,y,r,active){
+   const bar=o.key==='mirror';
+   g.save();g.translate(x,y);g.scale(r,r);
+   g.fillStyle=bar?'#642036':'#104039';g.lineWidth=active ? .19 : .1;
+   g.strokeStyle=active?'#fff3c9':bar?'#ffab90':'#93e9ce';
+   g.beginPath();g.arc(0,0,1,0,Math.PI*2);g.fill();g.stroke();
+   g.lineWidth=.1;g.beginPath();
+   if(bar){
+     g.ellipse(0,-.1,.41,.53,0,0,Math.PI*2);
+     g.moveTo(-.17,-.1);g.lineTo(.11,-.38);g.moveTo(-.13,.54);g.lineTo(.13,.54)
+   }else{
+     g.rect(-.56,-.49,1.12,.98);
+     for(const m of [-.21,0,.21]){g.moveTo(-.37,m);g.lineTo(.37,m)}
+   }
+   g.stroke();g.restore()
  }
  function paintMap(center){
    const view=get('planBody'),grid=get('floorMap');
@@ -292,7 +346,7 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
    // Keep the whole Lobby in view in either orientation. Longer floors scroll.
    if(room.floor===1){
      grid.style.height='80vh';
-     unit=Math.min(unit,Math.max(16,(view.clientHeight-2)/deep))
+     unit=Math.min(unit,Math.max(13,(view.clientHeight-2)/deep))
    }
    grid.width=2*Math.round(unit*wide);grid.height=2*Math.round(unit*deep);
    grid.style.width=grid.width/2+'px';grid.style.height=grid.height/2+'px';
@@ -305,6 +359,13 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
    for(let z=room.near;z<room.far;z+=1)for(let j=-3;j<=3;j++){
      const x=tx(j),y=ty(z);g.fillStyle='#9852376b';
      g.beginPath();g.moveTo(x,y-3);g.lineTo(x+2,y);g.lineTo(x,y+3);g.lineTo(x-2,y);g.fill()
+   }
+   for(const q of room.fixtures){
+     g.fillStyle='#805539';g.fillRect(tx(q.x-q.w),ty(q.z+q.h),2*q.w*unit,2*q.h*unit)
+   }
+   for(const o of room.spots){
+     landmark(g,o,tx(o.x),ty(o.z),Math.max(10,unit*.61),o===selected);
+     legend.querySelector('[data-place="'+o.key+'"]').setAttribute('aria-pressed',o===selected)
    }
    for(const col of room.posts){
     g.beginPath();g.arc(tx(col.x),ty(col.z),unit*.43,0,Math.PI*2);
@@ -330,28 +391,41 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
    const id=selected.id,n=describe(id),{crest,light}=livery(id);
    const sign=get('mapSign').getContext('2d');
    sign.clearRect(0,0,192,128);
-   if(!face(sign,crest,0,0,192,128))ready(crest).then(()=>{if(selected.id===id)face(sign,crest,0,0,192,128)});
-   get('seatName').style.color=light;
-   set(get('seatName'),'#'+pad(id)+' · '+n.title);
-   set(get('seatType'),n.machine+(n.cleared?' · Cleared':n.boss?' · Boss':''));
-   set(get('seatTerms'),n.cleared?(id===1?'Gate open':'Crew seat'):!n.open?'Locked · Clear the other seats first':id===666?'Final contract':n.stake+' bet · '+n.chance+' bonus · '+n.pot+' pot');
-   set(get('pinSeat'),id===path.pin?'Unpin':'Pin');
-   set(get('planNext'),'Visit #'+pad(id));
+   if(selected.key){
+     landmark(sign,selected,96,64,54,false);
+     get('seatName').style.color=selected.key==='hatch'?'#99e6c4':'#ffb294';
+     set(get('seatName'),selected.title);
+     set(get('seatType'),selected.key==='hatch'?'Service passage':'Behind the EXIT sign');
+     set(get('seatTerms'),found(id)?'Sketch filed · #'+pad(id):'Optional · Free to explore');
+     set(get('planNext'),'Visit')
+   }else{
+     if(!face(sign,crest,0,0,192,128))ready(crest).then(()=>{if(!selected.key&&selected.id===id)face(sign,crest,0,0,192,128)});
+     get('seatName').style.color=light;
+     set(get('seatName'),'#'+pad(id)+' · '+n.title);
+     set(get('seatType'),n.machine+(n.cleared?' · Cleared':n.boss?' · Boss':'')+(found(id)?' · Sketch filed':''));
+     set(get('seatTerms'),n.cleared?(id===1?'Gate open':'Crew seat'):!n.open?'Locked · Clear the other seats first':id===666?'Final contract':n.stake+' bet · '+n.chance+' bonus · '+n.pot+' pot');
+     set(get('planNext'),'Visit #'+pad(id))
+   }
+   set(get('pinSeat'),pinId(selected)===path.pin?'Unpin':'Pin');
    if(center)view.scrollTop=ty(selected.z)-view.clientHeight*.5
  }
  function closeMap(){
    map.hidden=true;labels();refresh()
  }
  function cycle(dir){
-   const seats=room.stations;
+   const seats=places();
    selected=seats[(seats.indexOf(selected)+dir+seats.length)%seats.length];paintMap(true)
  }
  go.onclick=act;back.onclick=leave;compass.onclick=turnToward;
  get('mapButton').onclick=openMap;get('returnFromMap').onclick=closeMap;
+ legend.onclick=e=>{
+   const dest=room.spots.find(o=>o.key===e.target.dataset.place);
+   if(dest){selected=dest;paintMap(true)}
+ };
  get('floorMap').onclick=e=>{
    const bounds=e.currentTarget.getBoundingClientRect();
    let best=unit*1.32,hit;
-   for(const o of room.stations){
+   for(const o of places()){
      const d=Math.hypot(e.clientX-bounds.left-tx(o.x),e.clientY-bounds.top-ty(o.z));
      if(d<best){hit=o;best=d}
    }
@@ -359,7 +433,7 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
  };
  get('nextPlace').onclick=()=>cycle(1);
  get('prevPlace').onclick=()=>cycle(-1);
- get('pinSeat').onclick=()=>{path.pin=path.pin===selected.id?0:selected.id;closeMap();save()};
+ get('pinSeat').onclick=()=>{path.pin=path.pin===pinId(selected)?0:pinId(selected);closeMap();save()};
  get('planNext').onclick=()=>{closeMap();visit(selected)};
  // Tap a cabinet or guest in the actual 3D view. Use the camera's projection
  // and exclude objects behind the player and behind intervening fixtures.
@@ -367,6 +441,21 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
    const box=canvas.getBoundingClientRect(),x=e.clientX-box.left-width/2,y=height/2-e.clientY+box.top;
    const f=.5*Math.min(1.55*height,1.65*width);
    const c=Math.cos(path.yaw),s=Math.sin(path.yaw),cp=Math.cos(path.pitch),sp=Math.sin(path.pitch);
+   // The overhead signs sit above the cabinets. On the floor check line of
+   // sight before treating a tap as an inspection of the actual fixture.
+   for(const o of room.spots){
+     for(const a of [o.sign,o]){
+       if(path.z>a.z&&!(a===o&&o.key==='hatch'))continue;
+       const dx=a.x-path.x,dz=a.z-path.z,dy=a.y-1.53,z=dx*s+dz*c;
+       const depth=z*cp+dy*sp;
+       if(depth<.2||depth>12)continue;
+       const u=f/depth,ax=(dx*c-dz*s)*u,ay=(dy*cp-z*sp)*u;
+       if(Math.abs(x-ax)>a.w*u/2+4||Math.abs(y-ay)>a.h*u/2+5)continue;
+       if(a===o&&!visible(room,path,o.x,o.z))continue;
+       if(a===o.sign||interact()!==o)visit(o);
+       paint();discover(o.id);return
+     }
+   }
    let best=Infinity,pick=null;
    for(const o of room.stations){
     for(const [px,pz,h,r] of [[o.x,o.z,1.26,.71],[o.nx,o.nz,.92,.42]]){
@@ -388,7 +477,16 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
    sx=x*ratio;sy=-y*ratio;
    nub.style.transform='translate('+(sx*range)+'px,'+(-sy*range)+'px)';refresh()
  }
+ // Open scenes on the completed click, so a phone's synthesized click
+ // cannot land on a button in the newly opened dialog.
+ let pendingTap=false;
+ screen.addEventListener('click',e=>{
+   if(!pendingTap)return;
+   pendingTap=false;
+   if(!blocked()&&!path.chat&&(e.target===screen||e.target===canvas))pick(e)
+ });
  screen.addEventListener('pointerdown',e=>{
+   pendingTap=false;
    if(blocked()||e.button!==0||path.chat)return;
    if(stick.contains(e.target)&&thumb==null){
      thumb=e.pointerId;screen.setPointerCapture(thumb);stick.classList.add('held');useStick(e)
@@ -414,7 +512,7 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
    else if(look&&look.id===e.pointerId){
      tap=e.type==='pointerup'&&look.d<6&&thumb==null;look=null
    }else return;
-   if(tap&&!blocked())return pick(e);
+   if(tap&&!blocked()){pendingTap=true;return}
    refresh();if(thumb==null&&!look)save()
  }
  for(const key of ['pointerup','pointercancel','lostpointercapture'])screen.addEventListener(key,up);
@@ -447,5 +545,8 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
    if(!document.hidden)refresh()
  }).observe(screen);
  document.addEventListener('visibilitychange',()=>{if(!opened)return;if(document.hidden)stop();else refresh()});
- return {show,hide,resume:()=>{if(changed||needsStill)refresh()},active:()=>opened,browsing:()=>opened&&(!!path.chat||!map.hidden),act,stop,paint,select,report,mode:()=>mode}
+ function toSeat(id){
+   if(opened&&room.floor===1&&(id===2||id===4))visit(room.stations[id-room.first])
+ }
+ return {show,hide,toSeat,resume:()=>{if(opened)labels();if(changed||needsStill)refresh()},active:()=>opened,browsing:()=>opened&&(!!path.chat||!map.hidden),act,stop,paint,select,report,mode:()=>mode}
 }

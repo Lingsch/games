@@ -1,4 +1,5 @@
 import {undead} from './undead.js?v=080';
+import {lobbyArt,lobbyTiles,paintLobby} from './lobby-art.js?v=150';
 import {sculpt,panels,paintStation,crests,face,crestPlate,enamel} from './aisle-art.js?v=140';
 
 // The fallback uses the same camera and world units as the GPU renderer.
@@ -151,7 +152,7 @@ export async function floorView(canvas){
     plates.set(s.id,faces);
     return faces
   }
-  const groups=[],flames=[],figures=new Map();
+  const groups=[],flames=[],figures=new Map(),scenery={},exitSigns=[];
   let batch;
   function start(x,z,yaw=0,radius=2){
     batch={x,z,c:cos(yaw),s:sin(yaw),radius,faces:[]};groups.push(batch);
@@ -239,7 +240,7 @@ export async function floorView(canvas){
     }
   }
   function architecture(model){
-    groups.length=flames.length=0;room=model.room;plates.clear();finishes.delete(gloss);
+    groups.length=flames.length=exitSigns.length=0;room=model.room;plates.clear();finishes.delete(gloss);
     for(let z=room.near;z<room.far;){
       const d=z===room.near?3.5:Math.min(5,room.far-z);
       vault(z,d);z+=d;
@@ -296,6 +297,18 @@ export async function floorView(canvas){
       }
     }
     for(const p of room.posts)shadow(p.x,p.z,1.24,1.19);
+    if(room.floor===1){
+      for(const f of room.fixtures)shadow(f.x,f.z,f.w+.71,f.h+.77);
+      for(const key of lobbyTiles)if(!scenery[key]){
+        pen.save();pen.scale(.5,.5);paintLobby(pen,key);pen.restore();scenery[key]=texture()
+      }
+      start(0,0,0,9);
+      lobbyArt(room,(n,key,a,b,c,d,side)=>{
+        const tex=scenery[key];
+        quad(n,tex,a,b,c,d,1,1,side);
+        if(key==='exit'||key==='return')exitSigns.push({face:batch.faces.at(-1),tex,dim:tinted(tex,0xbebebe)})
+      },(x,y,z,r,n)=>flames.push([x,y,z,'#'+n.toString(16).padStart(6,'0')]))
+    }
     cabinetStart=groups.length;torchCount=flames.length;
     setTarget(model.target,model.won||[]);
   }
@@ -397,6 +410,7 @@ export async function floorView(canvas){
       pixels=new Uint32Array(image.data.buffer);
     }
     f=h*Math.min(1.55,1.65*aspect)*.5;
+    for(const sign of exitSigns)sign.face[1]=(model.t+2)%7.5<.18?sign.dim:sign.tex;
     depth.fill(0);pixels.fill(0xff161315);
     for(const group of groups){
       if(!visible(group.x,group.z,group.radius))continue;

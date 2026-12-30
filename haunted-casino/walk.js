@@ -1,5 +1,6 @@
 import {sculpt,panels,paintStation,crests,face,crestPlate,enamel} from './aisle-art.js?v=140';
 import {undead} from './undead.js?v=080';
+import {lobbyArt,lobbyTiles,paintLobby} from './lobby-art.js?v=150';
 
 // A short vaulted gallery. Units are metres, with +z into the hall.
 export async function floorView(canvas,compact=false){
@@ -42,6 +43,10 @@ export async function floorView(canvas,compact=false){
       }
       if(mark.x>0.)rgb*=abs(mark.x-target)<.5?vec3(1.12,1.1,1.08):vec3(1.);
       if(mark.x<0.&&abs(mark.x+target)<.5)rgb=vec3(1.58,1.16,.55)*(1.+.1*sin(time*4.));
+      if(mark.x< -999.){
+        float cycle=mod(time+2.,7.5);
+        if(cycle<.18)rgb*=.61+cycle*2.;
+      }
       vec3 a=v-eye;
       float z=camera.x*a.z+camera.y*a.x;
       vec3 d=vec3(camera.x*a.x-camera.y*a.z,camera.z*a.y-camera.w*z,camera.z*z+camera.w*a.y);
@@ -189,8 +194,12 @@ export async function floorView(canvas,compact=false){
   // Reserve five rows for at most forty fixtures. Only their glass changes
   // on floor transitions. The rest of the atlas stays resident on the GPU.
   function tile(i){return [224*(i%8),512+224*(i>>3)]}
+  const scenery={};
   function paintFloor(room){
     crowns.length=0;
+    // Reset the shared section when switching between the Lobby's signs
+    // and a full machine sheet. Otherwise the mipmaps mix their borders.
+    if(room.floor===1||previous?.floor===1)p.clearRect(0,512,1792,1128);
     p.clearRect(0,1640,1792,408);
     let j=0;
     for(const station of room.stations){
@@ -205,6 +214,14 @@ export async function floorView(canvas,compact=false){
       p.save();p.translate(x,y);p.scale(.875,.875);
       paintStation(p,s.id,room.floor,s.id===room.last);p.restore()
     }
+    // Keep the signs' texel density close to square. A stretched square
+    // selects too coarse a mip level for the lettering on a narrow phone.
+    if(room.floor===1)lobbyTiles.forEach((key,i)=>{
+      const x=270*(i%6),y=758+270*Math.floor(i/6);
+      const h=key==='stripes'?32:['mirror','grate','bottles','oak','lift'].includes(key)?256:80;
+      scenery[key]=[x,y,256,h];
+      p.save();p.translate(x,y);p.scale(1,h/256);paintLobby(p,key);p.restore()
+    });
     gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,atlas);
     gl.generateMipmap(gl.TEXTURE_2D);
   }
@@ -415,6 +432,15 @@ export async function floorView(canvas,compact=false){
         const a=[(rnd()-.5)*12,.18+rnd()*4.09,z+(rnd()-.5)*5];
         quad(a,a,a,a,flare,[2.3,1.22,.45],0,.011+rnd()*.043);
       }
+    }
+    if(room.floor===1){
+      const rgb=(n,v)=>[v*(n>>16)/255,v*(n>>8&255)/255,v*(n&255)/255];
+      for(const f of room.fixtures)plane(f.x,.029,f.z,f.w*2+1.3,f.h*2+1.6,shadow,.86);
+      for(const s of room.spots)plane(s.x,.032,s.z-.35,2.92,2.44,flare,s.key==='hatch'?[.09,.41,.62]:[.55,.079,.095]);
+      lobbyArt(room,(n,key,a,b,c,d)=>{
+        const exit=key==='exit'||key==='return',sign=exit||key==='service';
+        quad(a,b,c,d,key?scenery[key]:plain,rgb(n,sign?1.04:key?1.14:1),exit?-1000:0)
+      },(x,y,z,r,n)=>glow(x,y,z,r,rgb(n,.49)));
     }
     room.stations.forEach(station);
     let length=0;
