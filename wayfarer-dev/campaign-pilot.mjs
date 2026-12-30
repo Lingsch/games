@@ -5,10 +5,11 @@ import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {planPath} from './delve-walk.mjs';
 import './scene-fixture.mjs';
-export async function pilot({west=false,coast=west,slot=readFileSync(0,'utf8')}={}){
+export async function pilot({south=false,west=south,coast=west,slot=readFileSync(0,'utf8')}={}){
 const elem=document.createElement;
 document.createElement=tag=>{
  const el=elem(tag);
+ if(south&&tag==='canvas')el.toDataURL=()=>''; // No raster data in the test browser.
  if(tag==='template'){
    const node=el.content.firstChild;
    node.contains=()=>true;
@@ -38,6 +39,7 @@ for(const name of ['quests','screens','grades','magic','saltplaces','seadungeons
 
 if(west)for(const name of ['westlife','shops','supplies','realms'])await import(root+name+'.js');
 else if(coast)for(const name of ['saltfleet','saltcomp','saltside','saltguilds','shops','supplies','realms'])await import(root+name+'.js');
+if(south)for(const name of ['bell','picto','homes'])await import(root+name+'.js');
 const {Q}=await import(root+'quests.js');
 const {NPCS}=await import(root+'people.js');
 const {mulberry32}=await import(root+'core.js');
@@ -48,7 +50,7 @@ globalThis.fetch=async url=>{
   if (!String(url).startsWith(new URL('../wayfarer/art/props/',import.meta.url).href)) return fallback(url);
   try{return new Response(await readFile(fileURLToPath(url)))}catch{return fallback(url)}
 };
-await Promise.all((west?['deep','deep2','west']:coast?['deep','deep2','coast','sea']:['deep','deep2']).map(k=>loadProps(k)));
+await Promise.all((south?['deep','deep2','south','town_landing','town_itzala','town_moontemple']:west?['deep','deep2','west']:coast?['deep','deep2','coast','sea']:['deep','deep2']).map(k=>loadProps(k)));
 assert.ok(hasProp('w_pier'),'Dungeon prop packs required');
 const D=X.delveTest.DELVE, debug=process.env.TRACE, unsteady=!!process.env.UNSTEADY;
 const dt=.05, pos=o=>[+o.x.toFixed(1),+o.z.toFixed(1)], blank=()=>({mx:0,my:0,camDX:0,camDY:0,zoom:0});
@@ -110,7 +112,7 @@ function encounter(foe,foes) {
     Gm.toggleLock();
     if(G.lockOn&&(!C.hostile(G.lockOn,p)||G.cell.col.blocksBlow(p,G.lockOn)))Gm.toggleLock();
   }
-  const duel=west?(G.cell.id==='deepcut'||Q.st('west9')===10):coast&&['mournkeep','seacave'].includes(G.cell.id);
+  const duel=south?(['steps','thronedeep'].includes(G.cell.id)||Q.st('south7')===10):west?(G.cell.id==='deepcut'||Q.st('west9')===10):coast&&['mournkeep','seacave'].includes(G.cell.id);
   const caster=duel&&foes.find(e=>e.act?.name==='cast'&&e.act.tgt===p&&!e.act.done&&range(p,e)<7);
   if(caster){
     const impact=caster.act.dur*caster.act.hitU-caster.act.t;
@@ -224,7 +226,7 @@ function walk(o,reach=1.4,focus=false,stop=null){
       }
       // A roll or a shove can leave us touching a prop at a corner.
       // Find open ground a step away, walk there, and try plotting again.
-      if(!path&&(c.dv||west&&c.dungeon)&&replans<4){
+      if(!path&&(c.dv||west&&c.dungeon||south)&&replans<4){
         let angle,score=-Infinity;
         for(let i=0;i<16;i++){
           const a=i*Math.PI/8,q={x:p.x+Math.sin(a)*1.65,z:p.z+Math.cos(a)*1.65};
@@ -258,7 +260,7 @@ function walk(o,reach=1.4,focus=false,stop=null){
 }
 const obj=s=>G.cell.objs.find(o=>o.id===G.cell.id+'_'+s);
 function use(o){
-  assert.ok(o,'missing object');walk(o,o.t?2.25:west&&o.kind==="well"?2.16:Math.min(1.45,(o.r||1.8)-.18),true);
+  assert.ok(o,'missing object');walk(o,o.t?2.25:south&&o.kind==="waystone"?2.35:west&&o.kind==="well"?2.16:Math.min(1.45,(o.r||1.8)-.18),true);
   const f=focusFor(o);
   assert.ok(f,'interaction out of range'); G.focus=f;Gm.interact();
 }

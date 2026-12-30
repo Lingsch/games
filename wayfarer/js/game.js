@@ -644,7 +644,16 @@ function boatFrame(dt) {
 export const SUNK = { x: -26, z: 320 };
 function haulUp() {
   const p = G.player; if ((G.boatV || 0) > 1) { X.toast?.('That was too fast. The boat has to be quite still, just over it.', 'warn'); return; }
-  { const b = S.world.boat; if (b && X.sunkNear?.(b.x, b.z)) { X.haulSunk?.(); return; } }      // the drowned bell, and whatever else is down there
+  { const b = S.world.boat; if (b && X.sunkNear?.(b.x, b.z)) {
+      X.haulSunk?.();
+      // The bell gives a photographer one predictable sighting in daylight.
+      // The ordinary night, fishing and treasure encounters remain available.
+      if (!thing && !thingDue && !X.hasPic?.('thing') && S.quests.proof?.st !== 100) {
+        thingDue = { t: 2.5, x: b.x + 10, z: b.z + 6, say: 'An eye breaks the surface beside the boat.' };
+        X.toast?.('The bell rings against the hull. Bubbles rise southeast of the boat.', 'quest');
+      }
+      return;
+    } }      // the drowned bell, and whatever else is down there
   if (!S.world.flags.hauled) { S.world.flags.hauled = 1; V.splash(p.x + 1, G.cell.water ?? 0, p.z, 14); X.sfx?.('splash'); R.gain('athletics', 20); R.journal('I got the pearler\'s box up from the bed of Dunmere. He was right about it. It is very heavy.'); X.toast?.('You pull it up, hand over hand. It is green, and it is very heavy.', 'quest'); thingDue = { t: 1.4, x: p.x + Math.sin(p.yaw + 1.9) * 9, z: p.z + Math.cos(p.yaw + 1.9) * 9, say: 'Something comes up after it, to see who has taken it.' }; }
   X.container?.({ kind: 'container', cid: 'sunkchest', loot: 'chestGood', name: 'The Heavy One', x: SUNK.x, z: SUNK.z, items: [['a_mereboots', 1], ['gem_pearl', 4], ['gold', 180]] });
 }

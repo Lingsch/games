@@ -4,6 +4,11 @@
 // Optional third argument: comma-separated dungeon ids. One JSON line per floor.
 // EXPLORE=1 visits the lamp, shortcut and cache. UNSTEADY=1 adds hesitations,
 // earlier bow releases and missed guards, still using the in-game target lock.
+// DETOUR=1 sidesteps low cover during a stalled pursuit. Keep the direct
+// chase as the baseline for comparisons against earlier floor runs.
+// SOUTH_HEARTS=1 also fights the last room after steps and thronedeep,
+// following the mandatory route with the same supplies. Stage the relevant
+// quest before departure. Fight Ixmel and sing at the altar after the Green Father falls.
 // The navigator knows the route. This cannot measure blind discovery or FPS.
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -49,6 +54,9 @@ globalThis.fetch=async url=>{
 await Promise.all(['deep','deep2'].map(k=>loadProps(k)));
 assert.ok(hasProp('w_pier'),'Dungeon prop packs required');
 const D=X.delveTest.DELVE, debug=process.env.TRACE, unsteady=!!process.env.UNSTEADY;
+const {Q}=await import(root+'quests.js');
+const detour=!!process.env.DETOUR;
+const heartRun=id=>!!process.env.SOUTH_HEARTS&&(id==='thronedeep'||id==='steps');
 const builds=(process.argv[2]||'melee,ranged,magic').split(',');
 const seeds=(process.argv[3]||'1').split(',').map(Number);
 const ids=process.argv[4]?.split(',')||Object.keys(D);
@@ -101,6 +109,7 @@ function quaff(id){
 }
 function hazards(x,z) {
   const dv=G.cell.dv;
+  if(!dv)return false;
   return dv.spikes.some(o=>Math.abs(o.x-x)<2&&Math.abs(o.z-z)<2)||
     [...dv.blades,...dv.darts,...dv.crumble].some(o=>Math.hypot(o.x-x,o.z-z)<2);
 }
@@ -120,7 +129,7 @@ function choose(foe) {
   const good=order.filter(available);
   return good.find(id=>foe.hp>SPELLS[id].dmg*.62)||good.at(-1);
 }
-function encounter(foe,foes) {
+function encounter(foe,foes,chase) {
   const I=blank(),d=range(p,foe), free=!p.act&&!(p.stun>0);
   const melee=mode==='melee';
   G.camYaw=Math.atan2(foe.x-p.x,foe.z-p.z)-Math.PI;
@@ -139,7 +148,20 @@ function encounter(foe,foes) {
     I.alt=imminent&&!missGuard&&rand()>.15&&d<4;
     if(!near&&!I.alt) {
       I.my=1;
-      if(free&&Math.hypot(p.vx,p.vz)<.25&&frames%24<12)I.mx=1;
+      // A clear shot over a low obstacle doesn't give a swordsman a clear run.
+      // Watch displacement, not velocity, which remains high against a collider.
+      chase.stall=detour&&free&&chase.from&&range(p,chase.from)<.024?chase.stall+1:0;
+      chase.from={x:p.x,z:p.z};
+      if(chase.stall>=16){
+        chase.path=planPath(G.cell,p,foe,1.6);
+        chase.until=frames+24;chase.stall=0;
+        st.detours=(st.detours||0)+1;
+        trace('chase detour',foe.name,frames,pos(p),pos(foe),chase.path?.slice(0,3).map(pos));
+      }
+      while(chase.path?.length&&range(p,chase.path[0])<.38)chase.path.shift();
+      const via=frames<chase.until&&chase.path?.[0];
+      if(via)G.camYaw=Math.atan2(via.x-p.x,via.z-p.z)-Math.PI;
+      else if(free&&Math.hypot(p.vx,p.vz)<.25&&frames%24<12)I.mx=1;
     }
     const tap=near&&!imminent&&(free||p.act?.swing&&p.act.done&&p.act.t/p.act.dur>.78);
     I.atk=!!tap; I.atkDown=tap&&!held;held=I.atk;
@@ -169,21 +191,22 @@ function encounter(foe,foes) {
 }
 function walk(o,reach=1.4,focus=false){
   if(!o)throw Error('missing objective');
-  let path=null,stall=0,wait=0,old=null,replans=0,tracking=null,noticed=0,freeAt=0;
+  let path=null,stall=0,wait=0,old=null,replans=0,tracking=null,noticed=0,freeAt=0,chase;
   const start=frames, label=o.name||o.id||pos(o).join();
   st.goal=label; trace('goal',label,pos(o),frames,pos(p),round(p.hp),round(p.mp));
   while(frames-start<5000){
+    if(o.throneBattle&&o.dead)return;
     const c=G.cell;
     const foes=G.ents.filter(e=>e.mk&&!e.dead&&!e.gone&&!e.yielded&&C.hostile(e,p)
       &&range(p,e)<(mode==='melee'&&e.ai?.tgt!==p?8.5:17.5)&&!c.col.blocksBlow(p,e)).sort((a,b)=>range(p,a)-range(p,b));
     const e=foes.includes(tracking)&&range(p,tracking)<range(p,foes[0])+1.4?tracking:foes[0];
     if(e){
-      if(tracking!==e){tracking=e;noticed=frames+(unsteady?7:3)+Math.floor(rand()*(unsteady?8:5));trace('saw',e.name,round(e.hp),round(range(p,e)),frames);}
+      if(tracking!==e){tracking=e;chase={};noticed=frames+(unsteady?7:3)+Math.floor(rand()*(unsteady?8:5));trace('saw',e.name,round(e.hp),round(range(p,e)),frames);}
       st.pack=Math.max(st.pack,foes.length);
       const guard=foes.find(v=>v.mini);
       if(guard){st.bossSeen??=frames;st.seenHP??=round(guard.hp);st.bossFrames=(st.bossFrames||0)+1;}
       st.combat++;
-      if(frames<noticed)step();else encounter(e,foes);
+      if(frames<noticed)step();else encounter(e,foes,chase);
       path=null;old=null;wait=0;stall=0;
       continue;
     }
@@ -207,14 +230,14 @@ function walk(o,reach=1.4,focus=false){
       path=planPath(c,p,o,reach);
       // A stagger can end on a crumbling slab. Step to the nearer edge
       // before waiting for the nine-second reset, or it cannot come back.
-      const slab=!path&&c.dv.crumble.find(q=>q.gone&&range(p,q)<3.2);
+      const slab=!path&&c.dv?.crumble.find(q=>q.gone&&range(p,q)<3.2);
       if(slab&&wait<12){
         wait++;
         const out=Math.atan2(p.x-slab.x,p.z-slab.z)-Math.PI;
         for(let i=0;i<6;i++){G.camYaw=out;step({...blank(),my:1});}
         continue;
       }
-      if(!path&&c.dv.crumble.some(q=>q.gone)&&wait<12){
+      if(!path&&c.dv?.crumble.some(q=>q.gone)&&wait<12){
         wait++;for(let i=0;i<18;i++)step();continue;
       }
       // A roll or a shove can leave us touching a prop at a corner.
@@ -223,7 +246,7 @@ function walk(o,reach=1.4,focus=false){
         let angle,score=-Infinity;
         for(let i=0;i<16;i++){
           const a=i*Math.PI/8,q={x:p.x+Math.sin(a)*1.65,z:p.z+Math.cos(a)*1.65};
-          if(!c.dv.floor(q.x,q.z)||hazards(q.x,q.z)||c.col.resolve(q,p.r+.18))continue;
+          if(c.dv&&!c.dv.floor(q.x,q.z)||hazards(q.x,q.z)||c.col.resolve(q,p.r+.18))continue;
           const v=-range(q,o);
           if(v>score){score=v;angle=a;}
         }
@@ -233,7 +256,7 @@ function walk(o,reach=1.4,focus=false){
           continue;
         }
       }
-      if(!path){trace('no path',label,pos(p),pos(o),c.dv.crumble.filter(q=>q.gone).map(pos));throw Error('no path');}
+      if(!path){trace('no path',label,pos(p),pos(o),c.dv?.crumble.filter(q=>q.gone).map(pos));throw Error('no path');}
       if(!path.length)path=[o];
       if(debug)trace('path',path.length,path.slice(0,2).map(pos));
     }
@@ -256,7 +279,35 @@ function use(o){
   const f=(G.focus?.ob===o?G.focus:Gm.nearbyChoices().find(f=>f.ob===o));
   assert.ok(f,'interaction out of range'); G.focus=f;Gm.interact();
 }
+function runHeart(id){
+  assert.equal(G.cell.id,id);
+  const find=key=>G.cell.objs.find(o=>o.id===key);
+  if(id==='steps'){
+    use(find('godtablet'));close();
+    assert.equal(Q.st('south6'),100);
+    return;
+  }
+  const altar=find('greenaltar');
+  use(altar);press('fight');
+  for(const boss of ['ix','gf']){
+    const e=X.southTest[boss]();
+    assert.ok(e,boss);
+    const start=frames;
+    while(!e.dead&&frames-start<4000){
+      walk(e,1.4);
+      if(!e.dead)step();
+    }
+    if(!e.dead)throw Error('duel timeout');
+    st[boss]=round((frames-start)*dt);
+    st[boss+'Calls']=e.ai.reinforced||0;
+    if(boss==='ix')for(let i=0;i<60&&!X.southTest.gf();i++)step();
+  }
+  assert.equal(Q.st('south11'),20);
+  use(altar);press('sleep');
+  assert.equal(Q.st('south11'),100);
+}
 function runFloor(id,f){
+  if(f>D[id].floors)return runHeart(id);
   const c=G.cell,T=c.dv;
   if(id==='toll'){
     for(let k=0;k<3;k++){use(obj('cell0'));press('force');}
@@ -310,6 +361,10 @@ function begin(id,f,seed){
   R.newGame({name:'Ash',people:'human',calling:calling(mode),look:{seed:'test'}});
   S.seed=seed;S.opts.hints=false; assert.equal(S.opts.diff??1,1);
   outfit(id,mode);
+  if(heartRun(id)){
+    if(id==='steps')Q.set('south6',10);
+    else {Q.set('south9',100); Q.set('south10',10);}
+  }
   if(id!=='toll'){
     S.world.flags.tutDone=1;
     S.cell=id+'_d'+f;
@@ -325,8 +380,10 @@ function begin(id,f,seed){
 for(const build of builds)for(const seed of seeds)for(const id of ids){
   mode=build;
   let restart=true;
-  for(let f=1;f<=D[id].floors;f++){
-    const cid=id+'_d'+f;
+  for(let f=1;f<=D[id].floors+(heartRun(id)?1:0);f++){
+    const heart=f>D[id].floors;
+    if(heart&&restart)break;
+    const cid=heart?id:id+'_d'+f;
     let key=1709+seed*733;
     for (const s of cid)key=Math.imul(key,31)+s.charCodeAt(0);
     const {mulberry32}=await import(root+'core.js');

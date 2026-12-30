@@ -722,6 +722,9 @@ export function updateAI(e, dt) {
         if (d.say) Gm.bark(e, d.say[1]);
         for (let i = 0; i < (beats ? 1 : 2); i++) {
           const a = Math.random() * TAU, at = summonSite(e, a, 3), m = Gm.spawnMob(d.summons, at.x, at.z, {});
+          // Summoned casters in a confined fight get the same single
+          // retreat between casts as the casters placed on that floor.
+          if (e.delveStep && m.def.ai === 'caster') m.delveStep = true;
           m.owner = e; m.hostilePC = e.hostilePC; m.ai.tgt = tgt; V.poof(m.x, m.y + 1, m.z, [.6, 1, .8]);
         }
         X.sfx?.('poof'); e.act = { name: 'castSelf', t: 0, dur: .8, hitU: 2 }; return;

@@ -827,7 +827,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `arrive·216b53`: If your head begins to ache, then go to the Green Cup. Do not wait to see if it gets better. Go, and drink what she gives you.
 - `arrive·df277c`: Sit down. You have only just come, have you not? Everybody who comes from up the river looks like that, in the first week. It is the heat. Put your feet in this.
 - `arrive·4d5361`: Ama, at the store, came here from your Vale, twenty years ago. She has written a letter home. She has only just written it. She needs to find somebody who is going that way, before she loses her nerve.
-- `arrive·acac85`: Oro, the smith, wants some pelts. He has been out for them himself, and he has shown me his arm. I would be glad if it was somebody else, the next time.
+- `arrive·51711f`: Oro, the smith, wants jaguar pelts. Her daughter came home from the hunt with her sleeve torn to ribbons. I would be glad if it was somebody else, the next time.
 - `arrive·5565c5`: And I have a room in there which is full of people who drank from the river. I need some moonmoss. I had enough for six of them, and there are nineteen.
 - `arrive·358480` gorrum: Who should I know here?
 - `arrive·b57553`: You want names? Gorrum will give you names. A name is a good thing to have in your pocket.
@@ -861,7 +861,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `arrive·4fb964`: Would you go up to the old graves, when it is dark, and see who comes to fetch them? Be careful. I do not want to write that word in the book again.
 - `arrive·a72f7f`: Warden Ilse has read Sorrel's bill of sale. Somebody was selling the people in the cells to "the Deacon's people", at the old graveyard, after dark.
 
-### quests.js (878 lines)
+### quests.js (879 lines)
 - `quests·41ff94`: ${QD[id].name}: journal updated
 - `quests·9be862` text: Speak to ${e.name}
 - `quests·9a5e3a`: It is you again. Well, you had better come up. I was going to have some tea, and I have put out two cups, though I could not tell you why.
@@ -1619,6 +1619,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `quests·82d488`: The drowned bell
 - `quests·52e942`: The chapel bell? It is off the north-west shore, where the water goes black. My nets catch on something there, twice a year. Once, when I pulled, I heard it. It was only the one note, a long way down. I cut the rope.
 - `quests·c06c3e`: If you can hold a boat still over it, and you have a strong back, then I think that it would come up. I would be glad if it did. I was christened under that bell.
+- `quests·ebe4fa`: Bring one of Hobb’s picture boxes if you have one. When I cut the rope, something came up for a look at me.
 - `quests·0bd5e0`: The Dunmere bell
 - `quests·20c148`: That is the bell from Dunmere. Oh, turn it round. There is her mark. My grandmother used to ring it. She was so small that the rope took her off the ground.
 - `quests·da1424`: We shall hang it here in the tower, and it will ring at dawn, and again when it gets dark. I think that people would like to hear something go on at the proper time. Take this. No, please do. It is not payment. I only want to put something in your hand.
@@ -9382,7 +9383,7 @@ vec3 paintedFace(vec3 base, vec2 pt, out float ink){ vec4 b = texture2D(uPb, pt)
 - `forge·e7432f`: It could have been better than this, if you knew more about it.
 - `forge·84b0ae`: With more skill, work like this would come out better still.
 
-### game.js (101 lines)
+### game.js (103 lines)
 - `game·fb81b0`: ${e.name} travels with me now.
 - `game·c353a3`: Weapon put away.
 - `game·b980a1`: Weapon drawn.
@@ -9477,6 +9478,8 @@ vec3 paintedFace(vec3 base, vec2 pt, out float ink){ vec4 b = texture2D(uPb, pt)
 - `game·ed588a`: You push off. She goes best when the wind is behind her.
 - `game·f6bd7a` say: Something big turns over in the water. It looks at you, and it goes down again.
 - `game·4bf96d`: That was too fast. The boat has to be quite still, just over it.
+- `game·2853f7` say: An eye breaks the surface beside the boat.
+- `game·9ad036`: The bell rings against the hull. Bubbles rise southeast of the boat.
 - `game·0eb3eb`: I got the pearler's box up from the bed of Dunmere. He was right about it. It is very heavy.
 - `game·56e694`: You pull it up, hand over hand. It is green, and it is very heavy.
 - `game·0d2ae7` say: Something comes up after it, to see who has taken it.
@@ -11808,7 +11811,13 @@ Gd groundHere(vec3 tint){
 - `need·82552d`: I count wrong about once a week. It is always one.
 - `need·c6653b`: About that loaf
 
-### news.js (608 lines)
+### news.js (614 lines)
+- `news·4b7ef8`: The Net on the Peg
+- `news·ae4ef3`: Take one of Old Hobb’s picture boxes out on Dunmere. When you haul up the drowned bell, watch the water southeast of the boat.
+- `news·aa990e`: After the Vale falls, you can still hire a boat south from the ferry rack at Dunmere. The trip takes eighteen hours each way.
+- `news·8e40e9`: Follow your compass through the Thornwild. If a temple leader is missing, check the Itzala notice board. The raid begins at the Moon Temple after 8 pm. Report back for the next lead.
+- `news·6dc6ff`: Look for the Sisters’ supplies in the Drowned Steps and the Sunken Throne. The last two foes remember their wounds when you leave, and Ixmel can heal herself once.
+- `news·ebd471`: Once you have your title and have delivered Ama’s letter, visit her in Itzala. Bring her net back to the Landing and decide who gets to use it.
 - `news·557900`: Water for the Dry Road
 - `news·fcda19`: Follow the tunnel under Gharro’s Folly into the Red Reach. The two wall notes are different, and you can see through the arch to the Engine-Warden.
 - `news·c3548f`: Rest at a western dungeon fire to search the toolsack. Each floor has one bundle of supplies. Turn the three wheels in any order to get the lift running.
@@ -16149,7 +16158,7 @@ Gd groundHere(vec3 tint){
 - `talk5·890674` what: The Moon Temple, in the jungle outside Itzala. Its sisters keep the old faith.
 - `talk5·1a4130` why: The old faith is the keeping of something very large asleep. Do not do anything there that might wake it.
 - `talk5·d26979` past: Nobody living has seen what sleeps under it. The woman who kept it before the high priestess did not see it either.
-- `talk5·8f3fb1` what: The Ape Ruins, north-west of Itzala: old stone buried in the jungle, with an altar at the heart of it.
+- `talk5·27ed9f` what: The Ape Ruins, southwest of Itzala. Old stone buried in the jungle, with an altar at the heart of it.
 - `talk5·8f88bc` why: Great apes guard the altar, and they are stronger than any man and cleverer than most.
 - `talk5·0de552` past: Something was kept on that altar that the temples have wanted back for a long time.
 - `talk5·e9e1f9` what: The Sun Shrine, in the jungle, with the stair going down under it to the Drowned Steps.

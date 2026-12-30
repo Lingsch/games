@@ -117,8 +117,11 @@ In the order it sits in the code, file by file.
 - `people·daacc6` greet: Move along, please. You may look at the steps, but you may not sit on them.
 - `people·5eacc7`: There are no men in this quarter, unless they are sworn to it, or under guard. I am not being unkind. If I let you past, then it is you that they will punish.
 
-### south.js (251 lines)
+### south.js (377 lines)
 - `south·af054d`: <button data-a="close">Go on</button>
+- `south·8e3c2b`: Dunmere Ferry and Net Rack
+- `south·eb1472`: The Net Rack
+- `south·e7d629`: The Warden’s Orders
 - `south·87fc8c`: The Warden's Hut
 - `south·7d4463`: The River Boat
 - `south·9090d2`: Go back up the river
@@ -133,54 +136,110 @@ In the order it sits in the code, file by file.
 - `south·bd21c6`: An Altar with a Green Light
 - `south·83a4ba`: The Sun Shrine
 - `south·b301c9`: The Mouth of the Sleeper
+- `south·a7d2a8`: The boatman needs forty coin for the crossing.
 - `south·644349`: Take me down the river, south
-- `south·dec304`: You want to go south? It is past the lake, and then down the old river for three days, until the jungle begins. My sister Ama went there, twenty years ago. She went for a month.
-- `south·bbd5f0`: It would be forty coin. There is one thing that I ought to tell you. They do not let men go past the water, down there. They shut them up. My sister sent me something for that once, for a joke, in case I came to see her. You can have it. I never went.
+- `south·fd2468`: You carried Ama’s letter for me. You keep your money. I still have that net to mend.
+- `south·0653fc`: It takes eighteen hours, down past the lake and into the jungle. Forty coin. My sister Ama went there twenty years ago. She went for a month.
+- `south·d30509`: They shut men up in the stockade. Ama sent me a veil once, for a joke, in case I came to see her. You can have it. I never went.
 - `south·2e3bbb`: Forty coin. Go.
 - `south·a76efb` lines: It is forty. I am sorry. I have to buy rope.
-- `south·448976`: It is three days down the river. On the third day you cannot see the sky any more.
-- `south·5d324f`: It is three days back up the river to Dunmere, and it rains on all of them.
-- `south·57f35b` name: Down the River
-- `south·a954e3` 10: Aldous took me down the river, into the Thornwild. It is ruled by temples of warrior women. There is a Warden at the Landing, and she meets every boat.
-- `south·8a1e54` 100: I came down the river into the Thornwild.
-- `south·c12356` name: No Men Past the Water
-- `south·af0fec` 10: No man may go past the water. That is the law of the Thornwild. Warden Kaya stops every one of them at the Landing.
-- `south·7285c4` 20: I am a prisoner in the Thorn Stockade. They make the men here fight in the pit, until somebody buys them.
-- `south·3b8656`: The Mother-of-Moons paid what I owed. I have sworn myself to her, and I may walk in the Thornwild under her oath.
+- `south·2abe47`: Eighteen hours downriver. By the last bend the branches meet overhead.
+- `south·601e83`: Eighteen hours upriver to Dunmere. It rains the whole way.
+- `south·0ed259`: Read the ferry sign at Dunmere. The trip takes eighteen hours
+- `south·527873`:  and costs forty coin.
+- `south·5c7132`: . My fare is paid.
+- `south·da33fa`: Read the Warden’s orders on the stone post at the Landing.
+- `south·dcea7a`:  Temple notice on the board beside the Itzala waystone.
+- `south·af3082`: The stone has split. A vine grows through the writing.
+- `south·e8fb81`: The relief guard is taking names at the post. Men must report to the stockade.
+- `south·4779ce`: Report to Warden Kaya at the jetty before going on.
+- `south·b7a0bd`: The road leads to Itzala. The Sun Temple stands above the market.
+- `south·36fd2b`: <button data-a="enter">Sign the book</button>
+- `south·9101f2`: <button data-a="veil">Wear the veil and sign</button>
+- `south·83e2b8`: <button data-a="pit">Go to the stockade</button>
+- `south·9c1444`: <button data-a="close">Leave</button>
+- `south·d9272b` meet: Read Ixmel’s appeal about the sour river.
+- `south·8c0b42`: Read the old account of the Sleeper.
+- `south·bef9b7` seed: Give the Heart-Seed to the Sun for 250 coin.
+- `south·29f2c7`: Entrust the Heart-Seed to the moon-pool.
+- `south·918060` turn: Withdraw your pledge to the Sun. Defend the Moon Temple.
+- `south·26cdd8` raid: Report the Moon Temple’s defeat.
+- `south·178fab`: Report that the Moon Temple held.
+- `south·068c8e`: Compare the name on the tablet with the oldest prayer.
+- `south·51f978`: Give your account of the Sunken Throne and collect your title.
+- `south·3cd009`: Sun Temple dispatch
+- `south·cb9683`: Moon Temple dispatch
+- `south·6640c6` state: Select to act on this notice.
+- `south·c7e183`: Wear the Jungle Veil before entering Itzala.
+- `south·4d0d3a`: The guards in Itzala will take me to the stockade.
+- `south·b3d050`: The Thornwild has fallen. The River Boat at the Landing can take me to Dunmere in eighteen hours.
+- `south·d7946f`: Aldous takes me free now.
+- `south·2c308f`: The fare is forty coin.
+- `south·a388b7`: Ask Aldous in Dunmere for passage back to the Thornwild. ${fare} The trip takes eighteen hours.
+- `south·ec6a09`: Read the tablet of green stone
+- `south·1e2cbb`: Fight the Green Father
+- `south·5d3e3d` text: Get clear. The Green Father is rising.
+- `south·ba2b35`: Decide the fate of the Green
+- `south·add5f3`: Return to the Sun Shrine
+- `south·53b5be`: Leave the Sunken Throne
+- `south·aa03e6`: Tell Warden Kaya I came down the river. I can try the veil or let her take me to the stockade. The boat goes back to Dunmere in eighteen hours.
+- `south·be0da6`: Tell Warden Kaya I came down the river. If I need to go back to Dunmere, the boat at the Landing takes eighteen hours.
+- `south·f5f24e`: Hear Tahla at the Moon Temple, northeast of Itzala. Ixmel says the river is making her people ill.
+- `south·66b86f`: Ask Ixmel who rules Itzala. She stands at the foot of the Sun Temple steps.
+- `south·d389be`: Look for the missing Heart-Seed at the altar in the Ape Ruins.
+- `south·405c8d`: Fight the Moon Guard at the Moon Temple
+- `south·a54b0a`: Defend the Moon Temple from the Thorn Sisters
+- `south·67c641`: . The fighting has already begun.
+- `south·5cbb28`: leave word on the board in Itzala
+- `south·1b9555`:  after 8 pm. The raid can start any night before half past four in the morning.
+- `south·f5a89a`:  If I mean to change sides, I must ${change} before the fighting starts.
+- `south·643ac5`: Report the fall of the Moon Temple to Ixmel in Itzala.
+- `south·d3f5e1`: Tell Tahla at the Moon Temple that the Thorn Sisters are gone.
+- `south·57f35b`: Down the River
+- `south·8a1e54`: I came down the river into the Thornwild.
+- `south·c12356`: No Men Past the Water
+- `south·e25c6e`: Fight round ${Math.min(3, (S.world.south?.pit || 0) + 1)} of 3 in the stockade pit. If I survive, somebody may pay my way out.
+- `south·d37de5`: The Mother-of-Moons bought my freedom. Her oath lets me walk the Thornwild.
 - `south·83c0be`: I passed the Landing.
-- `south·20f004` 10: Itzala is the city of the Sun. High Priestess Ixmel rules it from the temple with the steps. I should go and see her.
-- `south·1e42af` 20: Ixmel says that the jungle is sick, and that she can heal it. I ought to hear the other side. There is an older temple, the Moon Temple, and a woman there whom they call the Mother-of-Moons.
-- `south·4c17b0` 100: I have been to both temples. They have been at war with each other for a hundred years, and they are very polite about it.
-- `south·6fc096` name: The Heart-Seed
-- `south·02a37c` 10: Ixmel wants the Heart-Seed. It lies on an altar in the Ape Ruins, to the north-west of Itzala. She says that it will heal the jungle. There are great apes there, and they do not let anybody near it.
-- `south·4603b0` 20: I have the Heart-Seed. It is warm, and it beats in my hand like something alive.
-- `south·10bdb4` 100: I gave the Heart-Seed to ${SW().seed === 'sun' ? 'Ixmel' : 'the Mother-of-Moons'}. I hope that I chose rightly.
-- `south·73677e` name: The Moon's Warning
-- `south·1df24d` 10: The Mother-of-Moons says that the Heart-Seed is not a medicine. She says that it is a key, and that it is the first of three, and that they wake what is asleep under the ruins.
-- `south·681b57` 100: I chose who keeps the Heart-Seed.
-- `south·aacdc3` name: The Drowned Steps
-- `south·2d6c58` 10: There are steps under the Sun Shrine, to the south of the Moon Temple. They go down into the water. At the bottom there is a tablet, with the name of the god on it. Both temples want to know what it says, and neither of them will go down there.
-- `south·899d29` 100: I went down under the Sun Shrine, and I read the name of the god.
-- `south·afa534` name: The Thorn Sisters
-- `south·2fe31b` 10: Ixmel is sending the Thorn Sisters to the Moon Temple, by night. The last of the three keys is there.
-- `south·6818ca` 20: The fighting at the Moon Temple is over. I should speak to whoever I did it for.
-- `south·2396ed` 100: Everybody in the Thornwild knows which side I was on, that night at the Moon Temple.
-- `south·cb9723` name: What the God Is
-- `south·375c77` 10: The name on the tablet means "the Green That Counts". The Mother-of-Moons ought to hear it.
-- `south·b6aca7` 100: The god of the Thornwild is not a god. It is a machine, under the ground, and when it hums, things grow. Ixmel means to wake it.
-- `south·a3c382` name: The Sunken Throne
-- `south·e4807b` 10: Ixmel has gone to the Sunken Throne. It is a great stone head, in the south, and its mouth is a door. She is going to wake what is inside.
-- `south·80a74d` 100: I went in at the mouth of the stone head.
-- `south·a43faf` name: The High Priestess
-- `south·d042c5` 10: Ixmel is in the heart of the Sunken Throne. She and her Sisters are singing to it, to wake it up.
-- `south·4686e6` 100: It is over between Ixmel and me.
-- `south·973908` name: The Green That Counts
-- `south·a7f8d6` 10: It is half awake. It has made itself a body, out of roots and stone.
-- `south·26b6c4` 20: The Green Father has fallen. Something is still beating, underneath the roots.
-- `south·3f6a5a` 100: I have decided what was to become of the Green That Counts.
-- `south·b56316` name: The Thornwild's Queen
-- `south·a824b7` 10: Both temples are waiting to hear what happened under the Sunken Throne.
-- `south·60008c` 100: The Thornwild has somebody to speak for it again.
+- `south·3c2ba7`: I heard both temples out. The two women could scarcely have been more polite about a war that has lasted a hundred years.
+- `south·6fc096`: The Heart-Seed
+- `south·0603ad`: Defeat the apes guarding the altar.
+- `south·69ff13`: Take the Heart-Seed from the altar in the Ape Ruins.
+- `south·3517ed`: Find the green altar in the Ape Ruins southwest of Itzala. The apes guard the Heart-Seed.
+- `south·1a7852`: Take the Heart-Seed to Ixmel in Itzala.
+- `south·8b6c30`: Take the seed to Ixmel or hear Tahla first. The road to Itzala leads to Ixmel. I can follow The Moon’s Warning to find Tahla.
+- `south·dca717`: I gave the Heart-Seed to Ixmel.
+- `south·b87059`: I gave the Heart-Seed to Tahla.
+- `south·cf33dd`: The Moon's Warning
+- `south·aae9e1`: Show Tahla the Heart-Seed at the Moon Temple. I can still take it to Ixmel after hearing her out.
+- `south·1afd07`: I chose who should keep the Heart-Seed.
+- `south·aacdc3`: The Drowned Steps
+- `south·6e20e0`: Read the tablet beneath the Sun Shrine. The shrine stands southwest of the Moon Temple. Both temples want the name carved into the stone.
+- `south·73987b`: The tablet at the foot of the steps bore one name, the Green That Counts.
+- `south·afa534`: The Thorn Sisters
+- `south·bd8b57`: I helped the Thorn Sisters take the Moon Temple.
+- `south·0b2199`: I helped Tahla hold the Moon Temple.
+- `south·cb9723`: What the God Is
+- `south·b07976`: Tell Tahla the god’s name at the Moon Temple. She may know what the tablet means.
+- `south·9e10a3`: A machine under the jungle makes things grow when it hums. Ixmel means to wake it.
+- `south·a3c382`: The Sunken Throne
+- `south·038503`: Enter the mouth of the great stone head at the Sunken Throne. Ixmel went there dressed in white, singing.
+- `south·80a74d`: I went in at the mouth of the stone head.
+- `south·a43faf`: The High Priestess
+- `south·6cb464`: Find Ixmel at the heart of the Sunken Throne. The roots in the walls move in time with her song.
+- `south·34806b`: I took Ixmel’s hand.
+- `south·e7fd9c`: Ixmel sang until she fell.
+- `south·973908`: The Green That Counts
+- `south·15d801`: Face the Green Father inside the Sunken Throne. It has made itself a body of roots and stone.
+- `south·9387a2`: Go back to the altar inside the Sunken Throne. Something is still beating under the roots.
+- `south·e09ba7` sleep: I sang it back to sleep.
+- `south·0d4d62` break: I broke its heart.
+- `south·2956c6` rule: I took the Green for myself.
+- `south·3e8ebd`: I decided the fate of the Green.
+- `south·3d53ff`: The Thornwild's Queen
+- `south·4f8997`: Tell Tahla at the Moon Temple what happened under the throne.
+- `south·c60df4`: They call me ${S.world.southTitle} now.
+- `south·60008c`: The Thornwild has somebody to speak for it again.
 - `south·07562c`: I came down the river
 - `south·20f74c`: Stop there, please. Do not get out yet. You are a man, and no man may come past the water. I did not make that law. My mother stood here before me, and hers before that, and none of us made it.
 - `south·34b161`: I can take you to the stockade. They keep men there, and sometimes somebody buys one. Or you can turn round, and I will push the boat off for you. Or you might be somebody else, when I look again. I have to look at a great many people in a day, and my eyes get tired.
@@ -192,21 +251,45 @@ In the order it sits in the code, file by file.
 - `south·68ff97` t: I will turn round.
 - `south·b77c8f` t: Thank you, Warden.
 - `south·c3bc60`: They tie your hands. It is a long walk. At the end of it there is a gate, made out of sharpened stakes, and a woman who does not look at you while she opens it.
-- `south·29dffa`: They push you down into the pit. This is round ${w.pit + 1} of ${PITW.length}.
-- `south·fcc0d0`: It has gone quiet, all along the stakes. A pale woman in grey is coming down into the pit, very slowly, holding on to somebody's arm. She counts out the silver herself.
-- `south·5a207c`: I won three rounds in the pit at the Thorn Stockade. The Mother-of-Moons came down there and paid for me. She had to feel for my face, to see who it was that she had bought. I am sworn to her now, and I may walk in the Thornwild.
+- `south·111d5a`: Moon-Captain Ilua
+- `south·712ea6`: Thorn-Mother Cazi
+- `south·69e47e`: The pit gate opens. Round ${index + 1} of three.
+- `south·43fcd9`: A grey ape twice their size drops behind the altar.
+- `south·483752`: Branches snap above you. Three apes drop from the trees.
+- `south·03b949`:  has brought a spear carrier.
+- `south·6d2823`: Moon guards run down the steps to meet you. One of them is barefoot.
+- `south·43947f`: Torches come through the trees. The Thorn Sisters are heading for the Moon Temple.
+- `south·625266`: I won three rounds in the pit at the Thorn Stockade. The Moon Temple paid my debt. I am sworn to the Moon now, and I may walk in the Thornwild.
+- `south·d2a6d7`: Someone counts out the silver. The gate stays open.
+- `south·fd228a`: The apes are dead. Take the Heart-Seed from the altar.
+- `south·acd934`: The Moon Temple has held. After a while, inside, somebody begins to sing again.
+- `south·2aa64a`: The Moon Temple has fallen. For the first time in a thousand years nobody is singing.
+- `south·20c566`: I left for the Sunken Throne before the fighting at the Moon Temple.
+- `south·8b5839`: Nobody sits at the top of the steps. Sunlight falls across the empty seat.
 - `south·7634d5`: Two of the Thorn Sisters cross their spears in front of you. "No man may come into the house of the Sun," says one of them. She does not say it unkindly.
-- `south·83d7ec`: There is gold on everything. The air is heavy with resin, and there is something sweet underneath it, as if fruit had been left somewhere. High Priestess Ixmel is sitting at the top of the steps, where the light comes in. She does not get up.
+- `south·78c60c`: There is gold on everything. The air is heavy with resin, and there is something sweet underneath it, as if fruit had been left somewhere. Ask for High Priestess Ixmel outside, at the foot of the steps.
+- `south·6eb452`: Both temples want the Heart-Seed from the Ape Ruins.
+- `south·5a5a71`: The river has gone sour. Hear the Moon Temple’s account.
+- `south·f78189`: The Moon Temple guards a sleeper. Hear what the Sun has to say.
+- `south·3b1970`: The Sun has the Heart-Seed.
+- `south·3fcc15`: The Heart-Seed sinks into the moon-pool.
+- `south·295b76`:  Find the tablet under the Sun Shrine.
+- `south·6c8fdb`: You pledged to defend the Moon Temple tonight.
+- `south·bf9c9b`: The report is in. Ask at the Moon Temple about the name on the tablet.
+- `south·33ae4e`: The report is in.
+- `south·6e0681`: There is another of the counting-machines under the Thornwild. When it hums, the jungle grows. The Sunken Throne is where the sound begins.
+- `south·7986ea`: The Green That Counts is a machine. Enter the Sunken Throne through its mouth.
 - `south·0a9d7b`: You rule here?
 - `south·b214e8`: It is the Sun who rules here. I only say what she would say. I have done it since I was eleven years old, and I have never had to stop and think.
 - `south·1d5d26`: The jungle is sick. The trees are growing wrongly, and the river has gone sour, and I have eleven hundred people in this city who are drinking it. The old women at the Moon Temple tell me that it is the will of the Moon. I do not care whose will it is. I mean to do something about it. Will you help me?
 - `south·9f1546`: You are the Mother-of-Moons
-- `south·f2975c`: I am. Give me your hand. You have been to see Ixmel, there is resin on your sleeve. She will have asked you to fetch something. I am not angry about it. I held her on my knee, before they came for her.
+- `south·0b71a2`: I am. Give me your hand. I can smell the resin if anyone comes here from the Sun. Have they asked you to fetch something? I am not angry about it. I held her on my knee, before they came for her.
 - `south·008117`: There is something asleep, under the Sunken Throne. We have sung to it every night, for a thousand years, so that it will not wake up. She wants to wake it. She thinks that it will be grateful. I only ask you to wonder why somebody who serves the Sun should want to do a thing like that in the dark.
+- `south·29e5dd`: Roots fill the hollow where the Heart-Seed lay.
+- `south·f65e52`: The Heart-Seed has worked its way back under the stone.
+- `south·fd702c`: A round hollow marks the place where the Heart-Seed lay.
 - `south·ee11e3`: It is an altar, cut out of green stone. There is something under it, and it is beating, very slowly.
-- `south·9b5a81`: The branches shake, all round you. The great apes come down out of them one after another. The last of them is grey, and very big, and it sits down between you and the altar.
 - `south·799c32`: You lift it out. It is as big as your fist, and it is warm, and it beats.
-- `south·c9f061`: The apes are dead. Nothing stands between you and the altar now.
 - `south·381ea3`: Do not take that to her. I know what she told you. She believes it. It is not a medicine. It is a key. There are three of them, and when she has all three it will wake up.
 - `south·57b568`: If you give it to me then I will put it into the moon-pool, where nobody can hear it. Or you may take it to her, if you believe her. I shall not try to stop you. I have never been able to stop anybody. I only sing.
 - `south·979072` t: Keep it, Mother. Sink it.
@@ -215,14 +298,8 @@ In the order it sits in the code, file by file.
 - `south·4b28c8` lines: Then you must take it to her. I am not going to be cross with you. When the trees begin to move, come back here, if you can, and we will see what can still be done.
 - `south·257484`: You brought it. I knew that you would. They told me that nobody could get past the apes. Hold it up to the light. Do you see it? That is every child in this city, getting better. You will be paid, and you will be remembered, and I do not say the second thing very often.
 - `south·eeb1ca`: It is a shrine to the Sun. The vines have nearly covered it. There are steps inside, and they go down into water.
+- `south·58a448`: Roots have split the tablet along the lettering.
 - `south·0fe1a4`: It is green stone, and the writing is older than either of the temples. There is only the one word. It has been cut over and over again, all the way round, in a ring, like somebody counting. The Moon Temple has a sign for it. It means "the Green That Counts".
-- `south·108287`:  raid on the Moon Temple (or, for the Sun
-- `south·111d5a`: Moon-Captain Ilua
-- `south·712ea6`: Thorn-Mother Cazi
-- `south·dfd960`: The Thorn Sisters go in over the wall, and nobody calls out. The guards of the Moon Temple are coming to meet you. One of them has not had the time to put on her shoes.
-- `south·4f9aff`: There are torches, a long way off, among the trees. There are a great many of them. The Thorn Sisters are coming for the Moon Temple.
-- `south·acd934`: The Moon Temple has held. After a while, inside, somebody begins to sing again.
-- `south·2aa64a`: The Moon Temple has fallen. For the first time in a thousand years nobody is singing.
 - `south·2cd8b9`: The Thorn Sisters are gone
 - `south·832c3f`: Are any of them hurt? The girls, I mean, on both sides. I heard somebody calling for her mother. ...They will tell Ixmel that you were here. I am glad. She ought to know that it was not only a few old women.
 - `south·eb0e6d`: The Moon Temple is yours
@@ -231,19 +308,23 @@ In the order it sits in the code, file by file.
 - `south·3635fd`: You have changed your mind? You put that seed into my hand yourself. You stood there and you looked at me. Get out. Get out of the light.
 - `south·58a7f8`: The god's name
 - `south·fe44d3`: "The Green That Counts." So that is its name. We have an old song with that in it, and we always thought that it was only there for the tune. It is not a god, then. It is something that hums, and when it hums, things grow. A thousand years ago it was awake, and there was a kingdom here, and the jungle ate it in a single summer.
+- `south·d1359c`: She taught them the first verse before she died. They know enough to wake it now. Will you go to the Sunken Throne?
 - `south·3ea8d8`: She has gone to the Sunken Throne. One of the girls saw her go. She was all in white, and she was singing. Will you go after her? I do not mean that you should hurt her, if there is any other way. I held her on my knee.
-- `south·f83101`: There is another of the counting-machines under the Thornwild. When it hums, the jungle grows. Ixmel means to wake it up.
+- `south·c6e1ef`: The roots have grown across the mouth. There is no way through.
 - `south·56f4a8`: It is a head, cut out of stone, and it is as big as a hill. The jungle has come up as far as its eyes. Its mouth is open, and there is a door in it. Something inside is humming.
-- `south·b367fe`: Ixmel is still singing.
 - `south·d65f30`: High Priestess Ixmel
-- `south·db3743`: She is standing in the middle of it, with her arms up, and her Sisters are round her, singing. The roots are moving in the walls. They are keeping time.
+- `south·930452`: The Heart of the Throne
+- `south·c45d58`: The rings turn. Each time they pass, the woman you saw die is there for a moment with her hands held up. Her voice comes out of the roots.
+- `south·9552b9`: She is standing in the middle of it, with her arms up. The roots are moving in the walls. They are keeping time.
 - `south·9ee0b1`: "I knew that it would be you," she says. "Come and stand here. It will not hurt us. When it wakes there will have to be somebody to hold its hand, and tell it where to stop. I have done that for a whole city since I was eleven. You could help me. I have never asked anybody before."
 - `south·cca6a3`: <button data-a="fight">Stop her</button><button data-a="join">Stand with her</button>
+- `south·c71f5f`: You reach into the light. The roots sing in your own voice.
 - `south·9f66df`: You take her hand. It is very hot. The singing goes up, and up, and then, somewhere underneath you, something opens its eyes.
 - `south·a10209`: The Heart of the Green
 - `south·5495f9`: There is a ball of green light, under the roots, with rings of dark metal turning round it. It is ticking. All over the jungle, things are growing in time with it. You can feel it counting you.
-- `south·60e26e`: <button data-a="sleep">Sing it back to sleep (the Moon's song)</button><button data-a="break">Break its heart</button>${dark ? '<button data-a="rule">Take the god for yourself</button>' : ''}
-- `south·908a5f`: Ixmel falls. She goes on singing until the very end, and then the others have to stop, one after another. But the song goes on by itself.
+- `south·414f4d`: <button data-a="sleep">Sing it back to sleep (the Moon's song)</button><button data-a="break">Break its heart</button>${flag('southDark') ? '<button data-a="rule">Take the god for yourself</button>' : ''}
+- `south·d98b4b`: Ixmel falls. The roots go on singing. Get clear of them.
+- `south·67bec6`: Her voice cuts off. The roots are still singing. Get clear of them.
 - `south·2501c6`: The Green Father comes to pieces, and there is nothing left of it but roots and stones. Something is still beating, underneath.
 - `south·be9087`: I sang the Moon's song to the Green That Counts, and it went back to sleep. I did not know that I remembered all of it. When I came out there was no wind, and the whole jungle was listening.
 - `south·753a1f`: I broke the heart of the Green That Counts. The jungle will grow now as any other jungle does, slowly, and with nobody telling it to.
@@ -251,18 +332,22 @@ In the order it sits in the code, file by file.
 - `south·6972a4`: The ticking slows down. It goes on for a long time, each one further from the last, and you find that you are holding your breath. Then there is not another one.
 - `south·d15348`: The light goes out. For one moment every leaf in the Thornwild is still.
 - `south·b10814`: It has turned round to look at you. It is so large, and it is so patient. It is waiting for you to tell it what to grow.
+- `south·f4979d`: Voice of the Green
+- `south·f59c95`: I have a name in the Thornwild now. They call me ${S.world.southTitle}.
 - `south·0d87dd`: It is finished
+- `south·0977ca`: You sang it back to sleep. I heard the last verse twice. Was that you? Good. I always thought it wanted doing twice.
+- `south·f57cb5`: You stood with her, and then you broke its heart. All these years I thought I would be glad to hear it stop. I sat up most of the night waiting for the next beat.
+- `south·b1e318`: You woke it, and you have kept it. I can feel it from here. Everything in the garden is leaning toward the door. That is because you are standing in it.
+- `south·245d76`: They call you the Voice of the Green. There are children at the door who want to hear what a tree sounds like. I told them to ask you.
+- `south·0086fb`: I am going to go on singing, in case. If you should ever be tired, and want to sleep, then come back here, and I will do it for you.
+- `south·64b21a`: There is a little silver left in the bowl. Take it. I shall keep the bowl.
 - `south·812dc6`: It is asleep again. I heard it go. I was sitting just here, and my foot stopped tapping. I had not known that it was tapping. It will be another thousand years, if we keep on singing, and I have put the girls down for tonight.
 - `south·3048d5`: You have broken it. I heard it stop. I have sung to that thing every night for sixty-one years. I think that I am going to miss it. I hope you will not think that I am ungrateful.
 - `south·a314d2`: There is nobody at the Temple of the Sun now. Somebody will have to speak for all of us, and they have asked me. I am eighty, and I cannot see. I said that I would do it, if you would stand next to me and tell me who is pulling a face.
 - `south·c5eb40`: They have got a name for you. It is Moon-Sworn. It has never been given to anybody from outside. You will find that people move over, to make room for you on the bench.
-- `south·b1e318`: You woke it, and you have kept it. I can feel it from here. Everything in the garden is leaning toward the door. That is because you are standing in it.
-- `south·31dcf1`: I cannot stop you. I could not stop her, either. You had better go, and be whatever it wants you to be. I am going to go on singing, in case. If you should ever be tired, and want to sleep, then come back here, and I will do it for you.
-- `south·f4979d`: Voice of the Green
-- `south·5accd0`: Title: Voice of the Green
+- `south·552553` name: A Damp Satchel
 - `south·aa0cc6` name: A Tablet of Green Stone
 - `south·2025ab`: Inside the Sunken Throne
-- `south·930452` name: The Heart of the Throne
 - `south·08d1bf` joinSay: You want me to come away from the Landing? I have stood there for twelve years. Do you know, nobody has ever asked me what I thought was on the other side? Ilo can have the rope. I would like to go and look.
 - `south·d5fb80` say: The river is loud tonight. When I was a girl I thought that it was saying my name. I used to answer it.
 - `south·df8504`: In the Vale, do the men really go wherever they like? All of them? And who tells them when it is time to go home?
@@ -345,9 +430,48 @@ In the order it sits in the code, file by file.
 - `south·4bb4c3` accept: Yes. Can it be in Halwick? Can we walk there, from the mill road? I would like to see which side the bakery is on.
 - `south·7eb38c` vow: I once followed somebody who had not asked me to. I promise that I will follow you, and that I will ask you first. If they put you in a cage then I will come and sit outside it, and I will sing, and I will bring you some cheese.
 - `south·0d364d` home: It has got a kitchen? With an oven? With a door on it that shuts? I am going to need some flour, and some mutton, and a fork. You go and sit down. I will call you.
+- `south·95d60a`: I ought to tell Ama in Itzala what became of her letter. There is still the matter of the net.
+- `south·3361dc`: Visit Ama in Itzala about her old net.
+- `south·93d93c`:  My passage downriver is paid.
+- `south·855cf3`: Aldous died before the letter came. I left it in the folds of Ama’s net. The boatmen knew his hand in the knots.
+- `south·d4ab64`: The ferry crew took Ama’s letter. They know where to find her brother.
+- `south·791170`: I found Aldous in the refugee camp. He knew Ama’s hand by the way she wrote her As. He has kept her first net for twenty years.
+- `south·3dff02`: I took Ama’s letter to Aldous. He read it twice, folded it, and rowed out into the middle of the lake. He stayed there until dark.
+- `south·09cf84`: The ferry leaves for the Thornwild. Eighteen hours downriver. The trip back is free.
+- `south·4e92b9`: The boatmen take passengers to the Thornwild from level five. For a turn on the lake, ask Aldous at the pier.
+- `south·215339`: The crew know where Aldous went. They will take his letter on the next run.
+- `south·96de87`: His boots are gone. His sister’s net still hangs on the peg. Somebody has tucked a sprig of rosemary in it.
+- `south·e35a60`: The bottom row is crooked. Somebody has gone over every knot in it with fresh twine.
+- `south·daa2f1`: Dunmere Ferry
+- `south·a23f6b`: <button data-a="letter">Leave Ama’s letter for free passage</button>
+- `south·345763`: <button data-a="net">Take Ama’s net off the peg</button>
+- `south·d40ceb`: <button data-a="sail">Go downriver (
+- `south·3690a4`: <button data-a="close">Stay here</button>
+- `south·4b7ef8` name: The Net on the Peg
+- `south·62078a` 10: Take Ama’s net from the ferry rack at Dunmere. The boat at the Landing goes there for free.
+- `south·9e0201` 20: Carry the net downriver. At the rack beside the Landing, choose who gets it. The crossing from Dunmere takes eighteen hours.
+- `south·21a474`: Zeli’s helpers dry moonmoss in the net. They leave me a handful at the Landing each day.
+- `south·4bb29c`: The ferry crew fish with Ama’s net. They leave me two fish at the Landing each day.
+- `south·56a2dd`: The net he kept
+- `south·7eb971`: He kept it? I wish you could see the first row. I did that one on my own. By the third I had him sitting on the floor picking the knots out with a fork.
+- `south·827bc5`: I can tell you where to find it. Third peg along, just where he could hit his head on the weights. He complained about it every morning for a year.
+- `south·195c58`: Bring it down to the Landing, will you? The boatmen could use a net. So could Zeli, for drying moss. She’s been using the good sheets. You decide.
+- `south·3858f0`: The basket is empty until tomorrow.
+- `south·999f84`: Deal with the danger first.
+- `south·3667cb`: Ama’s net is still on the peg at Dunmere.
+- `south·d00235`: A few old corks hang from the line.
+- `south·b02166`: The weights fit the pegs. Whoever set them knew exactly how wide to space them.
+- `south·1df67e`: <button data-a="fish">Let the crew fish with it (two fish a day)</button>
+- `south·d6b8f3`: <button data-a="moss">Dry herbs for the Green Cup (one moonmoss a day)</button><button data-a="close">Decide later</button>
+- `south·de1701`: Come back tomorrow for your share.
+- `south·84f002`: Aldous escaped downriver. Look for him outside the Sunken Throne.
+- `south·7060b6`: Ride the River Boat back to Dunmere. It takes eighteen hours.
+- `south·0faf85`: Leave the letter at the ferry rack at Dunmere. The boatmen knew Aldous.
+- `south·1c32ec`: Deliver the letter to Aldous. He works the pier at Dunmere from 5 am to 8 pm.
 - `south·dceecc` name: Ama's Letter Home
-- `south·d2e4cb` 10: Ama is Aldous's sister, and she has not written to him for twenty years. She has written to him now. I should take it to him, at the dock at Dunmere.
-- `south·e4816d` 100: I took Ama's letter to Aldous. He read it twice, and folded it up, and got into his boat. He rowed out to the middle of the lake, and he stayed there until it was dark.
+- `south·8edfeb`: The netmender at Dunmere
+- `south·87cf44`: You’re sure it was Aldous? I’ve had this letter under the till for nine years. It starts with an apology for missing his birthday. I shall have to cross that bit out.
+- `south·c68619`: Will you leave it with his net? His is the one with the bad first row. I did that row.
 - `south·3d56cf`: Aldous sends his love
 - `south·03ce10`: He is alive? You have seen him? Is he still mending nets? He taught me how to do it, and I never could get the tension right. I said that I would be gone for a week. Every year I thought, I cannot write now, it has been too long. I will write it now. Would you wait? Would you stand there, so that I do not stop?
 - `south·bea31d`: A letter from Ama
@@ -362,8 +486,10 @@ In the order it sits in the code, file by file.
 - `south·8a34a0`: These are good. They did not suffer, either of you. Leave them with me until the morning. No, I do not want any help. I do not like people to see me when I am not sure.
 - `south·39916d`: There. I was right. I put it on, and I went at it with a real claw, on a stick. I did not feel a thing. You have this one. I know how it is done, now, and I am going to start on hers.
 - `south·3802a0` name: Moonmoss for the Sick
-- `south·059503` 10: Zeli, at the Green Cup, looks after the people who have the fever. It comes from the river. She needs five moonmoss, which grows in the jungle.
-- `south·a94dfa` 100: The people whom Zeli was nursing are getting better.
+- `south·3cdb82`: Take five moonmoss to Zeli at the Green Cup in Itzala.
+- `south·26c822`: Look inside the ring of pillars at the Ape Ruins. Zeli needs five moonmoss for the sick. I have
+- `south·d954dc`:  Picked clean. Try the damp satchel in the Drowned Steps.
+- `south·a165a2` 100: The people Zeli was nursing are getting better.
 - `south·f578ee`: You look tired
 - `south·05a7a4`: I have eleven of them upstairs. It is the river, it has gone sour, and I can tell the children not to drink it, but they are children, and it is hot. If I had some moonmoss then I could bring the fever down. Five would do. It grows on the ruins, on the side that is out of the sun. I cannot leave them to go and look for it.
 - `south·763218`: Five moonmoss

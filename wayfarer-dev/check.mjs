@@ -29,7 +29,7 @@ for (const m of q.matchAll(/learn\('([a-z]+)'\)/g)) if (!SPELLS[m[1]]) err('spel
 for (const m of q.matchAll(/mk === '([a-z]+)'/g)) if (!MOBS[m[1]]) err('mob', m[1], 'quests');
 for (const m of q.matchAll(/\['b_[a-z]+', '([a-z]+)'/g)) if (!MOBS[m[1]]) err('mob', m[1], 'bounty');
 for (const m of q.matchAll(/gain\('([a-z]+)'/g)) if (!SKILLS[m[1]]) err('skill', m[1], 'quests gain');
-for (const [f, t] of Object.entries(src)) for (const m of t.matchAll(/(?:R\.)?(?:sk|gain|hasPerk)\('([a-z]+)'/g)) if (!SKILLS[m[1]]) err('skill', m[1], f);
+for (const [f, t] of Object.entries(src)) for (const m of t.matchAll(/\b(?:R\.)?(?:sk|gain|hasPerk)\('([a-z]+)'/g)) if (!SKILLS[m[1]]) err('skill', m[1], f);
 for (const [f, t] of Object.entries(src)) for (const m of t.matchAll(/(?:fxP|hasFxP|fxSum\([a-z.]+,|fxHas\([a-z]+,)\s*\(?'([a-zA-Z]+)'/g)) if (!EFFECTS[m[1]]) console.log('note: effect id used but not in EFFECTS:', m[1], f);
 console.log('items', Object.keys(ITEMS).length, 'spells', Object.keys(SPELLS).length, 'mobs', Object.keys(MOBS).length, 'npcs', Object.keys(NPCS).length, 'skills', Object.keys(SKILLS).length, 'recipes', Ru.RECIPES.length);
 console.log(bad ? `${bad} PROBLEMS` : 'ALL OK');

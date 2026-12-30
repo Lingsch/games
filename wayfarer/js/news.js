@@ -3,6 +3,17 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.28.15",
+    "The Net on the Peg",
+    [
+      "Take one of Old Hobb’s picture boxes out on Dunmere. When you haul up the drowned bell, watch the water southeast of the boat.",
+      "After the Vale falls, you can still hire a boat south from the ferry rack at Dunmere. The trip takes eighteen hours each way.",
+      "Follow your compass through the Thornwild. If a temple leader is missing, check the Itzala notice board. The raid begins at the Moon Temple after 8 pm. Report back for the next lead.",
+      "Look for the Sisters’ supplies in the Drowned Steps and the Sunken Throne. The last two foes remember their wounds when you leave, and Ixmel can heal herself once.",
+      "Once you have your title and have delivered Ama’s letter, visit her in Itzala. Bring her net back to the Landing and decide who gets to use it."
+    ]
+  ],
+  [
     "Build 18.28.14",
     "Water for the Dry Road",
     [

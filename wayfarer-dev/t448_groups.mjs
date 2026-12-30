@@ -85,8 +85,29 @@ function testSwing(bystanderOnly) {
   assert.equal(neighbor.hp < neighbor.hpMax, bystanderOnly);
   assert.equal(Boolean(S.npc.maren?.hostile), bystanderOnly);
 }
+// A summoned Listener gets the same short retreat as a placed one in a
+// dungeon. A summoner without that restriction keeps the usual behaviour.
+function testListener(limited) {
+  reset();
+  const boss = game.spawnMob('cranelistener', 0, 8, { seed: 41 });
+  boss.delveStep = limited;
+  boss.hostilePC = true;
+  Object.assign(boss.ai, { tgt: p, alertT: 12, sumT: 0 });
+  combat.updateAI(boss, .05);
+  const listeners = G.ents.filter(e => e.owner === boss && e.mk === 'listener');
+  assert.equal(listeners.length, 2);
+  for (const m of listeners) {
+    assert.equal(!!m.delveStep, limited);
+    Object.assign(m, { x: 0, y: 0, z: 3, cd: 1, vx: 0, vz: 0 });
+    Object.assign(m.ai, { tgt: p, alertT: 12, backTime: .55 });
+    combat.updateAI(m, .05);
+    assert.equal(m.z > 3, !limited);
+  }
+}
+testListener(false);
+testListener(true);
 testVolley();
 testSwing(false);
 testSwing(true);
-console.log(JSON.stringify({projectiles: 9, lockedMiss: true, directAttack: true}));
+console.log(JSON.stringify({listenerRetreat: true, projectiles: 9, lockedMiss: true, directAttack: true}));
 process.exit(0);
