@@ -48,6 +48,20 @@ Approved development queue, December 27, 2026 CT. [Gameplay handoff](Wayfarer-03
 
 **Following the milestone.** Finish Switch HD consistency, animation and clipping, writing and sound polish, native PC packaging, performance tuning, extended balance runs and release preparation. Any presentation problem that prevents play belongs in the earlier fixes.
 
+## Build 18.28.15 • December 29, 2026 CT
+
+[Release 170808e](https://github.com/Lingsch/games/commit/170808e673dc397584e0594777d195a126139367) · [Campaign, floor results and rollback](https://github.com/Lingsch/games/blob/170808e673dc397584e0594777d195a126139367/wayfarer-dev/feature-18.28.15.md) · [Pages deployment](https://github.com/Lingsch/games/actions/runs/52672231139)
+
+**Thornwild.** A Fair human Sellsword from the creator, seed 100042, freed Little Wat, warned the low homes, raised the bell, photographed the creature, arranged a flood watch on day 2 and beat Sorrel with Brakka. The Choir took the Vale on day 9. Rowan escaped downriver, met both priestesses, returned five moonmoss, defeated Old Grey, entrusted the seed to Tahla, read the tablet, defended the Moon Temple and reported back. Fought Ixmel and the Green Father starting at level 4 and chose sleep. Aldous received Ama’s letter at the refugee camp. All twelve chapters closed with Moon-Sworn, the Moon-Spear, the Moon-Hide and 950 coin on day 11. The net went to the Green Cup and its first harvest survived reload on day 13.
+
+**On returning.** After a title and delivery of Ama’s letter, visit her trade-house in Itzala. The Net on the Peg leads to the Dunmere ferry rack and back to the Landing. Choose two fish or one moonmoss per day starting the next day. The crew can forward the letter or take it if Aldous has died. Travel takes eighteen hours each way.
+
+**Fixes.** Hobb’s picture box can catch a sighting when the bell comes up. The southern compass points to the next fight, report or exit. The Warden’s orders and the Itzala board cover missing leaders. Raid progress survives dawn and reload. Old slots past the raid keep that progress. Guarded supplies, saved boss wounds and reinforcements, a single Restoration for Ixmel and limited retreats for summoned underground casters address combat and recovery.
+
+**Verification.** The original two-seed pass lost one melee run after the Deepcut stair boss. The pilot ran against two props while a Listener fired. A sidestep cleared that scenario. With the caster correction and the direct chase, 324 of 324 floor attempts cleared on Fair across 27 floors and three builds, with standard and slower reaction profiles. A separate run reached all 81 shortcuts and caches. The additional tablet and Throne rooms passed 27 of 27. The 37 southern checks, 37 Vale checks, 650 layouts, 8,664 registry references, three synthetic slots, regional deadlines, three staged eastern endings and long world checks passed.
+
+**Next for Gameplay.** 18.28.16 follows the four Vale leads from their first steps. 18.28.17 covers remaining Makers fights. The earlier test setup could see an unbuilt garden. Thornwild now loads housing and buys ingredients. Recheck older pilots before tuning the economy. These were scripted runs with known destinations, simulated rendering and retries. Keep fresh ranged and magic campaigns, other factions, real player slots, PC timing, controller and unaided discovery tests, Writing review and Director sign-off open. Reserve 18.29 and 19.0 for the planned reviews.
+
 ## Build 18.28.14 • December 29, 2026 CT
 
 [Release aaa431c](https://github.com/Lingsch/games/commit/aaa431c967cfa123d304b232c7fe076ab62d3166) · [Campaign, floor results and rollback](https://github.com/Lingsch/games/blob/aaa431c967cfa123d304b232c7fe076ab62d3166/wayfarer-dev/feature-18.28.14.md) · [Pages deployment](https://github.com/Lingsch/games/actions/runs/52667870449)
