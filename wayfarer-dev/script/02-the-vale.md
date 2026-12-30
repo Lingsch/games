@@ -11804,7 +11804,13 @@ Gd groundHere(vec3 tint){
 - `need·82552d`: I count wrong about once a week. It is always one.
 - `need·c6653b`: About that loaf
 
-### news.js (596 lines)
+### news.js (602 lines)
+- `news·c696e6`: The siege of Saltmarrow
+- `news·035ea2`: Follow Brina’s lead to Gullsend. Once the Admiral asks for allies, you can choose which offers to pursue. Your compass will lead you to the shipwright if you still need a ship.
+- `news·494b6c`: Gorm stocks a silver sword and Tamsin sells silver arrows. Look for the blue flag on the east quay to call the Kestrel when the captain is away.
+- `news·a93b88`: Guards now cover the bends at Gullwatch, the Merrow Cave and Mourne. Watch for reinforcements as the Merrow Mother and the Gravelord weaken.
+- `news·dc87dd`: The siege remembers which attackers you defeated. The sea battle remembers which ships you sank. You can board your warship from the middle pier.
+- `news·8d7cc7`: Leaving the Vale no longer gives you credit for stories you left unfinished. Ruins, smoke and enemy patrols now follow the history of the save you loaded.
 - `news·7eaff9`: The road out of the Vale
 - `news·886367`: If you close the game while deciding how to escape, the choice will be waiting when you return. The wizard now comes on day 37 if no earlier event sets the date.
 - `news·85b9ff`: On the coast, Rose passes the trail to Brina. In the east, the compass leads to the right opening, and a spent chain no longer weighs down your pack.
