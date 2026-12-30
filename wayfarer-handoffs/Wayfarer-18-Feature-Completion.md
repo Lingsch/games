@@ -48,6 +48,27 @@ Approved development queue, December 27, 2026 CT. [Gameplay handoff](Wayfarer-03
 
 **Following the milestone.** Finish Switch HD consistency, animation and clipping, writing and sound polish, native PC packaging, performance tuning, extended balance runs and release preparation. Any presentation problem that prevents play belongs in the earlier fixes.
 
+## Build 18.28.16 • December 30, 2026 CT
+
+[Release 9e51108](https://github.com/Lingsch/games/commit/9e511085b8b08410a3c671d3b143212f4c8a2724) · [Run record, retries and rollback](https://github.com/Lingsch/games/blob/9e511085b8b08410a3c671d3b143212f4c8a2724/wayfarer-dev/feature-18.28.16.md) · [Pages deployment](https://github.com/Lingsch/games/actions/runs/52823184923)
+
+**18.28 coverage.** All four first-conversation routes passed from the creator through a regional contact and the first wave. Separate automated Fair runs used the human Sellsword Rowan, seed 100042. No quest stages or supplies were granted. The pilot knew its destinations and used simulated rendering. Human discovery time and win rates remain open.
+
+| Vale story | Finish / fall / deadline | Dead / moved at fall | Next region and objective | Witness |
+| --- | --- | --- | --- | --- |
+| Choir | 4 / 11 / 41 | 11 / 50 | Salt Coast, salt3 | Warden Ilse |
+| Folly | 3 / 10 / 40 | 7 / 54 | Red Reach, west4 | Osric Plumb |
+| Harron | 1 / 8 / 38 | 5 / 56 | Cinderlands, east3 | Nan Dyer |
+| Dunmere | 2 / 9 / 39 | 9 / 52 | Thornwild, south3 | Netmender Aldous |
+
+Each route passed reloads on both sides of the fall, gear, casualties, relocation, the tracked objective, witness dialogue and the safe region at the deadline. The 37 staged calendar cases and the separate no-completion replay passed. Save, persistence, ownership, combat, layout and registry checks also passed.
+
+**Open balance question.** Rowan died in the first Choir fight against the Bonewright. Both hires died on the successful retry. Shorter caster retreats and different supplies and party size prevent attributing the win to one change. Revisit this room in the ranged and magic campaigns. Also repaired indoor guidance, the last-pin exception and duplicate spades. The linked record includes the retries and rerun commands.
+
+**Publication.** main and gh-pages received the same tested tree. The Pages deployment succeeded. The live title showed Build 18.28.16. What’s new opened to Four Roads from the Vale and closed back to the title without using a save. The save format and approved dialogue are unchanged. To roll back, back up slots and revert only 9e51108 on both branches. Preserve unrelated games and later edits.
+
+**Next builds.** Gameplay takes the remaining Makers fights in 18.28.17. For 18.29, audit alternate factions and routes, fresh ranged and magic campaigns, player-supplied older saves, full-art PC performance, controller play, unaided discovery and Writing review. Hold 19.0 for Director approval.
+
 ## Build 18.28.15 • December 29, 2026 CT
 
 [Release 170808e](https://github.com/Lingsch/games/commit/170808e673dc397584e0594777d195a126139367) · [Campaign, floor results and rollback](https://github.com/Lingsch/games/blob/170808e673dc397584e0594777d195a126139367/wayfarer-dev/feature-18.28.15.md) · [Pages deployment](https://github.com/Lingsch/games/actions/runs/52672231139)
@@ -192,6 +213,6 @@ In 155 realm simulations, 154 reached a finale trigger by day 600 and one on day
 
 The new index reflects existing answers. The Writing ledger still has four batches closed with gaps, four without reports and one awaiting retest. No pending writing was approved. The new tests use disposable profiles. The art checkout was partial, and software rendering does not establish PC performance.
 
-**Open sign-off.** See 18.28.14 above for current results and unresolved checks. Reserve 19.0 for the completed audit.
+**Open sign-off.** See 18.28.16 above for current results and unresolved checks. Reserve 19.0 for the completed audit.
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)

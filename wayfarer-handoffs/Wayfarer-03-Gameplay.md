@@ -1,5 +1,28 @@
 # Wayfarer | 03 • Gameplay & Engineering
 
+## Build 18.28.16 • December 30, 2026 CT
+
+[Release 9e51108](https://github.com/Lingsch/games/commit/9e511085b8b08410a3c671d3b143212f4c8a2724) · [Run record, retries and rollback](https://github.com/Lingsch/games/blob/9e511085b8b08410a3c671d3b143212f4c8a2724/wayfarer-dev/feature-18.28.16.md) · [Pages deployment](https://github.com/Lingsch/games/actions/runs/52823184923)
+
+**Four Roads from the Vale.** Run `node wayfarer-dev/t478_vale.mjs` from the repository root with Node 24. Each run created a fresh human Sellsword named Rowan on Fair with seed 100042, earned all four chapters of one Vale line, used purchased or earned supplies and reached a regional contact. The pilot used known destinations, accelerated movement updates and simulated rendering. It never accessed player slots.
+
+| Vale story | Finish / fall / deadline | Dead / moved at fall | Next region and objective | Witness |
+| --- | --- | --- | --- | --- |
+| Choir | 4 / 11 / 41 | 11 / 50 | Salt Coast, salt3 | Warden Ilse |
+| Folly | 3 / 10 / 40 | 7 / 54 | Red Reach, west4 | Osric Plumb |
+| Harron | 1 / 8 / 38 | 5 / 56 | Cinderlands, east3 | Nan Dyer |
+| Dunmere | 2 / 9 / 39 | 9 / 52 | Thornwild, south3 | Netmender Aldous |
+
+**Save and travel checks.** Reloaded before the fall, checked the fall autosave and reloaded after travel. Each run checked the escape independently of the disaster, compared the roster, money, pack and objective, asked the witness both questions and reloaded the memory. All four advanced through the deadline with one wave and the escape region safe. Harron’s route received the news while already east. Folly crossed the War Shaft and Undercity and restored the lift.
+
+**Repairs and retries.** Indoor guidance now tracks people and objects in the tower, mill and cellars. A second tap after the last pin no longer interrupts lockpicking. Old Tom dropped duplicate spades in 8 of 20 trials before the change and 0 of 20 afterward. Another 20 confirmed he could not drop the stolen spade again. The first Choir attempt lost Rowan to the Bonewright. Limited Ossuary caster retreats, then retried with more supplies and another hire. Rowan survived. Both followers died. Their deaths precede the table counts. A desk attempt drew an 11-coin bounty. The retry used stealth. The pilot now uses the real persuasion price and housing. Check older pilots before tuning prices.
+
+**Other tests.** Passed the 37 staged Vale cases, no-completion replay on days 37 and 67, Thornwild through the net, save, persistence, loot, combat and regional guidance checks, 650 dungeon layouts and 8,664 registry references. The script index includes the five new tagged strings.
+
+**Publication.** main and gh-pages received the same tested tree. The Pages deployment succeeded. The live title showed Build 18.28.16. What’s new opened to Four Roads from the Vale and closed back to the title without using a save. The save format and approved dialogue are unchanged. To roll back, back up slots and revert only 9e51108 on both branches. Preserve unrelated games and later edits.
+
+**Next builds.** Gameplay takes the remaining Makers fights in 18.28.17. For 18.29, audit alternate factions and routes, fresh ranged and magic campaigns, player-supplied older saves, full-art PC performance, controller play, unaided discovery and Writing review. Hold 19.0 for Director approval.
+
 ## Build 18.28.15 • December 29, 2026 CT
 
 [Release 170808e](https://github.com/Lingsch/games/commit/170808e673dc397584e0594777d195a126139367) · [Campaign, floor results and rollback](https://github.com/Lingsch/games/blob/170808e673dc397584e0594777d195a126139367/wayfarer-dev/feature-18.28.15.md) · [Pages deployment](https://github.com/Lingsch/games/actions/runs/52672231139)
