@@ -682,7 +682,7 @@ function help(){
  <p>Favors are for demon bargains. The cashier can get you back on your feet.</p>
  <p>Clear #5 to command entire floors. Tap the balances above for earnings. Check Prestige after three wins. Only a paid win at #666 opens Ascension.</p>`+
  action('bonuses','Bonus rounds and paytables','Check the current odds and replay recent bonuses.')+action('catalog','Cabinet guide')+action('income','Earnings and resources')+
- `<p class="mini">Build 0.14 · ${persistent?trial?'Trial in this tab only.':'Saves on this browser. Keep one tab open.':'Saving is unavailable here. Progress lasts this session.'} All currency is fictional.</p>`)
+ `<p class="mini">Build 0.15 · ${persistent?trial?'Trial in this tab only.':'Saves on this browser. Keep one tab open.':'Saving is unavailable here. Progress lasts this session.'} All currency is fictional.</p>`)
 }
 const tips={
  fruit:'Hold the fruit over the mint button. The last reel needs a nudge.',

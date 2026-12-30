@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#151612">
 <title>Dead Man’s Luck</title>
-<link rel="modulepreload" href="game.js?v=150">
+<link rel="modulepreload" href="game.js?v=150.1">
 <link rel="modulepreload" href="iron.js?v=140">
 <link rel="modulepreload" href="engine.js?v=140">
 <link rel="modulepreload" href="walk.js?v=150">
@@ -164,7 +164,7 @@ try{
    sync=window.RodSync
   }
  }catch{}
- await import('./game.js?v=150');
+ await import('./game.js?v=150.1');
  document.getElementById('startup').remove();
  document.getElementById('stage').removeAttribute('inert');
  try{sync?.arm()}catch{}
