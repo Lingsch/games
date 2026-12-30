@@ -458,7 +458,7 @@ export function passage({stage,panel,save,muted,stepSound,enter,fast,describe,in
    }
    let best=Infinity,pick=null;
    for(const o of room.stations){
-    const bounds=({2:[1.58,.57],3:[1.10,.75],4:[1.39,.76]})[o.id]||[1.26,.71];
+    const bounds=({2:[1.58,.76],3:[1.10,.75],4:[1.39,.76]})[o.id]||[1.26,.71];
     for(const [px,pz,h,r] of [[o.x,o.z,...bounds],[o.nx,o.nz,.92,.42]]){
      const dx=px-path.x,dz=pz-path.z,dy=h-1.53,z=dx*s+dz*c;
      const depth=z*cp+dy*sp;if(depth<.18||depth>12)continue;
