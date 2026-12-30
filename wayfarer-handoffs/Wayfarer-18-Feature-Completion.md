@@ -48,6 +48,20 @@ Approved development queue, December 27, 2026 CT. [Gameplay handoff](Wayfarer-03
 
 **Following the milestone.** Finish Switch HD consistency, animation and clipping, writing and sound polish, native PC packaging, performance tuning, extended balance runs and release preparation. Any presentation problem that prevents play belongs in the earlier fixes.
 
+## Build 18.28.14 • December 29, 2026 CT
+
+[Release aaa431c](https://github.com/Lingsch/games/commit/aaa431c967cfa123d304b232c7fe076ab62d3166) · [Campaign, floor results and rollback](https://github.com/Lingsch/games/blob/aaa431c967cfa123d304b232c7fe076ab62d3166/wayfarer-dev/feature-18.28.14.md) · [Pages deployment](https://github.com/Lingsch/games/actions/runs/52667870449)
+
+**Red Reach.** Two automated Fair Sellsword journeys reached Marshal of the Reach with retries. Rowan took Plumb’s way down, hired Brakka, cleared the War Shaft and the two Undercity floors, stopped the Warden, turned the wheels and met Pask. Vantry and Ruby paid for the Dust Well and wagon jobs. Rowan chose the Combine, held Ironwater through three waves, cleared both Deepcut floors, fought Crane, stopped the Engine and received the title, Marshal’s Star, Star-Iron and 900 coin. The second journey began at the creator and finished the new board job on day 4 with 1,061 coin after reload. No calamity was required on this voluntary route.
+
+**On returning.** Water for the Dry Road opens on Ironwater’s notice board after the title. Shutting the Engine down leads to a counterweight at the crater, taking power needs two iron ingots and the call draws Listeners to the well at night. Each path pays 120 once. The restored well can heal the player once a day outside combat. Only the counterweight path was played from creation. The other outcomes were staged.
+
+**Fixes.** The arch is visibly open, the notes differ and the compass points to the next leader. The lift and defeated attackers persist. Western campfires carry one supply bundle per floor. Missing leaders can be covered by an Ironwater board report. Crane has a visible model in the room. His three escorts at Ironwater replace repeated extra summons. Deepcut has guarded supplies, clear space for the Engine and saved health and reinforcement counts. Fighters resolve against dungeon walls after crowding.
+
+**Verification.** All 81 fixed-seed Fair floor attempts cleared. These used representative kits per dungeon, known paths and three builds across 27 floors. The 29 focused western tests cover all 24 lift orders, 21 allegiance and ending combinations, and the follow-up jobs. The 650 generated layouts and all 8,660 registry references passed. The Vale decision suite, regional deadlines, three staged eastern endings, three synthetic slots, fleet, rivals and long world checks passed. The two old static scans match the parent with its existing warnings. Tagged script changes are in the index, Vale and Red Reach files.
+
+**Next for Gameplay.** 18.28.15 follows Thornwild from the creator. 18.28.16 covers all four Vale leads from their first steps. 18.28.17 covers remaining Makers fights. Keep ranged and magic campaign runs, alternate factions, player-supplied saves, rendered PC timing, controllers, Writing review and Director sign-off open. The automated campaigns use disposable saves, known routes, accelerated waits and simulated rendering. Keep 18.29 and 19.0 reserved.
+
 ## Build 18.28.13 • December 29, 2026 CT
 
 [Release 5a03755](https://github.com/Lingsch/games/commit/5a037554796d7f37beda57d2c5cbc8d328d9bf2a) · [Test instructions and rollback](https://github.com/Lingsch/games/blob/5a037554796d7f37beda57d2c5cbc8d328d9bf2a/wayfarer-dev/feature-18.28.13.md) · [Pages deployment](https://github.com/Lingsch/games/actions/runs/52663346259)
@@ -164,6 +178,6 @@ In 155 realm simulations, 154 reached a finale trigger by day 600 and one on day
 
 The new index reflects existing answers. The Writing ledger still has four batches closed with gaps, four without reports and one awaiting retest. No pending writing was approved. The new tests use disposable profiles. The art checkout was partial, and software rendering does not establish PC performance.
 
-**Open sign-off.** See 18.28.13 above for current results and unresolved checks. Reserve 19.0 for the completed audit.
+**Open sign-off.** See 18.28.14 above for current results and unresolved checks. Reserve 19.0 for the completed audit.
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
