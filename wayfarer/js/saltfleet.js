@@ -15,7 +15,8 @@ import { shipOf } from './shipart.js';
 import { Q } from './quests.js';
 
 const { st, flag } = Q;
-const SHIP_HOME = { x: SALT.x - 12, z: SALT.z - 84, yaw: Math.PI };
+// Alongside the west face of the middle pier, within boarding distance.
+const SHIP_HOME = { x: SALT.x - 5, z: SALT.z - 84, yaw: Math.PI };
 let SB = null;           // the warship's visuals and boat record (shaped like the Patience's)
 function makeShip() {
   const c = G.cells.vale; if (!c || SB) return;
@@ -32,7 +33,59 @@ X.boatSwap = o => {
   const c = G.cell; if (!c || !c.boat) return; const want = o.boatKey || 'patience', cur = S.world.boatKey || 'patience'; if (want === cur) return;
   S.world.boats = S.world.boats || {}; if (S.world.boat) S.world.boats[cur] = { ...S.world.boat, on: false };
   c.boats = c.boats || { patience: c.boat }; if (want === 'ship') c.boats.ship = SB; c.boat = c.boats[want]; S.world.boat = S.world.boats[want] || { ...c.boat.home }; S.world.boatKey = want; };
-function restoreActive() { const c = G.cells.vale; if (!c || !SB || (S.world.boatKey || 'patience') !== 'ship' || c.boat === SB) return; c.boats = c.boats || { patience: c.boat }; c.boats.ship = SB; c.boat = SB; }
+// The Vale scene is shared by the three slots. Restore both moorings before
+// the first movement tick, even when the previous slot used the other boat.
+function restoreBoats() {
+  const c = G.cells.vale;
+  if (!c?.boat || !S.world) return;
+  X.syncShips();
+  const boats = c.boats || (c.boats = { patience: c.boat });
+  boats.ship = SB;
+  const active = S.world.boatKey === 'ship' ? 'ship' : 'patience';
+  c.boat = boats[active];
+  SB.speed = flag('shipRefit') ? 2.1 : 1.75;
+  for (const key of ['patience', 'ship']) {
+    const boat = boats[key], b = (key === active ? S.world.boat : S.world.boats?.[key]) || boat.home;
+    // Only correct the old untouched berth, never a ship moored by the player.
+    if (key === 'ship' && !b.on && b.x === SALT.x - 12 && b.z === SHIP_HOME.z && b.yaw === Math.PI) b.x = SHIP_HOME.x;
+    boat.grp.position.set(b.x, -.08, b.z);
+    boat.grp.rotation.set(0, b.yaw, 0, 'YXZ');
+    boat.ob.x = b.x; boat.ob.z = b.z; boat.landT = 0;
+    boat.turn = 0; boat.land = false; boat.haul = false;
+  }
+  if (G.player?.boat) {
+    G.camBack = G.camDist;
+    G.camDist = Math.max(G.camDist, c.boat.cam || 7.4);
+  }
+}
+let fleetWorld, lostAtSea;
+on('enter', () => {
+  const changed = fleetWorld !== S.world;
+  // Independent Black Fleet raids survive entering a building in this world.
+  if (changed) {
+    X.fallenTest?.FLEET?.clear();
+    fleetWorld = S.world;
+    lostAtSea = false;
+    roamT = 60;
+  }
+  for (let i = ghosts.length - 1; i >= 0; i--) if (changed || ghosts[i].record) {
+    ghosts[i].m.removeFromParent();
+    ghosts.splice(i, 1);
+  }
+  for (const ball of balls) ball.m.removeFromParent();
+  balls.length = 0;
+  dropAllies();
+  gunCd = S.world?.seaBattle?.gunCd || 0;
+  restoreBoats();
+});
+on('died', () => { lostAtSea = !!(G.player?.boat && G.cell?.boat === SB); });
+on('revived', () => {
+  if (!lostAtSea || st('salt13') !== 10 || !flag('warship')) return;
+  lostAtSea = false;
+  S.world.boat = { ...SHIP_HOME, on: false };
+  restoreBoats();
+  X.toast?.('The crew brought your ship back to the middle pier.', 'quest');
+});
 // ---------- guns ----------
 const balls = [];
 let gunCd = 0;
@@ -54,17 +107,29 @@ function ballsTick(dt) {
 // ---------- ghost ships ----------
 export const ghosts = [];
 function ghostMesh(o = {}) { const look = { len: o.len || 15, dead: !o.flagship, hull: o.hull ?? 0x2a2a30, sail: o.sail ?? 0x5a6a6a, masts: 2, flag: o.flag }, m = shipOf({ ...look, trim: 0x5a7a72, plain: g => ship(g, look) }).root; G.cells.vale.group.add(m); return m; }
-export function spawnGhost(x, z, o = {}) { const m = ghostMesh(o); const g = { m, x, z, yaw: Math.random() * TAU, hp: o.hp || 100, max: o.hp || 100, cd: 2 + Math.random() * 3, sunk: false, sinkT: 0, name: o.name || 'A Ghost Ship', flagship: o.flagship }; ghosts.push(g); m.position.set(x, -.3, z); return g; }
-function damageGhost(g, n) { g.hp -= n; V.splash?.(g.x, 1.5, g.z, 2); if (g.hp <= 0 && !g.sunk) { g.sunk = true; g.sinkT = 0; X.toast?.(`${g.name} goes down.`, 'quest'); X.sfx?.('splash'); S.stats.shipsSunk = (S.stats.shipsSunk || 0) + 1; } }
+export function spawnGhost(x, z, o = {}) { const m = ghostMesh(o); const g = { m, x, z, yaw: Math.random() * TAU, hp: o.hp || 100, max: o.hp || 100, cd: 2 + Math.random() * 3, sunk: false, sinkT: 0, name: o.name || 'A Ghost Ship', flagship: o.flagship }; if (o.record) {
+    g.record = o.record;
+    if (o.record.hp != null) {
+      g.hp = o.record.hp;
+      g.yaw = o.record.yaw;
+      g.cd = o.record.cd;
+    }
+    Object.assign(g.record, { x: g.x, z: g.z, yaw: g.yaw, cd: g.cd, hp: g.hp });
+  }
+  ghosts.push(g); m.position.set(x, -.3, z); return g; }
+function damageGhost(g, n) { g.hp -= n; if (g.record) g.record.hp = g.hp; V.splash?.(g.x, 1.5, g.z, 2); if (g.hp <= 0 && !g.sunk) { g.sunk = true; g.sinkT = 0; X.toast?.(`${g.name} goes down.`, 'quest'); X.sfx?.('splash'); S.stats.shipsSunk = (S.stats.shipsSunk || 0) + 1; } }
 function ghostTick(dt) {
   const p = G.player, b = S.world.boat, aboard = p.boat && G.cell?.boat === SB;
   for (let i = ghosts.length - 1; i >= 0; i--) { const g = ghosts[i];
     if (g.sunk) { g.sinkT += dt; g.m.position.y = -.3 - g.sinkT * 1.2; g.m.rotation.z = g.sinkT * .25; if (g.sinkT > 6) { G.cells.vale.group.remove(g.m); ghosts.splice(i, 1); } continue; }
+    if (g.record && !aboard) continue;
     const tx = aboard ? b.x : p.x, tz = aboard ? b.z : p.z, d = Math.hypot(tx - g.x, tz - g.z), want = Math.atan2(tx - g.x, tz - g.z) + (d < 30 ? Math.PI / 2 : 0);
     g.yaw += clamp(angDiff(g.yaw, want), -1, 1) * dt * .6; const sp = d > 26 ? 6.5 : 4, nx = g.x + Math.sin(g.yaw) * sp * dt, nz = g.z + Math.cos(g.yaw) * sp * dt; if (G.cells.vale.hgt(nx, nz) < -1.2) { g.x = nx; g.z = nz; }
     g.m.position.set(g.x, -.3 + Math.sin(G.time * 1.3 + i) * .05, g.z); g.m.rotation.y = g.yaw;
     g.cd -= dt; if (g.cd <= 0 && d < 48 && aboard) { g.cd = 3.2 + Math.random() * 2; const a = Math.atan2(tx - g.x, tz - g.z), sp2 = 30, t = d / sp2; shoot(g.x + Math.sin(a) * 3, 1.6, g.z + Math.cos(a) * 3, Math.sin(a) * sp2, 9.8 * t / 2 + .5, Math.cos(a) * sp2, 'ghost'); }
+    if (g.record) Object.assign(g.record, { x: g.x, z: g.z, yaw: g.yaw, cd: g.cd });
     if (flag('allyMerfolk') && d < 60 && Math.random() < dt * .08) { damageGhost(g, 12); V.splash?.(g.x + 2, 0, g.z, 3); } }
+  if (!aboard) return;
   for (const a of allyShips) { a.cd -= dt; const tgt = ghosts.find(g => !g.sunk && Math.hypot(g.x - a.x, g.z - a.z) < 55); const fol = aboard ? b : p, side = a.side; a.x = damp(a.x, fol.x + Math.cos(b?.yaw || 0) * 14 * side, 1.2, dt); a.z = damp(a.z, fol.z - Math.sin(b?.yaw || 0) * 14 * side - 8, 1.2, dt);
     a.m.position.set(a.x, -.3 + Math.sin(G.time * 1.2 + side) * .05, a.z); a.m.rotation.y = b?.yaw || 0; if (tgt && a.cd <= 0) { a.cd = 3; const ang = Math.atan2(tgt.x - a.x, tgt.z - a.z), dd = Math.hypot(tgt.x - a.x, tgt.z - a.z), t = dd / 30; shoot(a.x, 1.6, a.z, Math.sin(ang) * 30, 9.8 * t / 2 + .5, Math.cos(ang) * 30, 'ally'); } }
 }
@@ -75,8 +140,8 @@ export function dropAllies() { for (const a of allyShips) G.cells.vale.group.rem
 export const MOURNE = { x: 30, z: -1490 };
 // now and then at night a single ghost ship hunts past Seal Rock
 let roamT = 60;
-function roam(dt) { if ((roamT -= dt) > 0) return; roamT = 90; const p = G.player; if (!(p.boat && G.cell?.boat === SB) || ghosts.length || !(hourOf() >= 20 || hourOf() < 4.5) || flag('gravelordDead')) return; if (p.z > -1120 || Math.random() > .5) return;
+function roam(dt) { if ((roamT -= dt) > 0) return; roamT = 90; const p = G.player; if (!(p.boat && G.cell?.boat === SB) || ghosts.length || st('salt13') === 10 || !(hourOf() >= 20 || hourOf() < 4.5) || flag('gravelordDead')) return; if (p.z > -1120 || Math.random() > .5) return;
   const a = Math.random() * TAU, x = p.x + Math.sin(a) * 90, z = p.z + Math.cos(a) * 90; if (G.cells.vale.hgt(x, z) < -2) spawnGhost(x, z); }
-function tick(dt) { if (!G.cells.vale || !S.world || !G.player) return; makeShip(); X.syncShips(); restoreActive(); gunCd -= dt; ballsTick(dt); ghostTick(dt); roam(dt); if (SB) { SB.art.sailing = !!(G.player?.boat && G.cell?.boat === SB); SB.art.turn = SB.sail.rotation.y; SB.trim = SB.back * Math.sin(SB.grp.rotation.x); } X.shipTick(); }
+function tick(dt) { if (!G.cells.vale || !S.world || !G.player) return; X.syncShips(); gunCd = Math.max(0, gunCd - dt); if (S.world.seaBattle) S.world.seaBattle.gunCd = gunCd; ballsTick(dt); ghostTick(dt); roam(dt); if (SB) { SB.art.sailing = !!(G.player?.boat && G.cell?.boat === SB); SB.art.turn = SB.sail.rotation.y; SB.trim = SB.back * Math.sin(SB.grp.rotation.x); } X.shipTick(); }
 const t0 = X.questTick; X.questTick = dt => { t0?.(dt); tick(dt); };
 X.fleetTest = { SB: () => SB, ghosts, spawnGhost, bringAllies, dropAllies, allyShips, balls };

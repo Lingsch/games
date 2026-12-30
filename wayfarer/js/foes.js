@@ -21,7 +21,13 @@ function selfCast(e, id) { const sp = SPELLS[id]; if (!sp) return; for (const f 
   V.heal(e.x, e.y, e.z, sp.col || [1, 1, .8]); X.sfx?.('heal'); }
 // which spell, this time; and now and then a mend or a ward instead of a throw (which still goes out after it)
 X.foeSpell = (e, tgt) => { if (e.team === 'summon') return null; const k = kitOf(e);
-  if (k.heal && e.hp < e.hpMax * .4 && !(e.healT > G.time)) { e.healT = G.time + 9; selfCast(e, k.heal); }
+  // The Merrow Mother used to cast Mend forever through a worn blade.
+  // A limited number of heals still rewards interrupting her attacks.
+  if (k.heal && e.hp < e.hpMax * .4 && !(e.healT > G.time) &&
+      (e.healsUsed || 0) < (e.def?.heals ?? Infinity)) {
+    e.healT = G.time + 9; e.healsUsed = (e.healsUsed || 0) + 1;
+    selfCast(e, k.heal);
+  }
   if (k.ward && !e.warded) { e.warded = 1; selfCast(e, k.ward); }
   const l = k.bolts; if (!l.length) return null; return l.length > 1 && Math.random() < .6 ? l[l.length - 1 - ((Math.random() * Math.min(3, l.length)) | 0)] : pick(l); };
 X.foeSpellK = (e, sp) => { const base = SPELLS[e.def?.spell]; if (!base?.dmg || !sp?.dmg || sp === base) return 1; return Math.max(.7, Math.min(1.8, sp.dmg / base.dmg)); };

@@ -234,6 +234,11 @@ assert.equal(X.tracked().id,'salt2');
 talk('rose','I came over the pass');
 assert.deepEqual([Q.st('salt2'),Q.st('salt3'),X.tracked().id],[100,10,'salt3']);
 log('met Rose');
+if(process.argv.includes('--export-rose')){
+  assert.ok(R.save());
+  process.stdout.write('ROSE_SAVE '+localStorage.getItem(R.KEY)+'\n',()=>process.exit(0));
+  await new Promise(()=>{});
+}
 waitUntil(66);
 assert.ok(lost.every(k=>!fallen(k)&&daysLeft(k)===1));
 assert.deepEqual(wave,[]);

@@ -15,6 +15,7 @@ import * as Gm from './game.js';
 import { EXTRA, PH } from './places.js';
 import { flat, lavaMask, LAVA, TITAN } from './world.js';
 import { SPAWNS } from './people.js';
+import { calamitySpawns } from './lands.js';
 import { Q } from './quests.js';
 import { ITEMS } from './data.js';
 import { COMP } from './companions.js';
@@ -271,7 +272,7 @@ function lavaTick(dt) { const p = G.player; if (G.cell?.id !== 'vale' || p.x > -
 const EASTFOLK = ['gorrum', 'voss', 'thrain', 'rokk'];
 { const w0 = X.whereOver; X.whereOver = (n, h) => flag('manyTitan') && EASTFOLK.includes(n.id) && !(S.followers || []).includes(n.id) ? { gone: true } : w0?.(n, h) ?? null; }
 const FALLEN = [{ id: 'mt1', mob: 'manytitan', x: -1450, z: -900, n: 1, r: 40, resp: 7 }, { id: 'mt2', mob: 'hydrahead', x: -1400, z: -1000, n: 3, r: 20, resp: 1 }, { id: 'mt3', mob: 'magmaling', x: -1720, z: -980, n: 4, r: 16, resp: 1 }];
-function fallenSpawns() { if (flag('manyTitan') && !SPAWNS.some(s => s.id === 'mt1')) SPAWNS.push(...FALLEN); }
+const fallenSpawns = calamitySpawns('east', FALLEN);
 SPAWNS.push({ id: 'ehound1', mob: 'ashhound', x: -1380, z: -1300, n: 3, r: 16, resp: 2 }, { id: 'ehound2', mob: 'ashhound', x: -1650, z: -860, n: 3, r: 16, resp: 2 }, { id: 'emag1', mob: 'magmaling', x: -1500, z: -1220, n: 3, r: 14, resp: 2 }, { id: 'ewisp', mob: 'firewisp', x: -1700, z: -620, n: 3, r: 14, resp: 2, when: 'night' });
 // ---------- companions: Captain Voss, and Rokk of Cragholm ----------
 Object.assign(COMP, {

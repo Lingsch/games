@@ -129,7 +129,20 @@ function finish() { const c = CS(), ids = Object.keys(c.broke), n = ids.length, 
 { const w0 = X.whereOver; X.whereOver = (n, h) => { const b = S.world.choir?.broke; if (b) { if (b.pay && (n.id === 'g5' || n.id === 'g6')) return { gone: true }; if (n.id === 'ansel' && (b.hymn?.lie || (S.world.flags?.anselLeads && !S.world.choir?.end))) return { gone: true }; } return w0?.(n, h) ?? null; }; }
 const night = () => { const h = hourOf(); return h >= 21 || h < 4.5; };
 let lampDay = 0, deadT = 0;
-function tick(dt) { const c = S.world.choir; if (!G.player || !S.world) return; if (CS().day !== dayOf()) { CS().day = dayOf(); run(); } if (!c || !c.start) return; finishDie(c); const cell = G.cell; if (!cell?.outdoor || cell.id !== 'vale') return;
+function tick(dt) {
+  if (!G.player || !S.world) return;
+  const c = CS();
+  if (S.world.vfall?.fall) {
+    // A die already carried north can still reach its destination. The
+    // automatic closure of the graveyard quest must not start the Choir.
+    if (c.start) finishDie(c);
+    return;
+  }
+  if (c.day !== dayOf() || (!c.start && st('graves') > 0)) { c.day = dayOf(); run(); }
+  if (!c.start) return;
+  finishDie(c);
+  const cell = G.cell;
+  if (!cell?.outdoor || cell.id !== 'vale') return;
   // lamps that go out, more of them the more of the Lantern road has given way
   const lb = brokeN('lamps'); if (lb && night() && lampDay !== dayOf()) { lampDay = dayOf(); const ls = cell.lamps || []; ls.forEach((q, i) => { if (((i * 7 + dayOf() * 3) % 10) < lb * 2) S.world.lampsOut[q.id] = 1; }); }
   // the dead on the road at night

@@ -709,8 +709,24 @@ export function updateAI(e, dt) {
     const dt2 = dist(e, tgt), reach = (d.range || (hum ? 2.3 : 1.9)) + e.r + tgt.r - .35;
     if (d.yield && tgt === p && e.hp < e.hpMax * .18 && !e.yieldDone) { e.yieldDone = true; if (Math.random() < .7) { e.yielded = true; e.hostilePC = false; A.tgt = null; if (G.lockOn === e) G.lockOn = null; Gm.bark(e, pick(['I yield! I yield!', 'That is enough! Take it, take all of it!'])); return; } }
     if (d.ai === 'pack' && e.hp < e.hpMax * .2 && !e.fled) { e.fled = true; e.fx.push({ id: 'fear', mag: 1, t: 5, a: 0 }); return; }
-    if (d.summons) A.sumT = (A.sumT ?? 5) - dt;
-    if (d.summons && A.sumT <= 0 && G.ents.filter(q => q.owner === e && !q.dead).length < 4) { A.sumT = 13; if (d.say) Gm.bark(e, d.say[1]); for (let i = 0; i < 2; i++) { const a = Math.random() * TAU, at = summonSite(e, a, 3), m = Gm.spawnMob(d.summons, at.x, at.z, {}); m.owner = e; m.hostilePC = e.hostilePC; m.ai.tgt = tgt; V.poof(m.x, m.y + 1, m.z, [.6, 1, .8]); } X.sfx?.('poof'); e.act = { name: 'castSelf', t: 0, dur: .8, hitU: 2 }; return; }
+    if (d.summons) {
+      // A first volley should leave time to clear the guard. In the coast
+      // chambers call reinforcements as the fight turns, never on a loop.
+      const beats = d.reinforceAt;
+      const next = A.reinforced || 0;
+      A.sumT = (A.sumT ?? (beats ? 3 : 5)) - dt;
+      if (A.sumT <= 0 && (!beats || (next < beats.length && e.hp <= e.hpMax * beats[next])) &&
+          G.ents.filter(q => q.owner === e && !q.dead && !q.gone).length < (beats ? 2 : 4)) {
+        A.sumT = beats ? 6 : 13;
+        if (beats) A.reinforced = next + 1;
+        if (d.say) Gm.bark(e, d.say[1]);
+        for (let i = 0; i < (beats ? 1 : 2); i++) {
+          const a = Math.random() * TAU, at = summonSite(e, a, 3), m = Gm.spawnMob(d.summons, at.x, at.z, {});
+          m.owner = e; m.hostilePC = e.hostilePC; m.ai.tgt = tgt; V.poof(m.x, m.y + 1, m.z, [.6, 1, .8]);
+        }
+        X.sfx?.('poof'); e.act = { name: 'castSelf', t: 0, dur: .8, hitU: 2 }; return;
+      }
+    }
     if (ai === 'archer' || ai === 'caster') { const los = !G.cell.col.blocksBlow(e, tgt);
       // An underground caster gets one short retreat per cast. Otherwise
       // repeated frost hits can keep a pursuer just outside sword reach.

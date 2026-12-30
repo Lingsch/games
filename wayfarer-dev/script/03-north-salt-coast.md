@@ -561,14 +561,21 @@ In the order it sits in the code, file by file.
 - `saltcomp·52a470` vow: You all know what I am. I have never kept a promise that it cost me anything to keep. So I will make this one in front of people who will be only too glad to remind me. I will come home. I will not take anything of yours. And when I tell you a joke, then you may ask me what it is about.
 - `saltcomp·7768ba` home: Is there a key? Would you let me have one? I have been in and out of a hundred houses, and I have never once had a key.
 
-### saltend.js (71 lines)
+### saltend.js (81 lines)
+- `saltend·7ddec5`: Commission a warship from Master Wright at the Shipwrights’ Hall.
+- `saltend·26ccd6`: The warship will be ready on day ${S.world.shipDay}.
+- `saltend·c7fcf8`: Speak to Master Wright to name the warship.
+- `saltend·bb2125`: Board ${S.world.shipName || 'the warship'} and sail for Mourne.
+- `saltend·66119e`: Break the ghost fleet off Mourne.
+- `saltend·8b48f4`: Sail to the Isle of Mourne and break the ghost fleet. ${allies() >= 3 ? 'I shall not be on my own.' : 'There will not be many of us.'}
+- `saltend·cd8176`: Defeat the Gravelord
+- `saltend·5bda2b`: Speak to the Gravelord
 - `saltend·69b230` name: The Admiral's Bargain
 - `saltend·905505` 10: There has been a message from Mourne. The Admiral wants to talk to me about it.
 - `saltend·1fa3a0` ally: The Admiral tore up what the Gravelord had offered her. She is going to sail with me. She has not slept.
 - `saltend·133d5d` you: I have taken the command away from the Admiral. The fleet of Saltmarrow is mine now.
 - `saltend·15d8a9` villain: The Admiral took what the Gravelord had offered her. Her ships will be sailing with the dead.
 - `saltend·427b2e` name: The Sea Battle
-- `saltend·8dc33f` 10: I should take ${S.world.shipName || 'my ship'} out to the Isle of Mourne, and break the ghost fleet. ${allies() >= 3 ? 'I shall not be on my own.' : 'There will not be many of us.'}
 - `saltend·48a090` 100: The ghost fleet is broken.
 - `saltend·36a23a` 10: There is a landing on the south side of Mourne, and the fortress is above it. The door of the keep needs a key, or else something very heavy.
 - `saltend·699423` 100: The keep of Mourne is open.
@@ -576,12 +583,14 @@ In the order it sits in the code, file by file.
 - `saltend·679447` 10: ${'Orvane, the Gravelord'} is inside.
 - `saltend·b1de6b` 100: The Gravelord is gone.
 - `saltend·77e9be` name: After the Tide
-- `saltend·919ebf` 10: They will want to hear about it in Saltmarrow.
+- `saltend·086d26`: Report to Lieutenant Prentice in Saltmarrow.
+- `saltend·8348c6`: Report to Admiral Stroud in Saltmarrow.
 - `saltend·b7721f` 100: It is over. ${title() ? 'In Saltmarrow they call me ' + title() + ' now.' : ''}
 - `saltend·771f90` name: The Gravelord's Offer
 - `saltend·fc64c4` 10: The Voice in the Water has offered me the crown of bone. I should have to go to Mourne, to the keep, and to him.
 - `saltend·374453` 20: He wants the Admiral's sword. He says that it would be better if her hand was still on it.
 - `saltend·f08a75` 30: I have the Admiral's sword. I should take it to Mourne.
+- `saltend·c55427` 40: Defeat the Gravelord in the Keep of Mourne.
 - `saltend·8cc967`: I knelt to him. The crown is mine, and so is the Necropolis of Salt.
 - `saltend·45ba3e`: I struck him down. What he had is mine now. Saltmarrow is alive, and the people there are afraid of me.
 - `saltend·cb16e2`: You wanted to talk
@@ -599,7 +608,6 @@ In the order it sits in the code, file by file.
 - `saltend·727b88`: That is enough. Stop. Take it, then. I have carried it for nine years. You have no idea what it weighs. Take all of it.
 - `saltend·b98c99`: Admiral of the Salt
 - `saltend·14ef02`: I took the command away from the Admiral, with a sword in my hand. The marines stood there and watched. Not one of them moved.
-- `saltend·a4d8e6` name: A Ghost Ship
 - `saltend·9e5fd6` name: The Admiral's Flagship
 - `saltend·2e745e`: There are sails in the fog. They are black, and there are a great many of them.
 - `saltend·ccd11e`: The last of the ghost ships goes down. There is nothing now between you and Mourne.
@@ -612,11 +620,16 @@ In the order it sits in the code, file by file.
 - `saltend·44d98e` name: A Drowned Hoard
 - `saltend·7adfb5`: The Gravelord comes to pieces, like wet paper. A long way out to sea every one of the drowned lies down.
 - `saltend·c44e0f`: I have put an end to Orvane, the Gravelord, in his own keep. He was very old. At the very end he looked surprised.
+- `saltend·a18f08`: Lord of the Drowned
+- `saltend·110ab8`: I struck the Gravelord down from his own throne. I have what he had. Saltmarrow is alive. When I walk through it they close their shutters.
+- `saltend·14147b`: The Gravelord is dead. I never brought him the sword.
 - `saltend·0a0f39`: You did it, Admiral. I had a report all ready, for whichever way it went. I have torn it up. I would only like to say that Saltmarrow is still here, and it is yours, and I have put the kettle on.
 - `saltend·bb807c`: Her ships came back, and she was not in any of them. They say that she stayed on the flagship. She sent everybody else off, in the boats, one after another. She had them say their names. I was at the quay. I kept counting them.
 - `saltend·a3ae01`: It is over. I have never said that before. I went out on the balcony this morning, and said it, to see. There is a house by the harbour, if you would like to have it, and there is a title, if you do not mind that sort of thing. And you have my word. I have not given it to anybody since I was seventeen.
 - `saltend·6e6938`: the Salt-Warden
 - `saltend·28ae6a`: Saltmarrow has given me a house by the harbour. They have given me a name as well. It is ${S.world.saltTitle}.
+- `saltend·7256a6`: Ah. You are one of those. So was I.
+- `saltend·88fda0`: I chose another ending on Mourne.
 - `saltend·eeecb3` name: A Voice in the Water
 - `saltend·5ebe85` foot: <button data-a="go">Go to him</button><button data-a="close">Walk away</button>
 - `saltend·ee98bf`: I answered the Voice in the Water.
@@ -626,18 +639,16 @@ In the order it sits in the code, file by file.
 - `saltend·01f3d4`: Heir of Mourne
 - `saltend·e18b8f`: You kneel. The crown is cold. Across the water, in the city, the lamps are going out, one street after another. You had not thought that you would be able to see it from here.
 - `saltend·f86571`: I knelt to the Gravelord. Saltmarrow is the Necropolis of Salt now. It will be mine, after him. He says that there is no hurry.
-- `saltend·7256a6`: Ah. You are one of those. So was I.
 - `saltend·be66e3`: He waits. He does not seem to mind how long it is.
-- `saltend·a18f08`: Lord of the Drowned
-- `saltend·110ab8`: I struck the Gravelord down from his own throne. I have what he had. Saltmarrow is alive. When I walk through it they close their shutters.
 - `saltend·0527fd`: Saltmarrow is the Necropolis of Salt now.
 - `saltend·8d9f3d`: There is news from the north. Saltmarrow has fallen. They call it the Necropolis of Salt now.
 - `saltend·826a34`: One of the crew of the flagship brought me Stroud’s cutlass. He said she gave it to him to cut a boat loose.
 
-### saltfleet.js (5 lines)
+### saltfleet.js (6 lines)
 - `saltfleet·95b0cb`: s, the Free Captains
 - `saltfleet·271b35`: s visuals and boat record (shaped like the Patience
 - `saltfleet·3c4223` sub: your warship
+- `saltfleet·b64e9f`: The crew brought your ship back to the middle pier.
 - `saltfleet·a4d8e6`: A Ghost Ship
 - `saltfleet·985091`: ${g.name} goes down.
 
@@ -910,7 +921,7 @@ In the order it sits in the code, file by file.
 - `saltside·e700bc`: Something as big as a cart is climbing up out of the sea.
 - `saltside·9b2255`: Harl is shouting. The drowned are on the cliff path.
 
-### saltstory.js (78 lines)
+### saltstory.js (80 lines)
 - `saltstory·fcce1b`: s armory master, who took the Choir
 - `saltstory·57f1f2`: Orvane, the Gravelord
 - `saltstory·15a1cd` name: A Letter over the Pass
@@ -933,6 +944,8 @@ In the order it sits in the code, file by file.
 - `saltstory·d9e915` 10: The light used to keep the fog off the western shore. I’ll find the great lamp inside the lighthouse on the headland west of Gullsend. The keeper drowned last spring.
 - `saltstory·0c4773` 50: The Gullwatch Light is burning again. I should tell the Admiral.
 - `saltstory·5f9c79` 100: The Gullwatch Light is burning, and the fog keeps away from the western shore.
+- `saltstory·c7cfaa`: Defeat the drowned keeper
+- `saltstory·31dea8`: Light the Great Lamp
 - `saltstory·c25f7e`: A letter from Saltmarrow
 - `saltstory·13a3b1`: Feel how thin that paper is at the corners. Careful with it. That’s been in and out of more than one bag getting here. I’d love to know who carried it the bad bit of the way.
 - `saltstory·45d117`: Rose, my sister. Four years since the last one. I’ve still got the pattern she wanted for a baby’s bonnet, for all the good it’ll do a child old enough to come and fetch it.
@@ -990,21 +1003,21 @@ In the order it sits in the code, file by file.
 - `saltstory·43212f`: What about my terms?
 - `saltstory·2ac641`: I gave you my word. Go if you want to. Could I prevail on you to stay while I go over what’ll happen to the next boatload of people from your part of the world if we lose this harbour?
 
-### saltwar.js (107 lines)
+### saltwar.js (110 lines)
 - `saltwar·47b8ec` name: The Free Captains
-- `saltwar·03b158` 10: The pirates at Blackwater Cove call themselves the Free Captains, and Bess Redd speaks for them. The Admiral wants their ships. Captain Tolland could take me there, in the Kestrel.
-- `saltwar·52e540` 20: Captain Redd will sail against the dead, if I find out who has been taking her ships. She thinks that it is a drowned captain, who works out of Fort Grimhold, on the cliffs to the east. She wants to see his log.
+- `saltwar·e6ac3a` 10: The pirates at Blackwater Cove call themselves the Free Captains, and Bess Redd speaks for them. The Admiral wants their ships. I can book passage with Captain Tolland or signal the Kestrel at the blue flag on the east quay.
+- `saltwar·42eff0` 20: Captain Redd will sail against the dead, if I find out who has been taking her ships. She thinks that it is a drowned captain, who works out of Fort Grimhold, on the cliffs to the east. She wants to see his log. I’ll need silver or magic for the ghosts. Gorm sells silver swords in Saltmarrow and Tamsin sells silver arrows.
 - `saltwar·8dbb69` 30: I have the Drowned Captain's log. Bess Redd ought to see it.
 - `saltwar·f249b7` 100: The Free Captains are going to sail against Mourne.
 - `saltwar·cf8207` name: The Sea-Folk
 - `saltwar·0bb160` 10: Siv, at Gullsend, was one of the sea-folk. She might know whether Shellhome would fight.
 - `saltwar·357f48` 20: They will not listen to anybody from the land in Shellhome, unless he brings back the Pearl of the Tide. The merrow took it, for the Gravelord. It is in their cave, under the headland, at the Gullwatch.
-- `saltwar·d7a97d` 30: I have the Pearl of the Tide. I should take it to the grotto at Shellhome, which is out at sea, past Seal Rock.
+- `saltwar·fbdc50` 30: I have the Pearl of the Tide. I should take it to the grotto at Shellhome, past Seal Rock. The blue flag on the east quay calls the Kestrel.
 - `saltwar·adb485` 100: The sea-folk of Shellhome are going to fight.
 - `saltwar·7d8a8b` name: A Ship of Your Own
-- `saltwar·6b661f` 10: Master Wright could build me a warship, at the Shipwrights' Hall. He would want fifteen hundred coin for it, or else the wood and the cloth and the iron.
+- `saltwar·e4f85d` 10: Master Wright could build me a warship, at the Shipwrights' Hall. He’ll take 1,500 coin, or 300 coin with 30 firewood, 10 linen and 10 iron ingots.
 - `saltwar·2be783` 20: Master Wright's people are building her. She will be ready on day ${S.world.shipDay}.
-- `saltwar·a336b7` 100: I have a ship. She is the ${S.world.shipName || 'unnamed'}, and she is lying at the quay in Saltmarrow.
+- `saltwar·d66be7` 100: I have a ship. She is ${S.world.shipName || 'unnamed'}, and she is lying at the quay in Saltmarrow.
 - `saltwar·d55ea0` name: The Iron Company
 - `saltwar·8e6dac` 10: Captain Rook and the Iron Company might stand on the walls at Saltmarrow. They would do it for money, or for one of their own.
 - `saltwar·01a622` 100: The Iron Company is going to stand with Saltmarrow.
@@ -1014,15 +1027,18 @@ In the order it sits in the code, file by file.
 - `saltwar·f81a70` uneasy: I got everybody out of Gullsend, and I did not burn it. They are in Saltmarrow. The Admiral did not thank me.
 - `saltwar·8c1505` defy: I told the Admiral that I would not do it. Gullsend is still there. Lieutenant Prentice was standing at the door, and he heard me.
 - `saltwar·4c7b0f` name: The Siege of Saltmarrow
-- `saltwar·670dfa` 10: The dead are coming up through the harbour. I need to be on the quay ${dayOf() < S.world.siegeDay ? 'tomorrow night' : 'after dark'}.
+- `saltwar·1b36d8` 10: The dead are coming up through the harbour. I’ll need silver or magic against the ghost crews. Gorm sells silver swords and Tamsin sells silver arrows. I need to be on the quay ${dayOf() < S.world.siegeDay ? 'tomorrow night' : 'after dark'}.
 - `saltwar·bbebd5`: Saltmarrow has held. Terrothy gave himself up, on the quay, and the marines have got him. He told me how to get through the sea gate at Mourne. I should report to Admiral Stroud at the Admiralty.
 - `saltwar·9aa50e`: Saltmarrow has held. Terrothy is dead. He had the key to the sea gate at Mourne on him. I should report to Admiral Stroud at the Admiralty.
 - `saltwar·557cc5` 100: Saltmarrow held.
+- `saltwar·f53e0c`: Open the Captain's Strongbox
+- `saltwar·e55666`: Take the Pearl of the Tide
 - `saltwar·0cef8c`: Saltmarrow quay
 - `saltwar·91ce50`: Blackwater Cove
 - `saltwar·f1a57a`: The Isle of Mourne
 - `saltwar·b081ad`: The Kestrel puts you off at the quay.
-- `saltwar·5e46a4`: You are an hour under sail. Tolland lets you down where it is shallow, and stands off to wait for you.
+- `saltwar·bd5ea3`: An hour later the crew put you ashore in the shallows. They wait offshore for your signal.
+- `saltwar·c600c8`: The crew are still waiting for sailing orders.
 - `saltwar·dfc9a2` foot: <button data-a="close">Not now</button>
 - `saltwar·98c94b`: It is fifteen coin. I am sorry. She has nine men on her, and they all eat.
 - `saltwar·d8953a`: Passage on the Kestrel
@@ -1058,7 +1074,7 @@ In the order it sits in the code, file by file.
 - `saltwar·8e174c` lines: This is good timber. Where did you get it? Somebody grew that carefully. Come back in two days.
 - `saltwar·fbbbfb`: Is she ready?
 - `saltwar·7d431f`: There she is. I built the Admiral's flagship, and this one is better. She turns like somebody who has heard their name. Which she has not got, yet. You must give her one. I never send them out without.
-- `saltwar·f091e9` lines: The ${n}. Yes. I will cut that into her myself, tonight, on the inside, where nobody will see it. I do that with all of them.
+- `saltwar·12cb40` lines: ${n}. Yes. I will cut that into her myself, tonight, on the inside, where nobody will see it. I do that with all of them.
 - `saltwar·9068e0`: Saltmarrow needs swords
 - `saltwar·3b990d`: You got one of ours home. Then you need not say anything else. We will march. There is nothing to pay. I am going to send the bill to the Admiral, and I am going to enjoy writing it.
 - `saltwar·5a4529`: It would be six hundred coin, and for that the Company will stand on the walls of Saltmarrow. I am not a greedy man. I have to send it to their mothers, when it goes wrong.
@@ -1078,16 +1094,16 @@ In the order it sits in the code, file by file.
 - `saltwar·433f2a`: I was at the door. I am always at the door. I have stood there for two years, and I have never heard anybody tell her no. I thought that the roof would fall in. She only looked out of the window.
 - `saltwar·d0ffc3`: I had been given that order as well. She gave it to me first. I had said yes. If it should ever come to that again, then I am with you, and there are more of the marines who are than she thinks.
 - `saltwar·f2c1ef`: It has burned down. There is nothing left to go into.
+- `saltwar·c6531c`: That is enough. Please, that is enough. Here. This is for the sea gate, at Mourne. It will let you in. Tell the marines that they can have me. Tell them that they must put me somewhere without a window. I do not want him to be able to see where I am.
+- `saltwar·dc3de6`: Master Terrothy died on the quay at Saltmarrow.
 - `saltwar·da2646`: All the bells in Saltmarrow are ringing. The dead are coming up out of the harbour.
 - `saltwar·56f3c4`: Iron Company Blade
 - `saltwar·b64d68`: Free Captain
-- `saltwar·73d134`: You are still here? He said that you would be. He told me what you would be wearing. He is never wrong about anything, and I have not slept since the autumn.
 - `saltwar·161771` allyCompany: The Iron Company has the gate, behind you.
 - `saltwar·e02c74` allyPirates: The Free Captains are coming in, under the harbour wall, with all their guns.
 - `saltwar·5d1ff8` allyMerfolk: There is something in the harbour, and it is pulling them back under before they can get to the steps.
 - `saltwar·eb6f3b`: That is ${siege.w} of ${WAVES.length}.
-- `saltwar·c6531c`: That is enough. Please, that is enough. Here. This is for the sea gate, at Mourne. It will let you in. Tell the marines that they can have me. Tell them that they must put me somewhere without a window. I do not want him to be able to see where I am.
-- `saltwar·dc3de6`: Master Terrothy died on the quay at Saltmarrow.
+- `saltwar·73d134`: You are still here? He said that you would be. He told me what you would be wearing. He is never wrong about anything, and I have not slept since the autumn.
 - `saltwar·168424`: The tide turns. The ghost ships go back into the fog. Saltmarrow has held.
 - `saltwar·3198da`: Saltmarrow held on, all through the siege. In the morning people came out, and began to sweep.
 - `saltwar·002b23`: Saltmarrow held

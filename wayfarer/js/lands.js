@@ -4,7 +4,7 @@
 //   west falls: the Combine's gold rush strips the Reach; the Red Mesa and the Hollow are scattered; people starve
 //   south falls: the god in the ruins wakes; the jungle comes alive and its people are made into godlings (south.js)
 //   east falls: the Titan King eats the Lava Hydra and grows its heads; the many-headed titan ravages (east.js)
-import { G, S, X, emit, dayOf } from './core.js';
+import { G, S, X, emit, on, dayOf } from './core.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
 import { landOf } from './world.js';
@@ -72,7 +72,27 @@ const WESTGONE = ['ruby', 'lark', 'ash', 'ketta'];
 { const w0 = X.whereOver; X.whereOver = (n, h) => flag('westRuin') && WESTGONE.includes(n.id) && !(S.followers || []).includes(n.id) ? { gone: true } : w0?.(n, h) ?? null; }
 const RUIN = [{ id: 'wr1', mob: 'goldthug', x: -680, z: 120, n: 3, r: 12, resp: 2 }, { id: 'wr2', mob: 'goldthug', x: -950, z: -180, n: 3, r: 12, resp: 2 }, { id: 'wr3', mob: 'goldthug', x: -1200, z: 240, n: 4, r: 14, resp: 2 }, { id: 'wr4', mob: 'goldthug', x: -1440, z: -220, n: 3, r: 12, resp: 2 },
   { id: 'wr5', mob: 'listener', x: -880, z: -100, n: 3, r: 16, resp: 1, when: 'night' }, { id: 'wr6', mob: 'starveling', x: -860, z: -40, n: 3, r: 14, resp: 1 }];
-function ruinSpawns() { if (flag('westRuin') && !SPAWNS.some(s => s.id === 'wr1')) SPAWNS.push(...RUIN); }
-{ const f0 = X.landFell; X.landFell = k => { f0?.(k); ruinSpawns(); }; }
+// SPAWNS is shared by the loaded game, but each saved world has its own
+// disasters. Reconcile only the groups registered by their region.
+export function calamitySpawns(region, group) {
+  function sync() {
+    if (!S.world) return;
+    const present = SPAWNS.includes(group[0]);
+    if (fallen(region)) {
+      if (!present) SPAWNS.push(...group);
+    } else if (present) {
+      for (const s of group) {
+        const i = SPAWNS.indexOf(s);
+        if (i >= 0) SPAWNS.splice(i, 1);
+        s.ents = null;
+      }
+    }
+  }
+  on('enter', sync);
+  const previous = X.landFell;
+  X.landFell = k => { previous?.(k); if (k === region) sync(); };
+  return sync;
+}
+const ruinSpawns = calamitySpawns('west', RUIN);
 { const t0 = X.questTick; let t = 0; X.questTick = dt => { t0?.(dt); if ((t -= dt) > 0) return; t = 5; ruinSpawns(); }; }
 X.landsTest = { tick: () => { tL = 0; tick(1); }, clocks, fall, playerLand, daysLeft };

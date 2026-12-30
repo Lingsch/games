@@ -81,7 +81,13 @@ const BUILD = {
       if (ch === 'G') { gb.cyl(.9, 1.1, 1.2, 10, { p: [x, .6, z], col: [0x8a7a5a, 0xd9a441] }); gb.cyl(.7, .7, 1.4, 10, { p: [x, 1.9, z], col: 0xfff6c8, glow: 1, open: true }); c.col.add({ x, z, r: 1.1 }); c.fires.push({ x, y: 2, z, c: [1, .95, .6], day: 1 });
         c.objs.push({ kind: 'touch', id: 'greatlamp', x: x + 1.6, y: 0, z, r: 2.2, name: 'The Great Lamp', verb: 'Light', act: () => X.greatLamp?.() }); }
       if (ch === 'K') c.mobs.push({ mob: 'drownedkeeper', x, z });
-      if (ch === 'm') c.mobs.push({ mob: 'drowned', x, z }, { mob: 'drowned', x: x + 1.4, z: z + 1 });
+      // Keep all six guards and their defeat keys. The first bend screens
+      // the stair. The two flanks cover the lamp and the keeper's chest.
+      if (ch === 'm') {
+        const side = x < 0 ? -1 : 1;
+        if (z > 4) c.mobs.push({ mob: 'drowned', x: -16, z: 2 }, { mob: 'drowned', x: 16, z: 2 });
+        else c.mobs.push({ mob: 'drowned', x: 16 * side, z: -4 }, { mob: 'drowned', x: 16 * side, z: -10 });
+      }
       if (ch === 'c') PH.container('chest', 'chestGood', x, z - 1.2, 0, { cell: c, y: 0, name: "The Keeper's Chest", id: 'keeperchest', items: [['b_keeperlog', 1], ['gold', 40]] });
       if (ch === 'w' && hash2(x, z, 3) < .3) c.mobs.push({ mob: 'crab', x, z }); }); },
   kell: () => { const s = spot('fortkell');

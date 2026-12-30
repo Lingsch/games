@@ -13,6 +13,7 @@ import * as Gm from './game.js';
 import { EXTRA, PH } from './places.js';
 import { flat } from './world.js';
 import { SPAWNS } from './people.js';
+import { calamitySpawns } from './lands.js';
 import { Q } from './quests.js';
 import { COMP } from './companions.js';
 import { ROM, addCourt, addLater } from './marriage.js';
@@ -190,7 +191,7 @@ X.buildCell = id => id === 'steps' ? dungeon('steps', 'The Drowned Steps', ['###
 const SOUTHFOLK = ['kaya', 'ixmel', 'tahla', 'ama', 'zeli', 'oro', 'teo', 'ss1', 'ss2'];
 { const w0 = X.whereOver; X.whereOver = (n, h) => flag('godWoke') && SOUTHFOLK.includes(n.id) && !(S.followers || []).includes(n.id) ? { gone: true } : w0?.(n, h) ?? null; }
 const FALLEN = [{ id: 'gw1', mob: 'godling', x: -1080, z: -860, n: 5, r: 20, resp: 1 }, { id: 'gw2', mob: 'godling', x: -830, z: -1160, n: 4, r: 14, resp: 1 }, { id: 'gw3', mob: 'walkingtree', x: -960, z: -760, n: 3, r: 20, resp: 1 }, { id: 'gw4', mob: 'walkingtree', x: -880, z: -1300, n: 3, r: 20, resp: 1 }, { id: 'gw5', mob: 'greenfather', x: -990, z: -1440, n: 1, r: 8, resp: 6 }, { id: 'gw6', mob: 'godling', x: -760, z: -500, n: 3, r: 12, resp: 1 }];
-function fallenSpawns() { if (flag('godWoke') && !SPAWNS.some(s => s.id === 'gw1')) SPAWNS.push(...FALLEN); }
+const fallenSpawns = calamitySpawns('south', FALLEN);
 // wild things in the Thornwild
 SPAWNS.push({ id: 'sjag1', mob: 'jaguar', x: -980, z: -700, n: 2, r: 16, resp: 2 }, { id: 'sjag2', mob: 'jaguar', x: -760, z: -1000, n: 2, r: 16, resp: 2 }, { id: 'sape1', mob: 'jungleape', x: -1180, z: -1000, n: 3, r: 14, resp: 3 },
   { id: 'stree1', mob: 'walkingtree', x: -1060, z: -1300, n: 2, r: 14, resp: 3, when: 'night' }, { id: 'sthorn', mob: 'thornsister', x: -930, z: -1100, n: 2, r: 10, resp: 3 });

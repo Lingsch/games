@@ -3,6 +3,17 @@ import { G, X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
   [
+    "Build 18.28.13",
+    "The siege of Saltmarrow",
+    [
+      "Follow Brina’s lead to Gullsend. Once the Admiral asks for allies, you can choose which offers to pursue. Your compass will lead you to the shipwright if you still need a ship.",
+      "Gorm stocks a silver sword and Tamsin sells silver arrows. Look for the blue flag on the east quay to call the Kestrel when the captain is away.",
+      "Guards now cover the bends at Gullwatch, the Merrow Cave and Mourne. Watch for reinforcements as the Merrow Mother and the Gravelord weaken.",
+      "The siege remembers which attackers you defeated. The sea battle remembers which ships you sank. You can board your warship from the middle pier.",
+      "Leaving the Vale no longer gives you credit for stories you left unfinished. Ruins, smoke and enemy patrols now follow the history of the save you loaded."
+    ]
+  ],
+  [
     "Build 18.28.12",
     "The road out of the Vale",
     [

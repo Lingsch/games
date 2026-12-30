@@ -181,11 +181,8 @@ function fight(mobs,win,range=13) {
       sawEngine=true;
     }
     const d=dist(p,target);
-    // Let the Hydra approach the shore before closing to melee range.
-    if(target.mk==='lavahydra' && d>6){
-      Gm.update(.025);tick(.025);
-      continue;
-    }
+    // The Hydra may stop offshore while its heads attack. Approach it and
+    // keep reading incoming attacks instead of waiting for it to come in.
     G.lockOn=target;
     const incoming=foes.map(e=>e.act).filter(a=>a&&a.tgt===p&&!a.done&&!a.shot).map(a=>a.hitU*a.dur-a.t);
     const block=incoming.some(t=>t>=0&&t<.17),ready=!p.act||p.act.swing&&p.act.done&&p.act.t/p.act.dur>.76,near=d<=ITEMS[S.eq.weapon].reach+.12;

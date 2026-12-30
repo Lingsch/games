@@ -296,11 +296,27 @@ function trouble(dt) { if ((tA -= dt) > 0) return; tA = 50; const cell = G.cell,
   for (const k of LINES3) { const c = S.world.lines?.[k]; if (!c || c.end?.proper) continue; const n = brokeN(k); if (n < 3) continue; const at = NEAR[k](), mk = MOB[k]; if (!at || !MOBS[mk] || Math.hypot(p.x - at.x, p.z - at.z) > 70) continue;
     const mine = G.ents.filter(e => e.lineTrouble === k && !e.dead).length, cap = Math.min(k === 'folly' ? 6 : 4, 1 + Math.floor(n / 3) * (k === 'folly' ? 2 : 1)); if (mine >= cap) continue;
     const a = Math.random() * 6.283, x = at.x + Math.sin(a) * 9, z = at.z + Math.cos(a) * 9, e = Gm.spawnMob(mk, x, z, {}); if (e) { e.lineTrouble = k; e.hostilePC = true; } } }
-function tick(dt) { if (!S.world || !G.player) return; if ((tQ -= dt) <= 0) { tQ = 1.5;
-    for (const k of LINES3) { const c = LS(k); if (c.day !== dayOf()) { c.day = dayOf(); if (k === 'harron' && flag('doorEnd') === 'you' && !c.end) c.away = X.playerLand?.() === 'vale' ? 0 : (c.away || 0) + 1; run(k); }
-      if (!c.start && LINE[k].starts()) c.start = dayOf();
-      if (c.start && !c.end && LINE[k].ends()) finish(k); } }
-  trouble(dt); }
+function tick(dt) {
+  // The fall closes outstanding quests with stage 99. These closures must
+  // never complete the other lines or start a story the player never saw.
+  if (!S.world || !G.player || S.world.vfall?.fall) return;
+  const daily = (tQ -= dt) <= 0;
+  if (daily) tQ = 1.5;
+  for (const k of LINES3) {
+    const c = LS(k);
+    if (c.end) continue;
+    if (daily && c.day !== dayOf()) {
+      c.day = dayOf();
+      if (k === 'harron' && flag('doorEnd') === 'you') c.away = X.playerLand?.() === 'vale' ? 0 : (c.away || 0) + 1;
+      run(k);
+    }
+    // A completed quest can be followed immediately by sleep or travel.
+    // Check the final decisions before the Vale clock runs this frame.
+    if (!c.start && LINE[k].starts()) c.start = dayOf();
+    if (c.start && LINE[k].ends()) finish(k);
+  }
+  trouble(dt);
+}
 { const t0 = X.questTick; X.questTick = dt => { t0?.(dt); try { tick(dt); } catch (e) { } }; }
 
 // =====================================================================================================

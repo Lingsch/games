@@ -111,7 +111,14 @@ function goal() { const c = G.cell, p = G.player; if (!c || !p || S.track === 'n
 const css = document.createElement('style'); css.textContent = `#track{position:fixed;left:50%;top:calc(var(--st-top,10px) + 34px);transform:translateX(-50%);max-width:min(520px,80vw);display:flex;align-items:center;gap:7px;padding:3px 10px 3px 8px;border-radius:12px;background:rgba(20,30,36,.55);color:#fff;font-size:12.5px;font-weight:700;line-height:1.25;white-space:nowrap;z-index:6;cursor:pointer;transition:opacity .4s;text-shadow:0 1px 0 rgba(0,0,0,.4)}#track.hide{opacity:0;pointer-events:none}#track span{overflow:hidden;text-overflow:ellipsis}#track em{font-style:normal;color:#ffd45a;flex:none}#track i{flex:none;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:12px solid #ffd45a;transition:transform .15s}#track i.dot{border:0;width:9px;height:9px;border-radius:50%;background:#ffd45a}@media (max-width:700px){#track{top:calc(var(--st-top,10px) + 80px);font-size:11.5px;max-width:86vw}}`; document.head.appendChild(css);
 let box = null, tU = 0, last = '', pil = null, pilCell = null;
 function cycle() { const T = tasks(), ids = [...T.map(t => t.id), 'none'], i = ids.indexOf(S.track); S.track = ids[(i + 1) % ids.length]; const t = T.find(t => t.id === S.track); X.toast?.(t ? `Following: ${t.name}. ${typeof t.text === 'function' ? t.text() : t.text || ''}` : 'Following nothing. Tap the compass line again to pick a task.', 'quest'); X.sfx?.('ui'); tU = 0; }
-function marker(c, g) { if (pilCell !== c) { pil = null; pilCell = c; } if (!g || !g.here || g.x == null) { if (pil) pil.visible = false; return; }
+function marker(c, g) {
+  if (pilCell !== c) {
+    // The outdoor scene stays resident. Retire only our beacon geometry,
+    // never its shared world material, before drawing in the next cell.
+    if (pil) { pilCell.group.remove(pil); pil.geometry.dispose(); }
+    pil = null; pilCell = c; tU = 0;
+  }
+  if (!g || !g.here || g.x == null) { if (pil) pil.visible = false; return; }
   if (!pil) { const b = new GB(); if (c.outdoor || abroad()) { b.cyl(.35, .55, 70, 6, { p: [0, 35, 0], col: 0xffd45a, glow: 2, open: true }); b.torus(1.4, .1, 4, 14, { p: [0, .25, 0], r: [Math.PI / 2, 0, 0], col: 0xffd45a, glow: 2 }); } else b.ico(.28, 0, { p: [0, 0, 0], s: [.8, 1.5, .8], col: 0xffd45a, glow: 2 }); pil = b.mesh(c.outdoor ? M.world : M.worldIn); pil.frustumCulled = false; c.group.add(pil); }
   const p = G.player, d = Math.hypot(g.x - p.x, g.z - p.z); const op = c.outdoor || abroad(); pil.visible = d > (op ? 7 : 1.2); pil.position.set(g.x, op ? c.hgt(g.x, g.z) : 2.7 + Math.sin(performance.now() / 400) * .15, g.z); if (!op) pil.rotation.y += .05; }
 { const t0 = X.questTick; X.questTick = dt => { t0?.(dt); const p = G.player, c = G.cell; if (!p || !c || !S.world) return;

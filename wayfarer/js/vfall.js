@@ -245,7 +245,16 @@ function showFall(record) {
 // ---------- sending you out ----------
 function leave(exit) { const p = G.player; if (!p) return;
   // enterCell saves the arrival immediately, including the objective.
-  S.track = { north: 'salt2', west: 'west1', east: 'east2', south: 'south1' }[exit];
+  const entry = { north: 'salt2', west: 'west1', east: 'east2', south: 'south1' }[exit];
+  if (st(entry) < 99) S.track = entry;
+  else {
+    // The player may have visited this region and returned to the Vale.
+    // Keep their active branch or resume the next open regional quest.
+    const prefix = exit === 'north' ? 'salt' : exit;
+    const active = id => QD[id] && st(id) > 0 && st(id) < 99;
+    const local = id => active(id) && id.startsWith(prefix) && /^\d+$/.test(id.slice(prefix.length)) && id !== 'east1' && id !== 'salt1';
+    if (!local(S.track)) S.track = Object.keys(S.quests).find(local) || (active(S.track) || S.track === 'none' ? S.track : null);
+  }
   if (exit === 'north') { setFlag('northOpen'); if (st('salt1') > 0 && st('salt1') < 100) set('salt1', 100); if (!st('salt2')) set('salt2', 10); const q = spot('saltquay') || { x: 6, z: -1050 };
     Gm.passTime?.(30, false, true); Gm.enterCell('vale', { x: q.x + 3, z: q.z + 8, yaw: Math.PI }); X.toast?.('Two days over the pass, and the sea below you.', 'quest'); }
   else if (exit === 'west') { setFlag('shaftOk'); if (!st('west1')) set('west1', 10); const h = spot('follyhatch'); if (h) enterDungeon('warshaft', { x: h.x, z: h.z, yaw: 0 }); }
