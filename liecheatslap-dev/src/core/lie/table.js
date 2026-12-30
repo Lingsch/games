@@ -1,3 +1,4 @@
+import { mistakeBudget } from '../limits.js';
 import { earned } from '../scoring.js';
 // One round of Lie. Turns, claims, calls and suspicion. Time only matters for the clocks and for how long rivals think.
 import { Rng } from '../rng.js';
@@ -576,6 +577,8 @@ export class Table extends BaseTable {
     if (maker === 0 && !lie) this.fx.fire('baited', x);
     if (s.mode === 'stuck') s.pos = (s.pos + this.stepSize()) % s.order.length;
     s.call = null;
+    if (by === 0 && !lie && s.rules.mistakeLimit && s.stats.wrongCalls > s.rules.mistakeLimit)
+      return this.finish(false, 'wrongCalls');
     this.done(maker);
   }
 
@@ -925,6 +928,7 @@ export class Table extends BaseTable {
     const unsure = play && play.quiet && s.phase !== 'over', due = s.phase === 'turn' ? (s.turn === 0 ? s.due : s.plan && s.plan.at) : s.phase === 'window' ? (play.you ? play.clock : null) : s.phase === 'called' ? s.call.until : null;
     const face = e => (e.up || (e.seat === 0 && !s.blind.includes(e.card.id)) ? bare(e.card) : null);
     return {
+      ...(s.rules.mistakeLimit && {mistakes: mistakeBudget(s.rules.mistakeLimit, s.stats.wrongCalls, 'table')}),
       at: s.at, phase: s.phase, turn: s.turn, wait: over ? null : s.phase === 'turn' ? (s.turn === 0 ? 'play' : 'auto') : s.phase === 'window' && play.you ? 'call' : 'auto', due: due == null ? null : Math.max(0, due - s.at),
       hand: this.you.hand.map(c => ({ card: this.face(c), hidden: s.blind.includes(c.id), fits: !!next && !s.blind.includes(c.id) && this.trueFor(0, c, next), shown: c.id === s.exposed })),
       claims: claims.map(shown), min, max, open: !over && this.openPlay(), ahead: over ? [] : this.ahead(0).map(shown), fits: claims[0] ? this.you.hand.filter(c => !s.blind.includes(c.id) && this.trueFor(0, c, claims[0])).length : 0,

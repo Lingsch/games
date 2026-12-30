@@ -10,15 +10,15 @@ export const CHEAT_BASICS=[
   ],[{cards:['10♥','8♣'],text:'Your 18 beats 17 and loses to 19. If you stand and the dealer busts, you win.'}]),
   topic('cheat-values','Aces, faces and ties','soft hard blackjack natural push value king queen jack',[
     'Number cards count as printed. A Jack, Queen or King is worth 10. An ace counts as 11 when it fits, otherwise 1. A {soft} total uses an ace as 11. If a dealer hits soft 17, ace and six must take another card.',
-    'A dealt ace and a ten-value card make a {natural}. A natural beats an ordinary 21. Two naturals tie. Swapping away a dealt card makes a natural impossible on that deal.',
+    'A dealt ace and a ten-value card make a {natural}. A natural beats an ordinary 21. Two naturals tie. If a swap or spell makes 21, you can earn {Twenty-One}. A dealer’s natural still wins.',
     'A {push} is a tie. Some bosses take ties, so read the posted rule before you stand.',
   ],[{cards:['A♦','6♥','9♣'],text:'Ace and six are soft 17. Drawing a nine changes the ace to 1 for a total of 16.'}]),
   topic('sleeve','Using your sleeve','swap switch bust rescue cheat hidden card',[
     'Each table sets aside one card for your sleeve. You can swap it with one card in your hand once per deal. The card you take out stays in your sleeve for the next deal.',
-    'You can still swap after you bust. Compare the new total with the heat cost before you commit. Once you stand, the hand is final.',
+    'You can still swap after you bust if the cost stays below inspection. Check the new total and heat before you commit. Once you stand, the hand is final.',
   ],[{cards:['K♠','6♣','8♣'],text:'Try seed ACE104 on Riverboat at Greenhorn. Hit on 16 and draw an eight. Tap that eight, swap in the five of hearts, then stand on 21.'}]),
   topic('heat','Heat and inspections','caught suspicion dealer cheating risk cooling cost limit',[
-    'A swap normally adds {2 heat}. If it reaches or passes the inspection limit, you lose this deal, keep your old sleeve card and reset heat to zero.',
+    'A swap normally adds {2 heat}. At or above the inspection limit, you lose this deal, keep your old sleeve card and reset heat to zero. In new regular runs, a swap after a bust must stay below the limit. Folding cools you normally.',
     'Finish a deal without swapping to cool by 1, even after a bust. Some dealers watch specific deals more closely. Check the cost before each swap.',
   ]),
   topic('count-cards','Counting cards','high low hi lo ledger count unseen shoe rank tally',[
@@ -44,7 +44,7 @@ const samples={
   longshot:[['4♦','3♣','6♠','7♥'],'Four cards make 20. Beat the dealer to score Long Shot.'],
   flush:[['9♠','J♠'],'The cards in your winning hand are both Spades.'],
   drawdown:[['K♦','9♥'],'Beat the dealer’s 18 with 19.'],
-  twinscore:[['9♥','9♣'],'Your opening nines stay put and beat 17. Swapping a later card still counts.'],
+  twinscore:[['9♥','9♣'],'Your opening nines stay put and beat 17. A later swap can leave them intact. Making a new pair with a spell does not count.'],
   bustline:[['9♥','5♦'],'Stand on 14. A dealer total of 24 wins you Dust Cloud.'],
   razor:[['8♣','Q♠'],'A swap takes you to 5 of 6 heat. Win before the dealer inspects you.'],
   evening:[['K♥','9♦'],'Stand with 19 at count zero. The dealer turns up 18, so you score High Noon.'],

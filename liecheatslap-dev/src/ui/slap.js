@@ -1,3 +1,4 @@
+import { allowanceTag } from './limits.js';
 import { slapResult } from './play-feedback.js';
 import { isHigh } from '../core/cards.js';
 // The Slap table: cards fly to one pile, everybody reaches for it.
@@ -88,7 +89,7 @@ export class SlapTable extends TableScreen {
   }
   on_challenge(e) { this.ch = e; this.drawPlaque(); sfx('challenge', { rank: e.rank }); const r = this.rivals[e.by]; r?.nudge(10); r?.set({ mouth: 'smile' }, 700); }
   on_chance(e) { this.ch = { ...this.ch, ...e }; this.drawPlaque(); sfx('chance', { left: e.left }); }
-  on_unanswered(e) { const me = e.by === 0; this.plaque.className = 'plaque on ' + (me ? 'mine' : 'theirs'); this.plaque.replaceChildren(h('b', me ? 'Unanswered. The pile is yours' : this.nameOf(e.by) + ' takes the pile'), h('i.fuse', { style: { animationDuration: e.ms / this.scale + 'ms' } })); }
+  on_unanswered(e) { const me = e.by === 0; this.plaque.className = 'plaque on ' + (me ? 'mine' : 'theirs'); this.plaque.replaceChildren(h('b', me ? 'Unanswered. Yours unless slapped' : this.nameOf(e.by) + ' wins unless slapped'), h('i.fuse', { style: { animationDuration: e.ms / this.scale + 'ms' } })); }
   nameOf(s) { return s === 0 ? 'You' : this.rivals[s]?.name || 'A rival'; }
   drawPlaque() { const e = this.ch; if (!e) { this.plaque.classList.remove('on'); return; } const me = e.seat === 0; this.plaque.className = 'plaque on ' + (me ? 'theirs' : e.by === 0 ? 'mine' : ''); this.plaque.replaceChildren(h('b', (me ? 'Answer the ' : this.nameOf(e.seat) + ' must answer the ') + (FACES[e.rank] || 'card')), me ? h('small', `Any face card or ace. ${e.left === 1 ? 'Last try' : e.left + ' tries'}`) : null, h('span.pips', Array.from({ length: e.of }, (_, i) => h('i' + (i < e.left ? '.on' : ''))))); }
   clearPlaque() { this.ch = null; this.plaque.classList.remove('on'); }
@@ -128,7 +129,7 @@ export class SlapTable extends TableScreen {
   on_dawn(e) { this.shout(e.left + ' cards till dawn', 'red', 1600, 'The table closes when the sun is up'); sfx('edge'); } on_lap() {} on_slaps(e) { this.slapsLeft = e.left; } on_piles(e) { if (e.left <= 3) this.label(e.left + (e.left === 1 ? ' pile left' : ' piles left'), this.W / 2, this.L.field.y + 60, 'bad', 1100); }
   on_speed(e) { this.label('Faster', this.W / 2, this.L.field.y + 60, 'bad', 1000); sfx('faster'); beat({ pace: e.pace }); }
   async on_toll(e) { this.label('Everyone pays a card', this.W / 2, this.L.field.y + 60, 'bad', 1200); for (const p of e.cards) { const from = this.seatAt(p.seat), c = this.make(p.card, false, true); this.pile.unshift(c); c.sp.jump(from.x, from.y, 0, .5); const r = this.rivals[p.seat]; if (r) r.count(Math.max(0, r.n - 1)); } this.settle(); sfx('burn'); this.mineN.textContent = num(this.t.view().seats[0].cards); }
-  async on_end(e) { this.over = true; this.clearPlaque(); this.myTurn.classList.remove('on'); music_end(e.won); const W = { short: 'Short of the bet', bet: 'Bet met', sweep: 'Clean sweep', cards: 'Out of cards', race: 'Beaten to the bet', slaps: 'Out of slaps', piles: 'Out of piles', time: 'Out of time', dawn: 'Dawn' }; this.shout(W[e.why] || (e.won ? 'Won' : 'Lost'), e.won ? 'gold' : 'red', 1900, e.killMult ? num(e.score/e.killMult) + ' × ' + e.killMult + ' = ' + num(e.score) + ' of ' + num(e.bet) : e.won ? (e.why === 'sweep' ? 'Every card at the table is yours' : num(e.score) + ' of ' + num(e.bet)) : 'The run ends here'); if (e.won) { this.fx.burst(this.W / 2, this.H * .45, { n: 90, c: ['#e3b04b', '#f7dc8c', '#3ba99c', '#c94f2c'], v: 640, up: 160 }); this.shake(12); } else { this.el.classList.add('lost'); for (const r of Object.values(this.rivals)) if (!r.out) r.set({ mouth: 'smile' }); } await wait(1700); if (!this.dead) this.app.settle(); }
+  async on_end(e) { this.over = true; this.clearPlaque(); this.myTurn.classList.remove('on'); music_end(e.won); const W = { burns: 'Burn limit exceeded', short: 'Short of the bet', bet: 'Bet met', sweep: 'Clean sweep', cards: 'Out of cards', race: 'Beaten to the bet', slaps: 'Out of slaps', piles: 'Out of piles', time: 'Out of time', dawn: 'Dawn' }; this.shout(W[e.why] || (e.won ? 'Won' : 'Lost'), e.won ? 'gold' : 'red', 1900, e.killMult ? num(e.score/e.killMult) + ' × ' + e.killMult + ' = ' + num(e.score) + ' of ' + num(e.bet) : e.won ? (e.why === 'sweep' ? 'Every card at the table is yours' : num(e.score) + ' of ' + num(e.bet)) : 'The run ends here'); if (e.won) { this.fx.burst(this.W / 2, this.H * .45, { n: 90, c: ['#e3b04b', '#f7dc8c', '#3ba99c', '#c94f2c'], v: 640, up: 160 }); this.shake(12); } else { this.el.classList.add('lost'); for (const r of Object.values(this.rivals)) if (!r.out) r.set({ mouth: 'smile' }); } await wait(1700); if (!this.dead) this.app.settle(); }
   // --- every frame
   draw(v) {
     if (!v.bet) this.classicBar(v); this.syncJokers(v); if (this._n !== v.seats[0].cards && !this.going) { this._n = v.seats[0].cards; this.mineN.textContent = num(this._n); } this.mine.el.classList.toggle('empty', v.seats[0].cards === 0); const depth = String(Math.min(2, v.seats[0].cards / 14 | 0));
@@ -138,7 +139,7 @@ export class SlapTable extends TableScreen {
     if (this.dialMs) { this.mineRing.style.setProperty('--p', v.due != null && this.turn === 0 ? clamp(v.due / this.dialMs, 0, 1) : 0); }
     this.mineRing.classList.toggle('on', !!this.dialMs);
     for (let i = 0; i < v.pile.length && i < this.pile.length; i++) { const p = v.pile[i], c = this.pile[i]; if (p.dark && c.up && c !== this.air && c.card.id === p.card.id) { c.up = false; c.el.classList.add('dark'); } }
-    const T = [];
+    const T = v.mistakes ? [allowanceTag(v.mistakes)] : [];
     const mult = this.t.s.rules.killMult;
     if (mult && v.bet) {
       const target = Math.ceil(v.bet / mult);

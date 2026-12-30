@@ -14,7 +14,7 @@ export function credits(c) {
   return out;
 }
 const reasons = {
-  slaps:'Out of slaps', piles:'Pile limit reached', time:'Time ran out', cards:'Out of cards',
+  slaps:'Out of slaps', burns:'Burn limit exceeded', wrongCalls:'Too many wrong calls', piles:'Pile limit reached', time:'Time ran out', cards:'Out of cards',
   race:'A rival reached the bet', out:'A rival went out', rival:'A rival went out',
   deals:'Out of deals', short:'Finish bonus fell short', bet:'Bet met',
   empty:'Went out first', sweep:'Clean sweep', giveup:'Gave up'

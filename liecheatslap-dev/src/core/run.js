@@ -1,5 +1,6 @@
 // A run: gates, tables, gold, the shop, items and saves. Knows nothing about slapping or lying: the game it is
 // given supplies decks, jokers, rivals and the table itself (see src/core/slap/game.js for the shape).
+import { mistakeLimit, gateBurns } from './limits.js';
 import { currentCurve, targetFactor, endlessFactor } from './pressure.js';
 import { creditGold, enlist, newJournal, recordTable } from './journal.js';
 import { Rng } from './rng.js';
@@ -65,6 +66,13 @@ export class Run {
     }, game);
     if (mode === 'classic') { run.s.rules = { ...game.classicRules(o), ...run.s.rules }; run.s.gates = 1; }
     if (game.id === 'slap') run.s.rules.shared = shared;
+    // A regular Cheat run keeps its original rules when resumed or restarted.
+    if (game.id === 'cheat' && mode === 'run' && run.s.curve === currentCurve && o.cheatVersion !== 0)
+      run.s.rules.cheatVersion = o.cheatVersion ?? 366;
+    else delete run.s.rules.cheatVersion;
+    const limit = mode === 'run' && run.s.curve === currentCurve && mistakeLimit(game.id, heart);
+    if (limit && o.mistakeLimit !== 0) run.s.rules.mistakeLimit = o.mistakeLimit ?? limit;
+    else delete run.s.rules.mistakeLimit;
     run.deal();
     return run;
   }
@@ -194,6 +202,7 @@ export class Run {
     this.fx.fire('sit', { run: this });
     this.dirty();
     this.table = this.game.makeTable(this, s.offer);
+    if (s.game === 'slap' && s.rules.mistakeLimit) this.table.s.burnsUsed = gateBurns(s);
     this.link();
     s.phase = 'table';
     s.stats.tables++;
@@ -229,6 +238,10 @@ export class Run {
     if (s.phase !== 'table' || !t || t.s.phase !== 'over') return null;
     this.collect();
     const r = t.result(), lines = [], { won } = r;
+    if (s.game === 'slap' && s.rules.mistakeLimit) {
+      s.burnGate = s.gate;
+      s.burnsUsed = t.s.burnsUsed;
+    }
     if (t.s.touched) s.touched = true;
     s.gold = r.gold; s.used = t.s.used || s.used;
     const pay = (why, amount, more = {}) => { if (amount) lines.push({ why, amount, ...more }); };

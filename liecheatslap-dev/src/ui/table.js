@@ -50,7 +50,7 @@ export class TableScreen {
   build() {
     const v = this.t.view();
     this.boardAt = h('div.boardbox'); this.light = h('div.light');
-    this.score = h('b.now', '0'); this.goal = h('span.goal', num(v.bet)); this.fill = h('i'); this.goldN = h('b', num(v.gold)); this.tags = h('div.tags');
+    this.score = h('b.now', '0'); this.goal = h('span.goal', num(v.bet)); this.fill = h('i'); this.goldN = h('b', num(v.gold)); this.tags = h(v.mistakes ? 'div.tags.limited' : 'div.tags');
     this.hud = h('header.hud', h('button.ic', { 'aria-label': 'Pause', tap: () => this.pause() }, icon('pause')), h('div.betbox', h('div.nums', this.score, h('em', 'of'), this.goal), h('div.bar', this.fill)), h('div.purse', icon('ring'), this.goldN));
     scoreTap(this);
     this.rivalBox = h('div.rivals'); this.jokerBox = h('div.jokers'); this.tray = h('div.tray', h('span', this.game.cast.group)); this.field = h('div.field'); this.items = h('div.items'); this.layer = h('div.layer'); this.words = h('div.words');
@@ -282,7 +282,7 @@ export class TableScreen {
     const t = Math.max(420, ms + 260); if (tell === 'eyes') r.set({ look: -1 }, t); else if (tell === 'touch') r.set({ hand: 'face' }, t); else if (tell === 'smile') r.set({ mouth: 'smile', eye: .8 }, t); else if (tell === 'talk') { r.set({ mouth: 'talk' }, t); r.words(pick(['Lovely evening.', 'Quiet, isn’t it?', 'So I told her no.', 'Did you hear that?']), t); } else if (tell === 'tap') { r.el.classList.add('tapping'); setTimeout(() => r.el.classList.remove('tapping'), t); } else if (tell === 'rush') r.sp.kick(2.4, 0, 260); else if (tell === 'pause') r.set({ eye: .5, brow: 1 }, t); else if (tell === 'stiff') { r.still = true; r.el.classList.add('stiff'); setTimeout(() => { r.still = false; r.el.classList.remove('stiff'); }, t); }
   }
   // --- events both games share
-  tagRow(T) { return T.map(([a, b, w, why]) => { const e = h('span' + (w ? '.warn' : ''), a, h('b', String(b))); if (why) { e.classList.add('why'); tap(e, () => toast(why, null, 4200)); } return e; }); }
+  tagRow(T) { return T.map(([a, b, w, why, cls]) => { const e = h('span' + (w ? '.warn' : '') + (cls ? '.'+cls : ''), a, b === '' ? null : h('b', String(b))); if (why) { e.classList.add('why'); tap(e, () => toast(why, null, 4200)); } return e; }); }
   on_joker(e) { this.jokerPop(e.i, e.text); sfx('joker'); }
   on_gold(e) { const r = this.lastOut; this.gold(e.total, e.amount, r?.cx, r?.cy); this.lastOut = null; }
   on_level(e) { const c = this.game.combos[e.id]; this.label(`{${c.name}} level ${e.level}`, this.L.field.x + this.L.field.w / 2, this.L.field.y + 96, 'lv', 1500); sfx('level'); }

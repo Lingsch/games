@@ -18,6 +18,7 @@ export const slapTopics = [
       '{Till dawn} counts cards left to play across the whole table. On Standard with one rival on Feather, you start with 180 plays. In a new shared run, Standard drops to 143 by Gate 8. Check the gate for your deck’s limit. The warning appears with 100 left. You can still slap the last card if it makes a combo. If dawn comes before you win, you lose the table.',
       'Reed adds a timer that flips your card if you wait. From Bronze on, cards play themselves. On Lead and above, the deal speeds up each lap of 40 cards.',
       'From Granite on, rivals race you to the bet. Gold limits you to 25 slaps, including mistakes. Devourer adds a limit of 50 piles.',
+      'In new runs you get 12 burns per gate on {Gold} and 10 on {Devourer}. One more ends the run. A wrong slap counts once if you burn any cards. Protected slaps and card effects cost no burns. The count resets after the gatekeeper.',
     ],
   },
   {

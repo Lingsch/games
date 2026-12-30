@@ -290,7 +290,7 @@ export class End extends Screen {
     const best=st.best?.[G.bestScore];
     const row=(a,b)=>b==null?null:h('div.rrow',h('span',a),h('b',b));
     const why={
-      cards:'Out of cards', race:'A rival reached the bet first', slaps:'Out of slaps',
+      cards:'Out of cards', race:'A rival reached the bet first', slaps:'Out of slaps', burns:'Burn limit exceeded', wrongCalls:'Too many wrong calls',
       piles:'Pile limit reached', time:farm?'Lap limit reached':'Flip limit reached',
       out:'A rival went out first', rival:'A rival went out first', deals:'Out of deals',
       short:(farm?'Going out':'A clean sweep')+' fell short of the bet'

@@ -158,9 +158,12 @@ export class CheatTable {
     this.goodsKey=this.inventoryKey();
     // Keep the selected sleeve card and refresh the live swap cost. A paid
     // hand keeps its original receipt, score and contributing portraits.
-    const v=this.v=this.t.view();
+    const previous=this.v, v=this.v=this.t.view();
     if (v.phase!=='play') return;
+    const refreshCards=previous.canSwap!==v.canSwap;
+    if (!v.canSwap) this.selected=-1;
     this.danger=v.canSwap && v.heat+v.cost>=v.maxHeat;
+    if (refreshCards) this.cards(v);
     this.meters(v);
     this.buttons(v);
   }
@@ -195,7 +198,7 @@ export class CheatTable {
     this.count.classList.toggle('ctKnown', !!v.rankCount);
     this.count.setAttribute('aria-label', 'Count ' + signed(v.count) + ', ' + v.shoe + ' left' + (v.rankCount ? '. Open ' + this.game.jokers.ledger.name : ''));
     const choosing = this.selected >= 0;
-    this.heat.classList.toggle('ctWarn', this.danger);
+    this.heat.classList.toggle('ctWarn', this.danger || !!v.bustLocked);
     this.heat.classList.toggle('ctProjected', choosing);
     this.heat.setAttribute('aria-label', 'Heat ' + v.heat + ' of ' + v.maxHeat +
       (!choosing ? '' : this.danger ? '. Swapping loses this deal.' : '. After swap ' + (v.heat + v.cost)));
@@ -209,6 +212,8 @@ export class CheatTable {
       const next = v.preview[this.selected];
       if (this.danger) sign('ctAlert', 'If swapped', 'Caught!');
       else sign(next > 21 ? 'ctAlert' : 'ctBrass', 'If swapped', v.total + ' → ' + next);
+    } else if (v.bustLocked) {
+      sign('ctAlert', 'Swap heat', (v.heat+v.cost)+' / '+v.maxHeat);
     } else if (v.phase !== 'play') {
       if (v.won) sign('ctBrass', 'Bet met', icon('check'));
       else sign(v.phase === 'over' ? 'ctAlert' : 'ctOwed', v.phase === 'over' ? 'Short by' : 'To go', num(v.bet - v.score));
@@ -382,8 +387,12 @@ export class CheatTable {
       if (!this.danger) this.hint.setAttribute('aria-label', 'Swap ' + cardName(v.hand[i], 'cheat') + ' for ' + cardName(v.sleeve, 'cheat') +
         '. Total ' + v.total + ' to ' + predicted + '. Heat ' + v.heat + ' to ' + (v.heat + v.cost) + '. ' + sub);
     } else if (bust) {
-      title = 'Over 21';
-      sub = v.canSwap && !this.danger ? 'Save it with a swap or fold.' : 'Fold to give up this deal.';
+      title = v.bustLocked ? 'Over 21 · Too much heat' : 'Over 21';
+      sub = v.bustLocked ? 'Fold with '+Math.max(0,v.heat-v.cool)+' heat. No reset after a bust.' :
+        v.canSwap && !this.danger ? 'Save it with a swap or fold.' : 'Fold to give up this deal.';
+    } else if (v.changedOpener && !v.natural && v.hand.length===2 && v.total===21) {
+      title = 'Twenty-One';
+      sub = 'The dealer can still draw. A Natural beats this hand.';
     } else if (v.swapped) {
       title = 'Sleeve used';
       sub = 'Your new sleeve card stays for the next deal.';
@@ -399,7 +408,7 @@ export class CheatTable {
     this.actions.replaceChildren(
       control('hit', 'Hit', 'green', null, v.canHit),
       control('stand', bust ? 'Fold' : 'Stand', bust ? 'red' : 'gold', null, v.canStand),
-      !v.sleeve ? null : control('swap', 'Swap', this.danger ? 'red' : 'ctSwap', v.swapped ? 'Used' : this.danger ? 'Caught' : '+' + v.cost + ' heat', v.canSwap)
+      !v.sleeve ? null : control('swap', 'Swap', this.danger ? 'red' : 'ctSwap', v.swapped ? 'Used' : v.bustLocked ? 'Too hot' : this.danger ? 'Caught' : '+' + v.cost + ' heat', v.canSwap)
     );
   }
   ready() { return !this.paused && !this.over && !this.dead && !document.querySelector('.over:not(.out)'); }
@@ -488,6 +497,7 @@ export class CheatTable {
     return info('Up your sleeve',
       words('Tap one of your cards, check the new total, then tap {Swap}. Keep the card you take out for the next deal. You can swap once per deal, even after a bust.'),
       words('Each swap adds {' + v.cost + '} heat. At {' + v.maxHeat + '} you get caught, lose the deal and start cold. Playing without swapping cools you by {' + v.cool + '}.'),
+      v.rules.cheatVersion>=366 ? words('After a bust, you can swap only below the inspection limit. Fold to cool normally. You can still choose to get caught before you bust.') : null,
       v.sleeve ? btn('Inspect ' + cardName(v.sleeve, 'cheat'), () => this.inspect(v.sleeve), 'small quiet') : null);
   }
   explain() {

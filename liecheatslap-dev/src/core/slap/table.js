@@ -1,3 +1,4 @@
+import { mistakeBudget } from '../limits.js';
 import { earned } from '../scoring.js';
 // One round of Slap: a time-driven table. Nothing in here knows about screens or clocks; the caller moves time on.
 import { Rng } from '../rng.js';
@@ -489,7 +490,12 @@ export class Table extends BaseTable {
     if (p.stack.length) {
       const n = Math.max(0, this.fx.val('burnCards', this.val('burn') + this.val('burnGrow') * p.wrongs, { t: this, seat, wrongs: p.wrongs }));
       p.wrongs++;
-      this.burn(seat, n, 'wrong');
+      const burned = this.burn(seat, n, 'wrong');
+      // A wrong tap can cost several cards, or none if protected.
+      if (seat === 0 && burned && s.rules.mistakeLimit) {
+        s.burnsUsed = (s.burnsUsed || 0) + 1;
+        if (s.burnsUsed > s.rules.mistakeLimit) return this.finish(false, 'burns');
+      }
     } else {
       p.wrongs++;
       if (seat === 0) {
@@ -923,6 +929,7 @@ export class Table extends BaseTable {
     const over = s.phase === 'over';
     const due = s.settle ? s.settle.at : s.due;
     return {
+      ...(s.rules.mistakeLimit && {mistakes: mistakeBudget(s.rules.mistakeLimit, s.burnsUsed || 0, 'gate')}),
       at: s.at, phase: over ? 'over' : s.settle ? 'settle' : 'deal', turn: s.turn, wait: s.wait,
       due: due == null || over ? null : Math.max(0, due - s.at),
       pile: s.pile.map(e => ({ card: bare(e.card), dead: e.dead, dark: !e.dead && dark > 0 && s.at - e.at > dark })),

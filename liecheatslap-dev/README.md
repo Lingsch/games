@@ -1,6 +1,26 @@
 # Lie, Cheat and Slap handoff
 
-27 December 2026, version 3.6.4.
+30 December 2026, version 3.6.6. This release includes the 3.6.5 Lie and Slap changes.
+
+## 3.6.6 Cheat opening hands and heat
+
+New regular Cheat runs store cheatVersion 366 and the two opening ranks. Existing saves and restarts retain the old rules. A spell-made 21 earns Twenty-One on a win. The dealer draws normally and a genuine dealer Natural beats it. Turning a ten into a Jack preserves a dealt Natural. Making a pair during play cannot award Twin Spurs.
+
+After a bust, a sleeve swap must stay below the inspection limit. Folding uses normal cooling. An in-limit rescue and deliberately sacrificing a live hand are both still available. The hint shows the heat after folding. Card counting, shoe reshuffles, wager curves, shop odds, Lie and Slap are unchanged from the 3.6.5 private build.
+
+Run npm test and build with node tools/build.mjs --qa for browser checks. The new test files are test/cheat-opening366.test.js and test/cheat-heat366.test.js. Use node tools/check-cheat366.mjs with Playwright to exercise heat, spell handling, save and resume on a touch screen. Set CHROME to a local Chromium executable as needed. Do not deploy QA pages.
+
+## 3.6.5 Limits for the final two difficulties
+
+New regular Lie runs allow six wrong calls per table on Bull and five on Stallion. The next wrong call ends the run. Correct challenges, caught bluffs and rival actions do not count. Existing turn penalties stay in place.
+
+New regular Slap runs allow 12 burns per gate on Gold and 10 on Devourer. The next burn ends the run. A player's wrong slap counts once when at least one card is burned. Protected misses, an empty stack, tolls, unrelated card effects and rivals do not count. Burns carry through skips and clear at the next gate. The 25-slap rule still applies to each table.
+
+The live counter shows what remains. At zero, the next qualifying mistake ends the run. The rule appears in deck selection, the gate, market preview, pause screen, guide and results. Slap now describes the last chance to steal an unanswered pile. Reloading a hidden Lie claim restores a single card back until the reveal.
+
+Only new runs on the current curve acquire a limit. Existing saves and restarts keep their original rules. Scoring, opponent timing, unlocks, Cheat, difficulties one through six, Classic, trials and custom rules stay unchanged.
+
+Run npm test, node tools/build.mjs --qa and node tools/check-limits365.mjs. Set CHROME to a local Chromium executable for browser checks. The test build is for local QA only.
 
 ## 3.6.4 Slap title tile
 

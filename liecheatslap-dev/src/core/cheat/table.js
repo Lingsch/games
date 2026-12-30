@@ -126,6 +126,9 @@ export class Table {
     s.dealer=[this.draw()];
     s.hand.push(this.draw());
     s.dealer.push(this.draw(true));
+    // Live upgrades change the current hand. Only the original ranks can qualify
+    // for a Natural or Twin Spurs. Save these two public ranks with the decision.
+    if (s.rules.cheatVersion >= 366) s.opening = s.hand.map(c => this.rank(c));
     this.log.push({type:'deal',deal:s.deal});
     return true;
   }
@@ -136,7 +139,24 @@ export class Table {
     this.log.push({type:'hit'});
     return true;
   }
-  canSwap(){const s=this.s;return s.phase==='play'&&!s.classic&&!s.swapped;}
+  bustLocked() {
+    const s=this.s;
+    // After a bust, a player may rescue the hand but cannot turn an
+    // already lost deal into a free heat reset. A live hand can still be sacrificed.
+    return s.rules.cheatVersion>=366 && s.phase==='play' && !s.classic && !s.swapped &&
+      value(s.hand).total>21 && s.heat+this.cost()>=this.maxHeat();
+  }
+  canSwap(){const s=this.s;return s.phase==='play'&&!s.classic&&!s.swapped&&!this.bustLocked();}
+  originalOpener() {
+    const s=this.s;
+    return !s.opening || s.opening.every((rank,i)=>rank===this.rank(s.hand[i]));
+  }
+  isNatural(total) {
+    const s=this.s;
+    // Changing a ten into a Jack leaves its blackjack value intact.
+    return total===21 && s.hand.length===2 && !s.swapped &&
+      (!s.opening || (s.opening.includes(1) && s.opening.some(rank=>rank>=10)));
+  }
   swap(i) {
     const s=this.s;
     if(!this.canSwap()||!Number.isInteger(i)||!s.hand[i]) return false;
@@ -167,7 +187,7 @@ export class Table {
     s.stats.deals++;
     this.reveal(s.dealer[1]);
     let dealer=value(s.dealer);
-    const natural=p===21&&s.hand.length===2&&!s.swapped, dNat=dealer.total===21;
+    const natural=this.isNatural(p), dNat=dealer.total===21;
     if(!caught&&p<=21&&!natural) {
       const change=s.swapped && d.swapStop, stop=change || d.stop;
       while(s.shoe.length && (dealer.total<stop||(dealer.total===stop&&dealer.soft&&d.soft&&!change))){
@@ -214,7 +234,7 @@ export class Table {
     if(cards.length>=4)ids.push('longshot');
     if(SUITS.some(suit=>cards.every(c=>isSuit(c,suit))))ids.push('flush');
     if(info.value===info.other+1) ids.push('drawdown');
-    if(cards[0].rank===cards[1].rank && cards[0].up!=='basalt' && cards[1].up!=='basalt' && (!s.swapped||s.swapIndex>=2))ids.push('twinscore');
+    if(this.originalOpener() && cards[0].rank===cards[1].rank && cards[0].up!=='basalt' && cards[1].up!=='basalt' && (!s.swapped||s.swapIndex>=2))ids.push('twinscore');
     if(info.value<=15 && info.other>21)ids.push('bustline');
     if(s.swapped && info.heat===this.maxHeat()-1)ids.push('razor');
     if(info.count===0 && info.other>=17 && info.other<=21 && !info.natural)ids.push('evening');
@@ -285,6 +305,10 @@ export class Table {
     return {
       phase:s.phase,hand:s.hand,dealer,sleeve:s.sleeve,total:p.total,soft:p.soft,dealerTotal:other.total,dealerSoft:other.soft,
       heat:s.heat,maxHeat:this.maxHeat(),cost:this.cost(),cool:this.cool(),swapped:s.swapped,canSwap:this.canSwap(),
+      ...(s.rules.cheatVersion>=366 ? {
+        bustLocked:this.bustLocked(), changedOpener:!s.swapped&&!this.originalOpener(),
+        natural:this.isNatural(p.total),
+      } : {}),
       preview:s.sleeve?s.hand.map((_,i)=>value(s.hand.map((c,k)=>k===i?s.sleeve:c)).total):[],
       canHit:this.canHit(),canStand:s.phase==='play',deal:s.deal,deals:s.deals,score:s.score,bet:s.bet,count:s.count,
       seen:s.seen,shoe:s.shoe.length,reshuffles:s.reshuffles,rankCount:this.val('ledger',false)?[...s.unseen]:null,last:s.last,

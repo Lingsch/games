@@ -1,3 +1,4 @@
+import { allowanceText } from './limits.js';
 import { budget, outlook } from '../core/outlook.js';
 import { h, num, rich, sfx } from './core.js';
 import { overlay, sheetHeading, btn, bigPortrait, ruleLine } from './sheets.js';
@@ -25,6 +26,7 @@ export function marketOutlook(run) {
         h('div.route-label',tableName(p.gate,p.round)),
         h('div.route-ticket',h('div',h('small','Bet'),h('strong',exact(p.bet))),
           h('div',h('small',p.unit==='deal'?'Deal limit':'Till dawn'),h('strong',count(p)))),
+        p.mistakes ? h('p.route-rule',allowanceText(p.mistakes)) : null,
         h('p',rich(why)),
         rule && p.round!==2 ? h('p.route-rule',rich(rule)) : null,
         h('div.keeper-note',bigPortrait(p.keeper,70,{},game),
@@ -54,5 +56,6 @@ export function liveBudget(run) {
     h('div',h('strong',exact(t.score)+' of '+exact(t.bet)),h('span',left)),
     h('div.progress-track',h('i',{style:{width:Math.min(100,t.score/t.bet*100)+'%'}})),
     h('div',h('strong',exact(gap)+' to go')),
+    p.mistakes ? h('small',allowanceText(p.mistakes)) : null,
     advice?h('small',advice):null);
 }

@@ -497,3 +497,17 @@ button.combo.down,.bosshelp.down{background:#f6e8b2}
 /* A carried spell can be queued from any screen that displays the tray. */
 .it.armed::after{content:"Armed";position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);padding:2px 4px;border-radius:5px;border:1px solid #f6d484;color:#fff2bd;background:#20513b;font:900 11px/1 Lintel;pointer-events:none}
 .sheet.card .item-note{margin-top:7px;border-top:1px solid #beaa7e;padding-top:6px;font-size:.97em}
+
+/* Let the hardest runs show their last-chance warning clear of the cards. */
+.table[data-game=lie]:not(.wide) .tags.limited{transform:translateY(-38%);gap:3px}
+.table[data-game=lie]:not(.wide) .limited .allowance{max-width:31vw;text-align:center;justify-content:center;align-items:center;text-wrap:balance;line-height:1.1}
+.table[data-game=slap]:not(.wide) .tags.limited{transform:translateY(calc(24px - 100%));gap:4px}
+.table.wide .hud .tags.limited{flex:0 1 auto;max-width:calc(100% - 305px);gap:3px}
+@media(max-width:719px),(max-height:480px){
+  .table .limited.tags span{padding:3px 6px;gap:4px;font-size:12px}
+  .table.wide .hud .tags.limited{max-width:calc(100% - 248px)}
+}
+@media(max-height:650px) and (orientation:portrait){
+  .table[data-game=lie]:not(.wide) .tags.limited{transform:translateY(-40%);gap:2px}
+  .table .limited.tags span{font-size:11.5px;padding:2px 5px}
+}

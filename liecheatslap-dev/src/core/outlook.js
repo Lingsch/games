@@ -1,3 +1,4 @@
+import { mistakeBudget } from './limits.js';
 import { Run } from './run.js';
 
 // Only public information. Forecast on a throwaway copy because leaving the
@@ -40,5 +41,9 @@ export function budget(run, t, opening=false) {
   const unit=game==='slap'?'flip':game==='lie'?'lap':'deal';
   const bonus=run.mode==='run' && game!=='cheat' ? game==='slap'?3:2 : null;
   const minimum=bonus?Math.ceil(t.bet/bonus):null;
-  return {limit,left,unit,bonus,minimum};
+  const cap = t.rules.mistakeLimit;
+  if (!cap) return {limit,left,unit,bonus,minimum};
+  const mistakes = game === 'lie' ? mistakeBudget(cap, t.stats.wrongCalls, 'table')
+    : mistakeBudget(cap, t.burnsUsed || 0, 'gate');
+  return {limit,left,unit,bonus,minimum,mistakes};
 }

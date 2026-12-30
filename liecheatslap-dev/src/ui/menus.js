@@ -1,3 +1,5 @@
+import { mistakeLimit } from '../core/limits.js';
+import { allowanceText } from './limits.js';
 import { browseDecks } from './deck-browser.js';
 import { currentCurve, dealRules } from '../core/pressure.js';
 import { earned, moveValue, practiceLimit } from '../core/scoring.js';
@@ -206,7 +208,11 @@ export class Setup extends Screen {
       }, award(g, clamp((vw() - 92) / 8, 22, 46), k, locked ? 'locked' : ''),
       won ? h('i.hw', icon('check')) : locked ? h('i.hl', icon('lock')) : null);
     }));
-    let rule = G.hearts[n-1].text + (n>1 ? ' Earlier rules still apply.' : '');
+    const cap = mistakeLimit(g,n);
+    let rule = G.hearts[n-1].text;
+    if (cap) rule = 'You get '+cap+(g==='lie'?' wrong calls per table.':' burns per gate.')+
+      ' One more ends the run. '+rule;
+    else if (n>1) rule += ' Earlier rules still apply.';
     if (g==='cheat') {
       const changes=G.decks[deck].tableRules || {};
       const rules=G.levelRules(n,dealRules({deck,rules:{},mode:'run',curve:currentCurve},G.levelRules(n)));
@@ -240,7 +246,7 @@ export class Gate extends Screen {
     const coming = i => run.targetAt(o.gate, i);
     for (let i = 0; i < 3; i++) { const cur = i === o.round, done = i < o.round, bossId = i === 2 ? (cur ? o.gatekeeper : run.keeperAt(o.gate)) : null, keeper = bossId && G.gatekeepers[bossId]; const bet = cur ? o.bet : done ? 0 : coming(i), pay = cur ? o.pay : 3 + i;
       const tall = cur && this.big > 0; let faces = h('div.faces'); const ids = cur ? o.rivals.map(r => r.id) : keeper ? [bossId] : []; if (tall) { faces = this.lineup(o, G); if (keeper && o.rivals.length===1) faces.querySelector('.fc b')?.remove(); } else if (ids.length) { const n = ids.length, w = n > 2 ? pw * .8 : pw, step = n > 1 ? Math.max(20, Math.min(w * (n > 2 ? .72 : .88), (vw() * .4 - w) / (n - 1))) : 0; ids.forEach((id, k) => { const f = face(set.cast === 'none' && !G.gatekeepers[id] ? 'shades' : id, w, G.id); f.style.marginLeft = k ? step - w + 'px' : 0; faces.append(f); }); } else faces.append(h('div.noface', { style: { width: pw + 'px', height: pw * 1.16 + 'px' } }, done ? icon('check') : h('b', i === 2 ? '?' : String(i + 1))));
-      rows.push(h('section.seatrow' + (tall ? '.tall' : '') + (cur ? '.cur' : done ? '.done' : '.next') + (i === 2 ? '.boss' : ''), faces, h('div.about', h('h2', keeper ? keeper.name : ['First table', 'Second table', 'Gatekeeper'][i]), keeper ? h('small.ttl', keeper.title) : cur && !tall ? h('small.ttl', o.rivals.map(r => set.cast === 'none' ? 'A stranger' : r.name).join(', ')) : null, keeper ? h('button.power.bosshelp', { tap: () => openGuide(s.game, 'boss-' + bossId, s) }, rich(run.text('gatekeeper', bossId)), icon('help')) : null, bet && !done ? h('div.betline', h('span', 'Bet ', h('b', num(bet))), cur && s.mode==='run' && s.game!=='cheat' ? h('span',s.game==='slap'?'Sweep ×3 ':'Out ×2 ',h('b',num(Math.ceil(bet/(s.game==='slap'?3:2))))) : null, h('span', 'Pays ', h('b.g', icon('ring'), String(pay)))) : null, cur && forecast ? h('div.table-limit', icon('cards'), forecast.limit + ' ' + forecast.unit + 's' + (s.game==='cheat'?'':' till dawn')) : null, cur && ruleLine(o.rule, true) ? h('p.rl', ruleLine(o.rule, true)) : null)));
+      rows.push(h('section.seatrow' + (tall ? '.tall' : '') + (cur ? '.cur' : done ? '.done' : '.next') + (i === 2 ? '.boss' : ''), faces, h('div.about', h('h2', keeper ? keeper.name : ['First table', 'Second table', 'Gatekeeper'][i]), keeper ? h('small.ttl', keeper.title) : cur && !tall ? h('small.ttl', o.rivals.map(r => set.cast === 'none' ? 'A stranger' : r.name).join(', ')) : null, keeper ? h('button.power.bosshelp', { tap: () => openGuide(s.game, 'boss-' + bossId, s) }, rich(run.text('gatekeeper', bossId)), icon('help')) : null, bet && !done ? h('div.betline', h('span', 'Bet ', h('b', num(bet))), cur && s.mode==='run' && s.game!=='cheat' ? h('span',s.game==='slap'?'Sweep ×3 ':'Out ×2 ',h('b',num(Math.ceil(bet/(s.game==='slap'?3:2))))) : null, h('span', 'Pays ', h('b.g', icon('ring'), String(pay)))) : null, cur && forecast ? h('div.table-limit', icon('cards'), forecast.limit + ' ' + forecast.unit + 's' + (s.game==='cheat'?'':' till dawn')) : null, cur && forecast?.mistakes ? h('div.table-limit.allowance', allowanceText(forecast.mistakes)) : null, cur && ruleLine(o.rule, true) ? h('p.rl', ruleLine(o.rule, true)) : null)));
     }
     const flat = vw() > vh() * 1.3 && vh() < 460; this.el.classList.toggle('flat', flat); /* a phone held sideways: tables on the left, the omen and your jokers on the right */ const om = o.omen && G.omens[o.omen]; const skip = o.kind !== 'gatekeeper' && om ? h('div.omen', h('div', h('b', om.name), h('p', rich(run.text('omen', o.omen)))), btn('Skip this table', () => this.skip(), 'quiet small')) : null;
     this.el.replaceChildren(hallCanvas(s.game, true), h('div.veil'), head(o.gate > 8 ? `Gate ${o.gate}, past the end` : `Gate ${o.gate} of ${s.gates || 8}`, () => app.pauseMenu(null), h('div.purse', icon('ring'), h('b', num(s.gold))), () => app.title()), flat ? h('div.body', h('div.rows', ...rows), h('div.side', skip, new Shelf(app, run, { w: (vw() - 38) / 2.25 + 26 }).el)) : h('div.body', h('div.rows', ...rows), skip, new Shelf(app, run).el), h('footer.duo', btn('Deck', () => showDeck(run), 'quiet'), btn(s.game !== 'slap' ? 'Moves' : 'Combos', () => showCombos(run), 'quiet'), btn('Sit down', () => app.sit(), 'gold')));

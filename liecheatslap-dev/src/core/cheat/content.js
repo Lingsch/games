@@ -65,7 +65,7 @@ const move = (id,name,text,chips,mult,up) => ({id,name,text,chips,mult,up});
 export const combos = byId([
   move('payday','Payday','Win a deal',20,2,[8,1]),
   move('natural','Natural','Win on a dealt ace and ten-value card without a swap',45,3,[20,2]),
-  move('perfect','Twenty-One','Win with 21 after a hit or swap',22,2,[12,1]),
+  move('perfect','Twenty-One','Win with 21 without a Natural',22,2,[12,1]),
   move('honest','Straight Arrow','Win without swapping',12,1,[8,1]),
   move('crook','Crooked Hand','Win after swapping',10,1,[8,1]),
   move('rescue','Narrow Escape','Swap out of a bust and win',18,2,[12,1]),

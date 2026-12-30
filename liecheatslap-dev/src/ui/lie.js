@@ -1,3 +1,4 @@
+import { allowanceTag } from './limits.js';
 import { verdict } from './play-feedback.js';
 import { cardName } from './sheets.js';
 import { isTrue } from '../core/lie/claims.js';
@@ -20,7 +21,9 @@ export class LieTable extends TableScreen {
     for (const r of Object.values(this.rivals)) { r.sus = eyeBadge(); r.el.append(r.sus); }
     this.says = h('div.says', this.who = h('small'), this.what2 = h('b'), this.hold2 = h('span')); this.pileN = h('div.piletag'); this.act2 = h('div.actbar'); this.choices = h('div.choices'); this.handBox = h('div.handbox'); this.layer.before(this.handBox, this.pileN, this.says, this.choices, this.act2);
     this.playB = h('button.play', { tap: () => this.play() }, this.pl1 = h('b'), this.pl2 = h('small')); this.callB = h('button.callb', this.callW = h('b', set.call + '!'), h('i.cring')); this.callB.addEventListener('pointerdown', e => { if (e.button) return; e.preventDefault(); this.call(e.timeStamp); }); this.callB.addEventListener('keydown', e => { if (e.key === 'Enter') { e.stopPropagation(); e.preventDefault(); this.call(e.timeStamp); } }); this.passB = h('button.passb', { tap: () => this.pass() }, 'Let it go'); this.wait2 = h('div.waiting'); this.act2.append(this.playB, this.callB, this.passB, this.wait2);
-    this.pileN.classList.add('tap'); tap(this.pileN, () => this.showPile()); this.field.style.pointerEvents = 'none'; this.syncHand(v, true); for (const p of v.pile.cards) this.addPile(p.id, p.seat, p.card, true); if (v.play) this.standing = v.play.ids.slice(); this.mode(v); for (const s of v.seats) if (s.seat) this.sus(s.seat, s.step ?? 0, true);
+    this.pileN.classList.add('tap'); tap(this.pileN, () => this.showPile()); this.field.style.pointerEvents = 'none'; this.syncHand(v, true); for (const p of v.pile.cards) this.addPile(p.id, p.seat, p.card, true); if (v.play?.ids) this.standing = v.play.ids.slice();
+    else if (v.play) { this.addPile('quiet', v.play.seat, null, true); this.standing = ['quiet']; }
+    this.mode(v); for (const s of v.seats) if (s.seat) this.sus(s.seat, s.step ?? 0, true);
   }
   areas() {
     const L = super.areas(), W = this.W, H = this.H, n = this.hand?.length || 12; if (!L.wide) {
@@ -174,7 +177,7 @@ export class LieTable extends TableScreen {
   on_late(e) { if (e.seat === 0 || e.seat == null) this.label('Too slow. A card goes down for you', this.W / 2, this.L.act.y - 14, 'bad', 1400); sfx('late'); }
   on_exposed(e) { this.syncHand(this.t.view()); const c = this.cards.get('h' + (e.card?.id || e.id)); if (c) { c.sp.kick(3); this.label('Everyone can see this', c.sp.x, c.sp.y - c.w, 'bad', 1500); } }
   on_dawn(e) { this.shout(e.left + ' laps till dawn', 'red', 1600, 'The table closes when the sun is up'); sfx('edge'); }
-  async on_end(e) { this.over = true; this.hush(); this.act2.dataset.m = 'none'; this.el.classList.remove('edge'); sfx(e.won ? 'victory' : 'defeat'); const W = { short: 'Short of the bet', bet: 'Bet met', empty: 'Empty handed', out: 'Beaten to the door', race: 'Beaten to the bet', time: 'Dawn' }; this.shout(W[e.why] || (e.won ? 'Won' : 'Lost'), e.won ? 'gold' : 'red', 1900, e.killMult ? num(e.score/e.killMult) + ' × ' + e.killMult + ' = ' + num(e.score) + ' of ' + num(e.bet) : e.won ? (e.why === 'empty' ? 'You got rid of every card' : e.why === 'time' ? 'You hold the fewest cards' : num(e.score) + ' of ' + num(e.bet)) : 'The run ends here'); if (e.won) { this.fx.burst(this.W / 2, this.H * .45, { n: 90, c: ['#e3b04b', '#f7dc8c', '#3ba99c', '#a98cc4'], v: 640, up: 160 }); this.shake(12); } else { this.el.classList.add('lost'); for (const r of Object.values(this.rivals)) r.set({ mouth: 'smile' }); } await wait(1700); if (!this.dead) this.app.settle(); }
+  async on_end(e) { this.over = true; this.hush(); this.act2.dataset.m = 'none'; this.el.classList.remove('edge'); sfx(e.won ? 'victory' : 'defeat'); const W = { wrongCalls: 'Too many wrong calls', short: 'Short of the bet', bet: 'Bet met', empty: 'Empty handed', out: 'Beaten to the door', race: 'Beaten to the bet', time: 'Dawn' }; this.shout(W[e.why] || (e.won ? 'Won' : 'Lost'), e.won ? 'gold' : 'red', 1900, e.killMult ? num(e.score/e.killMult) + ' × ' + e.killMult + ' = ' + num(e.score) + ' of ' + num(e.bet) : e.won ? (e.why === 'empty' ? 'You got rid of every card' : e.why === 'time' ? 'You hold the fewest cards' : num(e.score) + ' of ' + num(e.bet)) : 'The run ends here'); if (e.won) { this.fx.burst(this.W / 2, this.H * .45, { n: 90, c: ['#e3b04b', '#f7dc8c', '#3ba99c', '#a98cc4'], v: 640, up: 160 }); this.shake(12); } else { this.el.classList.add('lost'); for (const r of Object.values(this.rivals)) r.set({ mouth: 'smile' }); } await wait(1700); if (!this.dead) this.app.settle(); }
   // --- every frame
   draw(v) {
     if (!v.bet) { const n = this.hand.length; if (this._cb !== n) { this._cb = n; this.score.textContent = num(n); this.goal.textContent = 'cards left'; this.hud.querySelector('.nums em').textContent = ''; this.setBar(Math.max(0, 1 - n / 26), 1); } } this.syncJokers(v); const n = v.pile.n; if (this._pn !== n || this._ph !== v.heat) { this._pn = n; this._ph = v.heat; this.pileN.classList.toggle('on', n !== 0); this.pileN.replaceChildren(h('b', n == null ? '?' : String(n)), h('small', n === 1 ? 'card' : 'cards'), v.heat ? h('span.heat', `Heat +${mul(v.heat)}`) : ''); }
@@ -187,7 +190,7 @@ export class LieTable extends TableScreen {
     ring.classList.toggle('on', !!calling);
     const my = v.turn === 0 && v.wait === 'play' && this.clockMs; this.playB.style.setProperty('--p', my ? clamp((v.due ?? 0) / this.clockMs, 0, 1) : 1); this.playB.classList.toggle('timed', !!my); if (my && v.due < 3000 && Math.ceil(v.due / 1000) !== this._tick) { this._tick = Math.ceil(v.due / 1000); sfx('clock'); }
     const want = v.wait === 'play' && v.turn === 0 ? 'play' : v.play?.you && v.phase === 'window' ? 'call' : 'wait'; if (this.act2.dataset.m !== want && !this.over) this.mode(v); this.v = v; if (v.last && !this.el.classList.contains('edge')) this.el.classList.add('edge');
-    const T = [];
+    const T = v.mistakes ? [allowanceTag(v.mistakes)] : [];
     const mult = this.t.s.rules.killMult;
     if (mult && v.bet) {
       const target = Math.ceil(v.bet / mult);

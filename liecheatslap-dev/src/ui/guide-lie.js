@@ -120,6 +120,7 @@ export const lieTopics = [
     paragraphs: [
       'From {Rabbit} on, getting caught also means drawing from the well. Draw one the first time, two the next and so on. From {Sheep} on, a rival who reaches the bet first wins the table.',
       'On {Bull} and {Stallion}, everyone draws each lap while the well lasts. After five lies in a round, expect rivals to call every bluff.',
+      'In new runs you can make six wrong calls per table on {Bull} and five on {Stallion}. One more ends your run. Only accusing an honest rival counts. Getting caught in a lie still has its usual penalty.',
       'In {The Henhouse}, six hens start at the table. When one runs out of cards, she leaves. You get one last turn when only one hen remains. On Stallion, the first hen out triggers your last turn.',
     ],
   },
