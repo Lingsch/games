@@ -7,6 +7,16 @@ window.SITE = {
 
 window.GAMES = [
   {
+    title: "Bell Hill Brawl",
+    folder: "bell-hill",
+    version: "Build 0.2",
+    updated: "December 2026",
+    kind: "3D horde survival",
+    blurb: "Slide through the market and send the front row flying into the next. Play as Mags or Bruno, stack upgrades and take down the Rubber Stamp. Try a 90-second rush or the full six-minute brawl.",
+    facts: ["2 heroes", "Touch controls", "Plays offline"],
+    accent: "#ffd163"
+  },
+  {
     title: "Dead Man’s Luck",
     folder: "haunted-casino",
     version: "Build 0.17",
